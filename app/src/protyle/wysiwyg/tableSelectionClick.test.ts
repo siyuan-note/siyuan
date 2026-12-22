@@ -3,16 +3,16 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isExpressionStatement, Node as TSNode, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isExpressionStatement, Node as TSNode, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"));
 const loops: string[] = [];
 const findLoop = (node: TSNode) => {
     if (isExpressionStatement(node) &&
         node.getText(source).startsWith('this.element.querySelectorAll(".table").forEach(')) {
         loops.push(node.getText(source));
     }
-    forEachChild(node, findLoop);
+    node.forEachChild(findLoop);
 };
 findLoop(source);
 assert.equal(loops.length, 1);

@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeAttr, escapeHtmlTextAndAttr} from "../util/escape";
 import {getAssetsPreviewPath} from "./previewPath";
 
@@ -25,8 +25,7 @@ test("preserves existing asset query parameters", () => {
     );
 });
 
-const renderAssetsSource = createSourceFile("renderAssets.ts", readFileSync(join(__dirname, "renderAssets.ts"), "utf8"),
-    ScriptTarget.Latest);
+const renderAssetsSource = createSourceFile("renderAssets.ts", readFileSync(join(__dirname, "renderAssets.ts"), "utf8"));
 const declarations = renderAssetsSource.statements.filter(node => isVariableStatement(node) &&
     node.declarationList.declarations.some(item => ["getUploadImgMaxWidth", "genAssetHTML"].includes(item.name.getText(renderAssetsSource))));
 const genAssetHTMLCode = transpileModule(

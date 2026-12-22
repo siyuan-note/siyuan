@@ -48,9 +48,9 @@ export const renderDocTreeRowHTML = (item: IDocTreeItem, options: IDocTreeRowOpt
         !mobile && !pinned && (!root || boxDoc) ? " popover__block" : ""}${publish ? " fn__none" : ""}" data-position="8east"${
         !mobile && !pinned && (!root || boxDoc) ? ` data-id="${item.id}"` : ""}${iconLabel ? ` aria-label="${iconLabel}"` : ""}>${getFileTreeIconHTML(closed && encrypted ? "" : icon, defaultIcon)}</span>`;
     const switchHTML = pinned ? "" : `<span class="b3-list-item__switch${root ? " b3-tooltips b3-tooltips__e" : mobile ? "" : " b3-tooltips b3-tooltips__n"}${publish ? "" : " fn__none"}" aria-label="${language.publishAccess}">${getPublishAccessOptionByLevel("public").iconHTML}</span>`;
-    const more = pinned ? "data-pin-more=\"true\"" : `data-type="${root ? "more-root" : "more-file"}"`;
-    const add = pinned ? "data-pin-new=\"true\"" : 'data-type="new"';
-    const actionTooltip = pinned || mobile && root ? "" : root ? " b3-tooltips b3-tooltips__w" : " b3-tooltips b3-tooltips__nw";
+    const more = pinned ? 'data-pin-more="true" data-position="north"' : `data-type="${root ? "more-root" : "more-file"}"`;
+    const add = pinned ? 'data-pin-new="true" data-position="north"' : 'data-type="new"';
+    const actionTooltip = pinned ? " ariaLabel" : mobile && root ? "" : root ? " b3-tooltips b3-tooltips__w" : " b3-tooltips b3-tooltips__nw";
     const actions = unlockEntry ? "" : closed ? `<span data-type="open" class="b3-list-item__action${actionTooltip}${config.readonly ? " fn__none" : ""}" aria-label="${language.openBy}"><svg><use xlink:href="#iconOpen"></use></svg></span>` :
         `<span ${more} data-menu="true" class="b3-list-item__action${actionTooltip}${root && config.readonly ? " fn__none" : ""}" aria-label="${language.more}"><svg><use xlink:href="#iconMore"></use></svg></span>${
             pinned && (item.unavailable || config.readonly) ? "" : `<span ${add} class="b3-list-item__action${actionTooltip}${config.readonly ? " fn__none" : ""}" aria-label="${language.newSubDoc}"><svg><use xlink:href="#iconAdd"></use></svg></span>`}`;

@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {parseFragment, type DefaultTreeAdapterMap} from "parse5";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import type {SessionIndexItem} from "./SessionStore";
 

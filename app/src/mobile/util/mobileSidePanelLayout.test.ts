@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import {createDefaultMobileSidePanelConfig, MOBILE_SIDE_PANEL_DOCK_IDS, normalizeMobileSidePanelConfig} from "./mobileSidePanelConfig";
 
 test("side panel layout selects initial defaults, remembers activated tabs and falls back when hidden", () => {

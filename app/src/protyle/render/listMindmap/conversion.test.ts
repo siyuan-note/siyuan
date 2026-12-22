@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import test from "node:test";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const source = transpileModule(readFileSync(path.join(__dirname, "conversion.ts"), "utf8")
     .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""), {

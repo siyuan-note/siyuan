@@ -142,7 +142,7 @@ if (process.versions.electron && process.type === "browser") {
         const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
         let code = 0;
         try {
-            const ts = require("typescript");
+            const ts = require("../src/testSupport/typescript.mts");
             const sources = {languages: JSON.parse(fs.readFileSync(path.join(__dirname, "../appearance/langs/en.json"), "utf8"))};
             for (const name of ["conditionalColorMenu", "conditionalColor", "capabilities", "capabilities.generated", "filter", "filterTree", "filterDropdown", "selectPosition"]) {
                 sources[`protyle/render/av/${name}`] = ts.transpileModule(fs.readFileSync(path.join(__dirname,

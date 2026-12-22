@@ -117,6 +117,25 @@ func TestPrimaryRichCanonicalResponseCanBeRestoredForTitleInlineElements(t *test
 	}
 }
 
+func TestPrimaryRichCustomEmoji(t *testing.T) {
+	const image = `<span class="img" data-type="img" contenteditable="false"><span><img src="/emojis/1/b3log.png" data-src="/emojis/1/b3log.png" alt="1/b3log" title="1/b3log"></span></span>`
+	value := &av.Value{Type: av.KeyTypeBlock, IsDetached: true, Block: &av.ValueBlock{}}
+	data, _ := json.Marshal(map[string]any{"block": map[string]any{"richBlockDOM": primaryRichTestDOM(image)}})
+	if err := prepareAttributeViewPrimaryRich(nil, value, nil, data, ""); err != nil {
+		t.Fatal(err)
+	}
+	if value.Block.Rich == nil || value.Block.Rich.Content != `![1/b3log](/emojis/1/b3log.png "1/b3log")` {
+		t.Fatalf("unexpected emoji source: %+v", value.Block.Rich)
+	}
+	text := &av.ValueText{Rich: &av.ValueTextRich{Spec: av.ValueTextRichSpec, Format: av.ValueTextRichFormatKramdown, Content: value.Block.Rich.Content}}
+	if err := text.NormalizeRichContent(); err != nil {
+		t.Fatal(err)
+	}
+	if text.Rich.Content != value.Block.Rich.Content || text.Content != value.Block.Content {
+		t.Fatalf("text and primary emoji projections differ: %+v, %+v", text, value.Block)
+	}
+}
+
 func TestPrimaryRichDynamicStylesRefreshAndStaticContentSurvives(t *testing.T) {
 	engine := util.NewLute()
 	paragraph := engine.BlockDOM2Tree(primaryRichTestDOM(`<span data-type="strong">same</span>`)).Root.FirstChild

@@ -20,6 +20,11 @@ func LockEncryptedNotebooksOnSystemLock() {
 		return
 	}
 
+	LockAllEncryptedNotebooks()
+}
+
+// LockAllEncryptedNotebooks 与系统锁屏共用卸载流程，手动锁定不受自动锁定设置影响。
+func LockAllEncryptedNotebooks() {
 	notebookCryptoMu.Lock()
 	cachedDEKsLock.RLock()
 	boxIDs := make([]string, 0, len(cachedDEKs))

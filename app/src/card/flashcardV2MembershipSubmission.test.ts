@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const forms = readFileSync("src/card/flashcardV2Form.ts", "utf8");
 const operation = forms.slice(forms.indexOf("export const createFlashcardV2Operation ="), forms.indexOf("// 展开错误字段"))
@@ -124,14 +124,14 @@ test("dialog submission freezes controls, retries failure, and keeps data refres
         const element = {isConnected: true, dataset: {} as Record<string, string>,
             getAttribute: (key: string) => attrs.get(key), setAttribute: (key: string, value: string) => attrs.set(key, value),
             removeAttribute: (key: string) => attrs.delete(key), querySelectorAll: () => controls,
-            querySelector: (key: string) => ({value: key.includes("reviewSet") ? "deck" : "include",
+            querySelector: () => ({value: "include", querySelector: () => ({value: "deck"}),
                 addEventListener: () => {}, classList: {toggle: () => {}}})};
         runInNewContext(js(`${form}\n${dialogSource}\nopenFlashcardV2Membership("card", changed);`), {
             window: {siyuan: {languages: new Proxy({}, {get: (_, key) => String(key)})}},
             isMobile: () => false, escapeHtml: (s: string) => s, escapeAttr: (s: string) => s,
-            fetchPost: (_url: string, _data: unknown, cb: (response: unknown) => void) => cb({data: {entities: [{entityID: "deck", payload: {name: "Deck"}}]}}),
-            readFlashcardV2Revision: (r: unknown) => r, isFlashcardReviewSet: () => true,
+            loadFlashcardDeckRevisions: (open: (decks: unknown[]) => void) => open([{entityID: "deck", payload: {name: "Deck"}}]),
             getFlashcardDeckDisplayName: (deck: {name: string}) => deck.name,
+            flashcardDeckSearch: () => "", flashcardDeckChoice: () => "", bindFlashcardDeckSearch() {},
             createFlashcardV2MembershipSubmission: factory,
             Dialog: class {element = element; destroy() { destroyed++; }},
             changed: () => changed++, showMessage: () => failures++, console,

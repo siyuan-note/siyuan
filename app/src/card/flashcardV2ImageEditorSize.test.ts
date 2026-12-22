@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {extendFlashcardV2ImageRegion, flashcardImageOCRRegions, flashcardV2ImageRegionContains} from "./flashcardV2ImageRegion";
 
 class Control {

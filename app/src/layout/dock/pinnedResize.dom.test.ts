@@ -1,13 +1,13 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
 
 test("pinned dock dividers reach a stable minimum across pointer samples and repeated drags", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
-    const source = createSourceFile("util.ts", readFileSync("src/layout/util.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("util.ts", readFileSync("src/layout/util.ts", "utf8"));
     const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
         Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === "addResize");
     assert.ok(declaration);

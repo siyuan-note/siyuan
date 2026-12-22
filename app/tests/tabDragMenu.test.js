@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 test("starting a tab drag dismisses its menu and preserves the document transfer", () => {
     const source = readFileSync(path.join(__dirname, "../src/layout/Tab.ts"), "utf8");

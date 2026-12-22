@@ -6,7 +6,7 @@ import {join, resolve} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, topBarSource: string, touchSource: string, css: string, theme: string, withBridge: boolean) => {
     const check: typeof assert = require("node:assert/strict");

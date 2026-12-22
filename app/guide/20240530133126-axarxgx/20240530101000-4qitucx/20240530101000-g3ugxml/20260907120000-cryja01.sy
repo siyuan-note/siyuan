@@ -555,6 +555,66 @@
 					]
 				},
 				{
+					"ID": "20261220202648-r5812i4",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261220202648-r5812i4",
+						"updated": "20261220202648"
+					},
+					"Children": [
+						{
+							"ID": "20261220202648-4pbdcrr",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261220202648-4pbdcrr",
+								"updated": "20261220202648"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "ショートカット"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "一般"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "すべての暗号化ノートブックをロック"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " にショートカットを割り当てると、現在のワークスペースの暗号化ノートブックを一括でロックできます。ツリーで展開中のものやドキュメントを開いているものも対象です"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20260907120000-ja00028",
 					"Type": "NodeListItem",
 					"ListData": {

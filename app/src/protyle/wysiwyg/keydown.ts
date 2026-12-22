@@ -49,6 +49,7 @@ import {
     removeBlock,
     removeBlockPreservingSelectionMode,
     removeCrossBlockRange,
+    removeEmptyCallout,
     removeImage
 } from "./remove";
 import {
@@ -83,6 +84,7 @@ import {isEmptyParagraph} from "./emptyTextBlock";
 import {isListHeadingContainer} from "./headingConversion";
 import {turnParagraphIntoCode} from "./turnIntoCode";
 import {getBlockquoteContext, shouldCancelBlockquote} from "./blockquote";
+import {enterCalloutBody} from "./callout";
 import {CALLOUT_PRESETS} from "./calloutType";
 import {handleCalloutShortcut} from "./calloutShortcut";
 import {fontEvent} from "../toolbar/Font";
@@ -142,6 +144,7 @@ import {getTopBarHeight} from "../../layout/getTopBarHeight";
 import {getAVTemplateInteractiveElement} from "../render/av/attributeValue";
 import {focusAVByArrow, getAVVerticalGoalX} from "../render/av/focus";
 import {hideMessage, showMessage} from "../../dialog/message";
+import {renderMessageAction} from "../../dialog/messageAction";
 import {isMobile} from "../../util/functions";
 import {confirmBlockRef} from "../../util/checkBlockRef";
 import {scheduleCaretScroll, scheduleOffscreenCaretScroll} from "./caretScroll";
@@ -205,11 +208,7 @@ const showSelectAllTip = () => {
     if (selectAllTipShown || window.siyuan.config.appearance.notifications?.selectAllTip === false) {
         return;
     }
-    const messageId = showMessage(`<div class="fn__flex fn__flex-wrap">
-<span class="fn__flex-center">${window.siyuan.languages.selectAllTip.replace("${hotkey}", updateHotkeyTip("⌘A"))}</span>
-<span class="fn__space"></span>
-<button type="button" class="b3-button b3-button--white">${window.siyuan.languages.doNotRemindAgain}</button>
-</div>`, 0, "info", "selectAllTip");
+    const messageId = showMessage(renderMessageAction(window.siyuan.languages.selectAllTip.replace("${hotkey}", updateHotkeyTip("⌘A")), window.siyuan.languages.doNotRemindAgain), 0, "info", "selectAllTip");
     if (!messageId) {
         return;
     }
@@ -536,12 +535,22 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
             }
             if (event.key === "Enter" || event.key === "Tab" ||
                 (event.key === "Escape" && calloutTitleElement.classList.contains("tab-item-title"))) {
-                focusBlock(calloutTitleElement.closest(".tab-item") || nodeElement);
+                if (event.key === "Enter" && nodeElement.dataset.type === "NodeCallout") {
+                    enterCalloutBody(protyle, nodeElement);
+                } else {
+                    focusBlock(calloutTitleElement.closest(".tab-item") || nodeElement);
+                }
                 event.preventDefault();
                 event.stopPropagation();
                 return;
             }
             if (event.key === "Backspace" || event.key === "Delete") {
+                if (event.key === "Backspace" && !event.altKey && !event.shiftKey && isNotCtrl(event) &&
+                    removeEmptyCallout(protyle, calloutTitleElement, range)) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return;
+                }
                 const offset = getTitleOffset(range);
                 if (range.collapsed && ((event.key === "Backspace" && offset.start === 0) ||
                     (event.key === "Delete" && offset.end === getTitleLength()))) {
@@ -2897,7 +2906,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
         if (matchHotKey(window.siyuan.config.keymap.editor.general.openBy, event)) {
             const aElement = hasClosestByAttribute(range.startContainer, "data-type", "a");
             if (aElement) {
-                openLink(protyle.app, aElement.getAttribute("data-href"), undefined, false);
+                openLink(protyle.app, aElement.getAttribute("data-href"), event);
                 event.preventDefault();
                 event.stopPropagation();
                 return;

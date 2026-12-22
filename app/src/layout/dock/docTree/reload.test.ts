@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
-const source = createSourceFile("DocTreeController.ts", readFileSync("src/layout/dock/docTree/DocTreeController.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("DocTreeController.ts", readFileSync("src/layout/dock/docTree/DocTreeController.ts", "utf8"));
 const methods = source.statements.find(isClassDeclaration).members.filter(member =>
-    ["reloadContent", "restoreExpanded"].includes(member.name?.getText(source)));
+    ["reloadContent", "restoreExpanded"].includes(getNameOfDeclaration(member)?.getText(source)));
 const Controller = new Function("docTreeParentID", transpileModule(
     `return class {${methods.map(method => method.getText(source)).join("\n")}}`, {
         compilerOptions: {target: ScriptTarget.ES2022},

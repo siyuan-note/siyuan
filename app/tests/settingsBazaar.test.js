@@ -2,13 +2,13 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
-const source = ts.createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"), ts.ScriptTarget.ES2021, true);
+const source = ts.createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"));
 const declaration = source.statements.find(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "bazaar"));
 const object = declaration.declarationList.declarations[0].initializer;
-const render = ["_genMyHTML", "_genInstalledPluginVersionTip", "_genInstalledPluginSwitchHTML"]
+const render = ["_genMyHTML", "_genPluginDragHTML", "_genInstalledPluginVersionTip", "_genInstalledPluginSwitchHTML"]
     .map(name => object.properties.find(property => property.name?.getText(source) === name).getText(source));
 const compiled = ts.transpileModule(`export const bazaar = {${render.join(",")}};`, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
@@ -44,7 +44,7 @@ test("update cards keep rating before funding and updating as the final action",
 });
 
 test("directory actions delegate to the owner and preserve installed-package and storage eligibility", () => {
-    const events = ts.createSourceFile("events.ts", readFileSync("src/config/bazaar/events.ts", "utf8"), ts.ScriptTarget.ES2021, true);
+    const events = ts.createSourceFile("events.ts", readFileSync("src/config/bazaar/events.ts", "utf8"));
     const handlers = events.statements.find(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(events) === "ACTION_HANDLERS"));
     const actions = ts.transpileModule("export " + handlers.getText(events), {
@@ -139,6 +139,10 @@ for (const mode of ["settings-window", "main-window", "mobile"]) {
         for (const type of ["plugins", "themes", "icons", "templates", "widgets"]) {
             bazaar._genMyHTML(type, {plugins: packages});
             for (const card of content.innerHTML.split('<div data-name="').slice(1)) {
+                assert.equal(card.includes("config-bazaar__drag"), type === "plugins");
+                if (type === "plugins") {
+                    assert.ok(card.indexOf("config-bazaar__drag") < card.indexOf("b3-card__img"));
+                }
                 const commonActions = ["rate-package", "funding", "open", "open-storage", "install-t"];
                 const actions = Array.from(card.matchAll(/data-type="([^"]+)"/g), match => match[1]);
                 assert.deepEqual(actions.filter(action => commonActions.includes(action)), commonActions);

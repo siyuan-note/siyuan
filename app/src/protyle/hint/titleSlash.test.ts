@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {loadModule} from "../../testSupport/loadModule";
 import {TABLE_CELL_SLASH_IDS} from "../util/tableCellRichMenu";
 import {resolveSlashMenuItems} from "./slashMenu";
@@ -25,7 +25,7 @@ const setup = () => {
     const {isTitleSlashContext} = loadModule<typeof import("./titleSlash")>("src/protyle/hint/titleSlash.ts", {
         getSelection, Element: TestElement,
     });
-    const source = createSourceFile("extend.ts", readFileSync("src/protyle/hint/extend.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("extend.ts", readFileSync("src/protyle/hint/extend.ts", "utf8"));
     const declaration = (name: string) => source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === name)).getText(source);
     const candidates = Array.from(declaration("getBuiltinSlashMenuItems").matchAll(/id: "([^"]+)"/g), match => ({

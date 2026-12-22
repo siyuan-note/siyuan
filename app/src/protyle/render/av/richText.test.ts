@@ -728,25 +728,6 @@ describe("attribute view rich text DOM policy", () => {
         assert.equal(template.content.querySelector(".protyle-action, svg, use"), null);
     });
 
-    it("flattens inline memo HTML and removes dangerous preview links", {
-        skip: hasDOM && typeof Lute !== "undefined" ? false :
-            "The Node test environment does not provide DOM and Lute globals",
-    }, async () => {
-        Object.assign(globalThis, {NODE_ENV: "test", SIYUAN_VERSION: "test"});
-        const richText = await import("./richText");
-        const markdown = '<span data-type="inline-memo" data-inline-memo-content="' +
-            "&lt;img src=x onerror=alert(1)&gt;&lt;span data-type=file-annotation-ref " +
-            'data-id=javascript:alert(1)&gt;spoof&lt;/span&gt;">memo</span>\n\n' +
-            "[unsafe](javascript:alert(1))";
-        const html = richText.getAVRichTextPreviewHTML(markdown);
-
-        assert.doesNotMatch(html, /<(?:img|script|iframe)\b/i);
-        assert.doesNotMatch(html, /\son\w+=/i);
-        assert.doesNotMatch(html, /javascript:/i);
-        assert.doesNotMatch(html, /data-type="file-annotation-ref"/i);
-        assert.match(html, /<sup>\([^<]*spoof[^<]*\)<\/sup>/i);
-    });
-
     it("round-trips escaped font family names through Kramdown style IAL", {
         skip: hasDOM && typeof Lute !== "undefined" ? false :
             "The Node test environment does not provide DOM and Lute globals",

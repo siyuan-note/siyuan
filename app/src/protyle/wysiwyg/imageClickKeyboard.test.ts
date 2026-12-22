@@ -3,17 +3,17 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isIfStatement, Node as TSNode, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, Node as TSNode, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {canInput} from "../../mobile/util/mobileAppUtil";
 import {createMobileKeyboardChangeNotifier} from "../../mobile/util/mobileKeyboardChange";
 
-const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"));
 let imageClick: string;
 const findImageClick = (node: TSNode) => {
     if (isIfStatement(node) && node.expression.getText(source) === "!event.shiftKey && !ctrlIsPressed && imgElement") {
         imageClick = node.getText(source);
     }
-    forEachChild(node, findImageClick);
+    node.forEachChild(findImageClick);
 };
 findImageClick(source);
 assert.ok(imageClick);

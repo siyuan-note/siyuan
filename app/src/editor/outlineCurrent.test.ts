@@ -2,9 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const source = createSourceFile("util.ts", readFileSync("src/editor/util.ts", "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("util.ts", readFileSync("src/editor/util.ts", "utf8"));
 const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item =>
         ["outlineRequests", "invalidateOutlineRequest", "syncOutlineCurrent", "updateOutline"].includes(item.name.getText(source))));
@@ -319,9 +319,9 @@ test("closing the last editor clears outline data without accessing a missing ed
     assert.deepEqual(fixture.updates, [""]);
 });
 
-const outlineSource = createSourceFile("Outline.ts", readFileSync("src/layout/dock/Outline.ts", "utf8"), ScriptTarget.ES2021, true);
+const outlineSource = createSourceFile("Outline.ts", readFileSync("src/layout/dock/Outline.ts", "utf8"));
 const outlineClass = outlineSource.statements.find(isClassDeclaration);
-const methods = outlineClass.members.filter(member => ["setCurrent", "invalidateCurrent"].includes(member.name?.getText(outlineSource)));
+const methods = outlineClass.members.filter(member => ["setCurrent", "invalidateCurrent"].includes(getNameOfDeclaration(member)?.getText(outlineSource)));
 const outlineCompiled = transpileModule(`class Harness {
     currentRequestID = 0; blockId = "doc"; highlights = [];
     getNotebookId() { return ""; }

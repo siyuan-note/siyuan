@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {MobileOpenedFileSelection} from "./mobileOpenedFileSelection";
 import type {DocTreeController} from "../../layout/dock/docTree/DocTreeController";
 import type {IMenuSession} from "../../menus/menuToggle";
@@ -53,9 +53,9 @@ test("mobile notebook clicks load the directory before creating and can fold non
 });
 
 const loadMethods = (names: string[], globals: Record<string, unknown>) => {
-    const source = createSourceFile("MobileFiles.ts", readFileSync("src/mobile/dock/MobileFiles.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("MobileFiles.ts", readFileSync("src/mobile/dock/MobileFiles.ts", "utf8"));
     const methods = source.statements.find(isClassDeclaration).members.filter(member =>
-        names.includes(member.name?.getText(source))).map(member => member.getText(source));
+        names.includes(getNameOfDeclaration(member)?.getText(source))).map(member => member.getText(source));
     const exports: {Adapter?: new () => object} = {};
     runInNewContext(transpileModule(`class Adapter {${methods.join("\n")}} exports.Adapter = Adapter;`, {
         compilerOptions: {target: ScriptTarget.ES2022},

@@ -5,9 +5,10 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
+import {renderMessageAction} from "./messageAction";
 
-const cases = async (source: string, styles: string[], themes: string[], notifications: string[]) => {
+const cases = async (source: string, styles: string[], themes: string[], notifications: string[], repoSource: string, repoLang: ILanguages) => {
     const check = require("node:assert/strict");
     let ownsKernel = true;
     let finish: () => void;
@@ -17,7 +18,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     const dependencies = {
         sessionStorage: {setItem: session.set.bind(session), getItem: session.get.bind(session), removeItem: session.delete.bind(session)},
         genUUID: () => "test-message", Constants: {SIYUAN_VERSION: "test"}, progressLoading: () => {},
-        getHostCapabilities: () => ({remoteKernel: !ownsKernel, ownsKernel}),
+        getHostCapabilities: () => ({remoteKernel: !ownsKernel, ownsKernel, importExport: ownsKernel}),
         sanitizeKernelHTML: (value: string) => value,
         fetchPost: (url: string, data: {version: string}, callback: () => void) => {
             check.equal(url, "/api/system/downloadUpdate");
@@ -29,9 +30,25 @@ const cases = async (source: string, styles: string[], themes: string[], notific
             });
         },
     };
-    const api = new Function(...Object.keys(dependencies), source + "return {initMessage, showMessage, rememberSnapshotRollback};")(
-        ...Object.values(dependencies));
-    window.siyuan = {zIndex: 0, languages: {rollbackCompleted: "Rollback completed", close: "Close"}, config: {system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
+    const links: string[] = [];
+    const saved: string[] = [];
+    let exported = 0;
+    const repoDependencies = {
+        ...dependencies,
+        openLink: (_app: unknown, url: string) => links.push(url),
+        fetchSyncPost: async (url: string) => {
+            check.equal(url, "/api/system/exportLog");
+            exported++;
+            return {code: 0, data: {zip: "/export/system-log.zip"}};
+        },
+        withFetchTimeout: (run: () => Promise<unknown>) => run(),
+        saveExportFile: (file: string) => saved.push(file),
+    };
+    const repo = new Function(...Object.keys(repoDependencies), repoSource + "return {renderRepoNotice};")(...Object.values(repoDependencies));
+    const api = new Function(...Object.keys(dependencies), "require", source + "return {initMessage, showMessage, rememberSnapshotRollback};")(
+        ...Object.values(dependencies), (name: string) => {check.equal(name, "./repoNotice"); return repo;});
+    window.siyuan = {zIndex: 0, languages: {...repoLang, rollbackCompleted: "Rollback completed", close: "Close"},
+        ws: {}, config: {lang: "zh-CN", system: {workspaceDir: "/notes"}}} as unknown as typeof window.siyuan;
     const message = document.createElement("div");
     message.id = "message";
     document.body.append(message);
@@ -40,6 +57,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     api.showMessage(startup, -1, "info", "startup");
     api.showMessage(startupError, 0, "error", "startup-error");
     api.showMessage(notifications[0], -1, "info", "startup-actions");
+    api.showMessage("Short status", 0, "error", "repo", "80;490;all;SiYuan");
     check.equal(document.querySelector('#tempMessage [data-message-id="startup"]').innerHTML, startup);
     check.equal(document.querySelector('#tempMessage [data-message-id="startup-error"]').innerHTML, startupError);
     check.equal(document.querySelectorAll("#tempMessage .b3-snackbar__body").length, 1);
@@ -55,6 +73,40 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     const notify = () => api.showMessage(notification, -1, "info", "update-notify");
     const button = () => message.querySelector<HTMLButtonElement>('[data-id="update-notify"] [data-type="download-update"]');
     const tick = () => new Promise(resolve => setTimeout(resolve, 30));
+    const repoContent = message.querySelector<HTMLElement>('[data-id="repo"] .b3-snackbar__content');
+    check.ok(repoContent.textContent.includes(repoLang._kernel[490]));
+    check.ok(repoContent.textContent.includes(repoLang.repoLogAll));
+    check.equal(repoContent.textContent.match(/vtest/g).length, 1);
+    const logButton = repoContent.querySelector<HTMLButtonElement>('[data-action="export-log"]');
+    logButton.click();
+    logButton.click();
+    check.equal(logButton.disabled, true);
+    await tick();
+    check.equal(logButton.disabled, false);
+    check.equal(exported, 1);
+    check.deepEqual(saved, ["/export/system-log.zip"]);
+    check.equal(links.length, 0);
+    notifications.push(repoContent.innerHTML);
+    const feedback = repoContent.querySelector<HTMLButtonElement>('[data-action="feedback"]');
+    feedback.click();
+    window.siyuan.config.lang = "zh-TW";
+    feedback.click();
+    window.siyuan.config.lang = "en";
+    feedback.click();
+    check.deepEqual(links, ["https://ld246.com/article/1649901726096", "https://liuyun.io/article/1686530886208",
+        "https://liuyun.io/article/1686530886208"]);
+    ownsKernel = false;
+    api.showMessage("Backup", 0, "error", "repo", "84;502;local;WebDAV");
+    check.equal(repoContent.isConnected, false);
+    const remote = message.querySelector('[data-id="repo"]');
+    check.ok(remote.textContent.includes(repoLang.repoBackupFailed));
+    check.ok(remote.textContent.includes(repoLang.repoLogRemote));
+    check.equal(remote.querySelector('[data-action="export-log"]'), null);
+    check.ok(remote.querySelector('[data-action="feedback"]'));
+    api.showMessage("Fallback", 0, "error", "repo", "80;490;all;untrusted");
+    check.equal(remote.querySelector("[data-action]"), null);
+    check.equal(remote.textContent, "Fallback vtest");
+    ownsKernel = true;
     notify();
     button().click();
     check.equal(button().disabled, true);
@@ -155,7 +207,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     check.equal(message.querySelector('[data-id="plain"] .b3-snackbar__actions'), null);
 
     notifications.forEach((html, index) => api.showMessage(html, -1, "info", `fixture-${index}`));
-    const compactIndex = notifications.findIndex(html => html.includes("b3-snackbar__action") && !html.includes("b3-snackbar__actions"));
+    const compactIndex = notifications.findIndex(html => html.includes(repoLang.resetEditorFontSize));
     await tick();
     const actionHTML = notifications.map((_, index) =>
         message.querySelector(`[data-id="fixture-${index}"]`).outerHTML).join("");
@@ -203,6 +255,11 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                 for (const fontSize of [14, 24]) {
                     doc.body.style.setProperty("--b3-font-size", fontSize + "px");
                     const content = doc.querySelector<HTMLElement>(".b3-snackbar__content");
+                    if (themeCSS === themes[0]) {
+                        const notification = frame.contentWindow.getComputedStyle(content);
+                        check.equal(notification.backgroundColor, "rgb(255, 255, 255)");
+                        check.equal(notification.color, "rgb(34, 34, 34)");
+                    }
                     const restored = content.querySelector("pre");
                     const computed = frame.contentWindow.getComputedStyle(restored);
                     check.equal(computed.whiteSpace, "pre-wrap");
@@ -219,6 +276,12 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                     check.ok(content.getBoundingClientRect().left >= 0);
                     check.ok(content.getBoundingClientRect().right <= width);
                     const startupContent = doc.querySelector<HTMLElement>('#tempMessage [data-message-id="startup"]');
+                    const startupComputed = frame.contentWindow.getComputedStyle(startupContent);
+                    const readyComputed = frame.contentWindow.getComputedStyle(
+                        doc.querySelector('[data-id="fixture-0"] .b3-snackbar__content'));
+                    check.equal(startupComputed.backgroundColor, readyComputed.backgroundColor);
+                    check.equal(startupComputed.color, readyComputed.color);
+                    check.equal(startupComputed.padding, readyComputed.padding);
                     const startupStyle = doc.createElement("style");
                     doc.head.append(startupStyle);
                     for (const float of ["right", "left", "none"]) {
@@ -243,21 +306,38 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                         check.ok(notificationContent.getBoundingClientRect().right <= width,
                             `notification stays in the viewport: ${notification.dataset.id}`);
                         if (body) {
-                            buttons.forEach(button => check.ok(button.getBoundingClientRect().top >=
-                                body.getBoundingClientRect().bottom + 7, "actions start below the body"));
+                            const bounds = body.getBoundingClientRect();
+                            let previous = bounds;
+                            for (const button of buttons) {
+                                const action = button.getBoundingClientRect();
+                                if (previous === bounds || action.top >= previous.bottom) {
+                                    check.ok(action.top >= previous.bottom + 7, "action rows retain vertical spacing");
+                                    check.ok(Math.abs(action.left - bounds.left) < 1, "each action row aligns with the body");
+                                } else {
+                                    check.ok(action.left >= previous.right + 7, "adjacent actions retain horizontal spacing");
+                                }
+                                previous = action;
+                            }
                         }
-                        const last = buttons.at(-1);
-                        if (last && body) check.ok(Math.abs(last.getBoundingClientRect().right - body.getBoundingClientRect().right) < 1,
-                            "the final action is aligned to the right edge");
-                        const compactButton = notificationContent.querySelector<HTMLElement>(":scope > .b3-snackbar__action");
-                        if (compactButton && notification.dataset.id === `fixture-${compactIndex}` && width === 1024 && fontSize === 14) {
-                            const text = doc.createRange();
-                            text.selectNode(notificationContent.firstChild);
-                            const bounds = text.getBoundingClientRect();
-                            const buttonBounds = compactButton.getBoundingClientRect();
-                            check.ok(buttonBounds.top < bounds.bottom && buttonBounds.bottom > bounds.top,
-                                "the font size reset stays beside its text when space permits");
-                            check.ok(buttonBounds.left >= bounds.right + 7, "compact actions retain their spacing");
+                        const compactText = parent?.querySelector<HTMLElement>(":scope > span");
+                        if (compactText) {
+                            const bounds = compactText.getBoundingClientRect();
+                            const action = buttons[0].getBoundingClientRect();
+                            if (notification.dataset.id === `fixture-${compactIndex}` && width === 1024 && fontSize === 14) {
+                                check.ok(action.top < bounds.bottom, "the font size reset stays beside its text when space permits");
+                            }
+                            if (action.top >= bounds.bottom) {
+                                check.ok(action.top >= bounds.bottom + 7, "wrapped actions retain vertical spacing");
+                                check.ok(Math.abs(action.left - bounds.left) < 1, "wrapped actions align with their text");
+                            } else {
+                                check.ok(action.left >= bounds.right + 7, "compact actions retain horizontal spacing");
+                            }
+                        }
+                        for (const button of notificationContent.querySelectorAll<HTMLElement>(".b3-button--white, .b3-button--snackbar-emphasis")) {
+                            const computed = frame.contentWindow.getComputedStyle(button);
+                            check.equal(computed.color, frame.contentWindow.getComputedStyle(notificationContent).color);
+                            check.notEqual(computed.backgroundColor, "rgb(250, 251, 252)");
+                            check.notEqual(computed.backgroundColor, "rgba(0, 0, 0, 0)");
                         }
                         const callerButton = notificationContent.querySelector<HTMLElement>(":scope > .caller-notice-action");
                         if (callerButton) {
@@ -324,6 +404,9 @@ test("notifications preserve inline reading order, custom layouts, actions, retr
     }).css);
     const themes = ["daylight", "midnight"].map(name => readFileSync(`appearance/themes/${name}/theme.css`, "utf8"));
     const lang = JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"));
+    const repoSource = transpileModule(["util/escape", "util/feedback", "util/exportSystemLog", "dialog/repoNotice"]
+        .map(file => readFileSync(`src/${file}.ts`, "utf8").replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""))
+        .join("\n") + "\nconst escape = escapeHtmlTextAndAttr;", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const button = (label: string) => `<button type="button" class="b3-button b3-button--white">${label}</button>`;
     const updateTemplate = readFileSync("../kernel/model/updater.go", "utf8")
         .match(/message = fmt.Sprintf\(`([^`]+b3-snackbar__actions[^`]+)`/)[1];
@@ -335,8 +418,8 @@ test("notifications preserve inline reading order, custom layouts, actions, retr
     }).outputText;
     const renderFontSizeMessage = (languages: Record<string, unknown>) => {
         let result = "";
-        new Function("window", "document", "showMessage", "MESSAGE_ID", fontSizeSource + "showEditorFontSizeMessage(24);")(
-            {siyuan: {languages}}, {querySelector: (): null => null}, (html: string) => {result = html;}, "editorFontSize");
+        new Function("window", "document", "showMessage", "MESSAGE_ID", "renderMessageAction", fontSizeSource + "showEditorFontSizeMessage(24);")(
+            {siyuan: {languages}}, {querySelector: (): null => null}, (html: string) => {result = html;}, "editorFontSize", renderMessageAction);
         return result;
     };
     let exportMessage = "";
@@ -353,10 +436,9 @@ test("notifications preserve inline reading order, custom layouts, actions, retr
         exportMessage,
         ...[[lang.recording, lang.endRecord], [lang.uploadError, lang.retry],
             [lang.selectAllTip, lang.doNotRemindAgain], [lang.selectAllIncompleteTip, lang.loadAllAndSelectAll]]
-            .map(([text, action]) => `<div class="fn__flex fn__flex-wrap"><span class="fn__flex-center">${text}</span>` +
-                `<span class="fn__space"></span>${button(action)}</div>`),
+            .map(([text, action]) => renderMessageAction(text, action)),
         renderFontSizeMessage(lang),
-        `<span role="status">${lang.loading} 64/256</span><span class="fn__space"></span>${button(lang.cancel)}`,
+        renderMessageAction(lang.loading + " 64/256", lang.cancel),
         '<div class="b3-snackbar__actions"><div class="b3-snackbar__body">Explicit actions</div>' +
             '<button class="b3-button b3-button--wrap b3-snackbar__action">A long translated action label that must wrap inside narrow notifications</button>' +
             '<button class="caller-layout-action b3-button b3-snackbar__action">Another action</button></div>',
@@ -380,7 +462,8 @@ app.whenReady().then(async () => {
         await win.loadURL("about:blank");
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(
         "const __name = value => value; (" + cases.toString() + ")(" + JSON.stringify(source) + ", " + JSON.stringify(styles) +
-        ", " + JSON.stringify(themes) + ", " + JSON.stringify(notifications) + ")")}));
+        ", " + JSON.stringify(themes) + ", " + JSON.stringify(notifications) + ", " + JSON.stringify(repoSource) +
+        ", " + JSON.stringify(lang) + ")")}));
         app.exit(0);
     } catch (error) { console.error(error); app.exit(1); }
 });`);

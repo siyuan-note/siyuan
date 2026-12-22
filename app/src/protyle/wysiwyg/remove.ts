@@ -334,7 +334,7 @@ const addExactRefCheckElement = (elementsByID: Map<string, HTMLElement>, exactID
 
 const addExactRefCheckElementChain = (elementsByID: Map<string, HTMLElement>, exactIDs: Set<string>,
                                       element: HTMLElement) => {
-    const topElement = getTopAloneElement(element) as HTMLElement;
+    const topElement = getTopAloneElement(element, true) as HTMLElement;
     getBlockRefCheckElementChain(element, topElement).forEach(item => {
         addExactRefCheckElement(elementsByID, exactIDs, item);
     });
@@ -1017,7 +1017,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
                                   undoFocusContext?: Record<string, string>) => {
     const selectElements = Array.from(protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select"));
     if (selectElements?.length > 0) {
-        const selectedTopElement = selectElements.length === 1 ? getTopAloneElement(selectElements[0]) : undefined;
+        const selectedTopElement = selectElements.length === 1 ? getTopAloneElement(selectElements[0], true) : undefined;
         const focusedOrderedListItem = selectedTopElement?.parentElement === protyle.wysiwyg.element &&
             selectedTopElement.getAttribute("data-type") === "NodeListItem" &&
             selectedTopElement.getAttribute("data-subtype") === "o" ? selectedTopElement as HTMLElement : undefined;
@@ -1028,7 +1028,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
                 return false;
             }
             const embedContext = getEmbedChildOperationContext(embedSelectElements[0]);
-            const topElement = getTopAloneElement(embedSelectElements[0]);
+            const topElement = getTopAloneElement(embedSelectElements[0], true);
             if (!embedContext || !canDeleteEmbedElement(topElement, type, embedContext)) {
                 return false;
             }
@@ -1039,7 +1039,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             const exactIDs: string[] = [];
             const selectedSuperBlocks = new Map<Element, number>();
             for (const item of selectElements) {
-                const topElement = getTopAloneElement(item);
+                const topElement = getTopAloneElement(item, true);
                 const id = topElement.getAttribute("data-node-id");
                 if (id) {
                     checkIDs.push(id);
@@ -1095,7 +1095,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             }
         }
         const editorElement = protyle.wysiwyg.element;
-        const candidateElements = Array.from(new Set(selectElements.map(item => getTopAloneElement(item))));
+        const candidateElements = Array.from(new Set(selectElements.map(item => getTopAloneElement(item, true))));
         const focusedID = protyle.block.id;
         const focusedElement = protyle.block.showAll && focusedID !== protyle.block.rootID && !protyle.lite &&
             !protyle.options.backlinkData && !focusedOrderOperations && candidateElements.find(item =>
@@ -1119,8 +1119,13 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
         const deletes: IOperation[] = [];
         const inserts: IOperation[] = [];
         const tabsRemoval = captureTabsRemoval(candidateElements);
-        const selectionCandidate = getDeleteSelectionCandidate(candidateElements, type,
-            getPreviousBlock, getNextBlock);
+        // 仅删除提示块的全部正文时，标题仍是可编辑的落点。
+        const parent = candidateElements[0].parentElement;
+        const removesBody = parent.classList.contains("callout-content") && parent.childElementCount === candidateElements.length &&
+            candidateElements.every(item => item.parentElement === parent);
+        const selectionCandidate = removesBody ? {
+            element: parent.parentElement, side: "before",
+        } : getDeleteSelectionCandidate(candidateElements, type, getPreviousBlock, getNextBlock);
         let sideElement = selectionCandidate?.element;
         let sideIsNext = selectionCandidate?.side === "after";
         if (!sideElement && !protyle.options.backlinkData) {
@@ -1137,7 +1142,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             }
         } = {};
         for (let i = 0; i < selectElements.length; i++) {
-            const topElement = getTopAloneElement(selectElements[i]);
+            const topElement = getTopAloneElement(selectElements[i], true);
             const topParentElement = topElement.parentElement;
             if (topParentElement?.getAttribute("data-type") === "NodeSuperBlock") {
                 if (!superBlockParents.has(topParentElement)) {
@@ -1445,12 +1450,13 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
     let isCallout = blockElement.parentElement.classList.contains("callout-content");
     const nextCalloutBlock = isCallout && getNextBlockSibling(blockElement);
     if (type === "Backspace" && blockType === "NodeParagraph" && isCallout &&
-        !getPreviousBlockSibling(blockElement) && nextCalloutBlock &&
+        !getPreviousBlockSibling(blockElement) &&
         !hasMeaningfulContent(getContenteditableElement(blockElement))) {
-        // 删除提示块首个空段落时保留容器和后续内容，光标停留在提示块内。
+        // 删除唯一空段落时保留提示块，光标回到标题末尾。
+        const content = blockElement.parentElement;
         const id = blockElement.getAttribute("data-node-id");
         if (!await confirmRefRemoval(protyle, [id], [blockElement]) ||
-            nextCalloutBlock.parentElement !== blockElement.parentElement) {
+            blockElement.parentElement !== content || getNextBlockSibling(blockElement) !== nextCalloutBlock) {
             return;
         }
         range.insertNode(document.createElement("wbr"));
@@ -1465,7 +1471,11 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             context: {setRange: "true"},
         }]);
         blockElement.remove();
-        focusBlock(nextCalloutBlock);
+        if (nextCalloutBlock) {
+            focusBlock(nextCalloutBlock);
+        } else {
+            focusBlock(content.parentElement, undefined, false);
+        }
         return;
     }
     if (type === "Delete") {
@@ -1624,7 +1634,7 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
             getContenteditableElement(blockElement)?.textContent === "") {
             focusBlock(protyle.wysiwyg.element.firstElementChild.nextElementSibling);
             // 列表项中包含超级块时需要到顶层
-            const topElement = getTopAloneElement(blockElement);
+            const topElement = getTopAloneElement(blockElement, true);
             if (!await confirmRefRemoval(protyle, [topElement.getAttribute("data-node-id")], [topElement])) {
                 return;
             }
@@ -1886,6 +1896,34 @@ export const removeBlock = async (protyle: IProtyle, blockElement: Element, rang
         transaction(protyle, doOperations, undoOperations);
     }
     focusByWbr(protyle.wysiwyg.element, range);
+};
+
+export const removeEmptyCallout = (protyle: IProtyle, title: HTMLElement, range: Range) => {
+    if (protyle.disabled || !range.collapsed || !title.contains(range.startContainer) ||
+        title.textContent.replaceAll(Constants.ZWSP, "") !== "" || title.querySelector(":not(br, wbr)")) {
+        return false;
+    }
+    const block = hasClosestBlock(title);
+    const editor = protyle.wysiwyg.element;
+    // 页签共用标题样式。提示块含有正文块时不转换，包括折叠的正文和空段落。
+    if (!block || block.dataset.type !== "NodeCallout" ||
+        block.querySelector(":scope > .callout-content")?.childElementCount !== 0 ||
+        !editor.contains(block) || getBlockSelectionModeElement(editor) || editor.querySelector(`.${BLOCK_SELECTION_CLASS}`)) {
+        return false;
+    }
+    range.insertNode(document.createElement("wbr"));
+    const oldHTML = block.outerHTML;
+    const paragraph = genEmptyElement(false, true, block.dataset.nodeId);
+    block.classList.replace("callout", "p");
+    block.dataset.type = "NodeParagraph";
+    block.removeAttribute("data-subtype");
+    block.removeAttribute("fold");
+    block.replaceChildren(paragraph.firstElementChild, block.querySelector(":scope > .protyle-attr") || paragraph.lastElementChild);
+    // 转换沿用原块 ID，软键盘直接提交文字时需要用带光标的空段落撤销这次输入。
+    protyle.wysiwyg.lastHTMLs[block.dataset.nodeId] = block.outerHTML;
+    updateTransaction(protyle, block, oldHTML);
+    focusByWbr(block, range);
+    return true;
 };
 
 export const removeBlockPreservingSelectionMode = async (protyle: IProtyle, blockElement: Element, range: Range,

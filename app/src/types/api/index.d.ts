@@ -368,9 +368,9 @@ export type AVAttributeViewRenderTarget = { "ancestorIDs"?: Array<string>; "grou
 
 export type AVAttributeViewSearchTarget = { "avID": string; "boundBlockID": string; "databaseBlockID": string; "groupID"?: string; "isDetached": boolean; "itemID": string; "keywords": Array<string> | null; "matchedKeyID": string; "matchedValueID": string; "notebookID": string; "title": string; "valueID": string; "viewID"?: string; };
 
-export type AVAutomationAction = { "avID"?: string; "fields": Record<string, AVAutomationValue | null> | null; "filters"?: Array<AVViewFilter | null>; "relationKeyID"?: string; "target": "current" | "related" | "filtered"; "type": "add" | "edit" | "collect"; };
+export type AVAutomationAction = { "avID"?: string; "fields": Record<string, AVAutomationValue | null> | null; "filters"?: Array<AVViewFilter | null>; "primaryKeyIcon"?: string; "relationKeyID"?: string; "target": "current" | "related" | "filtered"; "type": "add" | "edit" | "collect"; "updateBoundIcon"?: boolean; };
 
-export type AVAutomationActionInput = { "avID"?: string; "fields": Record<string, AVAutomationValueInput | null>; "filters"?: Array<AVViewFilterInput | null>; "relationKeyID"?: string; "target": "current" | "related" | "filtered"; "type": "add" | "edit" | "collect"; };
+export type AVAutomationActionInput = { "avID"?: string; "fields": Record<string, AVAutomationValueInput | null>; "filters"?: Array<AVViewFilterInput | null>; "primaryKeyIcon"?: string | null; "relationKeyID"?: string; "target": "current" | "related" | "filtered"; "type": "add" | "edit" | "collect"; "updateBoundIcon"?: boolean; };
 
 export type AVAutomationBlockAttribute = { "name": string; "nameOperator"?: "" | "equals" | "contains" | "regex"; "operator": "equals" | "contains" | "exists" | "notExists"; "value"?: string; };
 
@@ -2578,11 +2578,11 @@ export type SetEntryVisibilityRequestInput = { "active"?: string | null; "profil
 
 export type SetExportRequestInput = { "addTitle"?: boolean | null; "blockEmbedMode"?: number | null; "blockRefMode"?: number | null; "blockRefTextLeft"?: string | null; "blockRefTextRight"?: string | null; "fileAnnotationRefMode"?: number | null; "headingNumber"?: boolean | null; "imageWatermarkDesc"?: string | null; "imageWatermarkStr"?: string | null; "includeRelatedDocs"?: boolean | null; "includeSubDocs"?: boolean | null; "inlineMemo"?: boolean | null; "markdownYFM"?: boolean | null; "pandocBin"?: string | null; "pandocParams"?: string | null; "paragraphBeginningSpace"?: boolean | null; "pdfFooter"?: string | null; "pdfWatermarkDesc"?: string | null; "pdfWatermarkStr"?: string | null; "removeAssetsID"?: boolean | null; "tagCloseMarker"?: string | null; "tagOpenMarker"?: string | null; };
 
-export type SetFiletreeRequestInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
+export type SetFiletreeRequestInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "fixedPinnedDocs"?: boolean | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "mobileFixedPinnedDocs"?: boolean | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
 
 export type SetFlashcardEditLaterRequestInput = { "cardID": string; "changedAt": number; "enabled": boolean; "expectedRevisionID"?: string; "note"?: string; "operationID": string; };
 
-export type SetFlashcardRequestInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "documentNormalOrder"?: string | null; "documentReinforcementOrder"?: string | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
+export type SetFlashcardRequestInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "documentNormalOrder"?: string | null; "documentReinforcementOrder"?: string | null; "documentReviewMode"?: string | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
 
 export type SetGlobalAttributeCatalogRequestInput = { "blockID"?: string; "box"?: string; "catalog": GlobalAttributeCatalogInput; };
 
@@ -2750,13 +2750,13 @@ export type SettingExport = { "addTitle": boolean; "blockEmbedMode": number; "bl
 
 export type SettingExportInput = { "addTitle"?: boolean | null; "blockEmbedMode"?: number | null; "blockRefMode"?: number | null; "blockRefTextLeft"?: string | null; "blockRefTextRight"?: string | null; "fileAnnotationRefMode"?: number | null; "headingNumber"?: boolean | null; "imageWatermarkDesc"?: string | null; "imageWatermarkStr"?: string | null; "includeRelatedDocs"?: boolean | null; "includeSubDocs"?: boolean | null; "inlineMemo"?: boolean | null; "markdownYFM"?: boolean | null; "pandocBin"?: string | null; "pandocParams"?: string | null; "paragraphBeginningSpace"?: boolean | null; "pdfFooter"?: string | null; "pdfWatermarkDesc"?: string | null; "pdfWatermarkStr"?: string | null; "removeAssetsID"?: boolean | null; "tagCloseMarker"?: string | null; "tagOpenMarker"?: string | null; };
 
-export type SettingFileTree = { "allowCreateDeeper": boolean; "alwaysSelectOpenedFile": boolean; "boxDocEnabled": boolean | null; "closeTabOnDoubleClick": boolean; "closeTabsOnStart": boolean; "closeWindowOnLastTabClosed": boolean | null; "createDocAtTop": boolean | null; "docCreateSaveBox": string; "docCreateSavePath": string; "docCreateTemplatePath": string; "docIconClickMode": number; "docTreeBatchSize": number | null; "largeFileWarningSize": number; "maxListCount": number; "maxOpenTabCount": number; "noSplitScreenWhenOpenTab": boolean; "openFilesUseCurrentTab": boolean; "parentDocTitleClickMode": number; "recentDocsMaxListCount": number; "recentDocsSort": string; "refCreateSaveBox": string; "refCreateSavePath": string; "removeDocWithoutConfirm": boolean; "restoreDocPosition": boolean | null; "shorthandSaveBox": string; "shorthandSavePath": string; "showLockedNotebooks": boolean | null; "sort": number; "tabStartupMode": number | null; "useSVGDefaultIcon": boolean | null; "useSingleLineSave": boolean; };
+export type SettingFileTree = { "allowCreateDeeper": boolean; "alwaysSelectOpenedFile": boolean; "boxDocEnabled": boolean | null; "closeTabOnDoubleClick": boolean; "closeTabsOnStart": boolean; "closeWindowOnLastTabClosed": boolean | null; "createDocAtTop": boolean | null; "docCreateSaveBox": string; "docCreateSavePath": string; "docCreateTemplatePath": string; "docIconClickMode": number; "docTreeBatchSize": number | null; "fixedPinnedDocs": boolean | null; "largeFileWarningSize": number; "maxListCount": number; "maxOpenTabCount": number; "mobileFixedPinnedDocs": boolean | null; "noSplitScreenWhenOpenTab": boolean; "openFilesUseCurrentTab": boolean; "parentDocTitleClickMode": number; "recentDocsMaxListCount": number; "recentDocsSort": string; "refCreateSaveBox": string; "refCreateSavePath": string; "removeDocWithoutConfirm": boolean; "restoreDocPosition": boolean | null; "shorthandSaveBox": string; "shorthandSavePath": string; "showLockedNotebooks": boolean | null; "sort": number; "tabStartupMode": number | null; "useSVGDefaultIcon": boolean | null; "useSingleLineSave": boolean; };
 
-export type SettingFileTreeInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
+export type SettingFileTreeInput = { "allowCreateDeeper"?: boolean | null; "alwaysSelectOpenedFile"?: boolean | null; "boxDocEnabled"?: boolean | null; "closeTabOnDoubleClick"?: boolean | null; "closeTabsOnStart"?: boolean | null; "closeWindowOnLastTabClosed"?: boolean | null; "createDocAtTop"?: boolean | null; "docCreateSaveBox"?: string | null; "docCreateSavePath"?: string | null; "docCreateTemplatePath"?: string | null; "docIconClickMode"?: number | null; "docTreeBatchSize"?: number | null; "fixedPinnedDocs"?: boolean | null; "largeFileWarningSize"?: number | null; "maxListCount"?: number | null; "maxOpenTabCount"?: number | null; "mobileFixedPinnedDocs"?: boolean | null; "noSplitScreenWhenOpenTab"?: boolean | null; "openFilesUseCurrentTab"?: boolean | null; "parentDocTitleClickMode"?: number | null; "recentDocsMaxListCount"?: number | null; "recentDocsSort"?: string | null; "refCreateSaveBox"?: string | null; "refCreateSavePath"?: string | null; "removeDocWithoutConfirm"?: boolean | null; "restoreDocPosition"?: boolean | null; "shorthandSaveBox"?: string | null; "shorthandSavePath"?: string | null; "showLockedNotebooks"?: boolean | null; "sort"?: number | null; "tabStartupMode"?: number | null; "useSVGDefaultIcon"?: boolean | null; "useSingleLineSave"?: boolean | null; };
 
-export type SettingFlashcard = { "ankiConnectEnabled": boolean; "ankiConnectLocalWithoutKey": boolean; "ankiConnectNotebook": string; "blockquote": boolean; "callout": boolean; "deck": boolean; "documentNormalOrder": string; "documentReinforcementOrder": string; "heading": boolean; "list": boolean; "mark": boolean; "maximumInterval": number; "newCardLimit": number; "openMode": number; "preferredReviewSetID": string; "requestRetention": number; "reviewCardLimit": number; "reviewMode": number; "showOtherImageMasks": boolean; "superBlock": boolean; "weights": string; };
+export type SettingFlashcard = { "ankiConnectEnabled": boolean; "ankiConnectLocalWithoutKey": boolean; "ankiConnectNotebook": string; "blockquote": boolean; "callout": boolean; "deck": boolean; "documentNormalOrder": string; "documentReinforcementOrder": string; "documentReviewMode": string; "heading": boolean; "list": boolean; "mark": boolean; "maximumInterval": number; "newCardLimit": number; "openMode": number; "preferredReviewSetID": string; "requestRetention": number; "reviewCardLimit": number; "reviewMode": number; "showOtherImageMasks": boolean; "superBlock": boolean; "weights": string; };
 
-export type SettingFlashcardInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "documentNormalOrder"?: string | null; "documentReinforcementOrder"?: string | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
+export type SettingFlashcardInput = { "ankiConnectEnabled"?: boolean | null; "ankiConnectLocalWithoutKey"?: boolean | null; "ankiConnectNotebook"?: string | null; "blockquote"?: boolean | null; "callout"?: boolean | null; "deck"?: boolean | null; "documentNormalOrder"?: string | null; "documentReinforcementOrder"?: string | null; "documentReviewMode"?: string | null; "heading"?: boolean | null; "list"?: boolean | null; "mark"?: boolean | null; "maximumInterval"?: number | null; "newCardLimit"?: number | null; "openMode"?: number | null; "preferredReviewSetID"?: string | null; "requestRetention"?: number | null; "reviewCardLimit"?: number | null; "reviewMode"?: number | null; "showOtherImageMasks"?: boolean | null; "superBlock"?: boolean | null; "weights"?: string | null; };
 
 export type SettingGetSectionRequestInput = { "namespace": string; };
 
@@ -3030,6 +3030,10 @@ export type SystemLoginAuthRequestInput = { "authCode": string; "captcha"?: stri
 
 export type SystemMessageData = { "msg": string; };
 
+export type SystemMobileWorkspaceSelection = { "enabled": boolean; };
+
+export type SystemMobileWorkspaceSelectionInput = { "enabled": boolean; };
+
 export type SystemNetworkProxy = { "host": string; "port": string; "scheme": string; };
 
 export type SystemNotebookCrypto = { "autoLockMinutes": number; "backupID"?: string; "checksum"?: string; "createdAt"?: number; "enabled": boolean; "historyKEKs"?: Array<string | null>; "kdfParams": SystemArgon2Params; "kekMAC"?: string; "kekVerifier": string | null; "masterSalt": string | null; "spec": number; "verifierNonce": string | null; };
@@ -3222,9 +3226,11 @@ export type TransactionUndoStateRequestInput = { "rootID": string; };
 
 export type TransferBlockRefRequestInput = { "fromID": string; "refIDs"?: Array<string> | null; "reloadUI"?: boolean | null; "toID": string; };
 
-export type TreeStatData = { "containsEmbed"?: boolean; "embedStat"?: EmbedStat | null; "reqId": JSONValue; "stat": BlockStat | null; "statWithEmbed"?: BlockStat | null; };
+export type TreeStatData = { "containsEmbed"?: boolean; "embedStat"?: EmbedStat | null; "locations"?: Array<TreeStatLocation>; "reqId": JSONValue; "stat": BlockStat | null; "statWithEmbed"?: BlockStat | null; };
 
-export type TreeStatRequestInput = { "id": string; "ids"?: Array<string> | null; "includeEmbed"?: boolean | null; "notebook"?: string | null; "reqId"?: JSONValue | null; };
+export type TreeStatLocation = { "blockID": string; "kind": string; "text": string; };
+
+export type TreeStatRequestInput = { "id": string; "ids"?: Array<string> | null; "includeEmbed"?: boolean | null; "includeLocations"?: boolean | null; "notebook"?: string | null; "reqId"?: JSONValue | null; };
 
 export type TrimmedIDRequestInput = { "id": string; };
 
@@ -5873,7 +5879,9 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin"];
     };
     /**
-     * 发布只读会话只统计文档正文，响应省略 statWithEmbed 和 embedStat。
+     * includeLocations 默认为 false。启用后按文档顺序列出正文和数据库的引用 (ref) 和图片 (image)，重复项保留。
+     * blockID 指向来源块或数据库块，text 为显示文本。无条目时省略 locations，嵌入查询结果不计入明细。
+     * 发布只读会话只统计文档正文，响应省略 locations、statWithEmbed 和 embedStat。
      */
     "/api/block/getTreeStat": {
         request: TreeStatRequestInput;
@@ -8115,6 +8123,16 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 手动锁定当前工作空间所有已解锁的加密笔记本，含未挂载的笔记本。请求体为 {}，不受闲置和跟随系统锁屏设置影响。
+     */
+    "/api/notebook/lockAllEncryptedNotebooks": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
     "/api/notebook/lockEncryptedNotebooksOnSystemLock": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -9238,6 +9256,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 使用与启动、导入相同的路径和数值规范化规则。
+     * fixedPinnedDocs 和 mobileFixedPinnedDocs 分别控制桌面端和移动端置顶区域独立滚动，默认 true，省略保留现值，null 恢复默认。
      * maxListCount 小于 1 回退 512，largeFileWarningSize 小于 2 回退 8，两者大于 10240 时截断至 10240。
      */
     "/api/setting/setFiletree": {
@@ -9252,6 +9271,7 @@ export interface APIPOSTRoutes {
      * showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
      * reviewMode 仅接受 0、1、2，越界值回退 0。
      * SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
+     * documentReviewMode 记忆文档树自定义复习上次确认的模式 normal（默认）或 reinforcement，省略保留原值，null 或未知值恢复 normal。
      * 文档树自定义复习分别使用 documentNormalOrder 和 documentReinforcementOrder 记忆间隔复习和强化练习的排序。
      * 可选 default、due、difficulty、lapses 或 random，省略保留原值，null 或未知值恢复 default。
      */
@@ -10068,6 +10088,16 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated"];
     };
+    /**
+     * 读取移动端启动时是否选择工作空间。仅限移动端管理员，未设置时为关闭。
+     */
+    "/api/system/getMobileWorkspaceSelection": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": SystemMobileWorkspaceSelection; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
     "/api/system/getMobileWorkspaces": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": Array<string> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -10326,6 +10356,16 @@ export interface APIPOSTRoutes {
     "/api/system/setFollowSystemLockScreen": {
         request: LockScreenRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 设置移动端冷启动时是否选择工作空间。仅限可写移动端管理员，对本机所有工作空间生效，不同步。应用内主动切换会跳过一次选择。
+     */
+    "/api/system/setMobileWorkspaceSelection": {
+        request: SystemMobileWorkspaceSelectionInput;
+        response: { "code": 0; "data": SystemMobileWorkspaceSelection; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];

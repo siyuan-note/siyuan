@@ -32,7 +32,7 @@ func TestServeCustomEmojiUsesInertImageContent(t *testing.T) {
 		t.Fatal(err)
 	}
 	fixtures := map[string]string{
-		"sample.SVG": `<svg xmlns="http://www.w3.org/2000/svg"><title>Sample</title><script type="application/json">{}</script></svg>`,
+		"sample.SVG": `<svg xmlns="http://www.w3.org/2000/svg"><title>Sample</title><path><animateTransform attributeName="transform" type="rotate" values="0;360"/></path><script type="application/json">{}</script></svg>`,
 		"notes.html": "<p>Notes</p>",
 	}
 	for name, contents := range fixtures {
@@ -53,7 +53,7 @@ func TestServeCustomEmojiUsesInertImageContent(t *testing.T) {
 			t.Fatalf("%s SVG response: %d, %v", method, recorder.Code, recorder.Header())
 		}
 		if method == http.MethodGet && (!strings.Contains(recorder.Body.String(), "<title>Sample</title>") ||
-			strings.Contains(recorder.Body.String(), "<script")) {
+			!strings.Contains(recorder.Body.String(), "<animateTransform ") || strings.Contains(recorder.Body.String(), "<script")) {
 			t.Fatalf("unexpected SVG response: %s", recorder.Body.String())
 		}
 	}

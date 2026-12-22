@@ -98,6 +98,10 @@ for (const guide of guides) {
             section.push(node);
         }
         const language = readJSON(`appearance/langs/${guide.language}.json`);
+        const customOrder = section.find(node => node.Children?.some(child =>
+            child.TextMarkType === "kbd" && child.TextMarkTextContent === language.customSort));
+        assert.deepEqual(customOrder.Children.filter(child => child.TextMarkType === "kbd")
+            .map(child => child.TextMarkTextContent), [language.downloaded, language.plugin, language.customSort]);
         const paragraphs = keys.map(key => {
             const matches = section.filter(node => node.Type === "NodeParagraph" &&
                 node.Children?.some(child => child.Type === "NodeTextMark" &&

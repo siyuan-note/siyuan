@@ -305,7 +305,8 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             element.addEventListener("paste", event => {
                 if (composing.has(input) || !available(input)) { return; }
                 // 完整时间戳也显式修改了时间，沿用时间框的输入转发逻辑通知宿主。
-                pasteDateTime(event, {...getConstraints(input), dateFormat: options.dateFormat}, time, value => setInlineDateValue(input, value));
+                pasteDateTime(event, {...getConstraints(input), dateFormat: options.dateFormat}, time,
+                    value => setInlineDateValue(input, value), event.target === time ? normalizeDate(getDateInputDraft(input)) : undefined);
             });
             element.addEventListener("input", onInput, true);
             element.addEventListener("change", onChange, true);
@@ -425,6 +426,12 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         input.autocomplete = "off";
         input.spellcheck = false;
         Object.defineProperty(input, "showPicker", {configurable: true, writable: true, value: open});
+        const pasteTime = (event: ClipboardEvent) => {
+            if (getInlineDateType(input) === "time" && !composing.has(input) && available(input)) {
+                pasteDateTime(event, getConstraints(input), input, value => setInlineDateValue(input, value));
+            }
+        };
+        input.addEventListener("paste", pasteTime);
         input.addEventListener("focus", focus);
         input.addEventListener("keydown", key, true);
         input.addEventListener("input", change, true);
@@ -435,6 +442,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             bindDateSegments(input, false, () => splitInputs.get(input)?.time, layout);
         releases.push(() => {
             releaseSegments();
+            input.removeEventListener("paste", pasteTime);
             input.removeEventListener("focus", focus);
             input.removeEventListener("keydown", key, true);
             input.removeEventListener("input", change, true);

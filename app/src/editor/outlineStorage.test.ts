@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 for (const path of ["src/layout/dock/Outline.ts", "src/mobile/dock/MobileOutline.ts"]) {
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const method = source.statements.find(isClassDeclaration).members.find(member =>
-        member.name?.getText(source) === "saveExpendIds");
+        getNameOfDeclaration(member)?.getText(source) === "saveExpendIds");
     const compiled = transpileModule(`class Harness {
         blockId = ""; isPreview = false; type = "pin";
         ${method.getText(source)}

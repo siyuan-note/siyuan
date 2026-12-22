@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getAgentDefaultModelID, getUsableAgentModels} from "../../layout/dock/agent/agentModel";
 import {mergeRecordByDottedPath} from "../util/dotPath";
 import {createSectionRuntime, type Reaction} from "../util/sectionRuntime";
@@ -390,8 +390,7 @@ for (const mobile of [false, true]) {
         let next = ai("new-model");
         let changed = 0;
         let models: string[] = [];
-        const agentSource = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-            ScriptTarget.ES2021, true);
+        const agentSource = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
         const agentClass = agentSource.statements.find(statement => isClassDeclaration(statement) && statement.name.text === "AgentChat");
         assert.ok(isClassDeclaration(agentClass));
         const checkConfig = agentClass.members.find(member => isMethodDeclaration(member) && member.name.getText(agentSource) === "checkConfigChanged");
@@ -453,16 +452,19 @@ for (const mobile of [false, true]) {
 }
 
 for (const mobile of [false, true]) {
-    test(`locked notebook visibility refreshes the document tree and access settings (mobile=${mobile})`, async () => {
+    test(`document tree settings refresh locked notebooks and the active platform's pinned layout (mobile=${mobile})`, async () => {
         const {parse} = require("ifdef-loader/preprocessor");
         const compiled = transpileModule(parse(readFileSync("src/config/setting/sync.ts", "utf8"),
             {MOBILE: mobile, BROWSER: mobile}, false, true), {
             compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
         }).outputText;
-        const config = {fileTree: {showLockedNotebooks: false}};
+        const config = {fileTree: {showLockedNotebooks: false, fixedPinnedDocs: true, mobileFixedPinnedDocs: true}};
+        const layouts: boolean[] = [];
+        const preferences = {fixedPinnedDocs: true, mobileFixedPinnedDocs: true};
+        const key = mobile ? "mobileFixedPinnedDocs" : "fixedPinnedDocs";
         const applied: boolean[] = [];
         const remounted: string[] = [];
-        const file = {init: (restore: boolean) => {
+        const file = {pinnedDocs: {updateLayout: () => layouts.push(config.fileTree[key])}, init: (restore: boolean) => {
             assert.equal(restore, false);
             applied.push(config.fileTree.showLockedNotebooks);
         }};
@@ -470,7 +472,7 @@ for (const mobile of [false, true]) {
         const exports = {} as typeof import("./sync");
         runInNewContext(compiled, {exports, console, window: {siyuan: {config, layout: {}, mobile: {docks: {file}}}},
             require: () => ({
-                fetchSyncPost: async () => ({code: 0, data: {conf: {fileTree: {showLockedNotebooks}}}}),
+                fetchSyncPost: async () => ({code: 0, data: {conf: {fileTree: {showLockedNotebooks, ...preferences}}}}),
                 systemConfig: (value: unknown) => value,
                 syncSettingTasks() {},
                 getDockByType: () => ({data: {file}}),
@@ -481,6 +483,12 @@ for (const mobile of [false, true]) {
             showLockedNotebooks = show;
             await exports.refreshSettingConfig("fileTree");
         }
+        preferences[mobile ? "fixedPinnedDocs" : "mobileFixedPinnedDocs"] = false;
+        for (const fixed of [true, false, false, true]) {
+            preferences[key] = fixed;
+            await exports.refreshSettingConfig("fileTree");
+        }
+        assert.deepEqual(layouts, [false, true]);
         assert.deepEqual(applied, [true, false]);
         assert.equal(remounted.filter(tab => tab === "access").length, 2);
     });
@@ -562,7 +570,7 @@ for (const mobile of [false, true]) {
         };
         const window = {siyuan: {config, languages: {syncNow: "Sync now", accountSync: "Account sync"}}};
         const systemSource = createSourceFile("processSystem.ts", parse(readFileSync("src/dialog/processSystem.ts", "utf8"),
-            {MOBILE: mobile, BROWSER: mobile}, false, true), ScriptTarget.ES2021, true);
+            {MOBILE: mobile, BROWSER: mobile}, false, true));
         const processSync = systemSource.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => ["lastSyncResult", "processSync"].includes(item.name.getText(systemSource))))
             .map(statement => statement.getText(systemSource)).join("\n");

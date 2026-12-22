@@ -2,7 +2,7 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {createFlashcardReviewTabData, resolveFlashcardOpenMode} from "./flashcardOpenMode";
 import {flashcardV2DocumentTreeQuery, flashcardV2LocationQuery} from "./flashcardV2Query";
@@ -43,7 +43,7 @@ test("scoped review options and statistics use the selected notebook or document
     ]);
 });
 
-test("document tree custom review remembers confirmed orders by mode and sends only the active order", {
+test("document tree custom review remembers the confirmed mode and its order and sends only the active order", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
@@ -117,11 +117,16 @@ test("document tree custom review remembers confirmed orders by mode and sends o
         change("order", "lapses");
         await close(true);
         open();
-        change("reviewMode", "reinforcement");
         snapshot();
+        change("reviewMode", "normal");
         change("order", "due");
         await close(false);
+        open(false);
+        snapshot();
+        await close(false);
         open();
+        snapshot();
+        change("reviewMode", "normal");
         change("order", "selected");
         await close(true);
         open(false);
@@ -140,8 +145,10 @@ test("document tree custom review remembers confirmed orders by mode and sends o
     assert.deepEqual(JSON.parse(result), {
         views: [["normal", "selected", "shown"], ["reinforcement", "random", "shown"], ["normal", "difficulty", "shown"],
             ["normal", "difficulty", "shown"], ["reinforcement", "random", "shown"], ["reinforcement", "lapses", "shown"],
+            ["normal", "selected", "hidden"], ["reinforcement", "lapses", "shown"],
             ["normal", "selected", "hidden"], ["reinforcement", "selected", "shown"]],
-        writes: [["documentNormalOrder", "difficulty"], ["documentReinforcementOrder", "lapses"], ["documentNormalOrder", "default"]],
+        writes: [["documentNormalOrder", "difficulty"], ["documentReviewMode", "reinforcement"],
+            ["documentReinforcementOrder", "lapses"], ["documentReviewMode", "normal"], ["documentNormalOrder", "default"]],
         requests: [[path, "normal", "difficulty", null, {version: 1, root: {operator: "matchAll"}}, null],
             [path, "reinforcement", null, "lapses", null, 500], [path, "normal", null, null, null, null]],
     });

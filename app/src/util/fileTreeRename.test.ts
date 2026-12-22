@@ -2,13 +2,13 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 for (const sourcePath of ["src/layout/dock/Files.ts", "src/mobile/dock/MobileFiles.ts"]) {
-    const source = createSourceFile(sourcePath, readFileSync(sourcePath, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(sourcePath, readFileSync(sourcePath, "utf8"));
     const declaration = source.statements.find(isClassDeclaration);
     const methods = declaration.members.filter(member =>
-        ["onRename", "onFiletreeSortChanged", "onDocSortModeChanged"].includes(member.name?.getText(source))
+        ["onRename", "onFiletreeSortChanged", "onDocSortModeChanged"].includes(getNameOfDeclaration(member)?.getText(source))
     ).map(member => member.getText(source)).join("\n");
     const compiled = transpileModule(`class Handler {${methods}} exports.Handler = Handler;`, {
         compilerOptions: {target: ScriptTarget.ES2021},

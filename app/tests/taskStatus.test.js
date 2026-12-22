@@ -4,13 +4,12 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const compile = source => ts.transpileModule(source.replace(/export /g, ""), {
         compilerOptions: {target: ts.ScriptTarget.ES2021},
     }).outputText;
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length);
@@ -18,19 +17,19 @@ const sources = () => {
     };
     const renderSource = readFileSync(path.join(__dirname, "../src/protyle/render/tabsRender.ts"), "utf8");
     const wysiwygSource = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/wysiwyg/index.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/wysiwyg/index.ts"), "utf8"));
     let contextMenu;
     const visit = node => {
         if (ts.isCallExpression(node) && node.expression.getText(wysiwygSource) === "this.element.addEventListener" &&
             node.arguments[0]?.text === "contextmenu") {
             contextMenu = compile(`const handleContextMenu = ${node.arguments[1].getText(wysiwygSource)};`);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(wysiwygSource);
     assert.ok(contextMenu);
     const keydownSource = ts.createSourceFile("keydown.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/wysiwyg/keydown.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/wysiwyg/keydown.ts"), "utf8"));
     const shortcutStatements = [];
     const visitShortcut = node => {
         if ((ts.isVariableStatement(node) && node.declarationList.declarations.some(declaration =>
@@ -39,7 +38,7 @@ const sources = () => {
             shortcutStatements.push(node.getText(keydownSource));
             return;
         }
-        ts.forEachChild(node, visitShortcut);
+        node.forEachChild(visitShortcut);
     };
     visitShortcut(keydownSource);
     assert.equal(shortcutStatements.length, 2);

@@ -2,16 +2,15 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import type {AgentComposerData} from "./AgentComposer";
 import {AgentMessageQueue} from "./AgentMessageQueue";
 
-const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-    ScriptTarget.Latest, true);
+const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
 const declaration = source.statements.find(item => isClassDeclaration(item) && item.name?.text === "AgentChat");
 assert.ok(declaration && isClassDeclaration(declaration));
 const methods = ["sendMessage", "sendQueuedMessage", "continueEditorTask"].map(name => {
-    const method = declaration.members.find(item => item.name?.getText(source) === name);
+    const method = declaration.members.find(item => getNameOfDeclaration(item)?.getText(source) === name);
     assert.ok(method);
     return method.getText(source);
 });

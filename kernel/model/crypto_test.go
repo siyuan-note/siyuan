@@ -110,6 +110,35 @@ func TestUnlockedEncryptedBoxFixtureLifecycle(t *testing.T) {
 	}
 }
 
+func TestEncryptedBoxIdentityWithMissingDirectory(t *testing.T) {
+	oldDataDir := util.DataDir
+	util.DataDir = t.TempDir()
+	const boxID = "20261220102500-missing"
+	defer func() {
+		forgetRuntimeEncryptedBox(boxID)
+		util.DataDir = oldDataDir
+	}()
+	if IsEncryptedBox(boxID) {
+		t.Fatal("missing notebook has no encrypted identity")
+	}
+	dir := filepath.Join(util.DataDir, boxID, ".siyuan")
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(dir, "conf.json"), []byte(`{"encrypted":true}`), 0644); err != nil {
+		t.Fatal(err)
+	}
+	if !IsEncryptedBox(boxID) {
+		t.Fatal("a previous miss must not hide a newly created encrypted notebook")
+	}
+	if err := os.Rename(filepath.Join(util.DataDir, boxID), filepath.Join(util.DataDir, "moved")); err != nil {
+		t.Fatal(err)
+	}
+	if !IsEncryptedBox(boxID) {
+		t.Fatal("runtime identity must take precedence over a missing directory")
+	}
+}
+
 func TestEncryptedBoxIdentityRejectsInvalidIDs(t *testing.T) {
 	oldDataDir := util.DataDir
 	util.DataDir = t.TempDir()

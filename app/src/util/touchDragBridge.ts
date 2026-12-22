@@ -3,6 +3,9 @@ import {Constants} from "../constants";
 import {isInAndroid, isInHarmony} from "../protyle/util/compatibility";
 import {isMobile} from "./functions";
 import {setGutterTouchDragging} from "../protyle/ui/gutterVisibility";
+/// #if MOBILE
+import {scrollMobileBlockDrag} from "../mobile/util/blockDragScroll";
+/// #endif
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
 /// #endif
@@ -824,6 +827,11 @@ const continueBridgeDrag = (point: DragPoint, relay = true) => {
         lastDragOverElement,
         dragState.ghostElement,
     );
+    /// #if MOBILE
+    if (dragState.dataTransfer.types.includes(Constants.SIYUAN_DROP_BLOCK)) {
+        scrollMobileBlockDrag(point, lastDragOverElement);
+    }
+    /// #endif
     positionGhost(point.clientX, point.clientY);
     if (relay) {
         sendBlockDragRelayMove(point);

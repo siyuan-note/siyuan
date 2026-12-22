@@ -4,7 +4,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getFrequentSlashButtons, prependFrequentSlashButtons} from "./liteSlashMenu";
 import {rankFrequentSlashItems} from "../../protyle/hint/frequentSlash";
 
@@ -88,7 +88,7 @@ test("mobile frequent group clones supported buttons and preserves the original 
 for (const iosPhotos of [false, true]) {
     test(`full mobile slash panel preserves body and title candidates with iOS photos ${iosPhotos}`, () => {
         const filename = path.join(__dirname, "keyboardToolbar.ts");
-        const file = createSourceFile(filename, readFileSync(filename, "utf8"), ScriptTarget.Latest, true);
+        const file = createSourceFile(filename, readFileSync(filename, "utf8"));
         const source = file.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration =>
                 ["getSlashItem", "renderSlashMenu"].includes(declaration.name.getText(file))))

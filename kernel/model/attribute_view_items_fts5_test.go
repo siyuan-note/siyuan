@@ -17,28 +17,121 @@ import (
 	"strings"
 	"sync"
 	"testing"
+	"time"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/cache"
+	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/filesys"
 	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-func TestRenderAttributeViewSkipsMissingBoundItems(t *testing.T) {
+func TestRenderAttributeViewClosedNotebook(t *testing.T) {
+	fixture, database, _, _ := setupAttributeViewItemsTest(t, false)
+	box := &Box{ID: ast.NewNodeID()}
+	config := conf.NewBoxConf()
+	setClosed := func(closed bool) {
+		t.Helper()
+		config.Closed = closed
+		if err := box.SaveConf(config); err != nil {
+			t.Fatal(err)
+		}
+	}
+	setClosed(false)
+	tree := treenode.NewTree(box.ID, "/20250101000000-abcdefg.sy", "/Source", "Source")
+	tree.Root.SetIALAttr(av.NodeAttrNameAvs, database.ID)
+	tree.Root.FirstChild.SetIALAttr(av.NodeAttrNameAvs, database.ID)
+	saveDocumentCollectionFixture(t, tree)
+	view := database.Views[0]
+	textID := database.KeyValues[2].Key.ID
+	layout := view.GetTableLayout()
+	layout.Columns = append(layout.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: textID}})
+	created := av.NewKey(ast.NewNodeID(), "Created", "", av.KeyTypeCreated)
+	addAttributeViewKey(database, view, created, "")
+	template := av.NewKey(ast.NewNodeID(), "Source ID", "", av.KeyTypeTemplate)
+	template.Template = ".action{.id}"
+	addAttributeViewKey(database, view, template, "")
+	bindings := map[string]string{view.ItemIDs[0]: tree.ID, view.ItemIDs[1]: tree.Root.FirstChild.ID}
+	for itemID, blockID := range bindings {
+		value := database.GetBlockValue(itemID)
+		value.IsDetached, value.Block.ID = false, blockID
+		value.Block.Content = "Saved title"
+		t.Cleanup(func() { cache.RemoveBlockIAL(blockID) })
+	}
+	if err := av.SaveAttributeView(database); err != nil {
+		t.Fatal(err)
+	}
+	setClosed(true)
+	unindex(box.ID)
+	sql.FlushQueue()
+	for _, id := range bindings {
+		if treenode.ExistBlockTree(id) {
+			t.Fatal("closed source is still indexed")
+		}
+		// 关闭前残留的块属性不能覆盖数据库中已保存的内容。
+		cache.PutBlockIAL(id, map[string]string{"id": fixture.sourceID, av.NodeAttrViewStaticText + "-" + database.ID: "Stale"})
+	}
+	for range 2 {
+		rendered, _, err := RenderAttributeView(fixture.sourceID, database.ID, view.ID, "", 1, 20, nil, false, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		table := rendered.(*av.Table)
+		if len(table.Rows) != len(view.ItemIDs) {
+			t.Fatalf("closed notebook hid rows: got %d, want %d", len(table.Rows), len(view.ItemIDs))
+		}
+		for _, row := range table.Rows {
+			if blockID, bound := bindings[row.ID]; bound {
+				createdAt, parseErr := time.ParseInLocation("20060102150405", blockID[:14], time.Local)
+				if parseErr != nil || row.GetValue(created.ID).Created.Content != createdAt.UnixMilli() ||
+					row.GetValue(template.ID).Template.Content != blockID {
+					t.Fatalf("lost source identity for %s", blockID)
+				}
+				value := row.GetBlockValue()
+				if value.IsDetached || value.Block.ID != blockID || value.Block.Content != "Saved title" ||
+					row.GetValue(textID).Text.Content != "private field contents" {
+					t.Fatalf("stored row %s changed: %+v", row.ID, value.Block)
+				}
+			}
+		}
+	}
+	_, _, _, total, err := GetAttributeViewPrimaryKeyValues(database.ID, "", nil, 1, 20)
+	if err != nil || total != len(view.ItemIDs) {
+		t.Fatalf("primary values after close: %d, %v", total, err)
+	}
+	if rows := nestedIdentityRows(database, view, false).(*av.Table).Rows; len(rows) != len(view.ItemIDs) {
+		t.Fatalf("nested row count after close: %d", len(rows))
+	}
+	for _, id := range bindings {
+		cache.RemoveBlockIAL(id)
+	}
+	setClosed(false)
+	treenode.UpsertBlockTree(tree)
+	rendered, _, err := RenderAttributeView(fixture.sourceID, database.ID, view.ID, "", 1, 20, nil, false, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	value := rendered.(*av.Table).GetValue(view.ItemIDs[0], database.GetBlockKey().ID)
+	if value == nil || value.Block.ID != tree.ID || value.Block.Content != "Source" {
+		t.Fatalf("reopened source not refreshed: %+v", value)
+	}
+}
+
+func TestRenderAttributeViewRetainsUnavailableBindings(t *testing.T) {
 	_, database, _, _ := setupAttributeViewItemsTest(t, true)
 	util.AttrViewLangs["en"]["gallery"] = "Gallery"
 	util.AttrViewLangs["en"]["kanban"] = "Kanban"
 	primary := database.GetBlockKeyValues().Values
 	detached, bound := primary[0], primary[1]
-	for _, stale := range primary[2:] {
-		stale.IsDetached = false
-		stale.Block.ID = detached.BlockID
-	}
-	want := []string{detached.BlockID, bound.BlockID}
+	// 第三行保留绑定但来源未索引，第四行已删除主键，仅剩可恢复的其他字段。
+	unavailable := primary[2]
+	unavailable.IsDetached, unavailable.Block.ID = false, ast.NewNodeID()
+	database.GetBlockKeyValues().Values = primary[:3]
+	want := []string{detached.BlockID, bound.BlockID, unavailable.BlockID}
 	slices.Sort(want)
 	var historicalItems []string
 	for _, value := range primary {
@@ -62,6 +155,10 @@ func TestRenderAttributeViewSkipsMissingBoundItems(t *testing.T) {
 			} {
 				t.Run(mode.name, func(t *testing.T) {
 					clear(database.RenderedViewables)
+					if mode.historicalID != "" {
+						database.GetBlockKeyValues().Values = primary
+						defer func() { database.GetBlockKeyValues().Values = primary[:3] }()
+					}
 					context := sql.NewAttributeViewRenderContext()
 					context.HistoricalAttributeViewID = mode.historicalID
 					rendered := sql.RenderViewWithContext(database, view, "", false, context).(av.Collection)

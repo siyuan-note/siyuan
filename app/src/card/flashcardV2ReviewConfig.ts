@@ -31,7 +31,8 @@ ${flashcardV2StudyOrderHTML()}</div>
 </div>`,
     });
     const mode = dialog.element.querySelector<HTMLSelectElement>('[data-type="reviewMode"]');
-    mode.value = defaultMode;
+    mode.value = variant === "documentTree" && window.siyuan.config.flashcard.documentReviewMode === "reinforcement" ?
+        "reinforcement" : defaultMode;
     const getReviewOptions = bindFlashcardV2ReviewOptions(dialog.element, mode, variant === "documentTree" ? variant : undefined);
     const includeDescendants = dialog.element.querySelector<HTMLInputElement>('[data-type="include-descendants"]');
     const [cancel, confirm] = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button");
@@ -39,6 +40,9 @@ ${flashcardV2StudyOrderHTML()}</div>
     confirm.addEventListener("click", () => {
         submitted = getReviewOptions();
         if (variant === "documentTree") {
+            if (submitted.reviewMode !== (window.siyuan.config.flashcard.documentReviewMode ?? "normal")) {
+                void flashcardConfigApi.patch("documentReviewMode", submitted.reviewMode).catch(error => showMessage(error.message));
+            }
             const normal = submitted.reviewMode === "normal";
             const key = normal ? "documentNormalOrder" : "documentReinforcementOrder";
             const order = (normal ? submitted.normalOrder : submitted.reinforcementOrder) ?? "default";

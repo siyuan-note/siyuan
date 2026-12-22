@@ -5,7 +5,7 @@ const os = require("node:os");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
 const sass = require("sass");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const postcss = require("postcss");
 
 const stylesheet = name => sass.compile(path.join(__dirname, `../src/assets/scss/${name}.scss`), {
@@ -14,7 +14,7 @@ const stylesheet = name => sass.compile(path.join(__dirname, `../src/assets/scss
 
 const primaryHTML = () => {
     const file = path.join(__dirname, "../src/protyle/render/av/cell.ts");
-    const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
     const statement = source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === "renderCell"));
     const render = runInNewContext(ts.transpileModule(statement.getText(source).replace(/^export /, ""), {

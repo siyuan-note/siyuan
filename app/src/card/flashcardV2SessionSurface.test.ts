@@ -4,11 +4,12 @@ import {test} from "node:test";
 import {compile, Logger} from "sass";
 import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
 import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
 import {removeHiddenFlashcardAnswers} from "./flashcardMode";
-import {getFlashcardV2ReviewShortcutAction} from "./flashcardV2State";
+import {matchShortcut} from "../util/shortcut";
+import {flashcardV2CurrentCardShortcuts, getFlashcardV2ReviewShortcutAction} from "./flashcardV2State";
 
 const breadcrumbGlobals = {
     breadcrumbArrow: '<svg class="protyle-breadcrumb__arrow"></svg>',
@@ -22,7 +23,7 @@ const breadcrumbGlobals = {
 
 const loadSurface = (globals: Record<string, unknown>, name = "createSessionSurface") => {
     const path = "src/card/flashcardV2Session.ts";
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === name));
     assert.ok(declaration);
@@ -756,7 +757,7 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     }
 });
 
-test("speech and queue shortcuts use enabled controls and leave answer inputs alone", () => {
+test("review shortcuts respect the current card, enabled controls and answer inputs", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const shortcutsStart = source.indexOf("const handleReviewShortcut =");
     const listenerStart = source.indexOf('dialog.element.addEventListener("keydown"', shortcutsStart);
@@ -778,12 +779,15 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
         inlineSource: undefined as HTMLElement | undefined,
         revealedSources: new Map(),
         startInlineEdit: () => false,
+        flashcardV2CurrentCardShortcuts,
         getFlashcardV2ReviewShortcutAction,
         inlineEditing: () => false,
         canUseReviewActions: () => enabled,
-        matchHotKey: () => false,
+        matchHotKey: (key: string, event: KeyboardEvent) => matchShortcut(key, event, {mac: false, keyCodes: {66: "B"}}),
+        sourcePanel: false, outlineSourceOpen: false, queue: ["current"], index: 0,
+        runCurrentCardAction: (card: string, action: string) => actions.push(card + ":" + action),
         requestPending: false,
-        window: {siyuan: {config: {keymap: {general: {}}}}},
+        window: {siyuan: {config: {keymap: {general: {} as Record<string, {custom: string}>}}}},
         dialog: {element: {
             addEventListener: (_type: string, listener: typeof keydown) => { keydown = listener; },
             querySelector: (selector: string) => {
@@ -797,10 +801,10 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
         }},
     };
     runInNewContext(compiled, context);
-    const send = (key: string, input = false, button = false) => {
+    const send = (key: string, input = false, button = false, options: Partial<KeyboardEvent> = {}) => {
         let prevented = false;
         keydown({
-            key,
+            key, ...options,
             target: {closest: (selector: string) => input && selector.startsWith("input") ||
                 button && selector.startsWith("button"), matches: () => input},
             preventDefault: () => { prevented = true; },
@@ -808,6 +812,24 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
         });
         return prevented;
     };
+    const general = context.window.siyuan.config.keymap.general;
+    const shortcut = {keyCode: 66, altKey: true};
+    assert.equal(send("b", false, false, shortcut), false);
+    for (const action of flashcardV2CurrentCardShortcuts) {
+        general[action] = {custom: "⌥B"};
+        assert.equal(send("b", true, false, shortcut), false);
+        assert.equal(send("b", false, false, {...shortcut, repeat: true}), false);
+        assert.equal(send("b", false, false, {...shortcut, isComposing: true}), false);
+        enabled = false;
+        assert.equal(send("b", false, false, shortcut), false);
+        enabled = true;
+        context.sourcePanel = true;
+        assert.equal(send("b", false, false, shortcut), false);
+        context.sourcePanel = false;
+        assert.equal(send("b", false, false, shortcut), true);
+        assert.deepEqual(actions.splice(0), ["current:" + action]);
+        delete general[action];
+    }
     assert.equal(send("r", true), false);
     assert.equal(send("z", true), false);
     assert.equal(send("u", true), false);

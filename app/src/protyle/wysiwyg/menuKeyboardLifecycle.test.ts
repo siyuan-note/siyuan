@@ -10,13 +10,11 @@ import {
     ModuleKind,
     ScriptTarget,
     transpileModule,
-} from "typescript";
-import type {Node} from "typescript";
+} from "../../testSupport/typescript.mjs";
+import type {Node} from "../../testSupport/typescript.mjs";
 
-const keydownSource = createSourceFile("keydown.ts", readFileSync("src/protyle/wysiwyg/keydown.ts", "utf8"),
-    ScriptTarget.ES2021, true);
-const keyupSource = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const keydownSource = createSourceFile("keydown.ts", readFileSync("src/protyle/wysiwyg/keydown.ts", "utf8"));
+const keyupSource = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"));
 
 const findNodes = <T extends Node>(root: Node, predicate: (node: Node) => node is T): T[] => {
     const matches: T[] = [];
@@ -43,14 +41,14 @@ const compile = (source: string, globals: Record<string, unknown>) => {
 };
 
 const loadFunction = (path: string, name: string, globals: Record<string, unknown>) => {
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === name));
     assert.ok(declaration);
     return compile(`${declaration.getText(source)}\nexports.subject = ${name};`, globals);
 };
 
-const menuBranches = findNodes(keydownSource, (node): node is import("typescript").IfStatement =>
+const menuBranches = findNodes(keydownSource, (node): node is import("../../testSupport/typescript.mjs").IfStatement =>
     isIfStatement(node) && !!node.elseStatement && node.expression.getText(keydownSource).startsWith(
         '!window.siyuan.menus.menu.element.classList.contains("fn__none") &&'));
 assert.equal(menuBranches.length, 1);
@@ -59,10 +57,10 @@ const keydownDeclaration = keydownSource.statements.find(statement => isVariable
     statement.declarationList.declarations.some(item => item.name.getText(keydownSource) === "keydown"));
 assert.ok(keydownDeclaration);
 
-const keyupBindings = findNodes(keyupSource, (node): node is import("typescript").CallExpression =>
+const keyupBindings = findNodes(keyupSource, (node): node is import("../../testSupport/typescript.mjs").CallExpression =>
     isCallExpression(node) && node.expression.getText(keyupSource) === "this.element.addEventListener" &&
     node.arguments[0]?.getText(keyupSource) === '"keyup"' &&
-    findNodes(node.arguments[1], (child): child is import("typescript").CallExpression =>
+    findNodes(node.arguments[1], (child): child is import("../../testSupport/typescript.mjs").CallExpression =>
         isCallExpression(child) && child.expression.getText(keyupSource) === "protyle.toolbar.render").length > 0);
 assert.equal(keyupBindings.length, 1);
 

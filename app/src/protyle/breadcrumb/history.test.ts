@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
     const check = require("node:assert/strict");
@@ -191,7 +191,7 @@ const browserCases = async (source: string, css: string) => {
 test("mobile More history replaces breadcrumb buttons and supports touch, pending edits, readonly and fullscreen", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY, timeout: 60000,
 }, async () => {
-    const menuSource = createSourceFile("Menu.ts", readFileSync(path.join(__dirname, "../../menus/Menu.ts"), "utf8"), ScriptTarget.ES2021, true);
+    const menuSource = createSourceFile("Menu.ts", readFileSync(path.join(__dirname, "../../menus/Menu.ts"), "utf8"));
     const menuItem = menuSource.statements.find(statement => isClassDeclaration(statement) && statement.name?.text === "MenuItem");
     const source = transpileModule(menuItem.getText(menuSource).replace(/^export /, ""),
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText +

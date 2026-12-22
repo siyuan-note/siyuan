@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import {ContractFormData} from "../../util/contractFormData";
 
 const source = readFileSync("src/config/util/resourceConfig.ts", "utf8");
@@ -23,7 +23,10 @@ const fixture = (mobile = false, code = 0) => {
                         if (code === -2) throw new Error("Network failed");
                         if (code >= 0) callback?.({code, msg: "Failed"});
                     },
-                    fetchSyncPost: async (url: string, body: any) => { requests.push({url, body}); return {code}; },
+                    fetchSyncPost: async (url: string, body: any) => {
+                        requests.push({url, body});
+                        return {code, msg: "Failed", data: {enabled: body?.enabled ?? true}};
+                    },
                 };
                 case "../../util/contractFormData": return {ContractFormData};
                 case "../../dialog/processSystem": return {exitSiYuan: (save?: boolean) => events.push(["exit", save])};
@@ -70,6 +73,22 @@ test("resource writes preserve desktop and mobile payloads and both failure prot
     assert.deepEqual(failed.events, []);
     assert.equal((await failed.api.resetUILayout()).code, -1);
     assert.equal((await failed.api.saveNotebookConfSync("notebook", {})).code, -1);
+});
+
+test("mobile workspace selection reads on omission and writes both boolean values", async () => {
+    const {api, requests} = fixture(true);
+    assert.equal((await api.requestMobileWorkspaceSelection()).enabled, true);
+    for (const enabled of [true, false]) {
+        assert.equal((await api.requestMobileWorkspaceSelection(enabled)).enabled, enabled);
+    }
+    assert.deepEqual(JSON.parse(JSON.stringify(requests)), [
+        {url: "/api/system/getMobileWorkspaceSelection"},
+        {url: "/api/system/setMobileWorkspaceSelection", body: {enabled: true}},
+        {url: "/api/system/setMobileWorkspaceSelection", body: {enabled: false}},
+    ]);
+    const failed = fixture(true, -1);
+    await assert.rejects(failed.api.requestMobileWorkspaceSelection(), /Failed/);
+    await assert.rejects(failed.api.requestMobileWorkspaceSelection(false), /Failed/);
 });
 
 for (const mobile of [false, true]) {

@@ -2,10 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const source = createSourceFile("processSystem.ts", readFileSync("src/dialog/processSystem.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const source = createSourceFile("processSystem.ts", readFileSync("src/dialog/processSystem.ts", "utf8"));
 const declaration = source.statements.filter(isVariableStatement)
     .flatMap(item => Array.from(item.declarationList.declarations))
     .find(item => item.name.getText(source) === "progressStatus");

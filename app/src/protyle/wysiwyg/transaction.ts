@@ -1,3 +1,4 @@
+import {focusByRange} from "../util/selectionOffsets";
 import {suspendTabTitleEditingExit} from "../render/tabsRender";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 import {refreshBreadcrumbForIconChanges} from "../breadcrumb/iconRefresh";
@@ -139,7 +140,7 @@ const focusRestoredBlockSelectionMode = (selectionModeElement?: Element) => {
 const removeTopElement = (updateElement: Element, protyle: IProtyle) => {
     // 移动到其他文档中，该块需移除
     // TODO 文档没有打开时，需要通过后台获取 getTopAloneElement
-    const topAloneElement = getTopAloneElement(updateElement);
+    const topAloneElement = getTopAloneElement(updateElement, true);
     const doOperations: IOperation[] = [];
     if (topAloneElement !== updateElement) {
         updateElement.remove();
@@ -297,6 +298,73 @@ const insertTransactionHTML = (element: Element, position: "beforebegin" | "afte
     return inserted;
 };
 
+const BULK_BLOCK_THRESHOLD = 32;
+
+// 粘贴已把同一锚点的段落全部插入正文，空段落锚点还会在事务末尾删除。
+// 仅在无需补插副本或清理折叠状态时跳过逐块同步，其他事务仍按操作顺序读取最新 DOM。
+const hasLocalParagraphBatch = (editor: HTMLElement, operations: IOperation[]) => {
+    const first = operations[0];
+    const last = operations[operations.length - 1];
+    const removeAnchor = last.action === "delete";
+    const count = operations.length - (removeAnchor ? 1 : 0);
+    if (count < BULK_BLOCK_THRESHOLD || first.action !== "insert") {
+        return false;
+    }
+    const anchor = first.previousID || first.nextID;
+    if (!anchor || (first.previousID && first.nextID) || (removeAnchor && last.id !== anchor)) {
+        return false;
+    }
+    const ids = new Set<string>();
+    for (let i = 0; i < count; i++) {
+        const op = operations[i];
+        if (op.action !== "insert" || op.previousID !== first.previousID || op.nextID !== first.nextID ||
+            op.parentID || op.context?.ignoreProcess === "true" || !op.id || op.id === anchor || ids.has(op.id)) {
+            return false;
+        }
+        ids.add(op.id);
+    }
+    if (editor.querySelector('[data-type="NodeBlockQueryEmbed"], [data-type="NodeHeading"] > [spin="1"], [parent-heading]')) {
+        return false;
+    }
+    const found = new Set<string>();
+    for (const element of editor.querySelectorAll("[data-node-id]")) {
+        const id = element.getAttribute("data-node-id");
+        if (id !== anchor && !ids.has(id)) {
+            continue;
+        }
+        if (element.parentElement !== editor || found.has(id) || element.getAttribute("data-type") !== "NodeParagraph") {
+            return false;
+        }
+        found.add(id);
+    }
+    return removeAnchor ? !found.has(anchor) && found.size === count : found.size === count + 1;
+};
+
+// 提交期间同 ID 的元素可能已替换，按响应顺序收集当前正文中的所有副本。
+const collectTransactionAVRoots = (editor: HTMLElement, operations: IOperation[], pending: Set<Element>) => {
+    if (operations.length < BULK_BLOCK_THRESHOLD) {
+        operations.forEach(operation => {
+            if (operation.action === "insert" || operation.action === "update") {
+                editor.querySelectorAll(`[data-node-id="${operation.id}"]`).forEach(item => pending.add(item));
+            }
+        });
+        return;
+    }
+    if (!editor.querySelector('[data-type="NodeAttributeView"]')) {
+        return;
+    }
+    const roots = new Map<string, Element[]>();
+    for (const operation of operations) {
+        if (operation.action === "insert" || operation.action === "update") {
+            roots.set(operation.id, []);
+        }
+    }
+    if (roots.size) {
+        editor.querySelectorAll("[data-node-id]").forEach(item => roots.get(item.getAttribute("data-node-id"))?.push(item));
+        roots.forEach(items => items.forEach(item => pending.add(item)));
+    }
+};
+
 // 用于执行操作，外加处理当前编辑器中块引用、嵌入块的更新
 const promiseTransaction = (options: {
     protyle: IProtyle,
@@ -322,6 +390,9 @@ const promiseTransaction = (options: {
     const editingEmbedElement = embedChildOperationContext &&
         (isInEmbedBlock(embedChildOperationContext.resultElement, false) || undefined);
     if (!options.skipSync) {
+        const localParagraphs = options.doOperations.length >= BULK_BLOCK_THRESHOLD &&
+            !protyle.options.backlinkData && !isEmbedChildOperation &&
+            hasLocalParagraphBatch(protyle.wysiwyg.element, options.doOperations);
         options.doOperations.forEach((operation: IOperation) => {
             if (operation.action === "update") {
                 // 当前编辑器中的其他块
@@ -504,7 +575,7 @@ const promiseTransaction = (options: {
                 return;
             }
             if (operation.action === "insert") {
-                if (operation.context?.ignoreProcess === "true") {
+                if (localParagraphs || operation.context?.ignoreProcess === "true") {
                     return;
                 }
                 const visibleData = getVisibleFoldHeadingHTML(operation.data);
@@ -683,13 +754,7 @@ const promiseTransaction = (options: {
         },
         callback: (responseTransaction: {doOperations: IOperation[]}) => {
             // 新增和更新的数据库载体必须在事务成功后渲染，确保内核已登记块及其笔记本归属。
-            responseTransaction.doOperations.forEach(operation => {
-                if (operation.action === "insert" || operation.action === "update") {
-                    protyle.wysiwyg.element.querySelectorAll(`[data-node-id="${operation.id}"]`).forEach(item => {
-                        pendingAVElements.add(item);
-                    });
-                }
-            });
+            collectTransactionAVRoots(protyle.wysiwyg.element, responseTransaction.doOperations, pendingAVElements);
             const avElements = new Set<Element>();
             pendingAVElements.forEach(item => {
                 if (item.getAttribute("data-type") === "NodeAttributeView") {
@@ -824,8 +889,11 @@ const refreshSbs = (...elements: (Element | undefined | null)[]) => {
 
 const deleteBlock = (updateElements: Element[], id: string, protyle: IProtyle, isUndo: boolean,
                      deferUndoFocus = false) => {
-    if (isUndo && updateElements[0] && !deferUndoFocus) {
-        focusSideBlock(updateElements[0]);
+    const focusTarget = isUndo && !deferUndoFocus ? updateElements[0] : undefined;
+    const content = focusTarget?.parentElement;
+    const focusCallout = content?.classList.contains("callout-content") && content.childElementCount === 1;
+    if (focusTarget && !focusCallout) {
+        focusSideBlock(focusTarget);
     }
     // 删除前记录所在超级块，删除后刷新其拖拽手柄
     const sbParents: Element[] = [];
@@ -839,12 +907,16 @@ const deleteBlock = (updateElements: Element[], id: string, protyle: IProtyle, i
             item.remove();
         } else {
             // 需移除顶层，否则删除唯一的列表项后列表无法清除干净 https://github.com/siyuan-note/siyuan/issues/12326 第一点
-            const topElement = getTopAloneElement(item);
+            const topElement = getTopAloneElement(item, true);
             if (topElement) {
                 topElement.remove();
             }
         }
     });
+    if (focusCallout) {
+        // 重做删除唯一正文块后，不能把选区留在空的正文容器内。
+        focusBlock(content.parentElement, undefined, false);
+    }
     // 更新 ws 嵌入块
     protyle.wysiwyg.element.querySelectorAll('[data-type="NodeBlockQueryEmbed"]').forEach((item) => {
         if (item.querySelector(`[data-node-id="${id}"]`)) {
@@ -1842,6 +1914,17 @@ export const turnsIntoOneTransaction = async (options: {
     hideElements(["gutter"], options.protyle);
 };
 
+export const selectNewCalloutTitle = (protyle: IProtyle, block: Element, range: Range) => {
+    const title = block.querySelector(":scope > .callout-info > .callout-title");
+    if (!title) {
+        return;
+    }
+    title.querySelector("wbr")?.remove();
+    range.selectNodeContents(title);
+    focusByRange(range);
+    return getUndoFocusContext(protyle.wysiwyg.element, range, true);
+};
+
 const insertEmptyQuoteBlock = (protyle: IProtyle, previousElement: HTMLElement, options?: {
     updateElement: HTMLElement,
     oldHTML: string,
@@ -1854,7 +1937,7 @@ const insertEmptyQuoteBlock = (protyle: IProtyle, previousElement: HTMLElement, 
     const range = getEditorRange(protyle.wysiwyg.element);
     const undoFocusContext = getUndoFocusContext(protyle.wysiwyg.element, range, true);
     const template = document.createElement("template");
-    template.innerHTML = protyle.lute.SpinBlockDOM(callout ? `> [!${callout.type}]\n> ${Lute.Caret}` : ">" + Lute.Caret);
+    template.innerHTML = protyle.lute.SpinBlockDOM(callout ? `> [!${callout.type}] ${callout.title}${Lute.Caret}` : ">" + Lute.Caret);
     const blockquoteElement = template.content.firstElementChild as HTMLElement;
     if (!blockquoteElement || blockquoteElement.getAttribute("data-type") !== (callout ? "NodeCallout" : "NodeBlockquote")) {
         return;
@@ -1902,8 +1985,13 @@ const insertEmptyQuoteBlock = (protyle: IProtyle, previousElement: HTMLElement, 
     }
 
     previousElement.insertAdjacentElement("afterend", blockquoteElement);
+    if (callout) {
+        doOperations[0].context = selectNewCalloutTitle(protyle, blockquoteElement, range);
+    }
     transaction(protyle, doOperations, undoOperations);
-    focusByWbr(blockquoteElement, range);
+    if (!callout) {
+        focusByWbr(blockquoteElement, range);
+    }
     hideElements(["gutter"], protyle);
 };
 
@@ -2513,12 +2601,22 @@ export const turnsOneInto = async (options: {
         // @ts-ignore
         newHTML = listHTML ?? options.protyle.lute[options.type](sourceHTML, options.level);
     }
+    let selectTitle = false;
     if (options.type === "Blockquote2Callout" && options.callout) {
         const template = document.createElement("template");
         template.innerHTML = newHTML;
         const calloutElement = template.content.firstElementChild as HTMLElement;
         calloutElement.dataset.subtype = options.callout.type;
-        calloutElement.querySelector(".callout-title").textContent = options.callout.title;
+        const title = calloutElement.querySelector(":scope > .callout-info > .callout-title");
+        const paragraph = calloutElement.querySelector(":scope > .callout-content > :only-child");
+        if (paragraph && isEmptyParagraph(paragraph)) {
+            // 保留原段落及其引用。自定义类型没有预设标题，仍从空标题开始输入。
+            const preset = CALLOUT_PRESETS.find(item => item.type === options.callout.type);
+            selectTitle = !!preset;
+            title.replaceChildren(preset?.title || "", paragraph.querySelector("wbr") || document.createElement("wbr"));
+        } else {
+            title.textContent = options.callout.title;
+        }
         calloutElement.querySelector(".callout-icon").textContent = options.callout.icon;
         newHTML = calloutElement.outerHTML;
     }
@@ -2583,10 +2681,15 @@ export const turnsOneInto = async (options: {
         const doFoldOperations = foldOperations.map((operation) => ({...operation}));
         const undoFoldOperations = foldOperations.map((operation) => ({...operation}));
         transaction(options.protyle, doOperations.concat(doFoldOperations), undoOperations.concat(undoFoldOperations));
+    } else if (selectTitle && !options.awaitUpdate) {
+        const context = selectNewCalloutTitle(options.protyle, options.nodeElement, getEditorRange(options.protyle.wysiwyg.element));
+        updateTransaction(options.protyle, options.nodeElement, oldHTML, undefined, {context, doOperations: [], undoOperations: []});
     } else if (!options.awaitUpdate) {
         updateTransaction(options.protyle, options.nodeElement, oldHTML);
     }
-    focusByWbr(options.protyle.wysiwyg.element, getEditorRange(options.protyle.wysiwyg.element));
+    if (!selectTitle || options.awaitUpdate) {
+        focusByWbr(options.protyle.wysiwyg.element, getEditorRange(options.protyle.wysiwyg.element));
+    }
     options.protyle.wysiwyg.element.querySelectorAll('[data-type~="block-ref"]').forEach(item => {
         if (item.textContent === "") {
             fetchPost("/api/block/getRefText", {id: item.getAttribute("data-id")}, (response) => {
@@ -2687,8 +2790,9 @@ export const transaction = (protyle: IProtyle, doOperations: IOperation[], undoO
             const selection = getSelection();
             const focusRange = getEditorFocusRange(protyle.wysiwyg.element,
                 selection.rangeCount ? selection.getRangeAt(0) : undefined);
-            const focusElement = focusRange?.startContainer.nodeType === Node.ELEMENT_NODE ?
-                focusRange.startContainer as Element : focusRange?.startContainer.parentElement;
+            const focusStart = focusRange?.startContainer;
+            const focusEnd = focusRange?.endContainer;
+            const focusElement = focusStart?.nodeType === Node.ELEMENT_NODE ? focusStart as Element : focusStart?.parentElement;
             const focusTitleItemID = focusElement?.closest(".tab-item-title")?.closest<HTMLElement>(".tab-item")?.dataset.nodeId;
             let focusContext = getUndoFocusContext(protyle.wysiwyg.element, focusRange, true);
             const operationFocus = (operations?: IOperation[]) => {
@@ -2752,7 +2856,10 @@ export const transaction = (protyle: IProtyle, doOperations: IOperation[], undoO
                             const titleItem = focusTitleItemID && editor.querySelector<HTMLElement>(`.tab-item[data-node-id="${focusTitleItemID}"]`);
                             // 标题可能在预检期间被切换、重载或转为只读，两条恢复路径共用同一许可。
                             const canRestoreTitle = !focusTitleItemID || (titleItem && restoreTabTitleEditing(titleItem));
-                            if (canRestoreTitle && (sourceRestored || entriesRemoved || !restoreEditorFocusRange(protyle.wysiwyg.element, focusRange)) && focusContext) {
+                            // 预检后替换段落会让克隆的 Range 端点移到父节点，即使仍在编辑器内也要按原块和偏移恢复。
+                            const rangeMoved = focusRange?.startContainer !== focusStart || focusRange?.endContainer !== focusEnd;
+                            if (canRestoreTitle && (sourceRestored || entriesRemoved || (rangeMoved && focusContext) ||
+                                !restoreEditorFocusRange(editor, focusRange)) && focusContext) {
                                 protyle.wysiwyg.element.focus({preventScroll: true});
                                 restoreUndoFocus(protyle, [{action: "update", id: focusContext.undoFocusId, context: focusContext}]);
                             }

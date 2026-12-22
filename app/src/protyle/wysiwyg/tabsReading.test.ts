@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {compileModule, evaluateModule} from "../../testSupport/loadModule";
 
 const storageKey = "local-tabs-reading";
@@ -10,8 +10,7 @@ const compile = (source: string) => ts.transpileModule(source, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
 }).outputText;
 const readingSource = compileModule("src/protyle/wysiwyg/tabsReading.ts", ts.ScriptTarget.ES2021);
-const renderer = ts.createSourceFile("tabsRender.ts", readFileSync("src/protyle/render/tabsRender.ts", "utf8"),
-    ts.ScriptTarget.ES2021, true);
+const renderer = ts.createSourceFile("tabsRender.ts", readFileSync("src/protyle/render/tabsRender.ts", "utf8"));
 let selectSource: string;
 let restoreSource: string;
 const visit = (node: ts.Node) => {

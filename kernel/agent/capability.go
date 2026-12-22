@@ -310,7 +310,7 @@ func (set *capabilitySet) add(registration *capabilityRegistration) error {
 	set.registrations[registration.ModelName] = registration
 	parameters := convertSchema(registration.InputSchema)
 	if registration.Tool != nil && (registration.Tool.Source == "native" || registration.Tool.Source == "") {
-		parameters = nativeModelSchema(parameters)
+		parameters = tools.NativeModelSchema(parameters)
 	}
 	set.definitions = append(set.definitions, openai.Tool{
 		Type: openai.ToolTypeFunction,

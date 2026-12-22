@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, imageActionsSource: string, imageEntrySource: string, badgeSource: string) => {
     const check = require("node:assert/strict");
@@ -321,7 +321,7 @@ const browserCases = async (source: string, imageActionsSource: string, imageEnt
 
 test("input preserves horizontal columns and restores image actions after Lute replaces the DOM", {timeout: 45000}, async () => {
     const extract = (file: string, names?: string[]) => {
-        const source = createSourceFile(file, readFileSync(path.join(__dirname, file + ".ts"), "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(path.join(__dirname, file + ".ts"), "utf8"));
         if (names) {
             return names.map(name => {
                 const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>

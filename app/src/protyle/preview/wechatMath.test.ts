@@ -6,7 +6,7 @@ import * as path from "node:path";
 import test from "node:test";
 import {pathToFileURL} from "node:url";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, loaderSource: string, cdn: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -95,7 +95,7 @@ const browserCases = async (source: string, loaderSource: string, cdn: string) =
 };
 
 const browserSource = (file: string) => {
-    const statements = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true).statements;
+    const statements = createSourceFile(file, readFileSync(file, "utf8")).statements;
     return transpileModule(statements.filter(statement => !isImportDeclaration(statement))
         .map(statement => statement.getText()).join("\n").replace(/^export /gm, ""), {
         compilerOptions: {target: ScriptTarget.ES2021},

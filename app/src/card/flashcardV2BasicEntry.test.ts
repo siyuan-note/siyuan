@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 test("card creation offers block cards and preserves the question-answer handler", () => {
     const source = readFileSync("src/card/makeCard.ts", "utf8");
@@ -45,13 +45,7 @@ test("quick creation toggles card sources and reports removal or empty content",
     for (const state of ["Legacy", "Active"]) {
         const actions: unknown[] = [];
         const messages: string[] = [];
-        const badgeStates: (string | undefined)[] = [];
-        let badge: string | undefined;
-        const block = {
-            setAttribute: (_name: string, value: string) => { badge = value; },
-            removeAttribute: () => { badge = undefined; },
-            hasAttribute: () => false,
-        };
+        const badgeStates: boolean[] = [];
         const changes = [
             {action: "created", cardIDs: ["card"], markedBlockIDs: ["block"]},
             {action: "removed", cardIDs: ["card"], markedBlockIDs: ["block"]},
@@ -59,8 +53,10 @@ test("quick creation toggles card sources and reports removal or empty content",
         ];
         runInNewContext(compiled, {
             Constants: {QUICK_DECK_ID: "built-in"}, genUUID: () => "operation",
-            CSS: {escape: (id: string) => id}, document: {querySelectorAll: () => [block]},
-            renderFlashcardV2Badge: () => badgeStates.push(badge),
+            markFlashcardV2SourceBlock: (id: string, marked: boolean) => {
+                assert.equal(id, "block");
+                badgeStates.push(marked);
+            },
             window: {siyuan: {languages: {quickMakeCardCanceled: "Removed", quickMakeCardEmpty: "Empty"}}},
             showMessage: (message: string) => messages.push(message),
             transaction: (_protyle: unknown, ops: {action: string}[]) => actions.push(ops[0].action),
@@ -76,7 +72,7 @@ test("quick creation toggles card sources and reports removal or empty content",
         });
         assert.deepEqual(actions, state === "Legacy" ? ["addFlashcards", "addFlashcards", "addFlashcards"] : [true, true, true]);
         assert.deepEqual(messages, state === "Legacy" ? [] : ["Removed", "Empty"]);
-        assert.deepEqual(badgeStates, state === "Legacy" ? [] : ["true", "true", undefined]);
+        assert.deepEqual(badgeStates, state === "Legacy" ? [] : [true, true, false]);
     }
 });
 
@@ -173,14 +169,14 @@ test("source badge uses its own card source for review, management and new advan
     const getItems = runInNewContext(code, {
         window: {siyuan: {languages: lang, config: {readonly: false}}, matchMedia: () => ({matches: false})},
         fetchFlashcardV2Data: async (_url: string, {query}: {query: {root: {field: string, value: string}}}) => {
-            assert.equal(query.root.field, "primaryBlockID");
+            assert.equal(query.root.field, "blockID");
             const blockID = query.root.value;
             requests.push(blockID);
             if (blockID === "unavailable") {
                 return;
             }
-            return {cards: [list, listQA, result("f", "forward"), result("r", "reverse", "disabledByTemplate"),
-                result("unrelated", "forward", "active", "other")]};
+            return {cards: blockID === "list" ? [list, listQA] :
+                [result("f", "forward"), result("r", "reverse", "disabledByTemplate")]};
         },
         flashcardV2SourceTypeLabels: () => ({block: "Block", qa: "QA"}), advancedSourceTypes: [], isMobile: () => false,
         isFlashcardV2Object: (value: unknown) => !!value && typeof value === "object",
@@ -255,6 +251,9 @@ test("source badge uses its own card source for review, management and new advan
     assert.deepEqual(items.map(item => item.label), ["Preview", "View in management"]);
 
     items.length = 0;
+    const related = await getItems(new Map([["answer", {}], ["origin", {}]]), true, isCurrent);
+    assert.deepEqual(Array.from(related, (item: IMenu) => item.label), ["New", "Preview", "View in management", "Direction",
+        "Resume", "Source preset", "Source tags", "Remove source"]);
     requests.length = 0;
     items.push(...await getItems(new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent));
     assert.deepEqual(requests, ["list", "origin", "unavailable"]);

@@ -92,7 +92,17 @@ test("popup time drafts normalize on blur and commit while preserving constraint
         for (const invalid of ["2026-12-16 11:00:60", "2027-01-01 10:16:40"]) {
             ok(paste(minuteTime, invalid) && minutes.commit() === "2026-12-15T10:16", "Rejected timestamps leave both fields intact");
         }
+        minuteTime.setSelectionRange(0, 2);
+        ok(paste(minuteTime, "20:59:24") && minutes.commit() === "2026-12-15T20:59", "A whole time replaces the selected hour and old minute");
+        for (const invalid of ["24:00:00", "20:59:60", "20:59:24:02"]) {
+            ok(paste(minuteTime, invalid) && minutes.commit() === "2026-12-15T20:59", "Invalid times leave the draft intact");
+        }
         minutes.destroy();
+        const clock = modules.field.createDateField(host, {type: "time", value: "11:02", languages});
+        const clockTime = host.querySelector<HTMLInputElement>(".date-picker__fields input");
+        clockTime.setSelectionRange(3, 5);
+        ok(paste(clockTime, "20:59:24") && clock.commit() === "20:59", "A standalone minute clock also replaces the whole time");
+        clock.destroy();
         const pasted = modules.field.createDateField(host, {type: "datetime-local", value: "2026-11-12T10:00", step: "any", languages});
         const [date, time] = Array.from(host.querySelectorAll<HTMLInputElement>(".date-picker__fields input"));
         ok(date.type === "text" && time.type === "text", "Date and time keep the SiYuan text fields");
@@ -103,8 +113,11 @@ test("popup time drafts normalize on blur and commit while preserving constraint
         ok(paste(time, "2026年12月15日下午3点5分40秒") && pasted.commit() === "2026-12-15T15:05:40", "Chinese time keeps seconds");
         ok(paste(date, "03/04/2026 09:30") && pasted.commit() === "2026-12-15T15:05:40", "Ambiguous dates leave the pair unchanged");
         ok(paste(date, "20261216091540") && pasted.commit() === "2026-12-16T09:15:40", "Compact timestamps fill both fields");
-        ok(!paste(date, "2026-03-01") && !paste(time, "14:30"), "Individual date and time values use ordinary text paste");
+        ok(!paste(date, "2026-03-01") && !paste(time, "14"), "Individual dates and single segments use ordinary text paste");
         ok(paste(date, "年月日") && paste(time, "5分") && pasted.commit() === "2026-12-16T09:15:40", "Unrelated text is rejected as a whole");
+        time.setSelectionRange(3, 5);
+        ok(paste(time, "14:30") && pasted.commit() === "2026-12-16T14:30", "Pasting a whole time clears the previous seconds");
+        ok(paste(time, " ８：５９：２４.１２３ PM ") && pasted.commit() === "2026-12-16T20:59:24.123", "Precise time fields keep fractions");
         pasted.destroy(); host.remove();
         return "popup time cases passed";
     }, sources);

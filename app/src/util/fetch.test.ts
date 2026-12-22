@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 import {withFetchTimeout} from "./fetchTimeout";
 import {flushSettingSaves, settingSaveFailures, trackSettingRequest} from "../config/setting/pending";
 import {trackEditorSaveRequest} from "../protyle/util/editorSave";
@@ -232,6 +232,37 @@ for (const url of ["/api/sync/getSyncSourceState", "/api/sync/performSync"]) {
         }
     });
 }
+
+it("keeps repository actions on one notification in both sync delivery orders", async () => {
+    const id = "sync-notice-abcd0123456789ef";
+    const repoNotice = "80;490;all;SiYuan";
+    const msg = "Missing sync index";
+    const pushed = {cmd: "msg", code: -1, msg, data: {id, closeTimeout: 0, repoNotice}};
+    for (const socketFirst of [true, false]) {
+        const {processMessage, displayed} = loadSyncNoticeProcessor();
+        const state = loadFetchPost(async () => new Response(JSON.stringify({code: -1, msg, data: null}), {
+            headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": id + ";-1;0", "X-Siyuan-Repo-Notice": repoNotice},
+        }), processMessage);
+        if (socketFirst) processMessage(pushed);
+        await state.fetchPost("/api/sync/performSync", {}, undefined, {"X-Siyuan-Sync-Notice": "2"});
+        if (!socketFirst) processMessage(pushed);
+        assert.deepEqual(displayed, [[msg, 0, "error", id, repoNotice]]);
+    }
+});
+
+it("handles backup failures from both HTTP helpers without changing the response body", async () => {
+    const {processMessage, displayed} = loadSyncNoticeProcessor();
+    const repoNotice = "84;502;local;WebDAV";
+    const payload: IWebSocketData = {code: -1, msg: "Missing data", data: null};
+    const state = loadFetchPost(async () => new Response(JSON.stringify(payload), {
+        headers: {"Content-Type": "application/json", "X-Siyuan-Repo-Notice": repoNotice},
+    }), processMessage);
+    const url = "/api/repo/uploadCloudSnapshot";
+    await state.fetchPost(url, {});
+    assert.deepEqual(await state.fetchSyncPost(url, {}), payload);
+    const args = [payload.msg, 0, "error", undefined, repoNotice];
+    assert.deepEqual(displayed, [args, args]);
+});
 
 it("leaves pending cloud confirmation to the sync status", async () => {
     const {fetchPost, notifications} = loadFetchPost(async () => new Response(JSON.stringify({

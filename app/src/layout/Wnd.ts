@@ -41,7 +41,7 @@ import {getAllModels} from "./getAll";
 import {clearCounter} from "./status";
 import {saveScroll} from "../protyle/scroll/saveScroll";
 import {restoreTabPosition, saveTabPosition} from "../protyle/scroll/tabPosition";
-import {saveBackScroll} from "../util/backForward";
+import {saveBackScroll, updateNavigationButtons} from "../util/backForward";
 import {Asset} from "../asset";
 import {newFile} from "../util/newFile";
 import {MenuItem} from "../menus/Menu";
@@ -1048,11 +1048,13 @@ export class Wnd {
 
     private removeTabAction = (id: string, isBatchClose = false, animate = true, isSaveLayout = true, sourceRemoved = false) => {
         let removedTab = false;
+        let removedCustom = false;
         this.children.find((item, index) => {
             if (item.id !== id) {
                 return;
             }
             removedTab = !!item.headElement;
+            removedCustom = removedTab && item.model instanceof Custom;
             /// #if !BROWSER
             if (!sourceRemoved && removedTab && item.model instanceof Editor && item.model.editor) {
                 flushClosingWindowTab(item.model.editor);
@@ -1145,6 +1147,9 @@ export class Wnd {
             resizeTabs(false);
             return true;
         });
+        if (removedCustom) {
+            updateNavigationButtons();
+        }
         // 初始化移除窗口，但 centerLayout 还没有赋值 https://ld246.com/article/1658718634416
         if (window.siyuan.layout.centerLayout) {
             const wnd = getWndByLayout(window.siyuan.layout.centerLayout);

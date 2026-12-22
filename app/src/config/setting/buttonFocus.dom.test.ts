@@ -65,6 +65,7 @@ for (const [entry, theme] of [["base", "daylight"], ["base", "midnight"], ["mobi
                     if (slot.key === "version") about.innerHTML = slot.html();
                 },
                 select() {},
+                button() {},
                 switch() {},
             })});
             const appearance = mount("appearance");

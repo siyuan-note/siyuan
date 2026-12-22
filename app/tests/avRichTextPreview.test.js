@@ -94,7 +94,7 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const {parse} = require("ifdef-loader/preprocessor");
         for (const mobile of [false, true]) {
             const modules = {"./richText": "protyle/render/av/richText", "./richTextValue": "protyle/render/av/richTextValue",

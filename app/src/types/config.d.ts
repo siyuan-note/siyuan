@@ -518,6 +518,7 @@ declare namespace Config {
         | "ru"
         | "sk"
         | "sr"
+        | "sv"
         | "tr"
         | "uk"
         | "th"
@@ -1100,6 +1101,10 @@ declare namespace Config {
          */
         closeWindowOnLastTabClosed: boolean;
         restoreDocPosition: boolean;
+        /** Keep pinned documents in a separate scrolling area on desktop. Defaults to true. */
+        fixedPinnedDocs: boolean;
+        /** Keep pinned documents in a separate scrolling area on mobile. Defaults to true. */
+        mobileFixedPinnedDocs: boolean;
         /**
          * The storage path of the new document created using block references
          */
@@ -1173,6 +1178,8 @@ declare namespace Config {
         showOtherImageMasks: boolean;
         /** 顶栏左键直接复习的卡包 ID，空值时打开卡包选择器。 */
         preferredReviewSetID?: string;
+        /** 文档树自定义复习上次确认的模式，默认 normal（间隔复习），reinforcement 表示强化练习。 */
+        documentReviewMode?: string;
         /** 文档树间隔复习排序，支持 default（默认）、due、difficulty、lapses 和 random。 */
         documentNormalOrder?: string;
         /** 文档树强化练习排序，可选值同 documentNormalOrder，分别记忆上次确认的选择。 */
@@ -1599,12 +1606,22 @@ declare namespace Config {
         riffCard?: IKey;
         /** 继续上次未完成的闪卡复习，默认未绑定。没有可恢复的进度或复习已打开时不执行。 */
         flashcardResumePreviousReview?: IKey;
+        /** 复习时搁置当前闪卡或取消搁置，默认未绑定。 */
+        flashcardBuryCurrent?: IKey;
+        /** 复习时暂停或恢复当前闪卡，默认未绑定。 */
+        flashcardSuspendCurrent?: IKey;
+        /** 复习时确认后重置当前闪卡，默认未绑定。 */
+        flashcardResetCurrent?: IKey;
+        /** 复习时确认后移除当前闪卡，默认未绑定。 */
+        flashcardRemoveCurrent?: IKey;
         /** 打开管理闪卡，默认未绑定。 */
         flashcardManageCards?: IKey;
         config?: IKey;
         dataHistory?: IKey;
         toggleWin?: IKey;
         lockScreen?: IKey;
+        /** 锁定当前工作空间的所有加密笔记本，默认未绑定。 */
+        lockAllEncryptedNotebooks?: IKey;
         recentDocs?: IKey;
         goToTab1?: IKey;
         goToTab2?: IKey;

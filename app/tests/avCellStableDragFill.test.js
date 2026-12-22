@@ -3,12 +3,11 @@ const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const dayjs = require("dayjs");
 
 const directory = path.join(__dirname, "../src/protyle/render/av");
-const source = ts.createSourceFile("cell.ts", readFileSync(path.join(directory, "cell.ts"), "utf8"),
-    ts.ScriptTarget.ES2022, true);
+const source = ts.createSourceFile("cell.ts", readFileSync(path.join(directory, "cell.ts"), "utf8"));
 const declaration = source.statements.find(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "dragFillCellsValue"));
 const compile = text => ts.transpileModule(text, {

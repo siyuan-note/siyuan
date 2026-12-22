@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeHtml} from "../util/escape";
 import {getFlashcardV2TagSelection} from "./flashcardV2State";
 
@@ -33,6 +33,7 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
         resetCardTip: "Reset ${x}", flashcardSaveFailed: "failed", removeCard: "Remove flashcard", selected: "Selected"};
     let presentation = "";
     const context = {
+        visibleCards: new Map(),
         reviewSetID, isMobile: () => mobile, flagDefinitions: [{flag: 2, name: "Blue"}],
         managementOptions: {presets: [{id: "preset", name: "Custom preset"}]},
         flashcardV2FlagMenuItems: (_current: number, _definitions: unknown, select: (flag: number) => void) =>
@@ -78,16 +79,23 @@ const harness = (reviewSetID = "", mobile = false, targets = ["a", "b"], conflic
             requests.push({payload, complete: (saved: boolean, msg = "") => resolve({code: saved ? 0 : -1, msg})});
         }),
     };
-    const script = transpileModule([operation, busy, source.slice(start, end), "openBatchMenu;"].join("\n"),
+    const script = transpileModule([operation, busy, source.slice(start, end), "({openBatchMenu, openCardMenu});"].join("\n"),
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const openMenu = runInNewContext(script, context);
-    openMenu({getBoundingClientRect: () => ({left: 0, bottom: 0})});
+    const {openBatchMenu, openCardMenu} = runInNewContext(script, context);
+    const target = {getBoundingClientRect: () => ({left: 0, bottom: 0})};
+    openBatchMenu(target);
+    const openCard = (id: string, generationStatus = "active") => {
+        items.clear();
+        commands.clear();
+        context.visibleCards.set(id, {card: {id, generationStatus}, reviewState: {}, hasUnresolvedConflict: conflicts.has(id)});
+        openCardMenu(target, {dataset: {id}, querySelector: (): null => null});
+    };
     const apply = (label = "flag-2") => {
         const click = commands.get(label);
         assert.ok(click, label);
         click();
     };
-    return {apply, lang, items, forms, presentation, owner, requests, confirms, element, signal, selectedCardIDs, messages,
+    return {apply, openCard, config: context.window.siyuan.config, lang, items, forms, presentation, owner, requests, confirms, element, signal, selectedCardIDs, messages,
         refreshed: () => refreshed, errors: () => errors};
 };
 const tick = () => new Promise<void>((resolve) => setImmediate(resolve));
@@ -111,7 +119,7 @@ test("batch menu shows the prototype icons and a short pause label with its expl
     for (const mobile of [false, true]) {
         const {items, lang, apply, requests} = harness("", mobile);
         for (const [label, icon] of [[lang.tag, "iconTag"], [lang.flashcardEditLater, "iconClock"],
-            [lang.flashcardReviewSet, "iconDatabase"], [lang.flashcardReviewState, "iconPause"], [lang.setDueTime, "iconCalendar"],
+            [lang.flashcardReviewSet, "iconDeck"], [lang.flashcardReviewState, "iconPause"], [lang.setDueTime, "iconCalendar"],
             [lang.flashcardFlag, "iconFlag"], [lang.flashcardPreset, "iconSettings"], [lang.flashcardPriority, "iconUp"],
             [lang.removeCard, "iconTrashcan"], [lang.cancel, "iconClose"]]) {
             assert.equal(items.get(label)?.icon, icon, label);
@@ -146,7 +154,7 @@ const documentRemoval = () => {
         [item("conflict", "other-block", true), item("same-block-conflict", "kept-block", true), item("removable", "kept-block", false)]];
     const searches: Array<{query: unknown, options: {includeInactive: boolean, offset: number}}> = [];
     const changes: unknown[] = [];
-    const badges: Array<[string, boolean]> = [];
+    const badges: boolean[] = [];
     const messages: string[] = [];
     const dialogs: Array<{isDelete: boolean; text: string; confirm: () => Promise<boolean>}> = [];
     const config = {readonly: false};
@@ -159,7 +167,7 @@ const documentRemoval = () => {
         ensureFlashcardV2: (ready: () => void) => ready(),
         withFetchTimeout: (request: () => Promise<unknown>) => request(),
         showMessage: (message: string) => messages.push(message),
-        markFlashcardV2SourceBlock: (id: string, active: boolean) => badges.push([id, active]),
+        refreshFlashcardV2Badges: () => badges.push(true),
         confirmDialog: (dialog: typeof dialogs[number]) => dialogs.push(dialog),
         fetchSyncPost: async (url: string, payload: typeof searches[number]) => {
             if (url === "/api/flashcard/queryCards") {
@@ -208,7 +216,7 @@ test("document removal previews all pages and retries only the confirmed cards",
         cardIDs: [...h.preview[0].map(item => item.card.id), "removable"],
         expectedStateRevisions: Object.fromEntries([...h.preview[0], h.preview[1][2]]
             .map(item => [item.card.id, item.reviewState.stateRevisionID]))});
-    assert.deepEqual(h.badges, [["removed-block", false], ["kept-block", true]]);
+    assert.deepEqual(h.badges, [true]);
 });
 
 test("document removal does not confirm empty scopes or incomplete conflict information", async () => {
@@ -397,6 +405,54 @@ test("server failure displays its specific message once and escapes markup", asy
     h.requests[0].complete(false, "Invalid <preset>");
     await tick();
     assert.deepEqual(h.messages, [escapeHtml("Invalid <preset>")]);
+    assert.equal(h.owner.batchPending, undefined);
+});
+
+test("single-card removal targets only the menu card and keeps source removal separate", async () => {
+    for (const mobile of [false, true]) {
+        const h = harness("deck", mobile);
+        h.openCard("other");
+        const label = h.lang.flashcardReviewRemoveCard;
+        assert.ok(h.items.has(h.lang.flashcardRemoveSource));
+        assert.equal(h.items.get(label).icon, "iconTrashcan");
+        h.apply(label);
+        assert.equal(h.confirms[0].title, label);
+        assert.equal(h.confirms[0].text, h.lang.flashcardReviewRemoveTip);
+        assert.equal(h.confirms[0].isDelete, true);
+        h.confirms[0].cancel();
+        assert.equal(h.requests.length, 0);
+        h.apply(label);
+        h.confirms[1].accept();
+        h.confirms[1].accept();
+        assert.equal(h.requests.length, 1);
+        assert.equal(h.requests[0].payload.action, "remove");
+        assert.deepEqual(Array.from(h.requests[0].payload.cardIDs as string[]), ["other"]);
+        h.requests[0].complete(true);
+        await tick();
+        assert.equal(h.refreshed(), 1);
+        assert.deepEqual([...h.selectedCardIDs], ["a", "b"]);
+    }
+});
+
+test("single-card removal respects deletion, conflicts, read-only mode and stale confirmations", () => {
+    const h = harness("", false, [], new Set(["conflict"]));
+    const label = h.lang.flashcardReviewRemoveCard;
+    h.openCard("deleted", "deleted");
+    assert.ok(!h.items.has(label));
+    h.openCard("conflict");
+    assert.equal(h.items.get(label).disabled, true);
+    h.openCard("active");
+    h.apply(label);
+    h.config.readonly = true;
+    h.confirms[0].accept();
+    h.openCard("active");
+    assert.equal(h.items.get(label).disabled, true);
+    h.config.readonly = false;
+    h.openCard("active");
+    h.apply(label);
+    h.signal.aborted = true;
+    h.confirms[1].accept();
+    assert.equal(h.requests.length, 0);
     assert.equal(h.owner.batchPending, undefined);
 });
 

@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 import * as themeCompatibility from "./themeCompatibility";
 import * as browserCompatibility from "../protyle/util/browserCompatibility";
 import type {TBrowserNavigator} from "../protyle/util/browserCompatibility";

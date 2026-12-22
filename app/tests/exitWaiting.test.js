@@ -70,7 +70,7 @@ if (process.versions.electron && process.type === "browser") {
     app.whenReady().then(async () => {
         const watchdog = setTimeout(() => app.exit(1), 45000);
         const root = path.join(__dirname, "..");
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const sources = Object.fromEntries(Object.entries({overlayOwnership: "menus/overlayOwnership.ts", dialog: "dialog/index.ts", exit: "dialog/exitRequest.ts", progress: "dialog/progress.ts", message: "dialog/message.ts"})
             .map(([key, file]) => [key, ts.transpileModule(fs.readFileSync(path.join(root, "src", file), "utf8"), {
                 compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},

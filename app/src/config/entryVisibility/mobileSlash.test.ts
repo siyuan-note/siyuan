@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {loadModule} from "../../testSupport/loadModule";
 import * as catalog from "./catalog";
 import * as profile from "./profile";
@@ -20,7 +20,7 @@ test("slash visibility shares profile settings and only platform defaults differ
             window: runtimeWindow,
             require: () => ({...catalog, ...profile, TOOLBAR_ENTRY_ROOT_PATH: "editor.toolbar"}),
         });
-        const source = createSourceFile("extend.ts", readFileSync("src/protyle/hint/extend.ts", "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile("extend.ts", readFileSync("src/protyle/hint/extend.ts", "utf8"));
         const declaration = source.statements.find(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => item.name.getText(source) === "hintSlash"));
         const candidates = ["heading1", "heading2", "code", "newFileRef", "separator_6"].map(id => ({

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import test from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string) => {
     const check = require("node:assert/strict");
@@ -186,10 +186,10 @@ test("mindmap list input preserves rich blocks, branch identity, transaction foc
 }, async () => {
     const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const sourceFile = createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest, true);
+    const sourceFile = createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"));
     const controller = sourceFile.statements.find(isClassDeclaration);
     const names = ["listInput", "change", "replaceClipboardSource", "replaceSourceChildren"];
-    const methods = controller.members.filter(item => names.includes(item.name?.getText(sourceFile)));
+    const methods = controller.members.filter(item => names.includes(getNameOfDeclaration(item)?.getText(sourceFile)));
     assert.equal(methods.length, names.length);
     const source = ["../../wysiwyg/listContext.ts", "summary.ts", "connectors.ts", "appearance.ts", "relationGeometry.ts", "model.ts", "listInput.ts"]
         .map(name => compile(readFileSync(path.join(__dirname, name), "utf8"))).join("\n") +

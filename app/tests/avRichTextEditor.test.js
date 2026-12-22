@@ -563,7 +563,7 @@ const runElectron = async () => {
         webPreferences: {nodeIntegration: true, contextIsolation: false, backgroundThrottling: false, offscreen: true}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const sources = Object.fromEntries(["richTextEditor", "continuousInput", "keydown", "rangeSelect", "viewType", "editorSession", "selectionState", "capabilities", "capabilities.generated"].map(name => ["./" + name,
             ts.transpileModule(readFileSync(path.join(__dirname, `../src/protyle/render/av/${name}.ts`), "utf8"),
                 {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText]));
@@ -572,7 +572,7 @@ const runElectron = async () => {
                 {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText;
         }
         const hintSource = ts.createSourceFile("extend.ts", readFileSync(path.join(__dirname,
-            "../src/protyle/hint/extend.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+            "../src/protyle/hint/extend.ts"), "utf8"));
         const searchRefSource = readFileSync(path.join(__dirname, "../src/protyle/hint/searchRef.ts"), "utf8")
             .replace(/^import .*;\r?\n/gm, "");
         sources.hintRef = ts.transpileModule(searchRefSource + "\n" + hintSource.statements.filter(ts.isVariableStatement).find(statement =>

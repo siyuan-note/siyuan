@@ -5,7 +5,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ModuleKind, ScriptTarget} from "typescript";
+import {transpileModule, ModuleKind, ScriptTarget} from "../../../../testSupport/typescript.mjs";
 import * as dates from "./date";
 import {cellValueIsEmpty, createEmptyAVValue} from "../cellValue";
 import {getConditionalBackground} from "../conditionalColor";

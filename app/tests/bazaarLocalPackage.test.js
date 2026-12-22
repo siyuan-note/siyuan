@@ -2,10 +2,10 @@ const assert = require("node:assert/strict");
 const {readFileSync, writeFileSync, mkdtempSync, rmSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const source = ts.createSourceFile("bazaar.ts", readFileSync(path.join(__dirname,
-    "../src/config/bazaar.ts"), "utf8"), ts.ScriptTarget.ES2021, true);
+    "../src/config/bazaar.ts"), "utf8"));
 const declaration = source.statements.find(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "bazaar"));
 const methods = declaration.declarationList.declarations[0].initializer.properties.filter(property =>

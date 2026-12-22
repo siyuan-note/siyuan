@@ -117,18 +117,21 @@ if (!process.versions.electron) {
             const window = BrowserWindow.fromId(id);
             await new Promise(resolve => window.webContents.once("did-finish-load", resolve));
             const evaluate = code => window.webContents.executeJavaScript(code);
-            await evaluate(`new Promise(resolve => {
+            const waitForTitle = () => evaluate(`new Promise(resolve => {
                 const ready = () => document.getElementById("title").textContent ? resolve() : setTimeout(ready, 20);
                 ready();
             })`);
+            await waitForTitle();
             const invoke = data => evaluate(`require("electron").ipcRenderer.invoke("siyuan-connections", ${JSON.stringify(data)})`);
             assert.equal(await evaluate('document.querySelectorAll("#min, #close, .drag").length'), 3);
             assert.equal(await evaluate('document.querySelectorAll("#local, #localDefault").length'), 0);
             fs.writeFileSync(path.join(profile, "workspace.json"), JSON.stringify(["D:/local-workspace"]));
             assert.deepEqual((await invoke({cmd: "init"})).entries, []);
             assert.ok(await evaluate('document.getElementById("restartTip").textContent.length > 10'));
+            assert.equal(await evaluate('document.getElementById("appLinks").checked'), false);
+            assert.ok(await evaluate('document.getElementById("appLinksTip").textContent.includes("Zotero")'));
             fs.writeFileSync(path.join(os.tmpdir(), "siyuan-connections-preview.png"), (await window.webContents.capturePage()).toPNG());
-            assert.ok(await evaluate(`["trust", "embeds"].every(id => {
+            assert.ok(await evaluate(`["trust", "embeds", "appLinks"].every(id => {
                 const input = document.getElementById(id);
                 const box = input.getBoundingClientRect();
                 const text = input.nextElementSibling.getBoundingClientRect();
@@ -154,9 +157,20 @@ if (!process.versions.electron) {
             assert.equal(restarts[0].origin, origin);
             assert.equal(restarts[0].trustRemoteExtensions, false);
             assert.equal(restarts[0].trustRemoteJSEmbeds, false);
+            assert.equal(restarts[0].trustRemoteAppLinks, false);
             assert.ok((await invoke({cmd: "trust", origin, trustRemoteExtensions: "true"})).error);
             assert.ok((await invoke({cmd: "trust", origin, trustRemoteJSEmbeds: "true"})).error);
+            assert.ok((await invoke({cmd: "trust", origin, trustRemoteAppLinks: "true"})).error);
             assert.equal((await invoke({cmd: "trust", origin, trustRemoteJSEmbeds: true})).entries[0].trustRemoteJSEmbeds, true);
+            assert.equal((await invoke({cmd: "trust", origin, trustRemoteAppLinks: true})).entries[0].trustRemoteAppLinks, true);
+            assert.ok((await invoke({cmd: "trust", origin, trustRemoteAppLinks: true, trustRemoteExtensions: true})).error);
+            const reloaded = new Promise(resolve => window.webContents.once("did-finish-load", resolve));
+            window.webContents.reload();
+            await reloaded;
+            await waitForTitle();
+            assert.equal(await evaluate('document.getElementById("appLinks").checked'), true);
+            await evaluate('document.getElementById("origin").value = "https://example.com:8443"; document.getElementById("origin").dispatchEvent(new Event("input"))');
+            assert.equal(await evaluate('document.getElementById("appLinks").checked'), false);
             assert.ok((await invoke({cmd: "trust", origin: "https://example.com:8443", trustRemoteExtensions: true})).error);
             assert.equal((await invoke({cmd: "trust", origin, trustRemoteExtensions: true})).entries[0].trustRemoteExtensions, true);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, [origin]);
@@ -176,6 +190,7 @@ if (!process.versions.electron) {
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).origins, []);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, []);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedJSEmbedOrigins, []);
+            assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedAppLinkOrigins, []);
             slow = true;
             const pending = invoke({cmd: "check", origin});
             await new Promise(resolve => setTimeout(resolve, 50));
@@ -203,7 +218,7 @@ if (!process.versions.electron) {
                 if (result.error) throw new Error(result.error);
                 return result.value;
             };
-            const ts = require("typescript");
+            const ts = require("../../src/testSupport/typescript.mjs");
             const compile = name => ts.transpileModule(fs.readFileSync(path.join(__dirname, "../../src", name), "utf8"), {
                 compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
             }).outputText;
@@ -247,8 +262,8 @@ if (!process.versions.electron) {
             if (process.env.SIYUAN_CONNECTION_PREVIEW) {
                 const buildDir = path.join(__dirname, "../../stage/build/app");
                 const index = fs.readFileSync(path.join(buildDir, "index.html"), "utf8");
-                const css = index.match(/href="(base\.[^"]+\.css)"/)[1];
-                for (const stylesheet of [path.join(buildDir, css), path.join(__dirname, "../../appearance/themes/daylight/theme.css")]) {
+                const stylesheets = Array.from(index.matchAll(/href="(base\.[^"]+\.css)"/g), match => path.join(buildDir, match[1]));
+                for (const stylesheet of [...stylesheets, path.join(__dirname, "../../appearance/themes/daylight/theme.css")]) {
                     await runDialog(`(() => {
                         const style = document.createElement("style");
                         style.textContent = ${JSON.stringify(fs.readFileSync(stylesheet, "utf8"))};
@@ -264,8 +279,10 @@ if (!process.versions.electron) {
             const windowCount = BrowserWindow.getAllWindows().length;
             assert.equal(await runDialog('document.querySelector("[data-field=trust]").checked'), false);
             assert.equal(await runDialog('document.querySelector("[data-field=embeds]").checked'), false);
+            assert.equal(await runDialog('document.querySelector("[data-field=appLinks]").checked'), false);
             await runDialog('document.querySelector("[data-field=trust]").checked = true; document.querySelector("[data-field=trust]").dispatchEvent(new Event("change"))');
             await runDialog('document.querySelector("[data-field=embeds]").click()');
+            await runDialog('document.querySelector("[data-field=appLinks]").click()');
             await runDialog('window.openRemoteConnection(); document.querySelector("[data-field=connect]").click()');
             await waitDialog('!document.querySelector("[data-field=auth]").classList.contains("fn__none")');
             assert.equal(BrowserWindow.getAllWindows().length, windowCount);
@@ -277,6 +294,7 @@ if (!process.versions.electron) {
             assert.equal(restarts[1].origin, origin);
             assert.equal(restarts[1].trustRemoteExtensions, true);
             assert.equal(restarts[1].trustRemoteJSEmbeds, true);
+            assert.equal(restarts[1].trustRemoteAppLinks, true);
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, [origin]);
             assert.ok((await handler({sender: dialogHost.webContents, senderFrame: {}}, {cmd: "init", dialog: true})).error);
             await runDialog('document.querySelector("[data-field=cancel]").click()');
@@ -291,13 +309,27 @@ if (!process.versions.electron) {
                 await waitDialog('document.querySelector(".b3-dialog--open")');
                 await new Promise(resolve => setTimeout(resolve, 200));
                 fs.writeFileSync(path.join(os.tmpdir(), "siyuan-connection-trust-preview.png"), (await dialogHost.webContents.capturePage()).toPNG());
+                dialogHost.setContentSize(510, 540);
+                await waitDialog("innerWidth <= 510 && innerHeight <= 540");
+                await runDialog('document.documentElement.style.setProperty("--b3-font-size", "20px")');
+                assert.ok(await runDialog(`(() => {
+                    const content = document.querySelector(".b3-dialog__content");
+                    const links = document.querySelector("[data-field=appLinks]");
+                    links.scrollIntoView({block: "center"});
+                    const rect = links.getBoundingClientRect();
+                    const actions = document.querySelector(".b3-dialog__action").getBoundingClientRect();
+                    return content.scrollWidth <= content.clientWidth && rect.top >= content.getBoundingClientRect().top &&
+                        rect.bottom <= actions.top && actions.bottom <= innerHeight;
+                })()`));
             }
             await runDialog('document.querySelector("[data-field=origin]").value = "https://example.com:8443"; document.querySelector("[data-field=origin]").dispatchEvent(new Event("input"))');
             assert.equal(await runDialog('document.querySelector("[data-field=trust]").checked'), false);
             assert.equal(await runDialog('document.querySelector("[data-field=embeds]").checked'), false);
+            assert.equal(await runDialog('document.querySelector("[data-field=appLinks]").checked'), false);
             await runDialog(`document.querySelector("[data-field=origin]").value = ${JSON.stringify(origin)}; document.querySelector("[data-field=origin]").dispatchEvent(new Event("input"))`);
             assert.equal(await runDialog('document.querySelector("[data-field=trust]").checked'), true);
             assert.equal(await runDialog('document.querySelector("[data-field=embeds]").checked'), true);
+            assert.equal(await runDialog('document.querySelector("[data-field=appLinks]").checked'), true);
             await runDialog('document.querySelector("[data-field=history] input").click()');
             await waitDialog('!document.querySelector("[data-field=trust]").checked');
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedOrigins, []);
@@ -305,9 +337,14 @@ if (!process.versions.electron) {
             await waitDialog('!document.querySelector("[data-field=connect]").disabled');
             assert.equal(restarts[2].trustRemoteExtensions, false);
             assert.equal(restarts[2].trustRemoteJSEmbeds, true);
+            assert.equal(restarts[2].trustRemoteAppLinks, true);
             await runDialog('document.querySelectorAll("[data-field=history] input")[1].click()');
             await waitDialog('!document.querySelector("[data-field=embeds]").checked');
             assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedJSEmbedOrigins, []);
+            assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedAppLinkOrigins, [origin]);
+            await runDialog('document.querySelectorAll("[data-field=history] input")[2].click()');
+            await waitDialog('!document.querySelector("[data-field=appLinks]").checked');
+            assert.deepEqual(readConnections(path.join(profile, "connections.json")).trustedAppLinkOrigins, []);
             dialogHost.destroy();
             otherWindow.destroy();
             console.log("Connection manager passed");

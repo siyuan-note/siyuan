@@ -450,6 +450,8 @@ var (
 	// 解锁及挂载均保留源格式与认证检查；失败时不发布解锁状态或修复源数据。
 	UnlockAndOpenNotebook = define[UnlockNotebookRequest, Null]("unlockAndOpenNotebook", "/api/notebook/unlockAndOpenNotebook", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	LockNotebook          = define[NotebookIDRequest, Null]("lockNotebook", "/api/notebook/lockNotebook", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+	// 手动锁定当前工作空间所有已解锁的加密笔记本，含未挂载的笔记本。请求体为 {}，不受闲置和跟随系统锁屏设置影响。
+	LockAllEncryptedNotebooks = define[EmptyRequest, Null]("lockAllEncryptedNotebooks", "/api/notebook/lockAllEncryptedNotebooks", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	// 保存本机加密笔记本锁屏策略，成功后广播 system 设置变更通知，供其他客户端重新读取配置。
 	SetEncryptedNotebookFollowSystemLock = define[EncryptedNotebookFollowSystemLockRequest, Null]("setEncryptedNotebookFollowSystemLock", "/api/notebook/setEncryptedNotebookFollowSystemLock", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "system"}}, "POST")
 	LockEncryptedNotebooksOnSystemLock   = define[EmptyRequest, Null]("lockEncryptedNotebooksOnSystemLock", "/api/notebook/lockEncryptedNotebooksOnSystemLock", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
@@ -515,7 +517,9 @@ var GetDocTitle = define[DocumentTitleRequest, DocumentTitleData]("getDocTitle",
 
 var GetDocsInfo = define[DocsInfoRequest, []*DocInfo]("getDocsInfo", "/api/block/getDocsInfo", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 
-// 发布只读会话只统计文档正文，响应省略 statWithEmbed 和 embedStat。
+// includeLocations 默认为 false。启用后按文档顺序列出正文和数据库的引用 (ref) 和图片 (image)，重复项保留。
+// blockID 指向来源块或数据库块，text 为显示文本。无条目时省略 locations，嵌入查询结果不计入明细。
+// 发布只读会话只统计文档正文，响应省略 locations、statWithEmbed 和 embedStat。
 var GetTreeStat = define[TreeStatRequest, TreeStatData]("getTreeStat", "/api/block/getTreeStat", AuthenticatedAccess, JSONBody, ResponseOptions{}, "POST")
 
 var TransferBlockRef = define[TransferBlockRefRequest, Null]("transferBlockRef", "/api/block/transferBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
@@ -1652,6 +1656,7 @@ var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables"
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。
 // SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。
+// documentReviewMode 记忆文档树自定义复习上次确认的模式 normal（默认）或 reinforcement，省略保留原值，null 或未知值恢复 normal。
 // 文档树自定义复习分别使用 documentNormalOrder 和 documentReinforcementOrder 记忆间隔复习和强化练习的排序。
 // 可选 default、due、difficulty、lapses 或 random，省略保留原值，null 或未知值恢复 default。
 var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard", "/api/setting/setFlashcard", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "flashcard", Merge: true}}, "POST")
@@ -1686,6 +1691,7 @@ var PatchSetting = define[PatchSettingRequest, *SettingPatchData]("patchSetting"
 var SetExport = define[SetExportRequest, *SettingExport]("setExport", "/api/setting/setExport", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "export", Merge: true}}, "POST")
 
 // SetFiletree 使用与启动、导入相同的路径和数值规范化规则。
+// fixedPinnedDocs 和 mobileFixedPinnedDocs 分别控制桌面端和移动端置顶区域独立滚动，默认 true，省略保留现值，null 恢复默认。
 // maxListCount 小于 1 回退 512，largeFileWarningSize 小于 2 回退 8，两者大于 10240 时截断至 10240。
 var SetFiletree = define[SetFiletreeRequest, *SettingFileTree]("setFiletree", "/api/setting/setFiletree", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "fileTree", Merge: true}}, "POST")
 
@@ -2114,6 +2120,9 @@ var SystemGetCustomFonts = define[EmptyRequest, []*SystemCustomFont]("getCustomF
 
 // 发布只读会话可读取内置表情及当前有权访问的文档引用的自定义表情。
 var SystemGetEmojiConf = define[EmptyRequest, []*SystemEmojiGroup]("getEmojiConf", "/api/system/getEmojiConf", AuthenticatedAccess, NoBody, ResponseOptions{}, "POST")
+
+// 读取移动端启动时是否选择工作空间。仅限移动端管理员，未设置时为关闭。
+var SystemGetMobileWorkspaceSelection = define[EmptyRequest, SystemMobileWorkspaceSelection]("getMobileWorkspaceSelection", "/api/system/getMobileWorkspaceSelection", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 var SystemGetMobileWorkspaces = define[EmptyRequest, []string]("getMobileWorkspaces", "/api/system/getMobileWorkspaces", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 var SystemGetSysFonts = define[EmptyRequest, []*SystemFont]("getSysFonts", "/api/system/getSysFonts", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 var SystemGetWorkspaces = define[EmptyRequest, []*SystemWorkspace]("getWorkspaces", "/api/system/getWorkspaces", AuthenticatedAccess, NoBody, ResponseOptions{}, "POST")
@@ -2174,6 +2183,9 @@ var SystemSetAccessAuthCode = define[SystemAccessAuthCodeRequest, Null]("setAcce
 var SystemSetAppearanceMode = define[SystemAppearanceModeRequest, SystemAppearanceData]("setAppearanceMode", "/api/system/setAppearanceMode", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "appearance"}}, "POST")
 var SystemSetOIDC = define[SystemOIDCRequest, *SystemOIDC]("setOIDC", "/api/system/setOIDC", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "system"}}, "POST")
 var SystemSetUILayout = define[SystemUILayoutRequest, Null]("setUILayout", "/api/system/setUILayout", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "uiLayout", Mode: SettingSilent}}, "POST")
+
+// 设置移动端冷启动时是否选择工作空间。仅限可写移动端管理员，对本机所有工作空间生效，不同步。应用内主动切换会跳过一次选择。
+var SystemSetMobileWorkspaceSelection = define[SystemMobileWorkspaceSelection, SystemMobileWorkspaceSelection]("setMobileWorkspaceSelection", "/api/system/setMobileWorkspaceSelection", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 var SystemSetWorkspaceDir = define[SystemPathRequest, Null]("setWorkspaceDir", "/api/system/setWorkspaceDir", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // SystemAddUIProcess 从 URL 查询参数读取正整数 pid，不读取请求体；无效 pid 或注册表已满时返回空 200。

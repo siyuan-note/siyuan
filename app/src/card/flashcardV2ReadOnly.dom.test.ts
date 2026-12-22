@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 const browserCase = async (source: string, luteSource: string, reviewCSS: string, previewSource: string, modeSource: string,
@@ -33,8 +33,9 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
         new Function("exports", "require", script)(exports, (id: string) => modules[id]);
         return exports;
     };
-    const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal, flashcardV2ReferenceHTML, selectFlashcardV2References} =
-        load(source, {"../util/escape": {escapeAttr: String}}) as typeof import("./flashcardV2Render");
+    const {makeFlashcardV2ContentReadOnly: protect, prepareFlashcardV2Reveal, flashcardV2ReferenceHTML,
+        selectFlashcardV2References, renderFlashcardV2AnkiTemplate, prepareFlashcardV2AnkiLayout, createFlashcardV2TemplateStyle} =
+        load(source, {"../util/escape": {escapeAttr: String}, "./flashcardV2Contract": load(tabsModules.contract)}) as typeof import("./flashcardV2Render");
     for (const label of ["front", "back", "context", "explanation"]) {
         const surface = mount();
         const paragraph = surface.querySelector<HTMLElement>('[contenteditable="true"]');
@@ -121,6 +122,61 @@ const browserCase = async (source: string, luteSource: string, reviewCSS: string
     const mode = {} as typeof import("./flashcardMode");
     new Function("exports", modeSource)(mode);
     new Function("exports", "module", purifySource)(undefined, undefined);
+    const anki = {
+        card: {id: "card", variantKey: "anki-card:1"},
+        source: {sourceType: "anki"},
+        schema: {fields: [{id: "sound", name: "Sound"}]},
+        references: [{fieldID: "sound", entityID: "clip", entityType: "block", role: "field", sort: 1}],
+        template: {
+            frontSpec: {type: "anki", markup: "{{#Sound}}{{Sound}}{{/Sound}}"},
+            backSpec: {type: "anki", markup: '{{FrontSide}}<audio controls="controls" src="https://example.org/audio.mp3"></audio>'},
+        },
+    };
+    const fields = {clip: '<audio controls="controls" src="assets/anki-test.mp3" onplay="alert(1)"></audio>'};
+    const questionHTML = renderFlashcardV2AnkiTemplate(anki, "front", fields);
+    const answerHTML = renderFlashcardV2AnkiTemplate(anki, "back", fields, questionHTML);
+    const face = document.createElement("template");
+    for (const html of [questionHTML, answerHTML]) {
+        face.innerHTML = html;
+        const audio = face.content.querySelector("audio");
+        check.equal(audio.controls, true);
+        check.equal(audio.getAttribute("src"), "assets/anki-test.mp3");
+        check.equal(audio.hasAttribute("onplay"), false);
+    }
+    check.equal(face.content.querySelectorAll("audio")[1].hasAttribute("src"), false);
+
+    const markup = "<div>🔴 {{Sound}}</div>";
+    const originalMarkup = '<div style="text-align:left;font-size:20px;line-height:1.6;position:fixed;background:url(https://example.org/image)" ' +
+        'onclick="alert(1)">private</div>';
+    const styled = {...anki, template: {...anki.template, frontSpec: {type: "anki", markup},
+        contextPolicy: {anki: {qfmt: originalMarkup, afmt: '<b style="font-size:44px">mismatch</b>'}}}};
+    const prepared = prepareFlashcardV2AnkiLayout(styled);
+    check.equal(styled.template.frontSpec.markup, markup);
+    check.equal(prepared.template.backSpec.markup, anki.template.backSpec.markup);
+    check.doesNotMatch(prepared.template.style, /position|url|44px/);
+    const paragraph = '<div data-type="NodeParagraph"><div contenteditable="true"><strong>Word</strong></div></div>';
+    const audioBlock = '<div data-type="NodeAudio"><div class="iframe-content">' + fields.clip + "</div></div>";
+    const field = (content: string) => ({clip: '<div data-type="NodeSuperBlock">' + content + '<div class="protyle-attr"></div></div>'});
+    const surface = document.createElement("div");
+    surface.className = "card__v2-anki-face";
+    surface.style.width = "180px";
+    const scoped = createFlashcardV2TemplateStyle(prepared.template.style, surface);
+    document.body.append(scoped, surface);
+    surface.innerHTML = renderFlashcardV2AnkiTemplate(prepared, "front", field(paragraph + audioBlock));
+    const word = surface.querySelector("strong");
+    const marker = document.createRange();
+    marker.selectNodeContents(surface.firstChild.firstChild);
+    check.equal(getComputedStyle(word).fontSize, "20px");
+    check.equal(getComputedStyle(word).textAlign, "left");
+    check.ok(Math.abs(marker.getBoundingClientRect().top - word.getBoundingClientRect().top) < 2);
+    check.equal(surface.querySelector("audio").controls, true);
+    check.ok(surface.scrollWidth <= surface.clientWidth);
+    check.doesNotMatch(surface.innerHTML, /onclick|private|onplay|contenteditable|style=/);
+    surface.innerHTML = renderFlashcardV2AnkiTemplate(prepared, "front", field(paragraph + paragraph));
+    check.equal(surface.querySelectorAll('[data-type="NodeParagraph"]').length, 2);
+    surface.remove();
+    scoped.remove();
+
     const query = '<div data-type="NodeBlockQueryEmbed" data-node-id="query" data-content="select">';
     const sourceDOM = `<div data-node-id="source">${query}</div>` +
         '<div data-type="NodeBlockQueryEmbed" data-node-id="js" data-content="//!js"></div></div>';
@@ -310,7 +366,7 @@ test("review content stays read-only, renders query embeds, switches tabs and ma
     const mode = compileModule("src/card/flashcardMode.ts");
     const tabsSource = transpileModule(session.slice(session.indexOf("const renderFlashcardV2Tabs ="), end),
         {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const tabsModules = {render: compileModule("src/protyle/render/tabsRender.ts"),
+    const tabsModules = {contract: compileModule("src/card/flashcardV2Contract.ts"), render: compileModule("src/protyle/render/tabsRender.ts"),
         state: compileModule("src/protyle/render/tabsState.ts"), visibility: compileModule("src/protyle/render/tabsVisibility.ts")};
     const embedSource = transpileModule(session.slice(session.indexOf("const loadFlashcardV2QueryEmbeds ="),
         session.indexOf("const loadFlashcardV2DOMs =")), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

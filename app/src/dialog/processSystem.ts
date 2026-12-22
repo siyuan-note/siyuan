@@ -3,7 +3,8 @@ import {clearReloadSnapshot} from "../layout/reloadSnapshot";
 import {renderBazaarInstall, updateBazaarInstallProgress} from "../config/bazaar/installTask";
 import {getSettingsWindowHost} from "../config/setting/windowContext";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
-import {withFetchTimeout} from "../util/fetchTimeout";
+import {isEncryptedBox} from "../util/pathName";
+import {exportSystemLog} from "../util/exportSystemLog";
 /// #if !MOBILE
 import {exportLayout} from "../layout/util";
 import {getDockByType} from "../layout/tabUtil";
@@ -21,7 +22,7 @@ import {escapeHtml, escapeHtmlTextAndAttr} from "../util/escape";
 import {needSubscribe} from "../util/needSubscribe";
 import {hideAllElements} from "../protyle/ui/hideElements";
 import {saveMobileLayout} from "../mobile/util/saveLayout";
-import {isInAndroid, isInHarmony, isInIOS, saveExportFile, setStorageVal} from "../protyle/util/compatibility";
+import {isInAndroid, isInHarmony, isInIOS, setStorageVal} from "../protyle/util/compatibility";
 import {emitToPlugins} from "../plugin/EventBusCore";
 import {createHostQuitGuard} from "./hostQuit";
 import {requestSystemExit, updateExitProgressStatus} from "./exitRequest";
@@ -137,6 +138,25 @@ export const setDefRefCount = (data: {
         } else if (data.rootRefCount > 0) {
             liElement.insertAdjacentHTML("beforeend", `<span class="popover__block counter b3-tooltips b3-tooltips__nw" aria-label="${window.siyuan.languages.ref}">${data.rootRefCount}</span>`);
         }
+    }
+};
+
+let lockingNotebooks = false;
+
+export const lockAllEncryptedNotebooks = async () => {
+    if (lockingNotebooks || window.siyuan.config.readonly || window.siyuan.isPublish) {
+        return;
+    }
+    lockingNotebooks = true;
+    try {
+        // 先提交本窗口尚未发送的标题和正文，再由内核统一锁定，避免遗漏其他窗口或未挂载的笔记本。
+        await Promise.all(getAllEditor().filter(editor => editor?.protyle?.wysiwyg && isEncryptedBox(editor.protyle.notebookId))
+            .map(editor => editor.flushPendingTransactions()));
+        await fetchSyncPost("/api/notebook/lockAllEncryptedNotebooks", {});
+    } catch {
+        showMessage(window.siyuan.languages.confirmActionFailed, 0, "error");
+    } finally {
+        lockingNotebooks = false;
     }
 };
 
@@ -334,28 +354,7 @@ export const transactionError = (msg?: string) => {
     });
     dialog.element.setAttribute("data-key", Constants.DIALOG_STATEEXCEPTED);
     const exportButton = dialog.element.querySelector<HTMLButtonElement>('[data-action="export-log"]');
-    exportButton?.addEventListener("click", async () => {
-        exportButton.disabled = true;
-        try {
-            const response = await withFetchTimeout(
-                signal => fetchSyncPost("/api/system/exportLog", {}, undefined, true, signal), undefined, 30000);
-            if (!dialog.element.isConnected || response.code !== 0) {
-                return;
-            }
-            if (response.data?.zip) {
-                await saveExportFile(response.data.zip);
-            } else {
-                showMessage(window.siyuan.languages._kernel[290], 6000, "error");
-            }
-        } catch (error) {
-            console.warn(error);
-            if (dialog.element.isConnected) {
-                showMessage(window.siyuan.languages._kernel[290], 6000, "error");
-            }
-        } finally {
-            exportButton.disabled = false;
-        }
-    });
+    exportButton?.addEventListener("click", () => exportSystemLog(exportButton, dialog.element));
     dialog.element.querySelector('[data-action="exit"]').addEventListener("click", () => {
         /// #if MOBILE
         exitSiYuan();

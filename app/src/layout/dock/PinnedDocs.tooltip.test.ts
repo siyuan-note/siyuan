@@ -5,13 +5,14 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
     document.body.innerHTML = "<style>.fn__none{display:none}li{width:200px;height:28px}#tooltip{position:fixed}</style>" +
         '<ul id="pinned"></ul><ul id="ordinary"></ul><div id="tooltip" class="fn__none"></div>';
     window.siyuan = {config: {readonly: false, fileTree: {docIconClickMode: 1}}, notebooks: [], languages: {
+        more: "More", newSubDoc: "New subdocument",
         bookmark: "Bookmark", name: "Name", alias: "Alias", memo: "Memo", includeSubFile: " (x children)",
         modifiedAt: "Modified", createdAt: "Created", closeNotebook: "Closed notebook", _kernel: {16: "Untitled"},
     }} as unknown as typeof window.siyuan;
@@ -118,6 +119,18 @@ const browserCases = async (sources: Record<string, string>) => {
             check.ok(tip.textContent.includes(value), `missing tooltip detail: ${value}`);
         }
         check.equal(tip.querySelector("img, tag"), null, "metadata remains plain text");
+        for (const [selector, label] of [["[data-pin-more]", "More"], ["[data-pin-new]", "New subdocument"]]) {
+            const action = pinned.querySelector<HTMLElement>(selector);
+            action.style.cssText = "position:fixed;top:100px;left:200px;width:22px;height:22px";
+            action.querySelector("svg").dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+            check.ok(tooltip.isTooltipOpenFor(action));
+            check.equal(tip.textContent, label);
+            check.ok(tip.getBoundingClientRect().bottom <= action.getBoundingClientRect().top);
+            action.style.top = "0px";
+            action.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
+            check.ok(tip.getBoundingClientRect().top >= action.getBoundingClientRect().bottom);
+        }
+        title.dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
         expanded.querySelector(".b3-list-item__text").dispatchEvent(new MouseEvent("mouseover", {bubbles: true}));
         check.ok(tip.textContent.includes(doc.name), "expanded documents preserve the same title");
         title.setAttribute("aria-label", (helper as typeof import("../../util/fileTreeTooltip")).genFileTreeDocAriaLabel(doc));

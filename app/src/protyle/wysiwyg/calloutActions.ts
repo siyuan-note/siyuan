@@ -10,6 +10,10 @@ export const bindCalloutActions = (protyle: IProtyle, root: HTMLElement) => {
             return;
         }
         let fold = header.querySelector<HTMLButtonElement>(':scope > button[data-callout-action="fold"]');
+        if (!block.querySelector(":scope > .callout-content > [data-node-id]")) {
+            fold?.remove();
+            return;
+        }
         if (!fold) {
             fold = document.createElement("button");
             fold.type = "button";
@@ -50,6 +54,9 @@ export const bindCalloutActions = (protyle: IProtyle, root: HTMLElement) => {
     scan(root);
     const observer = new MutationObserver(records => {
         for (const record of records) {
+            if (record.type === "childList" && record.target instanceof Element && record.target.classList.contains("callout-content")) {
+                record.target.parentElement?.querySelectorAll<HTMLElement>(":scope > .callout-info").forEach(render);
+            }
             if (record.type === "attributes") {
                 const block = record.target as HTMLElement;
                 if (block.dataset.type === "NodeCallout") {

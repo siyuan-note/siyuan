@@ -3,13 +3,13 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {shouldCaptureHintUndoFocus} from "./blockHintRange";
 
-const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"));
 const declaration = source.statements.find(node => isClassDeclaration(node) && node.name.text === "Hint");
 assert.ok(declaration && isClassDeclaration(declaration));
-const fill = declaration.members.filter(member => ["fill", "consumeRefBracketClose", "openNewTableCell"].includes(member.name?.getText(source)))
+const fill = declaration.members.filter(member => ["fill", "consumeRefBracketClose", "openNewTableCell"].includes(getNameOfDeclaration(member)?.getText(source)))
     .map(member => member.getText(source)).join("\n");
 
 for (const scenario of ["replace", "insert", "empty-list-item", "list-item"]) {

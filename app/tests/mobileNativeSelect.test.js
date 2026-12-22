@@ -5,7 +5,7 @@ const os = require("node:os");
 const path = require("node:path");
 const {test} = require("node:test");
 const {promisify} = require("node:util");
-const {ModuleKind, transpileModule} = require("typescript");
+const {ModuleKind, transpileModule} = require("../src/testSupport/typescript.mts");
 
 const runCases = source => {
     const check = require("node:assert/strict");

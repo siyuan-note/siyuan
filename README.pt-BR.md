@@ -31,6 +31,7 @@
 | <a href="README.tr.md">Türkçe</a>
 | <b>Português</b>
 | <a href="README.vi.md">Tiếng Việt</a>
+| <a href="README.ar.md">العربية</a>
 </p>
 
 ---

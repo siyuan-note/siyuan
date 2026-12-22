@@ -4,7 +4,7 @@ import {test} from "node:test";
 import {compile, Logger} from "sass";
 import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
 import {countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeAttr, escapeHtml} from "../util/escape";
@@ -241,7 +241,7 @@ test("opening review queue management loads the current card ahead of the first 
         (_id: string, _name: string, offset: number, filters: {context: unknown}, _options: unknown, _grouped: boolean,
             owner: unknown, preserve: boolean) => { input = {offset, filters, owner, preserve}; });
     const load = new Function("offset", "owner", "preserve", "isCurrent", "options", "listQuery", "orderedCardIDs", "queryPage",
-        "fetchSyncPost", "renderCards", compileSnippet(page));
+        "fetchSyncPost", "renderCards", "const filters = {}; " + compileSnippet(page));
     openManagement({cardID: "current", sourceID: "source", queue: true, queueCardIDs: ["first", "current"]});
     assert.ok(input);
     assert.equal(input.preserve, false);
@@ -642,7 +642,7 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     const helpers = source.slice(source.indexOf("const openFlashcardManagement ="), source.indexOf("export const mountFlashcardManagement =")) +
         source.slice(source.indexOf("const saveFlashcardManagementFilters ="), source.indexOf("const openFlashcardV2ReviewSetCards ="));
     const storage = {flashcards: {groupBySource: true, managementSort: {sortBy: "createdAt", sortDescending: true}, managementFilters: {
-        global: {flag: "2"},
+        global: {flag: "2", deckIDs: ["a", "b"]},
         "notebook:fixed": {content: "find me", notebookID: "other"},
     }}};
     let filters: Record<string, unknown>;
@@ -666,6 +666,11 @@ test("management restores filters per entry and clearing them keeps the fixed sc
     assert.equal(storage.flashcards.managementFilters["notebook:fixed"], undefined);
     assert.equal(storage.flashcards.managementFilters.global.flag, "2");
     assert.equal(storage.flashcards.groupBySource, true);
+    open("", "Manage", "global");
+    assert.deepEqual(filters.deckIDs, ["a", "b"]);
+    open("c", "Deck", "global");
+    assert.equal(filters.deckIDs, undefined);
+    assert.deepEqual(storage.flashcards.managementFilters.global.deckIDs, ["a", "b"]);
     open("", "Manage", "notebook:fixed", {notebookID: "fixed"});
     assert.deepEqual((owner as {sort?: unknown}).sort, {sortBy: "createdAt", sortDescending: true});
     assert.equal(filters.content, undefined);
@@ -695,7 +700,7 @@ test("the source preview ignores a superseded request and a response after the m
         sourceDetails: {innerHTML: ""}, management: {dataset: {}}, owner: {showAnswer: true}, escapeHtml, reviewStateLabel: () => "Review",
         lang: {loading: "Loading", flashcardInheritedPreset: "Inherit: ${name}", default: "Default"},
         managementOptions: {presets: []}, tagNames: new Map(),
-        deck: {querySelector: (): null => null}, loadFlashcardManagementText() {},
+        deck: {querySelectorAll: (): never[] => []}, loadFlashcardManagementText() {},
         listenerOptions: {signal: controller.signal},
         window: {siyuan: {languages: {loading: "Loading", emptyContent: "Empty"}},
             DOMPurify: {sanitize: (value: string) => { sanitized = value; return value; }}},
@@ -1097,4 +1102,51 @@ test("image occlusion previews use the matching source image and retain its note
     assert.equal(result.local.thumbnail, "assets/Atlas-20261201080000-abcd123.png?box=notebook&style=thumb");
     assert.equal(result.external.front, "Remote diagram");
     assert.equal(result.external.thumbnail, undefined);
+});
+
+test("Anki management summaries follow the card template instead of note field order", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const sources = browserSources({preview: "src/card/flashcardV2ManagementText.ts", render: "src/card/flashcardV2Render.ts",
+        contract: "src/card/flashcardV2Contract.ts", ordered: "src/card/flashcardV2OrderedSummary.ts"});
+    const output = await runBrowserCase(async data => {
+        new Function("exports", "module", data.purify)(undefined, undefined);
+        const names = ["word", "first", "last", "middle", "empty"];
+        const model = {
+            card: {id: "test", variantKey: "anki-card:1", variantData: {ord: 0}}, source: {sourceType: "anki"},
+            schema: {fields: names.map(id => ({id, name: id}))},
+            references: names.map((id, sort) => ({fieldID: id, entityID: id, entityType: "block", sort, role: "field"})),
+            template: {
+                frontSpec: {type: "anki", fieldIDs: ["word"], markup: "{{word}}"},
+                backSpec: {type: "anki", fieldIDs: names, markup: "{{FrontSide}}<hr>{{first}} {{#empty}}skip{{/empty}}{{middle}} {{last}}"},
+            },
+        };
+        const blocks = new Map([["word", "Question"], ["first", "A"], ["middle", "B"], ["last", "C"], ["empty", ""]]);
+        const dependencies: Record<string, unknown> = {
+            "../constants": {Constants: {ZWSP: "\u200b"}},
+            "../util/escape": {escapeAttr: String},
+            "../util/fetch": {fetchSyncPost: async (route: string, args: {ids: string[]}) => ({code: 0,
+                data: route.endsWith("getRenderModel") ? model : Object.fromEntries(args.ids.map(id => [id, blocks.get(id)]))})},
+        };
+        const load = (source: string) => {
+            const exports = {};
+            new Function("exports", "require", source)(exports, (name: string) => dependencies[name] || {});
+            return exports;
+        };
+        dependencies["./flashcardV2Contract"] = load(data.contract);
+        dependencies["./flashcardV2Render"] = load(data.render);
+        dependencies["./flashcardV2OrderedSummary"] = load(data.ordered);
+        const {loadFlashcardManagementText} = load(data.preview) as typeof import("./flashcardV2ManagementText");
+        const results: string[][] = [];
+        const summarize = () => loadFlashcardManagementText([{card: model.card}], new AbortController().signal, (_, text) => {
+            results.push([text.front, text.back]);
+        });
+        await summarize();
+        blocks.set("word", "One {{c1::two::hint}}");
+        model.template.frontSpec.markup = "{{cloze:word}}";
+        model.template.backSpec.markup = "{{cloze:word}}";
+        await summarize();
+        return JSON.stringify(results);
+    }, {...sources, purify: readFileSync("stage/protyle/js/protyle-html.js", "utf8")}, "", {show: false});
+    assert.deepEqual(JSON.parse(output.trim()), [["Question", "A B C"], ["One hint", "One two"]]);
 });

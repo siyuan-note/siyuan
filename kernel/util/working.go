@@ -34,7 +34,7 @@ var Mode = "prod"
 // SystemTempDir 保存工作空间初始化重定向之前的系统临时目录。
 var SystemTempDir = os.TempDir()
 
-const Ver = "3.9.1-beta.4"
+const Ver = "3.9.1-rc.2"
 
 // IsReleaseVer 判断是否为正式版（不含 alpha、beta、rc 等预发布标识）。
 func IsReleaseVer(ver string) bool {
@@ -268,6 +268,9 @@ func GetBootProgress() int32 {
 }
 
 func SetBooted() {
+	if IsMobileContainer() {
+		updateMobileWorkspaceUse(true)
+	}
 	// 先置进度为 100 再写 details，保证前端轮询/SSE 读到 progress>=100 时一定满足跳转条件，
 	// 避免 "先写 details 后写 progress" 造成的 "Finishing boot... 但进度未满" 竞态窗口
 	bootProgress.Store(100)
@@ -464,9 +467,13 @@ func RemoveWorkspacePath(paths []string, target string) []string {
 	return result
 }
 
-func ReadWorkspacePaths() (ret []string, err error) {
+func ReadWorkspacePaths() ([]string, error) {
+	return readWorkspacePaths(Container, HomeDir)
+}
+
+func readWorkspacePaths(container, home string) (ret []string, err error) {
 	ret = []string{}
-	workspaceConf := filepath.Join(HomeDir, ".config", "siyuan", "workspace.json")
+	workspaceConf := filepath.Join(home, ".config", "siyuan", "workspace.json")
 	data, err := os.ReadFile(workspaceConf)
 	if err != nil {
 		msg := fmt.Sprintf("read workspace conf [%s] failed: %s", workspaceConf, err)
@@ -483,9 +490,9 @@ func ReadWorkspacePaths() (ret []string, err error) {
 	}
 
 	var tmp []string
-	workspaceBaseDir := filepath.Dir(HomeDir)
+	workspaceBaseDir := filepath.Dir(home)
 	for _, d := range ret {
-		if ContainerIOS == Container && strings.Contains(d, "/Documents/") {
+		if ContainerIOS == container && strings.Contains(d, "/Documents/") {
 			// iOS 端沙箱路径会变化，需要转换为相对路径再拼接当前沙箱中的工作空间基路径
 			d = d[strings.Index(d, "/Documents/")+len("/Documents/"):]
 			d = filepath.Join(workspaceBaseDir, d)
@@ -504,9 +511,13 @@ func ReadWorkspacePaths() (ret []string, err error) {
 	return
 }
 
-func WriteWorkspacePaths(workspacePaths []string) (err error) {
+func WriteWorkspacePaths(workspacePaths []string) error {
+	return writeWorkspacePaths(HomeDir, workspacePaths)
+}
+
+func writeWorkspacePaths(home string, workspacePaths []string) (err error) {
 	workspacePaths = DeduplicateWorkspacePaths(workspacePaths)
-	workspaceConf := filepath.Join(HomeDir, ".config", "siyuan", "workspace.json")
+	workspaceConf := filepath.Join(home, ".config", "siyuan", "workspace.json")
 	data, err := gulu.JSON.MarshalJSON(workspacePaths)
 	if err != nil {
 		msg := fmt.Sprintf("marshal workspace conf [%s] failed: %s", workspaceConf, err)

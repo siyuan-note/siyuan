@@ -422,23 +422,35 @@ test("deep-link startup waits for the interface before showing the window and fo
     assert.deepEqual(window.messages, [["siyuan-open-url", url]]);
 });
 
-test("ready hidden startup stays minimized and restores its saved maximized state later", (t) => {
-    const {context, ipcMain, Window} = mainWindowSetup(t);
-    const boot = new Window();
-    context.isOpenAsHidden = () => true;
-    context.fs.readFileSync = () => '{"isMaximized":true}';
-    context.localKernelStartups.set("workspace", {window: boot, workspace: "workspace", port: 6806});
-    context.initMainWindow(6806);
-    const window = context.workspaces[0].browserWindow;
-    window.minimize = () => { window.minimized = true; };
-    window.maximize = () => { window.maximized = true; };
-    ipcMain.emit("siyuan-ready-to-show", {sender: window.webContents});
-    assert.equal(window.minimized, true);
-    assert.equal(window.shown, undefined);
-    assert.equal(window.maximized, undefined);
-    assert.equal(boot.destroyed, true);
-    window.emit("restore");
-    assert.equal(window.maximized, true);
+test("hidden startup skips the taskbar only with a live tray and the tray preference", (t) => {
+    for (const [enabled, tray, startInTray] of [
+        [true, {isDestroyed: () => false}, true],
+        [false, {isDestroyed: () => false}, false],
+        [true, undefined, false],
+        [undefined, undefined, false],
+        [true, {isDestroyed: () => true}, false],
+    ] as const) {
+        const {context, ipcMain, Window} = mainWindowSetup(t);
+        const boot = new Window();
+        context.localKernelStartups.set("workspace", {window: boot, workspace: "workspace", port: 6806});
+        context.isOpenAsHidden = () => true;
+        context.fs.readFileSync = () => '{"isMaximized":true}';
+        context.initMainWindow(6806);
+        const workspace = context.workspaces[0];
+        workspace.tray = tray;
+        const window = workspace.browserWindow;
+        let maximized = 0;
+        window.minimize = () => { window.minimized = true; };
+        window.maximize = () => { maximized++; };
+        ipcMain.emit("siyuan-ready-to-show", {sender: window.webContents}, enabled);
+        assert.equal(boot.destroyed, true);
+        assert.equal(!!window.minimized, !startInTray);
+        assert.equal(window.shown, undefined);
+        assert.equal(maximized, 0);
+        window.emit(startInTray ? "show" : "restore");
+        window.emit("show");
+        assert.equal(maximized, 1);
+    }
 });
 
 test("system shutdown includes every booting workspace and closes only successful exits", async (t) => {

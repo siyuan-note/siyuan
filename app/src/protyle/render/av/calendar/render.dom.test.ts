@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -163,7 +163,7 @@ test("calendar primary references receive native clicks and bubble while card sp
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const cell = createSourceFile("cell.ts", readFileSync(path.join(__dirname, "../cell.ts"), "utf8"), ScriptTarget.Latest, true);
+    const cell = createSourceFile("cell.ts", readFileSync(path.join(__dirname, "../cell.ts"), "utf8"));
     const renderCell = cell.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(cell) === "renderCell"));
     assert.ok(renderCell);

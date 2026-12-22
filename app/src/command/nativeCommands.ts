@@ -25,10 +25,13 @@ const getHotkey = (item: INativeCommandCatalogItem) => {
 
 const publishUnavailableCommands = new Set([
     "addToDatabase", "closeUnmodified", "editReadonly", "switchReadonly", "replace",
-    "move", "newFile", "dailyNote", "syncNow", "dataHistory",
+    "move", "newFile", "dailyNote", "syncNow", "dataHistory", "lockAllEncryptedNotebooks",
 ]);
 
 const matchesContext = (item: INativeCommandCatalogItem, context: ICommandContextSnapshot) => {
+    if (item.legacyId === "lockAllEncryptedNotebooks") {
+        return !window.siyuan.config.readonly;
+    }
     if (DATABASE_ROW_COMMANDS.some(command => command === item.legacyId)) {
         const button = getDatabaseRowNavigationButton(context, item.legacyId);
         return !!button && !button.disabled;

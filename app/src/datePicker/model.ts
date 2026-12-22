@@ -110,7 +110,12 @@ const pastedDate = (value: string, format?: TDateInputFormat) => {
     return `${year}-${pad(dayFirst ? second : first)}-${pad(dayFirst ? first : second)}`;
 };
 
-const pastedTime = (value: string) => {
+const normalizePastedText = (text: string) => text.trim()
+    .replace(/[０-９：／．－]/g, char => String.fromCharCode(char.charCodeAt(0) - 0xfee0))
+    .replace(/[^\S\r\n]+/g, " ");
+
+export const parsePastedTime = (text: string) => {
+    const value = normalizePastedText(text);
     const time = value.replace(/^(\d{2})(\d{2})(\d{2})$/, "$1:$2:$3")
         .replace(/[时時点點](\d{1,2})分(?:(\d{1,2})秒)?$/, (_, minute, second) => ":" + minute + (second ? ":" + second : ""));
     const match = /^(?:(上午|下午) *)?(\d{1,2}):(\d{1,2})(?::(\d{1,2})(\.\d{1,3})?)?(?: *(am|pm))?$/i.exec(normalizeTimeDraft(time));
@@ -122,19 +127,19 @@ const pastedTime = (value: string) => {
         if (hour < 1 || hour > 12) { return; }
         hour = hour % 12 + (prefix === "下午" || suffix?.toLowerCase() === "pm" ? 12 : 0);
     }
-    return `${pad(hour)}:${pad(minutes)}` + (seconds ? ":" + pad(seconds) + (fraction || "") : "");
+    const result = `${pad(hour)}:${pad(minutes)}` + (seconds ? ":" + pad(seconds) + (fraction || "") : "");
+    return parseTime(result) === undefined ? undefined : result;
 };
 
 // undefined 交给原有单字段粘贴逻辑，null 拦截非法或有歧义的完整日期时间。
 export const parsePastedDateTime = (text: string, format?: TDateInputFormat): string | null | undefined => {
-    const value = text.trim().replace(/[０-９：／．－]/g, char => String.fromCharCode(char.charCodeAt(0) - 0xfee0))
-        .replace(/[^\S\r\n]+/g, " ")
+    const value = normalizePastedText(text)
         .replace(/^(\d{8})(\d{4}|\d{6})$/, "$1 $2").replace(/日(?=上午|下午|\d)/, "日 ");
     const parts = /^(\d[\d年月日./-]+)(?:,? |[Tt])(.+)$/.exec(value);
     if (!parts) { return; }
     const date = pastedDate(parts[1], format);
-    const time = pastedTime(parts[2]);
-    if (!date || !parseDate(date) || !time || parseTime(time) === undefined) { return null; }
+    const time = parsePastedTime(parts[2]);
+    if (!date || !parseDate(date) || !time) { return null; }
     return `${date}T${time}`;
 };
 

@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const preprocess = require("ifdef-loader/preprocessor").parse;
     const modules = {};
     for (const name of ["menus/menuToggle", "layout/dock/BacklinkContent", "layout/dock/backlinkRefresh",

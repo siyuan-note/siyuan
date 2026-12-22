@@ -11,8 +11,40 @@ import {scheduleAVHorizontalScrollbar} from "../render/av/horizontalScrollbar";
 /// #endif
 
 let getIndexTimeout: number;
-const avScrollPending = new WeakSet<HTMLElement>();
 export const scrollEvent = (protyle: IProtyle, element: HTMLElement) => {
+    // 使用动态集合跟随文档增删数据库，滚动时无需反复查询整个编辑器。
+    const databases = protyle.wysiwyg.element.getElementsByClassName("av");
+    let avScrollPending = false;
+    let avScrollTimeout: number;
+    const updateDatabases = () => {
+        avScrollPending = false;
+        const viewport = element.getBoundingClientRect();
+        let visible = false;
+        // 每个编辑器每帧处理一次，滚出视口的固定栏仍需复位，虚拟滚动仍需跟踪方向和缓冲区。
+        const rendered = Array.from(databases).filter((item): item is HTMLElement =>
+            item instanceof HTMLElement && item.dataset.render === "true");
+        rendered.forEach(item => {
+            const rect = item.getBoundingClientRect();
+            const inView = rect.bottom > viewport.top && rect.top < viewport.bottom && rect.height > 0;
+            if (inView || item.getElementsByClassName("av__views--fixed").length ||
+                item.getElementsByClassName("av__row--header--fixed").length ||
+                item.getElementsByClassName("av__row--footer--fixed").length) {
+                stickyRow(item, element, "all");
+            }
+            visible ||= inView;
+        });
+        rendered.forEach(item => trimAVRowsSync(item, viewport));
+        if (visible) {
+            if (!avScrollTimeout) {
+                element.classList.add("protyle-content--av-scrolling");
+            }
+            clearTimeout(avScrollTimeout);
+            avScrollTimeout = window.setTimeout(() => {
+                element.classList.remove("protyle-content--av-scrolling");
+                avScrollTimeout = 0;
+            }, Constants.TIMEOUT_LOAD);
+        }
+    };
     element.addEventListener("scroll", (event) => {
         const elementRect = element.getBoundingClientRect();
         if (!protyle.toolbar.element.classList.contains("fn__none")) {
@@ -26,23 +58,10 @@ export const scrollEvent = (protyle: IProtyle, element: HTMLElement) => {
             }
         }
 
-        protyle.wysiwyg.element.querySelectorAll(".av").forEach((item: HTMLElement) => {
-            if (item.dataset.render !== "true") {
-                return;
-            }
-            // stickyRow 与 trimAVRows 合并到每块每帧一个 rAF：先 stickyRow（读布局为主），
-            // 再 trimAVRowsSync（增删行）。合并避免两个独立 rAF 跨回调读写交错触发重排；
-            // 先读后写避免 trim 的 DOM 写入让 sticky 的几何读取成为强制重排。
-            if (avScrollPending.has(item)) {
-                return;
-            }
-            avScrollPending.add(item);
-            requestAnimationFrame(() => {
-                avScrollPending.delete(item);
-                stickyRow(item, element, "all");
-                trimAVRowsSync(item, elementRect);
-            });
-        });
+        if (!avScrollPending && databases.length) {
+            avScrollPending = true;
+            requestAnimationFrame(updateDatabases);
+        }
 
         /// #if !MOBILE
         scheduleAVHorizontalScrollbar(protyle);

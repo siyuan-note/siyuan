@@ -4,10 +4,13 @@ import {getCompressURL} from "../util/imageURL";
 import {getAssetName, getAssetPathWithoutQuery} from "../util/pathName";
 import {fetchSyncPost} from "../util/fetch";
 import {readOrderedSummaryBlock} from "./flashcardV2OrderedSummary";
-import {flashcardV2ReferenceHTML, readFlashcardV2RenderModel, selectFlashcardV2References} from "./flashcardV2Render";
+import {
+    applyFlashcardV2AnkiCloze, flashcardV2ReferenceHTML, readFlashcardV2RenderModel,
+    renderFlashcardV2AnkiTemplate, selectFlashcardV2References
+} from "./flashcardV2Render";
 
 const textContent = (html: string) => {
-    const text = readOrderedSummaryBlock(html).text.replaceAll(Constants.ZWSP, "").trim();
+    const text = readOrderedSummaryBlock(html).text.replaceAll(Constants.ZWSP, "").replace(/ +/g, " ").trim();
     const characters = Array.from(text);
     return characters.length > 160 ? characters.slice(0, 160).join("") + "..." : text;
 };
@@ -58,8 +61,12 @@ export const loadFlashcardManagementText = async (cards: Array<{card: {id: strin
                 let back = selectFlashcardV2References(references, model.template.backSpec);
                 if (back.length === 0) { back = references; }
                 back = back.filter(ref => !frontIDs.has(ref.entityID));
-                front = front.slice(0, 2);
-                back = back.slice(0, 2);
+                // Anki 模板可以按任意顺序组合多个字段，须先渲染再截取摘要。
+                const anki = model.source.sourceType === "anki";
+                if (!anki) {
+                    front = front.slice(0, 2);
+                    back = back.slice(0, 2);
+                }
                 const ids = [...new Set([...front, ...back].filter(ref => ref.entityType === "block").map(ref => ref.entityID))];
                 const config = model.source.generationConfig;
                 const asset = model.source.sourceType === "image-occlusion" && config && "assetID" in config &&
@@ -68,10 +75,23 @@ export const loadFlashcardManagementText = async (cards: Array<{card: {id: strin
                 const blocks = ids.length ? await request("/api/block/getBlockDOMs", {ids}) : undefined;
                 if (signal.aborted) { return; }
                 const doms = blocks?.code === 0 ? blocks.data ?? {} : {};
-                const summarize = (parts: typeof front) => textContent(parts.map(ref => flashcardV2ReferenceHTML(ref, doms)).join(" "));
+                const summarize = (side: "front" | "back", parts: typeof front) => {
+                    const html = anki ? renderFlashcardV2AnkiTemplate(model, side, doms) : undefined;
+                    if (html === undefined) {
+                        return textContent(parts.map(ref => flashcardV2ReferenceHTML(ref, doms)).join(" "));
+                    }
+                    const ord = model.card.variantData?.ord;
+                    if (typeof ord === "number" && /{{c\d+::/i.test(html)) {
+                        const template = document.createElement("template");
+                        template.innerHTML = html;
+                        applyFlashcardV2AnkiCloze(template.content, ord + 1, side === "back");
+                        return textContent(template.innerHTML);
+                    }
+                    return textContent(html);
+                };
                 const image = asset ? imageSummary(asset, doms[card.sourceBlockID] || "") : undefined;
                 update(card.card.id, {parent: typeof parent === "string" ? textContent(parent) : undefined,
-                    front: image?.label || summarize(front), back: summarize(back), thumbnail: image?.thumbnail});
+                    front: image?.label || summarize("front", front), back: summarize("back", back), thumbnail: image?.thumbnail});
             } catch (error) {
                 if (!signal.aborted) { console.error("Flashcard row preview failed", error); }
             }

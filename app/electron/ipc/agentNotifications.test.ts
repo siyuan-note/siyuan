@@ -3,7 +3,7 @@ import {EventEmitter} from "node:events";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../src/testSupport/typescript.mjs";
 import {parseAgentNotificationTarget, isAgentNotificationID} from "../../src/layout/dock/agent/agentNotificationTarget";
 import {showWindow} from "../window/windowVisibility";
 

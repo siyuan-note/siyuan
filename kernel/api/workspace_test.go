@@ -38,12 +38,17 @@ func TestRejectMobileWorkspaceBaseDir(t *testing.T) {
 func TestGetMobileWorkspacesExcludesBaseDir(t *testing.T) {
 	packageDir, workspaceBaseDir := prepareMobileWorkspaceBaseDirTest(t)
 	otherWorkspaceDir := filepath.Join(packageDir, "Todo")
-	for _, dir := range []string{util.WorkspaceDir, otherWorkspaceDir} {
+	group := filepath.Join(packageDir, "Group")
+	child := filepath.Join(group, "Todo")
+	for _, dir := range []string{util.WorkspaceDir, otherWorkspaceDir, child, filepath.Join(util.HomeDir, ".config", "siyuan")} {
 		if err := os.MkdirAll(dir, 0755); err != nil {
 			t.Fatal(err)
 		}
 	}
 
+	if err := util.WriteWorkspacePaths([]string{child}); err != nil {
+		t.Fatal(err)
+	}
 	gin.SetMode(gin.TestMode)
 	engine := gin.New()
 	engine.GET("/api/system/getMobileWorkspaces", getMobileWorkspaces)
@@ -60,6 +65,9 @@ func TestGetMobileWorkspacesExcludesBaseDir(t *testing.T) {
 	}
 	if 0 != response.Code {
 		t.Fatalf("getMobileWorkspaces failed: %s", recorder.Body.String())
+	}
+	if slices.Contains(response.Data, group) {
+		t.Fatalf("workspace group must not be discoverable: %v", response.Data)
 	}
 	if slices.Contains(response.Data, workspaceBaseDir) {
 		t.Fatalf("mobile workspace base dir must not be discoverable: %v", response.Data)
@@ -208,7 +216,7 @@ func prepareMobileWorkspaceBaseDirTest(t *testing.T) (packageDir, workspaceBaseD
 	util.WorkspaceDir = filepath.Join(packageDir, "1")
 	model.Conf = model.NewAppConf()
 	model.Conf.Lang = "en"
-	util.Langs["en"] = map[int]string{274: "Please create a new folder as the workspace"}
+	util.Langs["en"] = map[int]string{256: "Workspace %s is inside %s", 274: "Please create a new folder as the workspace"}
 	t.Cleanup(func() {
 		util.Container, util.HomeDir, util.WorkspaceDir = originalContainer, originalHomeDir, originalWorkspaceDir
 		model.Conf = originalConf
@@ -219,4 +227,125 @@ func prepareMobileWorkspaceBaseDirTest(t *testing.T) (packageDir, workspaceBaseD
 		}
 	})
 	return packageDir, workspaceBaseDir
+}
+
+func TestMobileWorkspaceSelectionContract(t *testing.T) {
+	prepareMobileWorkspaceBaseDirTest(t)
+	if err := os.MkdirAll(filepath.Join(util.HomeDir, ".config", "siyuan"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	router := gin.New()
+	router.POST("/api/system/getMobileWorkspaceSelection", getMobileWorkspaceSelection)
+	router.POST("/api/system/setMobileWorkspaceSelection", setMobileWorkspaceSelection)
+	check := func(action, body string, wantSuccess, enabled bool) {
+		t.Helper()
+		result := httptest.NewRecorder()
+		req := httptest.NewRequest(http.MethodPost, "/api/system/"+action+"MobileWorkspaceSelection", strings.NewReader(body))
+		req.Header.Set("Content-Type", "application/json")
+		router.ServeHTTP(result, req)
+		var response struct {
+			Code int
+			Data apicontract.SystemMobileWorkspaceSelection
+		}
+		if err := json.Unmarshal(result.Body.Bytes(), &response); err != nil || (response.Code == 0) != wantSuccess || (wantSuccess && response.Data.Enabled != enabled) {
+			t.Fatalf("%s %s: %s", action, body, result.Body.String())
+		}
+	}
+	check("get", "", true, false)
+	check("set", `{"enabled":true}`, true, true)
+	check("set", `{}`, false, false)
+	check("get", "", true, true)
+	check("set", `{"enabled":false}`, true, false)
+	util.Container = util.ContainerStd
+	check("get", "", false, false)
+	check("set", `{"enabled":true}`, false, false)
+}
+
+func TestMobileWorkspaceCreateKeepsRecent(t *testing.T) {
+	_, base := prepareMobileWorkspaceBaseDirTest(t)
+	util.WorkspaceDir = filepath.Join(base, "笔记")
+	for _, dir := range []string{filepath.Join(util.HomeDir, ".config", "siyuan"), util.WorkspaceDir} {
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := util.WriteWorkspacePaths([]string{util.WorkspaceDir}); err != nil {
+		t.Fatal(err)
+	}
+	if err := util.SetMobileWorkspaceSelection(true); err != nil {
+		t.Fatal(err)
+	}
+	target := filepath.Join(base, "组", "笔记")
+	router := gin.New()
+	router.POST("/api/system/createWorkspaceDir", createWorkspaceDir)
+	result := httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/api/system/createWorkspaceDir",
+		strings.NewReader(`{"path":"`+filepath.ToSlash(target)+`"}`))
+	req.Header.Set("Content-Type", "application/json")
+	router.ServeHTTP(result, req)
+	if got := util.MobileWorkspaceChoices(util.Container, base); got != `[{"name":"笔记","recent":true},{"name":"组/笔记","recent":false}]` {
+		t.Fatalf("unexpected choices %s after create: %s", got, result.Body.String())
+	}
+	if !util.ChooseMobileWorkspace(util.Container, base, "组/笔记") {
+		t.Fatal("cannot choose newly registered workspace")
+	}
+	paths, err := util.ReadWorkspacePaths()
+	if err != nil || len(paths) != 2 || paths[1] != target {
+		t.Fatalf("wrong workspace %v: %v", paths, err)
+	}
+}
+
+func TestNestedWorkspaceProtection(t *testing.T) {
+	_, base := prepareMobileWorkspaceBaseDirTest(t)
+	parent := filepath.Join(base, "A")
+	child := filepath.Join(parent, "B")
+	util.WorkspaceDir = filepath.Join(base, "AA")
+	for _, dir := range []string{filepath.Join(util.HomeDir, ".config", "siyuan"), parent, util.WorkspaceDir} {
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+	}
+	router := gin.New()
+	router.POST("/create", createWorkspaceDir)
+	router.POST("/switch", setWorkspaceDir)
+	router.POST("/delete", removeWorkspaceDirPhysically)
+	reject := func(action, path string, paths ...string) {
+		t.Helper()
+		if err := util.WriteWorkspacePaths(paths); err != nil {
+			t.Fatal(err)
+		}
+		body, _ := json.Marshal(map[string]string{"path": filepath.ToSlash(path)})
+		req := httptest.NewRequest(http.MethodPost, "/"+action, strings.NewReader(string(body)))
+		req.Header.Set("Content-Type", "application/json")
+		result := httptest.NewRecorder()
+		router.ServeHTTP(result, req)
+		var response struct{ Code int }
+		if err := json.Unmarshal(result.Body.Bytes(), &response); err != nil || response.Code != -1 {
+			t.Fatalf("%s %s: %s", action, path, result.Body.String())
+		}
+		if got, err := util.ReadWorkspacePaths(); err != nil || !slices.Equal(got, paths) {
+			t.Fatalf("unexpected workspace list %v: %v", got, err)
+		}
+	}
+	reject("create", child, parent)
+	if _, err := os.Stat(child); !os.IsNotExist(err) {
+		t.Fatal("created a nested directory")
+	}
+	for _, dir := range []string{parent, child} {
+		if err := os.MkdirAll(filepath.Join(dir, "conf"), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, "conf", "conf.json"), []byte(`{"kernelVersion":"3.9.0"}`), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	reject("switch", child, child)
+	reject("create", parent, child)
+	reject("switch", parent, child)
+	reject("delete", parent, parent, child)
+	util.WorkspaceDir = child
+	reject("delete", parent, parent)
+	if !util.IsWorkspaceDir(child) {
+		t.Fatal("nested workspace data was deleted")
+	}
 }

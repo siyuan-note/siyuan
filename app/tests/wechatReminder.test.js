@@ -150,7 +150,7 @@ if (process.versions.electron && process.type === "browser") {
         await win.loadURL("data:text/html,<html><body></body></html>");
         win.show();
         win.focus();
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const compile = value => ts.transpileModule(value, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021}}).outputText;
         const appPath = path.resolve(__dirname, "..");
         const stylesheet = fs.readFileSync(path.join(appPath, "appearance/themes/daylight/theme.css"), "utf8") +
@@ -160,7 +160,7 @@ if (process.versions.electron && process.type === "browser") {
         for (const name of ["inline", "field", "model", "yearInput"]) {
             sources[name] = compile(fs.readFileSync(path.join(appPath, "src/datePicker", name + ".ts"), "utf8"));
         }
-        const parsed = ts.createSourceFile("commonMenuItem.ts", fs.readFileSync(path.join(appPath, "src/menus/commonMenuItem.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        const parsed = ts.createSourceFile("commonMenuItem.ts", fs.readFileSync(path.join(appPath, "src/menus/commonMenuItem.ts"), "utf8"));
         sources.reminder = compile(parsed.statements.filter(node => ts.isVariableStatement(node) && node.declarationList.declarations.some(item => ["getWechatTipHTML", "openWechatNotify", "openFileWechatNotify"].includes(item.name.getText(parsed))))
             .map(node => node.getText(parsed).replace(/^export /, "")).join("\n"));
         const languages = JSON.parse(fs.readFileSync(path.join(appPath, "appearance/langs/en.json"), "utf8"));

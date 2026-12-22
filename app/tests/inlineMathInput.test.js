@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const rendererSource = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const declarations = {
         "util/selection.ts": ["focusByWbr"],
         "util/selectionOffsets.ts": ["focusByRange"],
@@ -16,8 +16,7 @@ const rendererSource = () => {
     const files = ["render/mathRender.ts", "render/mathRenderSecurity.ts", "render/foldedContent.ts", "util/hasClosest.ts",
         ...Object.keys(declarations)];
     const source = files.map(file => {
-        const parsed = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src/protyle", file), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const parsed = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src/protyle", file), "utf8"));
         const names = declarations[file];
         const statements = parsed.statements.filter(statement => !ts.isImportDeclaration(statement) &&
             (!names || ts.isVariableStatement(statement) && statement.declarationList.declarations.some(declaration =>

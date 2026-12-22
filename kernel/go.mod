@@ -32,7 +32,7 @@ require (
 	github.com/flopp/go-findfont v0.1.0
 	github.com/fsnotify/fsnotify v1.10.1
 	github.com/gabriel-vasile/mimetype v1.4.15
-	github.com/gen2brain/h265 v0.1.1
+	github.com/gen2brain/h265 v0.3.3
 	github.com/gin-contrib/gzip v1.2.3
 	github.com/gin-contrib/sessions v1.1.0
 	github.com/gin-contrib/sse v1.2.1
@@ -71,10 +71,10 @@ require (
 	github.com/rqlite/sql v0.0.0-20260224021119-1b2524a41372
 	github.com/sabhiram/go-gitignore v0.0.0-20210923224102-525f6e181f06
 	github.com/samber/lo v1.53.0
-	github.com/sashabaranov/go-openai v1.42.0
-	github.com/shirou/gopsutil/v4 v4.26.7
+	github.com/sashabaranov/go-openai v1.44.0
+	github.com/shirou/gopsutil/v4 v4.26.11
 	github.com/siyuan-note/dataparser v0.0.0-20260115084335-b57cb8bc7c17
-	github.com/siyuan-note/dejavu v0.0.0-20261212070031-f8cf7195a373
+	github.com/siyuan-note/dejavu v0.0.0-20261221081221-df4feecea405
 	github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044
 	github.com/siyuan-note/eventbus v0.0.0-20260530125927-d77c74260dce
 	github.com/siyuan-note/filelock v0.0.0-20261117030440-cd4f949beba4
@@ -103,7 +103,7 @@ require (
 	golang.org/x/time v0.16.0
 )
 
-require github.com/88250/lute v1.7.9-0.20261217070322-3d78d4096c10
+require github.com/88250/lute v1.7.9-0.20261218063012-3c8854e9adbd
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect
@@ -160,7 +160,7 @@ require (
 	github.com/dop251/goja v0.0.0-20260806115107-493f22071ef6
 	github.com/dsnet/compress v0.0.1 // indirect
 	github.com/dustin/go-humanize v1.0.1 // indirect
-	github.com/ebitengine/purego v0.10.2 // indirect
+	github.com/ebitengine/purego v0.11.3 // indirect
 	github.com/fatih/set v0.2.1 // indirect
 	github.com/gigawattio/window v0.0.0-20180317192513-0f5467e35573 // indirect
 	github.com/go-jose/go-jose/v4 v4.1.9
@@ -205,7 +205,7 @@ require (
 	github.com/otiai10/gosseract/v2 v2.4.1 // indirect
 	github.com/pelletier/go-toml/v2 v2.4.3
 	github.com/pkg/errors v0.9.1 // indirect
-	github.com/power-devops/perfstat v0.0.0-20260805114148-88456608a4f6 // indirect
+	github.com/power-devops/perfstat v0.0.0-20260916203055-22a1a467d9f0 // indirect
 	github.com/qiniu/go-sdk/v7 v7.27.0 // indirect
 	github.com/quic-go/qpack v0.6.0 // indirect
 	github.com/quic-go/quic-go v0.61.0 // indirect
@@ -230,7 +230,7 @@ require (
 	github.com/yosida95/uritemplate/v3 v3.0.2 // indirect
 	github.com/yusufpapurcu/wmi v1.2.4 // indirect
 	golang.org/x/arch v0.30.0 // indirect
-	golang.org/x/crypto v0.61.0
+	golang.org/x/crypto v0.62.0
 	golang.org/x/image v0.49.0
 	golang.org/x/oauth2 v0.38.0
 	golang.org/x/tools v0.53.0 // indirect

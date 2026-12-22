@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {ContractFormData} from "../util/contractFormData";
 import * as mergePathSegments from "../util/mergePathSegments";
 import * as colorPickerOwners from "../colorPicker/owners";
@@ -42,6 +42,12 @@ const loadPlugin = (flags = {MOBILE: false, BROWSER: false},
     Object.assign(plugin, {name: "sample", data: {}});
     return {plugin, requests, window, dispose: () => exports.markPluginDisposed(plugin)};
 };
+
+test("mobile plugin tab navigation is unavailable without loading desktop modules", () => {
+    const {plugin} = loadPlugin({MOBILE: true, BROWSER: true});
+    assert.equal(plugin.pushNavigationHistory({tabId: "tab", state: null}), false);
+    assert.equal(plugin.replaceNavigationHistory({tabId: "tab", state: null}), false);
+});
 
 test("plugin storage rejects names without a file segment before sending requests", async () => {
     for (const storageName of ["..", "../", "..\\", "./..", ".", "", "/"]) {

@@ -65,12 +65,12 @@ func TestNormalizeCustomEmojiData(t *testing.T) {
 		t.Fatalf("unexpected normalized png")
 	}
 
-	svg := []byte(`<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><circle cx="1" cy="1" r="1"/></svg>`)
+	svg := []byte(`<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><circle cx="1" cy="1" r="1"><animate attributeName="opacity" values="0;1"/></circle></svg>`)
 	data, ext, err = normalizeCustomEmojiData(svg)
 	if err != nil {
 		t.Fatalf("normalize svg failed: %s", err)
 	}
-	if ext != ".svg" || bytes.Contains(data, []byte("<script")) {
+	if ext != ".svg" || bytes.Contains(data, []byte("<script")) || !bytes.Contains(data, []byte("<animate ")) {
 		t.Fatalf("unsafe svg was not sanitized")
 	}
 

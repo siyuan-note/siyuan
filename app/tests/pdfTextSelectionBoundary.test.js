@@ -2,10 +2,10 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const source = readFileSync(path.join(__dirname, "../src/asset/pdf/text_layer_builder.js"), "utf8");
-const parsed = ts.createSourceFile("text_layer_builder.js", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+const parsed = ts.createSourceFile("text_layer_builder.js", source);
 const builder = parsed.statements.find(node => ts.isClassDeclaration(node) && node.name?.text === "TextLayerBuilder");
 assert.ok(builder);
 const listener = builder.members.find(node => node.name?.getText(parsed) === "#enableGlobalSelectionListener");

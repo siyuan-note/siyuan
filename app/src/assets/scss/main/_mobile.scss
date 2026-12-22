@@ -71,19 +71,6 @@ html[data-frontend="mobile"] body.body--android {
     }
   }
 
-  // 背景延伸到手势导航区域，渐变使滚动内容平滑过渡到系统手势条。
-  &::after {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 4;
-    height: calc(var(--android-navigation-bar-height, 0px) * 2);
-    pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--b3-theme-background));
-    content: "";
-  }
-
   .protyle-wysiwyg[data-readonly="false"] span[data-type~="inline-math"] {
     // 继承父节点的编辑状态，避免原生光标经过公式时断开输入法连接；输入前由编辑器校正公式边界。
     -webkit-user-modify: inherit;
@@ -1252,6 +1239,7 @@ body.mobile-topbar--merged {
       }
 
       &__content {
+        --bazaar-plugin-drag-width: 28px;
         margin: 12px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
 
         .b3-card {
@@ -1319,7 +1307,7 @@ body.mobile-topbar--merged {
         > .b3-card__img {
           align-self: auto;
           grid-row: 1;
-          margin: 12px 0 12px 12px;
+          margin: 12px 0 12px var(--bazaar-drag-width, 12px);
         }
 
         > .b3-card__actions--right {

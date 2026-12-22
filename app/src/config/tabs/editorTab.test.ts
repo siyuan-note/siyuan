@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("database field layout setting follows tabs and stays available when document panels are hidden", () => {
     const source = readFileSync("src/config/tabs/editorTab.ts", "utf8");

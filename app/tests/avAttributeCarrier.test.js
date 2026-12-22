@@ -220,14 +220,14 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const root = path.join(__dirname, "../src/protyle/render/av");
         const extract = (name, names) => {
             const text = readFileSync(path.join(root, name + ".ts"), "utf8");
             if (!names) {
                 return text.replace(/^import [\s\S]*?;\r?\n/gm, "");
             }
-            const source = ts.createSourceFile(name, text, ts.ScriptTarget.Latest, true);
+            const source = ts.createSourceFile(name, text);
             const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
                 statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
             assert.equal(statements.length, names.length);

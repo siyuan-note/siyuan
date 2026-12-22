@@ -1864,6 +1864,12 @@ func IsEncryptedBox(boxID string) bool {
 		return false
 	}
 
+	// 批量插入的新块 ID 也会作为候选笔记本 ID 校验。仅在目录明确不存在时避免反复解析文件锁路径，
+	// 不缓存缺失结果。目录存在或探测失败时仍检查配置、密钥备份和密文标识。
+	if _, err := os.Lstat(filepath.Join(util.DataDir, boxID)); os.IsNotExist(err) {
+		return false
+	}
+
 	normalConf := false
 	boxConfPath := filepath.Join(util.DataDir, boxID, ".siyuan", "conf.json")
 	if filelock.IsExist(boxConfPath) {

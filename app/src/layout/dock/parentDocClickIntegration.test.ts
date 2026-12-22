@@ -4,12 +4,12 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
 import {setTimeout as delay} from "node:timers/promises";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {ParentDocClick} from "./parentDocClick";
 
 const loadClick = (mobile: boolean, context: Record<string, unknown>) => {
     const file = mobile ? "../../mobile/dock/MobileFiles.ts" : "Files.ts";
-    const source = ts.createSourceFile(file, readFileSync(join(__dirname, file), "utf8"), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, readFileSync(join(__dirname, file), "utf8"));
     let handler: ts.ArrowFunction | ts.MethodDeclaration;
     const visit = (node: ts.Node) => {
         if (mobile && ts.isMethodDeclaration(node) && node.name.getText(source) === "handleParentDocClick") {
@@ -19,7 +19,7 @@ const loadClick = (mobile: boolean, context: Record<string, unknown>) => {
             ts.isStringLiteral(node.arguments[0]) && node.arguments[0].text === "click") {
             handler = node.arguments[1] as ts.ArrowFunction;
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(handler?.body);

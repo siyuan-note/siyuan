@@ -4,23 +4,23 @@ const path = require("node:path");
 const os = require("node:os");
 
 const rendererSource = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const read = name => readFileSync(path.join(__dirname, "../src/protyle", `${name}.ts`), "utf8");
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, read(file));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length, file);
         return statements.map(statement => statement.getText(source)).join("\n");
     };
-    const wysiwyg = ts.createSourceFile("index.ts", read("wysiwyg/index"), ts.ScriptTarget.Latest, true);
+    const wysiwyg = ts.createSourceFile("index.ts", read("wysiwyg/index"));
     const handlers = {};
     const inputMethods = [];
     let isAfterInlineMath;
     let persistComposition;
     const visit = node => {
         if (ts.isCallExpression(node) && node.expression.getText(wysiwyg) === "this.element.addEventListener" &&
-            ["compositionstart", "compositionend", "input", "focusout", "keyup"].includes(node.arguments[0]?.text)) {
+            ["compositionstart", "compositionend", "beforeinput", "input", "focusout", "keyup"].includes(node.arguments[0]?.text)) {
             handlers[node.arguments[0].text] = node.arguments[1].getText(wysiwyg);
         }
         if (ts.isMethodDeclaration(node) && ["scheduleInput", "runInput", "flushPendingInput", "destroy"].includes(node.name.getText(wysiwyg))) {
@@ -34,13 +34,13 @@ const rendererSource = () => {
                 persistComposition = node.right.getText(wysiwyg);
             }
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(wysiwyg);
-    assert.deepEqual(Object.keys(handlers).sort(), ["compositionend", "compositionstart", "focusout", "input", "keyup"]);
+    assert.deepEqual(Object.keys(handlers).sort(), ["beforeinput", "compositionend", "compositionstart", "focusout", "input", "keyup"]);
     assert.ok(isAfterInlineMath);
     assert.ok(persistComposition);
-    const mobile = ts.createSourceFile("keyboardToolbar.ts", read("../mobile/util/keyboardToolbar"), ts.ScriptTarget.Latest, true);
+    const mobile = ts.createSourceFile("keyboardToolbar.ts", read("../mobile/util/keyboardToolbar"));
     let mobileInput;
     let mobileSelectionChange;
     const visitMobile = node => {
@@ -52,7 +52,7 @@ const rendererSource = () => {
             node.arguments[0]?.text === "selectionchange" && node.arguments[1].getText(mobile).includes("rememberAndroidTableCellSelectAll")) {
             mobileSelectionChange = node.arguments[1].getText(mobile);
         }
-        ts.forEachChild(node, visitMobile);
+        node.forEachChild(visitMobile);
     };
     visitMobile(mobile);
     assert.ok(mobileInput);
@@ -67,6 +67,9 @@ const rendererSource = () => {
         const getAtomicVerticalNavigationOwner = () => undefined;
         const getSemanticMarkerPrefixLengthForNode = () => 0;
         const normalizeInlineElementBoundaries = () => {};
+        const prepareInlineElementBoundaryMutation = () => {}, beforeBlockquoteInput = () => {};
+        const isTabTextBoundary = () => false, isInAndroid = () => false;
+        const getBlockRanges = () => [], getUndoFocusContext = () => ({});
         const renderLongTextRuns = () => {};
         const bindVerticalNavigationReset = () => {};
         let editorRangeReads = 0;
@@ -102,9 +105,9 @@ const rendererSource = () => {
         const getBlockquoteContext = () => undefined, isProtyleListItemFirstParagraph = () => false;
         const mathRender = () => {};
     ` + extract("ui/hideElements", ["hideElements"]).replace("export const hideElements =", "const hideInputToolbar =") +
-        read("wysiwyg/compositionCaret") + read("wysiwyg/compositionInput") +
+        read("wysiwyg/compositionCaret") + read("wysiwyg/compositionInput") + read("wysiwyg/multilineInput") +
         extract("wysiwyg/nativeInputUndo", ["recordNativeInputUndo"]) + read("util/browserCompatibility") +
-        extract("util/compatibility", ["isIOSDevice", "isMac"]) +
+        extract("util/compatibility", ["isIOSDevice", "isMac", "isWindows"]) +
         extract("util/hasClosest", ["hasClosestBlock", "hasClosestByAttribute", "hasClosestByClassName",
             "hasClosestByTag", "isBlockElement"]) +
         extract("wysiwyg/getBlock", ["getContenteditableElement", "isContainerBlock", "isNotEditBlock", "hasPreviousSibling", "hasNextSibling", "getPreviousBlockSibling", "getNextBlockSibling"]) +
@@ -138,7 +141,7 @@ const rendererSource = () => {
         export function bind(protyle) {
             let isComposition = false, beforeInputCompositionHandled = false;
             let recoveredComposition = false, compositionSnapshot;
-            let lineBreakUndoContext, forwardDeleteUndoContext;
+            let lineBreakUndoContext, forwardDeleteUndoContext, windowsSpaceDeletion;
             let compositionRange, crossBlockComposition, inlineMathComposition;
             let compositionInputText = "";
             const isAfterInlineMath = ${isAfterInlineMath};
@@ -151,17 +154,16 @@ const rendererSource = () => {
             toolbar.className = "protyle-toolbar";
             document.body.append(toolbar);
             protyle.toolbar = {element: toolbar};
-            protyle.hint = {handleRefBracketInput: () => false};
+            protyle.hint = {handleRefBracketInput: () => false, handleRefBracketBeforeInput: () => false};
             const handlers = (function () {
                 this.persistComposition = ${persistComposition};
                 return {start: ${handlers.compositionstart}, end: ${handlers.compositionend},
-                    input: ${handlers.input}, focusout: ${handlers.focusout}, keyup: ${handlers.keyup}};
+                    beforeinput: ${handlers.beforeinput}, input: ${handlers.input}, focusout: ${handlers.focusout}, keyup: ${handlers.keyup}};
             }).call(protyle.wysiwyg);
             protyle.wysiwyg.element.addEventListener("compositionstart", handlers.start);
             protyle.wysiwyg.element.addEventListener("compositionend", event => pending.push(handlers.end(event)));
             protyle.wysiwyg.element.addEventListener("input", handlers.input);
-            protyle.wysiwyg.element.addEventListener("beforeinput", event =>
-                recordNativeInputUndo(event, protyle.wysiwyg.element, protyle.wysiwyg.lastHTMLs, isComposition));
+            protyle.wysiwyg.element.addEventListener("beforeinput", handlers.beforeinput);
             protyle.wysiwyg.element.addEventListener("focusout", handlers.focusout);
             protyle.wysiwyg.element.addEventListener("keyup", handlers.keyup);
             keydown(protyle, protyle.wysiwyg.element);
@@ -767,6 +769,86 @@ const runCases = async () => {
             cases++;
         }
     }
+    // Windows 补全后用标点替换词尾空格，覆盖直接选区替换和先删除再组合输入。
+    for (const deletion of ["deleteContentForward", "deleteContentBackward", ""]) {
+        for (const mark of [".", "?", "!"]) {
+            for (const emptyEnd of [false, true]) {
+                const f = nativeFixture("this is a te");
+                beginCandidate(f, deletePrefix(f));
+                await f.finish("test ");
+                assertCaretPrefix(f, "this is a test ");
+                const node = getSelection().anchorNode;
+                const offset = node.length - 1;
+                const range = f.setRange(node, offset, node.length);
+                setInsertWbrHTML(f.element.firstElementChild, range, f.protyle);
+                if (deletion) {
+                    const targetRanges = [];
+                    if (deletion === "deleteContentForward" && emptyEnd) {
+                        f.setRange(node, offset);
+                        targetRanges.push(new StaticRange({startContainer: node, startOffset: offset,
+                            endContainer: node, endOffset: offset + 1}));
+                    }
+                    f.element.dispatchEvent(new InputEvent("beforeinput", {bubbles: true, inputType: deletion, targetRanges}));
+                    range.deleteContents();
+                    f.element.dispatchEvent(new InputEvent("input", {bubbles: true, inputType: deletion}));
+                }
+                f.element.dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true}));
+                node.replaceData(offset, node.length - offset, mark);
+                f.setRange(node, offset + 1);
+                f.element.dispatchEvent(new InputEvent("input", {
+                    bubbles: true, inputType: "insertCompositionText", data: mark, isComposing: true,
+                }));
+                await f.finish(emptyEnd ? "" : mark);
+                await f.protyle.wysiwyg.flushPendingInput();
+                assertText(f, "this is a test" + mark);
+                assertCaretPrefix(f, "this is a test" + mark);
+                assert.equal(f.protyle.transactions.length, 2, "the space deletion must not commit separately");
+                const saved = f.protyle.transactions[1];
+                f.element.innerHTML = saved.undoOperations[0].data;
+                focusByWbr(f.element, document.createRange());
+                assertText(f, "this is a test ");
+                assertCaretPrefix(f, "this is a test ");
+                f.element.innerHTML = saved.doOperations[0].data;
+                focusByWbr(f.element, document.createRange());
+                assertCaretPrefix(f, "this is a test" + mark);
+                cases++;
+            }
+        }
+    }
+    // 非标点、真正取消以及在其他平台上替换空格时，不改变原有的光标恢复逻辑。
+    for (const profile of profiles) {
+        for (const text of ["", "拼音", "."]) {
+            const f = setup(paragraph("ab\u00a0cd"), profile);
+            const node = f.element.querySelector('[contenteditable="true"]').firstChild;
+            f.start(node, 2, 3);
+            node.replaceData(2, 1, text);
+            f.setRange(node, text ? 2 + text.length : node.length);
+            await f.finish("");
+            f.assertCaret(node, text && (profile.ios || (profile.name === "Windows" && text === ".")) ? 2 + text.length : 2);
+            cases++;
+        }
+    }
+    for (const profile of profiles) {
+        for (const deleted of [" ", "x"]) {
+            const f = setup(paragraph("ab" + deleted + "cd"), profile);
+            const node = f.element.querySelector('[contenteditable="true"]').firstChild;
+            const range = f.setRange(node, 2, 3);
+            setInsertWbrHTML(f.element.firstElementChild, range, f.protyle);
+            for (const type of ["beforeinput", "input"]) {
+                if (type === "input") {
+                    range.deleteContents();
+                }
+                f.element.dispatchEvent(new InputEvent(type, {bubbles: true, inputType: "deleteContentForward"}));
+            }
+            f.element.dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true}));
+            await f.protyle.wysiwyg.flushPendingInput();
+            assert.equal(f.protyle.inputs, profile.name === "Windows" && deleted === " " ? 0 : 1);
+            await f.finish("");
+            assertText(f, "abcd");
+            f.assertCaret(node, 2);
+            cases++;
+        }
+    }
     for (const checkpoint of [false, true]) {
         const f = nativeFixture("this is a te");
         const node = deletePrefix(f);
@@ -850,7 +932,7 @@ if (process.versions.electron && process.type === "browser") {
         try {
             const {stdout} = await require("node:util").promisify(require("node:child_process").execFile)(
                 require("electron"), [__filename, profile], {env, windowsHide: true, timeout: 40000});
-            assert.match(stdout, /Composition caret: 131 Electron cases passed/);
+            assert.match(stdout, /Composition caret: 179 Electron cases passed/);
         } finally {
             assert.equal(path.dirname(path.resolve(profile)), path.resolve(os.tmpdir()));
             assert.ok(path.basename(profile).startsWith("siyuan-composition-caret-"));

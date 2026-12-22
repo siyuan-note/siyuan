@@ -6,7 +6,7 @@
 		"id": "20200922102318-oz84yu3",
 		"title": "主题",
 		"type": "doc",
-		"updated": "20261128154408"
+		"updated": "20261222090908"
 	},
 	"Children": [
 		{
@@ -521,7 +521,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-84rk3e5",
-				"updated": "20261128154408"
+				"updated": "20261222090908"
 			},
 			"Children": [
 				{
@@ -592,6 +592,47 @@
 				{
 					"Type": "NodeText",
 					"Data": "。发布时间取集市记录的首次收录时间，缺失或无效的时间排在末尾。"
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-1nxzwd7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-1nxzwd7",
+				"updated": "20261222090908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "已下载"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "插件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中清空搜索框，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。鼠标悬停在插件卡片上时，左侧会显示六点手柄。触屏设备上手柄始终可见。拖动手柄即可排序，也可以按 Tab 聚焦手柄，再按上下方向键移动。顺序保存在本地，启用、禁用或更新插件不会改变其位置。"
 				}
 			]
 		},

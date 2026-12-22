@@ -617,6 +617,17 @@ test("second-instance reuses the default workspace startup and independently ope
     assert.equal(exits(state).length, 0);
 });
 
+test("development safe mode starts a managed kernel instead of querying the stopped external kernel", async (t) => {
+    const fixture = setup(t, () => 100, {allocatePort: async () => 6807});
+    runtimePaths.isDevEnv = true;
+    assert.equal(await fixture.kernelBoot.initKernel({workspace: "workspace-a", safeMode: true}), 6807);
+    assert.equal(fixture.spawns(), 1);
+    const args = fixture.events.find(event => Array.isArray(event) && event[0] === "spawn-args")[1];
+    assert.equal(args[args.indexOf("--workspace") + 1], "workspace-a");
+    assert.equal(args[args.indexOf("--safe-mode") + 1], "true");
+    assert.equal(args[args.indexOf("--mode") + 1], "dev");
+});
+
 test("concurrent development startup keeps the external kernel and spawns only the additional workspace", async (t) => {
     const versions = new Map();
     const state = setup(t, () => 100, {

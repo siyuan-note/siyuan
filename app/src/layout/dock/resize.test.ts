@@ -1,11 +1,11 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isCallExpression, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const source = createSourceFile("index.ts", readFileSync("src/layout/dock/index.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("index.ts", readFileSync("src/layout/dock/index.ts", "utf8"));
 let listener = "";
-const visit = (node: import("typescript").Node) => {
+const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isCallExpression(node) && node.expression.getText(source) ===
         'this.layout.element.querySelector(".layout__dockresize").addEventListener') {
         listener = node.arguments[1].getText(source);

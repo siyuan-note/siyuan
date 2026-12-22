@@ -38,7 +38,7 @@ const runCases = async sources => {
 if (process.versions.electron && process.type === "browser") {
     const {app, BrowserWindow} = require("electron");
     const http = require("node:http");
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     app.setPath("userData", process.argv[2]);
     app.commandLine.appendSwitch("disable-gpu");
     app.whenReady().then(async () => {

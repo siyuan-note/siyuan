@@ -23,6 +23,12 @@ func NormalizeFileTree(fileTree *FileTree) *FileTree {
 	if fileTree.RestoreDocPosition == nil {
 		fileTree.RestoreDocPosition = NewFileTree().RestoreDocPosition
 	}
+	if fileTree.FixedPinnedDocs == nil {
+		fileTree.FixedPinnedDocs = new(true)
+	}
+	if fileTree.MobileFixedPinnedDocs == nil {
+		fileTree.MobileFixedPinnedDocs = new(true)
+	}
 	if fileTree.MaxListCount < 1 {
 		fileTree.MaxListCount = 512
 	}
@@ -275,6 +281,9 @@ func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	}
 	if flashcard.ReviewMode < 0 || flashcard.ReviewMode > 2 {
 		flashcard.ReviewMode = defaults.ReviewMode
+	}
+	if flashcard.DocumentReviewMode != "reinforcement" {
+		flashcard.DocumentReviewMode = defaults.DocumentReviewMode
 	}
 	flashcard.DocumentNormalOrder = normalizeFlashcardOrder(flashcard.DocumentNormalOrder, defaults.DocumentNormalOrder)
 	flashcard.DocumentReinforcementOrder = normalizeFlashcardOrder(flashcard.DocumentReinforcementOrder, defaults.DocumentReinforcementOrder)

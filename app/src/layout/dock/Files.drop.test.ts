@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {getDocTreeTopPaths} from "../../menus/navigationSelection";
 
 const dropDocuments = async (paths: string[], targetPath: string) => {

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, isConstructorDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isConstructorDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string, constructorSource: string) => {
     const check = require("node:assert/strict");
@@ -192,7 +192,7 @@ test("mindmap loading hides source before paint and recovers after failure or di
         text.indexOf("export const destroyListMindmaps =")).replace(/^export /gm, ""), {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
-    const ast = createSourceFile("index.ts", text, ScriptTarget.Latest, true);
+    const ast = createSourceFile("index.ts", text);
     const controller = ast.statements.find(statement => isClassDeclaration(statement) &&
         statement.name?.text === "ListMindmapController");
     assert.ok(controller && isClassDeclaration(controller));

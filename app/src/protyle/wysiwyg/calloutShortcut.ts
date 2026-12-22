@@ -1,3 +1,4 @@
+import {Constants} from "../../constants";
 import {getBlockOperationElements} from "./blockSelection";
 import {getNextBlockSibling} from "./getBlock";
 import {isInEmbedBlock} from "../util/hasClosest";
@@ -44,6 +45,8 @@ export const handleCalloutShortcut = async (protyle: IProtyle, nodeElement: HTML
         return;
     }
     const target = selected[0];
+    const emptyParagraph = !hasBlockSelection && target.dataset.type === "NodeParagraph" &&
+        !target.firstElementChild.textContent.split(Constants.ZWSP).join("") && !target.firstElementChild.querySelector(":not(br, wbr)");
     let callout = target;
     if (!hasBlockSelection) {
         while (callout && callout !== protyle.wysiwyg.element && callout.dataset.type !== "NodeCallout") {
@@ -73,9 +76,9 @@ export const handleCalloutShortcut = async (protyle: IProtyle, nodeElement: HTML
         }
     } else if (target.dataset.type === "NodeBlockquote") {
         updateCalloutType([target], protyle, preset);
-    } else if (["NodeHeading", "NodeParagraph", "NodeList"].includes(target.dataset.type)) {
+    } else if (!emptyParagraph && ["NodeHeading", "NodeParagraph", "NodeList"].includes(target.dataset.type)) {
         await turnsIntoOneTransaction({protyle, selectsElement: selected, type: "Blocks2Callout", callout: preset});
     } else {
-        protyle.hint.fillCommand(`> [!${preset.type}]\n> ${Lute.Caret}`, protyle);
+        protyle.hint.fillCommand(`> [!${preset.type}] ${Lute.Caret}`, protyle);
     }
 };

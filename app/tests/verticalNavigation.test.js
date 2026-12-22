@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const rendererModules = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const root = path.join(__dirname, "../src/protyle");
     const modules = {};
     for (const name of ["verticalGeometry", "verticalVisibility", "verticalCaret", "verticalTarget",
@@ -12,8 +12,7 @@ const rendererModules = () => {
         modules[`wysiwyg/${name}`] = readFileSync(path.join(root, "wysiwyg", `${name}.ts`), "utf8");
     }
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(root, `${file}.ts`), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(root, `${file}.ts`), "utf8"));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length, file);
@@ -59,15 +58,14 @@ const rendererModules = () => {
         "const clearSelect = () => {};\n" +
         extract("render/av/focus", ["getVisibleAVTitle", "focusAVTitleByVerticalArrow", "focusAVVerticalRegion",
             "getOwnVisibleElements", "getClosestCell"]);
-    const title = ts.createSourceFile("Title.ts", readFileSync(path.join(root, "header/Title.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const title = ts.createSourceFile("Title.ts", readFileSync(path.join(root, "header/Title.ts"), "utf8"));
     let keydown;
     const visit = node => {
         if (ts.isCallExpression(node) && node.expression.getText(title) === "this.editElement.addEventListener" &&
             node.arguments[0]?.text === "keydown") {
             keydown = node.arguments[1].getText(title);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(title);
     assert.ok(keydown, "actual document title keydown handler");
@@ -81,8 +79,7 @@ const rendererModules = () => {
             editElement.addEventListener("keydown", handler);
         }`;
     // 保留正文 keyup 中实际的选区校正、数据库回退及 preventKeyup 分支，不挂载后续工具栏更新。
-    const wysiwyg = ts.createSourceFile("index.ts", readFileSync(path.join(root, "wysiwyg/index.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const wysiwyg = ts.createSourceFile("index.ts", readFileSync(path.join(root, "wysiwyg/index.ts"), "utf8"));
     let keyupStatements;
     const visitKeyup = node => {
         if (ts.isCallExpression(node) && node.expression.getText(wysiwyg) === "this.element.addEventListener" &&
@@ -93,7 +90,7 @@ const rendererModules = () => {
             assert.ok(end >= 0);
             keyupStatements = statements.slice(0, end + 1).map(statement => statement.getText(wysiwyg)).join("\n");
         }
-        ts.forEachChild(node, visitKeyup);
+        node.forEachChild(visitKeyup);
     };
     visitKeyup(wysiwyg);
     assert.ok(keyupStatements);
@@ -137,8 +134,7 @@ const rendererModules = () => {
         "const addDragFill = () => {};\n" +
         extract("render/av/cell", ["cellScrollIntoView"])
             .replace(/\/\/\/ #if MOBILE[\s\S]*?\/\/\/ #else/g, "") + "\n" + modules["render/av/focus"];
-    const avKeydown = ts.createSourceFile("avKeydown.ts", readFileSync(path.join(root, "render/av/keydown.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const avKeydown = ts.createSourceFile("avKeydown.ts", readFileSync(path.join(root, "render/av/keydown.ts"), "utf8"));
     let cellMoves;
     const visitCellMoves = node => {
         if (ts.isBlock(node)) {
@@ -147,7 +143,7 @@ const rendererModules = () => {
                 cellMoves = Array.from(node.statements).slice(index, index + 5).map(item => item.getText(avKeydown)).join("\n");
             }
         }
-        ts.forEachChild(node, visitCellMoves);
+        node.forEachChild(visitCellMoves);
     };
     visitCellMoves(avKeydown);
     assert.ok(cellMoves);
@@ -161,8 +157,7 @@ const rendererModules = () => {
             const rowElement = selectCellElement.closest(".av__row");
             ${cellMoves}
         };`;
-    const keydownSource = ts.createSourceFile("keydown.ts", readFileSync(path.join(root, "wysiwyg/keydown.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const keydownSource = ts.createSourceFile("keydown.ts", readFileSync(path.join(root, "wysiwyg/keydown.ts"), "utf8"));
     let selectedBranch;
     const visitSelected = node => {
         if (ts.isIfStatement(node) && node.expression.getText(keydownSource).includes('event.key === "ArrowDown" || event.key === "ArrowUp"') &&
@@ -170,7 +165,7 @@ const rendererModules = () => {
             "{\n            const selectElements = protyle.wysiwyg.element.querySelectorAll(")) {
             selectedBranch = node.getText(keydownSource);
         }
-        ts.forEachChild(node, visitSelected);
+        node.forEachChild(visitSelected);
     };
     visitSelected(keydownSource);
     assert.ok(selectedBranch);
@@ -193,15 +188,14 @@ const rendererModules = () => {
             ${selectedBranch}
         });`;
     // 原样抽取加载后的增删分支，隔离渲染、网络与销毁回调。
-    const onGet = ts.createSourceFile("onGet.ts", readFileSync(path.join(root, "util/onGet.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const onGet = ts.createSourceFile("onGet.ts", readFileSync(path.join(root, "util/onGet.ts"), "utf8"));
     let trimBranch;
     const visitTrim = node => {
         if (ts.isIfStatement(node) &&
             node.expression.getText(onGet) === "options.action.includes(Constants.CB_GET_APPEND)") {
             trimBranch = node;
         }
-        ts.forEachChild(node, visitTrim);
+        node.forEachChild(visitTrim);
     };
     visitTrim(onGet);
     assert.ok(trimBranch?.elseStatement && ts.isIfStatement(trimBranch.elseStatement));

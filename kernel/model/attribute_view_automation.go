@@ -37,14 +37,15 @@ type attributeViewAutomationSource struct {
 }
 
 type attributeViewAutomationState struct {
-	sources    []*attributeViewAutomationSource
-	current    map[string]*av.AttributeView
-	time       int64
-	count      int
-	recordUndo bool
-	paused     []automationPausedRule
-	results    map[string]*automationRuleResult
-	blockAttrs map[string]*Operation
+	sources     []*attributeViewAutomationSource
+	current     map[string]*av.AttributeView
+	time        int64
+	count       int
+	recordUndo  bool
+	paused      []automationPausedRule
+	results     map[string]*automationRuleResult
+	blockAttrs  map[string]*Operation
+	iconSources map[string]*ast.Node
 }
 
 // 将自动化产生的最终属性补在正文操作之后，避免旧正文覆盖新绑定。
@@ -52,6 +53,10 @@ func (tx *Transaction) appendAutomationBlockAttrs() {
 	state := tx.attributeViewAutomations
 	if state == nil {
 		return
+	}
+	// 源文档已提交，按最终绑定关系批量刷新各数据库，避免图标赋值将动态主键变成静态锚文本。
+	if len(state.iconSources) > 0 {
+		updateAttributeViewBlockText(state.iconSources)
 	}
 	ids := make([]string, 0, len(state.blockAttrs))
 	for id := range state.blockAttrs {
@@ -518,8 +523,17 @@ func (tx *Transaction) validateAutomationRule(source *av.AttributeView, rule *av
 	}
 	for _, action := range rule.Actions {
 		if action == nil || action.Type != "add" && action.Type != "edit" ||
-			action.Target != "current" && action.Target != "related" && action.Target != "filtered" || len(action.Fields) == 0 {
+			action.Target != "current" && action.Target != "related" && action.Target != "filtered" ||
+			len(action.Fields) == 0 && action.PrimaryKeyIcon == nil {
 			return fmt.Errorf("invalid automation action")
+		}
+		if action.UpdateBoundIcon && (action.Type != "edit" || action.PrimaryKeyIcon == nil) {
+			return fmt.Errorf("updating bound icons requires an edit action with a primary key icon")
+		}
+		if icon := action.PrimaryKeyIcon; icon != nil && *icon != "" {
+			if filtered, valid := util.FilterIconValue(*icon); !valid || filtered != *icon {
+				return fmt.Errorf("invalid automation primary key icon")
+			}
 		}
 		target, err := tx.automationTarget(source, action, boxID)
 		if err != nil {
@@ -634,6 +648,10 @@ func (tx *Transaction) runAutomationAction(source *attributeViewAutomationSource
 	for keyID := range action.Fields {
 		keys = append(keys, keyID)
 	}
+	// 主键文本和图标合为一次更新，避免同一条目内的两次写入相互覆盖。
+	if action.PrimaryKeyIcon != nil && action.Fields[target.GetBlockKey().ID] == nil {
+		keys = append(keys, target.GetBlockKey().ID)
+	}
 	sort.Strings(keys)
 	ids = slices.Compact(ids)
 	relationValues := tx.automationRelationValues(source.boxID, nil)
@@ -659,7 +677,7 @@ func (tx *Transaction) runAutomationAction(source *attributeViewAutomationSource
 			key, _ := target.GetKey(keyID)
 			value := computed[keyID]
 			var valueErr error
-			if value == nil {
+			if value == nil && action.Fields[keyID] != nil {
 				value, valueErr = tx.resolveAutomationValue(current, itemID, key, action.Fields[keyID], timeZone)
 				if valueErr == nil && action.Fields[keyID].Mode == "template" {
 					valueErr = tx.validateAutomationTemplateReferences(current, target, key, value, source.boxID)
@@ -681,19 +699,33 @@ func (tx *Transaction) runAutomationAction(source *attributeViewAutomationSource
 				previous = previous.Clone()
 			}
 			if key.Type == av.KeyTypeBlock {
-				// 自动化只修改主键文本，保留条目的绑定、图标和引用方式。
-				content := ""
-				if value.Block != nil {
-					content = value.Block.Content
+				if previous.Block == nil {
+					return av.ErrItemNotFound
 				}
-				if previous.Block != nil && previous.Block.Content == content {
+				next := previous.Clone()
+				if value != nil && value.Block != nil && value.Block.Content != previous.Block.Content {
+					next.Block.Content = value.Block.Content
+					next.Block.Rich, next.Block.RichBlockDOM = nil, ""
+				}
+				if action.PrimaryKeyIcon != nil {
+					if previous.IsDetached {
+						next.Block.Icon = *action.PrimaryKeyIcon
+					} else if action.UpdateBoundIcon {
+						changed, iconErr := tx.updateAutomationBoundIcon(target.ID, blockID, previous.Block.ID, *action.PrimaryKeyIcon)
+						if iconErr != nil {
+							return iconErr
+						}
+						if changed {
+							result.record("updated", target.ID, id)
+						}
+					}
+				}
+				// 空标题仍可有图标，不能按空字段比较。
+				if next.Block.Icon == previous.Block.Icon && next.Block.Content == previous.Block.Content {
 					continue
 				}
-				value = previous.Clone()
-				value.Block.Content = content
-				value.Block.Rich, value.Block.RichBlockDOM = nil, ""
-			}
-			if equalAutomationValues(previous, value) {
+				value = next
+			} else if equalAutomationValues(previous, value) {
 				continue
 			}
 			op := &Operation{Action: "updateAttrViewCell", AvID: target.ID, BlockID: blockID, KeyID: keyID, RowID: id,
@@ -735,6 +767,7 @@ func automationValuePatch(value *av.Value) map[string]any {
 	if value.Type == av.KeyTypeBlock && value.Block != nil {
 		block := ret[field].(map[string]any)
 		delete(block, "richBlockDOM")
+		block["icon"] = value.Block.Icon // 清除和撤销图标时不能省略空字符串
 		if value.Block.Rich == nil {
 			block["rich"] = nil
 		}
@@ -783,6 +816,30 @@ func (tx *Transaction) resolveAutomationValue(source *av.AttributeView, itemID s
 	return av.NormalizeAutomationValue(value), nil
 }
 
+// 绑定条目只写来源的 icon 属性。读取事务内的实际值，保证多条规则连续改写时能逐步撤销。
+func (tx *Transaction) updateAutomationBoundIcon(avID, carrierID, id, icon string) (bool, error) {
+	node, tree, err := getNodeByBlockID(tx, id)
+	if err != nil {
+		return false, err
+	}
+	if node == nil {
+		return false, ErrBlockNotFound
+	}
+	if err = tx.validateAttributeViewBinding(avID, tree); err != nil {
+		return false, err
+	}
+	previous := node.IALAttr("icon")
+	if previous == icon {
+		return false, nil
+	}
+	operation := func(value string) *Operation {
+		data, _ := json.Marshal(map[string]string{"icon": value})
+		return &Operation{Action: "setAttrs", AvID: avID, BlockID: carrierID, ID: id, Data: string(data)}
+	}
+	err = tx.applyAutomationOperation(operation(icon), operation(previous))
+	return err == nil, err
+}
+
 func (tx *Transaction) applyAutomationOperation(op, inverse *Operation) error {
 	state := tx.attributeViewAutomations
 	state.count++
@@ -796,6 +853,8 @@ func (tx *Transaction) applyAutomationOperation(op, inverse *Operation) error {
 	}
 	var err *TxErr
 	switch op.Action {
+	case "setAttrs":
+		err = tx.doSetAttrs(op)
 	case "insertAttrViewBlock":
 		err = tx.doInsertAttrViewBlock(op)
 	case "updateAttrViewCell":

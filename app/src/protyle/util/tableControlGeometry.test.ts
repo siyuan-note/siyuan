@@ -2,11 +2,11 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, isConstructorDeclaration, isIfStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isConstructorDeclaration, isIfStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("mindmap table controls observe their own geometry and ancestor scrolling", () => {
     const file = path.join(__dirname, "tableControl.ts");
-    const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile(file, readFileSync(file, "utf8"));
     const declaration = source.statements.find(statement => isClassDeclaration(statement) && statement.name?.text === "TableControl");
     assert.ok(declaration && isClassDeclaration(declaration));
     const constructor = declaration.members.find(isConstructorDeclaration);

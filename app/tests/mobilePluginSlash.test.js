@@ -6,11 +6,11 @@ const path = require("node:path");
 const {test} = require("node:test");
 const {promisify} = require("node:util");
 const sass = require("sass");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const slashItemSource = () => {
     const filename = path.join(__dirname, "../src/mobile/util/keyboardToolbar.ts");
-    const file = ts.createSourceFile(filename, readFileSync(filename, "utf8"), ts.ScriptTarget.Latest, true);
+    const file = ts.createSourceFile(filename, readFileSync(filename, "utf8"));
     const statement = file.statements.find(item => ts.isVariableStatement(item) &&
         item.declarationList.declarations.some(declaration => declaration.name.getText(file) === "getSlashItem"));
     return ts.transpileModule(statement.getText(file), {

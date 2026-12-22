@@ -33,14 +33,13 @@ const CANCELED = "Canceled";
 const sessionHandoffFile = (confDir: string, token: string): string =>
     path.join(confDir, "connection-session-" + token + ".bin");
 
-type ConnectionHistory = {
-    version: number;
-    origins: string[];
-    migrated?: string[];
-    trustedOrigins: string[];
-    trustedJSEmbedOrigins: string[];
-    [key: string]: unknown;
-};
+type ConnectionHistory = ReturnType<typeof readConnections>;
+
+const trustKeys = {
+    trustRemoteExtensions: "trustedOrigins",
+    trustRemoteJSEmbeds: "trustedJSEmbedOrigins",
+    trustRemoteAppLinks: "trustedAppLinkOrigins",
+} as const;
 
 type ConnectionSessionResponse = {
     ok: boolean;
@@ -59,6 +58,7 @@ type RestartTarget = {
     lang: string;
     trustRemoteExtensions: boolean;
     trustRemoteJSEmbeds: boolean;
+    trustRemoteAppLinks: boolean;
     sessionHandoff?: string;
 };
 
@@ -212,9 +212,10 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
         const history = readConnections(file);
         return history.origins.map((origin: string) => ({mode: "remote", origin,
             trustRemoteExtensions: history.trustedOrigins.includes(origin),
-            trustRemoteJSEmbeds: history.trustedJSEmbedOrigins.includes(origin)}));
+            trustRemoteJSEmbeds: history.trustedJSEmbedOrigins.includes(origin),
+            trustRemoteAppLinks: history.trustedAppLinkOrigins.includes(origin)}));
     };
-    const setTrust = (history: ConnectionHistory, origin: string, key: "trustedOrigins" | "trustedJSEmbedOrigins",
+    const setTrust = (history: ConnectionHistory, origin: string, key: typeof trustKeys[keyof typeof trustKeys],
                       trusted: boolean): void => {
         history[key] = history[key].filter(item => item !== origin && history.origins.includes(item));
         if (trusted) {
@@ -315,24 +316,25 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
                 const origin = normalizeRemoteKernelOrigin(data.origin);
                 updateHistory(history => {
                     history.origins = history.origins.filter(item => item !== origin);
-                    setTrust(history, origin, "trustedOrigins", false);
-                    setTrust(history, origin, "trustedJSEmbedOrigins", false);
+                    for (const key of Object.values(trustKeys)) {
+                        setTrust(history, origin, key, false);
+                    }
                 });
                 return {entries: list()};
             }
 
             case "trust": {
                 const origin = normalizeOrigin(data.origin);
-                const embeds = data.trustRemoteJSEmbeds !== undefined;
-                const trusted = embeds ? data.trustRemoteJSEmbeds : data.trustRemoteExtensions;
-                if (typeof trusted !== "boolean" || (embeds && data.trustRemoteExtensions !== undefined)) {
+                const keys = (Object.keys(trustKeys) as (keyof typeof trustKeys)[]).filter(key => data[key] !== undefined);
+                const trusted = data[keys[0]];
+                if (keys.length !== 1 || typeof trusted !== "boolean") {
                     throw new Error(languages().remoteKernelConnectionFailed);
                 }
                 updateHistory(history => {
                     if (!history.origins.includes(origin)) {
                         throw new Error(languages().remoteKernelConnectionFailed);
                     }
-                    setTrust(history, origin, embeds ? "trustedJSEmbedOrigins" : "trustedOrigins", trusted);
+                    setTrust(history, origin, trustKeys[keys[0]], trusted);
                 });
                 return {entries: list()};
             }
@@ -346,12 +348,14 @@ const createConnectionManager = ({confDir, languageDir, assetsDir = runtime.path
                 await getRemoteSession({origin}).cookies.flushStore();
                 const trustRemoteExtensions = data.trustRemoteExtensions === true;
                 const trustRemoteJSEmbeds = data.trustRemoteJSEmbeds === true;
+                const trustRemoteAppLinks = data.trustRemoteAppLinks === true;
                 updateHistory(history => {
                     history.origins = [origin, ...history.origins.filter(item => item !== origin)].slice(0, MAX_HISTORY_ORIGINS);
                     setTrust(history, origin, "trustedOrigins", trustRemoteExtensions);
                     setTrust(history, origin, "trustedJSEmbedOrigins", trustRemoteJSEmbeds);
+                    setTrust(history, origin, "trustedAppLinkOrigins", trustRemoteAppLinks);
                 });
-                await restart({mode: "remote", origin, lang: language, trustRemoteExtensions, trustRemoteJSEmbeds,
+                await restart({mode: "remote", origin, lang: language, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks,
                     sessionHandoff: await stageSession(origin)});
                 return {};
             }

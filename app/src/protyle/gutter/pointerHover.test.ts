@@ -1,11 +1,11 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, forEachChild, isCallExpression, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const source = createSourceFile("index.ts", readFileSync(__dirname + "/index.ts", "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("index.ts", readFileSync(__dirname + "/index.ts", "utf8"));
 const listeners: string[] = [];
-const collect = (node: import("typescript").Node) => {
+const collect = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener" &&
         ["\"mouseleave\"", "\"pointerleave\"", "\"pointermove\"", "\"pointerdown\""].includes(node.arguments[0].getText(source))) {
         if (node.arguments[0].getText(source) === "\"pointerdown\"" && !node.getText(source).includes("hidePlusTimeout")) {
@@ -13,7 +13,7 @@ const collect = (node: import("typescript").Node) => {
         }
         listeners.push(node.getText(source));
     }
-    forEachChild(node, collect);
+    node.forEachChild(collect);
 };
 collect(source);
 

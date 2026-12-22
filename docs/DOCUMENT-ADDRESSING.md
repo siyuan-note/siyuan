@@ -478,7 +478,7 @@ Compare the baseline and implementation in the same environment using 1,000 and 
 
 Foreground creation and reads must not scan the entire notebook because of new metadata. Renaming a parent with ready metadata must not read each descendant's body. Index construction can scan source documents but needs progress and recovery points. Caches have explicit limits and clear corresponding titles on lock; do not retain every content block's entire ancestor chain in memory. Measure existing background content-block `hpath` updates separately, without treating scheduling delays as database time or claiming separation eliminates all subtree updates.
 
-Reports explain changes relative to the baseline. Duration depends on hardware, body size, and encryption costs; this draft provides no unmeasured speedup or fixed millisecond promise. Investigate query counts, transaction batches, and repeated source reads before selecting cache optimizations for substantial regressions; do not trade title semantics for performance.
+Reports explain changes relative to the baseline. Duration depends on hardware, body size, and encryption costs. Do not promise unmeasured speedups or fixed response times. For substantial regressions, investigate query counts, transaction batches, and repeated source reads before choosing cache optimizations. Preserve title semantics.
 
 ### Implementation checks
 

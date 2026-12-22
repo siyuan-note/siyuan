@@ -11,6 +11,8 @@ import {writeClipboardData} from "../../protyle/util/compatibility";
 import {showMessage} from "../../dialog/message";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
+import {confirmDialog} from "../../dialog/confirmDialog";
+import {escapeHtml} from "../../util/escape";
 /// #endif
 
 const registerAboutVersionGroup = (tab: SettingTabBuilder) => {
@@ -51,6 +53,40 @@ const registerAboutVersionGroup = (tab: SettingTabBuilder) => {
             title: window.siyuan.languages.autoDownloadUpdatePkg,
             desc: window.siyuan.languages.autoDownloadUpdatePkgTip,
             save: (value) => sendAppSetting("system.downloadInstallPkg", value),
+        });
+    }
+    if (getHostCapabilities().ownsKernel && !window.siyuan.config.system.safeMode) {
+        group.button({
+            id: "restartInSafeMode",
+            title: window.siyuan.languages.restartInSafeMode,
+            desc: window.siyuan.languages.restartInSafeModeTip,
+            label: window.siyuan.languages.restartApp,
+            icon: "iconRefresh",
+            afterMount: (root) => {
+                const button = root.querySelector<HTMLButtonElement>("#restartInSafeMode");
+                button?.addEventListener("click", () => {
+                    // 独立设置窗口的配置不包含工作空间路径，确认时从当前内核读取。
+                    button.disabled = true;
+                    void fetchPost("/api/system/getWorkspaceInfo", {}, ({data}) => {
+                        if (!button.isConnected) return;
+                        const {workspaceDir} = data;
+                        const {languages} = window.siyuan;
+                        const dialog = confirmDialog({
+                            title: languages.restartInSafeMode,
+                            titleIcon: "iconTriangleAlert",
+                            text: languages.restartInSafeModeConfirm + '<div class="fn__hr"></div><div class="ft__on-surface">' +
+                                escapeHtml(workspaceDir) + "</div>",
+                            confirmLabel: languages.restartApp,
+                            confirm: () => {
+                                ipcRenderer.send(Constants.SIYUAN_CMD, {cmd: "restartInSafeMode", workspaceDir});
+                            },
+                        });
+                        dialog.element.querySelector<HTMLButtonElement>("#cancelDialogConfirmBtn").focus({preventScroll: true});
+                    }).catch(() => showMessage(window.siyuan.languages.confirmActionFailed)).finally(() => {
+                        button.disabled = false;
+                    });
+                });
+            },
         });
     }
     /// #endif
@@ -106,6 +142,23 @@ const genAboutVersionActions = (showCheckUpdate: boolean) => `<div class="fn__fl
     </button>
 </div>`;
 
+const runtimeCustomizationInfo = () => {
+    const {config, ws} = window.siyuan;
+    const {customAppearance, plugins} = getHostCapabilities();
+    const {themeMode, darkTheme, lightTheme} = document.documentElement.dataset;
+    const dark = themeMode === "dark";
+    const theme = dark ? darkTheme : lightTheme;
+    const isDefault = theme === (dark ? "midnight" : "daylight");
+    const state = (enabled: boolean, count: number) => `${enabled ? "enabled" : "disabled"} (${count} loaded)`;
+    const css = state(customAppearance && config.snippet.enabledCSS, document.head.querySelectorAll('style[id^="snippetCSS"]').length);
+    const js = state(customAppearance && config.snippet.enabledJS, document.head.querySelectorAll('script[id^="snippetJS"]').length);
+    return [
+        `Code snippets: CSS ${css}, JS ${js}`,
+        `Plugins: ${state(plugins && !config.bazaar.petalDisabled, ws.app.plugins.length)}`,
+        `Theme: ${isDefault ? "default" : "custom"} (${themeMode})`,
+    ];
+};
+
 const mountAboutVersionSlot = (root: HTMLElement) => {
     let runtimeInfoClicks = 0;
     root.querySelector("#viewRuntimeInfoBtn")?.addEventListener("click", () => {
@@ -126,7 +179,8 @@ const mountAboutVersionSlot = (root: HTMLElement) => {
         fetchPost("/api/system/getRuntimeInfo", {}, (response) => {
             received = true;
             logStage("response");
-            const lines = [response.data.text, `Frontend: ${Constants.SIYUAN_VERSION}`, `User agent: ${navigator.userAgent}`];
+            const lines = [response.data.text, `Frontend: ${Constants.SIYUAN_VERSION}`, ...runtimeCustomizationInfo(),
+                `User agent: ${navigator.userAgent}`];
             /// #if !BROWSER
             if (typeof process !== "undefined" && process.versions?.electron) {
                 lines.push(`Electron: ${process.versions.electron}`, `Chromium: ${process.versions.chrome}`, `Node.js: ${process.versions.node}`);

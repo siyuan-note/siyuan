@@ -3,11 +3,11 @@ import {readFileSync} from "node:fs";
 import {join, posix} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeHtmlTextAndAttr} from "../util/escape";
 import {highlightSearchText} from "../util/searchHighlight";
 
-const source = createSourceFile("protyle.ts", readFileSync(join(__dirname, "protyle.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("protyle.ts", readFileSync(join(__dirname, "protyle.ts"), "utf8"));
 const declarations = ["renderAssetPreview", "renderAssetList"].map(name => {
     const declaration = source.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(source) === name));

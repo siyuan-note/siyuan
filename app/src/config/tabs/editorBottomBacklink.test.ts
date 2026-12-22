@@ -2,13 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isObjectLiteralExpression, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isObjectLiteralExpression, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {shouldResetBottomBacklinkPanel} from "./editorRuntimeState";
 
 const {parse} = require("ifdef-loader/preprocessor");
 const sourceFor = (file: string, mobile: boolean) => createSourceFile(file,
-    parse(readFileSync(`src/config/tabs/${file}`, "utf8"), {BROWSER: true, MOBILE: mobile}, false, true),
-    ScriptTarget.ES2021, true);
+    parse(readFileSync(`src/config/tabs/${file}`, "utf8"), {BROWSER: true, MOBILE: mobile}, false, true));
 const compile = (source: string) => transpileModule(source, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 
 for (const mobile of [false, true]) {
@@ -40,13 +39,13 @@ for (const mobile of [false, true]) {
     test(`bottom backlink settings update the active platform and await mobile saves (mobile=${mobile})`, async () => {
         const source = sourceFor("editorRuntime.ts", mobile);
         let applySource: string;
-        const visit = (node: import("typescript").Node) => {
+        const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
             if (isObjectLiteralExpression(node) && node.properties.some(property =>
                 property.getText(source) === 'name: "backlink-panel"')) {
-                const property = node.properties.find(item => item.name?.getText(source) === "apply");
+                const property = node.properties.find(item => getNameOfDeclaration(item)?.getText(source) === "apply");
                 applySource = property.getText(source).slice("apply:".length);
             }
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.ok(applySource);

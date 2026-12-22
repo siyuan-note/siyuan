@@ -2,13 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
-const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"));
 const view = source.statements.find(item => isClassDeclaration(item) && item.name?.text === "ListMindmapView");
 assert.ok(view && isClassDeclaration(view));
-const handler = view.members.find(item => item.name?.getText(source) === "pasteSelection");
+const handler = view.members.find(item => getNameOfDeclaration(item)?.getText(source) === "pasteSelection");
 assert.ok(handler);
 const compiled = transpileModule(`class View { ${handler.getText(source)} }
 globalThis.View = View;`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

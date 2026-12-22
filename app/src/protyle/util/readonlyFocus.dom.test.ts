@@ -3,14 +3,14 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {compile, Logger} from "sass";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
 
 test("locking the focused editor preserves shortcuts and clicking the document enables keyboard scrolling", {
     timeout: 45000, skip: !canRunBrowser,
 }, async () => {
     const sourcePath = join(__dirname, "onGet.ts");
-    const source = createSourceFile(sourcePath, readFileSync(sourcePath, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(sourcePath, readFileSync(sourcePath, "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === "disabledProtyle"));
     assert.ok(declaration);

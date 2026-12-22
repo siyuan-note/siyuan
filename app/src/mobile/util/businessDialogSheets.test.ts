@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, forEachChild, isCallExpression, isNewExpression, ScriptTarget} from "typescript";
+import {createSourceFile, isCallExpression, isNewExpression} from "../../testSupport/typescript.mjs";
 
 const entries: Record<string, number> = {
     "menus/importData.ts": 2,
@@ -30,9 +30,9 @@ const entries: Record<string, number> = {
 
 test("mobile business dialogs explicitly opt in, including nested and failure entries", () => {
     for (const [file, count] of Object.entries(entries)) {
-        const source = createSourceFile(file, readFileSync(`src/${file}`, "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(`src/${file}`, "utf8"));
         let found = 0;
-        const visit = (node: import("typescript").Node) => {
+        const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
             if (isCallExpression(node) || isNewExpression(node)) {
                 const name = node.expression.getText(source);
                 if (["Dialog", "AdaptiveDialog", "openInputDialog", "confirmDialog"].includes(name)) {
@@ -48,7 +48,7 @@ test("mobile business dialogs explicitly opt in, including nested and failure en
                     }
                 }
             }
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.equal(found, count, file);
@@ -57,16 +57,16 @@ test("mobile business dialogs explicitly opt in, including nested and failure en
 
 test("existing editable sheets reuse standard geometry without a second constructor binding", () => {
     for (const file of ["mobile/util/openBacklinks.ts", "mobile/util/openReference.ts", "menus/commonMenuItem.ts"]) {
-        const source = createSourceFile(file, readFileSync(`src/${file}`, "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(`src/${file}`, "utf8"));
         let bound = 0;
-        const visit = (node: import("typescript").Node) => {
+        const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
             if (isCallExpression(node) && node.expression.getText(source) === "bindBottomSheetDialog") {
                 bound++;
             }
             if (isNewExpression(node) && node.expression.getText(source) === "MobileEditorDialog") {
                 assert.doesNotMatch(node.arguments[0].getText(source), /mobileSheet:/);
             }
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.equal(bound, 1, file);

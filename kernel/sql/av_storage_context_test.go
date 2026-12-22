@@ -49,3 +49,21 @@ func TestRelatedAttributeViewCacheHonorsStorageContext(t *testing.T) {
 		t.Fatal("missing exact dependency fell back to cached foreign object")
 	}
 }
+
+func TestManualAttributeViewItemIDsPreserveUnavailableSources(t *testing.T) {
+	bound, detached, invalid := ast.NewNodeID(), ast.NewNodeID(), ast.NewNodeID()
+	primary := &av.KeyValues{Key: &av.Key{Type: av.KeyTypeBlock}, Values: []*av.Value{
+		{BlockID: bound, Block: &av.ValueBlock{ID: ast.NewNodeID()}},
+		{BlockID: detached, IsDetached: true, Block: &av.ValueBlock{}},
+		{BlockID: invalid, Block: &av.ValueBlock{}},
+	}}
+	database := &av.AttributeView{ID: ast.NewNodeID(), KeyValues: []*av.KeyValues{primary}}
+	view := &av.View{ItemIDs: []string{detached, invalid, bound}}
+	if ids := ManualAttributeViewItemIDs(database, view); len(ids) != 2 || ids[0] != detached || ids[1] != bound {
+		t.Fatalf("unexpected manual order: %v", ids)
+	}
+	view.GroupItemIDs = []string{invalid, bound}
+	if ids := ManualAttributeViewItemIDs(database, view); len(ids) != 1 || ids[0] != bound {
+		t.Fatalf("unexpected group items: %v", ids)
+	}
+}

@@ -2,12 +2,12 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, transpileModule} from "../../testSupport/typescript.mjs";
 import {isBazaarBatchUpdateExcluded} from "./batchUpdatePreference";
 
 const types: TBazaarType[] = ["plugins", "themes", "icons", "widgets", "templates"];
 const createController = (save?: (path: string, value: Record<string, boolean>) => Promise<void>) => {
-    const source = createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"));
     const declaration = source.statements.filter(isVariableStatement)
         .flatMap(statement => [...statement.declarationList.declarations]).find(item => item.name.getText(source) === "bazaar");
     const config: Config.IBazaar = {trust: true, petalDisabled: false, batchUpdateExcluded: {plugins: {same: true}}};

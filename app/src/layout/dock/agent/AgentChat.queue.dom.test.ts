@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import * as sass from "sass";
 
 const browserCases = async (sources: Record<string, string>) => {
@@ -92,12 +92,11 @@ const browserCases = async (sources: Record<string, string>) => {
 };
 
 test("queued-message controls preserve drafts, cancellation and narrow desktop/mobile layouts", {timeout: 30000}, async () => {
-    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-        ScriptTarget.Latest, true);
+    const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
     const declaration = source.statements.find(item => isClassDeclaration(item) && item.name?.text === "AgentChat");
     assert.ok(declaration && isClassDeclaration(declaration));
     const names = new Set(["renderQueuedMessages", "updateSendButtonState"]);
-    const methods = declaration.members.filter(item => names.has(item.name?.getText(source))).map(item => item.getText(source));
+    const methods = declaration.members.filter(item => names.has(getNameOfDeclaration(item)?.getText(source))).map(item => item.getText(source));
     assert.equal(methods.length, names.size);
     const compile = (content: string) => transpileModule(content, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022},

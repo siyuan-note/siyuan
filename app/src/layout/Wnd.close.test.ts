@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {isCustomTabUninstalled, markCustomTabUninstalled} from "../plugin/customTabOwner";
 
 const wndSource = transpileModule(readFileSync(join(__dirname, "Wnd.ts"), "utf8"), {
@@ -19,7 +19,7 @@ const tabUtilSource = transpileModule(readFileSync(join(__dirname, "tabUtil.ts")
 const createCloseFixture = () => {
     const calls = {
         titleFlushes: 0, bodyFlushes: 0, windowFlushes: 0, uploadChecks: 0,
-        saveScroll: 0, saveBackScroll: 0, recentCloseTime: 0,
+        saveScroll: 0, saveBackScroll: 0, navigationUpdates: 0, recentCloseTime: 0,
         headerRemovals: 0, panelRemovals: 0, modelDestroyed: 0, socketClosed: 0, windowCloseChecks: 0,
     };
     const messages: string[] = [];
@@ -81,7 +81,7 @@ const createCloseFixture = () => {
         "../protyle/util/compatibility": {setStorageVal: (key: string, tabs: object[]) => {
             if (key === "closedTabs") window.siyuan.storage.closedTabs = tabs;
         }},
-        "../util/backForward": {saveBackScroll: () => calls.saveBackScroll++},
+        "../util/backForward": {saveBackScroll: () => calls.saveBackScroll++, updateNavigationButtons: () => calls.navigationUpdates++},
         "../protyle/scroll/saveScroll": {saveScroll: () => calls.saveScroll++},
         "../util/fetch": {fetchPost: (url: string, data: {rootIDs: string[]}) => {
             if (url === "/api/storage/updateRecentDocCloseTime") calls.recentCloseTime++;
@@ -164,6 +164,7 @@ test("plugin callbacks cannot leave a tab behind and uninstall closes without ad
         assert.equal(fixture.calls.panelRemovals, 1);
         assert.equal(fixture.calls.modelDestroyed, 1);
         assert.equal(fixture.calls.socketClosed, 1);
+        assert.equal(fixture.calls.navigationUpdates, 1);
         assert.equal(fixture.window.siyuan.storage.closedTabs.length, uninstall ? 0 : 1);
     }
 });

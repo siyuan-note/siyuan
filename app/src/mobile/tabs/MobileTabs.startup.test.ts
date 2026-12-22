@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import * as stateFunctions from "./mobileTabsState";
 
 const constants = {LOCAL_MOBILE_TABS: "mobileTabs", LOCAL_DOCINFO: "docInfo", CB_GET_SCROLL: "scroll", CB_GET_HL: "hl",
@@ -13,11 +13,11 @@ const compile = (source: string) => transpileModule(source, {
 }).outputText;
 const tabsSource = compile(readFileSync(path.join(__dirname, "MobileTabs.ts"), "utf8"));
 const initSource = createSourceFile("initFramework.ts", readFileSync(path.join(__dirname,
-    "../util/initFramework.ts"), "utf8"), ScriptTarget.ES2021, true);
+    "../util/initFramework.ts"), "utf8"));
 const initDeclaration = initSource.statements.filter(isVariableStatement).find(statement =>
     statement.declarationList.declarations.some(item => item.name.getText(initSource) === "initFramework"));
-const initFunction = initDeclaration.declarationList.declarations[0].initializer as import("typescript").ArrowFunction;
-const initStatements = (initFunction.body as import("typescript").Block).statements;
+const initFunction = initDeclaration.declarationList.declarations[0].initializer as import("../../testSupport/typescript.mjs").ArrowFunction;
+const initStatements = (initFunction.body as import("../../testSupport/typescript.mjs").Block).statements;
 const assignTabs = initStatements.find(statement => statement.getText(initSource).startsWith("window.siyuan.mobile.tabs ="));
 const startupIndex = initStatements.findIndex(statement => statement.getText(initSource).startsWith("if (isStart &&"));
 assert.ok(assignTabs && startupIndex > 0);

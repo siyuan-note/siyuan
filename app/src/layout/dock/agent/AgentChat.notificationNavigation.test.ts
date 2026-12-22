@@ -2,13 +2,13 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import type {AgentNotificationTarget} from "./agentNotificationTarget";
 
-const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
 const declaration = source.statements.find(node => isClassDeclaration(node) && node.name?.text === "AgentChat");
 assert.ok(declaration && isClassDeclaration(declaration));
-const method = declaration.members.find(node => node.name?.getText(source) === "processNotificationNavigation");
+const method = declaration.members.find(node => getNameOfDeclaration(node)?.getText(source) === "processNotificationNavigation");
 assert.ok(method);
 const compiled = transpileModule(`class Chat { ${method.getText(source)} } globalThis.Chat = Chat;`, {
     compilerOptions: {target: ScriptTarget.ES2022},

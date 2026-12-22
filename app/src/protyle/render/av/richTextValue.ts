@@ -279,12 +279,12 @@ export const getAVRichTextSafeURL = (value?: string | null, localLinks = false, 
     return isCleanAVRichTextAssetPath(percentDecoded) ? url : "";
 };
 
-export const configureAVRichTextLute = (lute: Lute) => {
+export const configureAVRichTextLute = (lute: Lute, emoji = false) => {
     const fixedLute = lute as Lute & {
         SetEmoji: (enabled: boolean) => void;
         SetGitConflict: (enabled: boolean) => void;
     };
-    fixedLute.SetEmoji(false);
+    fixedLute.SetEmoji(emoji);
     fixedLute.SetCustomBlock(true);
     fixedLute.SetGitConflict(true);
     fixedLute.SetInlineAsterisk(true);

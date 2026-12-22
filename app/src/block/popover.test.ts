@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
 import {createSourceFile, isCallExpression, isClassDeclaration, isConstructorDeclaration,
-    isExpressionStatement, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+    isExpressionStatement, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, keyboardSource: string) => {
     const check = require("node:assert/strict");
@@ -478,8 +478,7 @@ const browserCases = async (source: string, keyboardSource: string) => {
 };
 
 const getKeyboardSource = () => {
-    const read = (file: string) => createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"),
-        ScriptTarget.Latest, true);
+    const read = (file: string) => createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
     const variables = (file: string, names: string[]) => {
         const source = read(file);
         const statements = source.statements.filter(statement => isVariableStatement(statement) &&
@@ -519,7 +518,7 @@ test("desktop popovers preserve hover tooltips, mindmap modifiers and pinned pan
     timeout: 20000,
 }, async () => {
     const tooltipPath = path.join(__dirname, "../dialog/tooltip.ts");
-    const tooltipSource = createSourceFile(tooltipPath, readFileSync(tooltipPath, "utf8"), ScriptTarget.Latest, true);
+    const tooltipSource = createSourceFile(tooltipPath, readFileSync(tooltipPath, "utf8"));
     const controlTooltip = tooltipSource.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => declaration.name.getText(tooltipSource) === "controlTooltip"));
     assert.ok(controlTooltip);

@@ -1669,6 +1669,10 @@ func UploadCloudSnapshot(tag, id string) (err error) {
 			return
 		}
 		handleCloudError(err)
+		if errors.Is(err, dejavu.ErrRepoFatal) {
+			logging.LogErrorf("upload cloud snapshot failed: %s", err)
+			return
+		}
 		err = fmt.Errorf(Conf.Language(84), formatRepoErrorMsg(err))
 		return
 	}
@@ -2348,7 +2352,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 		msg := formatSyncRepoErrorMsg(err)
 		UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 		pushSyncStatusBar(msg)
-		util.PushErrMsg(msg, 0)
+		pushBootSyncError(msg, err)
 		BootSyncSucc.Store(1)
 		return
 	}

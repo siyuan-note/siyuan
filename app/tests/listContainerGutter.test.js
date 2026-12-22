@@ -4,9 +4,9 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = (full = false) => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const source = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/gutter/index.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/gutter/index.ts"), "utf8"));
     const gutter = source.statements.find(node => ts.isClassDeclaration(node) && node.name.text === "Gutter");
     const render = gutter.members.find(node => node.name?.getText(source) === "render");
     const getNodeElement = gutter.members.find(node => node.name?.getText(source) === "getNodeElement");
@@ -18,7 +18,7 @@ const sources = (full = false) => {
             property.name?.getText(source) === "id" && property.initializer?.getText(source) === '"multiSelect"')) {
             multiSelectAction = node.properties.find(property => property.name?.getText(source) === "click").initializer;
         }
-        ts.forEachChild(node, collectMultiSelect);
+        node.forEachChild(collectMultiSelect);
     };
     collectMultiSelect(renderMenu);
     assert.ok(multiSelectAction);
@@ -32,7 +32,7 @@ const sources = (full = false) => {
             (node.arguments[0].getText(source) === '"pointermove"' ? insertInteractions : interactions)
                 .push(node.getText(source));
         }
-        ts.forEachChild(node, collectInteractions);
+        node.forEachChild(collectInteractions);
     };
     const constructor = gutter.members.find(ts.isConstructorDeclaration);
     collectInteractions(constructor);
@@ -47,8 +47,7 @@ const sources = (full = false) => {
     const helpers = ["protyle/gutter/container.ts", "protyle/gutter/hover.ts", "protyle/wysiwyg/getBlock.ts", "protyle/gutter/layout.ts",
         "protyle/util/hasClosest.ts", "protyle/render/autoDirection.ts", "mobile/util/blockSelection.ts",
         "protyle/ui/padding.ts", "protyle/ui/gutterVisibility.ts", "protyle/util/backlinkFontSize.ts"].map(file => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
         return source.statements.filter(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(declaration => ["getListItemGutterContainer", "getTopAloneElement",
                 "getSbChildBlockCount", "getParentBlock", "getGutterMarginHeight", "getFixedGutterPosition",
@@ -62,7 +61,7 @@ const sources = (full = false) => {
             .map(node => node.getText(source)).join("\n");
     }).join("\n").replace(/export const /g, "const ");
     const hoverSource = ts.createSourceFile("initUI.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/ui/initUI.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/ui/initUI.ts"), "utf8"));
     const padding = hoverSource.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(hoverSource) === "getPadding"));
     let hoverBinding;
@@ -75,7 +74,7 @@ const sources = (full = false) => {
         if (ts.isCallExpression(node) && node.expression.getText(hoverSource) === "bindGutterHover") {
             pathBinding = node.getText(hoverSource);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(hoverSource);
     assert.ok(hoverBinding);

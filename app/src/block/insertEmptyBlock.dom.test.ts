@@ -5,17 +5,17 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {compile, Logger} from "sass";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const browserCases = async (source: string) => {
+const browserCases = async (source: string, css: string) => {
     const check: typeof assert = require("node:assert/strict");
     const root = document.createElement("div");
     root.className = "protyle-wysiwyg";
     root.contentEditable = "true";
     document.body.append(root);
     const style = document.createElement("style");
-    style.textContent = '.li[fold="1"] > div:nth-child(3):not(.protyle-attr), ' +
-        '.li[fold="1"] > div:nth-child(3) ~ div:not(.protyle-attr) {display: none}';
+    style.textContent = css;
     document.head.append(style);
     window.siyuan = {config: {editor: {spellcheck: false}}} as typeof window.siyuan;
     let forward: IOperation[];
@@ -86,6 +86,13 @@ const browserCases = async (source: string) => {
                                 } else {
                                     root.append(list);
                                 }
+                                check.notEqual(getComputedStyle(paragraph).display, "none");
+                                check.equal(getComputedStyle(hidden).display === "none", folded);
+                                const extra = makeList("u");
+                                hidden.after(extra);
+                                check.equal(getComputedStyle(extra).display === "none", folded);
+                                check.notEqual(getComputedStyle(item.lastElementChild).display, "none");
+                                extra.remove();
                                 const originalItemHTML = item.outerHTML;
                                 const originalParagraphHTML = paragraph.outerHTML;
                                 const originalHiddenHTML = hidden.outerHTML;
@@ -163,7 +170,7 @@ test("folded list insertion creates visible siblings with stable focus and undo 
     timeout: 45000,
 }, async () => {
     const extract = (file: string, names: string[]) => {
-        const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+        const ast = createSourceFile(file, readFileSync(file, "utf8"));
         return names.map(name => {
             const declaration = ast.statements.filter(isVariableStatement).flatMap(statement =>
                 Array.from(statement.declarationList.declarations)).find(item => item.name.getText(ast) === name);
@@ -180,6 +187,7 @@ test("folded list insertion creates visible siblings with stable focus and undo 
         extract("src/protyle/wysiwyg/list.ts", ["genListItemElement", "updateListOrder"]),
         extract("src/block/util.ts", ["insertEmptyBlock", "genEmptyBlock", "genEmptyElement"]),
     ].join("\n"), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const css = compile("src/assets/scss/protyle/_wysiwyg.scss", {logger: Logger.silent}).css;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-block-insertion-"));
     const script = path.join(temporary, "run.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
@@ -193,7 +201,7 @@ app.whenReady().then(async () => {
         await win.webContents.executeJavaScript(require("node:fs").readFileSync(${JSON.stringify(
         path.resolve("stage/protyle/js/lute/lute.min.js"))}, "utf8"));
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(
-        `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(source)})`)}));
+        `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(source)}, ${JSON.stringify(css)})`)}));
         win.destroy();
         app.exit(0);
     } catch (error) {

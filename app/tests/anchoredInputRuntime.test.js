@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {compileAnchoredInputRuntime, withAnchoredInputRuntime} = require("./fixtures/anchoredInputRuntime.cjs");
 
 test("dialog fixtures load the real anchored input dependency graph", () => {

@@ -61,7 +61,8 @@ export const setFold = (protyle: IProtyle, nodeElement: Element, isOpen?: boolea
         // 没有子列表或多个块的列表项不进行折叠
         return getEmptyFoldResult();
     }
-    if (nodeElement.getAttribute("data-type") === "NodeThematicBreak") {
+    if (nodeElement.getAttribute("data-type") === "NodeThematicBreak" ||
+        nodeElement.getAttribute("data-type") === "NodeCallout" && !nodeElement.querySelector(":scope > .callout-content > [data-node-id]")) {
         return getEmptyFoldResult();
     }
     const hasFold = nodeElement.getAttribute("fold") === "1";

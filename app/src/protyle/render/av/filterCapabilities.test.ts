@@ -1,11 +1,11 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import {getAVOfferedFilterOperators, isAVDateType, isAVNumericFilterCalcOperator} from "./capabilities";
 
 test("filter options preserve labels, order, selection and rollup distinctions", () => {
-    const source = ts.createSourceFile("filter.ts", readFileSync(`${__dirname}/filter.ts`, "utf8"), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile("filter.ts", readFileSync(`${__dirname}/filter.ts`, "utf8"));
     const declaration = source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(source) === "getOperatorSelectByType"));
     const compiled = ts.transpileModule(`${declaration.getText(source)}\nreturn getOperatorSelectByType;`, {

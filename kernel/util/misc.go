@@ -308,6 +308,43 @@ var unsafeSVGElements = map[string]struct{}{
 
 // SanitizeSVG 使用 XML 语义过滤 SVG，避免 HTML 与 XML 解析规则差异导致活动内容绕过过滤。
 func SanitizeSVG(svgInput string) (string, error) {
+	return sanitizeSVG(svgInput, false)
+}
+
+// SanitizeEmojiSVG 仅为自定义表情保留作用于父元素的图形动画。
+func SanitizeEmojiSVG(svgInput string) (string, error) {
+	return sanitizeSVG(svgInput, true)
+}
+
+func isEmojiAnimation(elem xml.StartElement) bool {
+	if elem.Name.Space != "" || (elem.Name.Local != "animate" && elem.Name.Local != "animateTransform") {
+		return false
+	}
+	target := ""
+	for _, attr := range elem.Attr {
+		// 不允许通过引用指定其他目标，也不接受带前缀或重复的目标属性。
+		if strings.EqualFold(attr.Name.Local, "href") {
+			return false
+		}
+		if strings.EqualFold(attr.Name.Local, "attributeName") {
+			if attr.Name.Space != "" || attr.Name.Local != "attributeName" || target != "" || attr.Value == "" {
+				return false
+			}
+			target = attr.Value
+		}
+	}
+	if elem.Name.Local == "animateTransform" {
+		return target == "transform"
+	}
+	switch target {
+	case "opacity", "fill-opacity", "stroke-opacity", "stroke-width", "stroke-dasharray", "stroke-dashoffset",
+		"x", "y", "x1", "x2", "y1", "y2", "cx", "cy", "r", "rx", "ry", "width", "height", "d", "points":
+		return true
+	}
+	return false
+}
+
+func sanitizeSVG(svgInput string, emoji bool) (string, error) {
 	svgInput = strings.TrimPrefix(svgInput, "\ufeff")
 	decoder := xml.NewDecoder(strings.NewReader(svgInput))
 	decoder.Strict = true
@@ -355,7 +392,7 @@ func SanitizeSVG(svgInput string) (string, error) {
 				skipDepth++
 				continue
 			}
-			if _, unsafe := unsafeSVGElements[strings.ToLower(typed.Name.Local)]; unsafe {
+			if _, unsafe := unsafeSVGElements[strings.ToLower(typed.Name.Local)]; unsafe && !(emoji && isEmojiAnimation(typed)) {
 				skipDepth = 1
 				continue
 			}

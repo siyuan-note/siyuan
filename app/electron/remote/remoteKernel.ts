@@ -5,12 +5,14 @@ import type {KernelTarget} from "../shared/types";
 type RemoteKernelTarget = KernelTarget & {
     trustRemoteExtensions: boolean;
     trustRemoteJSEmbeds: boolean;
+    trustRemoteAppLinks: boolean;
     extensionScriptNonce?: string;
 };
 
 type ConnectionTarget = KernelTarget & {
     trustRemoteExtensions?: boolean;
     trustRemoteJSEmbeds?: boolean;
+    trustRemoteAppLinks?: boolean;
     extensionScriptNonce?: string;
 };
 
@@ -20,6 +22,7 @@ type KernelConnection = {
     kernelOrigin: string;
     trustRemoteExtensions: boolean;
     trustRemoteJSEmbeds: boolean;
+    trustRemoteAppLinks: boolean;
     extensionScriptNonce?: string;
 };
 
@@ -57,6 +60,7 @@ const createRemoteKernelTarget = (value: string, args: string[]): RemoteKernelTa
         port: "",
         trustRemoteExtensions,
         trustRemoteJSEmbeds: args.includes("--trust-remote-js-embeds"),
+        trustRemoteAppLinks: args.includes("--trust-remote-app-links"),
         extensionScriptNonce: trustRemoteExtensions ? crypto.randomBytes(32).toString("base64") : undefined,
     };
 };
@@ -67,6 +71,7 @@ const getKernelConnection = (target?: ConnectionTarget | null): KernelConnection
     kernelOrigin: target.origin,
     trustRemoteExtensions: target.mode === "remote" && target.trustRemoteExtensions === true,
     trustRemoteJSEmbeds: target.mode === "remote" && target.trustRemoteJSEmbeds === true,
+    trustRemoteAppLinks: target.mode === "remote" && target.trustRemoteAppLinks === true,
     extensionScriptNonce: target.mode === "remote" && target.trustRemoteExtensions === true
         ? target.extensionScriptNonce : undefined,
 } : undefined;

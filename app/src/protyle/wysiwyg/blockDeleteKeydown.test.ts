@@ -2,13 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isIfStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {BLOCK_SELECTION_CLASS, runBlockSelectionDelete} from "./blockSelection";
 
-const source = createSourceFile("keydown.ts", readFileSync("src/protyle/wysiwyg/keydown.ts", "utf8"),
-    ScriptTarget.ES2021, true);
-let deletion: import("typescript").IfStatement;
-const visit = (node: import("typescript").Node) => {
+const source = createSourceFile("keydown.ts", readFileSync("src/protyle/wysiwyg/keydown.ts", "utf8"));
+let deletion: import("../../testSupport/typescript.mjs").IfStatement;
+const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isIfStatement(node) && node.expression.getText(source).startsWith(
         '(!event.altKey && (event.key === "Backspace" || event.key === "Delete"))')) {
         deletion = node;
@@ -17,7 +16,7 @@ const visit = (node: import("typescript").Node) => {
 };
 source.forEachChild(visit);
 assert.ok(deletion);
-const statements = (deletion.thenStatement as import("typescript").Block).statements;
+const statements = (deletion.thenStatement as import("../../testSupport/typescript.mjs").Block).statements;
 const textDeletion = statements.findIndex(statement => isIfStatement(statement) &&
     statement.expression.getText(source) === 'selectText === "" && range.collapsed');
 assert.ok(textDeletion > 0);

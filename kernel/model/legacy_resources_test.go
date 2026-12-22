@@ -33,6 +33,8 @@ func TestCleanupRetiredInstallResources(t *testing.T) {
 		filepath.Join(workingDir, "stage", "map-icons", "pin.svg"),
 		filepath.Join(appearancePath, "icons", "litheness", "icon.js"),
 		filepath.Join(appearancePath, "langs", "zh-CN.json"),
+		filepath.Join(appearancePath, "langs", "sv_SE.json"),
+		filepath.Join(appearancePath, "langs", "sv.json"),
 		// 历史字体要求替代字体可用，由 InitAppearance 在资源复制后单独处理，不在本函数职责内
 		filepath.Join(appearancePath, "fonts", "JetBrainsMono-1.0.3", "JetBrainsMono-Regular.woff"),
 	}

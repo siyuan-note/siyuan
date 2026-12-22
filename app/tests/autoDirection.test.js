@@ -562,7 +562,7 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const source = readFileSync(path.join(__dirname, "../src/protyle/render/autoDirection.ts"), "utf8");
         const compiled = ts.transpileModule(source, {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
@@ -610,7 +610,7 @@ const runElectron = async () => {
         }
         win.webContents.debugger.detach();
         const transactionSource = ts.createSourceFile("transaction.ts", readFileSync(
-            path.join(__dirname, "../src/protyle/wysiwyg/transaction.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+            path.join(__dirname, "../src/protyle/wysiwyg/transaction.ts"), "utf8"));
         const batch = transactionSource.statements.find(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => declaration.name.getText() === "updateBatchTransaction"));
         const batchJS = ts.transpileModule(batch.getText(), {

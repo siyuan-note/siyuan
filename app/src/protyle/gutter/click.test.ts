@@ -2,19 +2,19 @@ import * as assert from "node:assert/strict";
 import test from "node:test";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
-import {createSourceFile, forEachChild, isCallExpression, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 const {loadMenuToggle} = require("../../../tests/menu-toggle-fixture.cjs");
 
-const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"));
 const listeners = new Map<string, string>();
-const collect = (node: import("typescript").Node) => {
+const collect = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener") {
         const type = node.arguments[0].getText(source).slice(1, -1);
         if (type === "click" || type === "contextmenu") {
             listeners.set(type, node.arguments[1].getText(source));
         }
     }
-    forEachChild(node, collect);
+    node.forEachChild(collect);
 };
 collect(source);
 assert.equal(listeners.size, 2);

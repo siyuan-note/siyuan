@@ -114,9 +114,8 @@ if (process.versions.electron && process.type === "browser") {
         const moduleURL = source => "data:text/javascript;base64," + Buffer.from(source).toString("base64");
         const bundleURL = moduleURL(await require("./pdfViewerBundle.cjs")());
         const runtimeURL = moduleURL(readFileSync(path.join(__dirname, "../stage/protyle/js/pdf/pdf.min.mjs"), "utf8"));
-        const ts = require("typescript");
-        const source = ts.createSourceFile("viewer.js", readFileSync(path.join(__dirname, "../src/asset/pdf/viewer.js"), "utf8"),
-            ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+        const ts = require("../src/testSupport/typescript.mts");
+        const source = ts.createSourceFile("viewer.js", readFileSync(path.join(__dirname, "../src/asset/pdf/viewer.js"), "utf8"));
         const configSource = source.statements.find(node => ts.isFunctionDeclaration(node) &&
             node.name.text === "getViewerConfiguration").getText(source);
         const mobileSource = readFileSync(path.join(__dirname, "../src/assets/scss/mobile.scss"), "utf8");

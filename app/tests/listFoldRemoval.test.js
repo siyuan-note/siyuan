@@ -4,11 +4,10 @@ const path = require("node:path");
 const os = require("node:os");
 
 const rendererSource = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const extract = (file, names) => {
         const source = ts.createSourceFile(file,
-            readFileSync(path.join(__dirname, "../src/protyle", `${file}.ts`), "utf8"),
-            ts.ScriptTarget.Latest, true);
+            readFileSync(path.join(__dirname, "../src/protyle", `${file}.ts`), "utf8"));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length, file);
@@ -16,8 +15,7 @@ const rendererSource = () => {
     };
     const extractClick = (file, condition, call = "toggleListFold(", prefixNames = [], includeCondition = false) => {
         const source = ts.createSourceFile(file,
-            readFileSync(path.join(__dirname, "../src/protyle", `${file}.ts`), "utf8"),
-            ts.ScriptTarget.Latest, true);
+            readFileSync(path.join(__dirname, "../src/protyle", `${file}.ts`), "utf8"));
         const matches = [];
         const visit = node => {
             if (ts.isIfStatement(node) && condition(node.expression.getText(source)) &&
@@ -34,7 +32,7 @@ const rendererSource = () => {
                 const body = includeCondition ? node.getText(source) : node.thenStatement.getText(source);
                 matches.push(prefix ? `{${prefix}\n${body}}` : body);
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.equal(matches.length, 1, file);
@@ -65,7 +63,7 @@ const rendererSource = () => {
         const lineNumberRender = () => {}, clearSelect = () => {}, revealTabsForTarget = () => {};
         const getTextWithoutSemanticMarkers = element => element.textContent;
         const getSemanticMarkerPrefixLengthForNode = () => 0;
-        const getEditorRange = () => getSelection().rangeCount ? getSelection().getRangeAt(0) : document.createRange();
+        const getAtomicVerticalNavigationOwner = () => undefined;
         const cleanListMindmapHTML = html => html, cleanHeadingNumberHTML = html => html;
         const restoreFlashcardV2Badges = () => {};
         const renderImageActions = () => {};
@@ -84,7 +82,7 @@ const rendererSource = () => {
             "getNextBlockSibling", "getLastBlock", "getContenteditableElement", "isContainerBlock",
             "isNotEditBlock", "getTopEmptyElement", "hasPreviousSibling"]) +
         (extract("util/selectionOffsets", ["focusByRange", "setLastNodeRange"]) +
-        extract("util/selection", ["focusByWbr", "focusBlock", "setFirstNodeRange"])) +
+        extract("util/selection", ["focusByWbr", "focusBlock", "setFirstNodeRange", "getEditorRange"])) +
         extract("wysiwyg/list", ["getOrderedListStart", "getOrderedListItemElements", "updateListOrder"]) +
         extract("wysiwyg/listContext", ["getOrderedListMarkerUpdates"]) +
         extract("../block/util", ["refreshSbResize", "genSBElement"]) +
@@ -149,8 +147,7 @@ const runCases = async () => {
     const setup = (html, viewFold = false) => {
         document.body.innerHTML = `<style>
             .li { margin-left: 20px; }
-            .li[fold="1"] > div:nth-child(3):not(.protyle-attr),
-            .li[fold="1"] > div:nth-child(3) ~ div:not(.protyle-attr) { display: none; }
+            .li[fold="1"] > div:nth-child(n + 3):not(.protyle-attr) { display: none; }
             .protyle-action { float: left; }
         </style><div class="protyle-wysiwyg" contenteditable="true">${html}</div>`;
         const element = document.querySelector(".protyle-wysiwyg");
@@ -348,9 +345,16 @@ const runCases = async () => {
         range.collapse(true);
         focusByRange(range);
         await removeBlock(protyle, byID("only"), range, "Backspace");
-        assert.equal(byID("single-callout"), null, "the only paragraph can still exit and remove its callout");
-        assert.ok(byID("only"));
-        assert.deepEqual(protyle.transactions[0].doOperations.map(op => op.action), ["move", "delete"]);
+        const compact = byID("single-callout");
+        assert.equal(byID("only"), null);
+        assert.equal(compact.querySelector(".callout-content").childElementCount, 0);
+        assert.equal(compact.querySelector(".callout-title").textContent, "Note");
+        assert.ok(compact.querySelector(".callout-title").contains(getSelection().anchorNode));
+        const {doOperations, undoOperations} = protyle.transactions[0];
+        assert.deepEqual(doOperations.map(op => [op.action, op.id]), [["delete", nodeID("only")]]);
+        assert.equal(undoOperations[0].parentID, nodeID("single-callout"));
+        assert.equal(undoOperations[0].id, nodeID("only"));
+        assert.ok(undoOperations[0].data.includes("<wbr>"));
         cases++;
     }
     for (const trailing of [false, true]) {

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync, readdirSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 
 const compile = (name: string) => transpileModule(readFileSync(`src/layout/dock/agent/${name}.ts`, "utf8"), {

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {createHash} from "node:crypto";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const fixture = () => {
     const calls: Array<{rowIndex: number, type: string}> = [];

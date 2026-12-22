@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import type {DocTreeController} from "./DocTreeController";
 import {refreshImportedDocTree} from "./importRefresh";
 
@@ -22,9 +22,9 @@ for (const [parentPath, parents] of [["/", [""]], ["/doc.sy", ["", "doc"]],
 
 for (const file of ["src/layout/dock/Files.ts", "src/mobile/dock/MobileFiles.ts"]) {
     test(`${file} refreshes imported directories and pinned documents`, () => {
-        const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(file, "utf8"));
         const method = source.statements.find(isClassDeclaration).members.find(member =>
-            member.name?.getText(source) === "onDocsImported");
+            getNameOfDeclaration(member)?.getText(source) === "onDocsImported");
         const calls: unknown[] = [];
         const data = {notebook: "box", parentPath: "/parent/doc.sy", rootIDs: ["new"]};
         const tree = {};

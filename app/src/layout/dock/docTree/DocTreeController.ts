@@ -87,6 +87,7 @@ export class DocTreeController {
     private errors = new Set<string>();
     private observer: ResizeObserver;
     private events = new AbortController();
+    private viewportEvents: AbortController;
     private dragging: string;
     private selectionPending = 0;
     private activeRequests = 0;
@@ -109,17 +110,6 @@ export class DocTreeController {
         options.element.replaceChildren(this.list);
         controllers.set(options.element, this);
         const signal = this.events.signal;
-        this.scrollElement.addEventListener("scroll", () => {
-            this.finishRowAnimation?.();
-            this.scheduleRender();
-        }, {passive: true, signal});
-        // 真实输入取消迟到的状态恢复；程序设置 scrollTop 不应中断自己的定位。
-        for (const event of ["pointerdown", "wheel"] as const) {
-            this.scrollElement.addEventListener(event, () => {
-                this.finishRowAnimation?.();
-                this.interaction++;
-            }, {passive: true, signal});
-        }
         options.element.addEventListener("keydown", event => {
             if (event.key === "Escape" && this.selectionPending) {
                 this.operation++;
@@ -153,13 +143,41 @@ export class DocTreeController {
         this.observer = new ResizeObserver(entries => {
             if (!this.deferRowAnimationResize?.(entries)) { this.scheduleRender(); }
         });
+        this.bindViewport();
+        this.setRoots(options.roots || []);
+    }
+
+    public setScrollElement(viewport?: HTMLElement) {
+        if (this.options.scrollElement === viewport || this.disposed) { return; }
+        this.finishRowAnimation?.();
+        this.viewportEvents.abort();
+        this.observer.disconnect();
+        this.options.scrollElement = viewport;
+        this.bindViewport();
+        this.scheduleRender();
+    }
+
+    private bindViewport() {
+        this.viewportEvents = new AbortController();
+        const {signal} = this.viewportEvents;
+        const {options} = this;
+        this.scrollElement.addEventListener("scroll", () => {
+            this.finishRowAnimation?.();
+            this.scheduleRender();
+        }, {passive: true, signal});
+        // 真实输入取消迟到的状态恢复；程序设置 scrollTop 不应中断自己的定位。
+        for (const event of ["pointerdown", "wheel"] as const) {
+            this.scrollElement.addEventListener(event, () => {
+                this.finishRowAnimation?.();
+                this.interaction++;
+            }, {passive: true, signal});
+        }
         this.observer.observe(options.element);
         if (options.scrollElement) {
             this.observer.observe(options.scrollElement);
             // 共用内容容器的高度变化也会移动其他列表的起点。
             this.observer.observe(options.scrollElement.firstElementChild);
         }
-        this.setRoots(options.roots || []);
     }
 
     public get scrollElement() { return this.options.scrollElement || this.options.element; }
@@ -1733,6 +1751,7 @@ export class DocTreeController {
         this.operation++;
         cancelAnimationFrame(this.frame);
         this.events.abort();
+        this.viewportEvents.abort();
         this.observer.disconnect();
         this.model.directories.clear();
         this.model.expanded.clear();

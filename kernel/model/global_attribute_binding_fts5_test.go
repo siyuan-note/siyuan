@@ -9,6 +9,7 @@ package model
 import (
 	"encoding/json"
 	"fmt"
+	"math"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -60,6 +61,7 @@ func TestGlobalAttributePagesAndWholeViewOperations(t *testing.T) {
 	view.ItemIDs = slices.Clone(ids)
 	slices.Reverse(primary.Values)
 	shared.Values = []*av.Value{{ID: ast.NewNodeID(), BlockID: ids[1], KeyID: field.ID, Type: av.KeyTypeNumber, Number: &av.ValueNumber{Content: 11, IsNotEmpty: true}}}
+	empty := math.NaN()
 	render := func(page, total int, want ...float64) (*av.Table, *av.AttributeView) {
 		t.Helper()
 		if err := av.SaveAttributeView(database); err != nil {
@@ -74,24 +76,36 @@ func TestGlobalAttributePagesAndWholeViewOperations(t *testing.T) {
 			t.Fatalf("page %d: total %d, rows %d", page, table.RowCount, len(table.Rows))
 		}
 		for i, row := range table.Rows {
-			if val := row.GetValue(field.ID); val == nil || val.Number == nil || val.Number.Content != want[i] {
+			val := row.GetValue(field.ID)
+			if math.IsNaN(want[i]) {
+				if row.ID != ids[2] || (val != nil && val.Number != nil && val.Number.IsNotEmpty) {
+					t.Fatalf("page %d row %d: expected unavailable source with no value, got %s %+v", page, i, row.ID, val)
+				}
+				continue
+			}
+			if val == nil || val.Number == nil || !val.Number.IsNotEmpty || val.Number.Content != want[i] {
 				t.Fatalf("page %d row %d: value %+v, want %v", page, i, val, want[i])
 			}
 		}
 		return table, source
 	}
-	first, source := render(1, 4, 7, 11)
+	first, source := render(1, 5, 7, 11)
 	if first.Rows[0].ID != ids[0] || source.GetValue(field.ID, ids[3]) != nil {
 		t.Fatal("the first page must follow manual order and only project its bound rows")
 	}
-	second, _ := render(2, 4, 2, 7)
-	if second.Rows[0].ID != ids[3] || second.Rows[1].ID != ids[4] {
+	second, _ := render(2, 5, empty, 2)
+	if second.Rows[0].ID != ids[2] || second.Rows[1].ID != ids[3] {
 		t.Fatal("missing and duplicate bindings shifted the second page")
 	}
-	render(3, 4)
+	third, _ := render(3, 5, 7)
+	if third.Rows[0].ID != ids[4] {
+		t.Fatal("duplicate binding lost its place on the third page")
+	}
+	render(4, 5)
 	view.Sorts = []*av.ViewSort{{Column: field.ID, Order: av.SortOrderDesc}}
-	render(1, 4, 11, 7)
-	render(2, 4, 7, 2)
+	render(1, 5, 11, 7)
+	render(2, 5, 7, 2)
+	render(3, 5, empty)
 	view.Sorts = nil
 	view.Filters = []*av.ViewFilter{{Column: field.ID, Operator: av.FilterOperatorIsLess, Value: &av.Value{Type: av.KeyTypeNumber, Number: &av.ValueNumber{Content: 5, IsNotEmpty: true}}}}
 	render(1, 1, 2)
@@ -101,7 +115,7 @@ func TestGlobalAttributePagesAndWholeViewOperations(t *testing.T) {
 			column.Calc = &av.FieldCalc{Operator: av.CalcOperatorSum}
 		}
 	}
-	table, _ := render(2, 4, 2, 7)
+	table, _ := render(2, 5, empty, 2)
 	if calc := table.GetColumn(field.ID).Calc; calc == nil || calc.Result == nil || calc.Result.Number == nil || calc.Result.Number.Content != 27 {
 		t.Fatalf("sum across pages: %+v", calc)
 	}

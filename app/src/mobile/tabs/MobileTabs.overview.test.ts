@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("mobile tab overview renders current document titles and rejects reused or removed entries", () => {
     const reads: Array<{label: object, id: string, notebook: string, current: () => boolean}> = [];

@@ -2947,7 +2947,7 @@ export class Gutter {
             window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu([id])).element);
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "flashcardReviewSubtree",
-                icon: "iconPlay",
+                icon: "iconPlayOutline",
                 label: window.siyuan.languages.flashcardReviewSubtree,
                 click: () => openFlashcardV2BlockScope(protyle.app, id, type, "review"),
             }).element);
@@ -3766,7 +3766,8 @@ export class Gutter {
                     draggable: !protyle.disabled && !embedContext,
                 }) : "";
                 let foldHTML = "";
-                const calloutFold = calloutHeader && nodeElement === gutterBlockElement;
+                const calloutFold = calloutHeader && nodeElement === gutterBlockElement &&
+                    nodeElement.querySelector(":scope > .callout-content > [data-node-id]");
                 if (type === "NodeListItem" && nodeElement.childElementCount > 3 || type === "NodeHeading" || calloutFold) {
                     const folded = nodeElement.getAttribute("fold") === "1";
                     const label = calloutFold ? (folded ? window.siyuan.languages.expand : window.siyuan.languages.collapse) :

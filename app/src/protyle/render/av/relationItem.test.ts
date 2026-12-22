@@ -2,11 +2,11 @@ import * as assert from "node:assert/strict";
 import {it} from "node:test";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {getAVHostBlockID, getAVRelationHost} from "./host";
 
-const source = createSourceFile("relation.ts", readFileSync(join(__dirname, "relation.ts"), "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("relation.ts", readFileSync(join(__dirname, "relation.ts"), "utf8"));
 const load = (names: string[], dependencies: Record<string, unknown>) => {
     const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));

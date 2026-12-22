@@ -8593,6 +8593,9 @@
             ]
           }
         },
+        "primaryKeyIcon": {
+          "type": "string"
+        },
         "relationKeyID": {
           "type": "string"
         },
@@ -8611,6 +8614,9 @@
             "edit",
             "collect"
           ]
+        },
+        "updateBoundIcon": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -8652,6 +8658,16 @@
             ]
           }
         },
+        "primaryKeyIcon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "relationKeyID": {
           "type": "string"
         },
@@ -8670,6 +8686,9 @@
             "edit",
             "collect"
           ]
+        },
+        "updateBoundIcon": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -55783,6 +55802,16 @@
             }
           ]
         },
+        "fixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "largeFileWarningSize": {
           "anyOf": [
             {
@@ -55807,6 +55836,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mobileFixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -56080,6 +56119,16 @@
           ]
         },
         "documentReinforcementOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentReviewMode": {
           "anyOf": [
             {
               "type": "string"
@@ -61789,6 +61838,16 @@
             }
           ]
         },
+        "fixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "largeFileWarningSize": {
           "type": "integer"
         },
@@ -61797,6 +61856,16 @@
         },
         "maxOpenTabCount": {
           "type": "integer"
+        },
+        "mobileFixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "noSplitScreenWhenOpenTab": {
           "type": "boolean"
@@ -61888,9 +61957,11 @@
         "docCreateTemplatePath",
         "docIconClickMode",
         "docTreeBatchSize",
+        "fixedPinnedDocs",
         "largeFileWarningSize",
         "maxListCount",
         "maxOpenTabCount",
+        "mobileFixedPinnedDocs",
         "noSplitScreenWhenOpenTab",
         "openFilesUseCurrentTab",
         "parentDocTitleClickMode",
@@ -62033,6 +62104,16 @@
             }
           ]
         },
+        "fixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "largeFileWarningSize": {
           "anyOf": [
             {
@@ -62057,6 +62138,16 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mobileFixedPinnedDocs": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -62253,6 +62344,9 @@
         "documentReinforcementOrder": {
           "type": "string"
         },
+        "documentReviewMode": {
+          "type": "string"
+        },
         "heading": {
           "type": "boolean"
         },
@@ -62302,6 +62396,7 @@
         "deck",
         "documentNormalOrder",
         "documentReinforcementOrder",
+        "documentReviewMode",
         "heading",
         "list",
         "mark",
@@ -62392,6 +62487,16 @@
           ]
         },
         "documentReinforcementOrder": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "documentReviewMode": {
           "anyOf": [
             {
               "type": "string"
@@ -67843,6 +67948,30 @@
       },
       "required": [
         "msg"
+      ],
+      "additionalProperties": false
+    },
+    "SystemMobileWorkspaceSelection": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
+      ],
+      "additionalProperties": false
+    },
+    "SystemMobileWorkspaceSelectionInput": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "enabled"
       ],
       "additionalProperties": false
     },
@@ -139494,6 +139623,12 @@
             }
           ]
         },
+        "locations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/TreeStatLocation"
+          }
+        },
         "reqId": {
           "$ref": "#/$defs/JSONValue"
         },
@@ -139524,6 +139659,26 @@
       ],
       "additionalProperties": false
     },
+    "TreeStatLocation": {
+      "type": "object",
+      "properties": {
+        "blockID": {
+          "type": "string"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "blockID",
+        "kind",
+        "text"
+      ],
+      "additionalProperties": false
+    },
     "TreeStatRequestInput": {
       "type": "object",
       "properties": {
@@ -139544,6 +139699,16 @@
           ]
         },
         "includeEmbed": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "includeLocations": {
           "anyOf": [
             {
               "type": "boolean"
@@ -186092,6 +186257,86 @@
     },
     {
       "method": "POST",
+      "path": "/api/notebook/lockAllEncryptedNotebooks",
+      "handler": "lockAllEncryptedNotebooks",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/EmptyRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/notebook/lockEncryptedNotebooksOnSystemLock",
       "handler": "lockEncryptedNotebooksOnSystemLock",
       "authorization": [
@@ -204004,6 +204249,85 @@
     },
     {
       "method": "POST",
+      "path": "/api/system/getMobileWorkspaceSelection",
+      "handler": "getMobileWorkspaceSelection",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "none",
+      "request": {
+        "$ref": "#/$defs/EmptyRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/SystemMobileWorkspaceSelection"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
       "path": "/api/system/getMobileWorkspaces",
       "handler": "getMobileWorkspaces",
       "authorization": [
@@ -206465,6 +206789,86 @@
               },
               "data": {
                 "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/system/setMobileWorkspaceSelection",
+      "handler": "setMobileWorkspaceSelection",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/SystemMobileWorkspaceSelectionInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/SystemMobileWorkspaceSelection"
               },
               "msg": {
                 "type": "string"

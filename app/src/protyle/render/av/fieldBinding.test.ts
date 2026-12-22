@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 test("hidden primary binding survives path selection and releases removed or replaced targets", () => {
     const source = readFileSync(join(__dirname, "batchEdit.ts"), "utf8");

@@ -7,7 +7,7 @@
 		"id": "20240530101000-xq26o73",
 		"title": "カーネルパラメータ",
 		"type": "doc",
-		"updated": "20261024164212"
+		"updated": "20261219111244"
 	},
 	"Children": [
 		{
@@ -372,7 +372,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-bqisa84",
-				"updated": "20260914011526"
+				"updated": "20261219111244"
 			},
 			"Children": [
 				{
@@ -527,6 +527,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "sr"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "​、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sv"
 				},
 				{
 					"Type": "NodeText",

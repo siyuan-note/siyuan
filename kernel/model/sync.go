@@ -270,7 +270,7 @@ func finishBootSync(revision uint64, cloudPublished bool, err error) {
 			msg := formatSyncRepoErrorMsg(err)
 			UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 			pushSyncStatusBar(msg)
-			util.PushErrMsg(msg, 0)
+			pushBootSyncError(msg, err)
 		}
 	} else {
 		BootSyncSucc.Store(0)
@@ -1084,7 +1084,8 @@ func formatRepoErrorMsg(err error) string {
 	} else if errors.Is(err, dejavu.ErrCloudSyncChanged) {
 		msg = Conf.Language(478)
 	} else if errors.Is(err, dejavu.ErrRepoFatal) {
-		msg = Conf.Language(23)
+		key, _ := repoFailureReason(err, Conf.Sync.Load().Provider)
+		msg = Conf.Language(key)
 	} else if errors.Is(err, errSyncCheckoutBusy) {
 		msg = Conf.Language(239)
 	} else if errors.Is(err, errSyncCheckoutTimeout) {

@@ -3,12 +3,51 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 import {withFetchTimeout} from "../util/fetchTimeout";
 
 const source = transpileModule(readFileSync(join(__dirname, "processSystem.ts"), "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS},
 }).outputText;
+const exportSource = transpileModule(readFileSync(join(__dirname, "../util/exportSystemLog.ts"), "utf8"), {
+    compilerOptions: {module: ModuleKind.CommonJS},
+}).outputText;
+
+test("manual notebook lock flushes encrypted editors once and retries after a failed save", async () => {
+    const calls: string[] = [];
+    const exports = {} as typeof import("./processSystem");
+    const siyuan = {config: {readonly: true}, isPublish: false, languages: {confirmActionFailed: "failed"}};
+    let fail = true;
+    const editors = ["plain", "encrypted"].map(notebookId => ({
+        protyle: {notebookId, wysiwyg: {}},
+        flushPendingTransactions: async () => {
+            calls.push(notebookId);
+            if (fail) throw new Error("save failed");
+        },
+    }));
+    runInNewContext(source, {exports, window: {siyuan}, require: (id: string) => ({
+        "./hostQuit": {createHostQuitGuard: () => ({})},
+        "../layout/getAll": {getAllEditor: () => editors},
+        "../util/pathName": {isEncryptedBox: (id: string) => id === "encrypted"},
+        "../util/fetch": {fetchSyncPost: async (url: string) => calls.push(url)},
+        "./message": {showMessage: (msg: string) => calls.push(msg)},
+    }[id] ?? {})});
+    await exports.lockAllEncryptedNotebooks();
+    siyuan.config.readonly = false;
+    siyuan.isPublish = true;
+    await exports.lockAllEncryptedNotebooks();
+    assert.deepEqual(calls, []);
+    siyuan.isPublish = false;
+    await exports.lockAllEncryptedNotebooks();
+    assert.deepEqual(calls, ["encrypted", "failed"]);
+    fail = false;
+    await Promise.all([exports.lockAllEncryptedNotebooks(), exports.lockAllEncryptedNotebooks()]);
+    assert.deepEqual(calls.slice(2), ["encrypted", "/api/notebook/lockAllEncryptedNotebooks"]);
+    editors.length = 0;
+    await exports.lockAllEncryptedNotebooks();
+    assert.equal(calls.length, 5);
+    assert.equal(calls[4], "/api/notebook/lockAllEncryptedNotebooks");
+});
 
 const loadDialog = (importExport: boolean, isMobile: boolean, request: () => Promise<unknown>) => {
     const saved: string[] = [];
@@ -16,20 +55,23 @@ const loadDialog = (importExport: boolean, isMobile: boolean, request: () => Pro
     let content = "";
     const buttons = new Map<string, {disabled: boolean; click?: () => Promise<void>}>();
     const exports = {} as typeof import("./processSystem");
-    runInNewContext(source, {
-        exports,
+    const logActions = {};
+    const context = {
         require: (id: string) => ({
+            "../util/exportSystemLog": logActions,
             "../constants": {Constants: {SIYUAN_VERSION: "test", DIALOG_STATEEXCEPTED: "abnormal"}},
-            "../util/fetch": {fetchSyncPost: (url: string) => {
+            "./fetch": {fetchSyncPost: (url: string) => {
                 assert.equal(url, "/api/system/exportLog");
                 return request();
             }},
-            "../util/fetchTimeout": {withFetchTimeout},
+            "./fetchTimeout": {withFetchTimeout},
+            "./hostCapabilities": {getHostCapabilities: () => ({importExport})},
             "../util/hostCapabilities": {getHostCapabilities: () => ({importExport})},
             "../util/functions": {isMobile: () => isMobile},
             "../protyle/util/compatibility": {saveExportFile: async (url: string) => { saved.push(url); }},
             "./hostQuit": {createHostQuitGuard: () => ({})},
             "./message": {showMessage: (...args: unknown[]) => errors.push(args)},
+            "../dialog/message": {showMessage: (...args: unknown[]) => errors.push(args)},
             "./adaptiveDialog": {AdaptiveDialog: class {
                 public element = {
                     isConnected: true,
@@ -48,7 +90,9 @@ const loadDialog = (importExport: boolean, isMobile: boolean, request: () => Pro
         document: {getElementById: (): null => null},
         window: {siyuan: {languages: {exportSystemLog: "Export log", _kernel: {97: "Exit", 290: "Export failed"}}}},
         console: {warn() {}},
-    });
+    };
+    runInNewContext(exportSource, {...context, exports: logActions});
+    runInNewContext(source, {...context, exports});
     exports.transactionError();
     return {saved, errors, buttons, content};
 };

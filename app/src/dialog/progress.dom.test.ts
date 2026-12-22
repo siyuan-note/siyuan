@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compileString} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = (progressSource: string, touchSource: string, backSource: string, css: string) => {
     const check = (value: boolean, message: string) => { if (!value) throw new Error(message); };

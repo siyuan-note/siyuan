@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 
 const sources = mobile => {
@@ -11,7 +11,7 @@ const sources = mobile => {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
     }).outputText;
     const declaration = (file, name) => {
-        const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, read(file));
         return source.statements.find(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(item => item.name.getText(source) === name)).getText(source);
     };

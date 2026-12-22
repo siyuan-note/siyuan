@@ -16,7 +16,7 @@ import {normalizeInlineElementBoundaries, prepareInlineElementBoundaryMutation} 
 import {renderLongTextRuns} from "../util/longTextWrap";
 import {repairHiddenTabSelection} from "../util/tabsSelection";
 import {isTabTextBoundary} from "./tabsBoundary";
-import {captureCompositionText} from "./compositionCaret";
+import {captureCompositionText, isSingleSpace} from "./compositionCaret";
 import {isCommittedTextInput, prepareInlineMathComposition} from "./compositionInput";
 import {bindIOSTouchCaret} from "./touchCaret";
 import {shouldUseNativeTextMenu} from "./nativeTextMenu";
@@ -108,7 +108,8 @@ import {
     ICrossBlockComposition,
     prepareCrossBlockComposition,
     removeBlockPreservingSelectionMode,
-    removeCrossBlockRange
+    removeCrossBlockRange,
+    removeEmptyCallout
 } from "./remove";
 import {highlightRender} from "../render/highlightRender";
 import {openAttr} from "../../menus/commonMenuItem";
@@ -136,6 +137,7 @@ import {
     isMac,
     isOnlyMeta,
     isPhablet,
+    isWindows,
     writeClipboardData
 } from "../util/compatibility";
 import {MenuItem} from "../../menus/Menu";
@@ -205,6 +207,7 @@ import {reloadProtyle} from "../util/reload";
 import {nbsp2space, removeZWJ} from "../util/normalizeText";
 import {setFold, toggleListFold} from "../util/blockFold";
 import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
+import {enterCalloutBody} from "./callout";
 import {bindCalloutActions} from "./calloutActions";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
 import {processSiYuanUri} from "../../util/uri";
@@ -273,6 +276,11 @@ import {
 interface IShiftClickBlockPoint {
     blockElement: HTMLElement;
     toStart: boolean;
+}
+
+interface ICompositionDeletion {
+    block: HTMLElement;
+    space: boolean;
 }
 
 const refreshGutterByPointer = (protyle: IProtyle, pointerElement: Element | null,
@@ -424,7 +432,7 @@ export class WYSIWYG {
     private inputTimeout: number;
     private pendingInputTimeouts = new Map<number, {
         callback: () => void | Promise<void>;
-        compositionBlock?: HTMLElement;
+        deletion?: ICompositionDeletion;
     }>();
     private runningInputTasks = new Set<Promise<void>>();
     private persistComposition?: () => void;
@@ -444,7 +452,7 @@ export class WYSIWYG {
     private disposeImageResize?: () => void;
 
     private scheduleInput(callback: () => void | Promise<void>, delay = 0, replace = true,
-                          compositionBlock?: HTMLElement) {
+                          deletion?: ICompositionDeletion) {
         if (replace && this.inputTimeout) {
             clearTimeout(this.inputTimeout);
             this.pendingInputTimeouts.delete(this.inputTimeout);
@@ -456,7 +464,7 @@ export class WYSIWYG {
             }
             void this.runInput(callback);
         }, delay);
-        this.pendingInputTimeouts.set(timeout, {callback, compositionBlock});
+        this.pendingInputTimeouts.set(timeout, {callback, deletion});
         if (replace) {
             this.inputTimeout = timeout;
         }
@@ -4241,6 +4249,7 @@ export class WYSIWYG {
         let lineBreakUndoContext: Record<string, string>;
         // 原生向前删除在 input 触发前已经修改 DOM，需预存光标供撤销恢复。
         let forwardDeleteUndoContext: Record<string, string>;
+        let windowsSpaceDeletion: HTMLElement;
         // 仅矫正从数据库外进入的占位光标，避免重置数据库内部的方向键导航。
         let arrowStartElement: false | HTMLElement | undefined;
         // Android 软键盘在空块中会先发送 Unidentified 并清空选区，需在实际回车或退格事件前恢复。
@@ -4402,16 +4411,16 @@ export class WYSIWYG {
             // 但搜狗输入法选中后继续输入不走 keydown，isComposition 阻止了 keyup 记录，因此需在此记录。
             const range = getEditorRange(protyle.wysiwyg.element);
             const nodeElement = hasClosestBlock(range.startContainer);
-            let pendingDeletion = false;
+            let pendingDeletion: ICompositionDeletion;
             this.pendingInputTimeouts.forEach((task, timeout) => {
-                if (range.collapsed && nodeElement && task.compositionBlock === nodeElement) {
+                if (range.collapsed && nodeElement && task.deletion?.block === nodeElement) {
                     // 原生补全先删词再组合输入，将删除并入本次组合，保留删除前快照并停用旧选区。
                     clearTimeout(timeout);
                     this.pendingInputTimeouts.delete(timeout);
                     if (this.inputTimeout === timeout) {
                         this.inputTimeout = undefined;
                     }
-                    pendingDeletion = true;
+                    pendingDeletion = task.deletion;
                 }
             });
             const selectionModeElement = getBlockSelectionModeElement(protyle.wysiwyg.element);
@@ -4421,8 +4430,11 @@ export class WYSIWYG {
             }
             if (nodeElement) {
                 const startCell = hasClosestByTag(range.startContainer, "TD") || hasClosestByTag(range.startContainer, "TH");
-                const hasRetainedText = isIOSDevice() ? captureCompositionText(
-                    startCell || getContenteditableElement(nodeElement, range.startContainer), range) : undefined;
+                // Windows 文本建议可能先删除词尾空格，也可能直接选中空格再用标点替换。
+                const replacingSpace = isWindows() && (pendingDeletion?.space || isSingleSpace(range));
+                const hasRetainedText = isIOSDevice() || replacingSpace ? captureCompositionText(
+                    startCell || getContenteditableElement(nodeElement, range.startContainer), range,
+                    replacingSpace ? /^[.?!]$/ : undefined) : undefined;
                 if (startCell && !isAfterInlineMath(range)) {
                     compositionRange = {
                         cell: startCell as HTMLElement,
@@ -4509,10 +4521,11 @@ export class WYSIWYG {
             if (!blockElement) {
                 return;
             }
-            // iOS 的空结束事件仍可能保留已提交的括号，只在确认文本保留后处理最近的组合输入。
-            const refBracketText = event.data || (compositionRange?.hasRetainedText?.(range) &&
+            // 空结束事件也可能已提交 iOS 括号或 Windows 标点，确认文本和光标后再按正常输入提交。
+            const retained = !event.data && compositionRange?.hasRetainedText?.(range);
+            const refBracketText = event.data || (retained &&
                 /^[【】]{1,2}$/.test(compositionInputText) ? compositionInputText : "");
-            if ("" !== event.data || refBracketText) {
+            if ("" !== event.data || refBracketText || (retained && isWindows())) {
                 compositionRange = undefined;
                 this.escapeInline(protyle, range, event);
                 if (protyle.hint.handleRefBracketInput(protyle, range, refBracketText)) {
@@ -4530,7 +4543,7 @@ export class WYSIWYG {
                 }
                 // https://github.com/siyuan-note/siyuan/issues/17584
                 // iOS 的空结束事件若保留了输入文字及其末尾光标，不再恢复到输入前的位置。
-                if (compositionRange && !compositionRange.hasRetainedText?.(range)) {
+                if (compositionRange && !retained) {
                     if ("range" in compositionRange) {
                         // https://github.com/siyuan-note/siyuan/issues/14667
                         if (this.element.contains(compositionRange.range.startContainer)) {
@@ -4583,7 +4596,11 @@ export class WYSIWYG {
                 (event.inputType === "insertParagraph" || event.inputType === "insertLineBreak")) {
                 const blockElement = hasClosestBlock(calloutTitleElement);
                 if (blockElement) {
-                    focusBlock(calloutTitleElement.closest(".tab-item") || blockElement);
+                    if (blockElement.dataset.type === "NodeCallout") {
+                        enterCalloutBody(protyle, blockElement);
+                    } else {
+                        focusBlock(calloutTitleElement.closest(".tab-item") || blockElement);
+                    }
                 }
                 event.preventDefault();
                 event.stopPropagation();
@@ -4605,6 +4622,14 @@ export class WYSIWYG {
                     event.stopPropagation();
                     return;
                 }
+            }
+            // 部分软键盘只发送 beforeinput，Android 已转发的退格由 keydown 处理。
+            if (calloutTitleElement && !unidentifiedState && !isComposition && !event.isComposing &&
+                event.inputType === "deleteContentBackward" &&
+                removeEmptyCallout(protyle, calloutTitleElement, getEditorRange(this.element))) {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
             }
             if (crossBlockComposition && isComposition &&
                 ["insertText", "insertReplacementText", "insertCompositionText"].includes(event.inputType)) {
@@ -4658,6 +4683,15 @@ export class WYSIWYG {
             forwardDeleteUndoContext = !event.defaultPrevented && event.inputType === "deleteContentForward" &&
             selection.rangeCount > 0 && selection.getRangeAt(0).collapsed ?
                 getUndoFocusContext(protyle.wysiwyg.element, selection.getRangeAt(0)) : undefined;
+            // input 触发时空格已经删除，需在这里检查原生替换范围。
+            windowsSpaceDeletion = undefined;
+            if (!event.defaultPrevented && !isComposition && !event.isComposing && selection.rangeCount > 0 &&
+                ["deleteContentBackward", "deleteContentForward"].includes(event.inputType) && isWindows()) {
+                const target = event.getTargetRanges()[0] || selection.getRangeAt(0);
+                if (isSingleSpace(target)) {
+                    windowsSpaceDeletion = hasClosestBlock(target.startContainer) || undefined;
+                }
+            }
             if (event.defaultPrevented || !isTextInputType(event.inputType, event.data) ||
                 selection.rangeCount === 0) {
                 return;
@@ -4684,6 +4718,8 @@ export class WYSIWYG {
         });
 
         this.element.addEventListener("input", (event: InputEvent) => {
+            const deletedSpaceBlock = windowsSpaceDeletion;
+            windowsSpaceDeletion = undefined;
             const undoContext = event.inputType === "insertLineBreak" ? lineBreakUndoContext :
                 event.inputType === "deleteContentForward" ? forwardDeleteUndoContext : undefined;
             let inputOperations: Parameters<typeof input>[5];
@@ -4777,9 +4813,12 @@ export class WYSIWYG {
                     this.scheduleInput(() => input(protyle, blockElement, range, true, event),
                         Constants.TIMEOUT_INPUT, false);
                 } else {
+                    // Windows 替换空格时也可能向前删除，普通 Delete 仍由原任务独立处理。
+                    const space = deletedSpaceBlock === blockElement;
+                    const mergeDeletion = event.inputType === "deleteContentBackward" ||
+                        (event.inputType === "deleteContentForward" && space);
                     this.scheduleInput(() => input(protyle, blockElement, range, true, event,
-                        inputOperations), 0, true,
-                    event.inputType === "deleteContentBackward" ? blockElement : undefined);
+                        inputOperations), 0, true, mergeDeletion ? {block: blockElement, space} : undefined);
                 }
             }
             event.stopPropagation();

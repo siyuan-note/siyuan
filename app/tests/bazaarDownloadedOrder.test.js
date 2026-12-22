@@ -2,16 +2,16 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const source = ts.createSourceFile("bazaar.ts",
-    readFileSync(path.join(__dirname, "../src/config/bazaar.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+    readFileSync(path.join(__dirname, "../src/config/bazaar.ts"), "utf8"));
 let bazaarObject;
 const visit = node => {
     if (ts.isVariableDeclaration(node) && node.name.getText(source) === "bazaar") {
         bazaarObject = node.initializer;
     }
-    ts.forEachChild(node, visit);
+    node.forEachChild(visit);
 };
 visit(source);
 assert.ok(bazaarObject && ts.isObjectLiteralExpression(bazaarObject));

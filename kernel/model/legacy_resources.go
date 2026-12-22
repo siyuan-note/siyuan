@@ -7,7 +7,6 @@ package model
 import (
 	"os"
 	"path/filepath"
-	"strings"
 
 	"github.com/88250/gulu"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -50,12 +49,16 @@ func cleanLegacyLangFiles() {
 	}
 	for _, entry := range entries {
 		name := entry.Name()
-		if entry.IsDir() || !strings.HasSuffix(name, ".json") {
+		if entry.IsDir() {
 			continue
 		}
-		if _, ok := util.LangLegacyToBCP47[strings.TrimSuffix(name, ".json")]; !ok {
-			continue
+		// 仅清理原有的安装资源。新增语言的区域别名（如 sv_SE）不代表曾经分发过同名文件。
+		switch name {
+		case "zh_CN.json", "zh_CHT.json", "en_US.json", "de_DE.json", "fr_FR.json", "es_ES.json",
+			"pt_BR.json", "it_IT.json", "ja_JP.json", "ko_KR.json", "ru_RU.json", "uk_UA.json",
+			"pl_PL.json", "nl_NL.json", "ar_SA.json", "he_IL.json", "hi_IN.json", "id_ID.json",
+			"th_TH.json", "tr_TR.json", "sk_SK.json", "sr_RS.json":
+			os.Remove(filepath.Join(langsDir, name))
 		}
-		os.RemoveAll(filepath.Join(langsDir, name))
 	}
 }

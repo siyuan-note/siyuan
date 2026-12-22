@@ -6,7 +6,7 @@ import {dirname, join, resolve} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compileString} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const setup = (source: string, cursorStyles: string) => {
     document.body.innerHTML = '<div id="editor" contenteditable="true"><div class="av" data-av-type="table">' +

@@ -7,7 +7,7 @@ import {setMobileToolbarUndo} from "../lite/mobileToolbar";
 import {getDefaultToolbar} from "../toolbar/defaults";
 import {hideElements} from "../ui/hideElements";
 import {updateTransaction} from "../wysiwyg/transaction";
-import {configureAVRichTextLute, getAVRichTextLute, getAVRichTextUnsupportedPasteBlocks, sanitizeAVRichTextBlockDOM} from "./av/richText";
+import {configureAVRichTextLute, getAVRichTextUnsupportedPasteBlocks, getTableCellInputLute, sanitizeAVRichTextBlockDOM} from "./av/richText";
 import {highlightRender} from "./highlightRender";
 import {mathRender} from "./mathRender";
 import {imgMenu} from "../../menus/protyle";
@@ -66,12 +66,12 @@ export const applyTableCellRichInlineMark = (owner: IProtyle, cells: HTMLTableCe
         app: owner.app,
         runtimeCapabilities: {
             upload: false, websocket: false, pluginExtensions: false, customBlockRender: false,
-            lute: getTableCellEditorLute(getAVRichTextLute(),
+            lute: getTableCellEditorLute(getTableCellInputLute(),
                 window.siyuan.config.editor.markdown.blockFullWidthTaskList !== false),
             sanitizeBlockDOM: html => sanitizeAVRichTextBlockDOM(html, true, true),
             getUnsupportedPasteBlocks: html => getAVRichTextUnsupportedPasteBlocks(html, true),
             richHTMLPaste: true,
-            restoreLuteMarkdownSyntax: configureAVRichTextLute,
+            restoreLuteMarkdownSyntax: lute => configureAVRichTextLute(lute, true),
         },
     });
     try {
@@ -255,13 +255,13 @@ const mountTableCellRichEditor = async (request: object, previousEditor: typeof 
             websocket: false,
             pluginExtensions: false,
             customBlockRender: false,
-            lute: getTableCellEditorLute(getAVRichTextLute(),
+            lute: getTableCellEditorLute(getTableCellInputLute(),
                 window.siyuan.config.editor.markdown.blockFullWidthTaskList !== false),
             lockedOptions: {toolbar, hint},
             sanitizeBlockDOM: html => sanitizeAVRichTextBlockDOM(html, true, true),
             getUnsupportedPasteBlocks: html => getAVRichTextUnsupportedPasteBlocks(html, true),
             richHTMLPaste: true,
-            restoreLuteMarkdownSyntax: configureAVRichTextLute,
+            restoreLuteMarkdownSyntax: lute => configureAVRichTextLute(lute, true),
         },
         afterSetContent: (protyle, element) => {
             updateTableCellContentLayout(host, element.innerHTML);

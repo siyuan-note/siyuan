@@ -124,7 +124,11 @@ export class DocumentTitleEditor {
             // 顶栏的变换与裁切边界限制浮层，菜单挂到页面并随标题编辑器清理。
             this.floatingMenu = this.fragment.protyle.toolbar.subElement;
             document.body.appendChild(this.floatingMenu);
-            owner.element.addEventListener("pointerdown", this.hideTitleMenu, true);
+        }
+        if (!owner.element.classList.contains("document-title-dialog")) {
+            // 移动端标题可能在正文编辑器外，分别监听两个区域。
+            host.addEventListener("pointerdown", this.hideBodyHint, true);
+            owner.element.addEventListener("pointerdown", this.hideTitleMenu, {capture: true});
         }
         this.saved = this.fingerprint();
         this.updateEditable();
@@ -191,9 +195,17 @@ export class DocumentTitleEditor {
         });
     }
 
+    private hideBodyHint = () => {
+        hideElements(["hint"], this.owner);
+    };
+
     private hideTitleMenu = (event: PointerEvent) => {
         // 顶栏可移入正文的面包屑区域，标题自身的选区交互仍由标题编辑器处理。
-        if (!this.host.contains(event.target as Node) && !this.floatingMenu.classList.contains("fn__none")) {
+        if (this.host.contains(event.target as Node)) {
+            return;
+        }
+        hideElements(["hint"], this.fragment.protyle);
+        if (this.floatingMenu && !this.floatingMenu.classList.contains("fn__none")) {
             hideElements(["util"], this.fragment.protyle);
         }
     };
@@ -596,9 +608,8 @@ export class DocumentTitleEditor {
         // 笔记本失效时不能让冲突对话框的关闭动画继续展示已解密标题。
         this.conflictDialog?.element.querySelector('[data-type="latest"]')?.replaceChildren();
         this.conflictDialog?.destroy();
-        if (this.floatingMenu) {
-            this.owner.element.removeEventListener("pointerdown", this.hideTitleMenu, true);
-        }
+        this.host.removeEventListener("pointerdown", this.hideBodyHint, true);
+        this.owner.element.removeEventListener("pointerdown", this.hideTitleMenu, {capture: true});
         this.fragment.destroy();
         this.floatingMenu?.remove();
         this.floatingMenu?.replaceChildren();

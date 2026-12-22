@@ -2,14 +2,13 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isArrowFunction, isClassDeclaration, isVariableDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isArrowFunction, isClassDeclaration, isVariableDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-const indexSource = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const indexSource = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"));
 const controller = indexSource.statements.find(item => isClassDeclaration(item) && item.name?.text === "ListMindmapController");
 assert.ok(controller && isClassDeclaration(controller));
-const replay = controller.members.filter(item => ["replay", "replaceSourceChildren"].includes(item.name?.getText(indexSource)));
+const replay = controller.members.filter(item => ["replay", "replaceSourceChildren"].includes(getNameOfDeclaration(item)?.getText(indexSource)));
 assert.equal(replay.length, 2);
 const replaySource = compile(`class Controller { ${replay.map(item => item.getText(indexSource)).join("\n")} } globalThis.Controller = Controller;`);
 
@@ -142,8 +141,7 @@ test("replay falls back without mutation for another ID, type, inactive map or a
     }
 });
 
-const renderSource = createSourceFile("render.ts", readFileSync("src/protyle/render/listMindmap/render.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const renderSource = createSourceFile("render.ts", readFileSync("src/protyle/render/listMindmap/render.ts", "utf8"));
 const names = ["editorRoots", "registerListMindmapRoot", "replayListMindmap", "readListMindmapSelection", "restoreListMindmapFocus"];
 const declarations = renderSource.statements.filter(item => isVariableStatement(item) &&
     item.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(renderSource))));
@@ -194,7 +192,7 @@ test("text selection validation preserves exact block offsets and rejects malfor
 
 test("delayed global history focus targets the exact map instance and expires on a later interaction", () => {
     let declaration: string;
-    const visit = (item: import("typescript").Node) => {
+    const visit = (item: import("../../../testSupport/typescript.mjs").Node) => {
         if (isVariableDeclaration(item) && item.name.getText(indexSource) === "restoreFocus" &&
             item.initializer && isArrowFunction(item.initializer)) {
             declaration = item.getText(indexSource);
@@ -222,7 +220,7 @@ test("delayed global history focus targets the exact map instance and expires on
 });
 
 test("transaction replay keeps block selection and runs before folded-source clipping or canvas disposal", () => {
-    const file = createSourceFile("transaction.ts", readFileSync("src/protyle/wysiwyg/transaction.ts", "utf8"), ScriptTarget.ES2021, true);
+    const file = createSourceFile("transaction.ts", readFileSync("src/protyle/wysiwyg/transaction.ts", "utf8"));
     const declaration = file.statements.find(item => isVariableStatement(item) &&
         item.declarationList.declarations.some(value => value.name.getText(file) === "updateBlock"));
     assert.ok(declaration);

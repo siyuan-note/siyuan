@@ -6,7 +6,7 @@
 		"id": "20211226121326-v5kpxfp",
 		"title": "主題",
 		"type": "doc",
-		"updated": "20261128154408"
+		"updated": "20261222090908"
 	},
 	"Children": [
 		{
@@ -484,7 +484,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-4xs436q",
-				"updated": "20261128154408"
+				"updated": "20261222090908"
 			},
 			"Children": [
 				{
@@ -555,6 +555,47 @@
 				{
 					"Type": "NodeText",
 					"Data": "。發布時間取集市記錄的首次收錄時間，缺失或無效的時間排在末尾。"
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-2th90kk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-2th90kk",
+				"updated": "20261222090908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "已下載"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外掛"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中清空搜尋框，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自訂排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。將滑鼠游標移到外掛卡片上時，左側會顯示六點把手。觸控裝置上把手會持續顯示。拖曳把手即可排序，也可以按 Tab 將焦點移到把手上，再按上下方向鍵移動。順序儲存在本機，啟用、停用或更新外掛不會改變其位置。"
 				}
 			]
 		},

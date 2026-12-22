@@ -18,6 +18,7 @@ import {Channel} from "../shared/channels";
 import {handleAgentNotification} from "./agentNotifications";
 import {loadAppMenuLanguages} from "../shared/language";
 import {getLocalDocumentToOpen} from "./localDocument";
+import {getConnectionManager} from "../remote/connectionRuntime";
 import {confirmLocalFile} from "../window/localFileDialog";
 
 /** 一条命令执行时可见的上下文。载荷形状随命令变化，由各命令自行解释。 */
@@ -87,6 +88,12 @@ const registerGlobalShortcut = ({data, sender}: CommandContext): void => {
 };
 
 const commands: Record<string, CommandHandler> = {
+    restartInSafeMode: ({window, isSenderMainFrame, data}) => {
+        if (window && isSenderMainFrame && typeof data.workspaceDir === "string") {
+            void getConnectionManager()?.restartInSafeMode(window, data.workspaceDir)
+                .catch(error => writeLog("safe mode restart failed: " + error));
+        }
+    },
     // 只作用于窗口自身的命令：窗口已不可用时静默跳过。
     hide: ({window}) => window?.hide(),
     minimize: ({window}) => window?.minimize(),

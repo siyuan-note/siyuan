@@ -2,10 +2,10 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const source = readFileSync(path.join(__dirname, "../src/asset/pdf/pdf_viewer.js"), "utf8");
-const parsed = ts.createSourceFile("pdf_viewer.js", source, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+const parsed = ts.createSourceFile("pdf_viewer.js", source);
 const viewer = parsed.statements.find(node => ts.isClassDeclaration(node) && node.name?.text === "PDFViewer");
 assert.ok(viewer);
 const member = name => {

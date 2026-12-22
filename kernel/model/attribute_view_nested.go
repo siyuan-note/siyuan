@@ -14,7 +14,6 @@ import (
 
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/sql"
-	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -184,16 +183,9 @@ func nestedIdentityRows(source *av.AttributeView, view *av.View, historical bool
 	if primary == nil {
 		return nil
 	}
-	boundIDs := []string{}
-	for _, value := range primary.Values {
-		if !historical && value != nil && value.Block != nil && !value.IsDetached && value.Block.ID != "" {
-			boundIDs = append(boundIDs, value.Block.ID)
-		}
-	}
-	existing := treenode.ExistBlockTrees(boundIDs)
 	rows := map[string]*av.TableRow{}
 	for _, value := range primary.Values {
-		if value == nil || value.Block == nil || (!historical && !value.IsDetached && (value.Block.ID == "" || !existing[value.Block.ID])) {
+		if value == nil || value.Block == nil || (!historical && !value.HasItemIdentity()) {
 			continue
 		}
 		rows[value.BlockID] = &av.TableRow{ID: value.BlockID, Cells: []*av.TableCell{{BaseValue: &av.BaseValue{ID: value.ID, Value: value, ValueType: av.KeyTypeBlock}}}}

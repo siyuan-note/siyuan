@@ -253,8 +253,8 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
           margin-bottom: 0;
         }
 
-        & > div:nth-child(3):not(.protyle-attr),
-        & > div:nth-child(3) ~ div:not(.protyle-attr) {
+        // 避免通用兄弟选择器在数据库插入吸顶占位元素时触发大范围样式重算。
+        & > div:nth-child(n + 3):not(.protyle-attr) {
           display: none;
         }
       }

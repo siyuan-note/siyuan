@@ -436,11 +436,27 @@ button:focus-visible,
   --textarea-background-color: var(--b3-theme-background);
   --textarea-text-color: var(--b3-theme-on-background);
   --heading-border-color: var(--b3-border-color);
-  --blockquote-border-color: var(--b3-border-color);
-  --blockquote-text-color: var(--b3-theme-on-surface);
+  --blockquote-color: var(--b3-theme-on-surface);
+  --second-color: var(--b3-theme-on-surface-light);
+  --ir-heading-color: var(--second-color);
+  --ir-bi-color: var(--second-color);
+  --ir-title-color: var(--second-color);
+  --ir-bracket-color: var(--second-color);
+  --ir-paren-color: var(--second-color);
+  --ir-link-color: var(--b3-protyle-inline-link-color);
   --panel-shadow: var(--b3-dialog-shadow);
   --find-background-color: var(--b3-theme-primary);
   --find-text-color: var(--b3-theme-on-primary);
+}
+
+.markdown-editor .vditor-find__row {
+  line-height: 20px;
+}
+
+// 按钮跟随查找栏的文字大小，触屏按钮保留组件字号。
+:where(.vditor-find__row) > button {
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .markdown-editor .vditor-find__row > .b3-text-field {
@@ -458,9 +474,78 @@ button:focus-visible,
   margin-top: 24px;
 }
 
-.markdown-editor .vditor-reset table :is(th, td) {
-  white-space: normal;
-  overflow-wrap: anywhere;
+// Vditor 的内容主题在编辑器初始化和切换主题时加载，三种模式的正文在这里统一使用思源主题色。
+.markdown-editor .vditor-reset {
+  color: var(--b3-theme-on-background);
+  --blockquote-border-color: var(--b3-bq-border-color, var(--b3-theme-surface-lighter));
+  --blockquote-text-color: var(--b3-theme-on-surface);
+  --callout-note-color: var(--b3-callout-note);
+  --callout-tip-color: var(--b3-callout-tip);
+  --callout-important-color: var(--b3-callout-important);
+  --callout-warning-color: var(--b3-callout-warning);
+  --callout-caution-color: var(--b3-callout-caution);
+
+  h1,
+  h2 {
+    border-bottom-color: var(--heading-border-color);
+  }
+
+  hr {
+    background-color: var(--b3-theme-background-light);
+  }
+
+  li::marker {
+    color: var(--b3-theme-on-surface);
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--b3-theme-primary);
+  }
+
+  a,
+  .vditor-ir__link,
+  [data-type="link-ref"],
+  [data-type="footnotes-ref"],
+  [data-type="toc-h"] {
+    color: var(--b3-protyle-inline-link-color);
+  }
+
+  blockquote {
+    background-color: var(--b3-bq-background);
+  }
+
+  mark {
+    color: var(--b3-protyle-inline-mark-color);
+    background-color: var(--b3-protyle-inline-mark-background);
+  }
+
+  code:not(.hljs):not(.highlight-chroma) {
+    background-color: var(--b3-protyle-code-background);
+  }
+
+  kbd {
+    color: var(--b3-theme-on-surface);
+    background-color: var(--b3-theme-surface);
+    border-color: var(--b3-theme-surface-lighter);
+    box-shadow: 0 1px 0 var(--b3-theme-surface-lighter);
+  }
+
+  table tr,
+  table tbody tr:nth-child(2n) {
+    background-color: transparent;
+    border-color: var(--b3-theme-surface-lighter);
+  }
+
+  table thead tr {
+    background-color: var(--b3-table-even-background);
+  }
+
+  table th,
+  table td {
+    border-color: var(--b3-theme-surface-lighter);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 .markdown-app[data-tooltips] .vditor-tooltipped::before,

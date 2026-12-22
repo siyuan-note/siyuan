@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, enterSource: string, hintSource: string, keydownSource: string,
                             copySource: string, selectionSource: string, highlightSource: string, blockSource: string) => {
@@ -840,7 +840,7 @@ test("table cells insert code through slash and Enter without losing soft breaks
         "tableCellRich.ts"].map(file => compile(read(file))).join("\n") +
         "\nconst getTextWithoutSemanticMarkers = (() => {" + compile(read("inlineElementMarker.ts")) +
         "\nreturn getTextWithoutSemanticMarkers;})();";
-    const hint = createSourceFile("hint.ts", read("../hint/index.ts"), ScriptTarget.Latest, true);
+    const hint = createSourceFile("hint.ts", read("../hint/index.ts"));
     const hintClass = hint.statements.find(isClassDeclaration);
     const fill = hintClass.members.filter(member => isMethodDeclaration(member) &&
         ["fill", "consumeRefBracketClose"].includes(member.name.getText(hint))).map(member => member.getText(hint)).join("\n");
@@ -858,7 +858,7 @@ test("table cells insert code through slash and Enter without losing soft breaks
     const highlightSource = ["backlinkFontSize.ts", "../render/tabsVisibility.ts", "../render/highlightRender.ts"]
         .map(file => compile(read(file))).join("\n");
     const extract = (file: string, names: string[]) => {
-        const parsed = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const parsed = createSourceFile(file, read(file));
         return parsed.statements.filter(isVariableStatement).filter(statement =>
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(parsed))))
             .map(statement => statement.getText(parsed)).join("\n");

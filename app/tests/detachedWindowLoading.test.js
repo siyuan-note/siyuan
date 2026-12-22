@@ -200,7 +200,7 @@ if (process.versions.electron && process.type === "browser") {
     app.whenReady().then(async () => {
         const watchdog = setTimeout(() => app.exit(1), 45000);
         const sources = {};
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         for (const [key, file] of Object.entries({assets: "util/assets.ts", appearance: "window/appearance.ts",
             paint: "util/windowPaint.ts", loading: "boot/loading.ts", init: "window/init.ts",
             host: "boot/onGetConfig.ts", controls: "boot/windowControls.ts", overlay: "boot/windowControlsOverlay.ts",

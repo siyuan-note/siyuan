@@ -3,7 +3,7 @@ const {EventEmitter} = require("node:events");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+const {ModuleKind, ScriptTarget, transpileModule} = require("../src/testSupport/typescript.mts");
 
 const code = transpileModule(readFileSync("src/config/setting/nativeWindow.ts", "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},

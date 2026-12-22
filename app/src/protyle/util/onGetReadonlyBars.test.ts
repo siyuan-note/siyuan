@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {transpileModule} from "typescript";
+import {transpileModule} from "../../testSupport/typescript.mjs";
 import {createMobileBarsState, reduceMobileBarsState} from "../../mobile/util/mobileBarsState";
 
 const source = readFileSync(`${__dirname}/onGet.ts`, "utf8");

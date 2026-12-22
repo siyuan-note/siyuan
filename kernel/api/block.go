@@ -445,7 +445,8 @@ var getBlocksWordCount = contractHandler(apicontract.GetBlocksWordCount, func(c 
 
 var getTreeStat = contractHandler(apicontract.GetTreeStat, func(c *gin.Context, request apicontract.TreeStatRequest) apicontract.Response[apicontract.TreeStatData] {
 	id := strings.TrimSpace(request.ID)
-	includeEmbed := request.IncludeEmbed && !model.IsReadOnlyRoleContext(c)
+	reader := model.IsReadOnlyRoleContext(c)
+	includeEmbed := request.IncludeEmbed && !reader
 	if id == "" {
 		return apicontract.Failure[apicontract.TreeStatData](-1, "Field [id] must not be empty")
 	}
@@ -459,7 +460,7 @@ var getTreeStat = contractHandler(apicontract.GetTreeStat, func(c *gin.Context, 
 	if !isBlockPublishAccessible(c, id, boxID) {
 		return apicontract.Success(apicontract.TreeStatData{ReqID: request.ReqID})
 	}
-	stat := model.GetDocumentStat(c.Request.Context(), id, boxID, includeEmbed)
+	stat := model.GetDocumentStat(c.Request.Context(), id, boxID, includeEmbed, request.IncludeLocations && !reader)
 	return apicontract.Success(treeStatContract(request.ReqID, stat, includeEmbed))
 })
 
@@ -1088,6 +1089,9 @@ func treeStatContract(reqID apicontract.JSONValue, stat *model.DocumentStat, inc
 	if stat != nil {
 		ret.Stat = blockStatContract(stat.Stat)
 		containsEmbed = stat.ContainsEmbed
+		for _, location := range stat.Locations {
+			ret.Locations = append(ret.Locations, apicontract.TreeStatLocation(location))
+		}
 		if includeEmbed {
 			withEmbed := blockStatContract(stat.StatWithEmbed)
 			ret.StatWithEmbed = &withEmbed

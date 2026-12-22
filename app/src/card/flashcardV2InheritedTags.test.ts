@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
 import {compile, Logger} from "sass";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
 const script = source.slice(source.indexOf("const flashcardTagPath ="), source.indexOf("const renderFlashcardTagChoices =")) +
@@ -74,6 +74,12 @@ test("current card tag search fits the dialog without a horizontal scrollbar", {
             dialog.style.width = width + "px";
             const field = search.getBoundingClientRect();
             const tags = list.getBoundingClientRect();
+            const parent = dialog.querySelector('[data-type="createTagParent"]').getBoundingClientRect();
+            const create = dialog.querySelector('[data-type="createTag"]').getBoundingClientRect();
+            if (parent.width <= 0 || parent.right >= create.left || Math.abs(parent.left - field.left) > 1 ||
+                Math.abs(create.right - field.right) > 1 || Math.abs(parent.bottom - create.bottom) > 1) {
+                throw new Error("Tag creation controls are misaligned at " + width + "px");
+            }
             if (field.width === 0 || Math.abs(field.right - tags.right) > 1 || Math.abs(field.left - tags.left) > 1 ||
                 body.scrollWidth > body.clientWidth || content.scrollWidth > content.clientWidth) {
                 throw new Error("Tag search overflows at " + width + "px: " + JSON.stringify({

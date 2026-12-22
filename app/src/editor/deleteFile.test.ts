@@ -4,10 +4,10 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {getDocTreeDeleteItems} from "../menus/navigationSelection";
 
-const source = createSourceFile("deleteFile.ts", readFileSync("src/editor/deleteFile.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("deleteFile.ts", readFileSync("src/editor/deleteFile.ts", "utf8"));
 const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => ["deleteFiles", "deleteDocTreeItems"].includes(item.name.getText(source))));
 const compiled = transpileModule(declarations.map(declaration => declaration.getText(source)).join("\n"), {

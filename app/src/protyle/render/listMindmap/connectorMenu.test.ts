@@ -2,20 +2,19 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, isPropertyAssignment, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isPropertyAssignment, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {getListMindmapConnectorMenuItem} from "./connectorMenu";
 import {getListMindmapFoldMenuItems} from "./foldMenu";
 import {getDefaultListMindmapNodeShapeMenuItem} from "./nodeStyleMenu";
 import {assignListMindmapBranchColors, getListMindmapAppearanceMenu} from "./appearance";
 import type {ListMindmapNodeShape} from "./appearance";
 
-const source = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const source = createSourceFile("index.ts", readFileSync("src/protyle/render/listMindmap/index.ts", "utf8"));
 const controller = source.statements.find(item => isClassDeclaration(item) && item.name?.text === "ListMindmapController");
 assert.ok(controller && isClassDeclaration(controller));
 let callback = "";
 let batchCallback = "";
-const visit = (node: import("typescript").Node) => {
+const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
     if (isPropertyAssignment(node) && node.name.getText(source) === "onSettingsMenu") {
         callback = node.initializer.getText(source);
     }
@@ -27,7 +26,7 @@ const visit = (node: import("typescript").Node) => {
 visit(controller);
 assert.ok(callback);
 assert.ok(batchCallback);
-const methods = controller.members.filter(item => item.name && ["metadata", "change", "setNodeStyles"].includes(item.name.getText(source)));
+const methods = controller.members.filter(item => ["metadata", "change", "setNodeStyles"].includes(getNameOfDeclaration(item)?.getText(source)));
 const compiled = transpileModule(`class Controller {
     ${methods.map(item => item.getText(source)).join("\n")}
     onSettingsMenu = ${callback};

@@ -3,19 +3,18 @@ const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 const {loadMenuToggle} = require("./menu-toggle-fixture.cjs");
 
-const sourceFile = file => ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-    ts.ScriptTarget.Latest, true);
+const sourceFile = file => ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
 const find = (source, predicate) => {
     let result;
     const visit = node => {
         if (!result && predicate(node)) {
             result = node;
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(result);

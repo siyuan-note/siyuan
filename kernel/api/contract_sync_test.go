@@ -9,6 +9,7 @@ import (
 	"bytes"
 	"encoding/hex"
 	"encoding/json"
+	"fmt"
 	"io"
 	"mime/multipart"
 	"net/http/httptest"
@@ -37,6 +38,23 @@ func syncTestConfiguration(t *testing.T) {
 	util.ReadOnly = true
 	util.TempDir = t.TempDir()
 	t.Cleanup(func() { model.Conf, util.ReadOnly, util.TempDir = previous, previousReadonly, previousTemp })
+}
+
+func TestAPIContractSyncRepositoryNotice(t *testing.T) {
+	syncTestConfiguration(t)
+	previousLangs := util.Langs
+	t.Cleanup(func() { util.Langs = previousLangs })
+	model.Conf.Lang = "en"
+	model.Conf.Sync.Load().Provider = conf.ProviderSiYuan
+	util.Langs = map[string]map[int]string{"en": {80: "Sync failed: %s", 490: "Missing sync index"}}
+	recorder := httptest.NewRecorder()
+	c, _ := gin.CreateTestContext(recorder)
+	c.Request = httptest.NewRequest("POST", apicontract.PerformSync.Definition().Path, nil)
+	c.Request.Header.Set(syncNoticeHeader, "2")
+	message := syncFailureMessage(c, fmt.Errorf("private/path: %w", dejavu.ErrMissingSyncIndex))
+	if message != "Sync failed: Missing sync index (Provider: SiYuan)" || recorder.Header().Get(repoNoticeHeader) != "80;490;all;SiYuan" {
+		t.Fatalf("unexpected notice: %q, headers %v", message, recorder.Header())
+	}
 }
 
 func TestAPIContractSyncScalarDecodeCompatibility(t *testing.T) {

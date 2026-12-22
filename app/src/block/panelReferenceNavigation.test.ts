@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isIfStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const branch = (file: string, condition: string) => {
-    const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile(file, readFileSync(file, "utf8"));
     let body: string;
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../testSupport/typescript.mjs").Node) => {
         if (isIfStatement(node) && node.expression.getText(source).includes(condition)) {
             body = node.thenStatement.getText(source);
         }
@@ -17,6 +17,24 @@ const branch = (file: string, condition: string) => {
     assert.ok(body, condition);
     return transpileModule(`(function () ${body}).call(panel);`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 };
+
+test("the panel opens the original reference in a window with its visibility decision", () => {
+    const button = branch("src/block/Panel.ts", 'type === "open"');
+    for (const hidden of [false, true]) {
+        const panel = {refDefs: [{refID: "target"}]};
+        const opened: unknown[] = [];
+        runInNewContext(button, {
+            panel,
+            checkReferenceFold: (id: string, callback: (zoomIn: boolean) => void) => {
+                assert.equal(id, "target");
+                panel.refDefs[0].refID = "other";
+                callback(hidden);
+            },
+            openNewWindowById: (id: string, options: {zoomIn: boolean}) => opened.push([id, options.zoomIn]),
+        });
+        assert.deepEqual(opened, [["target", hidden]]);
+    }
+});
 
 test("reference panel button and shortcut preserve visibility when opening a tab", () => {
     const button = branch("src/block/Panel.ts", 'type === "stickTab"');

@@ -4,13 +4,12 @@ const os = require("node:os");
 const path = require("node:path");
 
 function checkPDFSyntax() {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     for (const file of ["pdf.min.mjs", "pdf.worker.min.mjs"]) {
-        const source = ts.createSourceFile(file, fs.readFileSync(path.join(__dirname, "../stage/protyle/js/pdf", file), "utf8"),
-            ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+        const source = ts.createSourceFile(file, fs.readFileSync(path.join(__dirname, "../stage/protyle/js/pdf", file), "utf8"));
         const visit = node => {
             assert.equal(ts.isClassStaticBlockDeclaration(node), false, `${file} contains a class static block unsupported by WebView 92`);
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
     }
@@ -35,7 +34,7 @@ async function runElectron() {
     try {
         await win.loadURL("http://127.0.0.1:" + server.address().port + "/");
         const compat = fs.readFileSync(path.join(__dirname, "../stage/protyle/js/webview-compat.js"), "utf8");
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const inert = ts.transpileModule(fs.readFileSync(path.join(__dirname, "../src/boot/inert.ts"), "utf8"), {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
         }).outputText;

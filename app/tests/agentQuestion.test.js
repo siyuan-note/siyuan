@@ -4,7 +4,7 @@ const os = require("node:os");
 const path = require("node:path");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     return Object.fromEntries([
         "layout/dock/agent/AgentChat",
         "layout/dock/agent/AgentHistory",

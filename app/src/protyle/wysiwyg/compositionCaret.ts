@@ -21,7 +21,11 @@ const getEditableText = (element: Element, range?: Range) => {
     return text.replace(/[\u200B\uFEFF]/g, "");
 };
 
-export const captureCompositionText = (element: Element, range: Range) => {
+export const isSingleSpace = (range: AbstractRange) =>
+    range.startContainer === range.endContainer && range.startContainer.nodeType === Node.TEXT_NODE &&
+    range.endOffset === range.startOffset + 1 && /^[ \u00a0]$/.test(range.startContainer.textContent[range.startOffset]);
+
+export const captureCompositionText = (element: Element, range: Range, retainedPattern?: RegExp) => {
     if (!element || !element.contains(range.startContainer) || !element.contains(range.endContainer)) {
         return undefined;
     }
@@ -40,7 +44,8 @@ export const captureCompositionText = (element: Element, range: Range) => {
         }
         const text = getEditableText(element);
         // 仅在原选区位置保留了文字、前后文未变且光标位于文字末尾时，保留浏览器的光标。
-        if (text.length <= prefix.length + suffix.length || !text.startsWith(prefix) || !text.endsWith(suffix)) {
+        if (text.length <= prefix.length + suffix.length || !text.startsWith(prefix) || !text.endsWith(suffix) ||
+            (retainedPattern && !retainedPattern.test(text.slice(prefix.length, text.length - suffix.length)))) {
             return false;
         }
         const caretPrefix = currentRange.cloneRange();

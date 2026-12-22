@@ -2,7 +2,8 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
+import {feedbackURL} from "../../util/feedback";
 
 test("native mobile menus list workspaces before navigation and omit the standalone Markdown entry", () => {
     const compiled = transpileModule(readFileSync("src/mobile/menu/mainMenu.ts", "utf8"), {
@@ -53,6 +54,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
                 isDisabledFeature: () => false,
                 isInMobileApp: () => true,
                 getHostCapabilities: () => ({importExport: true}),
+                feedbackURL,
                 getSettingTabDefs: (): never[] => [],
                 escapeAttr: (value: string) => value,
                 canManageMobileWorkspaces: () => Object.keys(host).length > 0,
@@ -60,6 +62,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
             }),
         });
         const html = exports.renderMobileMainMenuHTML();
+        assert.ok(html.includes("https://liuyun.io/article/1686530886208"));
         assert.deepEqual([...html.matchAll(/data-menu-group="([^"]+)"/g)].slice(0, 2).map(match => match[1]),
             ["workspaces", "navigation"]);
         assert.equal(html.includes('class="b3-menu__group fn__none" data-menu-group="workspaces"'), !Object.keys(host).length);
@@ -86,6 +89,8 @@ test("native mobile menus list workspaces before navigation and omit the standal
         resume.click();
         assert.deepEqual(flashcards.splice(0), ["resume"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
+        assert.match(html, /id="menuFlashcards-chooseDeck"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
+        assert.match(html, /id="menuFlashcards-reviewSets"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
         assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
         for (const id of ["menuCard", "menuFlashcards-flashcardReviewAll", "menuFlashcards-chooseDeck", "menuFlashcards-manage", "menuFlashcards-reviewSets",
             "menuFlashcards-presets", "menuFlashcards-statistics", "menuFlashcards-anki"]) {

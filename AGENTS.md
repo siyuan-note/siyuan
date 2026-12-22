@@ -9,7 +9,7 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 - For maintainers, authorized implementation includes review, validation, signed commit, local `dev` integration, push, remote verification and cleanup within the user's scope. PR or head-push permission covers only that action. Merge commits need separate authorization.
 - Check the branch before committing. Preserve identity, signing and published history. Commit only task changes. Append full URLs for related issues or PRs to the English gitmoji subject.
 - Coordinate and serialize shared writes. Re-fetch before integration, reconcile advances and prefer fast-forward. Verify the signature and destination before pushing, then check local `dev` and the pushed remote separately.
-- Stop only task-owned processes. Remove unused task resources after preserving or integrating the work. Delete remote branches only if tips still match verified commits.
+- After saving work, clean up only this task's processes and unused resources. Delete remote branches only if their verified tips are unchanged.
 
 ## Implementation and compatibility
 
@@ -94,6 +94,7 @@ Follow [the header definitions and scope](scripts/license-header.mjs) for adding
 ### Localization and writing
 
 - Use complete phrase keys and one translatable template per composed phrase. Translate UI text and punctuation together. Verify word order, spacing, punctuation and placeholders in every locale.
+- Preserve the spelling and capitalization of the release labels `Alpha`, `Beta` and `RC` in all locales, including UI text and documentation, so they match GitHub releases and tags.
 - In `app/appearance/langs/*.json`, follow `en.json`. Add keys at the top of each object, append `_kernel` entries with the next numeric key and indent with one tab per level. Translate all locales and run `python scripts/check-lang-keys.py`.
 - Preserve `_kernel` Go argument positions, format verbs and literal `%%` from `en.json`. When reordering arguments, use explicit indexes like `%[4]s` and `%[3]d`.
 - Use locale-appropriate punctuation and three ASCII periods for ellipses. Omit final periods and their equivalents in setting descriptions and user-facing errors. Keep punctuation between sentences. Use `ld246.com` in `zh-CN.json` and `liuyun.io` in other locales.
@@ -120,16 +121,9 @@ Use the user's language in chat. Make published messages stand alone with verifi
 ### GitHub
 
 - Security reviews and vulnerability reports must follow the scope, exclusions, exceptions, and disclosure process in the [security policy](.github/SECURITY.md).
-- Use `gh` or `gh api` for GitHub operations. Exclude GitHub connectors. Verify issue and PR destinations independently. Follow other repositories' own templates. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), choosing Feature Request for documentation or workflow suggestions.
+- Verify issue and PR destinations independently. Follow other repositories' own templates. Fork contributors use the [issue forms](.github/ISSUE_TEMPLATE), choosing Feature Request for documentation or workflow suggestions.
 - File issues for SiYuan-maintained dependencies in `siyuan-note/siyuan`. Implement and test changes in the dependency repository and link commits or PRs back. Obtain authorization before moving an issue.
 - Use plain English issue and PR titles. State bug symptoms objectively. Describe the final change in PR titles. Prefer `Improve ...` for improvements and `Support ...` for new capabilities.
 - For SiYuan maintainer issues, write a Chinese body starting with a Chinese title. Cover the problem, evidence, compatibility decisions and acceptance criteria. When renaming an issue, prepend its old title and a blank line to the body.
 - Reply in Chinese and the discussion language if different. Put English first in English–Chinese replies. Include relevant conclusions and evidence.
-- Include authorized labels where supported. Submission completes label-only requests. For title, body, state or base changes, read back and verify identity and requested values. Compare text including whitespace after normalizing line endings. Check remote state before retrying failed writes.
-- For non-ASCII writes on Windows or when encoding is uncertain, pass a unique temporary UTF-8 JSON file to `gh api --method <method> "<endpoint>" --input "<path>"`. Remove it after read-back verification.
-- Capture UTF-8 output directly with Node or Python, or handle the PowerShell 5.1 BOM. For single text fields use `--jq` and trim only the final newline.
-
-### ld246.com 和 liuyun.io
-
-- Use [`ld246`](https://github.com/88250/ld246-cli) (`ld246 --help`). Pass an `ld246.com` or `liuyun.io` URL. Without a URL, LD246 is the default. Use `--site liuyun` for Liuyun. Use `-F FILE` for the UTF-8 body, `--image FILE` for each image and `--file FILE` for each download link.
-- Publish or edit only when authorized. If verification fails, check the target before retrying.
+- Apply authorized labels where supported.

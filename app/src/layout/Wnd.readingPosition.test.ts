@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../testSupport/typescript.mjs";
 
 const source = readFileSync("src/layout/Wnd.ts", "utf8");
 const method = source.indexOf("public switchTab(");

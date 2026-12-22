@@ -3,12 +3,12 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, isVariableDeclaration, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, isVariableDeclaration, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {isMobileLandscape} from "./orientation";
 import {getKeyboardPanelHeight} from "./keyboardPanelHeight";
 import {shouldHideKeyboardAfterResize} from "./touchSelection";
 
-const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"));
 let resizeSource: string;
 let panelSource: string;
 let videoSource: string;
@@ -24,7 +24,7 @@ const visit = (node: Node) => {
     if (isVariableDeclaration(node) && node.name.getText(source) === "updateVideoMaxHeight") {
         videoSource = node.initializer.getText(source);
     }
-    forEachChild(node, visit);
+    node.forEachChild(visit);
 };
 visit(source);
 assert.ok(resizeSource && panelSource && videoSource);

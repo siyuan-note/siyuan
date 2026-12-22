@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {bindSearchInput} from "../../search/input";
 
 const evaluate = (source: string, globals: Record<string, unknown>) => {
@@ -13,16 +13,15 @@ const evaluate = (source: string, globals: Record<string, unknown>) => {
 
 const inputHandlers = (method: number) => {
     const handlers: Record<string, (event: any) => void> = {};
-    const source = createSourceFile("util.ts", readFileSync(__dirname + "/../../search/util.ts", "utf8"),
-        ScriptTarget.ES2021, true);
-    const visit = (node: import("typescript").Node) => {
+    const source = createSourceFile("util.ts", readFileSync(__dirname + "/../../search/util.ts", "utf8"));
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isCallExpression(node) && (node.expression.getText(source) === "bindSearchInput" ||
             node.expression.getText(source) === "searchInputElement.addEventListener" &&
             node.arguments[0].getText(source) === "\"keydown\"")) {
             evaluate(node.getText(source), {config: {method}, bindSearchInput, electronUndo: (): void => undefined,
                 searchInputElement: {addEventListener: (type: string, handler: (event: any) => void) => handlers[type] = handler}});
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     return handlers;
@@ -52,8 +51,7 @@ const runEnter = (targetId: string, method: number, resultType: string | undefin
     let handled = false;
     if (bubble) {
         inputHandlers(method).keydown(event);
-        const source = createSourceFile("keydown.ts", readFileSync(__dirname + "/keydown.ts", "utf8"),
-            ScriptTarget.ES2021, true);
+        const source = createSourceFile("keydown.ts", readFileSync(__dirname + "/keydown.ts", "utf8"));
         const declaration = source.statements.find(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => item.name.getText(source) === "windowKeyDown"));
         assert.ok(declaration);

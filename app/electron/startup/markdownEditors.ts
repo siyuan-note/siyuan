@@ -12,6 +12,7 @@ import {errorMessage} from "../shared/errors";
 import {resolveAppLanguage} from "../shared/language";
 import {getArgFrom} from "../shared/argv";
 import {getTitleBarOverlayOptions, updateTitleBarOverlay} from "../window/windowControlsOverlay";
+import {createWindowGeometryStore} from "../window/windowGeometry";
 import {isDevToolsShortcut, toggleDevTools} from "../window/devToolsDock";
 import {getBootWindows, isWindowInitialized} from "../window/windowRegistry";
 import {getAppWindow, isHandshakenAppWindow} from "../window/windowLookup";
@@ -128,6 +129,7 @@ const createMarkdownEditors = (): void => {
         app, BrowserWindow, ipcMain, dialog, shell, protocol, nativeTheme,
         rootDirectory: paths.appDir,
         configDirectory: nodePath.join(paths.confDir, "markdown"),
+        createWindowState: file => createWindowGeometryStore(file, electron.screen, writeLog),
         lang: resolveAppLanguage(getArgFrom(process.argv, "--lang") ?
             [getArgFrom(process.argv, "--lang") as string] : app.getPreferredSystemLanguages()),
         systemFonts,

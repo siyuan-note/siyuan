@@ -341,6 +341,7 @@ export const bazaar = {
                         <option ${localSort.downloadedPlugin === "4" ? "selected" : ""} value="4">${window.siyuan.languages.sortByUpdateTimeAsc}</option>
                         <option ${localSort.downloadedPlugin === "5" ? "selected" : ""} data-plugin-only="true" value="5">${window.siyuan.languages.sortByEnabledFirst}</option>
                         <option ${localSort.downloadedPlugin === "6" ? "selected" : ""} data-plugin-only="true" value="6">${window.siyuan.languages.sortByDisabledFirst}</option>
+                        <option ${localSort.downloadedPlugin === "7" ? "selected" : ""} data-plugin-only="true" value="7">${window.siyuan.languages.customSort}</option>
                     </select>
                 </div>
                 <input spellcheck="false" data-type="downloaded-filter" class="b3-text-field config-bazaar__filter" placeholder="${escapeAttr(window.siyuan.languages.searchPlaceholder)}">
@@ -462,9 +463,14 @@ aria-label="${escapeAttr(window.siyuan.languages[item.enabled ? "disable" : "ena
     </div>` : ""}
 </section>`;
     },
+    _genPluginDragHTML(bazaarType: TBazaarType) {
+        if (bazaarType !== "plugins") return "";
+        return `<button type="button" draggable="true" class="block__icon block__icon--tap config-bazaar__drag ariaLabel" data-position="north" aria-label="${window.siyuan.languages.customSort}" aria-keyshortcuts="ArrowUp ArrowDown"><svg><use xlink:href="#iconDrag"></use></svg></button>`;
+    },
     _genInvalidDownloadedCardHTML(item: IBazaarItem, bazaarType: TBazaarType) {
         const tip = window.siyuan.languages[getBazaarPackageInvalidLanguageKey(item.invalidReason)];
         return `<div data-name="${escapeAttr(item.name)}" data-package-type="${bazaarType}" data-package-source="downloaded" class="b3-card">
+    ${bazaar._genPluginDragHTML(bazaarType)}
     <div class="b3-card__img">${bazaar._genPackageIconHTML("")}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">${escapeHtml(item.name)}</div>
@@ -937,9 +943,10 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         bazaar._updateDownloadedSortSelect(bazaarType);
         const initialSortValue = bazaar._getDownloadedSortValue(bazaarType);
         const mount = bazaar._captureMount();
+        const keyword = (contentElement.previousElementSibling.querySelector(".b3-text-field") as HTMLInputElement)?.value || "";
         const request = fetchPost(config.api.installed, {
             frontend: getFrontend(),
-            keyword: (contentElement.previousElementSibling.querySelector(".b3-text-field") as HTMLInputElement)?.value || "",
+            keyword,
         }, response => {
             if (!bazaar._isMountCurrent(mount)) {
                 return;
@@ -985,6 +992,7 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
                     const ratingKey = getRatingKey(bazaarType, bazaarItem.name);
                     const pluginVersionTip = bazaar._genInstalledPluginVersionTip(bazaarItem, bazaarType);
                     return `<div data-name="${escapeAttr(bazaarItem.name)}" data-package-type="${bazaarType}" data-package-source="downloaded" class="b3-card${bazaarItem.current ? " b3-card--current" : ""}">
+    ${bazaar._genPluginDragHTML(bazaarType)}
     <div class="b3-card__img">${bazaar._genPackageIconHTML(bazaarItem.iconURL)}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">
@@ -1021,6 +1029,9 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
 </div>`;
                 }).join("");
             }
+            // 搜索结果只包含部分插件，不能用它覆盖完整顺序。
+            contentElement.setAttribute("data-filtered", String(!!keyword));
+            contentElement.setAttribute("data-custom-order", String(currentSortValue === "7"));
             bazaar._data.downloadedDefault = packageItems;
             bazaar._data.downloaded = packages;
             bazaar._data.downloadedType = bazaarType;
@@ -1334,7 +1345,7 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
     },
     _getDownloadedSortValue(type: TBazaarType) {
         const value = window.siyuan.storage[Constants.LOCAL_BAZAAR][BAZAAR_PACKAGE_CONFIG[type].downloadedSortKey] || "0";
-        if (type !== "plugins" && ["5", "6"].includes(value)) {
+        if (type !== "plugins" && ["5", "6", "7"].includes(value)) {
             return "0";
         }
         return value;
@@ -1369,8 +1380,8 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         const names = new Set(bazaar._data.downloaded.map((item) => item.name));
         return packages.every((item) => names.has(item.name));
     },
-    _preserveDownloadedOrder(packages: IBazaarItem[]) {
-        const positions = new Map(bazaar._data.downloaded.map((item, index) => [item.name, index]));
+    _preserveDownloadedOrder(packages: IBazaarItem[], order: string[] = bazaar._data.downloaded.map(item => item.name)): IBazaarItem[] {
+        const positions = new Map(order.map((name, index) => [name, index]));
         return packages.map((item, index) => ({item, index})).sort((a, b) => {
             const aPosition = positions.get(a.item.name);
             const bPosition = positions.get(b.item.name);
@@ -1387,6 +1398,10 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         }).map((entry) => entry.item);
     },
     _sortDownloadedPackages(packages: IBazaarItem[], sortValue: string) {
+        if (sortValue === "7") {
+            const order = window.siyuan.storage[Constants.LOCAL_BAZAAR].pluginOrder;
+            return bazaar._preserveDownloadedOrder(packages, Array.isArray(order) ? order : []);
+        }
         const indexed = packages.map((item, index) => ({item, index}));
         const sortByTime = (field: "installTime" | "updateTime", descending: boolean) => {
             return indexed.sort((a, b) => {

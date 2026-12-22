@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (sources: string[], css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -155,10 +155,10 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
     const mouseover = new MouseEvent("mouseover");
     const assertGap = (expected: number) => check.equal(parseFloat(tip.style.top) - gapTarget.getBoundingClientRect().bottom, expected);
     tooltip.showTooltip("Default hover", gapTarget, undefined, mouseover);
-    assertGap(16);
+    assertGap(0.5);
     gapTarget.setAttribute("data-position", "9south");
     tooltip.showTooltip("Small explicit gap", gapTarget, undefined, mouseover);
-    assertGap(16);
+    assertGap(9);
     gapTarget.setAttribute("data-position", "32south");
     tooltip.showTooltip("Large explicit gap", gapTarget, undefined, mouseover);
     assertGap(32);
@@ -171,13 +171,13 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
     assertGap(0);
     tooltip.showTooltip("Adjacent link text", gapTarget, "href", mouseover, 0);
     assertGap(0);
-    gapTarget.style.top = (innerHeight - gapTarget.offsetHeight - 34) + "px";
+    gapTarget.style.top = (innerHeight - gapTarget.offsetHeight - 20) + "px";
     tooltip.showTooltip("Flip above", gapTarget, undefined, mouseover);
     check.ok(parseFloat(tip.style.top) < gapTarget.getBoundingClientRect().top);
     gapTarget.style.top = "2px";
     gapTarget.setAttribute("data-position", "north");
     tooltip.showTooltip("Flip below", gapTarget, undefined, mouseover);
-    assertGap(16);
+    assertGap(0.5);
     tooltip.hideTooltip();
 
     const cssTarget = document.getElementById("css-target");
@@ -187,7 +187,7 @@ body {margin:0}.file-tree {position:absolute;top:40px;left:40px;width:232px}
     check.equal(getComputedStyle(cssTarget, "::after").marginTop, "5px");
     const cssTargetRect = cssTarget.getBoundingClientRect();
     await mouse.invoke("hover", cssTargetRect.left + 8, cssTargetRect.bottom - 1);
-    check.equal(getComputedStyle(cssTarget, "::after").marginTop, "16px");
+    check.equal(getComputedStyle(cssTarget, "::after").marginTop, "5px");
     return "Touch hover input cases passed";
 };
 

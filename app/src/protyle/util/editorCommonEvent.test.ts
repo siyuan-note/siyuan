@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {isProtyleBlockDropAsReference, registerProtyleRuntimeCapabilities} from "../runtimeCapabilities";
 import {getBlockDragInsertPosition, isCopyBlockDrag, isFragmentBlockDrag, uniqueDragIds} from "./dragDocument";
 

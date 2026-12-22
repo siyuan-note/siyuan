@@ -26,6 +26,39 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+func TestAVContractAutomationPrimaryKeyIcon(t *testing.T) {
+	for _, icon := range []string{"", "1f680", "custom/task.png"} {
+		action := &av.AutomationAction{Type: "edit", Target: "current", PrimaryKeyIcon: &icon, Fields: map[string]*av.AutomationValue{}}
+		config := &av.AutomationConfig{Spec: 10, Rules: []*av.AutomationRule{{Actions: []*av.AutomationAction{action}}}}
+		if config.ValidateSpec() == nil {
+			t.Fatal("older readers must reject icon assignments")
+		}
+		config.Spec = 11
+		if err := config.ValidateSpec(); err != nil {
+			t.Fatal(err)
+		}
+		action.UpdateBoundIcon = true
+		if config.ValidateSpec() == nil {
+			t.Fatal("format 11 must not change source icons")
+		}
+		config.Spec = 12
+		if err := config.ValidateSpec(); err != nil {
+			t.Fatal(err)
+		}
+		data, err := json.Marshal(toContractAVAutomationConfig(config))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var saved av.AutomationConfig
+		if err = json.Unmarshal(data, &saved); err != nil {
+			t.Fatal(err)
+		}
+		if got := saved.Rules[0].Actions[0].PrimaryKeyIcon; got == nil || *got != icon || !saved.Rules[0].Actions[0].UpdateBoundIcon {
+			t.Fatalf("icon assignment was lost: %s", data)
+		}
+	}
+}
+
 func TestAVContractAutomationWrites(t *testing.T) {
 	if os.Getenv("SIYUAN_TEST_AV_AUTOMATION_CONTRACT") != "1" {
 		// 实际写入使用独立进程，隔离数据库索引和异步队列。

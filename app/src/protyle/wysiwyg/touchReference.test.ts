@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {loadModule} from "../../testSupport/loadModule";
 
 const fixture = (options: {reference?: string, uri?: any, selection?: string, root?: boolean, hidden?: boolean} = {}) => {

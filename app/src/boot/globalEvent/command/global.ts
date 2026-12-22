@@ -34,7 +34,7 @@ import {ipcRenderer} from "electron";
 import type {App} from "../../../index";
 import {Constants} from "../../../constants";
 import {editorConfigApi} from "../../../config/tabs/editorRuntime";
-import {lockScreen} from "../../../dialog/processSystem";
+import {lockAllEncryptedNotebooks, lockScreen} from "../../../dialog/processSystem";
 import {newFile} from "../../../util/newFile";
 import {openAllFlashcards, openCard} from "../../../card/openCard";
 import {openFlashcardV2Management, resumePreviousFlashcardReview} from "../../../card/flashcardV2";
@@ -465,6 +465,9 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
             return true;
         case "editReadonly":
             editorConfigApi.patch("editor.readOnly", !window.siyuan.config.editor.readOnly);
+            return true;
+        case "lockAllEncryptedNotebooks":
+            void lockAllEncryptedNotebooks();
             return true;
         case "lockScreen":
             lockScreen();

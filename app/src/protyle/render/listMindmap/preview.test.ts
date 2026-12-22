@@ -5,14 +5,14 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, isPropertyDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isPropertyDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const compile = (text: string) => transpileModule(text.replace(/^export /gm, ""), {
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
 
 const extract = (file: string, names: string[]) => {
-    const source = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
     const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
     assert.equal(declarations.length, names.length);
@@ -317,19 +317,19 @@ test("special block previews cannot acquire document writes or lose unsupported 
     timeout: 20000,
 }, async () => {
     const tableSource = createSourceFile("tableControl.ts", readFileSync(path.join(__dirname,
-        "../../util/tableControl.ts"), "utf8"), ScriptTarget.Latest, true);
+        "../../util/tableControl.ts"), "utf8"));
     const constantsSource = createSourceFile("constants.ts", readFileSync(path.join(__dirname,
-        "../../../constants.ts"), "utf8"), ScriptTarget.Latest, true);
+        "../../../constants.ts"), "utf8"));
     const tableHeightAttribute = constantsSource.statements.find(isClassDeclaration).members.find(member =>
         isPropertyDeclaration(member) && member.name.getText(constantsSource) === "CUSTOM_SY_TABLE_HEIGHT");
     assert.ok(isPropertyDeclaration(tableHeightAttribute) && tableHeightAttribute.initializer);
     const tableClass = tableSource.statements.find(isClassDeclaration);
     const methods = tableClass.members.filter(member => ["getEdgeHover", "renderPinnedTableFrames"]
-        .includes(member.name?.getText(tableSource)));
+        .includes(getNameOfDeclaration(member)?.getText(tableSource)));
     assert.equal(methods.length, 2);
-    const viewSource = createSourceFile("view.ts", readFileSync(path.join(__dirname, "view.ts"), "utf8"), ScriptTarget.Latest, true);
+    const viewSource = createSourceFile("view.ts", readFileSync(path.join(__dirname, "view.ts"), "utf8"));
     const viewClass = viewSource.statements.find(isClassDeclaration);
-    const viewMethods = viewClass.members.filter(member => ["update", "updateColors", "getContentHost"].includes(member.name?.getText(viewSource)));
+    const viewMethods = viewClass.members.filter(member => ["update", "updateColors", "getContentHost"].includes(getNameOfDeclaration(member)?.getText(viewSource)));
     assert.equal(viewMethods.length, 3);
     const katexDirectory = path.resolve(__dirname, "../../../../stage/protyle/js/katex");
     const katex = require(path.join(katexDirectory, "katex.min.js"));

@@ -703,6 +703,78 @@ const bindBazaarSearchEvents = (
         });
 };
 
+const bindPluginOrder = (controller: TBazaarController) => {
+    const list = controller.element.querySelector<HTMLElement>("#configBazaarDownloaded");
+    if (!list) return;
+    const enabled = () => list.dataset.customOrder === "true" && list.dataset.filtered === "false" &&
+        !list.dataset.loading && controller._data.downloadedType === "plugins";
+    const move = (source: HTMLElement, target: HTMLElement, after: boolean) => {
+        if (!enabled() || !target || source === target || source.parentElement !== list || target.parentElement !== list) return;
+        const items = [...controller._data.downloaded];
+        const from = items.findIndex(item => item.name === source.dataset.name);
+        const to = items.findIndex(item => item.name === target.dataset.name);
+        if (from < 0 || to < 0) return;
+        const index = to + Number(after) - Number(from < to);
+        if (index === from) return;
+        items.splice(index, 0, ...items.splice(from, 1));
+        controller._reorderDownloadedCards(items);
+        const storage = window.siyuan.storage[Constants.LOCAL_BAZAAR];
+        storage.pluginOrder = items.map(item => item.name);
+        setStorageVal(Constants.LOCAL_BAZAAR, storage);
+    };
+    list.addEventListener("click", event => {
+        if ((event.target as Element).closest(".config-bazaar__drag")) event.stopPropagation();
+    });
+    list.addEventListener("keydown", event => {
+        const handle = (event.target as Element).closest<HTMLElement>(".config-bazaar__drag");
+        if (!handle || !enabled() || !["ArrowUp", "ArrowDown"].includes(event.key)) return;
+        event.preventDefault();
+        event.stopPropagation();
+        const card = handle.closest<HTMLElement>(".b3-card");
+        const down = event.key === "ArrowDown";
+        move(card, (down ? card.nextElementSibling : card.previousElementSibling) as HTMLElement, down);
+        handle.focus();
+    });
+    let source: HTMLElement;
+    let marked: HTMLElement;
+    const clearMark = () => {
+        marked?.classList.remove("dragover__top", "dragover__bottom");
+        marked = undefined;
+    };
+    list.addEventListener("dragstart", event => {
+        const handle = (event.target as Element).closest(".config-bazaar__drag");
+        if (!handle || !enabled()) return;
+        source = handle.closest<HTMLElement>(".b3-card");
+        event.dataTransfer.effectAllowed = "move";
+        event.dataTransfer.setData("application/siyuan-plugin-order", source.dataset.name);
+    });
+    const drag = (event: DragEvent) => {
+        if (!source || !enabled()) return;
+        clearMark();
+        event.preventDefault();
+        const target = (event.target as Element).closest<HTMLElement>(".b3-card");
+        if (!target || source === target) return;
+        const rect = target.getBoundingClientRect();
+        const after = event.clientY >= rect.top + rect.height / 2;
+        if (event.type === "drop") {
+            move(source, target, after);
+            source = undefined;
+        } else {
+            marked = target;
+            marked.classList.add(after ? "dragover__bottom" : "dragover__top");
+        }
+    };
+    list.addEventListener("dragover", drag);
+    list.addEventListener("drop", drag);
+    list.addEventListener("dragleave", event => {
+        if (!list.contains(event.relatedTarget as Node)) clearMark();
+    });
+    list.addEventListener("dragend", () => {
+        clearMark();
+        source = undefined;
+    });
+};
+
 const bindBazaarSelectEvents = (controller: TBazaarController) => {
     controller.element.querySelectorAll(".b3-select").forEach((selectElement: HTMLSelectElement) => {
         selectElement.addEventListener("change", () => {
@@ -719,6 +791,8 @@ const bindBazaarSelectEvents = (controller: TBazaarController) => {
                 window.siyuan.storage[Constants.LOCAL_BAZAAR][BAZAAR_PACKAGE_CONFIG[bazaarType].downloadedSortKey] =
                     selectElement.value;
                 setStorageVal(Constants.LOCAL_BAZAAR, window.siyuan.storage[Constants.LOCAL_BAZAAR]);
+                controller.element.querySelector("#configBazaarDownloaded").setAttribute("data-custom-order",
+                    String(bazaarType === "plugins" && selectElement.value === "7"));
                 controller._reorderDownloadedCards(controller._sortDownloadedPackages(
                     controller._data.downloadedDefault, selectElement.value));
             } else if (selectElement.id === "bazaarSelect") {
@@ -759,5 +833,6 @@ export const bindBazaarEvents = (
     bindBazaarClickEvent(controller, app, mount);
     bindBazaarSearchEvents(controller, app, mount);
     bindBazaarSelectEvents(controller);
+    bindPluginOrder(controller);
     bindBazaarFilterMenu(controller.element);
 };

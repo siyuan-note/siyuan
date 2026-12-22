@@ -570,7 +570,7 @@ if (process.versions.electron && process.type === "browser") {
         const otherOwners = new Set();
         const shown = new Set();
         const commands = [];
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const sources = {};
         const styles = require("sass").compile(path.join(__dirname, "../src/assets/scss/base.scss"), {
             logger: {warn() {}, debug() {}},
@@ -597,8 +597,7 @@ if (process.versions.electron && process.type === "browser") {
             }).outputText;
         }
         sources.dialog = require("./fixtures/anchoredInputRuntime.cjs").withAnchoredInputRuntime(sources.dialog);
-        const pluginSource = ts.createSourceFile("plugin/index.ts", fs.readFileSync(path.join(__dirname, "../src/plugin/index.ts"), "utf8"),
-            ts.ScriptTarget.ES2021, true);
+        const pluginSource = ts.createSourceFile("plugin/index.ts", fs.readFileSync(path.join(__dirname, "../src/plugin/index.ts"), "utf8"));
         const pluginSetting = pluginSource.statements.find(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => item.name.getText(pluginSource) === "hasPluginSetting"));
         sources.pluginSettings = ts.transpileModule(pluginSetting.getText(pluginSource), {

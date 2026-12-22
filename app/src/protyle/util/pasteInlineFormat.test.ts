@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 // 执行实际粘贴、格式处理和输入方法，检查引用与行内格式在事务快照和重新解析后保持一致。
 const browserCases = async (sources: Record<string, string>, snippets: Record<string, string>) => {
@@ -393,7 +393,7 @@ test("inline formatting, block references and pasted links survive editing and s
     }).outputText;
     const read = (name: string) => readFileSync(path.join(__dirname, "../..", name + ".ts"), "utf8");
     const extract = (file: string, names: string[]) => {
-        const parsed = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const parsed = createSourceFile(file, read(file));
         return compile(names.map(name => {
             const declaration = parsed.statements.filter(isVariableStatement).flatMap(statement =>
                 Array.from(statement.declarationList.declarations)).find(item => item.name.getText(parsed) === name);
@@ -401,10 +401,10 @@ test("inline formatting, block references and pasted links survive editing and s
             return `const ${name} = ${declaration.initializer.getText(parsed)};`;
         }).join("\n"));
     };
-    const parsed = createSourceFile("toolbar", read("protyle/toolbar/index"), ScriptTarget.Latest, true);
+    const parsed = createSourceFile("toolbar", read("protyle/toolbar/index"));
     const toolbar = parsed.statements.find(isClassDeclaration);
     const methods = ["setInlineMark", "setInlineMarkInBlock", "getCurrentType", "getCurrentToolbarType", "mergeNode"].map(name =>
-        toolbar.members.find(member => member.name?.getText(parsed) === name).getText(parsed)).join("\n");
+        toolbar.members.find(member => getNameOfDeclaration(member)?.getText(parsed) === name).getText(parsed)).join("\n");
     const sources = Object.fromEntries(["protyle/wysiwyg/compositionInput", "protyle/wysiwyg/blockSelection", "protyle/util/longTextWrap",
         "protyle/util/inlineElementBoundary", "protyle/util/inlineElementMarker", "protyle/toolbar/inlineRangeBoundary",
         "protyle/toolbar/inlineFormat", "protyle/toolbar/fontFamilyCore", "protyle/toolbar/inlineDirectionStyle",

@@ -4405,6 +4405,47 @@
 			]
 		},
 		{
+			"ID": "20261222091251-1dlw7bs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-1dlw7bs",
+				"updated": "20261222091251"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add field to set"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Primary key icon"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select an emoji or a custom icon. To clear the icon when the rule runs, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Remove"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the picker. By default, only unbound entries change. To also update the original document or block when you add it to a database, turn on the switch under the icon in the Edit fields action. The new icon appears in every database linked to that source. All devices that open the database need automation format 11 for icon assignments and format 12 for this switch."
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-aksjfz7",
 			"Type": "NodeHeading",
 			"Properties": {

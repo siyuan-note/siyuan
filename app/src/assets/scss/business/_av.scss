@@ -3058,12 +3058,20 @@ img.av__cellassetimg {
     white-space: nowrap;
   }
 
-  .av__relation-table-check {
-    background-color: var(--b3-menu-background);
-    left: 0;
-    padding: 8px;
+  .av__relation-table-check,
+  .av__relation-table-primary {
+    // 主题菜单和单元格底色可能半透明，固定列需要不透明的底层遮住滚动内容。
+    --b3-av-cell-background: var(--b3-menu-background);
+    background-color: Canvas;
+    background-image: linear-gradient(var(--b3-av-cell-background), var(--b3-av-cell-background)),
+      linear-gradient(var(--b3-theme-background), var(--b3-theme-background));
     position: sticky;
     z-index: 2;
+  }
+
+  .av__relation-table-check {
+    left: 0;
+    padding: 8px;
 
     svg {
       height: 16px;
@@ -3072,10 +3080,7 @@ img.av__cellassetimg {
   }
 
   .av__relation-table-primary {
-    background-color: var(--b3-menu-background);
     left: 32px;
-    position: sticky;
-    z-index: 2;
 
     .fn__grab {
       cursor: grab;
@@ -3587,6 +3592,39 @@ img.av__cellassetimg {
 
   &-field-name {
     white-space: nowrap;
+  }
+
+  &-bound-icon {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 4px 8px;
+    align-items: center;
+    font-size: max(14px, 87.5%);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    > .ft__smaller {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &-icon-row {
+    grid-column: 1 / 3;
+    overflow-wrap: anywhere;
+  }
+
+  &-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    font-size: 14px;
+    line-height: 1;
+    margin-right: 4px;
+    object-fit: contain;
   }
 
   &-field[data-template-assignment] {

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: string[], luteSource: string, styles: string[]) => {
     const check: typeof assert = require("node:assert/strict");
@@ -62,7 +62,12 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         getNextBlockSibling: (element: Element) => element.nextElementSibling,
         getBlockOperationElements: () => [...selectedBlocks],
         getBlockElementsByRange: () => rangeBlocks,
-        getUndoFocusContext: (): undefined => undefined,
+        getUndoFocusContext: (_editor: Element, range: Range) => {
+            if (range?.startContainer instanceof Element && range.startContainer.classList.contains("callout-title")) {
+                return {undoFocusId: range.startContainer.closest<HTMLElement>("[data-node-id]").dataset.nodeId,
+                    undoFocusStart: "0", undoFocusEnd: String(range.toString().length), undoFocusCalloutTitle: "true"};
+            }
+        },
         restoreFocusContext: () => {},
         isInEmbedBlock: (element: Element) => !!element.closest('[data-type="NodeBlockQueryEmbed"]'),
         setFold: () => ({}),
@@ -83,13 +88,18 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
             destroyed = false;
             return dialog;
         },
-        focusByRange: () => {},
+        focusByRange: (range: Range) => {
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+        },
     };
+    const emptyBlock = {} as typeof import("./emptyTextBlock");
+    new Function("exports", "require", sources[10])(emptyBlock, () => dependencies);
     const presets = {} as typeof import("./calloutType");
     new Function("exports", sources[1])(presets);
-    const conversions = new Function(...Object.keys(dependencies), "CALLOUT_PRESETS", sources[0] +
+    const conversions = new Function(...Object.keys(dependencies), "isEmptyParagraph", "CALLOUT_PRESETS", sources[0] +
         "\nreturn {turnsOneInto, turnsIntoOneTransaction, turnsIntoGroupsTransaction, insertEmptyCallout};")(
-        ...Object.values(dependencies), presets.CALLOUT_PRESETS);
+        ...Object.values(dependencies), emptyBlock.isEmptyParagraph, presets.CALLOUT_PRESETS);
     const callouts = {} as typeof import("./callout");
     new Function("exports", "require", sources[2])(callouts, () => ({...dependencies, ...conversions, ...presets}));
     const shortcuts = {} as typeof import("./calloutShortcut");
@@ -149,6 +159,46 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         restored.querySelector("wbr")?.remove();
         check.equal(restored.outerHTML, originalHTML);
         check.equal(update(doOperations[0]).outerHTML, converted.outerHTML.replace(' data-editing="true"', ""));
+    }
+
+    // 空白引述块转换后选中预设标题，重做时恢复选区，原段落及其引用不变。
+    for (const type of [...presets.CALLOUT_PRESETS.map(item => item.id), "calloutCustom"]) {
+        const preset = presets.CALLOUT_PRESETS.find(item => item.id === type);
+        const title = preset?.title || "";
+        const quote = setup("> \u200b\n");
+        quote.removeAttribute("fold");
+        const paragraph = quote.querySelector<HTMLElement>('[data-type="NodeParagraph"]');
+        paragraph.setAttribute("custom-note", "keep");
+        const originalIDs = ids(quote);
+        const original = quote.outerHTML;
+        menus().find(item => item.id === type).click(null, null);
+        if (type === "calloutCustom") {
+            inputOptions.onConfirm("CUSTOM", dialog);
+            await pending;
+        }
+        check.equal(transactions.length, 1);
+        const {doOperations, undoOperations} = transactions[0];
+        check.equal(doOperations.length, 1);
+        check.equal(undoOperations.length, 1);
+        check.equal(String(doOperations[0].data).includes("<wbr>"), !preset);
+        const converted = root.firstElementChild as HTMLElement;
+        check.equal(converted.dataset.subtype, preset?.type || "CUSTOM");
+        check.equal(converted.querySelector(".callout-title").textContent, title);
+        if (preset) {
+            check.equal(window.getSelection().toString(), title);
+            check.equal(window.getSelection().anchorNode, converted.querySelector(".callout-title"));
+            check.deepEqual(doOperations[0].context, {undoFocusId: originalIDs[0], undoFocusStart: "0",
+                undoFocusEnd: String(title.length), undoFocusCalloutTitle: "true"});
+        }
+        check.equal(converted.getAttribute("custom-test"), "kept");
+        check.deepEqual(ids(converted), originalIDs);
+        check.equal(converted.querySelector(".callout-content > div").getAttribute("custom-note"), "keep");
+        const restored = update(undoOperations[0]);
+        check.equal(restored.outerHTML, original);
+        const redone = update(doOperations[0]);
+        check.deepEqual(ids(redone), originalIDs);
+        check.equal(redone.querySelector(".callout-title").textContent, title);
+        check.equal(redone.querySelector(".callout-content > div").getAttribute("custom-note"), "keep");
     }
 
     // 自定义输入确认前不修改原块，空值和取消也不产生事务。
@@ -280,6 +330,10 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
             check.equal(transactions[0].doOperations[0].action, "insert");
             check.equal(transactions[0].doOperations[0].parentID, block.dataset.nodeId);
             check.equal(child.nextElementSibling.getAttribute("data-subtype"), preset.type);
+            check.equal(child.nextElementSibling.querySelector(".callout-content").childElementCount, 0);
+            check.equal(child.nextElementSibling.querySelector(".callout-title").textContent, preset.title);
+            check.equal(window.getSelection().toString(), preset.title);
+            check.equal(transactions[0].doOperations[0].context.undoFocusId, child.nextElementSibling.getAttribute("data-node-id"));
         }
     }
     const existing = setup("> [!NOTE] Custom title\n> content\n");
@@ -308,8 +362,10 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     rangeBlocks = [];
 
     const editorRange = document.createRange();
+    let focused: Element;
     const enterDependencies = {
         ...dependencies,
+        focusBlock: (block: Element) => { focused = block; },
         getEditorRange: () => editorRange,
         getUndoFocusContext: () => ({
             undoFocusId: (editorRange.startContainer as HTMLElement).parentElement.dataset.nodeId,
@@ -333,7 +389,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
         isMobile: () => false,
     };
     const enterHelpers = new Function(...Object.keys(enterDependencies), sources[5] +
-        "\nreturn {genEmptyElement, insertEmptyBlock, getTopEmptyElement};")(...Object.values(enterDependencies));
+        "\nreturn {genEmptyElement, insertEmptyBlock, getTopEmptyElement, deleteBlock};")(...Object.values(enterDependencies));
     const editor = {} as typeof import("./enter");
     new Function("exports", "require", sources[6])(editor, () => ({...enterDependencies, ...enterHelpers}));
 
@@ -404,8 +460,21 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     check.equal(arrow.getAttribute("aria-label"), "Expand");
     check.equal(outer.hasAttribute("fold"), false);
     const style = document.head.appendChild(document.createElement("style"));
+    const nested = document.body.appendChild(document.createElement("div"));
+    nested.className = "protyle-wysiwyg";
+    nested.innerHTML = lute.Md2BlockDOM("> [!IMPORTANT] Outer\n> > [!NOTE] Inner\n> > > [!WARNING] Nested\n");
+    nested.style.setProperty("--b3-callout-important", "purple");
+    nested.style.setProperty("--b3-callout-note", "blue");
+    nested.style.setProperty("--b3-callout-warning", "orange");
+    const blocks = nested.querySelectorAll(".callout");
+    check.equal(blocks.length, 3);
     for (const css of styles) {
         style.textContent = css + "\nbutton[data-callout-action] { transition: none; }";
+        for (const block of blocks) {
+            const title = block.querySelector(":scope > .callout-info > .callout-title");
+            check.equal(getComputedStyle(title).color, getComputedStyle(block, "::before").backgroundColor,
+                `${title.textContent} title matches its own callout border`);
+        }
         check.equal(getComputedStyle(arrow).opacity, "1", "collapsed callouts always show the arrow");
         const outerArrow = outer.querySelector<HTMLButtonElement>('[data-callout-action="fold"]');
         const outerTitle = outer.querySelector(".callout-title");
@@ -435,6 +504,7 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
             check.equal(arrow.getBoundingClientRect().right, bounds.right);
         }
     }
+    nested.remove();
     check.equal(transactions[0].doOperations[0].id, child.dataset.nodeId);
     check.equal(transactions[0].undoOperations[0].data, JSON.stringify({fold: ""}));
     child.removeAttribute("fold");
@@ -458,6 +528,37 @@ const browserCases = async (sources: string[], luteSource: string, styles: strin
     check.equal(root.querySelectorAll("button[data-callout-action]").length, 2);
     root.querySelector<HTMLButtonElement>('.callout .callout [data-callout-action="fold"]').click();
     check.equal(transactions.length, 2, "restored buttons handle a click once");
+    const compact = setup("> [!tip] Title only");
+    compact.removeAttribute("fold");
+    const body = compact.querySelector(".callout-content");
+    const title = compact.querySelector(".callout-title");
+    editorRange.selectNodeContents(title);
+    editorRange.collapse(false);
+    await Promise.resolve();
+    check.equal(body.childElementCount, 0);
+    check.equal(compact.querySelector("button"), null);
+    check.equal(lute.BlockDOM2StdMd(compact.outerHTML).trim().split("\n").length, 1);
+    const titleActions = {} as typeof import("./callout");
+    new Function("exports", "require", sources[2])(titleActions, () => ({...enterDependencies, ...enterHelpers}));
+    titleActions.enterCalloutBody(protyle, compact);
+    await Promise.resolve();
+    check.equal(body.childElementCount, 1);
+    check.equal(editorRange.startContainer, body.firstElementChild.firstElementChild);
+    check.equal(transactions[0].doOperations[0].parentID, compact.dataset.nodeId);
+    check.equal(transactions[0].undoOperations[0].action, "delete");
+    check.ok(compact.querySelector('[data-callout-action="fold"]'));
+    titleActions.enterCalloutBody(protyle, compact);
+    check.equal(body.childElementCount, 1);
+    // 另一窗口回放删除最后一个正文块的事务时也应保留标题。
+    enterHelpers.deleteBlock([body.firstElementChild], body.firstElementChild.getAttribute("data-node-id"), protyle, false);
+    await Promise.resolve();
+    check.ok(root.contains(compact));
+    check.equal(body.childElementCount, 0);
+    check.equal(compact.querySelector("button"), null);
+    titleActions.enterCalloutBody(protyle, compact);
+    focused = undefined;
+    enterHelpers.deleteBlock([body.firstElementChild], body.firstElementChild.getAttribute("data-node-id"), protyle, true);
+    check.equal(focused, compact);
     dispose();
     return "Callout editor cases passed";
 };
@@ -466,29 +567,29 @@ test("callout conversion, paragraph exit, folding and focus preserve content and
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const source = createSourceFile("transaction.ts", readFileSync(path.join(__dirname, "transaction.ts"), "utf8"),
-        ScriptTarget.ES2021, true);
+    const source = createSourceFile("transaction.ts", readFileSync(path.join(__dirname, "transaction.ts"), "utf8"));
     const conversionSource = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => ["turnsOneInto", "updateTransaction", "turnsIntoOneTransaction",
-            "turnsIntoGroupsTransaction", "insertEmptyQuoteBlock", "insertEmptyCallout"].includes(item.name.getText(source))))
+            "turnsIntoGroupsTransaction", "insertEmptyQuoteBlock", "insertEmptyCallout", "selectNewCalloutTitle"].includes(item.name.getText(source))))
         .map(statement => statement.getText(source).replace(/^export /, "")).join("\n");
-    const gutter = createSourceFile("index.ts", readFileSync(path.join(__dirname, "../gutter/index.ts"), "utf8"),
-        ScriptTarget.ES2021, true);
+    const gutter = createSourceFile("index.ts", readFileSync(path.join(__dirname, "../gutter/index.ts"), "utf8"));
     const menuSource = gutter.statements.filter(isClassDeclaration).find(item => item.name?.text === "Gutter")
-        .members.find(item => item.name?.getText(gutter) === "calloutTypeMenus").getText(gutter);
+        .members.find(item => getNameOfDeclaration(item)?.getText(gutter) === "calloutTypeMenus").getText(gutter);
     const readDeclarations = (file: string, names: string[]) => {
-        const parsed = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"), ScriptTarget.ES2021, true);
+        const parsed = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
         return parsed.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => names.includes(item.name.getText(parsed))))
             .map(statement => statement.getText(parsed).replace(/^export /, "")).join("\n");
     };
     const enterHelpersSource = readDeclarations("../../block/util.ts", ["genEmptyElement", "insertEmptyBlock"]) + "\n" +
-        readDeclarations("getBlock.ts", ["getTopEmptyElement"]);
+        readDeclarations("getBlock.ts", ["getTopEmptyElement", "getTopAloneElement"]) + "\n" +
+        readDeclarations("transaction.ts", ["deleteBlock", "refreshSbs"]);
     const sources = [conversionSource, readFileSync(path.join(__dirname, "calloutType.ts"), "utf8"),
         readFileSync(path.join(__dirname, "callout.ts"), "utf8"), `class CalloutMenu { ${menuSource} }`,
         readFileSync(path.join(__dirname, "calloutShortcut.ts"), "utf8"), enterHelpersSource,
         readFileSync(path.join(__dirname, "enter.ts"), "utf8"), readFileSync(path.join(__dirname, "calloutActions.ts"), "utf8"),
-        readFileSync(path.join(__dirname, "../util/blockFold.ts"), "utf8"), readFileSync(path.join(__dirname, "../util/focusFold.ts"), "utf8")]
+        readFileSync(path.join(__dirname, "../util/blockFold.ts"), "utf8"), readFileSync(path.join(__dirname, "../util/focusFold.ts"), "utf8"),
+        readFileSync(path.join(__dirname, "emptyTextBlock.ts"), "utf8")]
         .map(text => transpileModule(text, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText);
     const luteSource = readFileSync("stage/protyle/js/lute/lute.min.js", "utf8");
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-callout-test-"));

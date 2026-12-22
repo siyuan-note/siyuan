@@ -2,10 +2,10 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 for (const path of ["src/search/util.ts", "src/mobile/menu/search.ts"]) {
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
         Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === "replace");
     const compiled = transpileModule(`const ${declaration.getText(source)}; globalThis.replace = replace;`, {

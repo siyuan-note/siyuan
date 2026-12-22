@@ -4,9 +4,9 @@ const path = require("node:path");
 const os = require("node:os");
 
 const source = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const file = path.join(__dirname, "../src/menus/layouts.ts");
-    const ast = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+    const ast = ts.createSourceFile(file, readFileSync(file, "utf8"));
     const statement = ast.statements.find(item => ts.isVariableStatement(item) &&
         item.declarationList.declarations.some(declaration => declaration.name.getText(ast) === "getLayoutSubMenu"));
     return ts.transpileModule(statement.getText(ast).replace("export const", "const"), {

@@ -40,6 +40,36 @@ func TestToolSchemaPreservesUnknownKeywords(t *testing.T) {
 	}
 }
 
+func TestMCPInputSchemaPreservesReferencesAndConstraints(t *testing.T) {
+	schema := map[string]any{
+		"type": "object",
+		"$defs": map[string]any{
+			"format": map[string]any{"type": "string", "enum": []any{"full", ""}},
+		},
+		"properties": map[string]any{
+			"format": map[string]any{"$ref": "#/$defs/format"},
+			"label":  map[string]any{"type": "string"},
+		},
+		"oneOf": []any{
+			map[string]any{"required": []any{"format"}},
+			map[string]any{"required": []any{"label"}},
+		},
+	}
+	tool := &Tool{Source: "native", InputSchema: ToolSchema{Raw: schema}}
+	got := tool.MCPInputSchema()
+	want := map[string]any{
+		"type": "object",
+		"$defs": map[string]any{
+			"format": map[string]any{"type": "string", "description": `Allowed values: ["full",""]`},
+		},
+		"properties": schema["properties"],
+		"oneOf":      schema["oneOf"],
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("unexpected MCP input schema: %#v", got)
+	}
+}
+
 func TestCallToolResultPreservesExplicitNullStructuredContent(t *testing.T) {
 	result := CallToolResult{
 		Content:              []ContentItem{{Type: "text", Text: "null"}},

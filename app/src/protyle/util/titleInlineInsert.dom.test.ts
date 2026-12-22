@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
     .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -125,15 +125,15 @@ test("real Lute titles keep uploaded images, emoji and rich text inside their ed
     timeout: 45000,
 }, async () => {
     const file = "src/protyle/util/insertHTML.ts";
-    const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+    const ast = createSourceFile(file, readFileSync(file, "utf8"));
     const insert = ast.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(ast) === "insertHTML"));
     assert.ok(insert);
-    const uploadAst = createSourceFile("upload.ts", readFileSync("src/protyle/upload/index.ts", "utf8"), ScriptTarget.Latest, true);
+    const uploadAst = createSourceFile("upload.ts", readFileSync("src/protyle/upload/index.ts", "utf8"));
     const upload = uploadAst.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(uploadAst) === "genUploadedLabel"));
     assert.ok(upload);
-    const assetAst = createSourceFile("renderAssets.ts", readFileSync("src/asset/renderAssets.ts", "utf8"), ScriptTarget.Latest, true);
+    const assetAst = createSourceFile("renderAssets.ts", readFileSync("src/asset/renderAssets.ts", "utf8"));
     const asset = assetAst.statements.filter(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => ["getUploadImgMaxWidth", "genAssetHTML"].includes(declaration.name.getText(assetAst))));
     assert.equal(asset.length, 2);

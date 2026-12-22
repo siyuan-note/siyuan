@@ -3,7 +3,7 @@ import * as capabilities from "./capabilities";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../../testSupport/typescript.mjs";
 import {getAVHostIdentity, getAVRelationHost} from "./host";
 
 const compiled = transpileModule(readFileSync("src/dialog/anchoredInputPosition.ts", "utf8"), {

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ModuleKind, ScriptTarget} from "typescript";
+import {transpileModule, ModuleKind, ScriptTarget} from "../testSupport/typescript.mjs";
 const source = readFileSync("src/card/flashcardV2SourceHistory.ts", "utf8");
 const code = transpileModule(source.slice(source.indexOf("export const openFlashcardV2SourceHistory ="))
     .replace("export const", "const") + '\nopenFlashcardV2SourceHistory("source", changed);', {

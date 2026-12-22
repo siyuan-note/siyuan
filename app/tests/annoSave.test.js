@@ -2,9 +2,9 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
-const source = ts.createSourceFile("anno.ts", readFileSync("src/asset/anno.ts", "utf8"), ts.ScriptTarget.ES2021, true);
+const source = ts.createSourceFile("anno.ts", readFileSync("src/asset/anno.ts", "utf8"));
 const names = new Set(["annotationSaveQueues", "getAnnotationSaveQueue", "saveConfig", "getConfig", "setConfig"]);
 const code = source.statements.filter(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => names.has(item.name.getText(source))))

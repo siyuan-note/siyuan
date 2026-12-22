@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const compile = source => ts.transpileModule(source, {
     compilerOptions: {target: ts.ScriptTarget.ES2021, module: ts.ModuleKind.CommonJS},
@@ -283,15 +283,14 @@ const runElectron = async () => {
         const source = readFileSync(path.join(__dirname, "../src/protyle/export/index.ts"), "utf8");
         const desktopSource = compile(readFileSync(path.join(__dirname, "../src/protyle/export/scriptLiteral.ts"), "utf8").replace("export const", "const") + "\n" + source.slice(source.indexOf("const renderPDF ="), source.indexOf("const getExportPath =")));
         const mobileSource = compile(source.slice(source.indexOf("export const onExport =")).replace("export const", "const"));
-        const menu = ts.createSourceFile("menu.ts", readFileSync(path.join(__dirname, "../src/menus/commonMenuItem.ts"), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const menu = ts.createSourceFile("menu.ts", readFileSync(path.join(__dirname, "../src/menus/commonMenuItem.ts"), "utf8"));
         let mobileMenuSource;
         const visit = node => {
             if (ts.isPropertyAssignment(node) && node.name.getText(menu) === "click" &&
                 node.initializer.getText(menu).includes("openHeadingPageBreakDialog")) {
                 mobileMenuSource = compile("const printPDF = " + node.initializer.getText(menu) + ";");
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(menu);
         assert.ok(mobileMenuSource);

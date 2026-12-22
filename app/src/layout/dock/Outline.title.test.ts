@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {escapeHtml} from "../../util/escape";
 
-const source = ts.createSourceFile("Outline.ts", readFileSync("src/layout/dock/Outline.ts", "utf8"), ts.ScriptTarget.Latest, true);
+const source = ts.createSourceFile("Outline.ts", readFileSync("src/layout/dock/Outline.ts", "utf8"));
 const method = source.statements.find(ts.isClassDeclaration).members.find(member =>
-    member.name?.getText(source) === "updateDocTitle") as ts.MethodDeclaration;
+    ts.getNameOfDeclaration(member)?.getText(source) === "updateDocTitle") as ts.MethodDeclaration;
 const renderer = {} as {render: (this: unknown, ial?: Record<string, string>, count?: number) => void};
 runInNewContext(ts.transpileModule(`exports.render = function(ial, count) ${method.body.getText(source)};`, {
     compilerOptions: {target: ts.ScriptTarget.ES2021},

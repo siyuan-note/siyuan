@@ -1,7 +1,7 @@
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
 import {
-    detectRemoteKernel, getJSEmbedRestriction, hasRemoteArgument, isExternalURLAllowed, resolveHostCapabilities, resolveRemoteKernel,
+    canOpenRemoteAppLink, detectRemoteKernel, getJSEmbedRestriction, hasRemoteArgument, isExternalURLAllowed, resolveHostCapabilities, resolveRemoteKernel,
     type TKernelConnection,
 } from "./hostCapabilities";
 
@@ -51,6 +51,36 @@ describe("trusted remote extension capabilities", () => {
             resolveHostCapabilities(true, undefined, connection.kernelOrigin)]) {
             assert.equal(getJSEmbedRestriction(false, restricted), "remoteJSEmbedsDisabled");
             assert.equal(getJSEmbedRestriction(true, restricted), "safeModeJSTip");
+        }
+    });
+
+    it("only opens supported app links on user activation for the opted-in origin", () => {
+        const trusted = {...connection, trustRemoteExtensions: false, trustRemoteAppLinks: true};
+        const capabilities = resolveHostCapabilities(true, trusted, trusted.kernelOrigin);
+        assert.equal(capabilities.plugins, false);
+        assert.equal(capabilities.jsEmbeds, false);
+        const click = {type: "click", isTrusted: true} as MouseEvent;
+        const shortcut = {type: "keydown", isTrusted: true, repeat: false} as KeyboardEvent;
+        const link = "zotero://open-pdf/library/items/ABCD2345?page=7";
+        for (const url of [link, "Zotero://select/library/items/ABCD2345", "vscode://file/C:/notes/a.ts:12:3",
+            "vscode-insiders://file/tmp/example.ts", "obsidian://open?vault=Notes"]) {
+            assert.equal(canOpenRemoteAppLink(url, click, capabilities), true);
+            assert.equal(canOpenRemoteAppLink(url, shortcut, capabilities), true);
+            assert.equal(isExternalURLAllowed(url, true), false);
+        }
+        for (const event of [undefined, {...click, isTrusted: false}, {...click, type: "mouseover"},
+            {...shortcut, isTrusted: false}, {...shortcut, repeat: true}]) {
+            assert.equal(canOpenRemoteAppLink(link, event, capabilities), false);
+        }
+        for (const restricted of [resolveHostCapabilities(true, undefined, trusted.kernelOrigin),
+            resolveHostCapabilities(true, {...connection, trustRemoteJSEmbeds: true}, trusted.kernelOrigin),
+            resolveHostCapabilities(true, trusted, trusted.kernelOrigin + ":8443"),
+            resolveHostCapabilities(false, undefined, trusted.kernelOrigin)]) {
+            assert.equal(canOpenRemoteAppLink(link, click, restricted), false);
+        }
+        for (const url of ["file:///tmp/a", "javascript:alert(1)", "data:text/plain,hi", "siyuan://blocks/id",
+            "unknown://open", "https://example.com", "vscode:", "vscode://", "zotero://select/\nitem"]) {
+            assert.equal(canOpenRemoteAppLink(url, click, capabilities), false, url);
         }
     });
 

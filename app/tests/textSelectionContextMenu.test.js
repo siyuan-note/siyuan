@@ -2,11 +2,11 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const sources = () => {
     const editor = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/wysiwyg/index.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/wysiwyg/index.ts"), "utf8"));
     const bindings = [];
     const visit = node => {
         if (ts.isCallExpression(node) && node.expression.getText(editor) === "this.element.addEventListener" &&
@@ -14,7 +14,7 @@ const sources = () => {
             node.getText(editor).includes("beforeContextmenuRange")) {
             bindings.push(node.getText(editor));
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(editor);
     assert.equal(bindings.length, 2);
@@ -22,7 +22,7 @@ const sources = () => {
     const setup = editorSource.slice(editorSource.indexOf("        let beforeContextmenuRange: Range;"),
         editorSource.indexOf(bindings[0]));
     const selection = ts.createSourceFile("selection.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/util/selection.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/util/selection.ts"), "utf8"));
     const range = selection.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(selection) === "getEditorRange"));
     assert.ok(range);
@@ -48,7 +48,7 @@ const sources = () => {
     const touchSelection = readFileSync(path.join(__dirname, "../src/protyle/wysiwyg/touchBlockSelection.ts"), "utf8")
         .replace(/^import .*;\r?\n/gm, "").replaceAll("export const ", "const ");
     const nativeMenu = ts.createSourceFile("nativeTextMenu.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/wysiwyg/nativeTextMenu.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/wysiwyg/nativeTextMenu.ts"), "utf8"));
     const nativeMenuGuards = nativeMenu.statements.filter(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(item =>
             ["usesNativeTextMenu", "shouldUseNativeTextMenu"].includes(item.name.getText(nativeMenu))));

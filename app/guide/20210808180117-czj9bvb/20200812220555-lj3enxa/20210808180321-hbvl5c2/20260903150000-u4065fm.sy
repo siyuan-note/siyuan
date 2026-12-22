@@ -325,6 +325,38 @@
 			]
 		},
 		{
+			"ID": "20261218203453-603yujr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261218203453-603yujr",
+				"updated": "20261218203453"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "仅在信任远程文档内容时，在连接窗口或历史记录中勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "允许打开外部应用链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，或在命令行中添加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-app-links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。此项默认关闭，独立于插件和脚本授权，按服务器地址和端口保存。更改后请重新连接。点击链接或使用打开快捷键时，思源会将链接交给本机安装的 Zotero、VS Code、VS Code Insiders 或 Obsidian 处理。"
+				}
+			]
+		},
+		{
 			"ID": "20260929104942-ctap3kj",
 			"Type": "NodeHeading",
 			"Properties": {

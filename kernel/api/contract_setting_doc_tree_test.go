@@ -11,6 +11,7 @@ import (
 	"testing"
 
 	"github.com/gin-gonic/gin"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -99,6 +100,61 @@ func TestAPIContractSettingShowLockedNotebooks(t *testing.T) {
 			if data.Conf == nil || data.Conf.FileTree == nil || data.Conf.FileTree.ShowLockedNotebooks == nil ||
 				*data.Conf.FileTree.ShowLockedNotebooks != step.want {
 				t.Fatalf("%s %s: want showLockedNotebooks %t, got %+v", route, body, step.want, data.Conf.FileTree)
+			}
+		}
+	}
+}
+
+func TestAPIContractSettingFixedPinnedDocs(t *testing.T) {
+	gin.SetMode(gin.TestMode)
+	previousConf, previousReadOnly, previousConfDir := model.Conf, util.ReadOnly, util.ConfDir
+	util.ReadOnly, util.ConfDir = true, t.TempDir()
+	t.Cleanup(func() { model.Conf, util.ReadOnly, util.ConfDir = previousConf, previousReadOnly, previousConfDir })
+	engine := gin.New()
+	engine.POST("/api/setting/setFiletree", setFiletree)
+	engine.POST("/api/setting/patch", patchSetting)
+	for _, path := range []string{"/api/setting/setFiletree", "/api/setting/patch"} {
+		for _, entry := range []struct {
+			body            string
+			desktop, mobile bool
+			ok              bool
+		}{
+			{`{"maxOpenTabCount":8}`, false, true, true},
+			{`{"fixedPinnedDocs":true}`, true, true, true},
+			{`{"mobileFixedPinnedDocs":false}`, false, false, true},
+			{`{"fixedPinnedDocs":null,"mobileFixedPinnedDocs":false}`, true, false, true},
+			{`{"mobileFixedPinnedDocs":null}`, false, true, true},
+			{`{"fixedPinnedDocs":"true"}`, false, true, false},
+			{`{"mobileFixedPinnedDocs":1}`, false, true, false},
+		} {
+			model.Conf = model.NewAppConf()
+			fileTree := conf.NewFileTree()
+			fileTree.FixedPinnedDocs = new(false)
+			model.Conf.FileTree.Store(fileTree)
+			body := entry.body
+			if path == "/api/setting/patch" {
+				body = `{"fileTree":` + body + `}`
+			}
+			recorder := httptest.NewRecorder()
+			request := httptest.NewRequest("POST", path, strings.NewReader(body))
+			request.Header.Set("Content-Type", "application/json")
+			engine.ServeHTTP(recorder, request)
+			requireAPIContract(t, "POST", path, recorder)
+			var response struct {
+				Code int                          `json:"code"`
+				Data *apicontract.SettingFileTree `json:"data"`
+			}
+			if err := json.Unmarshal(recorder.Body.Bytes(), &response); err != nil {
+				t.Fatal(err)
+			}
+			current := model.Conf.FileTree.Load()
+			if (response.Code == 0) != entry.ok || *current.FixedPinnedDocs != entry.desktop || *current.MobileFixedPinnedDocs != entry.mobile {
+				t.Fatalf("%s %s: unexpected result %s", path, body, recorder.Body.String())
+			}
+			if entry.ok && path == "/api/setting/setFiletree" &&
+				(response.Data == nil || response.Data.FixedPinnedDocs == nil || response.Data.MobileFixedPinnedDocs == nil ||
+					*response.Data.FixedPinnedDocs != entry.desktop || *response.Data.MobileFixedPinnedDocs != entry.mobile) {
+				t.Fatalf("response lost pinned document preferences: %s", recorder.Body.String())
 			}
 		}
 	}

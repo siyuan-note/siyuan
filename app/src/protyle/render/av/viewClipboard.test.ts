@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {afterEach, test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {copyBlockSelection} from "../../util/blockClipboard";
 
 const source = transpileModule(readFileSync("src/protyle/render/av/view.ts", "utf8"), {

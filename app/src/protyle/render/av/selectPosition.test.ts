@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ModuleKind, ScriptTarget} from "typescript";
+import {transpileModule, ModuleKind, ScriptTarget} from "../../../testSupport/typescript.mjs";
 
 test("select menus retain their anchor after a field is replaced and still avoid viewport overflow", () => {
     const viewport = {innerWidth: 1200, innerHeight: 800, visualViewport: {offsetTop: 0, height: 800}};

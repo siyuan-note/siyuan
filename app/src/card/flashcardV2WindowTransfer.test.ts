@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {receiveFlashcardReviewInWindow, sendFlashcardReviewToWindow} from "./flashcardV2WindowTransfer";
 import type {IFlashcardV2SessionTransfer} from "./flashcardV2Session";
 

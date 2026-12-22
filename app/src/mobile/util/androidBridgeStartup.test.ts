@@ -2,11 +2,11 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isCallExpression, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const source = createSourceFile("mobile.ts", readFileSync("src/mobile/index.ts", "utf8"), ScriptTarget.ES2022, true);
+const source = createSourceFile("mobile.ts", readFileSync("src/mobile/index.ts", "utf8"));
 let callback: string;
-const visit = (node: import("typescript").Node) => {
+const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isCallExpression(node) && node.expression.getText(source) === "fetchPost" &&
         node.arguments[0]?.getText(source) === '"/api/system/getConf"') {
         callback = node.arguments[2].getText(source);

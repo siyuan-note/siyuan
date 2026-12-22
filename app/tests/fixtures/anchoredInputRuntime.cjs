@@ -1,6 +1,6 @@
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../../src/testSupport/typescript.mts");
 
 const compileAnchoredInputRuntime = (entry = "./anchoredInput") => {
     const sources = Object.fromEntries([

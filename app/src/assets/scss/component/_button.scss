@@ -210,6 +210,23 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
     @include feedback(#f3f4f6, #f3f4f6, var(--b3-button-shadow), var(--b3-button-active-shadow));
   }
 
+  &--snackbar,
+  :where(.b3-snackbar__content) &--white {
+    color: inherit;
+    font-size: inherit;
+    background-color: transparent;
+    @include feedback(color-mix(in srgb, currentColor 18%, transparent), color-mix(in srgb, currentColor 24%, transparent));
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
+  }
+
+  &--snackbar-emphasis,
+  :where(.b3-snackbar__content) &--white {
+    background-color: color-mix(in srgb, currentColor 12%, transparent);
+  }
+
   &--error {
     color: var(--b3-card-error-color);
     background-color: var(--b3-card-error-background);

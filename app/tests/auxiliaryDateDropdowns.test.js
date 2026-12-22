@@ -2,17 +2,17 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const sources = Object.fromEntries(Object.entries({
     "history/repoPanel": readFileSync(path.join(__dirname, "../src/history/repoPanel.ts"), "utf8"),
     "emoji/index": readFileSync(path.join(__dirname, "../src/emoji/index.ts"), "utf8"),
 }).map(([name, text]) => {
-    return [name, {text, node: ts.createSourceFile(name + ".ts", text, ts.ScriptTarget.Latest, true)}];
+    return [name, {text, node: ts.createSourceFile(name + ".ts", text)}];
 }));
 const find = (node, predicate) => {
     if (predicate(node)) { return node; }
-    return ts.forEachChild(node, child => find(child, predicate));
+    return node.forEachChild(child => find(child, predicate));
 };
 const evaluate = (node, source, dependencies) => {
     const compiled = ts.transpileModule(`const callback = ${node.getText(source.node)};`, {

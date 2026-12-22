@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {getAVRichTextSafeURL} from "../render/av/richTextValue";
 import {normalizePictureImages} from "./pictureImages";
 import {htmlMathPaste, markdownMathPaste} from "./mathPaste";

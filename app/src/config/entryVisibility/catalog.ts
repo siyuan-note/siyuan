@@ -1027,6 +1027,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("copy", lang("copy")),
             node("copyRichText", lang("copyRichText")),
             node("copyPlainText", lang("copyPlainText")),
+            node("agentQuote", lang("agentQuote")),
             node("cut", lang("cut")),
             node("delete", lang("delete")),
             separator("separator_paste"),

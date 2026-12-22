@@ -4,10 +4,9 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const compile = (file, names) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
         const statements = source.statements.filter(statement => names ? ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))) :
             !ts.isImportDeclaration(statement));
@@ -15,14 +14,14 @@ const sources = () => {
             .replace(/^export /gm, ""), {compilerOptions: {target: ts.ScriptTarget.ES2021}}).outputText;
     };
     const keydownSource = ts.createSourceFile("keydown.ts", readFileSync(path.join(__dirname,
-        "../src/protyle/wysiwyg/keydown.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/protyle/wysiwyg/keydown.ts"), "utf8"));
     let titleKeydown;
     const visit = node => {
         if (ts.isIfStatement(node) && node.expression.getText(keydownSource) ===
             "calloutTitleElement && !event.isComposing && !blockSelectionModeElement") {
             titleKeydown = node.getText(keydownSource);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(keydownSource);
     assert.ok(titleKeydown);

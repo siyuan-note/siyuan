@@ -1,11 +1,11 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
-import type {Node} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
+import type {Node} from "../testSupport/typescript.mjs";
 
 const source = readFileSync("src/history/history.ts", "utf8");
-const parsed = createSourceFile("history.ts", source, ScriptTarget.Latest, true);
+const parsed = createSourceFile("history.ts", source);
 const extract = (name: string) => {
     let result: string;
     const visit = (node: Node) => {

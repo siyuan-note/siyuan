@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isIfStatement, isVariableStatement, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, isVariableStatement, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = (source: string, luteSource: string, selectionSource: string) => {
     const check = require("node:assert/strict");
@@ -141,7 +141,7 @@ const browserCases = (source: string, luteSource: string, selectionSource: strin
 
 test("tab title reference normalization and native removal preserve editing host, caret, size and body", {timeout: 45000}, async () => {
     const file = "src/protyle/wysiwyg/input.ts";
-    const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.ES2021, true);
+    const ast = createSourceFile(file, readFileSync(file, "utf8"));
     let handler: string;
     const visit = (node: Node) => {
         if (isIfStatement(node) && node.expression.getText(ast) === 'editElement.classList.contains("callout-title")') {
@@ -157,7 +157,7 @@ test("tab title reference normalization and native removal preserve editing host
         ["src/protyle/util/selectionOffsets.ts", "focusByRange"],
         ["src/protyle/wysiwyg/getBlock.ts", "hasPreviousSibling"],
     ].map(([file, name]) => {
-        const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.ES2021, true);
+        const ast = createSourceFile(file, readFileSync(file, "utf8"));
         const declaration = ast.statements.filter(isVariableStatement)
             .flatMap(statement => Array.from(statement.declarationList.declarations))
             .find(item => item.name.getText(ast) === name);

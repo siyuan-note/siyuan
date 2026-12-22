@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 
 test("plugin settings await confirmation, retain failed drafts and guard repeated saves", async () => {
     const buttons = [0, 1].map(() => ({click: () => {},

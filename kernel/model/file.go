@@ -943,6 +943,7 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 		return ast.WalkContinue
 	})
 
+	folds := pageFolds{}
 	var nodes []*ast.Node
 	if isBacklink {
 		// 引用计数浮窗请求，需要按照反链逻辑组装 https://github.com/siyuan-note/siyuan/issues/6853
@@ -950,10 +951,10 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 	} else {
 		// 如果同时存在 startID 和 endID，并且是动态加载的情况，则只加载 startID 和 endID 之间的块 [startID, endID]
 		if "" != startID && "" != endID && scroll {
-			nodes, eof = loadNodesByStartEnd(tree, startID, endID)
+			nodes, eof = folds.loadNodesByStartEnd(tree, startID, endID)
 			if 1 > len(nodes) {
 				// 按 mode 加载兜底
-				nodes, eof = loadNodesByMode(node, inputIndex, mode, size, isDoc, isHeading)
+				nodes, eof = folds.loadNodesByMode(node, inputIndex, mode, size, isDoc, isHeading)
 			} else {
 				// 文档块没有指定 index 时需要计算 index，否则初次打开文档时 node-index 会为 0，导致首次 Ctrl+Home 无法回到顶部
 				ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
@@ -969,7 +970,7 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 				})
 			}
 		} else {
-			nodes, eof = loadNodesByMode(node, inputIndex, mode, size, isDoc, isHeading)
+			nodes, eof = folds.loadNodesByMode(node, inputIndex, mode, size, isDoc, isHeading)
 		}
 	}
 
@@ -998,23 +999,10 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 	}
 
 	existKeywords := 0 < len(keywords)
-	// 在 AppendChild 搬移节点前先做完顶层单点查询，避免兄弟链被改写后 IsInFoldedHeading 误判
-	topInFoldedHeading := map[string]bool{}
-	for _, n := range nodes {
-		if treenode.IsInFoldedHeading(n, nil) {
-			topInFoldedHeading[n.ID] = true
-		}
-	}
+	// 必须在 AppendChild 搬移节点之前按原始兄弟链确定可见性。
+	nodes = folds.visibleNodes(nodes, mode, isDoc, id)
 	for _, n := range nodes {
 		var unlinks []*ast.Node
-
-		// 顶层块整体位于折叠标题下方时用单点查询判断（不依赖子块 heading-fold）：
-		// 非当前 ID 的悬浮或文档加载场景整块剔除；当前 ID 的悬浮保留
-		// The referenced block under the folded heading cannot be hovered to view https://github.com/siyuan-note/siyuan/issues/9582
-		nInFoldedHeading := topInFoldedHeading[n.ID]
-		if nInFoldedHeading && ((0 != mode && id != n.ID) || isDoc) {
-			continue
-		}
 
 		// 一次正向扫描收集 n 子树内被折叠标题盖住的后代，避免逐块 O(N²) 回溯 IsInFoldedHeading
 		foldHidden := map[*ast.Node]bool{}
@@ -1128,47 +1116,56 @@ func GetDocInBox(startID, endID, id string, index int, query string, queryTypes,
 	return
 }
 
-func foldedHiddenSiblings(anchor *ast.Node) (hidden map[string]bool) {
-	hidden = map[string]bool{}
-	if nil == anchor || nil == anchor.Parent {
-		return
-	}
+// pageFolds 在一次加载中按父节点记录被同级折叠标题覆盖的块，供分页和渲染前过滤共用。
+type pageFolds map[*ast.Node]map[*ast.Node]bool
 
+func (folds pageFolds) hiddenSiblings(node *ast.Node) map[*ast.Node]bool {
+	parent := node.Parent
+	if parent == nil {
+		return nil
+	}
+	if hidden, ok := folds[parent]; ok {
+		return hidden
+	}
+	hidden := map[*ast.Node]bool{}
 	var stack treenode.FoldHeadingStack
-	for n := anchor.Parent.FirstChild; nil != n; n = n.Next {
+	for n := parent.FirstChild; n != nil; n = n.Next {
 		stack.Enter(n)
 		if stack.Hidden() {
-			hidden[n.ID] = true
+			hidden[n] = true
 		}
 	}
-	return
+	folds[parent] = hidden
+	return hidden
 }
 
-// foldHeadingStackBefore 通过扫描 node 之前的同级兄弟节点，构造到达 node 之前（不含 node）的折叠层级栈。
-func foldHeadingStackBefore(node *ast.Node) (stack treenode.FoldHeadingStack) {
-	if nil == node || nil == node.Parent {
-		return
+func (folds pageFolds) visibleNodes(nodes []*ast.Node, mode int, isDoc bool, id string) []*ast.Node {
+	// 聚焦和悬浮预览保留目标块，即使它位于折叠标题下。
+	if mode == 0 && !isDoc {
+		return nodes
 	}
-
-	for n := node.Parent.FirstChild; nil != n && n != node; n = n.Next {
-		stack.Enter(n)
-	}
-	return
+	return slices.DeleteFunc(nodes, func(n *ast.Node) bool {
+		if !isDoc && n.ID == id {
+			return false
+		}
+		if n.Parent != nil && n.Parent.Type == ast.NodeDocument {
+			return folds.hiddenSiblings(n)[n]
+		}
+		// 容器内的块还可能被外层折叠标题覆盖。
+		return treenode.IsInFoldedHeading(n, nil)
+	})
 }
 
-func loadNodesByStartEnd(tree *parse.Tree, startID, endID string) (nodes []*ast.Node, eof bool) {
+func (folds pageFolds) loadNodesByStartEnd(tree *parse.Tree, startID, endID string) (nodes []*ast.Node, eof bool) {
 	node := treenode.GetNodeInTree(tree, startID)
 	if nil == node {
 		return
 	}
 
-	// 用折叠层级栈正向扫描跳过被折叠标题盖住的块
-	stack := foldHeadingStackBefore(node)
-	stack.Enter(node)
+	hidden := folds.hiddenSiblings(node)
 	nodes = append(nodes, node)
 	for n := node.Next; nil != n; n = n.Next {
-		stack.Enter(n)
-		if stack.Hidden() {
+		if hidden[n] {
 			continue
 		}
 		nodes = append(nodes, n)
@@ -1190,7 +1187,7 @@ func loadNodesByStartEnd(tree *parse.Tree, startID, endID string) (nodes []*ast.
 	return
 }
 
-func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeading bool) (nodes []*ast.Node, eof bool) {
+func (folds pageFolds) loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeading bool) (nodes []*ast.Node, eof bool) {
 	if 2 == mode /* 向下 */ {
 		next := node.Next
 		if ast.NodeHeading == node.Type && treenode.IsSelfFolded(node) {
@@ -1207,8 +1204,10 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 		}
 	}
 
-	// 一次正向扫描顶层同级子块，标记被折叠标题盖住的隐藏块，向上 / 双向遍历据此判断，避免逐块 O(N²) 回溯
-	hidden := foldedHiddenSiblings(node)
+	var hidden map[*ast.Node]bool
+	if mode != 0 || isDoc {
+		hidden = folds.hiddenSiblings(node)
+	}
 
 	count := 0
 	switch mode {
@@ -1220,12 +1219,8 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 			nodes = append(nodes, node)
 		}
 		if isDoc {
-			// 用折叠层级栈正向扫描顶层同级子块（含 node 自身折叠），避免嵌套折叠漏网
-			stack := foldHeadingStackBefore(node)
-			stack.Enter(node)
 			for n := node.Next; nil != n; n = n.Next {
-				stack.Enter(n)
-				if stack.Hidden() {
+				if hidden[n] {
 					continue
 				}
 				nodes = append(nodes, n)
@@ -1261,10 +1256,10 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 		}
 	case 4: // Ctrl+End 跳转到末尾后向上加载
 		for n := node; nil != n; n = n.Previous {
-			if hidden[n.ID] {
+			if hidden[n] {
 				continue
 			}
-			nodes = append([]*ast.Node{n}, nodes...)
+			nodes = append(nodes, n)
 			if 1 > count {
 				count++
 			} else {
@@ -1274,13 +1269,14 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 				break
 			}
 		}
+		slices.Reverse(nodes)
 		eof = true
 	case 1: // 向上加载
 		for n := node.Previous; /* 从上一个节点开始加载 */ nil != n; n = n.Previous {
-			if hidden[n.ID] {
+			if hidden[n] {
 				continue
 			}
-			nodes = append([]*ast.Node{n}, nodes...)
+			nodes = append(nodes, n)
 			if 1 > count {
 				count++
 			} else {
@@ -1290,15 +1286,11 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 				break
 			}
 		}
+		slices.Reverse(nodes)
 		eof = nil == node.Previous
 	case 2: // 向下加载
-		// 先恢复到 node 处的折叠栈（含 node 自身），与旧 IsInFoldedHeading(n, node) 一致：
-		// 若 node 为折叠标题，则跳过其下方被盖住的块
-		stack := foldHeadingStackBefore(node)
-		stack.Enter(node)
-		for n := node.Next; /* 从下一个节点开始加载 */ nil != n; n = n.Next {
-			stack.Enter(n)
-			if stack.Hidden() {
+		for n := node.Next; nil != n; n = n.Next {
+			if hidden[n] {
 				continue
 			}
 			nodes = append(nodes, n)
@@ -1313,10 +1305,10 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 		}
 	case 3: // 上下都加载
 		for n := node; nil != n; n = n.Previous {
-			if hidden[n.ID] {
+			if hidden[n] {
 				continue
 			}
-			nodes = append([]*ast.Node{n}, nodes...)
+			nodes = append(nodes, n)
 			if 1 > count {
 				count++
 			} else {
@@ -1332,6 +1324,7 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 				}
 			}
 		}
+		slices.Reverse(nodes)
 		if size/2 < count {
 			size = size / 2
 		} else {
@@ -1339,7 +1332,7 @@ func loadNodesByMode(node *ast.Node, inputIndex, mode, size int, isDoc, isHeadin
 		}
 		count = 0
 		for n := node.Next; nil != n; n = n.Next {
-			if hidden[n.ID] {
+			if hidden[n] {
 				continue
 			}
 			nodes = append(nodes, n)

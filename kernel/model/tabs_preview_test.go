@@ -21,12 +21,12 @@ func TestTabItemFocusedLoadPreservesContainer(t *testing.T) {
 	body := &ast.Node{Type: ast.NodeParagraph, ID: "20260906120000-body001"}
 	second.AppendChild(body)
 	for _, target := range []*ast.Node{first, second} {
-		nodes, _ := loadNodesByMode(target, 0, 0, 1024, false, false)
+		nodes, _ := pageFolds{}.loadNodesByMode(target, 0, 0, 1024, false, false)
 		if len(nodes) != 1 || nodes[0] != tabs || second.FirstChild != body {
 			t.Fatalf("tab item preview must retain its container and body: %v", nodes)
 		}
 	}
-	nodes, _ := loadNodesByMode(body, 0, 0, 1024, false, false)
+	nodes, _ := pageFolds{}.loadNodesByMode(body, 0, 0, 1024, false, false)
 	if len(nodes) != 1 || nodes[0] != body {
 		t.Fatal("ordinary block preview must retain its scope")
 	}
@@ -34,7 +34,7 @@ func TestTabItemFocusedLoadPreservesContainer(t *testing.T) {
 	second.AppendChild(inner)
 	item := &ast.Node{Type: ast.NodeTabItem, ID: "20260906120000-item003"}
 	inner.AppendChild(item)
-	nodes, _ = loadNodesByMode(item, 0, 0, 1024, false, false)
+	nodes, _ = pageFolds{}.loadNodesByMode(item, 0, 0, 1024, false, false)
 	if len(nodes) != 1 || nodes[0] != inner {
 		t.Fatal("nested tab preview must load its immediate container")
 	}

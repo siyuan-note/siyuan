@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isPropertyAssignment, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isPropertyAssignment, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string) => {
     const check = require("node:assert/strict");
@@ -134,7 +134,7 @@ test("tab activation reveals code line numbers and switches tabs during a block 
     const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const tabsFile = "src/protyle/wysiwyg/tabs.ts";
-    const ast = createSourceFile(tabsFile, readFileSync(tabsFile, "utf8"), ScriptTarget.ES2021, true);
+    const ast = createSourceFile(tabsFile, readFileSync(tabsFile, "utf8"));
     let shown: string;
     const visit = (node: Node) => {
         if (isPropertyAssignment(node) && node.name.getText(ast) === "shown") {

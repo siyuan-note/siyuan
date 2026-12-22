@@ -85,18 +85,7 @@ func renderAttributeViewKanban(attrView *av.AttributeView, view *av.View, query 
 	}
 
 	cardsValues := generateAttrViewItems(attrView, view)
-	filterNotFoundAttrViewItems(attrView, cardsValues, renderContext)
-
-	// 批量加载绑定块对应的树
-	var ialIDs []string
-	for _, keyValues := range cardsValues {
-		for _, kValues := range keyValues {
-			blockVal := kValues.GetBlockValue()
-			if nil != blockVal && !blockVal.IsDetached {
-				ialIDs = append(ialIDs, blockVal.Block.ID)
-			}
-		}
-	}
+	ialIDs := prepareAttributeViewItems(attrView, cardsValues, renderContext)
 	boundTrees := filesys.LoadTrees(ialIDs)
 
 	// 生成卡片字段值

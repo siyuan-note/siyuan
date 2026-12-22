@@ -383,7 +383,7 @@ export class App {
                         await initWindowWithLoading(() => onGetConfig(response.data.start, this), setTabPosition);
                         /// #if !BROWSER
                         // 加载遮罩移除后再显示主窗口，避免原生窗口按钮出现在启动界面上。
-                        ipcRenderer.send(Constants.SIYUAN_READY_TO_SHOW);
+                        ipcRenderer.send(Constants.SIYUAN_READY_TO_SHOW, window.siyuan.config.appearance.closeButtonBehavior === 1);
                         /// #endif
                         onSetaccount();
                         setTitle("", true);

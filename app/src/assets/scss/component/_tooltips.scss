@@ -1,4 +1,6 @@
 .tooltip {
+  --b3-tooltips-south-gap: 0.5px;
+
   user-select: none; // 同步悬浮需要点击链接，因此不能使用  pointer-events: none;
   position: fixed;
   z-index: 1000000;
@@ -23,7 +25,7 @@
   white-space: break-spaces;
 
   a {
-    color: var(--b3-theme-secondary);
+    color: var(--b3-tooltips-link-color, var(--b3-theme-secondary));
 
     &:hover {
       text-decoration: underline;
@@ -32,6 +34,7 @@
 
   &--error {
     background: var(--b3-theme-error);
+    color: var(--b3-theme-on-error);
   }
 
   .ft__on-surface {
@@ -72,12 +75,9 @@
   }
 }
 
-.tooltip,
 .b3-tooltips {
-  --b3-tooltips-south-gap: 16px;
-}
+  --b3-tooltips-south-gap: 5px;
 
-.b3-tooltips {
   position: relative;
   cursor: pointer;
   overflow: hidden;

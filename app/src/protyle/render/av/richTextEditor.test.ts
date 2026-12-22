@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {describe, it} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../../../testSupport/typescript.mjs";
 import {loadModule} from "../../../testSupport/loadModule";
 
 const continuous = loadModule<typeof import("./continuousInput")>("src/protyle/render/av/continuousInput.ts", {require: () => ({})});
@@ -41,14 +41,16 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
         block: {rootID: "document"},
         wysiwyg: {element: {contains: (element: unknown) => element === node}},
     };
+    const hintElement = {style: {zIndex: ""}, classList: {contains: () => !settings.hint}};
     const fragment = {
         wysiwyg: {contains: (target: unknown) => target === bodyTarget},
         protyle: {
             block: {},
+            hint: {element: hintElement},
             wysiwyg: {flushPendingInput: settings.flush || (async () => {})},
             toolbar: {element: hidden, subElement: hidden},
         },
-        hintElement: {classList: {contains: () => !settings.hint}},
+        hintElement,
         getBlockHTML: () => content,
         focus: () => { focused = true; },
         destroy: () => lifecycle.push("destroy"),
@@ -61,7 +63,7 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
         value: settings.primary ? primaryValues[0] :
             {type: "text", text: {content: "initial"}},
         stableCells: [] as import("./selectionState").IAVSelectedCell[],
-        allowSingleCellConfirm: !settings.primary && settings.tableInput === true,
+        allowSingleCellConfirm: settings.tableInput === true,
         initialInput: settings.initialInput,
         onSave: (value: IAVCellValue) => { saved.push(value); lifecycle.push("save"); return settings.save?.(); },
         onDestroy: () => lifecycle.push("callback"),
@@ -120,6 +122,7 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
         "../../../util/functions": {isMobile: () => settings.mobile || false},
         "../../../util/escape": {escapeHtml: String},
         "../../../mobile/util/mobileAppUtil": {callMobileAppShowKeyboard: () => {}},
+        "../../hint/extend": {hintSlash: () => [{id: "emoji"}, {id: "table"}]},
         "../../hint/builtinSlash": {registerBuiltinSlashHint: (handler: unknown) => handler},
         "../../lite/fragmentEditor": {mountProtyleLiteFragment: (_host: unknown, options: typeof fragmentOptions) => {
             fragmentOptions = options;
@@ -191,7 +194,7 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
         content = "updated";
     }
     return {
-        methods, lifecycle, owner, node, open, fragmentOptions, toolbarTarget, dialogTitles, saved,
+        methods, lifecycle, owner, node, open, fragmentOptions, hintElement, toolbarTarget, dialogTitles, saved,
         notifyMutation: () => notifyMutation(),
         setCurrentValue: (rowID: string, value: IAVCellValue) => currentValues.set(rowID, value),
         rebind: () => currentValues.set("0", {type: "block", isDetached: false, block: {content: "other"}}),
@@ -240,6 +243,16 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
             const capabilities = editor.fragmentOptions.runtimeCapabilities;
             assert.deepEqual(capabilities.lute, {blocks: true});
             assert.deepEqual(capabilities.restoreLuteMarkdownSyntax(capabilities.lute), {blocks: true});
+            editor.escape();
+        });
+        it(`offers emoji through both colon and slash hints (${mobile ? "mobile" : "desktop"})`, () => {
+            const editor = createEditor({mobile});
+            assert.ok(Number(editor.hintElement.style.zIndex) > 0);
+            const hints = editor.fragmentOptions.protyleOptions.hint.extend;
+            assert.ok(hints.some(item => item.key === ":"));
+            const slash = hints.find(item => item.key === "/");
+            const protyle = {hint: {element: {classList: {contains: () => false}}}} as unknown as IProtyle;
+            assert.deepEqual(slash.hint("", protyle, "hint").map(item => item.id), ["emoji"]);
             editor.escape();
         });
         it(`allows blank-click paragraph insertion (${mobile ? "mobile" : "desktop"})`, () => {
@@ -334,12 +347,8 @@ const createEditorFixture = (settings: {primary?: boolean; mobile?: boolean; cha
                 assert.equal(editor.lifecycle.includes("save"), false);
                 editor.enter(mobile ? {ctrlKey: true} : {metaKey: true});
                 await editor.settle();
-                if (primary) {
-                    assert.deepEqual(editor.lifecycle, []);
-                    return;
-                }
                 assert.equal(editor.saved.length, 1);
-                assert.equal(editor.saved[0].text.content, "updated");
+                assert.equal(primary ? editor.saved[0].block.content : editor.saved[0].text.content, "updated");
                 assert.equal(editor.lifecycle.includes("destroy"), true);
                 assert.equal(editor.lifecycle.includes("focus"), !mobile);
                 assert.equal(editor.lifecycle.includes("next"), false);

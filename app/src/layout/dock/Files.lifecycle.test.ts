@@ -2,9 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 
-const parse = (file: string) => ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+const parse = (file: string) => ts.createSourceFile(file, readFileSync(file, "utf8"));
 
 const createDragLifecycle = (owned = true, hovered = true) => {
     const source = parse("src/layout/dock/Files.ts");
@@ -13,7 +13,7 @@ const createDragLifecycle = (owned = true, hovered = true) => {
         if (ts.isBinaryExpression(node) && node.left.getText(source) === "this.cancelDrag") {
             assignment = node;
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(assignment);
@@ -74,7 +74,7 @@ for (const file of ["src/layout/dock/Files.ts", "src/mobile/dock/MobileFiles.ts"
     test(`${file} ignores a notebook refresh callback after destruction`, () => {
         const source = parse(file);
         const methods = source.statements.find(ts.isClassDeclaration).members.filter(member =>
-            ["init", "destroy"].includes(member.name?.getText(source))).map(member => member.getText(source));
+            ["init", "destroy"].includes(ts.getNameOfDeclaration(member)?.getText(source))).map(member => member.getText(source));
         const calls: string[] = [];
         const exports: {Adapter?: new () => {init: (initial: boolean) => void, destroy: () => void, disposed: boolean}} = {};
         runInNewContext(ts.transpileModule(`class Adapter extends Model {${methods.join("\n")}} exports.Adapter = Adapter;`, {

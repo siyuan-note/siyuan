@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {pathToFileURL} from "node:url";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {isExternalMarkdownLink, isMarkdownDisplayResource, isRelativeMarkdownResource} from "./resourcePolicy";
 
 test("Markdown resource policy accepts only relative inputs and same-session display resources", () => {

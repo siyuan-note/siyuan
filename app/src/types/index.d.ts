@@ -523,6 +523,8 @@ interface IPdfAnno {
 }
 
 interface IBackStack {
+    /** 插件记录的 id 是当前窗口中的页签 ID，状态仅保存在导航模块内。 */
+    type?: "plugin",
     id: string,
     // 仅移动端
     data?: {

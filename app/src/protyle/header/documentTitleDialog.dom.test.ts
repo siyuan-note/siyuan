@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {compile, Logger} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {browserSources, canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
 
 test("rename keeps Tab inside the dialog and lets Escape dismiss editor overlays before the draft", {

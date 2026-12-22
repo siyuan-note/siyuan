@@ -2,20 +2,20 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {win32} from "node:path";
 import {test} from "node:test";
-import {createSourceFile, forEachChild, isCallExpression, isMethodDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, isMethodDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getAssetUploadSuccesses} from "../upload/uploadResult";
 import {captureUploadDocument, isUploadDocumentAvailable} from "../upload/insertPosition";
 import {hasDataTransferFiles} from "../upload/localDropFiles";
 
 test("adding a document icon opens selection without changing the document or its header", () => {
-    const source = createSourceFile("Background.ts", readFileSync(__dirname + "/Background.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("Background.ts", readFileSync(__dirname + "/Background.ts", "utf8"));
     let listener: string;
-    const collect = (node: import("typescript").Node) => {
+    const collect = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener" &&
             node.arguments[0].getText(source) === '"click"') {
             listener = node.getText(source);
         }
-        forEachChild(node, collect);
+        node.forEachChild(collect);
     };
     collect(source);
     assert.ok(listener);
@@ -64,11 +64,11 @@ test("adding a document icon opens selection without changing the document or it
 const createCoverHarness = (mobile: boolean, importCovers = false, browser = false) => {
     const {parse} = require("ifdef-loader/preprocessor");
     const source = createSourceFile("Background.ts", parse(readFileSync(__dirname + "/Background.ts", "utf8"),
-        {MOBILE: mobile, BROWSER: browser}), ScriptTarget.Latest, true);
+        {MOBILE: mobile, BROWSER: browser}));
     const methods: string[] = [];
     let listener: string;
     let dropListener: string;
-    const collect = (node: import("typescript").Node) => {
+    const collect = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isMethodDeclaration(node) && ["openBackgroundMenu", "openBuiltInPicker", "openAssetMenu", "openLinkDialog",
             "setRandomBackground", "uploadBuiltInCover", "dropCover"].includes(node.name.getText(source))) {
             methods.push(node.getText(source));
@@ -81,7 +81,7 @@ const createCoverHarness = (mobile: boolean, importCovers = false, browser = fal
                 dropListener = node.getText(source);
             }
         }
-        forEachChild(node, collect);
+        node.forEachChild(collect);
     };
     collect(source);
     const writes: unknown[] = [];

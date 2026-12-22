@@ -27,18 +27,26 @@ type DocsInfoRequest struct {
 	AV       bool     `json:"av"`
 }
 
+type TreeStatLocation struct {
+	BlockID string `json:"blockID"`
+	Kind    string `json:"kind"`
+	Text    string `json:"text"`
+}
+
 type TreeStatRequest struct {
 	BlockQueryRequest
-	IncludeEmbed bool      `json:"includeEmbed" api:"optional,nullable"`
-	ReqID        JSONValue `json:"reqId" api:"optional,nullable"`
+	IncludeLocations bool      `json:"includeLocations" api:"optional,nullable"`
+	IncludeEmbed     bool      `json:"includeEmbed" api:"optional,nullable"`
+	ReqID            JSONValue `json:"reqId" api:"optional,nullable"`
 }
 
 type TreeStatData struct {
-	ReqID         JSONValue   `json:"reqId"`
-	Stat          *BlockStat  `json:"stat"`
-	ContainsEmbed *bool       `json:"containsEmbed,omitempty"`
-	StatWithEmbed **BlockStat `json:"statWithEmbed,omitempty"`
-	EmbedStat     **EmbedStat `json:"embedStat,omitempty"`
+	Locations     []TreeStatLocation `json:"locations,omitempty"`
+	ReqID         JSONValue          `json:"reqId"`
+	Stat          *BlockStat         `json:"stat"`
+	ContainsEmbed *bool              `json:"containsEmbed,omitempty"`
+	StatWithEmbed **BlockStat        `json:"statWithEmbed,omitempty"`
+	EmbedStat     **EmbedStat        `json:"embedStat,omitempty"`
 }
 
 type EmbedStat struct {

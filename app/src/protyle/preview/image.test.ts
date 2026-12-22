@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readdirSync, readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 
 const menuSource = readFileSync("src/menus/util.ts", "utf8");

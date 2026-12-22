@@ -255,7 +255,7 @@ func syncGuardedTool(server *mcpsdk.Server, name string, tool *tools.Tool, allow
 		Name:        name,
 		Title:       tool.Title,
 		Description: tool.Description,
-		InputSchema: tool.InputSchema,
+		InputSchema: tool.MCPInputSchema(),
 	}
 	if tool.OutputSchema != nil {
 		sdkTool.OutputSchema = tool.OutputSchema

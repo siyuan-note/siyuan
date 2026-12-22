@@ -20,7 +20,7 @@ func (projection *Projection) ActiveSourceBlockIDs(ctx context.Context, blockIDs
 	}
 	rows, err := projection.db.QueryContext(ctx, `
 		SELECT DISTINCT ref.entity_id FROM card_source_refs ref
-		JOIN card_sources source ON source.id = ref.source_id AND source.primary_ref_id = ref.id
+		JOIN card_sources source ON source.id = ref.source_id
 		WHERE ref.entity_type = 'block' AND ref.entity_id IN (SELECT value FROM json_each(?))
 		AND source.status = 'active' AND EXISTS (
 			SELECT 1 FROM cards card WHERE card.source_id = source.id AND card.generation_status = ?

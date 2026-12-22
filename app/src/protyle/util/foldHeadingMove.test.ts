@@ -2,7 +2,7 @@ import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../../testSupport/typescript.mjs";
 import {isFoldedHeading, shouldUnfoldMovedHeading} from "./foldHeadingMove";
 
 class TestBlockElement {

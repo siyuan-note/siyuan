@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 test("AI OCR prevents duplicate requests, refreshes saved results, and recovers from failures", async () => {
     const source = transpileModule(readFileSync("src/asset/imageAIOCR.ts", "utf8")

@@ -44,6 +44,7 @@ var LangLegacyToBCP47 = map[string]string{
 	"tr_TR":  "tr",
 	"sk_SK":  "sk",
 	"sr_RS":  "sr",
+	"sv_SE":  "sv",
 }
 
 // langBCP47ToLegacy 从 BCP 47 标准语言代码映射到历史下划线标识。

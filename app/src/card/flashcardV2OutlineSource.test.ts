@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
 const compile = (text: string) => transpileModule(text, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

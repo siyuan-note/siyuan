@@ -1269,8 +1269,9 @@ func ExportDocx(id, savePath string, removeAssets, merge bool, mergeHeadingOptio
 		}
 		args = appendBuiltinPandocDocxFilter(args, filterPath)
 
-		if !hasPandocOption(args, "--reference-doc") && "" != pandocRuntime.TemplatePath {
-			args = append(args, "--reference-doc", pandocRuntime.TemplatePath)
+		args, templateErr := appendPandocDocxTemplate(args, tmpDir, pandocRuntime.TemplatePath, confExportSnapshot.ParagraphBeginningSpace)
+		if templateErr != nil {
+			return templateErr
 		}
 
 		pandoc := exec.Command(pandocRuntime.BinPath, args...)
@@ -1454,6 +1455,17 @@ func exportMarkdownHTML(id, savePath string, docx, merge bool, mergeHeadingOptio
 						n.ListData.Start = li.ListData.Num
 					}
 				}
+			} else if docx && ast.NodeImage == n.Type {
+				// Pandoc 会将图片两侧用于定位光标的零宽空格各自转换成一个段落。
+				next := n.Next
+				if nil != next && ast.NodeKramdownSpanIAL == next.Type {
+					next = next.Next
+				}
+				for _, sibling := range []*ast.Node{n.Previous, next} {
+					if nil != sibling && ast.NodeText == sibling.Type && 0 == len(bytes.Trim(sibling.Tokens, editor.Zwsp)) {
+						sibling.Tokens = nil
+					}
+				}
 			} else if n.IsTextMarkType("code") {
 				if nil != n.Next && ast.NodeText == n.Next.Type {
 					// 行级代码导出 word 之后会有多余的零宽空格 https://github.com/siyuan-note/siyuan/issues/14825
@@ -1464,6 +1476,8 @@ func exportMarkdownHTML(id, savePath string, docx, merge bool, mergeHeadingOptio
 		})
 
 		if docx {
+			// Word 的首行缩进由模板段落样式控制，避免在正文中重复插入全角空格。
+			luteEngine.SetChineseParagraphBeginningSpace(false)
 			renderer := render.NewProtyleExportDocxRenderer(tree, luteEngine.RenderOptions, luteEngine.ParseOptions)
 			output := renderer.Render()
 			dom = gulu.Str.FromBytes(output)

@@ -4,9 +4,9 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const read = file => readFileSync(path.join(__dirname, "../src", file), "utf8");
-    const parsed = ts.createSourceFile("transaction.ts", read("protyle/wysiwyg/transaction.ts"), ts.ScriptTarget.Latest, true);
+    const parsed = ts.createSourceFile("transaction.ts", read("protyle/wysiwyg/transaction.ts"));
     const statements = parsed.statements.filter(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration =>
             ["turnsIntoTransaction", "turnsIntoOneTransaction"].includes(declaration.name.getText(parsed))));

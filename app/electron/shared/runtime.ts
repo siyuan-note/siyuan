@@ -95,6 +95,10 @@ const isSystemShuttingDown = (): boolean => state.exit.systemShutdown !== SYSTEM
 
 const getConsole = (): Pick<Console, "error"> => consoleImpl;
 
+// 普通开发启动连接手动运行的首个内核。安全模式必须启动新进程才能应用启动参数。
+const useExternalDevKernel = (safeMode = false): boolean =>
+    paths.isDevEnv && !safeMode && state.workspaces.length === 0 && state.kernel.startups.size === 0;
+
 const getArg = (name: string) => getArgFrom(process.argv, name);
 
 // 测试专用：把运行期状态恢复为起点。容器在进程内保持同一引用，因此逐项清空而不是整体替换。
@@ -151,6 +155,7 @@ export {
     isSystemShuttingDown,
     getConsole,
     getArg,
+    useExternalDevKernel,
     SYSTEM_SHUTDOWN_NONE,
     SYSTEM_SHUTDOWN_ENDING,
     SYSTEM_SHUTDOWN_FORCED,

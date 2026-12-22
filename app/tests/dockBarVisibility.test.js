@@ -3,7 +3,7 @@ const {mkdtempSync, readFileSync, rmSync, writeFileSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
 const {test} = require("node:test");
-const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+const {ModuleKind, ScriptTarget, transpileModule} = require("../src/testSupport/typescript.mts");
 const sass = require("sass");
 const settleDockAnimations = require("./helpers/settleDockAnimations");
 

@@ -77,7 +77,7 @@ func langTestEnvironment(t *testing.T, deviceLang string) {
 	})
 	util.Container = util.ContainerAndroid
 	mobileDeviceLang = deviceLang
-	util.Langs = map[string]map[int]string{"en": {}, "fr": {}, "ja": {}, "zh-CN": {}, "zh-TW": {}}
+	util.Langs = map[string]map[int]string{"en": {}, "fr": {}, "ja": {}, "sv": {}, "zh-CN": {}, "zh-TW": {}}
 }
 
 func TestResolveSystemLangMatchesSupportedLanguage(t *testing.T) {
@@ -86,6 +86,8 @@ func TestResolveSystemLangMatchesSupportedLanguage(t *testing.T) {
 		"zh_CN": "zh-CN",
 		"zh-TW": "zh-TW",
 		"fr-CA": "fr",
+		"sv-SE": "sv",
+		"sv_SE": "sv",
 		"xx-YY": "en",
 		"%%":    "en",
 	} {

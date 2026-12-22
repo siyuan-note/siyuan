@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import type {App} from "../../index";
 
 const browserCases = async (sources: Record<string, string>, css: string) => {
@@ -387,13 +387,13 @@ test("marketplace installation, single update and batch update progress and canc
         transpileModule(readFileSync(path.join(__dirname, name + ".ts"), "utf8"), {
             compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
         }).outputText]));
-    const bazaarSource = createSourceFile("bazaar.ts", readFileSync(path.join(__dirname, "../bazaar.ts"), "utf8"), ScriptTarget.Latest, true);
+    const bazaarSource = createSourceFile("bazaar.ts", readFileSync(path.join(__dirname, "../bazaar.ts"), "utf8"));
     const bazaarDeclaration = bazaarSource.statements.filter(isVariableStatement)
         .flatMap(statement => [...statement.declarationList.declarations]).find(item => item.name.getText(bazaarSource) === "bazaar");
     sources.preferenceController = transpileModule(`const bazaar = ${bazaarDeclaration.initializer.getText(bazaarSource)}; const result = bazaar;`, {
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText;
-    const systemSource = createSourceFile("processSystem.ts", readFileSync(path.join(__dirname, "../../dialog/processSystem.ts"), "utf8"), ScriptTarget.ES2021, true);
+    const systemSource = createSourceFile("processSystem.ts", readFileSync(path.join(__dirname, "../../dialog/processSystem.ts"), "utf8"));
     const progress = systemSource.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(systemSource) === "downloadProgress"));
     sources.progress = transpileModule(progress.getText(systemSource), {

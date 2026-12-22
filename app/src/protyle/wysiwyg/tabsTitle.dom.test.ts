@@ -6,15 +6,17 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile as compileSCSS, Logger} from "sass";
-import {createSourceFile, isIfStatement, isMethodDeclaration, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, isMethodDeclaration, isVariableStatement, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
     const check = require("node:assert/strict");
     const focused: Element[] = [];
-    const api = new Function("focusBlock", "hideElements", source +
-        "\nreturn {tabsRender, destroyTabsRender, titleKeydown, TitleHint, openAddMenu};")(
+    const updates: string[] = [];
+    const api = new Function("focusBlock", "hideElements", "updateTransaction", source +
+        "\nreturn {tabsRender, destroyTabsRender, titleKeydown, TitleHint, openAddMenu, recordNativeInputUndo};")(
         (element: Element) => focused.push(element),
-        (_types: string[], protyle: IProtyle) => protyle.hint.element.classList.add("fn__none"));
+        (_types: string[], protyle: IProtyle) => protyle.hint.element.classList.add("fn__none"),
+        (_protyle: IProtyle, _block: Element, oldHTML: string) => updates.push(oldHTML));
     const editor = document.createElement("div");
     editor.className = "protyle-wysiwyg";
     document.body.append(editor);
@@ -65,6 +67,7 @@ const browserCases = async (source: string, css: string) => {
                     for (const key of ["Delete", "Backspace", "ArrowLeft", "ArrowRight"]) {
                         const event = new KeyboardEvent("keydown", {key, cancelable: true});
                         api.titleKeydown(title, editor, range, event, {
+                            wysiwyg: {element: editor},
                             hint: {element: {classList: {contains: () => true}}},
                         });
                         const boundary = key === "Backspace" || key === "ArrowLeft" ?
@@ -131,6 +134,61 @@ const browserCases = async (source: string, css: string) => {
             await new Promise(resolve => setTimeout(resolve, 0));
         }
         api.destroyTabsRender(editor);
+        editor.innerHTML = '<div contenteditable="true">before</div>' +
+            '<div class="callout" data-type="NodeCallout" data-subtype="TIP" data-node-id="callout"><div class="callout-info">' +
+            '<span class="callout-title" contenteditable="true">字</span></div><div class="callout-content"></div>' +
+            '<div class="protyle-attr" contenteditable="false"></div></div><div contenteditable="true">after</div>';
+        const callout = editor.children[1];
+        const heading = callout.querySelector(".callout-title");
+        const body = callout.querySelector(".callout-content");
+        const caret = document.createRange();
+        const lastHTMLs: Record<string, string> = {};
+        const press = (key = "Backspace", options: KeyboardEventInit = {}) => {
+            const event = new KeyboardEvent("keydown", {key, cancelable: true, ...options});
+            api.titleKeydown(heading, callout, caret, event, {wysiwyg: {element: editor, lastHTMLs}});
+            return event.defaultPrevented;
+        };
+        caret.selectNodeContents(heading);
+        check.equal(press(), false);
+        caret.collapse(false);
+        check.equal(press(), false, "the last character is deleted by native editing");
+        for (const html of [" ", "<img>", '<span data-type="inline-math"></span>', "<br>"]) {
+            heading.innerHTML = html;
+            caret.selectNodeContents(heading);
+            if (html !== "<br>") caret.collapse(true);
+            press();
+        }
+        heading.innerHTML = "<br>";
+        caret.selectNodeContents(heading);
+        caret.collapse(true);
+        press("Delete");
+        press("Backspace", {isComposing: true});
+        press("Backspace", {ctrlKey: true});
+        callout.setAttribute("data-type", "NodeTabItem");
+        press();
+        callout.setAttribute("data-type", "NodeCallout");
+        body.append(document.createElement("div"));
+        press();
+        body.replaceChildren();
+        check.equal(updates.length, 0);
+        lastHTMLs.callout = callout.outerHTML;
+        (heading as HTMLElement).focus();
+        check.equal(press(), true);
+        check.equal(updates.length, 1);
+        check.match(updates[0], /NodeCallout.*<wbr>/);
+        const paragraph = editor.children[1];
+        check.equal(paragraph.getAttribute("data-node-id"), "callout");
+        check.equal(paragraph.getAttribute("data-type"), "NodeParagraph");
+        check.equal(paragraph.className, "p");
+        check.equal(paragraph.hasAttribute("data-subtype"), false);
+        check.equal(window.getSelection().anchorNode, paragraph.firstElementChild);
+        check.ok(window.getSelection().isCollapsed);
+        // 软键盘直接提交文字时没有新的 keydown 或 compositionstart，撤销输入应回到空段落。
+        api.recordNativeInputUndo(new InputEvent("beforeinput", {inputType: "insertText", data: "new"}), editor, lastHTMLs);
+        check.match(lastHTMLs.callout, /NodeParagraph.*<wbr>/);
+        check.equal(lastHTMLs.callout.replace("<wbr>", ""), paragraph.outerHTML);
+        document.execCommand("insertText", false, "new");
+        check.deepEqual(Array.from(editor.children, item => item.textContent), ["before", "new", "after"]);
         for (const titleClass of ["callout-title", "callout-title tab-item-title"]) {
             editor.innerHTML = `<span class="${titleClass}" contenteditable="true">/</span>`;
             const title = editor.firstElementChild;
@@ -199,7 +257,7 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const file = "src/protyle/wysiwyg/keydown.ts";
-    const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.ES2021, true);
+    const ast = createSourceFile(file, readFileSync(file, "utf8"));
     let handler: string;
     const visit = (node: Node) => {
         if (isIfStatement(node) && node.expression.getText(ast) ===
@@ -210,8 +268,15 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     };
     visit(ast);
     assert.ok(handler);
+    const declaration = (file: string, name: string) => {
+        const tree = createSourceFile(file, readFileSync(file, "utf8"));
+        const match = tree.statements.find(statement => isVariableStatement(statement) &&
+            statement.declarationList.declarations.some(item => item.name.getText(tree) === name));
+        assert.ok(match, name);
+        return compile(match.getText(tree));
+    };
     const mobileFile = "src/mobile/util/keyboardToolbar.ts";
-    const mobileAst = createSourceFile(mobileFile, readFileSync(mobileFile, "utf8"), ScriptTarget.ES2021, true);
+    const mobileAst = createSourceFile(mobileFile, readFileSync(mobileFile, "utf8"));
     let addHandler: string;
     const visitMobile = (node: Node) => {
         if (isIfStatement(node) && node.expression.getText(mobileAst) === 'type === "add"') {
@@ -221,7 +286,7 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     };
     visitMobile(mobileAst);
     assert.ok(addHandler);
-    const hintAst = createSourceFile("hint.ts", readFileSync("src/protyle/hint/index.ts", "utf8"), ScriptTarget.ES2021, true);
+    const hintAst = createSourceFile("hint.ts", readFileSync("src/protyle/hint/index.ts", "utf8"));
     let select: string;
     const visitHint = (node: Node) => {
         if (isMethodDeclaration(node) && node.name.getText(hintAst) === "select") {
@@ -234,8 +299,14 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
     const source = ["src/util/escape.ts", "src/util/upDownHint.ts", "src/protyle/util/selectionOffsets.ts",
         "src/util/tabHoverSwitch.ts", "src/protyle/render/tabsState.ts", "src/protyle/render/tabsDrag.ts",
         "src/protyle/render/tabsAttributes.ts", "src/protyle/render/tabsVisibility.ts",
-        "src/protyle/render/tabsRender.ts"]
-        .map(file => compile(readFileSync(file, "utf8"))).join("\n") + compile(`
+        "src/protyle/render/tabsRender.ts", "src/protyle/wysiwyg/blockSelection.ts"]
+        .map(file => compile(readFileSync(file, "utf8"))).join("\n") +
+        declaration("src/protyle/wysiwyg/remove.ts", "removeEmptyCallout") +
+        declaration("src/protyle/wysiwyg/nativeInputUndo.ts", "recordNativeInputUndo") +
+        declaration("src/block/util.ts", "genEmptyElement") +
+        declaration("src/protyle/util/selection.ts", "focusByWbr") + compile(`
+        window.siyuan = {config: {editor: {spellcheck: false}}};
+        const hasClosestBlock = title => title.closest("[data-node-id]");
         const matchHotKey = () => false;
         const isNotCtrl = event => !event.ctrlKey && !event.metaKey;
         const isOnlyMeta = event => event.ctrlKey || event.metaKey;

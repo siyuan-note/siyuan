@@ -11,6 +11,12 @@ test("class contracts inspect HTML, templates, class mutation and selectors", as
     assert.deepEqual([...selectorClasses('.b3-list[data-name=".not-a-class"] .fn__none')].sort(), ["b3-list", "fn__none"]);
 });
 
+test("class contracts read the head, middle and tail of interpolated markup", async () => {
+    const {literalClasses} = await import("./css-contracts.mjs");
+    const source = 'const html = `<b class="head">${a}<i class="middle">${b}<u class="tail">`;';
+    assert.deepEqual([...literalClasses(source)].sort(), ["head", "middle", "tail"]);
+});
+
 test("contract baselines permit existing hooks but reject new classes and repeated style violations", async () => {
     const {newClassViolations, newStyleViolations} = await import("./css-contracts.mjs");
     assert.deepEqual(newClassViolations(new Set(["fn__ellipsis"]), new Map([

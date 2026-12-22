@@ -1,6 +1,6 @@
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "./typescript.mjs";
 
 // 测试用的模块加载器。被测代码依赖 window、document 与大量同级模块，
 // 直接在测试里 import 会把整棵依赖树拉进 Node；这里转译为 CommonJS 后

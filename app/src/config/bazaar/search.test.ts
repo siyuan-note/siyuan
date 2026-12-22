@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("marketplace searching is debounced while typing, submits immediately on Enter, and aborts the previous request", async () => {
     const input = Object.assign(new EventTarget(), {value: "", closest: () => ({
@@ -10,6 +10,7 @@ test("marketplace searching is debounced while typing, submits immediately on En
     const root = {
         firstElementChild: new EventTarget(),
         isConnected: true,
+        querySelector: () => new EventTarget(),
         querySelectorAll: (selector: string) => selector.endsWith(".b3-text-field") ? [input] : [],
     };
     const calls: string[] = [];

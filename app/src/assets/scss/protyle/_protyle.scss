@@ -406,6 +406,10 @@
       display: none;
     }
 
+    > .block__icon:focus-visible {
+      outline-offset: -1px;
+    }
+
     > .protyle-breadcrumb__icon:not(:first-child) {
       margin-left: 8px;
     }

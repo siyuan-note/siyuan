@@ -2,7 +2,6 @@ import {addDays, addMonths, candidateForDay, dateToDays, daysInMonth, daysToDate
     IDateConstraints, localToday, normalizeTimeDraft, parseDate, parsePastedDateTime, parsePastedTime, TDateInputFormat, validateDateValue, weekday} from "./model";
 import {createYearInputController} from "./yearInput";
 
-const compactTimeDrafts = new WeakMap<HTMLInputElement, {draft: string; value: string}>();
 const segmentDrafts = new WeakMap<HTMLInputElement, {display: string; draft: string}>();
 const segmentFocus = new WeakMap<HTMLInputElement, (last: boolean) => void>();
 
@@ -15,17 +14,15 @@ export const getDateInputDraft = (input: HTMLInputElement) => currentSegmentDraf
 
 export const setDateInputDraft = (input: HTMLInputElement, value: string) => {
     segmentDrafts.delete(input);
-    compactTimeDrafts.delete(input);
     input.value = value;
 };
 
 export const getTimeInputValue = (input: HTMLInputElement) => {
-    const compact = compactTimeDrafts.get(input);
     const segment = currentSegmentDraft(input);
     const draft = segment?.draft ?? input.value;
-    if (compact?.draft === draft) { return compact.value; }
     // 时和分都有数字时，按界面补零后的值校验和提交，保留原始分段供下一次按键续输。
     if (segment && /^\d{1,2}:\d{1,2}(?:$|:)/.test(draft)) { return segment.display; }
+    if (draft.length < 5 && /^\d{1,2}:\d{1,2}$/.test(draft)) { return parsePastedTime(draft) || draft; }
     return normalizeTimeDraft(draft);
 };
 
@@ -208,14 +205,13 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             (input.selectionStart !== starts[index] || input.selectionEnd !== starts[index] + shown[index].length)) { return false; }
         else if (input.selectionStart > starts[index] + shown[index].length) { return false; }
 
-        compactTimeDrafts.delete(input);
         const width = Math.max(labels[index].length, parts[index].length);
         const last = index === parts.length - 1;
         const adjacent = adjacentInput?.();
         const terminal = last && (time || !adjacent?.isConnected || adjacent.readOnly || adjacent.matches(":disabled"));
         const selected = stable ? editing.mode === "selected" || editing.mode === "finished" :
             !replaceAll && input.selectionStart === starts[index] && input.selectionEnd === starts[index] + shown[index].length;
-        // 重新选中日或分钟时替换旧值，只有连续输入才移位。分钟可以单独输入 0。
+        // 重新选中日或分钟时替换旧值，只有连续输入才移位。
         const replaceLast = terminal && (time || index === layout.day) && (!stable || editing.mode === "selected");
         if (terminal && selected && !replaceLast && width === 2 && parts[index].length === width) {
             const shifted = (parts[index] + digit).slice(-width);
@@ -233,18 +229,20 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         const previousDigits = startingTime ? (parts[1] ? undefined : "") : stable ? editing.digits : undefined;
         const digits = time && !suffix && previousDigits !== undefined ? previousDigits + digit : undefined;
         const value = (stable && editing.mode === "append" ? parts[index] : "") + digit;
-        // 从小时自动跳入分钟后仍要接收第二位，让校验能识别 60 等无效分钟。
+        // 分钟的第一位可直接确认，也可继续输入第二位，让校验能识别 60 等无效分钟。
         const padSingleDigit = !time || index === 0;
-        const complete = value.length >= width || replaceLast && (time || digit !== "0") ||
-            width === 2 && padSingleDigit && Number(value) * 10 > max[index];
-        parts[index] = complete ? value.padStart(width, "0") : value;
+        const complete = digits?.length !== 3 && (value.length >= width || replaceLast && !time && digit !== "0" ||
+            width === 2 && padSingleDigit && Number(value) * 10 > max[index]);
+        if (digits?.length === 3 || digits?.length === 4) {
+            // 简写直接显示 H:mm，第四位到来时重排为 HH:mm。保留超出范围的分钟供校验。
+            parts[0] = digits.slice(0, -2).padStart(2, "0");
+            parts[1] = digits.slice(-2);
+        } else {
+            parts[index] = complete ? value.padStart(width, "0") : value;
+        }
         const target = complete && !last ? index + 1 : index;
         write(parts, target, separator, suffix);
         select(parts, target, !complete ? "append" : last ? "finished" : "replace", digits);
-        if (!complete && digits?.length === 3) {
-            const compact = normalizeTimeDraft(digits);
-            if (compact !== digits) { compactTimeDrafts.set(input, {draft: getDateInputDraft(input), value: compact}); }
-        }
         emit(digit);
         if (complete && last && !time && parseDate(layout.toISO(getDateInputDraft(input)))) { focusAdjacent(true); }
         return true;
@@ -258,7 +256,6 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             input.selectionStart > starts[index] + shown[index].length) { return false; }
         const changed = !!parts[index];
         parts[index] = "";
-        compactTimeDrafts.delete(input);
         write(parts, index, separator, suffix);
         select(parts, index, "replace");
         if (changed) { emit(undefined, inputType); }
@@ -279,7 +276,6 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         if (event.defaultPrevented || !event.cancelable || event.isComposing) { return; }
         if (event.inputType === "insertFromPaste") {
             segmentDrafts.delete(input);
-            compactTimeDrafts.delete(input);
             return;
         }
         if (event.inputType === "deleteContentBackward" || event.inputType === "deleteContentForward") {
@@ -295,7 +291,7 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         } else if (hasSelection() && editing.mode === "replace" && event.data === separator) {
             editing.digits = undefined;
             event.preventDefault();
-        } else if (!time && event.data === separator && hasSelection() && editing.mode === "append" &&
+        } else if (event.data === separator && hasSelection() && editing.mode === "append" &&
             editing.index < labels.length - 1 && labels[editing.index].length === 2) {
             const {parts, suffix} = read();
             const index = editing.index;
@@ -335,7 +331,6 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             return;
         }
         const step = event.key === "ArrowUp" ? 1 : -1;
-        compactTimeDrafts.delete(input);
         if (time) {
             parts[index] = String((Number(parts[index]) + step + max[index] + 1) % (max[index] + 1)).padStart(2, "0");
             write(parts, index, separator, suffix);

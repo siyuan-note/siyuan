@@ -16,6 +16,8 @@ const mountDate = (requireExplicitChange = false) => {
         return {
             type: index < 2 ? "date" : index === 4 ? "button" : "checkbox", value: index === 0 ? "2026-02-28" : "",
             closest: (): null => null,
+            get validity() { return {valid}; },
+            reportValidity() { return valid; },
             checked: false, dataset: {value: index === 0 ? "2026-02-28 14:25" : ""},
             classList: {add: (name: string) => classes.add(name), remove: (name: string) => classes.delete(name)},
             setAttribute(name: string, value: string) { this[name] = value; },

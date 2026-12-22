@@ -172,6 +172,7 @@ import {canInput} from "../../mobile/util/mobileAppUtil";
 import {notifyMobileKeyboardChange} from "../../mobile/util/mobileKeyboardChange";
 import {commonClick} from "./commonClick";
 import {avClick, avContextmenu, switchAVView, updateAVName} from "../render/av/action";
+import {getAVRichTextPlainContent} from "../render/av/richText";
 import {selectRow, stickyRow, updateHeader} from "../render/av/row";
 import {getAVSelectedItemIDs, getAVSelectedTableCells, updateAVRowSelect} from "../render/av/virtualScroll";
 import {autoFitAVColumns, setFreezeColumn, showAVColumnWidthMenu, showColMenu} from "../render/av/col";
@@ -1285,7 +1286,11 @@ export class WYSIWYG {
             }
             const externalBlockDOM = selectAVElement ? externalHTML :
                 transformSemanticInlineHTML(normalizeSemanticInlineHTML(externalHTML), "legacy");
-            textPlain = textPlain || protyle.lute.BlockDOM2StdMd(externalBlockDOM).trimEnd();
+            if (!textPlain && !selectAVElement) {
+                // 数据库字段内整块复制时从当前编辑内容提取纯文本，避免 Markdown 包含行内样式标签。
+                textPlain = selectElements.length > 0 && protyle.lite && protyle.element.classList.contains("av__richtext-host") ?
+                    getAVRichTextPlainContent(externalBlockDOM, protyle.lute) : protyle.lute.BlockDOM2StdMd(externalBlockDOM).trimEnd();
+            }
             textPlain = removeZWJ(nbsp2space(textPlain)) // Replace non-breaking spaces with normal spaces when copying https://github.com/siyuan-note/siyuan/issues/9382
                 // Remove ZWSP when copying inline elements https://github.com/siyuan-note/siyuan/issues/13882
                 .replaceAll(Constants.ZWSP, "");

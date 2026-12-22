@@ -91,11 +91,13 @@ export const avKeydown = (event: KeyboardEvent, nodeElement: HTMLElement, protyl
     }
     const unmodified = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
     const activateCell = event.key === "Enter" || (unmodified && event.key === " ");
-    if (activateCell && unmodified && cellSelection?.cells.length > 1 &&
+    const typing = event.key?.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && event.key !== " ";
+    if ((activateCell && unmodified || typing) && cellSelection?.cells.length > 1 &&
         openAVRangeInput(protyle, nodeElement, cell => {
             if (!event.repeat) popTextCell(protyle, [cell]);
-        })) {
-        event.preventDefault();
+        }, typing)) {
+        // 直接键入时由新打开的输入框接收首字符，避免写入拖选终点或吞掉首键。
+        if (!typing || event.repeat || !cellSelection.input) event.preventDefault();
         event.stopPropagation();
         return true;
     }

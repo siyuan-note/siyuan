@@ -5,7 +5,8 @@ import {getDockByType} from "./tabUtil";
 import {applyStatusBarEntryVisibility} from "../config/entryVisibility/runtime";
 import {getDockBarToggleTip, toggleDockBar} from "./dock/util";
 import {hasClosestByClassName} from "../protyle/util/hasClosest";
-import {fetchPost} from "../util/fetch";
+import {fetchPost, fetchSyncPost} from "../util/fetch";
+import {openFileById} from "../editor/util";
 import {mountHelp} from "../util/mount";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
@@ -13,7 +14,7 @@ import {ipcRenderer} from "electron";
 /// #endif
 import {MenuItem} from "../menus/Menu";
 import {Constants} from "../constants";
-import {escapeAriaLabel} from "../util/escape";
+import {escapeAriaLabel, escapeHtml} from "../util/escape";
 import {openLink} from "../editor/openLink";
 import {feedbackURL} from "../util/feedback";
 import {waitForPendingTransactions} from "../protyle/util/transactionQueue";
@@ -184,7 +185,7 @@ const scheduleStatusStat = (rootID: string, content?: string, ids?: string[], pr
             lastRootId = null;
         } else if (rootID && lastRootId !== rootID) {
             lastRootId = rootID;
-            fetchPost("/api/block/getTreeStat", {id: rootID}, (response) => {
+            fetchPost("/api/block/getTreeStat", {id: rootID, notebook: protyle?.notebookId}, (response) => {
                 if (signal.aborted) {
                     return;
                 }
@@ -193,16 +194,20 @@ const scheduleStatusStat = (rootID: string, content?: string, ids?: string[], pr
                     finishRequest();
                     return;
                 }
-                renderStatusbarCounter(response.data.stat);
+                if (protyle && protyle.block.rootID !== rootID) {
+                    finishRequest();
+                    return;
+                }
+                renderStatusbarCounter(response.data.stat, undefined, undefined, protyle);
                 if (!response.data.containsEmbed) {
                     finishRequest();
                     return;
                 }
-                fetchPost("/api/block/getTreeStat", {id: rootID, includeEmbed: true}, (embedResponse) => {
+                fetchPost("/api/block/getTreeStat", {id: rootID, notebook: protyle?.notebookId, includeEmbed: true}, (embedResponse) => {
                     if (signal.aborted) {
                         return;
                     }
-                    if (embedResponse.code !== 0 || !embedResponse.data?.stat) {
+                    if (embedResponse.code !== 0 || !embedResponse.data?.stat || (protyle && protyle.block.rootID !== rootID)) {
                         lastRootId = null;
                         finishRequest();
                         return;
@@ -210,7 +215,8 @@ const scheduleStatusStat = (rootID: string, content?: string, ids?: string[], pr
                     renderStatusbarCounter(
                         embedResponse.data.stat,
                         embedResponse.data.statWithEmbed,
-                        embedResponse.data.embedStat
+                        embedResponse.data.embedStat,
+                        protyle
                     );
                     finishRequest();
                 }, undefined, undefined, signal);
@@ -231,7 +237,7 @@ export const countSelectWord = (range: Range, context?: string | IProtyle) => {
     if (document.getElementById("status").classList.contains("fn__none")) {
         return;
     }
-    scheduleStatusStat(rootID, range.toString());
+    scheduleStatusStat(rootID, range.toString(), undefined, typeof context === "object" ? context : undefined);
     /// #endif
 };
 
@@ -297,7 +303,57 @@ export const genEmbedStatTip = (label: string, value: number, embedStat?: IEmbed
     return `${prefix}${label} ${value}${incompleteTip}`;
 };
 
-export const renderStatusbarCounter = (stat: IBlockStat, statWithEmbed?: IBlockStat, embedStat?: IEmbedStat) => {
+/// #if !MOBILE
+const showStatLocations = (target: HTMLButtonElement, protyle: IProtyle, rootID: string) => {
+    const kind = target.dataset.stat;
+    const notebook = protyle.notebookId;
+    const isCurrent = () => target.isConnected && protyle.block.rootID === rootID && protyle.notebookId === notebook;
+    if (!isCurrent()) {
+        return;
+    }
+    void toggleMenu({
+        target,
+        build: async (menu, session) => {
+            await waitForPendingTransactions(protyle);
+            if (!session.isCurrent() || !isCurrent()) {
+                return;
+            }
+            const response = await fetchSyncPost("/api/block/getTreeStat", {id: rootID, notebook, includeLocations: true})
+                .catch((): undefined => undefined);
+            if (!session.isCurrent() || !isCurrent() || response?.code !== 0) {
+                return;
+            }
+            const locations = response.data.locations?.filter(item => item.kind === kind) || [];
+            // 一次插入所有条目，避免逐项刷新整份菜单的分组样式。
+            const fragment = document.createDocumentFragment();
+            if (!locations.length) {
+                fragment.append(new MenuItem({type: "readonly", label: window.siyuan.languages.emptyContent}).element);
+            }
+            locations.forEach((item, index) => {
+                fragment.append(new MenuItem({
+                    icon: kind === "image" ? "iconImage" : "iconRef",
+                    label: escapeHtml(item.text || item.blockID),
+                    accelerator: String(index + 1),
+                    click: () => {
+                        void openFileById({
+                            app: protyle.app,
+                            id: item.blockID,
+                            notebookId: notebook,
+                            forceCurrentWindow: true,
+                            action: [Constants.CB_GET_HL, Constants.CB_GET_CONTEXT],
+                        });
+                    },
+                }).element);
+            });
+            menu.element.lastElementChild.append(fragment);
+            const rect = target.getBoundingClientRect();
+            session.show(() => menu.popup({x: rect.right, y: rect.bottom, h: rect.height, isLeft: true}));
+        },
+    });
+};
+/// #endif
+
+export const renderStatusbarCounter = (stat: IBlockStat, statWithEmbed?: IBlockStat, embedStat?: IEmbedStat, protyle?: IProtyle) => {
     if (!stat) {
         return;
     }
@@ -308,14 +364,30 @@ export const renderStatusbarCounter = (stat: IBlockStat, statWithEmbed?: IBlockS
     if (0 < stat.linkCount) {
         html += `<span class="ft__on-surface">${window.siyuan.languages.linkCount}</span>&nbsp;${stat.linkCount}<span class="fn__space"></span>`;
     }
-    if (0 < stat.imageCount) {
-        html += `<span class="ft__on-surface">${window.siyuan.languages.imgCount}</span>&nbsp;${stat.imageCount}<span class="fn__space"></span>`;
-    }
-    if (0 < stat.refCount) {
-        html += `<span class="ft__on-surface">${window.siyuan.languages.refCount}</span>&nbsp;${stat.refCount}<span class="fn__space"></span>`;
-    }
+    // 选区、选块统计及发布只读会话没有整篇文档的定位明细。
+    const counter = (kind: string, label: string, count: number) => {
+        if (!count) {
+            return "";
+        }
+        if (!protyle || window.siyuan.isPublish) {
+            return `<span class="ft__on-surface">${label}</span>&nbsp;${count}<span class="fn__space"></span>`;
+        }
+        return `<button type="button" class="b3-button b3-button--neutral b3-button--small status__location" data-stat="${kind}" aria-haspopup="menu">
+<span>${label}</span>&nbsp;<span class="ft__on-background">${count}</span></button><span class="fn__space"></span>`;
+    };
+    html += counter("image", window.siyuan.languages.imgCount, stat.imageCount);
+    html += counter("ref", window.siyuan.languages.refCount, stat.refCount);
     if (0 < stat.blockCount) {
         html += `<span class="ft__on-surface">${window.siyuan.languages.blockCount}</span>&nbsp;${stat.blockCount}<span class="fn__space"></span>`;
     }
-    document.querySelector("#status .status__counter").innerHTML = html;
+    const element = document.querySelector("#status .status__counter");
+    element.innerHTML = html;
+    /// #if !MOBILE
+    if (protyle) {
+        const rootID = protyle.block.rootID;
+        element.querySelectorAll<HTMLButtonElement>("[data-stat]").forEach(button => {
+            button.addEventListener("click", () => showStatLocations(button, protyle, rootID));
+        });
+    }
+    /// #endif
 };

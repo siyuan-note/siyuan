@@ -1,4 +1,4 @@
-import type {FileTreeGetDocRequestInput} from "../types/api";
+import type {FileTreeGetDocRequestInput, JSONValue} from "../types/api";
 import {hasClosestBlock, isInEmbedBlock} from "../protyle/util/hasClosest";
 import {getContenteditableElement} from "../protyle/wysiwyg/getBlock";
 import {focusByOffset} from "../protyle/util/selection";
@@ -17,6 +17,8 @@ import {getDocByScroll, saveScroll} from "../protyle/scroll/saveScroll";
 import {isPhablet} from "../protyle/util/compatibility";
 import {getAllModels} from "../layout/getAll";
 import type {App} from "../index";
+import type {Plugin} from "../plugin";
+import {canRestoreTab, createTabEntry, restoreTab, type TabHistoryDirection} from "../plugin/tabHistory";
 import {onGet} from "../protyle/util/onGet";
 import {resolveVisibleListMindmapBlock} from "../protyle/render/listMindmap/render";
 import {isEncryptedBox} from "./pathName";
@@ -24,6 +26,10 @@ import {isEncryptedBox} from "./pathName";
 let forwardStack: IBackStack[] = [];
 let previousIsBack = false;
 const readingPositions = new WeakMap<IBackStack, IScrollAttr>();
+let navigating: {target: IBackStack} | undefined;
+
+// 后退后当前记录位于前进栈顶，其余时候位于后退栈顶。
+const currentStack = () => previousIsBack ? forwardStack : window.siyuan.backStack;
 
 const focusHistoryBlock = (block: HTMLElement, position: {start: number, end: number}) => {
     const visible = resolveVisibleListMindmapBlock(block);
@@ -39,9 +45,8 @@ export const saveBackScroll = (protyle?: IProtyle) => {
     if (!isPhablet()) {
         return;
     }
-    const stack = previousIsBack ? forwardStack[forwardStack.length - 1] :
-        window.siyuan.backStack[window.siyuan.backStack.length - 1];
-    if (!stack || (protyle && stack.protyle !== protyle) ||
+    const stack = currentStack().at(-1);
+    if (!stack?.protyle || (protyle && stack.protyle !== protyle) ||
         stack.protyle.element.getBoundingClientRect().height === 0) {
         return;
     }
@@ -160,12 +165,12 @@ const focusStack = async (app: App, stack: IBackStack) => {
             const protyle = (tab.model as Editor).editor.protyle;
             stack.protyle = protyle;
             forwardStack.forEach(item => {
-                if (!document.contains(item.protyle.element) && item.protyle.block.rootID === info.data.rootID) {
+                if (item.protyle && !document.contains(item.protyle.element) && item.protyle.block.rootID === info.data.rootID) {
                     item.protyle = protyle;
                 }
             });
             window.siyuan.backStack.forEach(item => {
-                if (!document.contains(item.protyle.element) && item.protyle.block.rootID === info.data.rootID) {
+                if (item.protyle && !document.contains(item.protyle.element) && item.protyle.block.rootID === info.data.rootID) {
                     item.protyle = protyle;
                 }
             });
@@ -330,80 +335,126 @@ const focusStack = async (app: App, stack: IBackStack) => {
     }
 };
 
-export const hasBackHistory = () => {
-    const stacks = window.siyuan.backStack;
-    const last = stacks[stacks.length - 1];
-    // 后退后当前记录位于前进栈；未后退时，已关闭的当前页签也可作为返回目标。
-    return Boolean(last && (previousIsBack || stacks.length > 1 || !document.contains(last.protyle.element)));
+const isAvailable = (entry: IBackStack) => entry.type !== "plugin" || canRestoreTab(entry);
+
+const availableIndex = (source: IBackStack[], index: number) => {
+    while (index >= 0 && !isAvailable(source[index])) {
+        index--;
+    }
+    return index;
 };
 
-export const goBack = async (app: App) => {
-    const current = previousIsBack ? forwardStack[forwardStack.length - 1] :
-        window.siyuan.backStack[window.siyuan.backStack.length - 1];
-    const target = window.siyuan.backStack[window.siyuan.backStack.length - (previousIsBack ? 1 : 2)];
-    if (target && current?.protyle !== target.protyle) {
-        saveBackScroll();
-    }
-    if (window.siyuan.backStack.length === 0) {
-        if (forwardStack.length > 0) {
-            await focusStack(app, forwardStack[forwardStack.length - 1]);
-        }
-        return;
-    }
-    document.querySelector("#barForward")?.classList.remove("toolbar__item--disabled");
-    if (!previousIsBack &&
-        // 页签被关闭时应优先打开该页签，页签存在时即可返回上一步，不用再重置光标到该页签上
-        document.contains(window.siyuan.backStack[window.siyuan.backStack.length - 1].protyle.element)) {
-        forwardStack.push(window.siyuan.backStack.pop());
-    }
-    let stack = window.siyuan.backStack.pop();
-    while (stack) {
-        const isFocus = await focusStack(app, stack);
-        if (isFocus) {
-            forwardStack.push(stack);
-            break;
-        } else {
-            stack = window.siyuan.backStack.pop();
+const targetIndex = (back: boolean) => {
+    const source = back ? window.siyuan.backStack : forwardStack;
+    let index = source.length - 1;
+    if (index >= 0 && source === currentStack()) {
+        // 已关闭的文档本身仍是后退目标，已关闭的插件页签则跳过。
+        const current = source[index];
+        if (!back || !current.protyle || document.contains(current.protyle.element)) {
+            index--;
         }
     }
-    previousIsBack = true;
-    if (window.siyuan.backStack.length === 0) {
-        document.querySelector("#barBack")?.classList.add("toolbar__item--disabled");
-    }
+    return availableIndex(source, index);
 };
 
-export const goForward = async (app: App) => {
-    const current = previousIsBack ? forwardStack[forwardStack.length - 1] :
-        window.siyuan.backStack[window.siyuan.backStack.length - 1];
-    const target = forwardStack[forwardStack.length - (previousIsBack ? 2 : 1)];
-    if (target && current?.protyle !== target.protyle) {
-        saveBackScroll();
-    }
-    if (forwardStack.length === 0) {
-        if (window.siyuan.backStack.length > 0) {
-            await focusStack(app, window.siyuan.backStack[window.siyuan.backStack.length - 1]);
-        }
+export const hasBackHistory = () => targetIndex(true) >= 0;
+
+export const updateNavigationButtons = () => {
+    document.querySelector("#barBack")?.classList.toggle("toolbar__item--disabled", !hasBackHistory());
+    document.querySelector("#barForward")?.classList.toggle("toolbar__item--disabled", targetIndex(false) < 0);
+};
+
+const navigate = async (app: App, direction: TabHistoryDirection) => {
+    if (navigating && isAvailable(navigating.target)) {
         return;
     }
-    document.querySelector("#barBack")?.classList.remove("toolbar__item--disabled");
-    if (previousIsBack) {
+    const back = direction === "back";
+    const source = back ? window.siyuan.backStack : forwardStack;
+    const destination = back ? forwardStack : window.siyuan.backStack;
+    const current = currentStack().at(-1);
+    let index = targetIndex(back);
+    if (index < 0) {
+        if (!source.length && current?.protyle) {
+            await focusStack(app, current);
+        }
+        updateNavigationButtons();
+        return;
+    }
+    if (current?.protyle && current.protyle !== source[index].protyle) {
+        saveBackScroll();
+    }
+    while (index >= 0) {
+        const target = source[index];
+        const operation = {target};
+        navigating = operation;
+        try {
+            const restored = target.type === "plugin" ? await restoreTab(target, direction) : await focusStack(app, target);
+            // 等待回调时可能已打开另一篇文档，过期的恢复结果不能改写新分支。
+            if (navigating !== operation || restored === "cancelled") {
+                return;
+            }
+            if (restored) {
+                // 仅在恢复成功后移动当前记录，并跳过中间失效的页签。
+                if (source.at(-1) === current && target !== current && isAvailable(current)) {
+                    destination.push(current);
+                }
+                source.length = index;
+                destination.push(target);
+                previousIsBack = back;
+                break;
+            }
+            source.splice(index, 1);
+            index = availableIndex(source, index - 1);
+        } finally {
+            if (navigating === operation) {
+                navigating = undefined;
+            }
+        }
+    }
+    updateNavigationButtons();
+};
+
+export const goBack = (app: App) => navigate(app, "back");
+export const goForward = (app: App) => navigate(app, "forward");
+
+const startBranch = () => {
+    navigating = undefined;
+    if (previousIsBack && forwardStack.length > 0) {
         window.siyuan.backStack.push(forwardStack.pop());
     }
-
-    let stack = forwardStack.pop();
-    while (stack) {
-        const isFocus = await focusStack(app, stack);
-        if (isFocus) {
-            window.siyuan.backStack.push(stack);
-            break;
-        } else {
-            stack = forwardStack.pop();
-        }
-    }
+    forwardStack = [];
     previousIsBack = false;
-    if (forwardStack.length === 0) {
-        document.querySelector("#barForward")?.classList.add("toolbar__item--disabled");
+};
+
+const appendEntry = (entry: IBackStack) => {
+    const stacks = window.siyuan.backStack;
+    stacks.push(entry);
+    if (stacks.length > Constants.SIZE_UNDO) {
+        stacks.shift();
     }
+};
+
+export const writeTabHistory = (plugin: Plugin, options: {tabId: string, state: JSONValue}, replace: boolean) => {
+    if (!options?.tabId || (replace && navigating && isAvailable(navigating.target))) {
+        return false;
+    }
+    const entry = createTabEntry(plugin, options.tabId, options.state);
+    if (!entry) {
+        return false;
+    }
+    if (replace) {
+        const stacks = currentStack();
+        const current = stacks.at(-1);
+        if (current?.type !== "plugin" || current.id !== entry.id || !canRestoreTab(current)) {
+            return false;
+        }
+        stacks[stacks.length - 1] = entry;
+    } else {
+        startBranch();
+        appendEntry(entry);
+        updateNavigationButtons();
+    }
+    return true;
 };
 
 export const pushBackByClick = (protyle: IProtyle, target: HTMLElement, point?: {x: number, y: number}) => {
@@ -451,13 +502,7 @@ export const pushBack = (protyle: IProtyle, range?: Range, blockElement?: Elemen
     if (editElement) {
         const position = getSelectionOffset(editElement, undefined, range);
         const id = blockElement.getAttribute("data-node-id") || protyle.block.rootID;
-        // 后退后先将当前记录归还后退栈，再去重，确保新导航能够替换前进分支。
-        if (previousIsBack && forwardStack.length > 0) {
-            window.siyuan.backStack.push(forwardStack.pop());
-        }
-        forwardStack = [];
-        previousIsBack = false;
-        document.querySelector("#barForward")?.classList.add("toolbar__item--disabled");
+        startBranch();
         const lastStack = window.siyuan.backStack[window.siyuan.backStack.length - 1];
         if (lastStack && lastStack.protyle === protyle && lastStack.id === id && (
             (protyle.block.showAll && lastStack.zoomId === protyle.block.id) || (!lastStack.zoomId && !protyle.block.showAll)
@@ -465,18 +510,13 @@ export const pushBack = (protyle: IProtyle, range?: Range, blockElement?: Elemen
             lastStack.position = position;
             readingPositions.delete(lastStack);
         } else {
-            window.siyuan.backStack.push({
+            appendEntry({
                 position,
                 id,
                 protyle,
                 zoomId: protyle.block.showAll ? protyle.block.id : undefined,
             });
-            if (window.siyuan.backStack.length > Constants.SIZE_UNDO) {
-                window.siyuan.backStack.shift();
-            }
         }
-        if (window.siyuan.backStack.length > 1) {
-            document.querySelector("#barBack")?.classList.remove("toolbar__item--disabled");
-        }
+        updateNavigationButtons();
     }
 };

@@ -117,6 +117,17 @@ func TestAutomationClonePreservesPausedRules(t *testing.T) {
 		t.Fatal("copy changed the original rule or retained its source field")
 	}
 	source.Automations.Spec = 11
+	icon := "custom/task.png"
+	rule.Actions[0].PrimaryKeyIcon = &icon
+	copy = source.Clone()
+	if copied := copy.Automations.Rules[0].Actions[0].PrimaryKeyIcon; copied == nil || *copied != icon {
+		t.Fatal("copy lost the primary key icon assignment")
+	}
+	rule.Actions[1].UpdateBoundIcon = true
+	if rule.RequiredSpec() != 12 || source.Automations.ValidateSpec() == nil {
+		t.Fatal("a later bound icon action must raise the format to 12")
+	}
+	source.Automations.Spec = 13
 	future, _ := json.Marshal(source)
 	if _, err := ParseAttributeViewData(source.ID, future); err == nil {
 		t.Fatal("unknown automation format was accepted")

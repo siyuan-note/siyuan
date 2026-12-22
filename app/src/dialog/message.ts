@@ -108,10 +108,8 @@ export const showMessage = (message: string, timeout = 6000, type = "info", mess
 id="tempMessage"></div>`);
             tempMessages = document.getElementById("tempMessage");
         }
-        tempMessages.insertAdjacentHTML("beforeend", `<div style="background: white;padding: 8px 16px;border-radius: 6px;margin-bottom: 16px;"  
-data-timeout="${timeout}" 
-data-type="${type}" 
-data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
+        tempMessages.insertAdjacentHTML("beforeend", `<div class="b3-snackbar b3-snackbar__content"
+data-timeout="${timeout}" data-type="${type}" data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
         if (typeof repoNotice === "string") {
             tempMessages.lastElementChild.setAttribute("data-repo-notice", repoNotice);
         }

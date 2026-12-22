@@ -246,6 +246,7 @@ type SettingFlashcard struct {
 	// 空字符串或 null 清除首选卡包，顶栏左键打开卡包选择器。
 	PreferredReviewSetID string `json:"preferredReviewSetID" api:"optional,nullable"`
 	// 文档树自定义复习的排序偏好。未知字符串和 null 恢复 default，省略时保留原值。
+	DocumentReviewMode         string  `json:"documentReviewMode" api:"optional,nullable"`
 	DocumentNormalOrder        string  `json:"documentNormalOrder" api:"optional,nullable"`
 	DocumentReinforcementOrder string  `json:"documentReinforcementOrder" api:"optional,nullable"`
 	OpenMode                   int     `json:"openMode" api:"optional,nullable"`
@@ -439,6 +440,9 @@ type SettingFileTree struct {
 	// 默认 true；普通重新打开文档时恢复上次浏览位置，false 从开头打开。显式定位和页签位置恢复不受影响。
 	// 省略时保留现值，null 恢复默认。
 	RestoreDocPosition *bool `json:"restoreDocPosition" api:"optional,nullable"`
+	// 桌面端、移动端分别控制置顶区域是否独立滚动。默认均为 true，省略保留现值，null 恢复默认。
+	FixedPinnedDocs       *bool `json:"fixedPinnedDocs" api:"optional,nullable"`
+	MobileFixedPinnedDocs *bool `json:"mobileFixedPinnedDocs" api:"optional,nullable"`
 	// 单击文档图标或笔记本图标的行为：0 修改图标，1 展开或折叠子文档。无子文档时，1 在有可打开文档时打开文档，否则修改图标。
 	// 超出取值范围的输入按 0 处理。已废弃的 docIconClickExpand 不再读取，旧配置升级后回到 0。
 	DocIconClickMode int `json:"docIconClickMode" api:"optional,nullable"`

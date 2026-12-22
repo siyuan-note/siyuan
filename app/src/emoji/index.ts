@@ -1209,8 +1209,7 @@ export const openEmojiPanel = (
                 id,
                 attrs: {"icon": unicode}
             }, () => {
-                updateFileTreeEmoji(unicode, id);
-                updateOutlineEmoji(unicode, id);
+                updateDocumentEmoji(unicode, id);
             });
         }
         if (callback) {
@@ -1445,8 +1444,7 @@ export const openEmojiPanel = (
                         id: id,
                         attrs: {"icon": ""}
                     }, () => {
-                        updateFileTreeEmoji("", id);
-                        updateOutlineEmoji("", id);
+                        updateDocumentEmoji("", id);
                     });
                 }
                 if (callback) {
@@ -1488,8 +1486,7 @@ export const openEmojiPanel = (
                         id,
                         attrs: {"icon": unicode}
                     }, () => {
-                        updateFileTreeEmoji(unicode, id);
-                        updateOutlineEmoji(unicode, id);
+                        updateDocumentEmoji(unicode, id);
                     });
                 }
                 if (callback) {
@@ -1633,9 +1630,16 @@ export const openEmojiPanel = (
     });
 };
 
-export const updateOutlineEmoji = (unicode: string, id: string) => {
+const updateDocumentEmoji = (unicode: string, id: string) => {
+    updateFileTreeEmoji(unicode, id);
     /// #if !MOBILE
-    getAllModels().outline.forEach(model => {
+    const models = getAllModels();
+    models.editor.forEach(model => {
+        if (model.editor?.protyle.block.rootID === id) {
+            model.parent.setDocIcon(unicode);
+        }
+    });
+    models.outline.forEach(model => {
         if (model.blockId === id) {
             model.headerElement.nextElementSibling.firstElementChild.outerHTML = getFileTreeIconHTML(unicode, "file", "b3-list-item__graphic", true);
         }

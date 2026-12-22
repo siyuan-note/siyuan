@@ -12,6 +12,7 @@ type ContainerType = "editor" | "blockquote" | "list" | "callout" | "tab" | "sup
 class TestElement {
     parentElement: TestElement | null = null;
     children: TestElement[] = [];
+    queries = 0;
     readonly nodeType = 1;
     readonly tagName: string;
     private attrs: Record<string, string>;
@@ -94,6 +95,7 @@ class TestElement {
     }
 
     querySelectorAll(selector: string): TestElement[] {
+        this.queries++;
         if (selector.startsWith(":scope > ")) {
             return this.children.filter(child => child.matches(selector.replaceAll(":scope > ", "")));
         }
@@ -179,7 +181,8 @@ const fixture = (containerType: ContainerType = "editor") => {
         handleViewFoldSourceOperation: () => false, syncTrackedRanges: noop, applyViewFoldStates: noop,
         queueHeadingNumberRefresh: noop, refreshHeadingFoldIndicators: noop, shouldReloadForHeadingBatch: () => false,
         shouldReloadForEmbedConversion,
-        isInEmbedBlock: () => false, refreshSbResize: noop,
+        isInEmbedBlock: (element: TestElement) => element.parentElement?.closest('[data-type="NodeBlockQueryEmbed"]') || false,
+        refreshSbResize: noop, hideElements: noop,
         processRender: (element: TestElement) => record("process", element),
         highlightRender: (element: TestElement) => record("highlight", element),
         avRender: (element: TestElement) => record("av", element),
@@ -308,4 +311,82 @@ test("undo restores and renders every root when the previous anchor and editor c
     assertRendered(f.rendered, ["first", "second"]);
     assert.deepEqual(f.focused, ["first"]);
     assert.deepEqual(f.root.children.map(item => item.getAttribute("data-node-id")), ["first", "second"]);
+});
+
+const localParagraphBatch = (count: number, anchor: "previousID" | "nextID" = "previousID") => {
+    const f = fixture();
+    const operations = Array.from({length: count}, (_, i) => f.operation(anchor, block("p" + i)));
+    const after = f.root.lastElementChild;
+    for (const operation of operations) {
+        after.insertAdjacentHTML("beforebegin", operation.data as string);
+    }
+    if (anchor === "previousID") {
+        operations.reverse();
+    }
+    return {...f, operations};
+};
+
+for (const anchor of ["previousID", "nextID", "empty"] as const) {
+    test(`local paragraph paste at ${anchor} bounds editor scans independently of the batch size`, () => {
+        for (const size of [32, 256]) {
+            const f = localParagraphBatch(size, anchor === "empty" ? "previousID" : anchor);
+            if (anchor === "empty") {
+                f.root.firstElementChild.remove();
+                f.operations.push({action: "delete", id: "before"});
+            }
+            const before = f.root.children.slice();
+            const original = structuredClone(f.operations);
+            f.api.transaction(f.protyle, f.operations);
+            f.commit();
+            assert.ok(f.root.queries <= 5, `${f.root.queries} editor scans for ${size} paragraphs`);
+            assert.deepEqual(f.operations, original);
+            assert.deepEqual(f.root.children, before);
+            assertRendered(f.rendered, []);
+        }
+    });
+}
+
+test("batch insertions still resolve anchors created by earlier operations", () => {
+    const f = fixture();
+    const operations = Array.from({length: 32}, (_, i) => ({
+        ...f.operation("previousID", block("p" + i)),
+        previousID: i ? "p" + (i - 1) : "before",
+    }));
+    f.api.transaction(f.protyle, operations);
+    assert.deepEqual(f.root.children.map(item => item.getAttribute("data-node-id")),
+        ["before", ...operations.map(op => op.id), "after"]);
+    assertRendered(f.rendered, operations.map(op => op.id), true);
+});
+
+test("a missing local paragraph or an additional anchor copy still receives the insertion", () => {
+    const f = localParagraphBatch(32);
+    f.root.querySelector('[data-node-id="p31"]').remove();
+    const duplicate = f.operation("previousID", block("copy", "NodeBlockquote", [block("before")]));
+    f.root.lastElementChild.insertAdjacentHTML("afterend", duplicate.data as string);
+    const copy = f.root.lastElementChild;
+    f.api.transaction(f.protyle, f.operations);
+    assert.equal(f.root.querySelectorAll('[data-node-id="p31"]').length, 2);
+    assert.equal(copy.childElementCount, 33);
+});
+
+test("batch paste refreshes affected embeds only after commit", () => {
+    const f = localParagraphBatch(32);
+    f.root.append(new TestElement(block("embed", "NodeBlockQueryEmbed", [block("before")])));
+    f.api.transaction(f.protyle, f.operations);
+    assert.deepEqual(f.rendered.block, []);
+    f.commit();
+    assert.deepEqual(f.rendered.block, ["embed"]);
+});
+
+test("batch commit finds current database roots, descendants and copies in response order", () => {
+    const f = localParagraphBatch(32);
+    f.api.transaction(f.protyle, f.operations);
+    f.root.querySelector('[data-node-id="p1"]').remove();
+    f.root.append(new TestElement(block("p1", "NodeAttributeView")),
+        new TestElement(block("p1", "NodeBlockquote", [block("nested", "NodeAttributeView")])),
+        new TestElement(block("p2", "NodeAttributeView")), new TestElement(block("other", "NodeAttributeView")));
+    f.root.queries = 0;
+    f.commit();
+    assert.deepEqual(f.rendered.av, ["p2", "p1", "nested"]);
+    assert.ok(f.root.queries <= 2);
 });

@@ -104,13 +104,14 @@
     --b3-menu-icon-color: var(--b3-theme-on-surface);
 
     /* 提示 */
-    --b3-tooltips-background: #312f35;
-    --b3-tooltips-color: var(--b3-theme-background-light);
-    --b3-tooltips-second-color: #bcbcc4;
-    --b3-snackbar-background: #343941;
-    --b3-snackbar-color: #f5f6f8;
-    --b3-snackbar-error: #ffaaa2;
-    --b3-tooltips-shadow: 0 2px 8px rgba(0, 0, 0, .1);
+    --b3-tooltips-background: var(--b3-theme-background);
+    --b3-tooltips-color: var(--b3-theme-on-background);
+    --b3-tooltips-second-color: var(--b3-theme-on-surface);
+    --b3-tooltips-link-color: var(--b3-theme-primary-text);
+    --b3-snackbar-background: var(--b3-theme-background);
+    --b3-snackbar-color: var(--b3-theme-on-background);
+    --b3-snackbar-error: var(--b3-theme-error-text);
+    --b3-tooltips-shadow: 0 0 0 1px var(--b3-config-divider), 0 2px 8px rgba(0, 0, 0, .1);
 
     /* 为空提示 */
     --b3-empty-color: #7a8390;
@@ -283,6 +284,13 @@
 
     /* 父块颜色 */
     --b3-parent-background: var(--b3-theme-background);
+}
+
+/* 图片查看器的工具栏仍使用深色按钮，悬浮和聚焦时图标为白色 */
+.viewer-toolbar,
+.viewer-button {
+    --b3-tooltips-background: #312f35;
+    --b3-tooltips-color: var(--b3-theme-background-light);
 }
 
 /* 微软字体斜体会被相邻背景遮挡，将 arial 放置其前 https://github.com/siyuan-note/siyuan/issues/11841 */

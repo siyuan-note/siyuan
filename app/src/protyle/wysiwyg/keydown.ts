@@ -145,6 +145,7 @@ import {getTopBarHeight} from "../../layout/getTopBarHeight";
 import {getAVTemplateInteractiveElement} from "../render/av/attributeValue";
 import {focusAVByArrow, getAVVerticalGoalX} from "../render/av/focus";
 import {hideMessage, showMessage} from "../../dialog/message";
+import {renderMessageAction} from "../../dialog/messageAction";
 import {isMobile} from "../../util/functions";
 import {confirmBlockRef} from "../../util/checkBlockRef";
 import {scheduleCaretScroll, scheduleOffscreenCaretScroll} from "./caretScroll";
@@ -208,11 +209,7 @@ const showSelectAllTip = () => {
     if (selectAllTipShown || window.siyuan.config.appearance.notifications?.selectAllTip === false) {
         return;
     }
-    const messageId = showMessage(`<div class="fn__flex fn__flex-wrap">
-<span class="fn__flex-center">${window.siyuan.languages.selectAllTip.replace("${hotkey}", updateHotkeyTip("⌘A"))}</span>
-<span class="fn__space"></span>
-<button type="button" class="b3-button b3-button--white">${window.siyuan.languages.doNotRemindAgain}</button>
-</div>`, 0, "info", "selectAllTip");
+    const messageId = showMessage(renderMessageAction(window.siyuan.languages.selectAllTip.replace("${hotkey}", updateHotkeyTip("⌘A")), window.siyuan.languages.doNotRemindAgain), 0, "info", "selectAllTip");
     if (!messageId) {
         return;
     }

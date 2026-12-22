@@ -15,6 +15,7 @@ const compiled = (file: string, mobile: boolean) => transpileModule(require("ifd
 for (const mode of ["settings", "main", "document", "mobile"]) {
     test(`plugin teardown preserves resource cleanup and scopes layout updates (${mode})`, () => {
         const updates: string[] = [];
+        const history: string[] = [];
         const cleaned: string[] = [];
         const errors: unknown[][] = [];
         const plugin = {name: "sample", models: {}, docks: {}, topBarIcons: [] as Element[], statusBarIcons: [] as Element[],
@@ -28,6 +29,8 @@ for (const mode of ["settings", "main", "document", "mobile"]) {
         const window = {siyuan: {layout: mode === "settings" ? {} : {layout: {children: []}},
             config: {appearance: {hideToolbar: false}}, languages: {}, storage: {}}};
         const dependencies = {
+            deactivateTabHistory: () => history.push("deactivate"),
+            updateNavigationButtons: () => history.push("buttons"),
             cancelPluginColorPickers,
             cancelPluginDatePickers,
             Constants: {}, isSettingsWindow: () => mode === "settings", isWindow: () => ["settings", "document"].includes(mode),
@@ -61,6 +64,7 @@ for (const mode of ["settings", "main", "document", "mobile"]) {
         }});
         teardown.destroyPlugin(app, plugin, false);
         assert.deepEqual(errors, []);
+        assert.deepEqual(history, ["main", "document"].includes(mode) ? ["deactivate", "buttons"] : []);
         assert.deepEqual(cleaned, ["color picker", "date picker", "kernel", "event bus", "flashcard types", "icons", "style"]);
         assert.throws(() => getDatePickerOwner(plugin), /live Plugin/);
         assert.equal(app.plugins.length, 0);

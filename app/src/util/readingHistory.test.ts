@@ -6,7 +6,7 @@ import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} fr
 import {restoreTabPosition, saveTabPosition} from "../protyle/scroll/tabPosition";
 
 const source = createSourceFile("backForward.ts", readFileSync("src/util/backForward.ts", "utf8"));
-const names = ["readingPositions", "saveBackScroll", "focusStack"];
+const names = ["currentStack", "readingPositions", "saveBackScroll", "focusStack"];
 const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => names.includes(item.name.getText(source))));
 const compiled = transpileModule(declarations.map(item => item.getText(source).replace(/^export /, "")).join("\n") +

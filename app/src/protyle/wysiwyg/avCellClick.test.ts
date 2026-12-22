@@ -62,7 +62,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
     const inserted: Array<{row: HTMLElement, above: boolean}> = [];
     let contextRow: HTMLElement;
     let contextEmbed: HTMLElement;
-    let keyboardSelection: {cells: HTMLElement[], focus: {groupID: string, rowID: string, colID: string}};
+    let keyboardSelection: {cells: HTMLElement[], input?: ReturnType<typeof point>, focus: {groupID: string, rowID: string, colID: string}};
     let anchorCell: HTMLElement;
     let focusCell: HTMLElement;
     const closest = (target: Node, name: string) =>
@@ -151,6 +151,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
         getAvBodyData: () => ({rows: [{id: "row"}]}),
         getAVCellSelection: () => keyboardSelection || selectedRange(), getAVItemSelection() {}, getAVSelectedItems: (): never[] => [],
         openAVRangeInput: (_protyle: unknown, _block: HTMLElement, open: (cell: HTMLElement) => void) => {
+            keyboardSelection.input = point(keyboardSelection.cells[0]);
             open(keyboardSelection.cells[0]);
             return true;
         },
@@ -326,6 +327,11 @@ const checkClicks = async (code: string, mobile: boolean) => {
             keyboardSelection = {cells: [start, end], focus: {groupID: "", rowID: "row", colID: end.dataset.colId}};
             activate("Enter", "starts range entry at the first editable cell");
             activate(" ", "starts range entry at the first editable cell");
+            const count = opened.length;
+            delete keyboardSelection.input;
+            const typed = press("4", {keyCode: 52});
+            check(!typed.defaultPrevented && opened.length === count + 1 && opened.at(-1) === start,
+                view + ": typing delivers the first character to the active cell");
             keyboardSelection = undefined;
             activate(" ", "edits the selected cell");
             const before = opened.length;

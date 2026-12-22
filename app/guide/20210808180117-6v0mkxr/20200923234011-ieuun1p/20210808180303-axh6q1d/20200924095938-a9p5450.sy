@@ -6,7 +6,7 @@
 		"id": "20200924095938-a9p5450",
 		"title": "Theme",
 		"type": "doc",
-		"updated": "20261128154408"
+		"updated": "20261222090908"
 	},
 	"Children": [
 		{
@@ -517,7 +517,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-ne4hl8i",
-				"updated": "20261128154408"
+				"updated": "20261222090908"
 			},
 			"Children": [
 				{
@@ -588,6 +588,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " to sort by the first listing time recorded by the marketplace. Packages with missing or invalid dates appear last."
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-apo2rb3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-apo2rb3",
+				"updated": "20261222090908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Downloaded"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Plugin"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " clear the search box and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom Sorting"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Hover over a plugin card to reveal the six-dot handle on the left. On touchscreens the handle stays visible. Drag it, or focus it with Tab and use the up and down arrow keys. The order is saved locally and stays the same when you enable, disable or update a plugin."
 				}
 			]
 		},

@@ -34,7 +34,11 @@ const getAppSlot = (browser: boolean, mobile: boolean, invoke?: Invoke, slotKey 
             if (name === "../../constants") {
                 return {Constants: {SIYUAN_GET: "siyuan-get"}};
             }
-            if (name === "../../mobile/menu/workspaceManager") return {canManageMobileWorkspaces: () => false};
+            if (name === "../../mobile/menu/workspaceManager") return {canManageMobileWorkspaces: () => workspaces};
+            if (name === "../util/resourceConfig") {
+                return {requestMobileWorkspaceSelection: (enabled?: boolean) =>
+                    invoke("workspaceSelection", {cmd: "workspaceSelection", enabled})};
+            }
             if (name === "../../util/hostCapabilities") {
                 return {getHostCapabilities: () => ({importExport: false, workspaces})};
             }
@@ -158,7 +162,7 @@ const controls = (key = "accessibilitySupport") => {
     return {root, input, status, change: () => change()};
 };
 
-test("only local desktop clients offer workspace selection on startup", async () => {
+test("local desktop clients offer workspace selection on startup", async () => {
     let enabled = false;
     const slotFor = (browser: boolean, mobile: boolean, workspaces: boolean) =>
         getAppSlot(browser, mobile, async (channel, data) => {
@@ -171,7 +175,7 @@ test("only local desktop clients offer workspace selection on startup", async ()
             return {enabled};
         }, "workspaceSelection", [], "http", workspaces);
     assert.equal(slotFor(true, false, true), undefined);
-    assert.equal(slotFor(false, true, true), undefined);
+    assert.equal(slotFor(false, true, false), undefined);
     assert.equal(slotFor(false, false, false), undefined);
     for (const value of [true, false]) {
         const slot = slotFor(false, false, true);
@@ -246,4 +250,27 @@ test("save failures restore the previous choice and allow retry", async () => {
     assert.equal(view.input.checked, false);
     assert.equal(view.input.disabled, false);
     assert.equal(view.status.textContent, "accessibilitySupportError");
+});
+
+test("mobile workspace selection follows workspace permissions and persists both switch values", async () => {
+    let enabled = false;
+    const invoke: Invoke = async (key, data) => {
+        assert.equal(key, "workspaceSelection");
+        if (data.enabled !== undefined) {
+            enabled = data.enabled;
+        }
+        return {enabled};
+    };
+    assert.equal(getAppSlot(true, true, invoke, "workspaceSelection"), undefined);
+    for (const value of [true, false]) {
+        const slot = getAppSlot(true, true, invoke, "workspaceSelection", [], "http", true);
+        assert.ok(slot);
+        const view = controls(slot.key);
+        await slot.afterMount(view.root);
+        assert.equal(view.input.disabled, false);
+        assert.equal(view.input.checked, !value);
+        view.input.checked = value;
+        await view.change();
+        assert.equal(enabled, value);
+    }
 });

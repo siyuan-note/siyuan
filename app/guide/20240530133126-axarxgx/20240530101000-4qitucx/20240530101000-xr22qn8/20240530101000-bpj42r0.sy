@@ -7,7 +7,7 @@
 		"id": "20240530101000-bpj42r0",
 		"title": "テーマ",
 		"type": "doc",
-		"updated": "20261128154408"
+		"updated": "20261222090908"
 	},
 	"Children": [
 		{
@@ -558,7 +558,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-gg0kaqr",
-				"updated": "20261128154408"
+				"updated": "20261222090908"
 			},
 			"Children": [
 				{
@@ -625,6 +625,43 @@
 				{
 					"Type": "NodeText",
 					"Data": " を選ぶと、マーケットプレイスに記録された初回掲載日時で並べ替えられます。日時が欠けているか無効なパッケージは末尾に表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-gaps1fv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-gaps1fv",
+				"updated": "20261222090908"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ダウンロード済み"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "プラグイン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で検索欄を空にして "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カスタムソート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。プラグインカードにマウスポインターを合わせると、左側に 6 点のハンドルが表示されます。タッチ端末では常に表示されます。ハンドルをドラッグするか、Tab キーでハンドルにフォーカスを合わせ、上下の矢印キーで並べ替えます。順序は端末に保存され、プラグインを有効化、無効化、更新しても変わりません。"
 				}
 			]
 		},

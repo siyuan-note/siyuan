@@ -143,6 +143,11 @@ test("inline dates share a calendar, validate drafts, isolate keys and preserve 
         const clock = modules.inline.bindInlineDatePicker(timeHost, time, {languages});
         equal(timeHost.querySelectorAll("table, .date-picker__fields, button").length, 0, "Time has no duplicate UI");
         equal(time.type, "text", "Time cannot invoke a native popup");
+        const clipboardData = new DataTransfer();
+        clipboardData.setData("text/plain", "20:59:24");
+        time.setSelectionRange(0, 2);
+        time.dispatchEvent(new ClipboardEvent("paste", {clipboardData, bubbles: true, cancelable: true}));
+        equal(time.value, "20:59:24", "A standalone precise clock accepts a whole time over the selected hour");
         clock.destroy();
         const initialText = document.createElement("input");
         initialText.type = "text";

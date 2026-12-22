@@ -343,6 +343,31 @@
     }
   }
 
+  &__v2-anki-face {
+    [data-flashcard-front],
+    [data-flashcard-answer] > .protyle-wysiwyg {
+      padding: 8px;
+    }
+
+    [data-flashcard-answer] > .protyle-wysiwyg > hr {
+      width: 100%;
+      margin: 0 0 16px;
+      border: 0;
+      border-bottom: 1px solid currentColor;
+      opacity: .2;
+    }
+  }
+
+  &__v2-anki-field {
+    overflow-wrap: anywhere;
+
+    > audio {
+      max-width: 100%;
+      width: 220px;
+      vertical-align: middle;
+    }
+  }
+
   &__v2-source-history {
     min-height: 0;
     gap: 12px;
@@ -1869,6 +1894,22 @@
     }
   }
 
+  &__v2-deck-search {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+    flex-shrink: 0;
+  }
+
+  &__v2-disclosure > &__v2-deck-search {
+    margin-bottom: 8px;
+  }
+
+  &__v2-checkbox[data-deck-name] {
+    min-height: 24px;
+    overflow-wrap: anywhere;
+  }
+
   &__v2-picker-resume {
     max-width: 40%;
     overflow: hidden;
@@ -2195,9 +2236,22 @@
     min-width: 120px;
   }
 
-  > button:focus-visible {
+  button:focus-visible {
     @include mixin.focus-ring(2px, -2px);
   }
+
+  &:first-child [data-type="deckUp"],
+  &:last-child [data-type="deckDown"] {
+    visibility: hidden;
+  }
+}
+
+.card__v2-review-set-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  margin-inline-start: auto;
 }
 
 .card__v2-context-block {

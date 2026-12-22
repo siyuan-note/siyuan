@@ -50,6 +50,12 @@ const browserCases = async (source: string, css: string, themes: string[]) => {
                 document.body.append(expected);
                 check.equal(style.color, getComputedStyle(expected).color);
                 check.equal(style.backgroundColor, getComputedStyle(expected).backgroundColor);
+                if (index === 0) {
+                    expected.style.color = "var(--b3-theme-on-background)";
+                    expected.style.backgroundColor = "var(--b3-theme-background)";
+                    check.equal(style.color, getComputedStyle(expected).color);
+                    check.equal(style.backgroundColor, getComputedStyle(expected).backgroundColor);
+                }
                 expected.remove();
                 check.equal(tooltip.textContent, edge.dataset.tooltip);
                 check.equal(tooltip.querySelector("tag"), null);

@@ -551,6 +551,70 @@
 					]
 				},
 				{
+					"ID": "20261220202648-0sf0980",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261220202648-0sf0980",
+						"updated": "20261220202648"
+					},
+					"Children": [
+						{
+							"ID": "20261220202648-wgsdefn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261220202648-wgsdefn",
+								"updated": "20261220202648"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Assign a shortcut in "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Keymap"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "General"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Lock all encrypted notebooks"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to lock every encrypted notebook in this workspace, including those expanded in the document tree or with open documents"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20260907120000-en00028",
 					"Type": "NodeListItem",
 					"ListData": {

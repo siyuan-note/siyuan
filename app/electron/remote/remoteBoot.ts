@@ -122,9 +122,7 @@ const showBootPage = async ({createBootWindow, loadBootWindow, getBootWindow}: R
     if (!currentBoot) {
         return false;
     }
-    if (state.startup.openAsHidden) {
-        currentBoot.minimize();
-    } else {
+    if (!state.startup.openAsHidden) {
         currentBoot.show();
     }
     return true;

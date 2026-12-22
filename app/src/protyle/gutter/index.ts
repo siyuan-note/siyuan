@@ -2947,7 +2947,7 @@ export class Gutter {
             window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu([id])).element);
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "flashcardReviewSubtree",
-                icon: "iconPlay",
+                icon: "iconPlayOutline",
                 label: window.siyuan.languages.flashcardReviewSubtree,
                 click: () => openFlashcardV2BlockScope(protyle.app, id, type, "review"),
             }).element);

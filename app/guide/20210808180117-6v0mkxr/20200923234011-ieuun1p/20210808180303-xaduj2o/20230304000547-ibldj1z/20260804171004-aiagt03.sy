@@ -1860,7 +1860,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a passage in a note and choose Quote in Agent Chat. In a conversation, quote a selection or an entire message. You can include several quotes in one message and follow each back to its source after sending."
+					"Data": "Select a passage in a note and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Quote in Agent Chat"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". On desktop, right-click a selection inside a code block to find this command. In a conversation, quote a selection or an entire message. You can include several quotes in one message and follow each back to its source after sending."
 				}
 			]
 		},

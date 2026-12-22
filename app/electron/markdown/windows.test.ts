@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 import {test} from "node:test";
-const {EventEmitter} = require("node:events");
+const {EventEmitter, once} = require("node:events");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const os = require("node:os");
@@ -8,6 +8,7 @@ const {createMarkdownWindows, registerMarkdownSchemes} = require("./windows");
 const {MarkdownDesktopHost} = require("./host");
 const {windowControls} = require("../fixtures/windowControlsStub.cjs");
 const {isDevToolsShortcut, toggleDevTools} = require("../window/devToolsDock");
+const {createWindowGeometryStore} = require("../window/windowGeometry");
 
 const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boolean; theme?: string; dark?: boolean; onAppearance?: () => void;
     openBlockLink?: (blockID: string, source?: string) => boolean} = {}) => {
@@ -50,6 +51,11 @@ const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boole
         isMinimized() { return false; }
         isMaximized() { return this.maximized || false; }
         isFullScreen() { return this.fullscreen || false; }
+        setFullScreen(value) { this.fullscreen = value; }
+        getNormalBounds() {
+            const {x = 0, y = 0, width, height} = this.options;
+            return this.bounds ?? {x, y, width, height};
+        }
         minimize() { this.minimized = true; }
         maximize() { this.maximized = true; this.emit("maximize"); }
         unmaximize() { this.maximized = false; this.emit("unmaximize"); }
@@ -77,7 +83,11 @@ const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boole
     const dialog = {showMessageBox: async () => ({response: 0}), showOpenDialog: async () => ({canceled: true}), showSaveDialog: async () => ({canceled: true})};
     const host = new MarkdownDesktopHost({directory: path.join(directory, "config", "recovery")});
     let emptied = 0;
+    const display = {workArea: {x: 0, y: 0, width: 1920, height: 1040}};
+    const screen = {getAllDisplays: () => [display], getDisplayMatching: () => display};
+    const stateFile = path.join(directory, "config", "window-state.json");
     const manager = createMarkdownWindows({app: {getLocale: () => "en"}, BrowserWindow,
+        createWindowState: file => createWindowGeometryStore(file, screen, () => undefined),
         nativeTheme: Object.assign(new EventEmitter(), {shouldUseDarkColors: options.dark ?? false}),
         ipcMain: {handle: (_channel, callback) => { receive = callback; }}, dialog,
         shell: {openExternal: async url => opens.push(url), showItemInFolder: file => reveals.push(file)}, rootDirectory: appDirectory,
@@ -99,8 +109,65 @@ const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boole
         assert.equal(path.dirname(path.resolve(directory)), path.resolve(os.tmpdir()));
         await fs.rm(directory, {recursive: true, force: true, maxRetries: 3});
     });
-    return {directory, build, manager, host, windows, call, dialog, opens, reveals, emptied: () => emptied};
+    return {directory, build, manager, host, windows, call, dialog, opens, reveals, stateFile, emptied: () => emptied};
 };
+
+const approveClose = async (window, call) => {
+    const {sessionId} = await call(window, "bootstrap");
+    window.webContents.on("send", async (_channel, command) => {
+        if (command.type !== "close") return;
+        await call(window, "host:releaseSession", {sessionId, targetGeneration: 0});
+        await call(window, "response", {id: command.id, accepted: true});
+    });
+};
+
+test("Markdown windows remember their own bounds and maximization independently of the main window", async t => {
+    const {directory, manager, call, stateFile} = await fixture(t);
+    const mainFile = path.join(directory, "windowState.json");
+    const mainState = JSON.stringify({x: 50, y: 60, width: 1300, height: 900, isMaximized: false, fullscreen: false});
+    await fs.writeFile(mainFile, mainState);
+    const first = await manager.open();
+    assert.equal(first.options.x, undefined);
+    assert.equal(first.options.y, undefined);
+    assert.deepEqual(first.getNormalBounds(), {x: 0, y: 0, width: 1000, height: 760});
+    first.bounds = {x: 145, y: 90, width: 420, height: 320};
+    first.maximize();
+    await approveClose(first, call);
+    const closed = once(first, "closed");
+    first.close();
+    await closed;
+    assert.equal(await fs.readFile(mainFile, "utf8"), mainState);
+    assert.equal(JSON.parse(await fs.readFile(stateFile, "utf8")).x, first.bounds.x);
+    const next = await manager.open();
+    assert.deepEqual(next.getNormalBounds(), first.bounds);
+    assert.equal(next.isMaximized(), true);
+    assert.equal(next.isFullScreen(), false);
+});
+
+test("the last Markdown window at quit is restored on a reachable display", async t => {
+    const {manager, call} = await fixture(t);
+    const first = await manager.open();
+    const last = await manager.open();
+    last.setFullScreen(true);
+    last.bounds = {x: 3500, y: 100, width: 800, height: 600};
+    await approveClose(first, call);
+    await approveClose(last, call);
+    assert.equal(await manager.closeAll(), true);
+    manager.cancelQuit();
+    const restored = await manager.open();
+    assert.deepEqual(restored.getNormalBounds(), {x: 1120, y: 100, width: 800, height: 600});
+    assert.equal(restored.isMaximized(), false);
+    assert.equal(restored.isFullScreen(), true);
+});
+
+test("unreadable Markdown window state does not block opening or closing", async t => {
+    const {manager, call, stateFile} = await fixture(t);
+    await fs.mkdir(stateFile, {recursive: true});
+    const window = await manager.open();
+    assert.equal(window.options.width, 1000);
+    await approveClose(window, call);
+    assert.equal(await manager.closeAll(), true);
+});
 
 test("revealing a file uses only the current authorized target and ignores renderer paths", async t => {
     const {directory, manager, call, reveals} = await fixture(t);
@@ -559,7 +626,7 @@ test("duplicate opens focus their owner and picker reservations are cancelled ex
 });
 
 test("quit cancellation thaws windows and close requires completed host release", async t => {
-    const {manager, call, emptied} = await fixture(t);
+    const {manager, call, emptied, stateFile} = await fixture(t);
     const window = await manager.open();
     const bootstrap = await call(window, "bootstrap");
     const commands = [];
@@ -572,6 +639,7 @@ test("quit cancellation thaws windows and close requires completed host release"
     assert.ok(commands.includes("cancel-quit"));
     assert.equal(await manager.closeAll(), false);
     assert.equal(window.isDestroyed(), false);
+    await assert.rejects(fs.stat(stateFile), {code: "ENOENT"});
     window.webContents.removeAllListeners("send");
     window.webContents.on("send", async (_channel, command) => {
         if (command.type !== "close") return;

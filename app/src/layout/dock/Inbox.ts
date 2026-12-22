@@ -11,7 +11,7 @@ import {Model} from "../Model";
 import {needSubscribe} from "../../util/needSubscribe";
 import {MenuItem} from "../../menus/Menu";
 import {confirmDialog} from "../../dialog/confirmDialog";
-import {normalizeDocumentTitle} from "../../editor/rename";
+import {truncateDocumentTitle} from "../../editor/rename";
 import {movePathTo} from "../../util/pathName";
 import {documentCreateRequest} from "../../util/documentCreate";
 import {createConfiguredDocument} from "../../util/configuredDocument";
@@ -22,6 +22,13 @@ import {escapeHtml, escapeHtmlTextAndAttr, escapeMarkdownPlainText} from "../../
 import {emitOpenMenu} from "../../plugin/EventBus";
 import {isExternalURLAllowed, sanitizeKernelHTML} from "../../util/hostCapabilities";
 import {showMessage} from "../../dialog/message";
+
+// 剪藏标题按内核 normalizeTitleText 的规则保留可打印字符、全角空格和 Emoji 连字符，截断后再去掉末尾空格。
+const inboxDocumentTitle = (title: string) => {
+    const text = title.replace(/\u00a0/g, " ").replace(/[^\p{L}\p{M}\p{N}\p{P}\p{S} \u3000\u200d]/gu, "").trim();
+    const result = truncateDocumentTitle(text).trimEnd();
+    return result === "." || result === ".." ? "" : result;
+};
 
 export class Inbox extends Model {
     private element: Element;
@@ -444,7 +451,7 @@ ${content}
                             this.moveTargets.set(idItem, target);
                         }
                         const request = documentCreateRequest(target.notebook, target.path, target.id,
-                            normalizeDocumentTitle(response.data.shorthandTitle), md);
+                            inboxDocumentTitle(response.data.shorthandTitle), md);
                         let completed = false;
                         await createConfiguredDocument({
                             notebook: target.notebook, contextID: request.parentID, purpose: "document",

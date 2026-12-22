@@ -70,8 +70,10 @@ const runElectron = async () => {
         assert.equal(parent.contentView.children.length, 0);
     }
     const dismissed = await show("light");
-    await dismissed.view.webContents.executeJavaScript("document.getElementById('open').click()");
+    // 点击会关闭视图，放到下一轮事件循环，让当前脚本先返回，避免渲染帧在答复前被销毁。
+    await dismissed.view.webContents.executeJavaScript("setTimeout(() => document.getElementById('open').click(), 0)");
     assert.equal(await dismissed.decision, false);
+    assert.equal(parent.contentView.children.length, 0);
     const stale = await show("dark");
     await parent.loadURL("data:text/html,another-workspace");
     assert.equal(await stale.decision, false);

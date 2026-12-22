@@ -992,6 +992,61 @@
     &__content {
       margin: 1px 16px;
 
+      &[data-custom-order="false"] .config-bazaar__drag,
+      &[data-filtered="true"] .config-bazaar__drag {
+        display: none;
+      }
+
+      &[data-custom-order="true"] > [data-package-source="downloaded"][data-package-type="plugins"] {
+        --bazaar-drag-width: var(--bazaar-plugin-drag-width, 32px);
+      }
+
+      .b3-card:hover > .config-bazaar__drag,
+      .config-bazaar__drag:focus-visible {
+        opacity: 1;
+      }
+
+      .config-bazaar__drag {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--bazaar-drag-width);
+        padding: 0;
+        justify-content: center;
+        outline-offset: -2px;
+        cursor: grab;
+        touch-action: none;
+
+        > svg {
+          flex-shrink: 0;
+          pointer-events: none;
+        }
+
+        &:active {
+          cursor: grabbing;
+        }
+
+        @media (hover: none), (pointer: coarse) {
+          opacity: 1;
+
+          // 仅扩大手柄中部的触摸区域，保留卡片上下两端的滚动手势。
+          &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 44px;
+            height: 44px;
+          }
+        }
+      }
+
+      .b3-card.dragover__top {
+        box-shadow: inset 0 2px var(--b3-theme-primary);
+      }
+
+      .b3-card.dragover__bottom {
+        box-shadow: inset 0 -2px var(--b3-theme-primary);
+      }
+
       > .b3-list > .b3-list--empty {
         padding-inline: 0;
       }
@@ -1021,7 +1076,7 @@
         align-self: center;
         grid-column: 1;
         grid-row: 1 / span 2;
-        margin: 0 0 0 16px;
+        margin: 0 0 0 var(--bazaar-drag-width, 16px);
       }
 
       > .fn__flex-1 {

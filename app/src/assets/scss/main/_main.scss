@@ -711,6 +711,13 @@ html.window-controls-overlay {
     }
   }
 
+  &__location {
+    align-self: center;
+    flex-shrink: 0;
+    min-height: 24px;
+    margin-inline: -4px;
+  }
+
   &__backgroundtask {
     display: flex;
     color: var(--b3-theme-on-surface);

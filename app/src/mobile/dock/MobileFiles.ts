@@ -63,7 +63,7 @@ export class MobileFiles extends Model {
     private selectionElement: HTMLElement;
 
     private multiSelect = false;
-    private pinnedDocs: PinnedDocs;
+    public readonly pinnedDocs: PinnedDocs;
     private closeElement: HTMLElement;
     private reloadNotebookInfoTimeout: number;
     private lifecycleEvents = new AbortController();

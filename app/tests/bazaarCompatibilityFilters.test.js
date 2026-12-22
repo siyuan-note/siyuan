@@ -23,6 +23,7 @@ const compileSources = () => {
     const object = declaration(source, "bazaar").declarationList.declarations[0].initializer;
     const methods = ["_activateMount", "_invalidateMount", "_captureMount", "_beginBazaarRequest",
         "_isMountCurrent", "_isBazaarRequestCurrent", "genHTML", "_genCardHTML", "_genPackageIconHTML",
+        "_sortDownloadedPackages", "_preserveDownloadedOrder", "_reorderDownloadedCards", "_genPluginDragHTML",
         "_genFundingHTML", "_genIncompatibleChipHTML", "_genDeprecatedChipHTML", "_genUpdateButtonHTML",
         "_genUpdateButtonAriaLabel", "_cacheBazaarDeprecations", "_initBazaarPanel", "_getDetailKey",
         "_getPackageDetail", "_stopBazaarCardWatcher", "_disposeBazaarCardRender", "_isBazaarCardRenderCurrent",
@@ -243,6 +244,44 @@ const setupFixture = async ({sources, languages, mobile}) => {
     await remount();
 };
 
+const checkPluginHandle = async mobile => {
+    const assert = require("node:assert/strict");
+    const {bazaar} = window.fixture;
+    const list = bazaar.element.querySelector("#configBazaarDownloaded");
+    const original = list.innerHTML;
+    list.dataset.customOrder = "true";
+    list.dataset.filtered = "false";
+    list.innerHTML = `<div class="b3-card" data-package-source="downloaded" data-package-type="plugins">${bazaar._genPluginDragHTML("plugins")}
+        <div class="b3-card__img">${bazaar._genPackageIconHTML("")}</div>
+        <div class="fn__flex-1"><div class="b3-card__info">Plugin</div></div>
+        <div class="b3-card__actions b3-card__actions--right"><input class="b3-switch" type="checkbox"></div></div>`;
+    const card = list.firstElementChild;
+    const handle = card.querySelector(".config-bazaar__drag");
+    const bounds = card.getBoundingClientRect();
+    const icon = handle.querySelector("svg").getBoundingClientRect();
+    const image = card.querySelector(".b3-card__img");
+    const gap = image.getBoundingClientRect().left - bounds.left;
+    assert.equal(gap, mobile ? 28 : 32);
+    assert.equal(icon.width, 16);
+    assert.equal(icon.left + icon.width / 2, bounds.left + gap / 2);
+    assert.equal(icon.top + icon.height / 2, bounds.top + bounds.height / 2);
+    assert.equal(getComputedStyle(handle).opacity, mobile ? "1" : "0");
+    if (mobile) {
+        assert.equal(document.elementFromPoint(bounds.left + 42, bounds.top + bounds.height / 2), handle);
+    }
+    const position = () => [...card.children].slice(1).map(item => item.getBoundingClientRect().toJSON());
+    const before = position();
+    handle.focus();
+    await new Promise(resolve => setTimeout(resolve, 400));
+    assert.equal(getComputedStyle(handle).opacity, "1");
+    assert.deepEqual(position(), before);
+    card.dataset.packageSource = "updated";
+    assert.equal(image.getBoundingClientRect().left - bounds.left, mobile ? 12 : 16);
+    list.innerHTML = original;
+    delete list.dataset.customOrder;
+    delete list.dataset.filtered;
+};
+
 const runInteractionCases = async () => {
     const assert = require("node:assert/strict");
     const f = window.fixture;
@@ -384,6 +423,43 @@ const runInteractionCases = async () => {
     bazaar._fillBazaarCard(currentState, container.querySelector("[data-bazaar-index]"));
     assert.equal(names("widgets").at(-1), "package-48");
     assert.equal(currentState.cursor, 25);
+    const list = bazaar.element.querySelector("#configBazaarDownloaded");
+    const sort = bazaar.element.querySelector('[data-type="downloaded-sort"]');
+    const plugins = ["alpha", "beta", "gamma"].map(name => ({name}));
+    bazaar._data.downloadedType = "plugins";
+    bazaar._data.downloadedDefault = plugins;
+    list.dataset.filtered = "false";
+    list.innerHTML = plugins.map(({name}) => `<div class="b3-card" data-name="${name}">${bazaar._genPluginDragHTML("plugins")}</div>`).join("");
+    const changeSort = value => {
+        sort.value = value;
+        sort.dispatchEvent(new Event("change"));
+    };
+    changeSort("7");
+    const handle = list.lastElementChild.firstElementChild;
+    assert.equal(handle.draggable, true);
+    assert.equal(handle.getAttribute("aria-keyshortcuts"), "ArrowUp ArrowDown");
+    const transfer = new DataTransfer();
+    const drag = (element, type) => element.dispatchEvent(new DragEvent(type, {bubbles: true, cancelable: true,
+        dataTransfer: transfer, clientY: -1}));
+    drag(handle, "dragstart");
+    drag(list.firstElementChild, "dragover");
+    assert.ok(list.firstElementChild.classList.contains("dragover__top"));
+    drag(list.firstElementChild, "drop");
+    assert.deepEqual(writes.at(-1).value.pluginOrder, ["gamma", "alpha", "beta"]);
+    assert.equal(list.firstElementChild.firstElementChild, handle);
+    handle.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
+    assert.deepEqual(writes.at(-1).value.pluginOrder, ["alpha", "gamma", "beta"]);
+    list.dataset.filtered = "true";
+    assert.equal(getComputedStyle(handle).display, "none");
+    handle.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", bubbles: true}));
+    assert.deepEqual(writes.at(-1).value.pluginOrder, ["alpha", "gamma", "beta"]);
+    list.dataset.filtered = "false";
+    changeSort("0");
+    assert.equal(getComputedStyle(handle).display, "none");
+    assert.deepEqual(bazaar._data.downloaded, plugins);
+    changeSort("7");
+    assert.deepEqual(bazaar._sortDownloadedPackages([{name: "new"}, {name: "beta", enabled: true},
+        {name: "gamma", updateTime: 2}], "7").map(item => item.name), ["gamma", "beta", "new"]);
     return {types: types.length, writes: writes.length, mobile: f.mobile};
 };
 
@@ -684,11 +760,13 @@ const runElectron = async () => {
             await win.webContents.insertCSS(styles[mobile ? "mobile" : "desktop"]);
             const theme = await win.webContents.insertCSS(read("appearance/themes/daylight/theme.css"));
             await evaluate(setupFixture, {sources, languages: languages.en, mobile});
-            console.log("Interaction coverage", await evaluate(runInteractionCases));
-            console.log("Persistence coverage", await evaluate(runPersistenceCases));
             win.webContents.debugger.attach("1.3");
             await win.webContents.debugger.sendCommand("Emulation.setTouchEmulationEnabled", {enabled: mobile});
             await win.webContents.debugger.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true});
+            await win.webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", x: 1, y: 1});
+            await evaluate(checkPluginHandle, mobile);
+            console.log("Interaction coverage", await evaluate(runInteractionCases));
+            console.log("Persistence coverage", await evaluate(runPersistenceCases));
             await evaluate(() => {
                 const assert = require("node:assert/strict");
                 const f = window.fixture;

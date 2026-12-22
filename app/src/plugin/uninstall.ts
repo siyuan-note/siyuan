@@ -4,6 +4,8 @@ import {cancelPluginColorPickers} from "../colorPicker/owners";
 import {cancelPluginDatePickers} from "../datePicker/owners";
 /// #if !MOBILE
 import {getAllModels, getAllTabs} from "../layout/getAll";
+import {deactivateTabHistory} from "./tabHistory";
+import {updateNavigationButtons} from "../util/backForward";
 import {Custom} from "../layout/dock/Custom";
 import {resizeTopBar} from "../layout/util";
 import {setTabPosition} from "../layout/tabUtil";
@@ -82,6 +84,14 @@ export const destroyPluginByName = (app: App, name: string) => {
 };
 
 export const beginPluginTeardown = (plugin: Plugin) => {
+    /// #if !MOBILE
+    if (!isSettingsWindow()) {
+        runCleanup(plugin, "tab history", () => {
+            deactivateTabHistory(plugin);
+            updateNavigationButtons();
+        });
+    }
+    /// #endif
     cancelPluginColorPickers(plugin);
     cancelPluginDatePickers(plugin);
     runCleanup(plugin, "commands", () => unregisterPluginCommands(plugin));

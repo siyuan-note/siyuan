@@ -75,17 +75,20 @@ var createWorkspaceDir = contractHandler(apicontract.SystemCreateWorkspaceDir, f
 		return
 	}
 
+	workspacePaths, err := util.ReadWorkspacePaths()
+	if err != nil {
+		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
+		return
+	}
+
+	if conflict := rejectNestedWorkspace(absPath, workspacePaths); conflict != nil {
+		return *conflict
+	}
 	if !gulu.File.IsExist(absPath) {
 		if err := os.MkdirAll(absPath, 0755); err != nil {
 			ret = apicontract.Failure[apicontract.Null](-1, fmt.Sprintf("create workspace dir [%s] failed: %s", absPath, err))
 			return
 		}
-	}
-
-	workspacePaths, err := util.ReadWorkspacePaths()
-	if err != nil {
-		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
-		return
 	}
 
 	workspacePaths = append(workspacePaths, absPath)
@@ -146,6 +149,10 @@ var removeWorkspaceDirPhysically = contractHandler(apicontract.SystemRemoveWorks
 		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
 		return
 	}
+	// 当前工作空间可以已从列表移除，仍要单独保护其所有父目录。
+	if util.ContainsWorkspace(cleanPath, append(knownPaths, util.WorkspaceDir)) {
+		return apicontract.Failure[apicontract.Null](-1, "cannot remove a directory containing another workspace")
+	}
 	remainingPaths := util.RemoveWorkspacePath(knownPaths, cleanPath)
 	if len(remainingPaths) == len(knownPaths) {
 		ret = apicontract.Failure[apicontract.Null](-1, "path is not a registered workspace")
@@ -178,6 +185,27 @@ var removeWorkspaceDirPhysically = contractHandler(apicontract.SystemRemoveWorks
 
 type Workspace = apicontract.SystemWorkspace
 
+var getMobileWorkspaceSelection = contractHandler(apicontract.SystemGetMobileWorkspaceSelection, func(c *gin.Context, request apicontract.EmptyRequest) apicontract.Response[apicontract.SystemMobileWorkspaceSelection] {
+	if !util.IsMobileContainer() {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, "Only available on mobile")
+	}
+	enabled, err := util.MobileWorkspaceSelectionEnabled()
+	if err != nil {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, err.Error())
+	}
+	return apicontract.Success(apicontract.SystemMobileWorkspaceSelection{Enabled: enabled})
+})
+
+var setMobileWorkspaceSelection = contractHandler(apicontract.SystemSetMobileWorkspaceSelection, func(c *gin.Context, request apicontract.SystemMobileWorkspaceSelection) apicontract.Response[apicontract.SystemMobileWorkspaceSelection] {
+	if !util.IsMobileContainer() {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, "Only available on mobile")
+	}
+	if err := util.SetMobileWorkspaceSelection(request.Enabled); err != nil {
+		return apicontract.Failure[apicontract.SystemMobileWorkspaceSelection](-1, err.Error())
+	}
+	return apicontract.Success(request)
+})
+
 var getMobileWorkspaces = contractHandler(apicontract.SystemGetMobileWorkspaces, func(c *gin.Context, request apicontract.EmptyRequest) (ret apicontract.Response[[]string]) {
 	ret = apicontract.Success([]string(nil))
 
@@ -193,12 +221,19 @@ var getMobileWorkspaces = contractHandler(apicontract.SystemGetMobileWorkspaces,
 		return
 	}
 
-	ret = apicontract.Success([]string{})
+	var registered []string
+	if gulu.File.IsExist(filepath.Join(util.HomeDir, ".config", "siyuan", "workspace.json")) {
+		registered, err = util.ReadWorkspacePaths()
+		if err != nil {
+			return apicontract.Failure[[]string](-1, err.Error())
+		}
+	}
+	registered = append(registered, util.WorkspaceDir)
 	var paths []string
 	for _, dir := range dirs {
 		if dir.IsDir() {
 			absPath := filepath.Join(root, dir.Name())
-			if isInvalidWorkspacePath(absPath) {
+			if isInvalidWorkspacePath(absPath) || util.ContainsWorkspace(absPath, registered) {
 				continue
 			}
 
@@ -273,21 +308,14 @@ var setWorkspaceDir = contractHandler(apicontract.SystemSetWorkspaceDir, func(c 
 		}
 	}
 
-	// 检查路径是否在已有的工作空间路径中
-	pathIsWorkspace := util.IsWorkspaceDir(path)
-	if !pathIsWorkspace {
-		for p := filepath.Dir(path); !util.IsPartitionRootPath(p); p = filepath.Dir(p) {
-			if util.IsWorkspaceDir(p) {
-				ret = apicontract.FailureWithTimeout[apicontract.Null](-1, fmt.Sprintf(model.Conf.Language(256), path, p), 7000)
-				return
-			}
-		}
-	}
-
 	workspacePaths, err := util.ReadWorkspacePaths()
 	if err != nil {
 		ret = apicontract.Failure[apicontract.Null](-1, err.Error())
 		return
+	}
+
+	if conflict := rejectNestedWorkspace(path, workspacePaths); conflict != nil {
+		return *conflict
 	}
 
 	workspacePaths = append(workspacePaths, path)
@@ -301,11 +329,31 @@ var setWorkspaceDir = contractHandler(apicontract.SystemSetWorkspaceDir, func(c 
 	}
 
 	if util.IsMobileContainer() {
+		if err := util.RememberMobileWorkspaceSwitch(path); err != nil {
+			logging.LogWarnf("remember mobile workspace switch failed: %s", err)
+		}
 		util.PushMsg(model.Conf.Language(42), 1000*15)
 		time.Sleep(2 * time.Second)
 	}
 	return
 })
+
+func rejectNestedWorkspace(path string, paths []string) *apicontract.Response[apicontract.Null] {
+	base := ""
+	if util.IsMobileContainer() {
+		base = filepath.Dir(util.HomeDir)
+	}
+	paths = append(paths, util.WorkspaceDir)
+	if parent := util.WorkspaceAncestor(path, paths, base); parent != "" {
+		response := apicontract.FailureWithTimeout[apicontract.Null](-1, fmt.Sprintf(model.Conf.Language(256), path, parent), 7000)
+		return &response
+	}
+	if util.ContainsWorkspace(path, paths) {
+		response := apicontract.FailureWithTimeout[apicontract.Null](-1, model.Conf.Language(274), 7000)
+		return &response
+	}
+	return nil
+}
 
 func isInvalidWorkspacePath(absPath string) bool {
 	if "" == absPath {

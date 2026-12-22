@@ -6,6 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
+import {renderMessageAction} from "./messageAction";
 
 const cases = async (source: string, styles: string[], themes: string[], notifications: string[], repoSource: string, repoLang: ILanguages) => {
     const check = require("node:assert/strict");
@@ -206,7 +207,7 @@ const cases = async (source: string, styles: string[], themes: string[], notific
     check.equal(message.querySelector('[data-id="plain"] .b3-snackbar__actions'), null);
 
     notifications.forEach((html, index) => api.showMessage(html, -1, "info", `fixture-${index}`));
-    const compactIndex = notifications.findIndex(html => html.includes("b3-snackbar__action") && !html.includes("b3-snackbar__actions"));
+    const compactIndex = notifications.findIndex(html => html.includes(repoLang.resetEditorFontSize));
     await tick();
     const actionHTML = notifications.map((_, index) =>
         message.querySelector(`[data-id="fixture-${index}"]`).outerHTML).join("");
@@ -254,6 +255,11 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                 for (const fontSize of [14, 24]) {
                     doc.body.style.setProperty("--b3-font-size", fontSize + "px");
                     const content = doc.querySelector<HTMLElement>(".b3-snackbar__content");
+                    if (themeCSS === themes[0]) {
+                        const notification = frame.contentWindow.getComputedStyle(content);
+                        check.equal(notification.backgroundColor, "rgb(255, 255, 255)");
+                        check.equal(notification.color, "rgb(34, 34, 34)");
+                    }
                     const restored = content.querySelector("pre");
                     const computed = frame.contentWindow.getComputedStyle(restored);
                     check.equal(computed.whiteSpace, "pre-wrap");
@@ -270,6 +276,12 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                     check.ok(content.getBoundingClientRect().left >= 0);
                     check.ok(content.getBoundingClientRect().right <= width);
                     const startupContent = doc.querySelector<HTMLElement>('#tempMessage [data-message-id="startup"]');
+                    const startupComputed = frame.contentWindow.getComputedStyle(startupContent);
+                    const readyComputed = frame.contentWindow.getComputedStyle(
+                        doc.querySelector('[data-id="fixture-0"] .b3-snackbar__content'));
+                    check.equal(startupComputed.backgroundColor, readyComputed.backgroundColor);
+                    check.equal(startupComputed.color, readyComputed.color);
+                    check.equal(startupComputed.padding, readyComputed.padding);
                     const startupStyle = doc.createElement("style");
                     doc.head.append(startupStyle);
                     for (const float of ["right", "left", "none"]) {
@@ -294,28 +306,38 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                         check.ok(notificationContent.getBoundingClientRect().right <= width,
                             `notification stays in the viewport: ${notification.dataset.id}`);
                         if (body) {
-                            buttons.forEach(button => check.ok(button.getBoundingClientRect().top >=
-                                body.getBoundingClientRect().bottom + 7, "actions start below the body"));
-                        }
-                        const last = buttons.at(-1);
-                        if (last && body) {
-                            if (parent.classList.contains("b3-snackbar__actions--start")) {
-                                check.ok(Math.abs(buttons[0].getBoundingClientRect().left - body.getBoundingClientRect().left) < 1,
-                                    "repository actions start below the reason");
-                            } else {
-                                check.ok(Math.abs(last.getBoundingClientRect().right - body.getBoundingClientRect().right) < 1,
-                                    "the final action is aligned to the right edge");
+                            const bounds = body.getBoundingClientRect();
+                            let previous = bounds;
+                            for (const button of buttons) {
+                                const action = button.getBoundingClientRect();
+                                if (previous === bounds || action.top >= previous.bottom) {
+                                    check.ok(action.top >= previous.bottom + 7, "action rows retain vertical spacing");
+                                    check.ok(Math.abs(action.left - bounds.left) < 1, "each action row aligns with the body");
+                                } else {
+                                    check.ok(action.left >= previous.right + 7, "adjacent actions retain horizontal spacing");
+                                }
+                                previous = action;
                             }
                         }
-                        const compactButton = notificationContent.querySelector<HTMLElement>(":scope > .b3-snackbar__action");
-                        if (compactButton && notification.dataset.id === `fixture-${compactIndex}` && width === 1024 && fontSize === 14) {
-                            const text = doc.createRange();
-                            text.selectNode(notificationContent.firstChild);
-                            const bounds = text.getBoundingClientRect();
-                            const buttonBounds = compactButton.getBoundingClientRect();
-                            check.ok(buttonBounds.top < bounds.bottom && buttonBounds.bottom > bounds.top,
-                                "the font size reset stays beside its text when space permits");
-                            check.ok(buttonBounds.left >= bounds.right + 7, "compact actions retain their spacing");
+                        const compactText = parent?.querySelector<HTMLElement>(":scope > span");
+                        if (compactText) {
+                            const bounds = compactText.getBoundingClientRect();
+                            const action = buttons[0].getBoundingClientRect();
+                            if (notification.dataset.id === `fixture-${compactIndex}` && width === 1024 && fontSize === 14) {
+                                check.ok(action.top < bounds.bottom, "the font size reset stays beside its text when space permits");
+                            }
+                            if (action.top >= bounds.bottom) {
+                                check.ok(action.top >= bounds.bottom + 7, "wrapped actions retain vertical spacing");
+                                check.ok(Math.abs(action.left - bounds.left) < 1, "wrapped actions align with their text");
+                            } else {
+                                check.ok(action.left >= bounds.right + 7, "compact actions retain horizontal spacing");
+                            }
+                        }
+                        for (const button of notificationContent.querySelectorAll<HTMLElement>(".b3-button--white, .b3-button--snackbar-emphasis")) {
+                            const computed = frame.contentWindow.getComputedStyle(button);
+                            check.equal(computed.color, frame.contentWindow.getComputedStyle(notificationContent).color);
+                            check.notEqual(computed.backgroundColor, "rgb(250, 251, 252)");
+                            check.notEqual(computed.backgroundColor, "rgba(0, 0, 0, 0)");
                         }
                         const callerButton = notificationContent.querySelector<HTMLElement>(":scope > .caller-notice-action");
                         if (callerButton) {
@@ -396,8 +418,8 @@ test("notifications preserve inline reading order, custom layouts, actions, retr
     }).outputText;
     const renderFontSizeMessage = (languages: Record<string, unknown>) => {
         let result = "";
-        new Function("window", "document", "showMessage", "MESSAGE_ID", fontSizeSource + "showEditorFontSizeMessage(24);")(
-            {siyuan: {languages}}, {querySelector: (): null => null}, (html: string) => {result = html;}, "editorFontSize");
+        new Function("window", "document", "showMessage", "MESSAGE_ID", "renderMessageAction", fontSizeSource + "showEditorFontSizeMessage(24);")(
+            {siyuan: {languages}}, {querySelector: (): null => null}, (html: string) => {result = html;}, "editorFontSize", renderMessageAction);
         return result;
     };
     let exportMessage = "";
@@ -414,10 +436,9 @@ test("notifications preserve inline reading order, custom layouts, actions, retr
         exportMessage,
         ...[[lang.recording, lang.endRecord], [lang.uploadError, lang.retry],
             [lang.selectAllTip, lang.doNotRemindAgain], [lang.selectAllIncompleteTip, lang.loadAllAndSelectAll]]
-            .map(([text, action]) => `<div class="fn__flex fn__flex-wrap"><span class="fn__flex-center">${text}</span>` +
-                `<span class="fn__space"></span>${button(action)}</div>`),
+            .map(([text, action]) => renderMessageAction(text, action)),
         renderFontSizeMessage(lang),
-        `<span role="status">${lang.loading} 64/256</span><span class="fn__space"></span>${button(lang.cancel)}`,
+        renderMessageAction(lang.loading + " 64/256", lang.cancel),
         '<div class="b3-snackbar__actions"><div class="b3-snackbar__body">Explicit actions</div>' +
             '<button class="b3-button b3-button--wrap b3-snackbar__action">A long translated action label that must wrap inside narrow notifications</button>' +
             '<button class="caller-layout-action b3-button b3-snackbar__action">Another action</button></div>',

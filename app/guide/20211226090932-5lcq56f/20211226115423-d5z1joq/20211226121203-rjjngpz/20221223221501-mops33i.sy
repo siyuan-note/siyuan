@@ -7,7 +7,7 @@
 		"id": "20221223221501-mops33i",
 		"title": "閃卡",
 		"type": "doc",
-		"updated": "20261218100545"
+		"updated": "20261220100120"
 	},
 	"Children": [
 		{
@@ -2431,12 +2431,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-whd95pv",
-				"updated": "20261211131818"
+				"updated": "20261220100120"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "複習時可以給卡片加旗標、標籤，標記為稍後編輯，或點朗讀按鈕聽目前卡面。在「更多」中可以檢視本輪佇列或處理同源卡片。處理同源卡片也會影響其他卡包中的卡片，確認前請核對數量。桌面版的按鈕提示和選單中會顯示快速鍵。"
+					"Data": "複習時可以給卡片加旗標、標籤，標記為稍後編輯，或點朗讀按鈕聽目前卡面。在「更多」中可以檢視本輪佇列或處理同源卡片。處理同源卡片也會影響其他卡包中的卡片，確認前請核對數量。桌面版的按鈕提示和選單中會顯示快速鍵。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "快速鍵"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "通用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可為擱置、暫停、重設和移除目前的閃卡分別設定快速鍵。重設和移除需要確認。"
 				}
 			]
 		},
@@ -2681,7 +2708,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 右側的設定按鈕可管理卡包。遇到版本衝突時，點卡包旁的 "
+					"Data": " 右側的設定按鈕可管理卡包。點卡包旁的上下箭頭可調整顯示順序。順序只儲存在本機，不影響複習排程。遇到版本衝突時，點卡包旁的 "
 				},
 				{
 					"Type": "NodeTextMark",

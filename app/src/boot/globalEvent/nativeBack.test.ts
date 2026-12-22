@@ -2,7 +2,8 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
+import {navigationSource} from "../../testSupport/navigationHistory";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import type {App} from "../../index";
 
 const code = transpileModule(readFileSync("src/boot/globalEvent/nativeBack.ts", "utf8"), {
@@ -280,11 +281,7 @@ test("a failed history navigation releases the Back guard without falling throug
 });
 
 test("native Back follows the actual desktop history stack and stops at its first document", async () => {
-    const source = createSourceFile("backForward.ts", readFileSync("src/util/backForward.ts", "utf8"));
-    const names = ["goBack", "hasBackHistory", "forwardStack", "previousIsBack"];
-    const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
-        statement.declarationList.declarations.some(item => names.includes(item.name.getText(source))));
-    const code = transpileModule(declarations.map(item => item.getText(source)).join("\n"), {
+    const code = transpileModule(navigationSource(), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     const visited: string[] = [];

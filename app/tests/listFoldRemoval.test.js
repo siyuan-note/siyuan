@@ -147,8 +147,7 @@ const runCases = async () => {
     const setup = (html, viewFold = false) => {
         document.body.innerHTML = `<style>
             .li { margin-left: 20px; }
-            .li[fold="1"] > div:nth-child(3):not(.protyle-attr),
-            .li[fold="1"] > div:nth-child(3) ~ div:not(.protyle-attr) { display: none; }
+            .li[fold="1"] > div:nth-child(n + 3):not(.protyle-attr) { display: none; }
             .protyle-action { float: left; }
         </style><div class="protyle-wysiwyg" contenteditable="true">${html}</div>`;
         const element = document.querySelector(".protyle-wysiwyg");

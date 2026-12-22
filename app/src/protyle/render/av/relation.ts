@@ -488,7 +488,7 @@ style="grid-template-columns:${gridTemplate}">
                 escapeHtmlTextAndAttr(primaryValue.block?.content || window.siyuan.languages.untitled);
             html += `<span data-relation-column="${escapeAttr(column.id)}" class="av__relation-table-cell av__relation-table-primary" data-row-id="${escapeAttr(row.id)}"
 data-value-id="${escapeAttr(primaryCell.id || "")}"
-style="${primaryCell.bgColor ? `background-color:${primaryCell.bgColor};` : ""}${primaryCell.color ? `color:${primaryCell.color};` : ""}">
+style="${primaryCell.bgColor ? `--b3-av-cell-background:${primaryCell.bgColor};` : ""}${primaryCell.color ? `color:${primaryCell.color};` : ""}">
     ${selected ? '<svg class="b3-menu__icon fn__grab"><use xlink:href="#iconDrag"></use></svg>' : ""}
     <span class="av__relation-row-icon">${getAVBlockIconHTML(primaryValue)}</span>
     <span class="b3-menu__label fn__ellipsis${isDetached ? "" : " popover__block"}${useRenderedContent ? " av__celltext--template" : ""}"
@@ -597,6 +597,16 @@ export const bindRelationEvent = (options: {
         const value = {targetAVID, ...sort};
         window.siyuan.storage[sortStorageKey] = value;
         setStorageVal(sortStorageKey, value);
+    };
+    const clearSort = (sort: IRelationCandidateSort) => {
+        state.sort = undefined;
+        const stored = window.siyuan.storage[sortStorageKey] as typeof savedSort;
+        if (stored?.targetAVID === targetAVID && stored?.column === sort.column && stored.order === sort.order) {
+            delete window.siyuan.storage[sortStorageKey];
+            if (!window.siyuan.config.readonly && !window.siyuan.isPublish) {
+                fetchPost("/api/storage/removeLocalStorageVal", {app: Constants.SIYUAN_APPID, key: sortStorageKey});
+            }
+        }
     };
     let searchTimer: number;
     let loaderTimer: number | undefined;
@@ -847,14 +857,7 @@ ${genRelationLoaderHTML(false)}`;
                 const fallback = await fetchSyncPost("/api/av/getAttributeViewRelationCandidates",
                     {...request, sort: undefined, page: 1}, undefined, false, controller.signal);
                 if (isCurrent() && fallback.code === 0 && fallback.data?.columns?.some(column => column.id === sort.column) === false) {
-                    const stored = window.siyuan.storage[sortStorageKey] as typeof savedSort;
-                    if (stored?.targetAVID === targetAVID && stored?.column === sort.column && stored.order === sort.order) {
-                        delete window.siyuan.storage[sortStorageKey];
-                        if (!window.siyuan.config.readonly && !window.siyuan.isPublish) {
-                            fetchPost("/api/storage/removeLocalStorageVal", {app: Constants.SIYUAN_APPID, key: sortStorageKey});
-                        }
-                    }
-                    state.sort = undefined;
+                    clearSort(sort);
                     response = fallback;
                     reset = true;
                     preservePosition = false;
@@ -948,8 +951,12 @@ ${genRelationLoaderHTML(false)}`;
         }
         event.stopPropagation();
         const column = header.dataset.relationColumn;
-        state.sort = {column, order: state.sort?.column === column && state.sort.order === "ASC" ? "DESC" : "ASC"};
-        saveSort(state.sort);
+        if (state.sort?.column === column && state.sort.order === "DESC") {
+            clearSort(state.sort);
+        } else {
+            state.sort = {column, order: state.sort?.column === column ? "DESC" : "ASC"};
+            saveSort(state.sort);
+        }
         listElement.scrollTop = 0;
         loadPage(true);
     });

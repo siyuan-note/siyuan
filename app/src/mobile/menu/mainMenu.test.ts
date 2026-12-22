@@ -90,6 +90,8 @@ test("native mobile menus list workspaces before navigation and omit the standal
         resume.click();
         assert.deepEqual(flashcards.splice(0), ["resume"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
+        assert.match(html, /id="menuFlashcards-chooseDeck"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
+        assert.match(html, /id="menuFlashcards-reviewSets"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
         assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
         for (const id of ["menuCard", "menuFlashcards-flashcardReviewAll", "menuFlashcards-chooseDeck", "menuFlashcards-manage", "menuFlashcards-reviewSets",
             "menuFlashcards-presets", "menuFlashcards-statistics", "menuFlashcards-anki"]) {

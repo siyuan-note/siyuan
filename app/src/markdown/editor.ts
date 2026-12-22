@@ -119,6 +119,9 @@ const createVditor: MarkdownVditorFactory = (element, settings) => {
     return new Constructor(element, settings);
 };
 
+// 与主编辑器的默认明暗代码主题保持一致。
+const markdownCodeTheme = (dark: boolean) => dark ? "base16/dracula" : "github";
+
 const languages = new Set(["de_DE", "en_US", "es_ES", "fr_FR", "ja_JP", "ko_KR", "pt_BR", "ru_RU", "sv_SE", "vi_VN", "zh_CN", "zh_TW"]);
 export const markdownEditorLanguage = (language = "en_US"): string => {
     const normalized = language.replace("-", "_");
@@ -574,7 +577,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                 toolbar: ["headings", "bold", "italic", "link", "list", "undo", "redo", "edit-mode"],
                 preview: {mode: recoverySourceOnly ? "editor" : "both", actions: [], delay: 150, markdown: {sanitize: true},
                     theme: {current: dark ? "dark" : "light"},
-                    hljs: {style: dark ? "github-dark" : "github"},
+                    hljs: {style: markdownCodeTheme(dark)},
                     math: {engine: "KaTeX", inlineDigit: true}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
                     parse: () => {
                         policy.hydrate(element);
@@ -716,7 +719,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         },
         setTheme(theme) {
             if (destroyed) return;
-            instance.setTheme(theme === "dark" ? "dark" : "classic", theme, theme === "dark" ? "github-dark" : "github");
+            instance.setTheme(theme === "dark" ? "dark" : "classic", theme, markdownCodeTheme(theme === "dark"));
             diagrams.setTheme(theme === "dark");
         },
         setOutline(enabled) {

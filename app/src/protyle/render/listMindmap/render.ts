@@ -137,8 +137,11 @@ export const replayListMindmap = (root: Element, source: Element, operation: Ext
     typeof operation.data === "string" && !!editorRoots.get(root)?.replay?.(source, operation.data);
 
 export const getListMindmapElements = (root: Element) => {
-    const selector = `[data-type="NodeMindmap"], [data-type="NodeList"][${Constants.CUSTOM_SY_LIST_MINDMAP}="1"]`;
-    const lists = Array.from(root.querySelectorAll<HTMLElement>(selector));
+    const nativeSelector = "[data-type=\"NodeMindmap\"]";
+    const listMarker = `[${Constants.CUSTOM_SY_LIST_MINDMAP}="1"]`;
+    const selector = `${nativeSelector}, [data-type="NodeList"]${listMarker}`;
+    // 大批量撤销时会逐块查询正文。没有列表脑图标记时用单一选择器加快查找，根节点和祖先仍按完整条件判断。
+    const lists = Array.from(root.querySelectorAll<HTMLElement>(root.querySelector(listMarker) ? selector : nativeSelector));
     if (root.matches(selector)) {
         lists.unshift(root as HTMLElement);
     }

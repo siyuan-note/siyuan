@@ -386,18 +386,16 @@ func activateLegacyFlashcardPlan(ctx context.Context, store *flashcardv2.Store, 
 func legacyFlashcardMigrationOptions() flashcardv2.LegacyMigrationOptions {
 	confFlashcardSnapshot := Conf.LoadFlashcard()
 	return flashcardv2.LegacyMigrationOptions{
-		RequestRetention:   confFlashcardSnapshot.RequestRetention,
-		MaximumInterval:    confFlashcardSnapshot.MaximumInterval,
-		Weights:            flashcardV2Weights(confFlashcardSnapshot.Weights),
-		NewLimit:           confFlashcardSnapshot.NewCardLimit,
-		ReviewLimit:        confFlashcardSnapshot.ReviewCardLimit,
-		BuryNewSiblings:    true,
-		BuryReviewSiblings: true,
-		LeechThreshold:     8,
-		LeechAction:        "tag",
-		PresetName:         "Default",
-		EmptyDeckID:        builtinDeckID,
-		EmptyDeckName:      "Built-in Deck",
+		RequestRetention: confFlashcardSnapshot.RequestRetention,
+		MaximumInterval:  confFlashcardSnapshot.MaximumInterval,
+		Weights:          flashcardV2Weights(confFlashcardSnapshot.Weights),
+		NewLimit:         confFlashcardSnapshot.NewCardLimit,
+		ReviewLimit:      confFlashcardSnapshot.ReviewCardLimit,
+		LeechThreshold:   8,
+		LeechAction:      "tag",
+		PresetName:       "Default",
+		EmptyDeckID:      builtinDeckID,
+		EmptyDeckName:    "Built-in Deck",
 		ResolveBlock: func(_ context.Context, blockID string) (flashcardv2.LegacyBlockInfo, error) {
 			blockTree := treenode.GetBlockTree(blockID)
 			if blockTree == nil {

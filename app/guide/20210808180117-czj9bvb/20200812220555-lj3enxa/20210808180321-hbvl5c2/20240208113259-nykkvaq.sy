@@ -4241,6 +4241,47 @@
 			]
 		},
 		{
+			"ID": "20261222091251-90kt2cd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-90kt2cd",
+				"updated": "20261222091251"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "添加要设置的字段"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主键图标"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选取表情或自定义图标。要让规则在执行时清空图标，请在图标面板中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "删除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。图标设置默认仅对非绑定条目生效。要在将文档或块加入数据库时同时修改原图标，请在编辑字段操作中打开图标下方的开关。所有绑定该文档或块的数据库都会显示新图标。请确认打开此数据库的所有设备都支持自动化格式 11，开启此选项需要格式 12。"
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-pobmync",
 			"Type": "NodeHeading",
 			"Properties": {

@@ -41,7 +41,8 @@ test("table totals align with headers and fixed rows retain frozen columns acros
                         const context = `${entry}/${theme}/${fontSize}/${pin}`;
                         document.body.innerHTML = '<div class="protyle fixture"><div class="protyle-content">' +
                             '<div class="protyle-wysiwyg"><div style="height:120px"></div>' +
-                            '<div class="av" data-av-type="table"><div class="av__container"><div class="av__scroll">' +
+                            '<div class="av" data-av-type="table"><div class="av__container">' +
+                            '<div class="av__header"><div class="av__views">View</div></div><div class="av__scroll">' +
                             '<div class="av__body" style="float:left"></div></div></div></div><div style="height:400px"></div></div></div></div>';
                         const wysiwyg = document.querySelector<HTMLElement>(".protyle-wysiwyg");
                         wysiwyg.style.fontSize = `${fontSize}px`;
@@ -57,6 +58,7 @@ test("table totals align with headers and fixed rows retain frozen columns acros
                         body.innerHTML = render.tableHTML({columns, rows: [], rowCount: 0}, block);
                         const header = body.querySelector<HTMLElement>(".av__row--header");
                         const footer = body.querySelector<HTMLElement>(".av__row--footer");
+                        const views = block.querySelector<HTMLElement>(".av__views");
                         header.insertAdjacentHTML("afterend", '<div style="height:600px"></div>');
                         const aligned = () => {
                             for (const column of columns.filter(column => column.id !== "hidden")) {
@@ -71,7 +73,17 @@ test("table totals align with headers and fixed rows retain frozen columns acros
                         aligned();
                         outer.scrollTop = 220;
                         await frame();
+                        const viewsRect = views.getBoundingClientRect.bind(views);
+                        views.getBoundingClientRect = () => {
+                            if (views.classList.contains("av__views--fixed")) {
+                                check(!!header.style.width && !!footer.style.width, context + " position all fixed rows before clipping");
+                            }
+                            return viewsRect();
+                        };
                         row.stickyRow(block, outer, "all");
+                        views.getBoundingClientRect = viewsRect;
+                        check(!!views.style.clipPath && !!header.style.clipPath && !!footer.style.clipPath, context + " clip all fixed bars");
+                        close(header.getBoundingClientRect().top, viewsRect().bottom, context + " header below views");
                         check(header.classList.contains("av__row--header--fixed"), context + " header must be fixed");
                         check(footer.classList.contains("av__row--footer--fixed"), context + " footer must be fixed");
                         const gutter = footer.querySelector<HTMLElement>(".av__firstcol").getBoundingClientRect();

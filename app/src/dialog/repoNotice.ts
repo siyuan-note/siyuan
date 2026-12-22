@@ -31,7 +31,7 @@ export const renderRepoNotice = (content: HTMLElement, metadata: string) => {
     }
     const service = provider === "Local File System" ? lang.localFileSystem : provider;
     const buttonClass = "b3-button b3-button--wrap b3-button--snackbar b3-snackbar__action";
-    content.innerHTML = `<div class="b3-snackbar__actions b3-snackbar__actions--start">
+    content.innerHTML = `<div class="b3-snackbar__actions">
     <div class="b3-snackbar__body b3-snackbar__body--stack">
         <div><strong>${escape(title)}</strong> <small class="b3-snackbar__hint" dir="ltr">${escape(service)} · v${escape(Constants.SIYUAN_VERSION)}</small></div>
         <div>${escape(reason)}</div>

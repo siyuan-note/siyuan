@@ -399,6 +399,31 @@ func IsAbsPathInWorkspace(absPath string) bool {
 	return gulu.File.IsSubPath(WorkspaceDir, absPath)
 }
 
+// WorkspaceAncestor 返回工作空间的父级冲突目录。移动端沙箱根目录可能留有旧版 iOS 配置，不能视为工作空间。
+func WorkspaceAncestor(path string, registered []string, base string) string {
+	for dir := filepath.Dir(path); dir != base && dir != filepath.Dir(dir); dir = filepath.Dir(dir) {
+		for _, other := range registered {
+			if rel, err := filepath.Rel(dir, other); err == nil && rel == "." {
+				return dir
+			}
+		}
+		if IsWorkspaceDir(dir) {
+			return dir
+		}
+	}
+	return ""
+}
+
+// ContainsWorkspace 判断是否包含其他工作空间，避免把同名前缀的兄弟目录当成子目录。
+func ContainsWorkspace(path string, registered []string) bool {
+	for _, other := range registered {
+		if rel, err := filepath.Rel(path, other); err == nil && rel != "." && filepath.IsLocal(rel) {
+			return true
+		}
+	}
+	return false
+}
+
 // IsWorkspaceDir 判断指定目录是否是工作空间目录。
 func IsWorkspaceDir(dir string) bool {
 	conf := filepath.Join(dir, "conf", "conf.json")

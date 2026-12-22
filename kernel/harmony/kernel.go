@@ -106,6 +106,21 @@ func GetExportFileName(exportPath *C.char) *C.char {
 	return C.CString(name)
 }
 
+//export WorkspaceChoices
+func WorkspaceChoices(base *C.char) *C.char {
+	return C.CString(util.MobileWorkspaceChoices(util.ContainerHarmony, C.GoString(base)))
+}
+
+//export ChooseWorkspace
+func ChooseWorkspace(base, name *C.char) bool {
+	return util.ChooseMobileWorkspace(util.ContainerHarmony, C.GoString(base), C.GoString(name))
+}
+
+//export ChooseDefaultWorkspace
+func ChooseDefaultWorkspace(base *C.char) bool {
+	return util.ChooseDefaultMobileWorkspace(util.ContainerHarmony, C.GoString(base))
+}
+
 //export StartKernelFast
 func StartKernelFast(container, appDir, workspaceBaseDir, localIPs *C.char) {
 	model.InitJwtKey()

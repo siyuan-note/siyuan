@@ -35,8 +35,31 @@ func TestInlineMessageQuotesUseAvailableHistory(t *testing.T) {
 	}
 }
 
+func TestTurnContextSeparatesQuotedSelectionsFromBlockPreviews(t *testing.T) {
+	selection := Reference{ID: "code", Title: `{"startOffset":0,"endBlockID":"code","endOffset":8,"excerpt":"    fn()"}`}
+	table := Reference{ID: "first", Title: `{"startOffset":2,"endBlockID":"last","endOffset":1,"startCell":0,"endCell":3,"excerpt":"a\nb"}`}
+	message := "Explain “    fn()”"
+	for _, editor := range []*EditorContext{nil, {FocusedBlockID: "code"}} {
+		content := buildUserMessageContent(message, []Reference{selection}, editor, nil)
+		if !strings.Contains(content, "Use them directly") || !strings.Contains(content, selection.Title) ||
+			strings.Contains(content, "fetch actual content") || !strings.HasSuffix(content, message) {
+			t.Fatalf("unexpected selection context: %s", content)
+		}
+	}
+	for _, title := range []string{"plain anchor", "{invalid", `{"endBlockID":"last","excerpt":"anchor"}`} {
+		content := buildUserMessageContent(message, []Reference{selection, {ID: "block", Title: title}, table}, nil, nil)
+		quotes, blocks, found := strings.Cut(content, "The user referenced the following blocks")
+		if !found || !strings.Contains(quotes, selection.Title) || !strings.Contains(quotes, table.Title) ||
+			!strings.Contains(blocks, title+" (id: block)") || !strings.Contains(blocks, "fetch actual content") ||
+			strings.Contains(blocks, selection.Title) || strings.Contains(blocks, table.Title) {
+			t.Fatalf("unexpected mixed context: %s", content)
+		}
+	}
+}
+
 func TestSystemPromptRequiresSourceContentReads(t *testing.T) {
 	for _, instruction := range []string{
+		"use the passage in the user's message directly",
 		"including a bare block ID",
 		"read its actual content with block.get or block.get_kramdown",
 		"block.get may truncate long block content",

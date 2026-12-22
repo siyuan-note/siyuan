@@ -4391,6 +4391,43 @@
 			]
 		},
 		{
+			"ID": "20261222091251-7xyqiv0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-7xyqiv0",
+				"updated": "20261222091251"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定するフィールドを追加"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主キーのアイコン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で絵文字またはカスタムアイコンを選びます。ルールの実行時にアイコンを消すには、アイコンパネルで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "削除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。既定では紐づいていない項目のみに適用されます。文書やブロックをデータベースに追加するときに元のアイコンも変更するには、フィールドを編集する操作でアイコンの下のスイッチをオンにします。紐づけ先のすべてのデータベースに変更が反映されます。データベースを開くすべての端末で、アイコンの設定には自動化形式 11、このオプションには形式 12 のサポートが必要です。"
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-6qh2s71",
 			"Type": "NodeHeading",
 			"Properties": {

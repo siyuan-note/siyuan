@@ -1250,8 +1250,9 @@ func ExportDocx(id, savePath string, removeAssets, merge bool, mergeHeadingOptio
 		}
 		args = appendBuiltinPandocDocxFilter(args, filterPath)
 
-		if !hasPandocOption(args, "--reference-doc") && "" != pandocRuntime.TemplatePath {
-			args = append(args, "--reference-doc", pandocRuntime.TemplatePath)
+		args, templateErr := appendPandocDocxTemplate(args, tmpDir, pandocRuntime.TemplatePath, confExportSnapshot.ParagraphBeginningSpace)
+		if templateErr != nil {
+			return templateErr
 		}
 
 		pandoc := exec.Command(pandocRuntime.BinPath, args...)
@@ -1456,6 +1457,8 @@ func exportMarkdownHTML(id, savePath string, docx, merge bool, mergeHeadingOptio
 		})
 
 		if docx {
+			// Word 的首行缩进由模板段落样式控制，避免在正文中重复插入全角空格。
+			luteEngine.SetChineseParagraphBeginningSpace(false)
 			renderer := render.NewProtyleExportDocxRenderer(tree, luteEngine.RenderOptions, luteEngine.ParseOptions)
 			output := renderer.Render()
 			dom = gulu.Str.FromBytes(output)

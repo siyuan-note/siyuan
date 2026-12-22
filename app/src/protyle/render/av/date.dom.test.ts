@@ -315,9 +315,15 @@ test("date panels embed a shared calendar without changing range, batch, clear o
             clipboardData.setData("text/plain", text);
             const event = new ClipboardEvent("paste", {bubbles: true, cancelable: true, clipboardData});
             target.dispatchEvent(event);
-            equal(event.defaultPrevented, true, "A complete timestamp replaces the pair instead of the selected segment");
+            equal(event.defaultPrevented, true, "A complete time or timestamp prevents insertion into a single segment");
         };
         const times = panel.querySelectorAll<HTMLInputElement>('[data-date-picker-part="time"]');
+        times[0].focus();
+        times[0].setSelectionRange(0, 2);
+        const startDate = inputs[0].value;
+        pasteTimestamp(times[0], "20:59:24");
+        equal(times[0].value, "20:59", "Time-only paste replaces the selected hour and old minute");
+        equal(inputs[0].value, startDate, "Time-only paste leaves the formatted date unchanged");
         pasteTimestamp(times[1], " 2026-12-15 10:16:40 ");
         equal(inputs[1].value, "15/12/2026", "The pasted end date uses the column format");
         equal(times[1].value, "10:16", "The pasted end time uses minute precision");
@@ -329,10 +335,14 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(selectedDate(), "2026-04-03", "An invalid leap day keeps the selected day");
         pasteTimestamp(inputs[0], "2026-12-14T12:34:45");
         equal(selectedDate(), "2026-12-14", "The calendar follows a paste into the date field");
+        times[1].focus();
+        times[1].setSelectionRange(3, 5);
+        pasteTimestamp(times[1], "20:59:24");
+        pasteTimestamp(times[1], "20:59:60");
         pasteTimestamp(inputs[0], "2026-12-15 10:16:99");
         close();
         equal(updates.at(-1).content, new Date(2026, 11, 14, 12, 34).getTime(), "Pasting the same minute clears old hidden seconds");
-        equal(updates.at(-1).content2, new Date(2026, 11, 15, 10, 16).getTime(), "Both pasted endpoints are saved independently");
+        equal(updates.at(-1).content2, new Date(2026, 11, 15, 20, 59).getTime(), "Time-only paste saves the end time independently");
 
         for (const isNotTime of [true, false]) {
             Object.assign(initial, {isNotTime, hasEndDate: false, isNotEmpty2: true, content2: 0});

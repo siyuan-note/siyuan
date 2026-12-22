@@ -135,6 +135,7 @@ export interface IFlashcardV2RenderModel {
         backSpec?: IFlashcardV2RenderSpec;
         style?: string;
         contextPolicy?: {
+            anki?: unknown;
             breadcrumb?: boolean;
             documentTitle?: boolean;
             ancestorDepth?: number;
@@ -611,6 +612,97 @@ export const makeFlashcardV2ContentReadOnly = (element: Element) => {
     });
 };
 
+const ankiLayoutProperties = {
+    "text-align": /^(left|right|center|start|end|justify)$/,
+    "font-family": /^(sans-serif|serif|monospace)$/,
+    "font-size": /^(?:[89]|[1-9]\d)(?:\.\d+)?px$/,
+    "font-weight": /^(normal|bold|[1-9]00)$/,
+    "line-height": /^[1-3](?:\.\d+)?$/,
+    "max-width": /^\d{1,4}px$/,
+    "margin-top": /^\d{1,2}px$/,
+    "margin-bottom": /^\d{1,2}px$/,
+    "margin-left": /^auto$/,
+    "margin-right": /^auto$/,
+};
+
+// 导入时保存的原始模板只用于提取排版属性。渲染仍使用已净化的模板，样式限制在当前卡面内。
+export const prepareFlashcardV2AnkiLayout = (model: IFlashcardV2RenderModel): IFlashcardV2RenderModel => {
+    const original = model.template.contextPolicy?.anki;
+    if (!isFlashcardV2Object(original)) {
+        return model;
+    }
+    const template = {...model.template};
+    const rules: string[] = [];
+    for (const side of ["frontSpec", "backSpec"] as const) {
+        const spec = template[side];
+        const raw = original[side === "frontSpec" ? "qfmt" : "afmt"];
+        if (spec?.type !== "anki" || !spec.markup || typeof raw !== "string" || raw.length > 512 * 1024) {
+            continue;
+        }
+        const start = rules.length;
+        const source = document.createElement("template");
+        const target = document.createElement("template");
+        source.innerHTML = raw;
+        target.innerHTML = spec.markup;
+        const elements = [...source.content.querySelectorAll("*")];
+        const targets = target.content.querySelectorAll("*");
+        if (elements.length !== targets.length || elements.some((node, index) => node.tagName !== targets[index].tagName)) {
+            continue;
+        }
+        elements.forEach((node, index) => {
+            if (!node.hasAttribute("style") || !(node instanceof HTMLElement)) {
+                return;
+            }
+            const declarations: string[] = [];
+            for (const [name, pattern] of Object.entries(ankiLayoutProperties)) {
+                const value = node.style.getPropertyValue(name);
+                if (pattern.test(value)) {
+                    declarations.push(`${name}: ${value}`);
+                }
+            }
+            if (declarations.length) {
+                if (declarations.includes("margin-left: auto") && declarations.includes("margin-right: auto") &&
+                    declarations.some(value => value.startsWith("max-width:"))) {
+                    declarations.push("width: 100%");
+                }
+                const key = `${side}-${index}`;
+                targets[index].setAttribute("data-anki-layout", key);
+                rules.push(`[data-anki-layout="${key}"] { ${declarations.join("; ")} }`);
+            }
+        });
+        if (rules.length > start) {
+            template[side] = {...spec, markup: target.innerHTML};
+        }
+    }
+    if (!rules.length) {
+        return model;
+    }
+    template.style = [template.style, ...rules].join("\n");
+    return {...model, template};
+};
+
+// 单段字段跟随模板中的前后文字排版，保留段内标记和随附音频。复杂字段仍按原块结构显示。
+const ankiFieldHTML = (reference: IFlashcardV2SourceReference, doms: Record<string, string>) => {
+    const dom = doms[reference.entityID];
+    if (dom?.includes('data-type="NodeSuperBlock"')) {
+        const template = document.createElement("template");
+        template.innerHTML = dom;
+        const field = template.content.firstElementChild;
+        if (template.content.childElementCount === 1 && field?.matches('[data-type="NodeSuperBlock"]')) {
+            const blocks = [...field.children].filter(block => !block.classList.contains("protyle-attr"));
+            const paragraph = blocks[0]?.matches('[data-type="NodeParagraph"]') && blocks[0].firstElementChild;
+            const audio = blocks[1]?.matches('[data-type="NodeAudio"]') &&
+                blocks[1].querySelector(":scope > .iframe-content > audio:only-child");
+            if (paragraph && !paragraph.querySelector("img, video, iframe") &&
+                (blocks.length === 1 || blocks.length === 2 && audio)) {
+                return `<span class="card__v2-anki-field" data-flashcard-reference="${escapeAttr(reference.entityID)}">` +
+                    paragraph.innerHTML + (audio ? " " + audio.outerHTML : "") + "</span>";
+            }
+        }
+    }
+    return flashcardV2ReferenceHTML(reference, doms);
+};
+
 export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, side: "front" | "back",
     doms: Record<string, string>, frontHTML = "") => {
     const spec = side === "front" ? model.template.frontSpec : model.template.backSpec;
@@ -652,7 +744,7 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
         if (token.filter === "type" && side === "front") {
             return `<input class="b3-text-field b3-text-field--editor-font fn__block" data-anki-type-answer="${escapeAttr(fieldID)}" autocomplete="off">`;
         }
-        return flashcardV2ReferenceHTML(reference, doms);
+        return ankiFieldHTML(reference, doms);
     }).join("");
     // 字段替换和条件分支会改变 HTML 结构，插入页面前需重新净化完整卡面。
     return sanitize(renderNodes(parseAnkiTemplate(sanitize(spec.markup))));
@@ -870,7 +962,7 @@ const textBoundary = (nodes: Text[], offset: number) => {
     }
 };
 
-export const applyFlashcardV2AnkiCloze = (element: Element, target: number, revealed: boolean) => {
+export const applyFlashcardV2AnkiCloze = (element: Element | DocumentFragment, target: number, revealed: boolean) => {
     const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
     const nodes: Text[] = [];
     let current = walker.nextNode();

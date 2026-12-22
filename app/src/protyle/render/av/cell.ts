@@ -807,7 +807,7 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
     }
     const viewType = blockElement.getAttribute("data-av-type") as TAVView;
     let cellRect = cellElements[0].getBoundingClientRect();
-    const allowSingleCellConfirm = type === "text" && cellElements.length === 1 && isTableLikeView(viewType) &&
+    const allowSingleCellConfirm = (type === "text" || type === "block") && cellElements.length === 1 && isTableLikeView(viewType) &&
         !hasClosestByClassName(cellElements[0], "custom-attr");
     const contentElement = hasClosestByClassName(blockElement, "protyle-content", true);
     if (isTableLikeView(viewType) && options?.scrollIntoView !== false) {
@@ -1109,7 +1109,7 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
             if (electronUndo(event)) {
                 return;
             }
-            const textConfirm = type === "text" && isAVTextConfirmKey(event);
+            const textConfirm = (type === "text" || type === "block") && isAVTextConfirmKey(event);
             if (type !== "template" && (type !== "text" && isAVContinuousInputKey(event, true) || textConfirm)) {
                 const selectNextCell = selectsNextAVCellOnEnter(type) && !getAVCellSelection(blockElement)?.input;
                 const next = prepareAVContinuousInput(protyle, blockElement, cellElements, cell => {
@@ -1118,7 +1118,7 @@ export const popTextCell = (protyle: IProtyle, cellElements: HTMLElement[], type
                     } else {
                         popTextCell(protyle, [cell]);
                     }
-                }, type === "text");
+                }, textConfirm);
                 if (next || (textConfirm && allowSingleCellConfirm)) {
                     event.preventDefault();
                     event.stopPropagation();

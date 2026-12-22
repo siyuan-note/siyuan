@@ -18,6 +18,24 @@ const branch = (file: string, condition: string) => {
     return transpileModule(`(function () ${body}).call(panel);`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 };
 
+test("the panel opens the original reference in a window with its visibility decision", () => {
+    const button = branch("src/block/Panel.ts", 'type === "open"');
+    for (const hidden of [false, true]) {
+        const panel = {refDefs: [{refID: "target"}]};
+        const opened: unknown[] = [];
+        runInNewContext(button, {
+            panel,
+            checkReferenceFold: (id: string, callback: (zoomIn: boolean) => void) => {
+                assert.equal(id, "target");
+                panel.refDefs[0].refID = "other";
+                callback(hidden);
+            },
+            openNewWindowById: (id: string, options: {zoomIn: boolean}) => opened.push([id, options.zoomIn]),
+        });
+        assert.deepEqual(opened, [["target", hidden]]);
+    }
+});
+
 test("reference panel button and shortcut preserve visibility when opening a tab", () => {
     const button = branch("src/block/Panel.ts", 'type === "stickTab"');
     const shortcut = branch("src/protyle/wysiwyg/keydown.ts", "keymap.editor.general.openInNewTab");

@@ -362,6 +362,7 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 	result.AnkiConnectNotebook = value.AnkiConnectNotebook
 	result.ShowOtherImageMasks = value.ShowOtherImageMasks
 	result.PreferredReviewSetID = value.PreferredReviewSetID
+	result.DocumentReviewMode = value.DocumentReviewMode
 	result.DocumentNormalOrder = value.DocumentNormalOrder
 	result.DocumentReinforcementOrder = value.DocumentReinforcementOrder
 	result.OpenMode = value.OpenMode
@@ -568,6 +569,8 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.CloseTabOnDoubleClick = value.CloseTabOnDoubleClick
 	result.CloseWindowOnLastTabClosed = value.CloseWindowOnLastTabClosed
 	result.RestoreDocPosition = value.RestoreDocPosition
+	result.FixedPinnedDocs = value.FixedPinnedDocs
+	result.MobileFixedPinnedDocs = value.MobileFixedPinnedDocs
 	result.DocIconClickMode = value.DocIconClickMode
 	result.ParentDocTitleClickMode = value.ParentDocTitleClickMode
 	boxDocEnabled := value.BoxDocEnabled

@@ -2,6 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
+import {navigationSource} from "../testSupport/navigationHistory";
 import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const source = createSourceFile("util.ts", readFileSync("src/editor/util.ts", "utf8"));
@@ -133,11 +134,7 @@ for (const fromFileTree of [false, true]) {
     for (const emptyLastDocument of [false, true]) {
         test(`tablet ${fromFileTree ? "file tree opens" : "tab switches"} navigate backward and forward with empty last document ${emptyLastDocument}`, async () => {
             const {context} = setup();
-            const historySource = createSourceFile("backForward.ts", readFileSync("src/util/backForward.ts", "utf8"));
-            const names = ["pushBack", "goBack", "goForward", "forwardStack", "previousIsBack"];
-            const declarations = historySource.statements.filter(statement => isVariableStatement(statement) &&
-                statement.declarationList.declarations.some(item => names.includes(item.name.getText(historySource))));
-            const history = declarations.map(item => item.getText(historySource).replace(/^export /, "")).join("\n");
+            const history = navigationSource().replace(/^export /gm, "");
             const stacks: any[] = [];
             const visited: string[] = [];
             context.window.siyuan.backStack = stacks;

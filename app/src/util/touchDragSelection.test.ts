@@ -8,7 +8,7 @@ import {promisify} from "node:util";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserFixture = (bridgeSource: string, coreSource: string, gutterVisibilitySource: string,
-                        keyboardSource: string, touchSelectionSource: string) => {
+                        keyboardSource: string, touchSelectionSource: string, scrollSource: string, blockScrollSource: string) => {
     document.body.innerHTML = `<style>
 body{margin:0}.protyle-wysiwyg{padding-left:50px}.block{height:100px;padding:12px;box-sizing:border-box}
 .protyle-gutters{position:fixed;left:0;top:20px;width:32px;user-select:none}
@@ -16,10 +16,10 @@ body{margin:0}.protyle-wysiwyg{padding-left:50px}.block{height:100px;padding:12p
 .protyle-gutters span{position:absolute;inset:0;touch-action:none}
 .protyle-gutters[data-scrollable=true] span{touch-action:pan-y}
 .protyle-gutters--dragging{pointer-events:none;opacity:0}
-</style><div class="protyle"><div class="protyle-wysiwyg" contenteditable="false">
+</style><div class="protyle" id="editor"><div class="protyle-content"><div class="protyle-wysiwyg" contenteditable="false">
 <div id="source" class="block"><div contenteditable="true">Heading with an existing editor selection</div></div>
 <div id="target" class="block"><div contenteditable="true">Paragraph below the heading</div></div>
-</div><div class="protyle-gutters"><button><span draggable="true"></span></button></div></div>`;
+</div></div><div class="protyle-gutters"><button><span draggable="true"></span></button></div></div>`;
     const source = document.getElementById("source");
     const target = document.getElementById("target");
     const gutter = document.querySelector<HTMLElement>(".protyle-gutters");
@@ -44,6 +44,13 @@ body{margin:0}.protyle-wysiwyg{padding-left:50px}.block{height:100px;padding:12p
     };
     const hideKeyboard = new Function(...Object.keys(keyboardDependencies),
         `${keyboardSource}\nreturn hideKeyboardToolbarByApp;`)(...Object.values(keyboardDependencies));
+    const Constants = {SIZE_DRAG_THRESHOLD: 5, TIMEOUT_LONGPRESS: 460, SIZE_SCROLL_TB: 24,
+        SIYUAN_DROP_BLOCK: "application/siyuan-block"};
+    const scroll = {} as typeof import("../boot/globalEvent/dragover");
+    new Function("exports", "require", scrollSource)(scroll, () => ({Constants}));
+    const blockScroll = {} as typeof import("../mobile/util/blockDragScroll");
+    new Function("exports", "require", blockScrollSource)(blockScroll, () => ({Constants, ...scroll,
+        pauseMobileBarsScroll() {}, getVisibleViewportBounds: () => ({top: 0, bottom: window.innerHeight})}));
     const bridge = {} as typeof import("./touchDragBridge");
     new Function("exports", "require", bridgeSource)(bridge, (id: string) => {
         if (id === "./touchDragBridgeCore") {
@@ -52,8 +59,8 @@ body{margin:0}.protyle-wysiwyg{padding-left:50px}.block{height:100px;padding:12p
         if (id === "../protyle/ui/gutterVisibility") {
             return visibility;
         }
-        return {Constants: {SIZE_DRAG_THRESHOLD: 5, TIMEOUT_LONGPRESS: 460},
-            isMobile: () => true, isInAndroid: () => true, isInHarmony: () => false, stopScrollAnimation() {}};
+        return {Constants, ...scroll, ...blockScroll,
+            isMobile: () => true, isInAndroid: () => true, isInHarmony: () => false};
     });
     handle.addEventListener("dragstart", (event: DragEvent) => {
         state.starts++;
@@ -67,6 +74,8 @@ body{margin:0}.protyle-wysiwyg{padding-left:50px}.block{height:100px;padding:12p
         window.siyuan.touchDragGhost = ghost;
         gutter.classList.add("protyle-gutters--dragging");
         event.dataTransfer.setData("text/plain", source.textContent);
+        window.siyuan.dragElement = source.parentElement;
+        event.dataTransfer.setData(Constants.SIYUAN_DROP_BLOCK, Constants.SIYUAN_DROP_BLOCK);
     });
     handle.addEventListener("dragend", () => {
         state.ends++;
@@ -76,7 +85,33 @@ body{margin:0}.protyle-wysiwyg{padding-left:50px}.block{height:100px;padding:12p
     target.addEventListener("dragover", event => event.preventDefault());
     target.addEventListener("drop", event => { event.preventDefault(); state.drops++; });
     bridge.initTouchDragBridge();
+    const content = document.querySelector<HTMLElement>(".protyle-content");
     Object.assign(window, {nativeDrag: {
+        prepareBlockScroll: () => {
+            gutter.style.zIndex = "2";
+            gutter.scrollTop = 0;
+            content.style.cssText = "height:360px;overflow:auto";
+            target.classList.add("protyle-wysiwyg--select");
+            for (let i = 0; i < 16; i++) {
+                const block = document.createElement("div");
+                block.className = "block";
+                block.id = "block-" + i;
+                source.parentElement.append(block);
+            }
+            content.insertAdjacentHTML("afterend",
+                '<div class="protyle-breadcrumb" style="position:fixed;inset:0 0 auto;height:60px"></div>' +
+                '<div class="protyle-util--mobile fn__none" hidden><button data-type="exitMultiSelectMode"></button></div>' +
+                '<div class="protyle-util--mobile" hidden style="position:fixed;inset:0 0 auto;height:48px">' +
+                '<button data-type="exitMultiSelectMode"></button></div>');
+            document.body.insertAdjacentHTML("beforeend",
+                '<div id="mobileBottomBar" style="position:fixed;inset:300px 0 auto;height:48px"></div>');
+            for (const type of ["dragover", "drop"]) {
+                content.addEventListener(type, event => {
+                    content.dataset[type] = (event.target as Element).closest(".block")?.id;
+                });
+            }
+        },
+        editorScroll: () => ({top: content.scrollTop, over: content.dataset.dragover, drop: content.dataset.drop}),
         selectText: () => {
             const editable = source.firstElementChild as HTMLElement;
             editable.focus();
@@ -148,7 +183,8 @@ app.whenReady().then(async () => {
         await win.webContents.debugger.sendCommand("Emulation.setTouchEmulationEnabled", {enabled: true});
         const evaluate = code => win.webContents.executeJavaScript(code);
         await evaluate(${JSON.stringify("const __name = value => value; (" + browserFixture.toString() + ")(" +
-            [bridge, core, visibility, keyboard, touchSelection].map(value => JSON.stringify(value)).join(",") + ");")});
+            [bridge, core, visibility, keyboard, touchSelection, compile("src/boot/globalEvent/dragover.ts"),
+                compile("src/mobile/util/blockDragScroll.ts")].map(value => JSON.stringify(value)).join(",") + ");")});
         const touch = (type, x = 15, y = 45) => win.webContents.debugger.sendCommand("Input.dispatchTouchEvent", {
             type, touchPoints: ["touchEnd", "touchCancel"].includes(type) ? [] : [{x, y, id: 1}],
         });
@@ -222,6 +258,39 @@ app.whenReady().then(async () => {
         assert.ok(scrolled.scroll > 0, "full gutter swipes still scroll natively");
         assert.equal(scrolled.starts, 3);
         assert.equal(await evaluate("nativeDrag.selectStart()"), true);
+        await evaluate("nativeDrag.prepareBlockScroll()");
+        const editor = () => evaluate("nativeDrag.editorScroll()");
+        await touch("touchStart");
+        await delay(550);
+        await touch("touchMove", 100, 295);
+        await delay(650);
+        const down = await editor();
+        assert.ok(down.top > 110, "holding above the bottom bar scrolls the editor");
+        assert.notEqual(down.over, "block-0", "stationary touch tracks newly revealed blocks");
+        await touch("touchMove", 100, 160);
+        const middle = await editor();
+        await delay(120);
+        assert.equal((await editor()).top, middle.top, "moving away from the edge stops scrolling");
+        await evaluate("document.querySelector('.protyle-breadcrumb').hidden = true;" +
+            "document.querySelector('.protyle-util--mobile:not(.fn__none)').hidden = false");
+        await touch("touchMove", 100, 53);
+        await delay(220);
+        assert.ok((await editor()).top < middle.top, "holding below the visible selection toolbar scrolls up");
+        await touch("touchCancel");
+        const cancelled = await editor();
+        await delay(120);
+        assert.equal((await editor()).top, cancelled.top);
+        assert.equal(cancelled.drop, undefined);
+        await touch("touchStart");
+        await delay(550);
+        await touch("touchMove", 100, 295);
+        await delay(300);
+        await touch("touchEnd");
+        const released = await editor();
+        assert.ok(released.top > cancelled.top);
+        assert.ok(released.drop && released.drop === released.over, "drop uses the refreshed target");
+        await delay(120);
+        assert.equal((await editor()).top, released.top);
         console.log("Native gutter selection exclusion passed");
         win.destroy();
         app.exit(0);

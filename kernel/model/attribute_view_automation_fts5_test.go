@@ -662,11 +662,173 @@ func TestAutomationBatchUsesFinalStateOnce(t *testing.T) {
 	}
 }
 
+func TestAutomationBoundPrimaryKeyIcon(t *testing.T) {
+	for _, document := range []bool{true, false} {
+		t.Run(fmt.Sprintf("document=%t", document), func(t *testing.T) {
+			fixture, view, _, _ := setupAttributeViewItemsTest(t, false)
+			tree, err := LoadTreeByBlockID(fixture.targetID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			node := tree.Root
+			if !document {
+				node = node.FirstChild
+			}
+			id := node.ID
+			const original = "1f600"
+			node.SetIALAttr("icon", original)
+			if _, err = filesys.WriteTree(tree); err != nil {
+				t.Fatal(err)
+			}
+			treenode.UpsertBlockTree(tree)
+			other := av.NewAttributeView(ast.NewNodeID())
+			if err = av.SaveAttributeView(other); err != nil {
+				t.Fatal(err)
+			}
+			insert := func(db *av.AttributeView, itemID string) *Operation {
+				return &Operation{Action: "insertAttrViewBlock", AvID: db.ID, BlockID: fixture.sourceID, IgnoreDefaultFill: true,
+					Srcs: []map[string]any{{"id": id, "itemID": itemID, "isDetached": false}}}
+			}
+			otherItem, item := ast.NewNodeID(), ast.NewNodeID()
+			if err = PerformAttributeViewOperations([]*Operation{insert(other, otherItem)}); err != nil {
+				t.Fatal(err)
+			}
+			icon := "custom/task.png"
+			action := &av.AutomationAction{Type: "edit", Target: "current", PrimaryKeyIcon: &icon, UpdateBoundIcon: true, Fields: map[string]*av.AutomationValue{}}
+			rule := &av.AutomationRule{ID: ast.NewNodeID(), Name: "Notes", Enabled: true, Trigger: "added", Actions: []*av.AutomationAction{action}}
+			view.Automations = &av.AutomationConfig{Spec: 12, Rules: []*av.AutomationRule{rule}}
+			if err = av.SaveAttributeView(view); err != nil {
+				t.Fatal(err)
+			}
+			check := func(want string, present bool) {
+				t.Helper()
+				current, _, loadErr := getNodeByBlockID(nil, id)
+				if loadErr != nil || current == nil || current.IALAttr("icon") != want || current.IALAttr(av.NodeAttrViewStaticText+"-"+view.ID) != "" {
+					t.Fatalf("unexpected source, want %q: %v, %v", want, current, loadErr)
+				}
+				for db, row := range map[string]string{view.ID: item, other.ID: otherItem} {
+					got := readAttributeViewItemsTest(t, db).GetBlockValue(row)
+					if !present && db == view.ID {
+						if got != nil {
+							t.Fatal("undo kept inserted row")
+						}
+						continue
+					}
+					if got == nil || got.IsDetached || got.Block.ID != id || got.Block.Icon != want {
+						t.Fatalf("database %s did not reflect %q: %+v", db, want, got)
+					}
+				}
+			}
+			tx := &Transaction{fromAPI: true, DoOperations: []*Operation{insert(view, item)}, UndoOperations: []*Operation{{Action: "removeAttrViewBlock", AvID: view.ID, BlockID: fixture.sourceID, SrcIDs: []string{item}}}}
+			if err = PerformTxSync(tx); err != nil {
+				t.Fatal(err)
+			}
+			check(icon, true)
+			entry := GlobalUndoLog.Peek(fixture.sourceID)
+			if entry == nil {
+				t.Fatal("missing undo")
+			}
+			if err = PerformTxSync(&Transaction{DoOperations: entry.UndoOperationsForReplay(), isReplay: true}); err != nil {
+				t.Fatal(err)
+			}
+			check(original, false)
+			if err = PerformTxSync(&Transaction{DoOperations: entry.DoOperationsForReplay(), isReplay: true}); err != nil {
+				t.Fatal(err)
+			}
+			check(icon, true)
+			view = readAttributeViewItemsTest(t, view.ID)
+			rule = view.Automations.Rules[0]
+			for _, kv := range view.KeyValues {
+				if kv.Key.Type == av.KeyTypeSelect {
+					rule.KeyID = kv.Key.ID
+				}
+			}
+			rule.Trigger = "changed"
+			clear := ""
+			rule.Actions[0].PrimaryKeyIcon = &clear
+			if err = av.SaveAttributeView(view); err != nil {
+				t.Fatal(err)
+			}
+			if err = PerformAttributeViewOperations([]*Operation{{Action: "updateAttrViewCell", AvID: view.ID, BlockID: fixture.sourceID, KeyID: rule.KeyID, RowID: item,
+				Data: map[string]any{"mSelect": []any{map[string]any{"content": "Active", "color": "1"}}}}}); err != nil {
+				t.Fatal(err)
+			}
+			check("", true)
+		})
+	}
+}
+
+func TestAutomationPrimaryKeyIcon(t *testing.T) {
+	fixture, view, _, _ := setupAttributeViewItemsTest(t, true)
+	var statusID string
+	for _, kv := range view.KeyValues {
+		if kv.Key.Type == av.KeyTypeSelect {
+			statusID = kv.Key.ID
+		}
+	}
+	rows := view.GetBlockKeyValues().Values
+	itemID, boundID := rows[0].BlockID, rows[1].BlockID
+	rows[0].Block.Content = ""
+	rows[1].Block.Icon = "1f600"
+	icon := "custom/task.png"
+	action := &av.AutomationAction{Type: "edit", Target: "filtered", AvID: view.ID, PrimaryKeyIcon: &icon, Fields: map[string]*av.AutomationValue{}}
+	rule := &av.AutomationRule{ID: ast.NewNodeID(), Name: "Icons", Enabled: true, Trigger: "changed", KeyID: statusID,
+		Actions: []*av.AutomationAction{action}}
+	view.Automations = &av.AutomationConfig{Spec: 11, Rules: []*av.AutomationRule{rule}}
+	if err := av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	check := func(want string) {
+		t.Helper()
+		stored := readAttributeViewItemsTest(t, view.ID)
+		if got := stored.GetBlockValue(itemID); !got.IsDetached || got.Block.Icon != want || got.Block.Content != "" {
+			t.Fatalf("empty primary key lost icon or changed content: %+v", got.Block)
+		}
+		if got := stored.GetBlockValue(boundID); got.IsDetached || got.Block.ID != fixture.targetID || got.Block.Icon != "1f600" {
+			t.Fatalf("bound block changed: %+v", got.Block)
+		}
+		if got := stored.GetBlockValue(rows[2].BlockID); got.Block.Icon != want || got.Block.Content != "Primary" {
+			t.Fatalf("unexpected primary key: %+v", got.Block)
+		}
+	}
+	if err := PerformTxSync(automationStatusTransaction(view, fixture.sourceID, statusID, itemID, "Active")); err != nil {
+		t.Fatal(err)
+	}
+	check(icon)
+	entry := GlobalUndoLog.Peek(fixture.sourceID)
+	if err := PerformTxSync(&Transaction{DoOperations: entry.UndoOperationsForReplay(), isReplay: true}); err != nil {
+		t.Fatal(err)
+	}
+	check("")
+	if err := PerformTxSync(&Transaction{DoOperations: entry.DoOperationsForReplay(), isReplay: true}); err != nil {
+		t.Fatal(err)
+	}
+	check(icon)
+	view = readAttributeViewItemsTest(t, view.ID)
+	empty := ""
+	view.Automations.Rules[0].Actions[0].PrimaryKeyIcon = &empty
+	if err := av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	if err := PerformTxSync(automationStatusTransaction(view, fixture.sourceID, statusID, itemID, "Done")); err != nil {
+		t.Fatal(err)
+	}
+	check("")
+	icon = "file:///test"
+	if err := (&Transaction{}).validateAutomationRule(view, rule, ""); err == nil {
+		t.Fatal("invalid icon accepted")
+	}
+}
+
 func TestAutomationAddedDoesNotChain(t *testing.T) {
 	fixture, source, target, _, _ := setupAutomationTest(t)
 	rule := source.Automations.Rules[0]
 	rule.Trigger, rule.KeyID, rule.Conditions = "added", "", nil
 	source.Automations.Rules = []*av.AutomationRule{rule}
+	source.Automations.Spec = 11
+	taskIcon, logIcon := "1f680", "custom/log.png"
+	rule.Actions[0].PrimaryKeyIcon = &logIcon
+	rule.Actions = append(rule.Actions, &av.AutomationAction{Type: "edit", Target: "current", PrimaryKeyIcon: &taskIcon, Fields: map[string]*av.AutomationValue{}})
 	target.Automations = &av.AutomationConfig{Spec: 1, Rules: []*av.AutomationRule{{
 		ID: ast.NewNodeID(), Name: "Must not chain", Enabled: true, Trigger: "added",
 		Actions: []*av.AutomationAction{{Type: "add", Target: "current", Fields: map[string]*av.AutomationValue{
@@ -685,7 +847,10 @@ func TestAutomationAddedDoesNotChain(t *testing.T) {
 		t.Fatal(err)
 	}
 	stored := readAttributeViewItemsTest(t, target.ID)
-	if rows := stored.GetBlockKeyValues().Values; len(rows) != 1 || rows[0].Block.Content != "New task" {
+	if got := readAttributeViewItemsTest(t, source.ID).GetBlockValue(itemID).Block; got.Icon != taskIcon || got.Content != "New task" {
+		t.Fatalf("missing icon on new item: %+v", got)
+	}
+	if rows := stored.GetBlockKeyValues().Values; len(rows) != 1 || rows[0].Block.Content != "New task" || rows[0].Block.Icon != logIcon {
 		t.Fatalf("added trigger chained or lost the source value: %+v", rows)
 	}
 }

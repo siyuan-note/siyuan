@@ -1,4 +1,4 @@
-import {importConfiguration} from "../util/resourceConfig";
+import {importConfiguration, requestMobileWorkspaceSelection} from "../util/resourceConfig";
 import {config as configApi} from "../util/configApi";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
@@ -33,6 +33,7 @@ const registerAppWorkspaceGroup = (tab: SettingTabBuilder) => {
         return;
     }
     const group = tab.group("workspace", window.siyuan.languages.workspaceList);
+    group.slot(startupSwitch("workspaceSelection", requestMobileWorkspaceSelection));
 
     group.slot({
         key: "workspaceList",
@@ -109,8 +110,16 @@ const registerAppGeneralGroup = (tab: SettingTabBuilder) => {
 };
 
 /// #if !BROWSER
-// 这些开关在启动内核前生效，统一向桌面主进程读写本机设置。
-const desktopSwitch = (key: "workspaceSelection" | "accessibilitySupport" | "linuxInputMethod", command: string) => {
+const desktopSwitch = (key: StartupSettingKey, command: string) => startupSwitch(key, enabled =>
+    ipcRenderer.invoke(Constants.SIYUAN_GET, enabled === undefined ? {cmd: "get" + command} : {cmd: "set" + command, enabled}));
+/// #endif
+
+/// #if !BROWSER || MOBILE
+type StartupSettingKey = "workspaceSelection" | "accessibilitySupport" | "linuxInputMethod";
+type StartupSetting = {enabled: boolean; override?: boolean | null};
+
+// 启动选项对本机所有工作空间生效，桌面端和移动端共用开关及读写失败处理。
+const startupSwitch = (key: StartupSettingKey, request: (enabled?: boolean) => Promise<StartupSetting>) => {
     const languages = window.siyuan.languages;
     return {
         key,
@@ -133,9 +142,7 @@ const desktopSwitch = (key: "workspaceSelection" | "accessibilitySupport" | "lin
                 status.classList.toggle("fn__none", !text);
             };
             try {
-                const setting: {enabled: boolean; override?: boolean | null} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-                    cmd: "get" + command,
-                });
+                const setting = await request();
                 enabled = setting.enabled;
                 input.checked = setting.override ?? enabled;
                 if (typeof setting.override === "boolean") {
@@ -152,9 +159,7 @@ const desktopSwitch = (key: "workspaceSelection" | "accessibilitySupport" | "lin
                 input.disabled = true;
                 showStatus("");
                 try {
-                    const setting: {enabled: boolean} = await ipcRenderer.invoke(Constants.SIYUAN_GET, {
-                        cmd: "set" + command, enabled: input.checked,
-                    });
+                    const setting = await request(input.checked);
                     enabled = setting.enabled;
                 } catch (error) {
                     console.warn("save " + key + " setting failed", error);

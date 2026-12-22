@@ -20,8 +20,8 @@ export const createDocTreeSelectionProgress = () => {
     const render = () => {
         if (!state) { return; }
         visible = true;
-        showMessage(`<span role="status">${escapeHtml(window.siyuan.languages.loading)} ${state.loaded}/${state.total}</span>
-<span class="fn__space"></span><button class="b3-button b3-button--outline" data-doc-tree-cancel="true">${escapeHtml(window.siyuan.languages.cancel)}</button>`, -1, "info", id);
+        showMessage(`<div class="b3-snackbar__actions"><span role="status">${escapeHtml(window.siyuan.languages.loading)} ${state.loaded}/${state.total}</span>
+<button type="button" class="b3-button b3-button--snackbar b3-button--snackbar-emphasis b3-button--wrap b3-snackbar__action" data-doc-tree-cancel="true">${escapeHtml(window.siyuan.languages.cancel)}</button></div>`, -1, "info", id);
         document.querySelector(`[data-id="${id}"] [data-doc-tree-cancel]`)?.addEventListener("click", event => {
             event.preventDefault();
             event.stopPropagation();

@@ -3,6 +3,7 @@ import {clearReloadSnapshot} from "../layout/reloadSnapshot";
 import {renderBazaarInstall, updateBazaarInstallProgress} from "../config/bazaar/installTask";
 import {getSettingsWindowHost} from "../config/setting/windowContext";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
+import {isEncryptedBox} from "../util/pathName";
 import {exportSystemLog} from "../util/exportSystemLog";
 /// #if !MOBILE
 import {exportLayout} from "../layout/util";
@@ -137,6 +138,25 @@ export const setDefRefCount = (data: {
         } else if (data.rootRefCount > 0) {
             liElement.insertAdjacentHTML("beforeend", `<span class="popover__block counter b3-tooltips b3-tooltips__nw" aria-label="${window.siyuan.languages.ref}">${data.rootRefCount}</span>`);
         }
+    }
+};
+
+let lockingNotebooks = false;
+
+export const lockAllEncryptedNotebooks = async () => {
+    if (lockingNotebooks || window.siyuan.config.readonly || window.siyuan.isPublish) {
+        return;
+    }
+    lockingNotebooks = true;
+    try {
+        // 先提交本窗口尚未发送的标题和正文，再由内核统一锁定，避免遗漏其他窗口或未挂载的笔记本。
+        await Promise.all(getAllEditor().filter(editor => editor?.protyle?.wysiwyg && isEncryptedBox(editor.protyle.notebookId))
+            .map(editor => editor.flushPendingTransactions()));
+        await fetchSyncPost("/api/notebook/lockAllEncryptedNotebooks", {});
+    } catch {
+        showMessage(window.siyuan.languages.confirmActionFailed, 0, "error");
+    } finally {
+        lockingNotebooks = false;
     }
 };
 

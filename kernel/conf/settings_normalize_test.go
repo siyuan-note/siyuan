@@ -187,3 +187,15 @@ func TestNormalizeSettingsFlashcard(t *testing.T) {
 		t.Fatal("valid weights changed")
 	}
 }
+
+func TestNormalizeSettingsFixedPinnedDocs(t *testing.T) {
+	for _, tree := range []*FileTree{NewFileTree(), NormalizeFileTree(nil), NormalizeFileTree(&FileTree{})} {
+		if !*tree.FixedPinnedDocs || !*tree.MobileFixedPinnedDocs {
+			t.Fatal("pinned documents should be fixed by default on both platforms")
+		}
+	}
+	tree := NormalizeFileTree(&FileTree{FixedPinnedDocs: new(false), MobileFixedPinnedDocs: new(false)})
+	if *tree.FixedPinnedDocs || *tree.MobileFixedPinnedDocs {
+		t.Fatal("explicit preferences should survive normalization")
+	}
+}

@@ -16,6 +16,9 @@ import (
 )
 
 func TestAPIContractRemovedEntriesKeepNullSuccessData(t *testing.T) {
+	previousLocalDir := util.LocalDir
+	util.LocalDir = t.TempDir()
+	t.Cleanup(func() { util.LocalDir = previousLocalDir })
 	previousDir, previousConfDir, previousConf := util.DataDir, util.ConfDir, model.Conf
 	util.DataDir, util.ConfDir, model.Conf = t.TempDir(), t.TempDir(), model.NewAppConf()
 	t.Cleanup(func() { util.DataDir, util.ConfDir, model.Conf = previousDir, previousConfDir, previousConf })

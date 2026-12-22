@@ -1154,7 +1154,7 @@
     gap: 14px;
     padding: 12px;
     border: 1px solid var(--b3-border-color);
-    border-radius: var(--b3-border-radius-b);
+    border-radius: var(--b3-border-radius);
     background-color: var(--b3-theme-background);
 
     &-toggle {
@@ -1406,7 +1406,7 @@
       gap: 12px;
       padding: 12px;
       border: 1px solid var(--b3-border-color);
-      border-radius: var(--b3-border-radius-b);
+      border-radius: var(--b3-border-radius);
       background-color: var(--b3-theme-background);
     }
 

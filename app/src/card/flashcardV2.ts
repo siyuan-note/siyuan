@@ -871,7 +871,7 @@ ${flashcardTagFilterFields(tags, tagFilters)}
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.sort}</div><select data-type="order" class="b3-select fn__block"><option value="priorityDue">${window.siyuan.languages.sortDefault}</option><option value="due">${window.siyuan.languages.flashcardDueTime}</option><option value="added">${window.siyuan.languages.createdTime}</option><option value="random">${window.siyuan.languages.random}</option></select></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"></label>
-</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
+</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${current ? lang.save : lang.createDeck}</button></div>`,
         });
         const filterElements = [...dialog.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-filter]")];
         filterElements.forEach((element) => {
@@ -911,12 +911,10 @@ ${flashcardTagFilterFields(tags, tagFilters)}
             if (duplicate) {
                 hint.textContent = initialQuery ? lang.flashcardDeckNameTaken : lang.flashcardDeckExists;
             } else if (renaming) {
-                const names = {x: displayName, y: value, z: lang.confirm};
-                hint.textContent = lang.flashcardDeckRenameHint.replace(/\$\{([xyz])\}/g, (_, key: keyof typeof names) => names[key]);
-            } else if (current) {
-                hint.textContent = lang.flashcardDeckSelectedHint;
+                const names = {x: displayName, y: value};
+                hint.textContent = lang.flashcardDeckRenameHint.replace(/\$\{([xy])\}/g, (_, key: keyof typeof names) => names[key]);
             } else {
-                hint.textContent = value ? lang.flashcardDeckCreateHint.replace("${x}", lang.confirm) : "";
+                hint.textContent = "";
             }
             hint.classList.toggle("fn__none", !hint.textContent);
         };

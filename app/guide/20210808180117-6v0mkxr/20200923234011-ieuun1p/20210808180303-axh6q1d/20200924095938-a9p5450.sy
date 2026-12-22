@@ -6,7 +6,7 @@
 		"id": "20200924095938-a9p5450",
 		"title": "Theme",
 		"type": "doc",
-		"updated": "20261222004314"
+		"updated": "20261222090908"
 	},
 	"Children": [
 		{
@@ -517,7 +517,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-ne4hl8i",
-				"updated": "20261222004314"
+				"updated": "20261222090908"
 			},
 			"Children": [
 				{
@@ -596,7 +596,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261222004314-apo2rb3",
-				"updated": "20261222004314"
+				"updated": "20261222090908"
 			},
 			"Children": [
 				{
@@ -628,7 +628,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Drag the six-dot handle on a plugin card, or focus the handle and press the up or down arrow key. The order is saved locally and stays the same when you enable, disable or update a plugin."
+					"Data": ". Hover over a plugin card to reveal the six-dot handle on the left. On touchscreens the handle stays visible. Drag it, or focus it with Tab and use the up and down arrow keys. The order is saved locally and stays the same when you enable, disable or update a plugin."
 				}
 			]
 		},

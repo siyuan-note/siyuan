@@ -463,15 +463,19 @@ aria-label="${escapeAttr(window.siyuan.languages[item.enabled ? "disable" : "ena
     </div>` : ""}
 </section>`;
     },
+    _genPluginDragHTML(bazaarType: TBazaarType) {
+        if (bazaarType !== "plugins") return "";
+        return `<button type="button" draggable="true" class="block__icon block__icon--tap config-bazaar__drag ariaLabel" data-position="north" aria-label="${window.siyuan.languages.customSort}" aria-keyshortcuts="ArrowUp ArrowDown"><svg><use xlink:href="#iconDrag"></use></svg></button>`;
+    },
     _genInvalidDownloadedCardHTML(item: IBazaarItem, bazaarType: TBazaarType) {
         const tip = window.siyuan.languages[getBazaarPackageInvalidLanguageKey(item.invalidReason)];
         return `<div data-name="${escapeAttr(item.name)}" data-package-type="${bazaarType}" data-package-source="downloaded" class="b3-card">
+    ${bazaar._genPluginDragHTML(bazaarType)}
     <div class="b3-card__img">${bazaar._genPackageIconHTML("")}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">${escapeHtml(item.name)}</div>
     </div>
     <div class="b3-card__actions b3-card__actions--right">
-        ${bazaarType === "plugins" ? `<button type="button" draggable="true" class="block__icon block__icon--show config-bazaar__drag ariaLabel" data-position="north" aria-label="${window.siyuan.languages.customSort}" aria-keyshortcuts="ArrowUp ArrowDown"><svg><use xlink:href="#iconDrag"></use></svg></button>` : ""}
         <span data-position="north" aria-label="${escapeAttr(tip)}" class="fn__flex-center ariaLabel b3-chip b3-chip--error b3-chip--small">${window.siyuan.languages.bazaarPackageInvalid}</span>
         <span data-position="north" class="ariaLabel block__icon block__icon--show" data-type="uninstall" aria-label="${window.siyuan.languages.uninstall}">
             <svg><use xlink:href="#iconTrashcan"></use></svg>
@@ -988,6 +992,7 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
                     const ratingKey = getRatingKey(bazaarType, bazaarItem.name);
                     const pluginVersionTip = bazaar._genInstalledPluginVersionTip(bazaarItem, bazaarType);
                     return `<div data-name="${escapeAttr(bazaarItem.name)}" data-package-type="${bazaarType}" data-package-source="downloaded" class="b3-card${bazaarItem.current ? " b3-card--current" : ""}">
+    ${bazaar._genPluginDragHTML(bazaarType)}
     <div class="b3-card__img">${bazaar._genPackageIconHTML(bazaarItem.iconURL)}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">
@@ -997,7 +1002,6 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         </div>
     </div>
     <div class="b3-card__actions b3-card__actions--right">
-        ${bazaarType === "plugins" ? `<button type="button" draggable="true" class="block__icon block__icon--show config-bazaar__drag ariaLabel" data-position="north" aria-label="${window.siyuan.languages.customSort}" aria-keyshortcuts="ArrowUp ArrowDown"><svg><use xlink:href="#iconDrag"></use></svg></button>` : ""}
         ${publishSwitchHTML}
         ${genRatePackageActionHTML(bazaar._data.downloadedRatingKeys.has(ratingKey), bazaar._data.userRatings.get(ratingKey))}
         ${bazaar._genIncompatibleChipHTML(bazaarItem, "installed", bazaarType)}

@@ -8,7 +8,7 @@ const source = ts.createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.
 const declaration = source.statements.find(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "bazaar"));
 const object = declaration.declarationList.declarations[0].initializer;
-const render = ["_genMyHTML", "_genInstalledPluginVersionTip", "_genInstalledPluginSwitchHTML"]
+const render = ["_genMyHTML", "_genPluginDragHTML", "_genInstalledPluginVersionTip", "_genInstalledPluginSwitchHTML"]
     .map(name => object.properties.find(property => property.name?.getText(source) === name).getText(source));
 const compiled = ts.transpileModule(`export const bazaar = {${render.join(",")}};`, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
@@ -139,6 +139,10 @@ for (const mode of ["settings-window", "main-window", "mobile"]) {
         for (const type of ["plugins", "themes", "icons", "templates", "widgets"]) {
             bazaar._genMyHTML(type, {plugins: packages});
             for (const card of content.innerHTML.split('<div data-name="').slice(1)) {
+                assert.equal(card.includes("config-bazaar__drag"), type === "plugins");
+                if (type === "plugins") {
+                    assert.ok(card.indexOf("config-bazaar__drag") < card.indexOf("b3-card__img"));
+                }
                 const commonActions = ["rate-package", "funding", "open", "open-storage", "install-t"];
                 const actions = Array.from(card.matchAll(/data-type="([^"]+)"/g), match => match[1]);
                 assert.deepEqual(actions.filter(action => commonActions.includes(action)), commonActions);

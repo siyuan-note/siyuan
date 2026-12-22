@@ -25,7 +25,7 @@
   white-space: break-spaces;
 
   a {
-    color: var(--b3-theme-secondary);
+    color: var(--b3-tooltips-link-color, var(--b3-theme-secondary));
 
     &:hover {
       text-decoration: underline;
@@ -34,6 +34,7 @@
 
   &--error {
     background: var(--b3-theme-error);
+    color: var(--b3-theme-on-error);
   }
 
   .ft__on-surface {

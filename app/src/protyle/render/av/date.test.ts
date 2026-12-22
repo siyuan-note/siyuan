@@ -10,11 +10,11 @@ import * as dateFormat from "./dateFormat";
 import {DOMFixture} from "./testDOM";
 
 const mountDate = (requireExplicitChange = false) => {
-    const inputs = Array.from({length: 4}, (_, index) => {
+    const inputs = Array.from({length: 5}, (_, index) => {
         const listeners = new Map<string, Array<(event: unknown) => void>>();
         const classes = new Set<string>();
         return {
-            type: index < 2 ? "date" : "checkbox", value: index === 0 ? "2026-02-28" : "",
+            type: index < 2 ? "date" : index === 4 ? "button" : "checkbox", value: index === 0 ? "2026-02-28" : "",
             closest: (): null => null,
             checked: false, dataset: {value: index === 0 ? "2026-02-28 14:25" : ""},
             classList: {add: (name: string) => classes.add(name), remove: (name: string) => classes.delete(name)},
@@ -57,7 +57,8 @@ const mountDate = (requireExplicitChange = false) => {
     const menuElement = {
         closest: () => ({dispatchEvent: () => close()}),
         querySelectorAll: (selector: string) => selector === "[data-date-endpoint]" ? inputs.slice(0, 2) : [],
-        querySelector: (selector: string) => ({"[data-date-end]": inputs[2], "[data-date-include-time]": inputs[3], "[data-date-inline]": {}})[selector],
+        querySelector: (selector: string) => ({"[data-date-end]": inputs[2], "[data-date-include-time]": inputs[3],
+            "[data-date-inline]": {}, "[data-date-confirm]": inputs[4]})[selector],
     };
     const close = exports.bindDateEvent({menuElement, requireExplicitChange} as unknown as Parameters<typeof exports.bindDateEvent>[0]);
     return {inputs, updates, pickers, close, setValid: (value: boolean) => { valid = value; }};
@@ -112,6 +113,17 @@ test("selecting the unchanged inline calendar day explicitly accepts a batch dat
     accepted.close();
     assert.equal(accepted.updates.length, 1);
     assert.equal(accepted.updates[0].content, new Date("2026-02-28T00:00:00").getTime());
+});
+
+test("explicit confirmation accepts a batch prefill once and rejects an invalid draft", () => {
+    const editor = mountDate(true);
+    editor.setValid(false);
+    editor.inputs[4].fire("click");
+    assert.equal(editor.updates.length, 0);
+    editor.setValid(true);
+    editor.inputs[4].fire("click");
+    editor.close();
+    assert.equal(editor.updates.length, 1);
 });
 
 test("batch dates still accept native input, change, or Enter without pointer activation", () => {

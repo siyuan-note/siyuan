@@ -483,6 +483,42 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(confirmations, 3, "Enter from the minute segment closes the panel");
         equal(updates.length, beforeConfirm + 3, "Enter saves the edited time once");
         equal(updates.at(-1).content, new Date(2026, 11, 18, 0, 18).getTime(), "Saved time matches the display");
+        for (const [digits, expected] of [["225", "22:05"], ["22:5", "22:05"], ["2205", "22:05"], ["055", "05:05"],
+            ["5", "05:15"], ["226", "22:06"], ["2260", "22:60"]]) {
+            mount(true);
+            const time = panel.querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
+            time.focus();
+            time.setSelectionRange(0, 2);
+            for (const data of digits) {
+                time.dispatchEvent(new InputEvent("beforeinput", {data, inputType: "insertText", bubbles: true, cancelable: true}));
+            }
+            equal(time.value, expected, "Segment display after typing " + digits);
+            const count = updates.length;
+            dayKey("Enter");
+            if (digits === "2260") {
+                equal(updates.length, count, "An invalid minute cannot commit its first digit");
+                close();
+                continue;
+            }
+            equal(updates.length, count + 1, "Enter confirms the displayed time once for " + digits);
+            equal(updates.at(-1).content, new Date("2026-12-18T" + expected).getTime(), "Saved time matches " + expected);
+        }
+        inputs = mount(true);
+        inputs[0].focus();
+        inputs[0].setSelectionRange(5, 7);
+        press("5");
+        press("5");
+        dayKey("Enter");
+        equal(updates.at(-1).content, new Date(2026, 4, 5, 23, 15).getTime(), "Enter accepts a single digit for month and day");
+        inputs = mount(true);
+        inputs[0].focus();
+        inputs[0].setSelectionRange(8, 10);
+        press("5");
+        const confirm = panel.querySelector<HTMLButtonElement>("[data-date-confirm]");
+        const count = updates.length;
+        confirm.click();
+        equal(updates.length, count + 1, "The confirm button saves a one-digit day exactly once");
+        equal(updates.at(-1).content, new Date(2026, 11, 5, 23, 15).getTime(), "The button preserves the time");
         Object.assign(initial, savedInitial);
         panel.removeEventListener("click", onClose);
 
@@ -571,6 +607,24 @@ test("date panels embed a shared calendar without changing range, batch, clear o
                         await run("nativeDatePanel.close()");
                         await check("nativeDatePanel.updates.length === nativeBefore + 1", "Valid native digits save once without blur");
                     }
+                }
+            }
+            for (const endpoint of [0, 1]) {
+                for (const minutesOnly of [true, false]) {
+                    await run(`nativeDatePanel.mount(true);
+                        window.nativeBefore = nativeDatePanel.updates.length;
+                        window.nativeTime = nativeDatePanel.panel.querySelectorAll('[data-date-picker-part="time"]')[${endpoint}];
+                        nativeTime.focus();
+                        nativeTime.value = "22:43";
+                        nativeTime.setSelectionRange(${minutesOnly ? "3, 5" : "0, 2"});`);
+                    for (const key of minutesOnly ? "5" : "225") { await typeDigit(key, true); }
+                    await check('nativeTime.value === "22:05" && nativeTime.validity.valid', "A single minute digit is valid before Enter");
+                    await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: "Enter", windowsVirtualKeyCode: 13});
+                    await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: "Enter", windowsVirtualKeyCode: 13});
+                    await check(`nativeDatePanel.updates.length === nativeBefore + 1 &&
+                        nativeDatePanel.updates.at(-1).${endpoint ? "content2" : "content"} === new Date(2026, 1, ${endpoint ? 20 : 10}, 22, 5).getTime()`,
+                    "Enter stores 22:05 on the edited endpoint");
+                    await run("nativeDatePanel.close()");
                 }
             }
             await run("nativeDatePanel.mount()");

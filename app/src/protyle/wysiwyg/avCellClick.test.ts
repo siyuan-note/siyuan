@@ -119,7 +119,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
         }
     }
     const dependencies = {
-        Constants: {SIZE_DRAG_THRESHOLD: 5, KEYCODELIST: {32: " ", 45: "Insert"}},
+        Constants: {SIZE_DRAG_THRESHOLD: 5},
         protyle, isMobile: () => mobile, isOnlyMeta: (event: MouseEvent) => event.ctrlKey || event.metaKey,
         shouldUseNativeTextMenu: () => false, focusSideBlock() {},
         hasClosestByClassName: closest, hasClosestBlock: closestAV, getAVHost: closestAV,
@@ -349,6 +349,15 @@ const checkClicks = async (code: string, mobile: boolean) => {
             press(" ", {ctrlKey: true});
             press(" ", {isComposing: true});
             check(opened.length === before, `${view}: modified space and IME composition do not open the cell`);
+            start.dataset.dtype = "date";
+            for (const shortcut of [{ctrlKey: true, keyCode: 80}, {metaKey: true, keyCode: 80},
+                {altKey: true, keyCode: 80}, {ctrlKey: true, keyCode: 0}]) {
+                check(!press("p", shortcut).defaultPrevented && opened.length === before,
+                    `${view}: settings shortcuts leave the date field closed`);
+            }
+            press("5", {keyCode: 53});
+            check(opened.length === before + 1, `${view}: plain digits can still open the date field`);
+            start.dataset.dtype = "text";
         }
         protyle.disabled = true;
         element.setAttribute("contenteditable", "false");

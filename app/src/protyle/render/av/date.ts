@@ -55,10 +55,12 @@ export const getDateHTML = (cellElements: HTMLElement[], format?: TAVDateFormat)
     <label class="date-picker__endpoint${cellValue.hasEndDate ? "" : " fn__none"}"><span class="ft__smaller">${window.siyuan.languages.endDate}</span>
     <input data-date-endpoint type="${isNotTime ? "date" : "datetime-local"}" max="${isNotTime ? "9999-12-31" : "9999-12-31 23:59"}" value="${value2}" data-original-timestamp="${originalEnd}" data-value="${endWithTime}" class="b3-text-field${cellValue.hasEndDate ? "" : " fn__none"}"></label>
     <div data-date-inline></div>
-    <button class="b3-menu__item" data-type="clearDate">
-        <svg class="b3-menu__icon"><use xlink:href="#iconTrashcan"></use></svg>
-        <span class="b3-menu__label">${window.siyuan.languages.clear}</span>
-    </button>
+    <div class="date-picker__actions">
+        <button type="button" class="b3-button b3-button--cancel b3-button--wrap" data-type="clearDate">
+            <svg><use xlink:href="#iconTrashcan"></use></svg>${window.siyuan.languages.clear}
+        </button>
+        <button type="button" class="b3-button b3-button--text b3-button--wrap" data-date-confirm>${window.siyuan.languages.confirm}</button>
+    </div>
 </div>
 </div>`;
 };
@@ -143,6 +145,10 @@ export const bindDateEvent = (options: {
         }
     };
 
+    options.menuElement.querySelector("[data-date-confirm]").addEventListener("click", event => {
+        event.stopPropagation();
+        confirmDate();
+    });
     [start, end, hasEnd, includeTime].forEach(item => {
         item.addEventListener("keydown", (event) => {
             if (event.key !== "Escape") {
@@ -152,6 +158,7 @@ export const bindDateEvent = (options: {
                 return;
             }
             if (event.key === "Enter") {
+                event.preventDefault();
                 confirmDate();
             }
         });

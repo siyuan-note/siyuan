@@ -23,9 +23,10 @@ export const getTimeInputValue = (input: HTMLInputElement) => {
     const compact = compactTimeDrafts.get(input);
     const segment = currentSegmentDraft(input);
     const draft = segment?.draft ?? input.value;
-    // 小时首位仍可续输。分钟已完整时，按显示的两位小时校验和提交，保留原始分段供后续输入。
-    if (segment && /^\d:\d{2}(?:$|:)/.test(draft)) { return segment.display; }
-    return compact?.draft === draft ? compact.value : normalizeTimeDraft(draft);
+    if (compact?.draft === draft) { return compact.value; }
+    // 时和分都有数字时，按界面补零后的值校验和提交，保留原始分段供下一次按键续输。
+    if (segment && /^\d{1,2}:\d{1,2}(?:$|:)/.test(draft)) { return segment.display; }
+    return normalizeTimeDraft(draft);
 };
 
 export const commitTimeInput = (input: HTMLInputElement) => {
@@ -228,10 +229,12 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         }
 
         const startingTime = index === 0 && (!stable || editing.mode !== "append");
-        const previousDigits = startingTime ? "" : stable ? editing.digits : undefined;
+        // 仅在从空值或全选开始输入时把三位数字解析为 HMM，分段修改 22:05 时不能将 225 改为 02:25。
+        const previousDigits = startingTime ? (parts[1] ? undefined : "") : stable ? editing.digits : undefined;
         const digits = time && !suffix && previousDigits !== undefined ? previousDigits + digit : undefined;
         const value = (stable && editing.mode === "append" ? parts[index] : "") + digit;
-        const padSingleDigit = !time || index === 0 || digits === undefined;
+        // 从小时自动跳入分钟后仍要接收第二位，让校验能识别 60 等无效分钟。
+        const padSingleDigit = !time || index === 0;
         const complete = value.length >= width || replaceLast && (time || digit !== "0") ||
             width === 2 && padSingleDigit && Number(value) * 10 > max[index];
         parts[index] = complete ? value.padStart(width, "0") : value;

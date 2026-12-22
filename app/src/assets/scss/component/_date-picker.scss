@@ -108,6 +108,19 @@
     }
   }
 
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+
+    [data-frontend="mobile"] & > button,
+    [data-frontend="browser-mobile"] & > button {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
   &--inline > [role="status"] {
     padding-inline: 8px;
   }

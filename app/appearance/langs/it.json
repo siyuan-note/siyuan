@@ -39,8 +39,6 @@
 	"textDirectionTip": "Imposta la direzione predefinita del testo nei documenti. Se la direzione segue la lingua dell’interfaccia, il testo scorre da destra a sinistra per lingue come l’arabo e l’ebraico",
 	"languageOS": "Segui il sistema",
 	"flashcardAddPoint": "Aggiungi punto",
-	"flashcardQASlash": "Ripasso diretto, inverso o bidirezionale",
-	"flashcardMultiLineSlash": "Una domanda, rivela un punto alla volta",
 	"workspaceSelection": "Scegli un’area di lavoro all’avvio",
 	"workspaceSelectionTip": "Dopo l’attivazione l’app chiede di scegliere un’area di lavoro a ogni avvio. Se l’opzione è disattivata, si apre l’ultima area di lavoro utilizzata. Questa impostazione si applica a tutte le aree di lavoro del dispositivo",
 	"workspaceSelectionError": "Impossibile leggere o salvare l’impostazione per la scelta dell’area di lavoro all’avvio",

@@ -39,8 +39,6 @@
 	"textDirectionTip": "Nastavte predvolený smer textu v dokumentoch. Ak sa smer riadi jazykom rozhrania, pri jazykoch ako arabčina a hebrejčina sa text zobrazuje sprava doľava",
 	"languageOS": "Podľa systému",
 	"flashcardAddPoint": "Pridať bod",
-	"flashcardQASlash": "Opakovanie vpred, opačne alebo oboma smermi",
-	"flashcardMultiLineSlash": "Jedna otázka, odhaľujte body po jednom",
 	"workspaceSelection": "Vybrať pracovný priestor pri spustení",
 	"workspaceSelectionTip": "Po zapnutí vás aplikácia pri každom spustení vyzve na výber pracovného priestoru. Po vypnutí sa automaticky otvorí naposledy použitý pracovný priestor. Toto nastavenie platí pre všetky pracovné priestory v tomto zariadení",
 	"workspaceSelectionError": "Nastavenie výberu pracovného priestoru pri spustení sa nepodarilo načítať alebo uložiť",

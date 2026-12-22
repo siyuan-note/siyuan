@@ -39,8 +39,6 @@
 	"textDirectionTip": "文書の既定の文字方向を設定します。インターフェース言語に従う場合、アラビア語やヘブライ語などでは文字が右から左に並びます",
 	"languageOS": "システムに従う",
 	"flashcardAddPoint": "要点を追加",
-	"flashcardQASlash": "正方向、逆方向、双方向で復習",
-	"flashcardMultiLineSlash": "1 つの質問に対して要点を順に表示",
 	"workspaceSelection": "起動時にワークスペースを選択",
 	"workspaceSelectionTip": "有効にするとアプリを起動するたびにワークスペースを選択できます。無効にすると前回使用したワークスペースが自動的に開きます。この設定はこのデバイスのすべてのワークスペースに適用されます",
 	"workspaceSelectionError": "起動時のワークスペース選択の設定を読み込むか保存することができません",

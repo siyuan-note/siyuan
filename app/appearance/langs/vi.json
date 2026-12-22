@@ -39,8 +39,6 @@
 	"textDirectionTip": "Đặt hướng văn bản mặc định trong tài liệu. Khi hướng văn bản theo ngôn ngữ giao diện, văn bản hiển thị từ phải sang trái đối với các ngôn ngữ như tiếng Ả Rập và tiếng Do Thái",
 	"languageOS": "Theo hệ thống",
 	"flashcardAddPoint": "Thêm ý",
-	"flashcardQASlash": "Ôn theo chiều thuận, chiều ngược hoặc cả hai",
-	"flashcardMultiLineSlash": "Một câu hỏi, hiện lần lượt từng ý",
 	"workspaceSelection": "Chọn không gian làm việc khi khởi động",
 	"workspaceSelectionTip": "Khi bật ứng dụng sẽ yêu cầu bạn chọn không gian làm việc mỗi lần khởi động. Khi tắt, ứng dụng tự động mở không gian làm việc bạn dùng gần nhất. Cài đặt này áp dụng cho tất cả không gian làm việc trên thiết bị này",
 	"workspaceSelectionError": "Không thể đọc hoặc lưu cài đặt chọn không gian làm việc khi khởi động",

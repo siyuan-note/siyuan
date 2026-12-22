@@ -39,8 +39,6 @@
 	"textDirectionTip": "設定文件的預設文字方向。選擇跟隨介面語言後，介面使用阿拉伯文、希伯來文等語言時，文字由右向左排列",
 	"languageOS": "跟隨系統",
 	"flashcardAddPoint": "新增要點",
-	"flashcardQASlash": "支援正向、反向或雙向複習",
-	"flashcardMultiLineSlash": "一個問題對應多個要點，可逐項揭示",
 	"workspaceSelection": "啟動時選擇工作空間",
 	"workspaceSelectionTip": "啟用後每次啟動應用程式時先選擇工作空間。停用時自動開啟上次使用的工作空間。此設定適用於本機所有工作空間",
 	"workspaceSelectionError": "無法讀取或儲存啟動時選擇工作空間的設定",

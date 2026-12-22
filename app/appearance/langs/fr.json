@@ -39,8 +39,6 @@
 	"textDirectionTip": "Définit le sens du texte par défaut dans les documents. Si le sens suit la langue de l’interface, le texte s’affiche de droite à gauche pour des langues comme l’arabe et l’hébreu",
 	"languageOS": "Suivre le système",
 	"flashcardAddPoint": "Ajouter un point",
-	"flashcardQASlash": "Réviser dans un sens, dans l’autre ou dans les deux",
-	"flashcardMultiLineSlash": "Une question, révéler les points un à un",
 	"workspaceSelection": "Choisir un espace de travail au démarrage",
 	"workspaceSelectionTip": "Après activation l’application vous invite à choisir un espace de travail à chaque démarrage. Sinon, elle ouvre le dernier espace utilisé. Ce réglage s’applique à tous les espaces de travail de cet appareil",
 	"workspaceSelectionError": "Impossible de lire ou d’enregistrer le réglage de sélection de l’espace de travail au démarrage",

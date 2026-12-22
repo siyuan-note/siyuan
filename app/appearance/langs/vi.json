@@ -4019,7 +4019,7 @@
 		"126": "Dấu trang không được để trống",
 		"127": "Gói đăng ký sẽ hết hạn sau [%d] ngày. Sau đó, toàn bộ dữ liệu trên dịch vụ lưu trữ đám mây chính thức sẽ bị xóa. Để gia hạn, hãy truy cập <a target='_blank' href='${accountServer}/subscribe/siyuan'>trang đăng ký</a>.",
 		"128": "Gói đăng ký đã hết hạn. Toàn bộ dữ liệu trên dịch vụ lưu trữ đám mây chính thức sẽ bị xóa; dữ liệu lưu trên S3/WebDAV không bị ảnh hưởng. Thông báo này sẽ ngừng xuất hiện sau hai ngày kể từ ngày hết hạn. Để gia hạn, hãy truy cập <a target='_blank' href='${accountServer}/subscribe/siyuan'>trang đăng ký</a>.",
-		"129": "Dữ liệu đám mây đã bị hỏng, vui lòng đặt lại kho lưu trữ dữ liệu cục bộ và thư mục đồng bộ đám mây để giải quyết vấn đề",
+		"129": "Thiếu một số dữ liệu đồng bộ trên đám mây. Trước khi chuyển sang thư mục đồng bộ mới trên đám mây, hãy kiểm tra xem dữ liệu cục bộ đã đầy đủ chưa và sao lưu dữ liệu đó",
 		"130": "Đang khởi chạy trình cài đặt phiên bản mới. Hệ điều hành có thể mất một lúc để kiểm tra an toàn, vui lòng chờ...",
 		"131": "Không hỗ trợ thao tác này. Hãy thực hiện trong bảng điều khiển của nhà cung cấp dịch vụ lưu trữ đám mây.",
 		"132": "Chế độ tìm kiếm SQL không hỗ trợ thay thế. Hãy chọn chế độ tìm kiếm khác.",

@@ -4019,7 +4019,7 @@
 		"126": "Obeleživač ne sme biti prazan",
 		"127": "Do isteka pretplate ostalo je dana: [%d]. Posle toga se podaci sa zvaničnog skladišta u oblaku trajno brišu. Za obnovu posetite <a target='_blank' href='${accountServer}/subscribe/siyuan'>ovu stranicu</a>",
 		"128": "Pretplata je istekla i podaci sa zvaničnog skladišta u oblaku biće trajno obrisani (podaci na S3/WebDAV skladištu nisu ugroženi). Dva dana po isteku ovo upozorenje se više neće pojavljivati. Za obnovu posetite <a target='_blank' href='${accountServer}/subscribe/siyuan'>ovu stranicu</a>",
-		"129": "Podaci u oblaku su oštećeni; resetujte lokalnu riznicu podataka i direktorijum za sinhronizaciju da biste rešili problem",
+		"129": "U oblaku nedostaje deo podataka za sinhronizaciju. Pre prelaska na novu fasciklu za sinhronizaciju u oblaku, proverite da li su lokalni podaci potpuni i napravite njihovu rezervnu kopiju",
 		"130": "Pokreće se instalacija nove verzije. Pošto operativni sistem obavlja bezbednosnu proveru, pokretanje može da potraje. Sačekajte...",
 		"131": "Ova radnja nije podržana; obavite je u konzoli za upravljanje kod provajdera skladišta u oblaku",
 		"132": "SQL režim pretrage ne podržava zamenu; koristite drugi način pretrage",

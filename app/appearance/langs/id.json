@@ -4019,7 +4019,7 @@
 		"126": "Bookmark tidak boleh kosong",
 		"127": "Ada [%d] hari tersisa hingga langganan berakhir, setelah itu data penyimpanan cloud resmi akan dihapus sepenuhnya. Untuk memperpanjang, kunjungi <a target='_blank' href='${accountServer}/subscribe/siyuan'>di sini</a>",
 		"128": "Langganan telah berakhir, data penyimpanan cloud resmi akan dihapus sepenuhnya (data penyimpanan cloud S3/WebDAV tidak terpengaruh), dua hari setelah langganan berakhir pengingat ini tidak akan muncul lagi. Untuk memperpanjang, kunjungi <a target='_blank' href='${accountServer}/subscribe/siyuan'>di sini</a>",
-		"129": "Data cloud telah rusak, harap reset repositori data lokal dan direktori sinkronisasi cloud untuk mengatasi masalah",
+		"129": "Sebagian data sinkronisasi tidak ditemukan di cloud. Sebelum beralih ke folder sinkronisasi cloud yang baru, pastikan data lokal Anda lengkap dan buat cadangannya",
 		"130": "Penginstal versi baru sedang dimulai. Karena sistem operasi akan melakukan pemindaian keamanan, mungkin perlu waktu untuk memulai. Harap tunggu...",
 		"131": "Operasi ini tidak didukung, silakan buka konsol manajemen penyedia penyimpanan cloud untuk mengoperasikan",
 		"132": "Mode pencarian SQL tidak mendukung operasi penggantian, silakan gunakan metode pencarian lain",

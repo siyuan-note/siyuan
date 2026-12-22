@@ -4019,7 +4019,7 @@
 		"126": "O favorito não pode estar vazio",
 		"127": "Faltam [%d] dias para a assinatura expirar, após isso os dados oficiais de armazenamento em nuvem serão completamente excluídos. Para renovar, visite <a target='_blank' href='${accountServer}/subscribe/siyuan'>aqui</a>",
 		"128": "A assinatura expirou, os dados oficiais de armazenamento em nuvem serão completamente excluídos (os dados de armazenamento em nuvem S3/WebDAV não são afetados), dois dias após a expiração este lembrete não aparecerá mais. Para renovar, visite <a target='_blank' href='${accountServer}/subscribe/siyuan'>aqui</a>",
-		"129": "Os dados na nuvem foram corrompidos, por favor redefina o repositório de dados local e o diretório de sincronização na nuvem para resolver o problema",
+		"129": "Faltam alguns dados de sincronização na nuvem. Antes de mudar para uma nova pasta de sincronização na nuvem, verifique se os dados locais estão completos e faça uma cópia de segurança",
 		"130": "O instalador da nova versão está iniciando. Como o sistema operacional realizará uma verificação de segurança, pode levar algum tempo para iniciar. Por favor aguarde...",
 		"131": "Esta operação não é suportada, por favor vá para o console de gerenciamento do provedor de armazenamento em nuvem para operar",
 		"132": "O modo de busca SQL não suporta a operação de substituição, por favor use outro método de busca",

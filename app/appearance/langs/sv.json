@@ -4019,7 +4019,7 @@
 		"126": "Bokmärket får inte vara tomt",
 		"127": "Dagar kvar tills prenumerationen löper ut: [%d], därefter raderas data i den officiella molnlagringen permanent. Förnya <a target='_blank' href='${accountServer}/subscribe/siyuan'>här</a>",
 		"128": "Prenumerationen har löpt ut och data i den officiella molnlagringen raderas permanent (molnlagring via S3/WebDAV påverkas inte); två dagar efter utgången visas inte den här påminnelsen längre. Förnya <a target='_blank' href='${accountServer}/subscribe/siyuan'>här</a>",
-		"129": "Molndata har skadats; återställ det lokala dataarkivet och katalogen för molnsynkronisering för att lösa problemet",
+		"129": "Vissa synkroniseringsdata saknas i molnet. Kontrollera att alla lokala data finns och säkerhetskopiera dem innan du byter till en ny synkroniseringsmapp i molnet",
 		"130": "Installationsprogrammet för den nya versionen startar. Eftersom operativsystemet utför en säkerhetskontroll kan det ta en stund innan det öppnas. Vänta...",
 		"131": "Den här åtgärden stöds inte; utför den i molnlagringsleverantörens administrationskonsol",
 		"132": "SQL-sökläget stöder inte ersättning, använd en annan sökmetod",

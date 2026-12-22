@@ -4019,7 +4019,7 @@
 		"126": "Záložka nesmie byť prázdna",
 		"127": "Do konca platnosti predplatného zostáva [%d] dní, po ktorom budú dáta v oficiálnom cloudovom úložisku úplne zmazané. Pre obnovenie navštívte <a target='_blank' href='${accountServer}/subscribe/siyuan'>tu</a>",
 		"128": "Predplatné vypršalo, dáta v oficiálnom cloudovom úložisku budú úplne zmazané (dáta v S3/WebDAV cloudovom úložisku nie sú ovplyvnené), dva dni po vypršaní predplatného sa toto pripomenutie už nezobrazí. Pre obnovenie navštívte <a target='_blank' href='${accountServer}/subscribe/siyuan'>tu</a>",
-		"129": "Cloudové dáta sú poškodené, resetujte sklad",
+		"129": "V cloude chýba časť synchronizačných údajov. Pred prechodom na nový priečinok synchronizácie v cloude skontrolujte, či sú miestne údaje úplné, a zálohujte ich",
 		"130": "Inštalátor sa spúšťa (môže to trvať kvôli kontrole OS)",
 		"131": "Operácia nie je podporovaná, použite konzolu poskytovateľa cloudu",
 		"132": "SQL režim nepodporuje nahradenie textu",

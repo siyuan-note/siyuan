@@ -22,7 +22,15 @@ import (
 func setupManualAutomationRowsTest(t *testing.T) (*fileOperationTestFixture, *av.AttributeView, *av.AttributeView, apicontract.RunAttributeViewAutomationRequest, string, string) {
 	t.Helper()
 	fixture, source, target, _, _ := setupAutomationTest(t)
-	_, app := templateHTTPTestWindow(t)
+	connection, app := templateHTTPTestWindow(t)
+	// 和真实窗口一样持续读取事务广播，避免大批量写入时因 WebSocket 发送阻塞而取消执行。
+	go func() {
+		for {
+			if _, _, err := connection.ReadMessage(); err != nil {
+				return
+			}
+		}
+	}()
 	clearManualAutomationRuns()
 	t.Cleanup(clearManualAutomationRuns)
 	text := ""
@@ -60,6 +68,9 @@ func setupManualAutomationRowsTest(t *testing.T) (*fileOperationTestFixture, *av
 func TestManualAutomationRowsBatchingKeepsProgressAndRevocableOncePermission(t *testing.T) {
 	fixture, source, target, request, app, text := setupManualAutomationRowsTest(t)
 	source.Automations.Rules[0].Actions[1].Fields[text].Template = "saved"
+	source.Automations.Spec = 11
+	icon := "1f680"
+	source.Automations.Rules[0].Actions[0].PrimaryKeyIcon = &icon
 	if err := av.SaveAttributeView(source); err != nil {
 		t.Fatal(err)
 	}
@@ -125,8 +136,14 @@ func TestManualAutomationRowsBatchingKeepsProgressAndRevocableOncePermission(t *
 			t.Fatal("revoked once permission was restored", checkErr)
 		}
 	}
-	if len(readAttributeViewItemsTest(t, target.ID).GetBlockKeyValues().Values) != 70 {
+	added := readAttributeViewItemsTest(t, target.ID).GetBlockKeyValues().Values
+	if len(added) != 70 {
 		t.Fatal("continuing a batch repeated additions")
+	}
+	for _, item := range added {
+		if item.Block.Icon != icon {
+			t.Fatal("batch lost primary key icon")
+		}
 	}
 	cancelTemplateHTTPExecutions()
 	if _, err = ManualAutomationRowsStatus(request, app, "main"); !errors.Is(err, ErrManualAutomationExpired) {

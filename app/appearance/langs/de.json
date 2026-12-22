@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Primärschlüsselsymbol",
+	"automationUnboundOnly": "Nur für ungebundene Einträge",
 	"flashcardDeckNameTaken": "Ein Kartenstapel mit diesem Namen existiert bereits",
 	"flashcardEditDeck": "Kartenstapel bearbeiten",
 	"flashcardDeckExists": "Dieser Kartenstapel existiert bereits. Wähle ihn zum Bearbeiten aus",

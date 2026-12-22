@@ -58,6 +58,7 @@ const runCases = async (sources, css, mobile) => {
     const scopeRequests = [];
     const copied = [];
     let fieldMenu;
+    let pickIcon;
     let collectionTypeInput;
     let nextID = 0;
     window.Lute = {NewNodeID: () => `generated-${++nextID}`};
@@ -95,6 +96,15 @@ const runCases = async (sources, css, mobile) => {
             close() { this.element.remove(); }
             showSubMenu() {}
         }},
+        "emoji": {
+            openEmojiPanel: (id, type, position, callback) => {
+                assert.equal(id, "");
+                assert.equal(type, "av");
+                assert.ok(position.w > 0);
+                pickIcon = callback;
+            },
+            unicode2Emoji: (icon, className) => `<span class="${className}">${icon === "1f680" ? "🚀" : "⭐"}</span>`,
+        },
         "util/functions": {isMobile: () => mobile},
         "protyle/util/compatibility": {isNotCtrl: () => true, isInMobileApp: () => false, writeText: value => copied.push(value)},
         "constants": {Constants: {TIMEOUT_OPENDIALOG: 0, TIMEOUT_DBLCLICK: 0, DIALOG_CONFIRM: "confirm"}},
@@ -1131,6 +1141,63 @@ const runCases = async (sources, css, mobile) => {
     assert.equal(latest().name, "Named draft", "an empty database's draft can be named directly");
     assert.equal(latest().enabled, false);
     assert.deepEqual(transactions.at(-1).undo[0].data.rules, []);
+    const chooseIcon = async () => {
+        await click('[data-action="add-field"]');
+        fieldMenu.items.find(item => item.label === lang.automationPrimaryKeyIcon).click();
+        fieldMenu.element.remove();
+    };
+    await change("[data-trigger]", "added");
+    await require("electron").ipcRenderer.invoke("automation-size", mobile ? 360 : 560, 900);
+    const captureIcon = async suffix => {
+        for (const name of ["daylight", "midnight"]) {
+            theme.textContent = sources[name];
+            get('[data-action="add-action"]').scrollIntoView({block: "nearest"});
+            await tick();
+            const action = get("[data-index]");
+            assert.ok(action.scrollWidth <= action.clientWidth + 1);
+            await require("electron").ipcRenderer.invoke("automation-capture",
+                `${mobile ? "mobile" : "desktop"}-${window.innerWidth}-${name}-icon${suffix}`);
+        }
+    };
+    menu.style.fontSize = "";
+    await tick();
+    await captureIcon("-before");
+    await chooseIcon();
+    assert.equal(latest().actions[0].primaryKeyIcon, undefined, "opening the picker leaves the rule untouched");
+    pickIcon("1f680");
+    await tick();
+    assert.equal(transactions.at(-1).perform[0].data.spec, 11);
+    assert.equal(latest().actions[0].primaryKeyIcon, "1f680");
+    assert.equal(get(".av__automation-icon").textContent, "🚀");
+    get("[data-enabled]").click();
+    assert.equal(latest().enabled, true, "an icon alone is a complete assignment");
+    await captureIcon("");
+    menu.style.fontSize = "28px";
+    await tick();
+    const iconRow = get(".av__automation-icon-row");
+    assert.ok(iconRow.scrollWidth <= iconRow.clientWidth + 1);
+    assert.ok(iconRow.firstElementChild.scrollWidth <= iconRow.firstElementChild.clientWidth + 1);
+    menu.style.fontSize = "";
+    await click('[data-action="choose-icon"]');
+    pickIcon("custom/task.png");
+    await tick();
+    assert.equal(latest().actions[0].primaryKeyIcon, "custom/task.png");
+    await click('[data-action="choose-icon"]');
+    pickIcon("");
+    await tick();
+    assert.equal(latest().actions[0].primaryKeyIcon, "", "clearing an icon is an explicit assignment");
+    assert.equal(get('[data-action="choose-icon"]').textContent, lang.clear);
+    assert.equal(latest().enabled, true);
+    await click('[data-action="remove-icon"]');
+    assert.equal(latest().actions[0].primaryKeyIcon, undefined);
+    assert.equal(latest().enabled, false);
+    await chooseIcon();
+    await change("[data-trigger]", "block");
+    pickIcon("1f680");
+    await tick();
+    assert.equal(latest().actions[0].primaryKeyIcon, undefined, "late callbacks ignore replaced actions");
+    await click('[data-action="add-field"]');
+    assert.ok(!fieldMenu.items.some(item => item.label === lang.automationPrimaryKeyIcon));
     window.removeEventListener("resize", resizeMenu);
 };
 
@@ -1158,7 +1225,7 @@ if (process.versions.electron && process.type === "browser") {
             ipcMain.handle("automation-pointer", (_event, x, y) => win.webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", x, y}));
             ipcMain.handle("automation-capture", async (_event, name) => {
                 if (!process.env.SIYUAN_AUTOMATION_CAPTURE_DIR) return;
-                assert.match(name, /^(desktop|mobile)-\d+-(daylight|midnight)(-rename|-actions|-conditions|-collection|-review|-review-confirm|-review-unknown|-review-rules|-types|-types-large)?$/);
+                assert.match(name, /^(desktop|mobile)-\d+-(daylight|midnight)(-icon(-before)?|-rename|-actions|-conditions|-collection|-review|-review-confirm|-review-unknown|-review-rules|-types|-types-large)?$/);
                 win.webContents.invalidate();
                 await new Promise(resolve => setTimeout(resolve, 150));
                 fs.writeFileSync(path.join(process.env.SIYUAN_AUTOMATION_CAPTURE_DIR, name + ".png"), (await win.webContents.capturePage()).toPNG());

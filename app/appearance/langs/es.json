@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Icono de clave primaria",
+	"automationUnboundOnly": "Solo entradas sin vincular",
 	"flashcardDeckNameTaken": "Ya existe un mazo con este nombre",
 	"flashcardEditDeck": "Editar mazo",
 	"flashcardDeckExists": "Este mazo ya existe. Selecciónalo para editarlo",

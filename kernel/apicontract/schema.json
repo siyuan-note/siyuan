@@ -8593,6 +8593,9 @@
             ]
           }
         },
+        "primaryKeyIcon": {
+          "type": "string"
+        },
         "relationKeyID": {
           "type": "string"
         },
@@ -8651,6 +8654,16 @@
               }
             ]
           }
+        },
+        "primaryKeyIcon": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "relationKeyID": {
           "type": "string"

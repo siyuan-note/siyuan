@@ -213,9 +213,13 @@ func runStoredAttributeViewAutomation(ctx context.Context, avID, blockID, ruleID
 					}
 				}
 				plan.targets[item.BlockID][action] = selected
-				operations := len(selected) * len(action.Fields)
+				fieldCount := len(action.Fields)
+				if action.PrimaryKeyIcon != nil && action.Fields[target.GetBlockKey().ID] == nil {
+					fieldCount++
+				}
+				operations := len(selected) * fieldCount
 				if action.Type == "add" {
-					operations = 1 + len(action.Fields)
+					operations = 1 + fieldCount
 				}
 				count += operations
 				if count > maxAutomationOperations {

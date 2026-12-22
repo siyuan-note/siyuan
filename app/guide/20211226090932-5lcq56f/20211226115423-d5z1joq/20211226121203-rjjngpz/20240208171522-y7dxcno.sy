@@ -4241,6 +4241,47 @@
 			]
 		},
 		{
+			"ID": "20261222091251-plfde9z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-plfde9z",
+				"updated": "20261222091251"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新增要設定的欄位"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主鍵圖示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，選取表情或自訂圖示。若要讓規則在執行時清空圖示，請在圖示面板中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "刪除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。圖示設定僅對未綁定的項目生效，已綁定的文件或區塊會保留原圖示。使用前請確認開啟此資料庫的所有裝置都支援自動化格式 11。"
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-biqvd4n",
 			"Type": "NodeHeading",
 			"Properties": {

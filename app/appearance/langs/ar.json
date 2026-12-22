@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "أيقونة المفتاح الأساسي",
+	"automationUnboundOnly": "للعناصر غير المرتبطة فقط",
 	"flashcardDeckNameTaken": "توجد حزمة بهذا الاسم بالفعل",
 	"flashcardEditDeck": "تعديل حزمة بطاقات",
 	"flashcardDeckExists": "هذه الحزمة موجودة بالفعل. حددها لتعديل إعداداتها",

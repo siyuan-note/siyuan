@@ -4405,6 +4405,47 @@
 			]
 		},
 		{
+			"ID": "20261222091251-1dlw7bs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-1dlw7bs",
+				"updated": "20261222091251"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add field to set"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Primary key icon"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select an emoji or a custom icon. To clear the icon when the rule runs, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Remove"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the picker. This applies only to unbound entries. Bound documents and blocks keep their icons. All devices that open this database need to support automation format 11."
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-aksjfz7",
 			"Type": "NodeHeading",
 			"Properties": {

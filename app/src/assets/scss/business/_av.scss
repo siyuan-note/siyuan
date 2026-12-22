@@ -3594,6 +3594,20 @@ img.av__cellassetimg {
     white-space: nowrap;
   }
 
+  &-icon-row {
+    grid-column: 1 / 3;
+    overflow-wrap: anywhere;
+  }
+
+  &-icon {
+    flex-shrink: 0;
+    width: 1.2em;
+    height: 1.2em;
+    line-height: 1.2;
+    margin-right: 6px;
+    object-fit: contain;
+  }
+
   &-field[data-template-assignment] {
     > .av__automation-value {
       grid-column: 1 / -1;

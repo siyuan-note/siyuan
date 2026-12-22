@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Pictogram van primaire sleutel",
+	"automationUnboundOnly": "Alleen niet-gekoppelde items",
 	"flashcardDeckNameTaken": "Er bestaat al een kaartenset met deze naam",
 	"flashcardEditDeck": "Kaartenset bewerken",
 	"flashcardDeckExists": "Deze kaartenset bestaat al. Selecteer deze om de instellingen te bewerken",

@@ -1,5 +1,6 @@
 import {hasAVCapability, isAVSelectType} from "./capabilities";
 import type {AVAttributeViewData, AVAutomationActionInput, AVAutomationRuleInput, AVAutomationValueInput} from "../../../types/api";
+import {openEmojiPanel, unicode2Emoji} from "../../../emoji";
 import {Menu} from "../../../plugin/Menu";
 import {escapeAttr, escapeHtml} from "../../../util/escape";
 import {fetchSyncPost} from "../../../util/fetch";
@@ -168,7 +169,7 @@ export const openAutomationMenu = async (options: {
             if (!filtersAvailable(target, action.filters)) {
                 return lang.filter;
             }
-            if (action.type !== "collect" && !Object.keys(action.fields).length) {
+            if (action.type !== "collect" && action.primaryKeyIcon == null && !Object.keys(action.fields).length) {
                 return lang.fields;
             }
             for (const [keyID, value] of Object.entries(action.fields)) {
@@ -214,6 +215,7 @@ export const openAutomationMenu = async (options: {
         }
         updateStatus();
         onResize();
+        const usesIcons = rules.some(rule => rule.actions.some(action => action.primaryKeyIcon != null));
         const usesTemplates = rules.some(rule => rule.actions.some(action => Object.values(action.fields).some(value => value.mode === "template")));
         const usesSourceOptions = rules.some(rule => rule.blockSource?.types?.some(type => type.includes(":")) ||
             rule.blockSource?.tagMatch === "or" || rule.blockSource?.attributeMatch === "or");
@@ -224,7 +226,7 @@ export const openAutomationMenu = async (options: {
         const excludesSelectedDocuments = rules.some(rule => rule.blockSource?.includeSelectedDocuments === false);
         const usesReferences = rules.some(rule => !!rule.blockSource?.referenceID);
         const usesManual = rules.some(rule => rule.trigger === "manual");
-        const next = {spec: Math.max(previous.spec, ...rules.map(automationTemplateSpec), usesManual ? 9 : usesReferences ? 8 : excludesSelectedDocuments ? 7 : usesAttributeNameMatch ? 6 : usesDocumentDepth ? 5 : usesTagTarget ? 4 : usesSourceOptions ? 3 : usesTemplates ? 2 : 1), rules: clone(rules)};
+        const next = {spec: Math.max(previous.spec, ...rules.map(automationTemplateSpec), usesIcons ? 11 : usesManual ? 9 : usesReferences ? 8 : excludesSelectedDocuments ? 7 : usesAttributeNameMatch ? 6 : usesDocumentDepth ? 5 : usesTagTarget ? 4 : usesSourceOptions ? 3 : usesTemplates ? 2 : 1), rules: clone(rules)};
         if (JSON.stringify(next) === JSON.stringify(previous)) {
             return;
         }
@@ -232,10 +234,12 @@ export const openAutomationMenu = async (options: {
         transaction(protyle, [{...operation, data: next}], [{...operation, data: clone(previous)}]);
         previous = clone(next);
     };
-    const chooseField = (target: HTMLElement, fields: IAVColumn[], callback: (field: IAVColumn) => void) => {
+    const chooseField = (target: HTMLElement, fields: IAVColumn[], callback: (field: IAVColumn) => void, chooseIcon?: () => void) => {
         const menu = new Menu();
         fields.forEach(field => menu.addItem({iconHTML: "", label: escapeHtml(field.name), click: () => callback(field)}));
-        if (!fields.length) {
+        if (chooseIcon) {
+            menu.addItem({icon: "iconEmoji", label: lang.automationPrimaryKeyIcon, click: chooseIcon});
+        } else if (!fields.length) {
             menu.addItem({type: "readonly", iconHTML: "", label: lang.emptyContent});
         }
         const rect = target.getBoundingClientRect();
@@ -384,6 +388,14 @@ ${target ? `${action.type === "edit" && action.target !== "current" ? `<div clas
                 });
             }
             const fieldsHost = element.querySelector<HTMLElement>("[data-fields]");
+            if (action.primaryKeyIcon != null) {
+                const icon = action.primaryKeyIcon;
+                fieldsHost.innerHTML = `<div class="av__automation-field" data-field-id="primaryKeyIcon">
+<div class="av__automation-assignment av__automation-icon-row"><span>${lang.automationPrimaryKeyIcon}</span>
+<button type="button" class="b3-button b3-button--outline b3-button--wrap" data-action="choose-icon">${icon ? unicode2Emoji(icon, "av__automation-icon", true) + lang.changeIcon : lang.clear}</button>
+<span class="ft__on-surface ft__smaller">${lang.automationUnboundOnly}</span></div>
+${iconButton("remove-icon", "iconClose", lang.delete, true, true)}</div>`;
+            }
             Object.entries(action.fields).forEach(([keyID, value]) => {
                 const field = fieldsOf(target).find(field => field.id === keyID);
                 const row = document.createElement("div");
@@ -453,10 +465,12 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
         } else if (target.matches("[data-target]")) {
             action.target = target.value === "related" ? "related" : target.value === "filtered" ? "filtered" : "current";
             action.fields = {};
+            delete action.primaryKeyIcon;
             action.filters = [];
         } else if (target.matches("[data-relation]")) {
             action.relationKeyID = target.value;
             action.fields = {};
+            delete action.primaryKeyIcon;
             action.filters = [];
         } else if (target.matches("[data-mode]")) {
             const keyID = target.closest<HTMLElement>("[data-field-id]").dataset.fieldId;
@@ -504,6 +518,21 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
         const rule = rules[index];
         const actionIndex = Number(target.closest<HTMLElement>("[data-index]")?.dataset.index);
         const action = rule?.actions[actionIndex];
+        const chooseIcon = () => {
+            if (!target.isConnected || rules[index] !== rule || rule.actions[actionIndex] !== action) {
+                return;
+            }
+            const rect = target.getBoundingClientRect();
+            openEmojiPanel("", "av", {x: rect.left, y: rect.bottom, w: rect.width, h: rect.height}, icon => {
+                if (!target.isConnected || rules[index] !== rule || rule.actions[actionIndex] !== action ||
+                    protyle.disabled || window.siyuan.isPublish || window.siyuan.config.readonly) {
+                    return;
+                }
+                action.primaryKeyIcon = icon;
+                save();
+                void render();
+            }, target.querySelector("img"), {ownerElement: protyle.element});
+        };
         switch (target.dataset.action) {
             case "run-manual":
                 void runManualAutomation(protyle, blockElement, body, rule.id, target as HTMLButtonElement,
@@ -580,6 +609,12 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
             case "remove-action":
                 rule.actions.splice(actionIndex, 1);
                 break;
+            case "choose-icon":
+                chooseIcon();
+                return;
+            case "remove-icon":
+                delete action.primaryKeyIcon;
+                break;
             case "remove-field":
                 delete action.fields[target.closest<HTMLElement>("[data-field-id]").dataset.fieldId];
                 break;
@@ -588,12 +623,13 @@ ${iconButton("remove-field", "iconClose", lang.delete, true, true)}`;
                     action.fields[field.id] = {mode: "static", value: newFieldValue(field)};
                     save();
                     void render();
-                });
+                }, action.type !== "collect" && action.primaryKeyIcon == null ? chooseIcon : undefined);
                 return;
             case "database":
                 openSearchAV({avID, blockID: blockElement.dataset.nodeId, target, purpose: "selectRelation", callback: element => {
                     action.avID = element.dataset.avId;
                     action.fields = {};
+                    delete action.primaryKeyIcon;
                     action.filters = [];
                     save();
                     void render();

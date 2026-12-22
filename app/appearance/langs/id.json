@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Ikon kunci utama",
+	"automationUnboundOnly": "Hanya entri yang tidak terikat",
 	"flashcardDeckNameTaken": "Dek dengan nama ini sudah ada",
 	"flashcardEditDeck": "Edit dek",
 	"flashcardDeckExists": "Dek ini sudah ada. Pilih untuk mengedit pengaturannya",

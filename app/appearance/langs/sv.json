@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Primärnyckelns ikon",
+	"automationUnboundOnly": "Endast obundna poster",
 	"flashcardDeckNameTaken": "Det finns redan en kortlek med det namnet",
 	"flashcardEditDeck": "Redigera kortlek",
 	"flashcardDeckExists": "Kortleken finns redan. Välj den för att redigera inställningarna",

@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Значок первичного ключа",
+	"automationUnboundOnly": "Только для непривязанных записей",
 	"flashcardDeckNameTaken": "Колода с таким названием уже существует",
 	"flashcardEditDeck": "Изменить колоду",
 	"flashcardDeckExists": "Такая колода уже есть. Выберите её, чтобы изменить настройки",

@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Піктограма первинного ключа",
+	"automationUnboundOnly": "Лише для неприв’язаних записів",
 	"flashcardDeckNameTaken": "Колода з такою назвою вже існує",
 	"flashcardEditDeck": "Редагувати колоду",
 	"flashcardDeckExists": "Така колода вже існує. Виберіть її, щоб змінити налаштування",

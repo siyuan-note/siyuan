@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Икона примарног кључа",
+	"automationUnboundOnly": "Само неповезани уноси",
 	"flashcardDeckNameTaken": "Шпил са овим називом већ постоји",
 	"flashcardEditDeck": "Уреди шпил",
 	"flashcardDeckExists": "Овај шпил већ постоји. Изаберите га да бисте изменили подешавања",

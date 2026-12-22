@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Ikona klucza głównego",
+	"automationUnboundOnly": "Tylko niepowiązane wpisy",
 	"flashcardDeckNameTaken": "Talia o tej nazwie już istnieje",
 	"flashcardEditDeck": "Edytuj talię",
 	"flashcardDeckExists": "Ta talia już istnieje. Wybierz ją, aby edytować ustawienia",

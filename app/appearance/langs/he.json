@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "סמל המפתח הראשי",
+	"automationUnboundOnly": "לרשומות לא מקושרות בלבד",
 	"flashcardDeckNameTaken": "כבר קיימת חפיסה בשם זה",
 	"flashcardEditDeck": "עריכת חפיסה",
 	"flashcardDeckExists": "החפיסה כבר קיימת. בחרו בה כדי לערוך את הגדרותיה",

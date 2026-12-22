@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "主鍵圖示",
+	"automationUnboundOnly": "僅限未綁定的項目",
 	"flashcardDeckNameTaken": "已有同名卡包",
 	"flashcardEditDeck": "編輯卡包",
 	"flashcardDeckExists": "卡包已存在，選取後可編輯其設定",

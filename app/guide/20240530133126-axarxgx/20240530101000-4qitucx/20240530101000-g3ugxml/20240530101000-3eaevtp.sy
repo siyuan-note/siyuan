@@ -4391,6 +4391,43 @@
 			]
 		},
 		{
+			"ID": "20261222091251-7xyqiv0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-7xyqiv0",
+				"updated": "20261222091251"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定するフィールドを追加"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主キーのアイコン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で絵文字またはカスタムアイコンを選びます。ルールの実行時にアイコンを消すには、アイコンパネルで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "削除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。対象はブロックに紐づいていない項目のみです。紐づけた文書やブロックのアイコンは変わりません。このデータベースを開くすべての端末が自動化形式 11 に対応していることを確認してください。"
+				}
+			]
+		},
+		{
 			"ID": "20261024164212-6qh2s71",
 			"Type": "NodeHeading",
 			"Properties": {

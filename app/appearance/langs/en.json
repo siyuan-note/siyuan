@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Primary key icon",
+	"automationUnboundOnly": "Unbound entries only",
 	"flashcardDeckNameTaken": "A deck with this name already exists",
 	"flashcardEditDeck": "Edit deck",
 	"flashcardDeckExists": "This deck already exists. Select it to edit its settings",

@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Biểu tượng khóa chính",
+	"automationUnboundOnly": "Chỉ các mục chưa liên kết",
 	"flashcardDeckNameTaken": "Đã có bộ thẻ trùng tên",
 	"flashcardEditDeck": "Chỉnh sửa bộ thẻ",
 	"flashcardDeckExists": "Bộ thẻ này đã tồn tại. Chọn để chỉnh sửa cài đặt",

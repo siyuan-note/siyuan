@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Ícone da chave primária",
+	"automationUnboundOnly": "Somente entradas não vinculadas",
 	"flashcardDeckNameTaken": "Já existe um baralho com este nome",
 	"flashcardEditDeck": "Editar baralho",
 	"flashcardDeckExists": "Este baralho já existe. Selecione-o para editar as configurações",

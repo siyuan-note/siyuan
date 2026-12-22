@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "ไอคอนคีย์หลัก",
+	"automationUnboundOnly": "เฉพาะรายการที่ไม่ได้ผูกกับบล็อก",
 	"flashcardDeckNameTaken": "มีสำรับชื่อนี้อยู่แล้ว",
 	"flashcardEditDeck": "แก้ไขสำรับ",
 	"flashcardDeckExists": "มีสำรับนี้อยู่แล้ว เลือกเพื่อแก้ไขการตั้งค่า",

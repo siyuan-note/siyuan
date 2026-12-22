@@ -98,6 +98,11 @@ func IsAutomationBlockType(value string) bool {
 // RequiredSpec 保留普通规则的版本，仅在使用新增语义时要求支持该语义的读取器。
 func (rule *AutomationRule) RequiredSpec() int {
 	for _, action := range rule.Actions {
+		if action != nil && action.PrimaryKeyIcon != nil {
+			return 11
+		}
+	}
+	for _, action := range rule.Actions {
 		if action == nil {
 			continue
 		}
@@ -159,7 +164,7 @@ func (config *AutomationConfig) ValidateSpec() error {
 	if config == nil {
 		return nil
 	}
-	if config.Spec < 1 || config.Spec > 10 {
+	if config.Spec < 1 || config.Spec > 11 {
 		return fmt.Errorf("unsupported database automation specification [%d]", config.Spec)
 	}
 	for _, rule := range config.Rules {
@@ -171,12 +176,13 @@ func (config *AutomationConfig) ValidateSpec() error {
 }
 
 type AutomationAction struct {
-	Type          string                      `json:"type"`   // edit、add 或 collect
-	Target        string                      `json:"target"` // current、related 或 filtered
-	AvID          string                      `json:"avID,omitempty"`
-	RelationKeyID string                      `json:"relationKeyID,omitempty"`
-	Filters       []*ViewFilter               `json:"filters,omitempty"`
-	Fields        map[string]*AutomationValue `json:"fields"`
+	Type           string                      `json:"type"`   // edit、add 或 collect
+	Target         string                      `json:"target"` // current、related 或 filtered
+	AvID           string                      `json:"avID,omitempty"`
+	RelationKeyID  string                      `json:"relationKeyID,omitempty"`
+	Filters        []*ViewFilter               `json:"filters,omitempty"`
+	PrimaryKeyIcon *string                     `json:"primaryKeyIcon,omitempty"` // nil 保持图标，空字符串清除，仅作用于非绑定条目
+	Fields         map[string]*AutomationValue `json:"fields"`
 }
 
 type AutomationValue struct {

@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "主キーのアイコン",
+	"automationUnboundOnly": "ブロックに紐づいていない項目のみ",
 	"flashcardDeckNameTaken": "同じ名前のデッキが既に存在します",
 	"flashcardEditDeck": "デッキを編集",
 	"flashcardDeckExists": "このデッキは既に存在します。選択して設定を編集できます",

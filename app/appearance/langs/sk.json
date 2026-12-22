@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Ikona primárneho kľúča",
+	"automationUnboundOnly": "Iba neprepojené položky",
 	"flashcardDeckNameTaken": "Balíček s týmto názvom už existuje",
 	"flashcardEditDeck": "Upraviť balíček",
 	"flashcardDeckExists": "Tento balíček už existuje. Vyberte ho a upravte jeho nastavenia",

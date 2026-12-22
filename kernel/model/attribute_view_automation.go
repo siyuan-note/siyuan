@@ -518,8 +518,14 @@ func (tx *Transaction) validateAutomationRule(source *av.AttributeView, rule *av
 	}
 	for _, action := range rule.Actions {
 		if action == nil || action.Type != "add" && action.Type != "edit" ||
-			action.Target != "current" && action.Target != "related" && action.Target != "filtered" || len(action.Fields) == 0 {
+			action.Target != "current" && action.Target != "related" && action.Target != "filtered" ||
+			len(action.Fields) == 0 && action.PrimaryKeyIcon == nil {
 			return fmt.Errorf("invalid automation action")
+		}
+		if icon := action.PrimaryKeyIcon; icon != nil && *icon != "" {
+			if filtered, valid := util.FilterIconValue(*icon); !valid || filtered != *icon {
+				return fmt.Errorf("invalid automation primary key icon")
+			}
 		}
 		target, err := tx.automationTarget(source, action, boxID)
 		if err != nil {
@@ -634,6 +640,10 @@ func (tx *Transaction) runAutomationAction(source *attributeViewAutomationSource
 	for keyID := range action.Fields {
 		keys = append(keys, keyID)
 	}
+	// 主键文本和图标合为一次更新，避免同一条目内的两次写入相互覆盖。
+	if action.PrimaryKeyIcon != nil && action.Fields[target.GetBlockKey().ID] == nil {
+		keys = append(keys, target.GetBlockKey().ID)
+	}
 	sort.Strings(keys)
 	ids = slices.Compact(ids)
 	relationValues := tx.automationRelationValues(source.boxID, nil)
@@ -659,7 +669,7 @@ func (tx *Transaction) runAutomationAction(source *attributeViewAutomationSource
 			key, _ := target.GetKey(keyID)
 			value := computed[keyID]
 			var valueErr error
-			if value == nil {
+			if value == nil && action.Fields[keyID] != nil {
 				value, valueErr = tx.resolveAutomationValue(current, itemID, key, action.Fields[keyID], timeZone)
 				if valueErr == nil && action.Fields[keyID].Mode == "template" {
 					valueErr = tx.validateAutomationTemplateReferences(current, target, key, value, source.boxID)
@@ -681,19 +691,23 @@ func (tx *Transaction) runAutomationAction(source *attributeViewAutomationSource
 				previous = previous.Clone()
 			}
 			if key.Type == av.KeyTypeBlock {
-				// 自动化只修改主键文本，保留条目的绑定、图标和引用方式。
-				content := ""
-				if value.Block != nil {
-					content = value.Block.Content
+				if previous.Block == nil {
+					return av.ErrItemNotFound
 				}
-				if previous.Block != nil && previous.Block.Content == content {
+				next := previous.Clone()
+				if value != nil && value.Block != nil && value.Block.Content != previous.Block.Content {
+					next.Block.Content = value.Block.Content
+					next.Block.Rich, next.Block.RichBlockDOM = nil, ""
+				}
+				if previous.IsDetached && action.PrimaryKeyIcon != nil {
+					next.Block.Icon = *action.PrimaryKeyIcon
+				}
+				// 空标题仍可有图标，不能按空字段比较。
+				if next.Block.Icon == previous.Block.Icon && next.Block.Content == previous.Block.Content {
 					continue
 				}
-				value = previous.Clone()
-				value.Block.Content = content
-				value.Block.Rich, value.Block.RichBlockDOM = nil, ""
-			}
-			if equalAutomationValues(previous, value) {
+				value = next
+			} else if equalAutomationValues(previous, value) {
 				continue
 			}
 			op := &Operation{Action: "updateAttrViewCell", AvID: target.ID, BlockID: blockID, KeyID: keyID, RowID: id,
@@ -735,6 +749,7 @@ func automationValuePatch(value *av.Value) map[string]any {
 	if value.Type == av.KeyTypeBlock && value.Block != nil {
 		block := ret[field].(map[string]any)
 		delete(block, "richBlockDOM")
+		block["icon"] = value.Block.Icon // 清除和撤销图标时不能省略空字符串
 		if value.Block.Rich == nil {
 			block["rich"] = nil
 		}

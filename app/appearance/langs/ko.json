@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "기본 키 아이콘",
+	"automationUnboundOnly": "연결되지 않은 항목만",
 	"flashcardDeckNameTaken": "같은 이름의 덱이 이미 있습니다",
 	"flashcardEditDeck": "덱 편집",
 	"flashcardDeckExists": "이미 존재하는 덱입니다. 설정을 편집하려면 선택하세요",

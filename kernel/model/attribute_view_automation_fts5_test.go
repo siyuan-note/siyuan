@@ -662,11 +662,77 @@ func TestAutomationBatchUsesFinalStateOnce(t *testing.T) {
 	}
 }
 
+func TestAutomationPrimaryKeyIcon(t *testing.T) {
+	fixture, view, _, _ := setupAttributeViewItemsTest(t, true)
+	var statusID string
+	for _, kv := range view.KeyValues {
+		if kv.Key.Type == av.KeyTypeSelect {
+			statusID = kv.Key.ID
+		}
+	}
+	rows := view.GetBlockKeyValues().Values
+	itemID, boundID := rows[0].BlockID, rows[1].BlockID
+	rows[0].Block.Content = ""
+	rows[1].Block.Icon = "1f600"
+	icon := "custom/task.png"
+	action := &av.AutomationAction{Type: "edit", Target: "filtered", AvID: view.ID, PrimaryKeyIcon: &icon, Fields: map[string]*av.AutomationValue{}}
+	rule := &av.AutomationRule{ID: ast.NewNodeID(), Name: "Icons", Enabled: true, Trigger: "changed", KeyID: statusID,
+		Actions: []*av.AutomationAction{action}}
+	view.Automations = &av.AutomationConfig{Spec: 11, Rules: []*av.AutomationRule{rule}}
+	if err := av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	check := func(want string) {
+		t.Helper()
+		stored := readAttributeViewItemsTest(t, view.ID)
+		if got := stored.GetBlockValue(itemID); !got.IsDetached || got.Block.Icon != want || got.Block.Content != "" {
+			t.Fatalf("empty primary key lost icon or changed content: %+v", got.Block)
+		}
+		if got := stored.GetBlockValue(boundID); got.IsDetached || got.Block.ID != fixture.targetID || got.Block.Icon != "1f600" {
+			t.Fatalf("bound block changed: %+v", got.Block)
+		}
+		if got := stored.GetBlockValue(rows[2].BlockID); got.Block.Icon != want || got.Block.Content != "Primary" {
+			t.Fatalf("unexpected primary key: %+v", got.Block)
+		}
+	}
+	if err := PerformTxSync(automationStatusTransaction(view, fixture.sourceID, statusID, itemID, "Active")); err != nil {
+		t.Fatal(err)
+	}
+	check(icon)
+	entry := GlobalUndoLog.Peek(fixture.sourceID)
+	if err := PerformTxSync(&Transaction{DoOperations: entry.UndoOperationsForReplay(), isReplay: true}); err != nil {
+		t.Fatal(err)
+	}
+	check("")
+	if err := PerformTxSync(&Transaction{DoOperations: entry.DoOperationsForReplay(), isReplay: true}); err != nil {
+		t.Fatal(err)
+	}
+	check(icon)
+	view = readAttributeViewItemsTest(t, view.ID)
+	empty := ""
+	view.Automations.Rules[0].Actions[0].PrimaryKeyIcon = &empty
+	if err := av.SaveAttributeView(view); err != nil {
+		t.Fatal(err)
+	}
+	if err := PerformTxSync(automationStatusTransaction(view, fixture.sourceID, statusID, itemID, "Done")); err != nil {
+		t.Fatal(err)
+	}
+	check("")
+	icon = "file:///test"
+	if err := (&Transaction{}).validateAutomationRule(view, rule, ""); err == nil {
+		t.Fatal("invalid icon accepted")
+	}
+}
+
 func TestAutomationAddedDoesNotChain(t *testing.T) {
 	fixture, source, target, _, _ := setupAutomationTest(t)
 	rule := source.Automations.Rules[0]
 	rule.Trigger, rule.KeyID, rule.Conditions = "added", "", nil
 	source.Automations.Rules = []*av.AutomationRule{rule}
+	source.Automations.Spec = 11
+	taskIcon, logIcon := "1f680", "custom/log.png"
+	rule.Actions[0].PrimaryKeyIcon = &logIcon
+	rule.Actions = append(rule.Actions, &av.AutomationAction{Type: "edit", Target: "current", PrimaryKeyIcon: &taskIcon, Fields: map[string]*av.AutomationValue{}})
 	target.Automations = &av.AutomationConfig{Spec: 1, Rules: []*av.AutomationRule{{
 		ID: ast.NewNodeID(), Name: "Must not chain", Enabled: true, Trigger: "added",
 		Actions: []*av.AutomationAction{{Type: "add", Target: "current", Fields: map[string]*av.AutomationValue{
@@ -685,7 +751,10 @@ func TestAutomationAddedDoesNotChain(t *testing.T) {
 		t.Fatal(err)
 	}
 	stored := readAttributeViewItemsTest(t, target.ID)
-	if rows := stored.GetBlockKeyValues().Values; len(rows) != 1 || rows[0].Block.Content != "New task" {
+	if got := readAttributeViewItemsTest(t, source.ID).GetBlockValue(itemID).Block; got.Icon != taskIcon || got.Content != "New task" {
+		t.Fatalf("missing icon on new item: %+v", got)
+	}
+	if rows := stored.GetBlockKeyValues().Values; len(rows) != 1 || rows[0].Block.Content != "New task" || rows[0].Block.Icon != logIcon {
 		t.Fatalf("added trigger chained or lost the source value: %+v", rows)
 	}
 }

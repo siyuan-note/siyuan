@@ -1,4 +1,6 @@
 {
+	"automationPrimaryKeyIcon": "Birincil anahtar simgesi",
+	"automationUnboundOnly": "Yalnızca bağlanmamış kayıtlar",
 	"flashcardDeckNameTaken": "Bu adda bir deste zaten var",
 	"flashcardEditDeck": "Desteyi düzenle",
 	"flashcardDeckExists": "Bu deste zaten var. Ayarlarını düzenlemek için seçin",

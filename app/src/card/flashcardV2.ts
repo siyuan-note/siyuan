@@ -853,7 +853,7 @@ const openFlashcardV2ReviewSetEditor = async (original: IFlashcardEntityRevision
 <div class="card__v2-filter-tags" data-existing-decks>
 ${decks.map(deck => flashcardDeckChoice(deck.entityID, getFlashcardDeckDisplayName(deck.payload), revision?.entityID === deck.entityID)).join("")}
 </div>
-<span data-name-hint role="status" class="ft__on-surface"></span>
+<span data-name-hint role="status" class="ft__on-surface ft__breakword"></span>
 </div>
 <div class="card__v2-filter">
 <label class="card__v2-filter-toggle">
@@ -898,14 +898,26 @@ ${flashcardTagFilterFields(tags, tagFilters)}
         const input = dialog.element.querySelector<HTMLInputElement>('[data-type="name"]');
         const list = dialog.element.querySelector<HTMLElement>("[data-existing-decks]");
         const hint = dialog.element.querySelector<HTMLElement>("[data-name-hint]");
+        if (current) {
+            list.before(hint);
+        }
         const updateName = () => {
             const value = input.value.trim();
             const {found, exact} = filterFlashcardDecks(list, value);
             const duplicate = exact && (!current || value.toLowerCase() !== displayName.trim().toLowerCase());
+            const renaming = !!current && !!value && value !== displayName.trim() && !duplicate;
             buttons[1].disabled = !value || duplicate;
-            list.classList.toggle("fn__none", !found || !!initialQuery);
-            hint.textContent = duplicate ? (initialQuery ? lang.flashcardDeckNameTaken : lang.flashcardDeckExists) :
-                value && !current ? lang.flashcardDeckCreateHint.replace("${x}", lang.confirm) : "";
+            list.classList.toggle("fn__none", !found || !!initialQuery || renaming);
+            if (duplicate) {
+                hint.textContent = initialQuery ? lang.flashcardDeckNameTaken : lang.flashcardDeckExists;
+            } else if (renaming) {
+                const names = {x: displayName, y: value, z: lang.confirm};
+                hint.textContent = lang.flashcardDeckRenameHint.replace(/\$\{([xyz])\}/g, (_, key: keyof typeof names) => names[key]);
+            } else if (current) {
+                hint.textContent = lang.flashcardDeckSelectedHint;
+            } else {
+                hint.textContent = value ? lang.flashcardDeckCreateHint.replace("${x}", lang.confirm) : "";
+            }
             hint.classList.toggle("fn__none", !hint.textContent);
         };
         input.addEventListener("input", updateName);

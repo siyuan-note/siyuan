@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Baralho selecionado. Você pode renomeá-lo ou ajustar as configurações abaixo",
+	"flashcardDeckRenameHint": "O baralho “${x}” será renomeado para “${y}”. Clique em ${z} para salvar",
 	"automationPrimaryKeyIcon": "Ícone da chave primária",
 	"automationUnboundOnly": "Somente entradas não vinculadas",
 	"flashcardDeckNameTaken": "Já existe um baralho com este nome",

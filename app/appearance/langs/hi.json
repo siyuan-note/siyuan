@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "डेक चुना गया है। आप इसका नाम या नीचे दी गई सेटिंग बदल सकते हैं",
+	"flashcardDeckRenameHint": "डेक का नाम “${x}” से बदलकर “${y}” हो जाएगा। सहेजने के लिए “${z}” पर क्लिक करें",
 	"automationPrimaryKeyIcon": "प्राथमिक कुंजी का आइकन",
 	"automationUnboundOnly": "केवल असंबद्ध प्रविष्टियाँ",
 	"flashcardDeckNameTaken": "इस नाम का डेक पहले से मौजूद है",

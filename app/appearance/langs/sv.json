@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Kortlek vald. Du kan byta namn på den eller ändra inställningarna nedan",
+	"flashcardDeckRenameHint": "Kortleken ”${x}” får namnet ”${y}”. Klicka på ${z} för att spara",
 	"automationPrimaryKeyIcon": "Primärnyckelns ikon",
 	"automationUnboundOnly": "Endast obundna poster",
 	"flashcardDeckNameTaken": "Det finns redan en kortlek med det namnet",

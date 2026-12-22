@@ -248,7 +248,7 @@ test("a late review-set save still refreshes data but cannot continue closed UI"
     }
 });
 
-test("a duplicate deck name requires explicit selection before updating its settings", {skip: !canRunBrowser}, async () => {
+test("deck selection, renaming and duplicate names keep the original edit target", {skip: !canRunBrowser}, async () => {
     const program = source.slice(source.indexOf("const filterFlashcardDecks ="), source.indexOf("const renderReviewSet =")) +
         source.slice(source.indexOf("const flashcardDeckChoice ="), source.indexOf("const openFlashcardV2Membership =")) +
         source.slice(source.indexOf("const openFlashcardV2ReviewSetEditor ="), source.indexOf("const renderFlashcardV2Preset ="));
@@ -259,7 +259,7 @@ test("a duplicate deck name requires explicit selection before updating its sett
         let mutation: unknown;
         const handlers = {
             window: {siyuan: {languages: JSON.parse(data.lang), notebooks: [] as never[], config: {flashcard: {newCardLimit: 1, reviewCardLimit: 2}}}},
-            fetchSyncPost: async () => ({code: 0, data: {entities: [deck]}}),
+            fetchSyncPost: async () => ({code: 0, data: {entities: [deck, {entityID: "other", payload: {name: "Physics"}}]}}),
             fetchPost: (url: string, params: {mutations: unknown[]}, callback: (res: object) => void) => {
                 if (url.endsWith("listEntities")) { callback({data: {entities: []}}); }
                 else { mutation = params.mutations[0]; }
@@ -286,16 +286,39 @@ test("a duplicate deck name requires explicit selection before updating its sett
             name.dispatchEvent(new Event("input"));
             states.push(confirm().disabled);
         }
+        const message = () => element.querySelector<HTMLElement>("[data-name-hint]");
+        const duplicate = message().textContent;
         element.querySelector<HTMLInputElement>("[data-deck-choice]").click();
-        states.push(confirm().disabled);
+        const list = element.querySelector<HTMLElement>("[data-existing-decks]");
+        const input = element.querySelector<HTMLInputElement>('[data-type="name"]');
+        const selected = message().textContent;
+        const aboveList = message().previousElementSibling === input && message().nextElementSibling === list;
+        const changes = ["Ma", "MATH", " physics ", " Math ", "Math $& ${z} <b>"].map(value => {
+            input.value = value;
+            input.dispatchEvent(new Event("input"));
+            return [message().textContent, confirm().disabled, list.classList.contains("fn__none"),
+                !!list.querySelector("[data-deck-name=Math]:not(.fn__none) input:checked")];
+        });
         confirm().click();
-        return JSON.stringify({states, mutation});
+        return JSON.stringify({states, duplicate, selected, aboveList, changes, mutation});
     }, {lang: readFileSync("appearance/langs/en.json", "utf8"),
         script: transpileModule(program + "\nreturn openFlashcardV2ReviewSetEditor(undefined, () => {});", {
             compilerOptions: {target: ScriptTarget.ES2021},
         }).outputText}, "", {show: false});
-    assert.deepEqual(JSON.parse(result), {states: [true, false, true, false], mutation: {
-        entityType: "reviewSet", entityID: "id", expectedRevisionID: "rev", requireAbsent: false,
-        payload: {id: "id", name: "Math", newLimit: 7, reviewLimit: 34, defaultReviewMode: "reinforcement", order: {mode: "added"}},
-    }});
+    const lang = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
+    assert.deepEqual(JSON.parse(result), {
+        states: [true, false, true], duplicate: lang.flashcardDeckExists, selected: lang.flashcardDeckSelectedHint, aboveList: true,
+        changes: [
+            ["The deck “Math” will be renamed to “Ma”. Click Confirm to save", false, true, true],
+            ["The deck “Math” will be renamed to “MATH”. Click Confirm to save", false, true, true],
+            [lang.flashcardDeckExists, true, false, false],
+            [lang.flashcardDeckSelectedHint, false, false, true],
+            ["The deck “Math” will be renamed to “Math $& ${z} <b>”. Click Confirm to save", false, true, false],
+        ],
+        mutation: {
+            entityType: "reviewSet", entityID: "id", expectedRevisionID: "rev", requireAbsent: false,
+            payload: {id: "id", name: "Math $& ${z} <b>", newLimit: 7, reviewLimit: 34,
+                defaultReviewMode: "reinforcement", order: {mode: "added"}},
+        },
+    });
 });

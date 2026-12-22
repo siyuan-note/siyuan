@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Dek dipilih. Anda dapat mengganti namanya atau menyesuaikan pengaturan di bawah",
+	"flashcardDeckRenameHint": "Nama dek akan berubah dari “${x}” menjadi “${y}”. Klik ${z} untuk menyimpan",
 	"automationPrimaryKeyIcon": "Ikon kunci utama",
 	"automationUnboundOnly": "Hanya entri yang tidak terikat",
 	"flashcardDeckNameTaken": "Dek dengan nama ini sudah ada",

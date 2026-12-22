@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Paquet sélectionné. Vous pouvez le renommer ou modifier les paramètres ci-dessous",
+	"flashcardDeckRenameHint": "Le paquet « ${x} » sera renommé « ${y} ». Cliquez sur « ${z} » pour enregistrer",
 	"automationPrimaryKeyIcon": "Icône de clé primaire",
 	"automationUnboundOnly": "Entrées non liées uniquement",
 	"flashcardDeckNameTaken": "Un paquet porte déjà ce nom",

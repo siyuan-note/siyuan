@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Kaartenset geselecteerd. Je kunt de naam of de onderstaande instellingen wijzigen",
+	"flashcardDeckRenameHint": "De naam van de kaartenset verandert van ‘${x}’ in ‘${y}’. Klik op ${z} om op te slaan",
 	"automationPrimaryKeyIcon": "Pictogram van primaire sleutel",
 	"automationUnboundOnly": "Alleen niet-gekoppelde items",
 	"flashcardDeckNameTaken": "Er bestaat al een kaartenset met deze naam",

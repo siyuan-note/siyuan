@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "החפיסה נבחרה. אפשר לשנות את שמה או לערוך את ההגדרות למטה",
+	"flashcardDeckRenameHint": "שם החפיסה ישתנה מ־„${x}” ל־„${y}”. לחצו על „${z}” לשמירה",
 	"automationPrimaryKeyIcon": "סמל המפתח הראשי",
 	"automationUnboundOnly": "לרשומות לא מקושרות בלבד",
 	"flashcardDeckNameTaken": "כבר קיימת חפיסה בשם זה",

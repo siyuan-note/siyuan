@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "デッキを選択しました。名前や以下の設定を変更できます",
+	"flashcardDeckRenameHint": "デッキ名を「${x}」から「${y}」に変更します。「${z}」をクリックして保存してください",
 	"automationPrimaryKeyIcon": "主キーのアイコン",
 	"automationUnboundOnly": "ブロックに紐づいていない項目のみ",
 	"flashcardDeckNameTaken": "同じ名前のデッキが既に存在します",

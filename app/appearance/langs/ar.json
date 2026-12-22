@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "تم تحديد الحزمة. يمكنك تغيير اسمها أو تعديل الإعدادات أدناه",
+	"flashcardDeckRenameHint": "سيتغير اسم الحزمة من «${x}» إلى «${y}». انقر على «${z}» للحفظ",
 	"automationPrimaryKeyIcon": "أيقونة المفتاح الأساسي",
 	"automationUnboundOnly": "للعناصر غير المرتبطة فقط",
 	"flashcardDeckNameTaken": "توجد حزمة بهذا الاسم بالفعل",

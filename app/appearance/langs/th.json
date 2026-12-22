@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "เลือกสำรับแล้ว คุณสามารถเปลี่ยนชื่อหรือปรับการตั้งค่าด้านล่างได้",
+	"flashcardDeckRenameHint": "ชื่อสำรับจะเปลี่ยนจาก “${x}” เป็น “${y}” คลิก ${z} เพื่อบันทึก",
 	"automationPrimaryKeyIcon": "ไอคอนคีย์หลัก",
 	"automationUnboundOnly": "เฉพาะรายการที่ไม่ได้ผูกกับบล็อก",
 	"flashcardDeckNameTaken": "มีสำรับชื่อนี้อยู่แล้ว",

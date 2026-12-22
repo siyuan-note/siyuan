@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Deste seçildi. Adını değiştirebilir veya aşağıdaki ayarları düzenleyebilirsiniz",
+	"flashcardDeckRenameHint": "“${x}” destesinin adı “${y}” olarak değiştirilecek. Kaydetmek için “${z}” düğmesine tıklayın",
 	"automationPrimaryKeyIcon": "Birincil anahtar simgesi",
 	"automationUnboundOnly": "Yalnızca bağlanmamış kayıtlar",
 	"flashcardDeckNameTaken": "Bu adda bir deste zaten var",

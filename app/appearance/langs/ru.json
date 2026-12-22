@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Колода выбрана. Можно изменить её название или настройки ниже",
+	"flashcardDeckRenameHint": "Колода «${x}» будет переименована в «${y}». Нажмите «${z}», чтобы сохранить изменения",
 	"automationPrimaryKeyIcon": "Значок первичного ключа",
 	"automationUnboundOnly": "Только для непривязанных записей",
 	"flashcardDeckNameTaken": "Колода с таким названием уже существует",

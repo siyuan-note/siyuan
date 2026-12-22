@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Kartenstapel ausgewählt. Du kannst ihn umbenennen oder die Einstellungen unten ändern",
+	"flashcardDeckRenameHint": "Der Kartenstapel „${x}“ wird in „${y}“ umbenannt. Klicke zum Speichern auf „${z}“",
 	"automationPrimaryKeyIcon": "Primärschlüsselsymbol",
 	"automationUnboundOnly": "Nur für ungebundene Einträge",
 	"flashcardDeckNameTaken": "Ein Kartenstapel mit diesem Namen existiert bereits",

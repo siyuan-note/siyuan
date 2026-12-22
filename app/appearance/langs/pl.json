@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Wybrano talię. Możesz zmienić jej nazwę lub dostosować poniższe ustawienia",
+	"flashcardDeckRenameHint": "Nazwa talii zmieni się z „${x}” na „${y}”. Kliknij „${z}”, aby zapisać",
 	"automationPrimaryKeyIcon": "Ikona klucza głównego",
 	"automationUnboundOnly": "Tylko niepowiązane wpisy",
 	"flashcardDeckNameTaken": "Talia o tej nazwie już istnieje",

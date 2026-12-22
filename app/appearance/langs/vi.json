@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Đã chọn bộ thẻ. Bạn có thể đổi tên hoặc điều chỉnh các cài đặt bên dưới",
+	"flashcardDeckRenameHint": "Bộ thẻ “${x}” sẽ được đổi tên thành “${y}”. Nhấn ${z} để lưu",
 	"automationPrimaryKeyIcon": "Biểu tượng khóa chính",
 	"automationUnboundOnly": "Chỉ các mục chưa liên kết",
 	"flashcardDeckNameTaken": "Đã có bộ thẻ trùng tên",

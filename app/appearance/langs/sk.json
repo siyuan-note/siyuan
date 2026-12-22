@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Balíček je vybratý. Môžete ho premenovať alebo upraviť nastavenia nižšie",
+	"flashcardDeckRenameHint": "Balíček „${x}“ sa premenuje na „${y}“. Zmeny uložíte kliknutím na „${z}“",
 	"automationPrimaryKeyIcon": "Ikona primárneho kľúča",
 	"automationUnboundOnly": "Iba neprepojené položky",
 	"flashcardDeckNameTaken": "Balíček s týmto názvom už existuje",

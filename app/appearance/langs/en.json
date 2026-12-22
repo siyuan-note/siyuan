@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Deck selected. You can rename it or adjust the settings below",
+	"flashcardDeckRenameHint": "The deck “${x}” will be renamed to “${y}”. Click ${z} to save",
 	"automationPrimaryKeyIcon": "Primary key icon",
 	"automationUnboundOnly": "Unbound entries only",
 	"flashcardDeckNameTaken": "A deck with this name already exists",

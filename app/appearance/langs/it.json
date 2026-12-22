@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Mazzo selezionato. Puoi rinominarlo o modificare le impostazioni qui sotto",
+	"flashcardDeckRenameHint": "Il mazzo «${x}» verrà rinominato «${y}». Fai clic su ${z} per salvare",
 	"automationPrimaryKeyIcon": "Icona della chiave primaria",
 	"automationUnboundOnly": "Solo voci non collegate",
 	"flashcardDeckNameTaken": "Esiste già un mazzo con questo nome",

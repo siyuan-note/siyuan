@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "Колоду вибрано. Можна змінити її назву або налаштування нижче",
+	"flashcardDeckRenameHint": "Колоду «${x}» буде перейменовано на «${y}». Натисніть «${z}», щоб зберегти зміни",
 	"automationPrimaryKeyIcon": "Піктограма первинного ключа",
 	"automationUnboundOnly": "Лише для неприв’язаних записів",
 	"flashcardDeckNameTaken": "Колода з такою назвою вже існує",

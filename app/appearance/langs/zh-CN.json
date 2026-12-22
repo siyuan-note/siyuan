@@ -1,4 +1,6 @@
 {
+	"flashcardDeckSelectedHint": "已选中卡包，可修改名称或调整下方设置",
+	"flashcardDeckRenameHint": "卡包「${x}」将重命名为「${y}」，点击「${z}」保存",
 	"automationPrimaryKeyIcon": "主键图标",
 	"automationUnboundOnly": "仅限非绑定条目",
 	"flashcardDeckNameTaken": "已存在同名卡包",

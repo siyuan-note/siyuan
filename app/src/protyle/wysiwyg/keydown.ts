@@ -147,7 +147,7 @@ import {hideMessage, showMessage} from "../../dialog/message";
 import {renderMessageAction} from "../../dialog/messageAction";
 import {isMobile} from "../../util/functions";
 import {confirmBlockRef} from "../../util/checkBlockRef";
-import {scheduleCaretScroll, scheduleOffscreenCaretScroll} from "./caretScroll";
+import {scheduleCaretScroll, scheduleOffscreenCaretScroll, scrollBlockSelectionIntoView} from "./caretScroll";
 import {scrollPage} from "../scroll/page";
 import {isCaretAtVerticalBoundary} from "./verticalCaret";
 import {
@@ -625,11 +625,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                         nextElement.classList.add(BLOCK_SELECTION_CLASS);
                         countBlockWord([nextElement.getAttribute("data-node-id")], protyle);
                     }
-                    const bottom = nextElement.getBoundingClientRect().bottom - protyle.contentElement.getBoundingClientRect().bottom;
-                    if (bottom > 0) {
-                        protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + bottom;
-                        protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop - 1;
-                    }
+                    scrollBlockSelectionIntoView(protyle, nextElement, "down");
                     focusVerticalBlockSelection(protyle.wysiwyg.element, nextElement, "down");
                 } else if (event.key === "ArrowUp") {
                     const currentSelectElement = blockSelectionModeElement || selectElements[0] as HTMLElement;
@@ -662,11 +658,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             previousElement.classList.add(BLOCK_SELECTION_CLASS);
                             countBlockWord([previousElement.getAttribute("data-node-id")], protyle);
                         }
-                        const top = previousElement.getBoundingClientRect().top - protyle.contentElement.getBoundingClientRect().top;
-                        if (top < 0) {
-                            protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + top;
-                            protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop + 1;
-                        }
+                        scrollBlockSelectionIntoView(protyle, previousElement, "up");
                         focusVerticalBlockSelection(protyle.wysiwyg.element, previousElement, "up");
                     }
                 }
@@ -802,11 +794,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             item.removeAttribute("select-end");
                         });
                         previousElement.setAttribute("select-end", "true");
-                        const top = previousElement.getBoundingClientRect().top - protyle.contentElement.getBoundingClientRect().top;
-                        if (top < 0) {
-                            protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + top;
-                            protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop + 1;
-                        }
+                        scrollBlockSelectionIntoView(protyle, previousElement, "up");
                     } else if (!getParentBlock(selectElements[0]).classList.contains("protyle-wysiwyg")) {
                         hideElements(["select"], protyle);
                         getParentBlock(selectElements[0]).classList.add("protyle-wysiwyg--select");
@@ -831,11 +819,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             item.removeAttribute("select-end");
                         });
                         nextElement.setAttribute("select-end", "true");
-                        const bottom = nextElement.getBoundingClientRect().bottom - protyle.contentElement.getBoundingClientRect().bottom;
-                        if (bottom > 0) {
-                            protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + bottom;
-                            protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop - 1;
-                        }
+                        scrollBlockSelectionIntoView(protyle, nextElement, "down");
                     } else if (!getParentBlock(selectLastElement).classList.contains("protyle-wysiwyg")) {
                         hideElements(["select"], protyle);
                         getParentBlock(selectLastElement).classList.add("protyle-wysiwyg--select");
@@ -859,11 +843,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             previousElement.classList.add("protyle-wysiwyg--select");
                             previousElement.setAttribute("select-end", "true");
                             startEndElement.endElement.removeAttribute("select-end");
-                            const top = previousElement.getBoundingClientRect().top - protyle.contentElement.getBoundingClientRect().top;
-                            if (top < 0) {
-                                protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + top;
-                                protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop + 1;
-                            }
+                            scrollBlockSelectionIntoView(protyle, previousElement, "up");
                         } else if (!getParentBlock(startEndElement.endElement).classList.contains("protyle-wysiwyg")) {
                             hideElements(["select"], protyle);
                             getParentBlock(startEndElement.endElement).classList.add("protyle-wysiwyg--select");
@@ -874,7 +854,9 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                         const previousElement = getPreviousBlock(startEndElement.endElement);
                         if (previousElement) {
                             previousElement.setAttribute("select-end", "true");
-                            if (previousElement.getBoundingClientRect().top <= protyle.contentElement.getBoundingClientRect().top) {
+                            if (window.siyuan.config.editor.cursorSurroundingLines > 0) {
+                                scrollBlockSelectionIntoView(protyle, previousElement, "up");
+                            } else if (previousElement.getBoundingClientRect().top <= protyle.contentElement.getBoundingClientRect().top) {
                                 preventScroll(protyle);
                                 previousElement.scrollIntoView(true);
                             }
@@ -908,11 +890,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                                 nextElement.classList.add("protyle-wysiwyg--select");
                                 nextElement.setAttribute("select-end", "true");
                                 startEndElement.endElement.removeAttribute("select-end");
-                                const bottom = nextElement.getBoundingClientRect().bottom - protyle.contentElement.getBoundingClientRect().bottom;
-                                if (bottom > 0) {
-                                    protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + bottom;
-                                    protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop - 1;
-                                }
+                                scrollBlockSelectionIntoView(protyle, nextElement, "down");
                             }
                         } else if (!getParentBlock(startEndElement.endElement).classList.contains("protyle-wysiwyg")) {
                             hideElements(["select"], protyle);
@@ -924,7 +902,9 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                         const nextElement = getNextBlock(startEndElement.endElement);
                         if (nextElement) {
                             nextElement.setAttribute("select-end", "true");
-                            if (nextElement.getBoundingClientRect().bottom >= protyle.contentElement.getBoundingClientRect().bottom) {
+                            if (window.siyuan.config.editor.cursorSurroundingLines > 0) {
+                                scrollBlockSelectionIntoView(protyle, nextElement, "down");
+                            } else if (nextElement.getBoundingClientRect().bottom >= protyle.contentElement.getBoundingClientRect().bottom) {
                                 preventScroll(protyle);
                                 nextElement.scrollIntoView(false);
                             }

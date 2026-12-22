@@ -511,19 +511,11 @@ style="${isList ? "" : `width: ${item.style.width};`}"${colType === "block" ? ' 
     });
 };
 
-const getFixedViewportClip = (el: HTMLElement, left = 0, right = 0) => {
-    // 固定栏按编辑器、浮窗与分屏的交集裁剪，避免覆盖相邻编辑区。
-    const viewport = el.closest(".protyle-content");
-    const panel = el.closest(".block__content");
-    const pane = el.closest(".layout-tab-container");
+const getFixedViewportClip = (el: HTMLElement, viewports: DOMRect[], left = 0, right = 0) => {
     const rect = el.getBoundingClientRect();
     let top = 0;
     let bottom = 0;
-    [viewport, panel, pane].forEach(element => {
-        if (!element) {
-            return;
-        }
-        const bounds = element.getBoundingClientRect();
+    viewports.forEach(bounds => {
         top = Math.max(top, bounds.top - rect.top);
         bottom = Math.max(bottom, rect.bottom - bounds.bottom);
         left = Math.max(left, bounds.left - rect.left);
@@ -533,13 +525,19 @@ const getFixedViewportClip = (el: HTMLElement, left = 0, right = 0) => {
 };
 
 const applyFixedClips = (rows: HTMLElement[], scrollEl: HTMLElement, views?: HTMLElement) => {
-    // 工具栏和所有固定行定位完成后，统一读取实际边界，再写入裁剪范围。
-    const viewsClip = views && getFixedViewportClip(views);
+    const fixed = views || rows[0];
+    if (!fixed) {
+        return;
+    }
+    // 同一数据库的工具栏和固定行共享编辑器、浮窗与分屏边界。每次定位后只测量一次，避免跨帧复用过期坐标。
+    const viewports = [fixed.closest(".protyle-content"), fixed.closest(".block__content"), fixed.closest(".layout-tab-container")]
+        .filter(Boolean).map(element => element.getBoundingClientRect());
+    const viewsClip = views && getFixedViewportClip(views, viewports);
     if (rows.length && scrollEl) {
         const {scrollLeft, clientWidth, scrollWidth} = scrollEl;
         const left = scrollWidth > clientWidth ? scrollLeft : 0;
         const right = Math.max(0, scrollWidth - scrollLeft - clientWidth);
-        const clips = rows.map(row => getFixedViewportClip(row, left, right));
+        const clips = rows.map(row => getFixedViewportClip(row, viewports, left, right));
         rows.forEach((row, index) => {
             row.style.clipPath = clips[index];
         });

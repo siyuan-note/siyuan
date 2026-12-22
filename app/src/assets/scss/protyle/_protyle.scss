@@ -582,6 +582,11 @@
   flex: 1;
   scrollbar-gutter: stable;
 
+  // 仅在滚动经过数据库时提示浏览器复用滚动图层，避免长期占用合成资源。
+  &--av-scrolling {
+    will-change: scroll-position;
+  }
+
   &:focus {
     outline: none;
   }

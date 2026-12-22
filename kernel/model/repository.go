@@ -2322,7 +2322,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 		start := time.Now()
 		syncContext := newSyncContext()
 		cloudLatest, cloudLatestErr = repo.GetCloudLatestFast(syncContext)
-		if nil != cloudLatestErr && !errors.Is(cloudLatestErr, cloud.ErrCloudObjectNotFound) {
+		if nil != cloudLatestErr {
 			logging.LogErrorf("download cloud latest failed: %s", cloudLatestErr)
 		}
 
@@ -2331,16 +2331,32 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 	waitGroup.Wait()
 	if nil != indexErr {
 		err = indexErr
-	} else if nil != cloudLatestErr && !errors.Is(cloudLatestErr, cloud.ErrCloudObjectNotFound) {
+	} else if nil != cloudLatestErr {
 		err = cloudLatestErr
+	} else if cloudLatest == nil {
+		err = cloud.ErrCloudCheckFailed
 	}
 
-	var fetchedFiles []*entity.File
+	// 仅有删除、文件记录已预取或本地有待上传的变更时都可能无需下载文件记录。只有两端快照和已应用的
+	// 同步点一致时才跳过启动后的合并。空云端由仓库返回空 ID，已有引用指向缺失索引时保留读取错误。
+	var upToDate bool
+	if err == nil {
+		var local *entity.Index
+		local, err = repo.Latest()
+		if err == nil && local.ID == cloudLatest.ID {
+			upToDate, err = syncCloudAlreadyApplied(repo.Path, local.ID)
+			if err == nil && upToDate {
+				var changed bool
+				changed, err = repo.SyncSourceChanged()
+				upToDate = !changed
+			}
+		}
+	}
 	var prefetchTraffic *dejavu.DownloadTrafficStat
-	if nil == err {
+	if err == nil && !upToDate && cloudLatest.ID != "" {
 		start := time.Now()
 		syncContext := newSyncContext()
-		fetchedFiles, prefetchTraffic, err = repo.GetSyncCloudFilesWithTraffic(cloudLatest, syncContext)
+		_, prefetchTraffic, err = repo.GetSyncCloudFilesWithTraffic(cloudLatest, syncContext)
 		logging.LogInfof("boot get sync cloud files elapsed [%.2fs]", time.Since(start).Seconds())
 	}
 
@@ -2357,11 +2373,9 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 		return
 	}
 
-	if 1 > len(fetchedFiles) {
+	if upToDate {
 		cleanupSyncedBoxResiduals(nil)
-	}
-
-	if 0 < len(fetchedFiles) {
+	} else {
 		scheduled = true
 		go func() {
 			defer logging.Recover()

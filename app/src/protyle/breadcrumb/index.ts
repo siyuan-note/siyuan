@@ -11,6 +11,7 @@ import {openFileAttr} from "../../menus/commonMenuItem";
 import {toggleEditMode} from "../util/toggleEditMode";
 import {RecordMedia, RecordMediaInputEndedError} from "../util/RecordMedia";
 import {hideMessage, showMessage} from "../../dialog/message";
+import {renderMessageAction} from "../../dialog/messageAction";
 import {uploadFiles} from "../upload";
 import {hasClosestBlock, hasTopClosestByClassName, isInEmbedBlock} from "../util/hasClosest";
 import {needSubscribe} from "../../util/needSubscribe";
@@ -696,9 +697,7 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
             showMessage(error instanceof RecordMediaInputEndedError ?
                 window.siyuan.languages.recordInterrupted : window.siyuan.languages["record-tip"]);
         };
-        this.messageId = showMessage(`<div class="fn__flex fn__flex-wrap">
-<span class="fn__flex-center">${window.siyuan.languages.recording}</span><span class="fn__space"></span>
-<button class="b3-button b3-button--white">${window.siyuan.languages.endRecord}</button></div>`, -1);
+        this.messageId = showMessage(renderMessageAction(window.siyuan.languages.recording, window.siyuan.languages.endRecord), -1);
         document.querySelector(`#message [data-id="${this.messageId}"] button`).addEventListener("click", () => {
             this.stopRecord(protyle);
         });
@@ -774,9 +773,7 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
         if (!this.pendingRecordFiles.has(file)) {
             return;
         }
-        const messageId = showMessage(`<div class="fn__flex fn__flex-wrap">
-<span class="fn__flex-center">${window.siyuan.languages.uploadError}</span><span class="fn__space"></span>
-<button class="b3-button b3-button--white">${window.siyuan.languages.retry}</button></div>`, -1);
+        const messageId = showMessage(renderMessageAction(window.siyuan.languages.uploadError, window.siyuan.languages.retry), -1);
         this.recordUploadMessageIds.set(file, messageId);
         document.querySelector(`#message [data-id="${messageId}"] button`)?.addEventListener("click", () => {
             this.uploadRecord(protyle, file, rootID);

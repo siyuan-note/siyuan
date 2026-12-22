@@ -166,6 +166,10 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
     }
   }
 
+  &__actions > span {
+    min-width: 0;
+  }
+
   &__body {
     flex: 0 0 100%;
     min-width: 0;
@@ -189,13 +193,20 @@ html[data-frontend="browser-desktop"] body:not(.body--toolbar-hide):not(.body--w
 }
 
 // 直接嵌入正文的按钮参与行内排版，防止后文绕排到按钮前面
-.b3-snackbar__content > button,
-#tempMessage > div > button {
+.b3-snackbar__content > button {
   float: none;
 }
 
-.b3-snackbar__content [hidden]:not([hidden="until-found" i]),
-#tempMessage [hidden]:not([hidden="until-found" i]) {
+// 内核和语言包的行内操作没有独立的操作区，换行时也要和正文留出间距。
+.b3-snackbar__content > .b3-button--white,
+.b3-snackbar__content > #addMicrosoftDefenderExclusion,
+.b3-snackbar__content > #ignoreAddMicrosoftDefenderExclusion {
+  margin-top: 8px;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.b3-snackbar__content [hidden]:not([hidden="until-found" i]) {
   display: none;
 }
 

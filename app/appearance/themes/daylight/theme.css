@@ -108,9 +108,9 @@
     --b3-tooltips-color: var(--b3-theme-on-background);
     --b3-tooltips-second-color: var(--b3-theme-on-surface);
     --b3-tooltips-link-color: var(--b3-theme-primary-text);
-    --b3-snackbar-background: #343941;
-    --b3-snackbar-color: #f5f6f8;
-    --b3-snackbar-error: #ffaaa2;
+    --b3-snackbar-background: var(--b3-theme-background);
+    --b3-snackbar-color: var(--b3-theme-on-background);
+    --b3-snackbar-error: var(--b3-theme-error-text);
     --b3-tooltips-shadow: 0 0 0 1px var(--b3-config-divider), 0 2px 8px rgba(0, 0, 0, .1);
 
     /* 为空提示 */

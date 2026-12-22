@@ -254,6 +254,11 @@ const cases = async (source: string, styles: string[], themes: string[], notific
                 for (const fontSize of [14, 24]) {
                     doc.body.style.setProperty("--b3-font-size", fontSize + "px");
                     const content = doc.querySelector<HTMLElement>(".b3-snackbar__content");
+                    if (themeCSS === themes[0]) {
+                        const notification = frame.contentWindow.getComputedStyle(content);
+                        check.equal(notification.backgroundColor, "rgb(255, 255, 255)");
+                        check.equal(notification.color, "rgb(34, 34, 34)");
+                    }
                     const restored = content.querySelector("pre");
                     const computed = frame.contentWindow.getComputedStyle(restored);
                     check.equal(computed.whiteSpace, "pre-wrap");

@@ -464,6 +464,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.HashTagSearch = value.HashTagSearch
 	result.OnlySearchForDoc = value.OnlySearchForDoc
 	result.AutoCloseRefBrackets = value.AutoCloseRefBrackets
+	result.RefCloseAction = value.RefCloseAction
 	result.BacklinkExpandCount = value.BacklinkExpandCount
 	result.BackmentionExpandCount = value.BackmentionExpandCount
 	result.BacklinkMentionExclude = value.BacklinkMentionExclude

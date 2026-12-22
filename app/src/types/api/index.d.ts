@@ -1074,6 +1074,12 @@ export type CloseNotebookRequestInput = { "notebook": string; };
 
 export type CloudBackup = { "hSize": string; "saveDir": string; "size": number; "updated": string; };
 
+export type CloudMCPEntry = { "app": string; "id": string; "method": string; "time": number; };
+
+export type CloudMCPRequestInput = { "action": string; "id"?: string; };
+
+export type CloudMCPStatus = { "enabled": boolean; "endpoint": string; "grants": Array<CloudMCPEntry> | null; "history": Array<CloudMCPEntry> | null; "pending": Array<CloudMCPEntry> | null; "state": string; "supported": boolean; };
+
 export type CloudReminderRequestInput = { "content": string; "id": string; "timed": string; };
 
 export type CloudSpaceData = { "backup": CloudBackup | null; "hAssetSize": string; "hExchangeSize": string; "hSize": string; "hTotalSize": string; "hTrafficAPIGet": string; "hTrafficAPIPut": string; "hTrafficDownloadSize": string; "hTrafficUploadSize": string; "sync": CloudSync | null; };
@@ -1834,6 +1840,8 @@ export type GetMirrorDatabaseBlocksRequestInput = { "avID": string; };
 
 export type GetPluginSnapshotsRequestInput = { "name": string; "page": number; };
 
+export type GetPreBlockRefRequestInput = { "hints"?: PreBlockRefHintsInput | null; "notebook": string; "target": PreBlockRefTargetInput; };
+
 export type GetRepoDocHistoryRequestInput = { "id": string; "page": number; };
 
 export type GetRepoFileRequestInput = { "id": string; };
@@ -2005,6 +2013,8 @@ export type InsertBlockRequestInput = { "data": string; "dataType": string; "nex
 export type InsertCoverRequestInput = { "id": string; "name": string; };
 
 export type InsertLocalAssetsRequestInput = { "assetPaths": Array<string>; "fromHTMLPaste"?: boolean | null; "id"?: string | null; "isUpload"?: boolean | null; };
+
+export type InsertPreBlockRefRequestInput = { "anchor"?: string; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
 
 export type InstallBazaarIconRequestInput = { "keyword"?: string | null; "packageName": string; "repoHash": string; "repoRef"?: string | null; "repoURL": string; };
 
@@ -2270,6 +2280,22 @@ export type PluginSnapshotStat = { "count": number; "size": number; };
 
 export type PluginSnapshotsData = { "pageCount": number; "snapshots": Array<PluginSnapshot | null> | null; "totalCount": number; };
 
+export type PreBlockRefCandidate = { "id": string; "path": string; "title": string; };
+
+export type PreBlockRefGroup = { "count": number; "kind": string; "notebook": string; "value": string; };
+
+export type PreBlockRefHint = { "count": number; "kind": string; "matches": number; "notebook": string; "uniqueID": string; "value": string; };
+
+export type PreBlockRefHintsInput = { "additional"?: Array<PreBlockRefTargetInput>; "related"?: boolean; };
+
+export type PreBlockRefInfo = { "candidates": Array<PreBlockRefCandidate> | null; "hints"?: Array<PreBlockRefHint>; "sources": Array<PreBlockRefSource> | null; };
+
+export type PreBlockRefResult = { "converted": number; "failed": number; "id": string; "info": PreBlockRefInfo | null; "type": string; };
+
+export type PreBlockRefSource = { "anchor": string; "context": string; "id": string; "notebook": string; "path": string; "rootID": string; };
+
+export type PreBlockRefTargetInput = { "date"?: string; "kind"?: string; "notebook"?: string; "title"?: string; };
+
 export type PrepareNotebookArchiveRequestInput = { "notebooks": Array<string>; };
 
 export type PreparePasteAssetsRequestInput = { "assets": Array<string>; "notebook": string; };
@@ -2415,6 +2441,8 @@ export type ResetSettingsRequestInput = { "exit"?: boolean; };
 export type ResolveDocPathRequestInput = { "notebook": string; "segments": Array<string>; "start": DocumentPathStartInput; };
 
 export type ResolveDocPathResult = (ResolvedDocumentPathData & { "reason"?: never; }) | (DocumentAddressingFailure & { "candidates"?: never; "candidatesTruncated"?: never; "nameConditions"?: never; "nextIndex"?: never; "resolved"?: never; "start"?: never; "status"?: never; });
+
+export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "destination"?: string; "existingBlock"?: boolean; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
 
 export type ResolvedDocumentPathData = { "candidates": Array<DocumentPath> | null; "candidatesTruncated": boolean; "nameConditions": Array<DocumentNameCondition> | null; "nextIndex": number; "resolved": DocumentPath | null; "start": DocumentLocation; "status": "resolved" | "missing" | "ambiguous"; };
 
@@ -2572,7 +2600,7 @@ export type SetCriterionRequestInput = { "criterion": CriterionInput | null; };
 
 export type SetDatabaseBlockViewRequestInput = { "avID": string; "id": string; "viewID": string; };
 
-export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkFontSize"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "rtlFollowLang"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "uploadImgMaxWidthPercent"?: number | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
+export type SetEditorRequestInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkFontSize"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "refCloseAction"?: number | null; "rtl"?: boolean | null; "rtlFollowLang"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "uploadImgMaxWidthPercent"?: number | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
 
 export type SetEntryVisibilityRequestInput = { "active"?: string | null; "profiles"?: Array<SettingEntryVisibilityProfileInput | null> | null; "version"?: number | null; };
 
@@ -2724,13 +2752,13 @@ export type SettingEditing = { "builtinDefault": SettingBuiltinAIDefault | null;
 
 export type SettingEditingInput = { "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "maxCompletionTokens"?: number | null; "maxHistoryMessages"?: number | null; "modelId"?: string | null; "reasoningEffort"?: string | null; "temperature"?: number | null; };
 
-export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkFontSize": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayImgTitleAbove": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "localFileOpenConfirmation": "all" | "risky-or-unknown"; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "mindmapDefaultNodeShape": string; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "rtl": boolean; "rtlFollowLang": boolean | null; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "uploadImgMaxWidthPercent": number | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
+export type SettingEditor = { "allowHTMLBLockScript": boolean; "allowSVGScript": boolean; "assetOpen": SettingAssetOpen | null; "autoCloseRefBrackets": boolean; "autoDirection": boolean; "backlinkBlockSort": number; "backlinkContainChildren": boolean; "backlinkExpandCount": number; "backlinkFontSize": number; "backlinkGlobalSort": number; "backlinkHideReference": boolean; "backlinkMentionExclude": string; "backlinkShowBottom": boolean; "backlinkSort": number | null; "backmentionExpandCount": number; "backmentionSort": number | null; "blockGutterMode": boolean; "blockRefDynamicAnchorTextMaxLen": number; "checkBlockRef": boolean | null; "codeFontFamilies": Array<SettingEditorFont | null> | null; "codeLigatures": boolean; "codeLineWrap": boolean; "codeSyntaxHighlightLineNum": boolean; "codeTabSpaces": number; "cursorSurroundingLines": number; "databaseAttrClickMode": number; "databaseAttrHideEmpty": boolean; "databaseAttrLayout": number | null; "databaseAttrShow": boolean | null; "databaseAttrUseTabs": boolean | null; "databaseAttrViewMode": number; "databaseShowIcon": boolean | null; "databaseShowRelationIcon": boolean | null; "displayBookmarkIcon": boolean; "displayImgAlt": boolean; "displayImgName": boolean; "displayImgTitleAbove": boolean; "displayNetImgMark": boolean; "dragHTMLFileToIframe": boolean; "dynamicLoadBlocks": number; "embedBlockBreadcrumb": boolean; "embedBlockBreadcrumbParentPath": boolean | null; "emoji": Array<string> | null; "floatWindowDelay": number | null; "floatWindowMode": number; "fontFamilies": Array<SettingEditorFont | null> | null; "fontFamily": string; "fontFamilyDisplay": string; "fontSize": number; "fontSizeScrollZoom": boolean; "fontWeight": number; "fullWidth": boolean; "generateHistoryInterval": number; "globalBreadcrumb": boolean; "hashTagSearch": boolean | null; "headingEmbedMode": number; "headingNumber": boolean; "headingNumberFormat": string; "hideBreadcrumbIcons": boolean; "historyRetentionDays": number; "justify": boolean; "katexMacros": string; "keepLoadedContent": boolean; "listItemDotNumberClickFocus": boolean; "listLogicalOutdent": boolean; "localFileOpenConfirmation": "all" | "risky-or-unknown"; "markdown": SettingMarkdown | null; "mathDelimiterCompatibility": boolean | null; "mindmapDefaultNodeShape": string; "onlySearchForDoc": boolean; "pageScrollButtons": boolean; "pasteURLAutoConvert": boolean; "plantUMLServePath": string; "readOnly": boolean; "refCloseAction": number; "rtl": boolean; "rtlFollowLang": boolean | null; "spellcheck": boolean; "spellcheckLanguages": Array<string> | null; "uploadImgMaxWidthPercent": number | null; "virtualBlockRef": boolean; "virtualBlockRefExclude": string; "virtualBlockRefInclude": string; };
 
 export type SettingEditorFont = { "displayName": string; "family": string; "weight": number; };
 
 export type SettingEditorFontInput = { "displayName"?: string | null; "family"?: string | null; "weight"?: number | null; };
 
-export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkFontSize"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "rtl"?: boolean | null; "rtlFollowLang"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "uploadImgMaxWidthPercent"?: number | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
+export type SettingEditorInput = { "allowHTMLBLockScript"?: boolean | null; "allowSVGScript"?: boolean | null; "assetOpen"?: SettingAssetOpenInput | null; "autoCloseRefBrackets"?: boolean | null; "autoDirection"?: boolean | null; "backlinkBlockSort"?: number | null; "backlinkContainChildren"?: boolean | null; "backlinkExpandCount"?: number | null; "backlinkFontSize"?: number | null; "backlinkGlobalSort"?: number | null; "backlinkHideReference"?: boolean | null; "backlinkMentionExclude"?: string | null; "backlinkShowBottom"?: boolean | null; "backlinkSort"?: number | null; "backmentionExpandCount"?: number | null; "backmentionSort"?: number | null; "blockGutterMode"?: boolean | null; "blockRefDynamicAnchorTextMaxLen"?: number | null; "checkBlockRef"?: boolean | null; "codeFontFamilies"?: Array<SettingEditorFontInput | null> | null; "codeLigatures"?: boolean | null; "codeLineWrap"?: boolean | null; "codeSyntaxHighlightLineNum"?: boolean | null; "codeTabSpaces"?: number | null; "cursorSurroundingLines"?: number | null; "databaseAttrClickMode"?: number | null; "databaseAttrHideEmpty"?: boolean | null; "databaseAttrLayout"?: number | null; "databaseAttrShow"?: boolean | null; "databaseAttrUseTabs"?: boolean | null; "databaseAttrViewMode"?: number | null; "databaseShowIcon"?: boolean | null; "databaseShowRelationIcon"?: boolean | null; "displayBookmarkIcon"?: boolean | null; "displayImgAlt"?: boolean | null; "displayImgName"?: boolean | null; "displayImgTitleAbove"?: boolean | null; "displayNetImgMark"?: boolean | null; "dragHTMLFileToIframe"?: boolean | null; "dynamicLoadBlocks"?: number | null; "embedBlockBreadcrumb"?: boolean | null; "embedBlockBreadcrumbParentPath"?: boolean | null; "emoji"?: Array<string> | null; "floatWindowDelay"?: number | null; "floatWindowMode"?: number | null; "fontFamilies"?: Array<SettingEditorFontInput | null> | null; "fontFamily"?: string | null; "fontFamilyDisplay"?: string | null; "fontSize"?: number | null; "fontSizeScrollZoom"?: boolean | null; "fontWeight"?: number | null; "fullWidth"?: boolean | null; "generateHistoryInterval"?: number | null; "globalBreadcrumb"?: boolean | null; "hashTagSearch"?: boolean | null; "headingEmbedMode"?: number | null; "headingNumber"?: boolean | null; "headingNumberFormat"?: string | null; "hideBreadcrumbIcons"?: boolean | null; "historyRetentionDays"?: number | null; "justify"?: boolean | null; "katexMacros"?: string | null; "keepLoadedContent"?: boolean | null; "listItemDotNumberClickFocus"?: boolean | null; "listLogicalOutdent"?: boolean | null; "localFileOpenConfirmation"?: "all" | "risky-or-unknown"; "markdown"?: SettingMarkdownInput | null; "mathDelimiterCompatibility"?: boolean | null; "mindmapDefaultNodeShape"?: string | null; "onlySearchForDoc"?: boolean | null; "pageScrollButtons"?: boolean | null; "pasteURLAutoConvert"?: boolean | null; "plantUMLServePath"?: string | null; "readOnly"?: boolean | null; "refCloseAction"?: number | null; "rtl"?: boolean | null; "rtlFollowLang"?: boolean | null; "spellcheck"?: boolean | null; "spellcheckLanguages"?: Array<string> | null; "uploadImgMaxWidthPercent"?: number | null; "virtualBlockRef"?: boolean | null; "virtualBlockRefExclude"?: string | null; "virtualBlockRefInclude"?: string | null; };
 
 export type SettingEmbedding = { "apiKey": string; "baseURL": string; "batchSize": number; "concurrency": number; "dimensions": number; "enabled": boolean; "id": string; "name": string; "timeout": number; };
 
@@ -5840,6 +5868,19 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin"];
     };
+    /**
+     * 查询预引用候选和来源，不建文、不写入。管理员可在只读模式查看，要求笔记本已打开且索引完整。
+     * 加密笔记本仅限本笔记本，查询和响应期间保持访问租约。无匹配返回空数组，权限或索引错误返回 -1。
+     * 省略 hints 时返回候选和逐处来源（含 context 上下文）。传 hints 时仅返回主目标和 additional 的计数与匹配信息，
+     * related 为 true 时额外返回至多 6 个包含标题关键词的已有分组，忽略不可访问或未就绪的目标，不用于自动转换。
+     */
+    "/api/block/getPreBlockRef": {
+        request: GetPreBlockRefRequestInput;
+        response: { "code": 0; "data": PreBlockRefInfo | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
     "/api/block/getRecentUpdatedBlocks": {
         request: EmptyRequestInput;
         response: { "code": 0; "data": Array<SearchBlock | null> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
@@ -5913,6 +5954,28 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 向指定笔记本内的段落或标题块末尾追加引用，不自动创建目标。显式非空锚文本为静态。
+     * 唯一匹配且非自身时写入正式引用。需要管理员写权限和笔记本访问租约，不支持跨加密边界，参数或写入错误返回 -1。
+     */
+    "/api/block/insertPreBlockRef": {
+        request: InsertPreBlockRefRequestInput;
+        response: { "code": 0; "data": PreBlockRefResult | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 列出已打开的普通笔记本中的预引用分组和处数。只读，管理员可用，无请求参数。
+     * 不含加密笔记本、来源上下文和候选文档。没有分组时返回空数组，索引忙时返回 -1。
+     */
+    "/api/block/listPreBlockRefs": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": Array<PreBlockRefGroup> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
      * 要求管理员身份，保留只读保护及加密笔记本请求租约；请求必须提供文档 id 和 notebook。
      * 保存历史后在一次可撤销事务中转换能够完整解析的旧 mindmap 列表，返回 converted 数量与文档脑图的
      * 权威 blocks（id、dom）。重复请求返回当前块内容而不重复转换，不完整的原文保持不变。
@@ -5963,6 +6026,19 @@ export interface APIPOSTRoutes {
     "/api/block/prependDailyNoteBlock": {
         request: DailyNoteBlockRequestInput;
         response: { "code": 0; "data": Array<BlockTransaction | null> | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
+     * 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
+     * 默认目标必须位于原笔记本。跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
+     * existingBlock 仅限普通笔记本，必须明确指定来源 blockIDs，允许选择非同名文档或内容块。
+     */
+    "/api/block/resolvePreBlockRef": {
+        request: ResolvePreBlockRefRequestInput;
+        response: { "code": 0; "data": PreBlockRefResult | null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
@@ -7924,6 +8000,18 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
+     * 仅管理员可查看本工作空间的思源云端 MCP 状态、待确认请求、授权和最近访问记录。
+     * 默认关闭，支持桌面与 Docker 订阅用户，独立于云同步和本地 OAuth。时间为 Unix 毫秒，待确认项和授权项为到期时间。
+     * state 为 disabled、connecting、online、offline、conflict、subscription、login 或 error。记录不含参数、正文和令牌。
+     */
+    "/api/mcp/getCloud": {
+        request: EmptyRequestInput;
+        response: { "code": 0; "data": CloudMCPStatus; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "none";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
+    };
+    /**
      * 返回内置 MCP 服务端 OAuth 的公开地址、开关和预注册客户端列表，不返回凭证摘要或客户端密钥。
      * 要求管理员权限；服务端 OAuth 与思源连接外部 MCP 的客户端 OAuth 配置相互独立，默认关闭。
      * OAuth 使用授权码与 PKCE S256，支持 client_secret_basic 和 client_secret_post，不支持动态注册。
@@ -7959,6 +8047,18 @@ export interface APIPOSTRoutes {
         body: "json";
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
+    };
+    /**
+     * 仅管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+     * 只读时仅允许拒绝、撤销和停用。撤销立即在本机生效，离线时将在原账号恢复连接后补发。
+     * 每次授权均需本机确认。停用将撤销本机全部云端授权，重新启用需重新确认，不改变本地 MCP 工具开放配置。
+     */
+    "/api/mcp/updateCloud": {
+        request: CloudMCPRequestInput;
+        response: { "code": 0; "data": CloudMCPStatus; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "json";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin"];
     };
     /**
      * URL、TLS 和 Cookie 诊断对象包含标准库的原始 JSON。
@@ -9202,6 +9302,7 @@ export interface APIPOSTRoutes {
      * 单独提交非空 rtl 时固定方向，rtlFollowLang 为 null 时恢复跟随界面语言。
      * 锚文本长度 1–5120 保持不变，小于 1 回退 64；字体大小超出 9–72 回退 16。
      * backlinkGlobalSort、backlinkBlockSort、floatWindowMode、headingEmbedMode 仅接受 0、1、2，越界值回退 0。
+     * 自动闭合开启时，手动输入闭合符按 refCloseAction 处理。0 沿用原引用及新建流程，1 在当前笔记本按标题匹配，缺失时插入预引用，重名时供选择。省略保留原值，null 或越界恢复默认 0。
      * databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
      * 只提交 fontFamily、fontWeight 时按新的首选字体重建 fontFamilies；显式提交 fontFamilies 时以该列表为准。
      * hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。

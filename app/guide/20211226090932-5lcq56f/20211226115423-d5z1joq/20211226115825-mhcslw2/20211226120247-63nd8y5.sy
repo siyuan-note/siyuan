@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261219162727"
 	},
 	"Children": [
 		{
@@ -172,6 +172,126 @@
 				{
 					"Type": "NodeText",
 					"Data": " 指定筆記本或父文件，思源會新增文件並插入引用。所選位置只對本次生效。綁定資料庫條目時也可這樣新增文件，建立成功後才會更改綁定。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-tfqr73e",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261219162727-tfqr73e",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "預引用"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-mdz5r3d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-mdz5r3d",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想先寫下「機會成本」，之後再建立文件？輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[機會成本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，在補全清單中選擇「預引用」。也可以選取同一區塊內的文字，點選工具列的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再選擇「預引用」。修改搜尋詞即可指定其他標題，內文仍保留選取的文字。再次引用時輸入部分標題即可重用。桌面端將游標移到預引用上可查看所有來源，點擊來源可跳轉到原文。點選預引用會開啟下拉式選單，行動裝置則會開啟底部抽屜。可在這裡新增文件、新增子文件或選擇位置新增文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261220152315-8njfjow",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-8njfjow",
+				"updated": "20261220152315"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想集中查看還沒轉換的預引用嗎？桌面端點選右側停駐列中 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下方的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 圖示，行動裝置從右側欄開啟。所有預引用平鋪顯示在同一份清單中，每列顯示標題或日期、目標筆記本和引用次數。點選一列可查看來源、建立文件或引用已有區塊。加密筆記本中的預引用僅能在原筆記本內查看。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-ujb7759",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-ujb7759",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在目標筆記本中建立唯一一份同名文件後，其他文件裡的同組預引用會自動變為區塊引用。目標文件裡的同名預引用會保留。點選預引用即可檢視來源，來源較多時可在清單內捲動。點選鉛筆可修改目標或錨文字。有同名文件時，先依路徑選擇文件，再確認只轉換此處、所選來源或全部來源。勾選一個來源區塊會轉換區塊內所有同組預引用。改在另一個普通筆記本建立文件時，預設只轉換此處。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-jtg5vdz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-jtg5vdz",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[明天"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，選擇帶有日曆圖示的「預引用」即可提前引用明天的日記。日期在插入時確定，到了當天也不會自動建立日記。加密筆記本解鎖後，只能在該筆記本內使用預引用。"
 				}
 			]
 		},
@@ -864,7 +984,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "輸入 ]] 或 】】 完成引用時，思源先按標題精確查詢文件，再忽略大小寫查詢，最後查詢相符的日記。如果都沒找到，就會在預設位置新增文件。行內程式碼、程式碼區塊和行內公式中不會觸發此操作。"
+					"Data": "預設情況下，輸入 ]] 或 】】 完成引用時，思源先按標題精確查詢文件，再忽略大小寫查詢，最後查詢相符的日記。如果都沒找到，就會在預設位置新增文件。行內程式碼、程式碼區塊和行內公式中不會觸發此操作。若要稍後再建立文件，可將 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "未找到文件時"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 設為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "插入預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。手動輸入右括號後，目前筆記本中沒有同名文件時就會插入預引用。遇到重名時可以依路徑選擇，也可以先保留預引用。"
 				}
 			]
 		},

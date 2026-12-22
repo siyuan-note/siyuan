@@ -388,9 +388,9 @@ export const getAllLayout = () => {
 
 const DOCK_KEYS = ["left", "right", "bottom"] as const;
 
-// agentChat 停靠按钮：已存在则去重，不存在则按默认布局补全
-const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "bottom">) => {
-    let hasAgentChat = false;
+// 兼容未保存新停靠按钮的旧布局。保留用户调整的位置，去掉重复项。
+const ensureBuiltinDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "bottom">, type: "agentChat" | "preRef") => {
+    let found = false;
     for (const key of DOCK_KEYS) {
         const sections = layout[key]?.data;
         if (!sections) {
@@ -401,19 +401,19 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
                 continue;
             }
             for (let i = 0; i < sub.length; i++) {
-                if (sub[i]?.type !== "agentChat") {
+                if (sub[i]?.type !== type) {
                     continue;
                 }
-                if (hasAgentChat) {
+                if (found) {
                     sub.splice(i, 1);
                     i--;
                 } else {
-                    hasAgentChat = true;
+                    found = true;
                 }
             }
         }
     }
-    if (!hasAgentChat) {
+    if (!found) {
         for (const key of DOCK_KEYS) {
             const sections = Constants.SIYUAN_EMPTY_LAYOUT[key]?.data;
             if (!sections) {
@@ -426,11 +426,12 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
                 }
                 for (let itemIndex = 0; itemIndex < sub.length; itemIndex++) {
                     const item = sub[itemIndex];
-                    if (item?.type === "agentChat") {
+                    if (item?.type === type) {
                         const targetSections = layout[key]?.data;
                         if (targetSections) {
                             const targetSection = targetSections[sectionIndex] ??= [];
-                            targetSection.splice(itemIndex, 0, {...item});
+                            const backlink = type === "preRef" ? targetSection.findIndex(entry => entry?.type === "backlink") : -1;
+                            targetSection.splice(backlink < 0 ? itemIndex : backlink + 1, 0, {...item});
                         }
                         return;
                     }
@@ -443,7 +444,7 @@ const ensureAgentChatDock = (layout: Pick<Config.IUiLayout, "left" | "right" | "
 const initInternalDock = (dockItem: Config.IUILayoutDockTab[]) => {
     for (let index = dockItem.length - 1; index >= 0; index--) {
         const existSubItem = dockItem[index];
-        if ((window.siyuan.isPublish && (existSubItem.type === "inbox" || existSubItem.type === "agentChat")) ||
+        if ((window.siyuan.isPublish && (existSubItem.type === "inbox" || existSubItem.type === "agentChat" || existSubItem.type === "preRef")) ||
             (isDisabledFeature("ai") && existSubItem.type === "agentChat")) {
             dockItem.splice(index, 1);
             continue;
@@ -455,7 +456,8 @@ const initInternalDock = (dockItem: Config.IUILayoutDockTab[]) => {
 };
 
 const JSONToDock = (json: any, app: App) => {
-    ensureAgentChatDock(json);
+    ensureBuiltinDock(json, "agentChat");
+    ensureBuiltinDock(json, "preRef");
     json.left.data.forEach((existItem: Config.IUILayoutDockTab[]) => {
         initInternalDock(existItem);
     });

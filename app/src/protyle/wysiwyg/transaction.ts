@@ -42,6 +42,7 @@ import {disabledProtyle, enableProtyle} from "../util/onGet";
 /// #if !MOBILE
 import {getAllModels} from "../../layout/getAll";
 /// #endif
+import {queuePreRefCounts} from "../hint/preBlockRef";
 import {avRender, refreshAV} from "../render/av/render";
 import {queueDatabaseRowRefreshForOperations} from "../render/av/databaseRowRefresh";
 import {removeFoldHeading} from "../util/heading";
@@ -826,6 +827,7 @@ const promiseTransaction = (options: {
                 if (result) {
                     const transaction = getEditorTransaction(result);
                     item.callback(transaction);
+                    queuePreRefCounts(protyle, item.transaction.doOperations, item.transaction.undoOperations);
                     queueDatabaseRowRefreshForOperations(protyle.id, transaction.doOperations);
                 }
             });
@@ -1026,6 +1028,8 @@ export const onTransaction = (protyle: IProtyle, operations: IOperation[], isUnd
     if (protyle.wysiwyg.element.firstElementChild?.classList.contains("protyle-password")) {
         return;
     }
+    // 撤销、重做和其他窗口的事务直接回放 DOM，不经过当前编辑器的提交回调。
+    queuePreRefCounts(protyle, operations);
     if (protyle.breadcrumb) refreshBreadcrumbForIconChanges(protyle, operations);
     if (shouldReloadForEmbedConversion(protyle.block.rootID, operations)) {
         // 隐藏子块可能已在内核删除，直接重载可避免回放时定位失效 ID，并恢复折叠边界外的内容。

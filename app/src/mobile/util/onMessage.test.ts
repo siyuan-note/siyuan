@@ -32,6 +32,7 @@ const createStatusHarness = () => {
         },
         clearTimeout: (id: number) => timers.delete(id),
         require: () => ({sanitizeKernelHTML: (value: string) => value,
+            notifyPreRefDocks: (): void => undefined,
             updateReindexProgressStatus: (value: string) => reindexMessages.push(value),
             updateExitProgressStatus: (value: string) => exitMessages.push(value)}),
     });

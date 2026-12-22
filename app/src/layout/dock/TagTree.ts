@@ -261,7 +261,6 @@ export class TagTree {
         const text = '<span class="b3-list-item__text ariaLabel" data-position="parentE">' + escapeHtml(item.name) + "</span>";
         const html = '<span class="b3-list-item__toggle' + (expandable ? " b3-list-item__toggle--hl" : " fn__hidden") + '">' +
             '<svg class="b3-list-item__arrow"><use xlink:href="#iconRight"></use></svg></span>' +
-            '<svg class="b3-list-item__graphic"><use xlink:href="#iconTag"></use></svg>' +
             text + getTreeItemTailHTML(count, menu, mobile);
         if (this.markup.get(node) !== html) {
             node.innerHTML = html;

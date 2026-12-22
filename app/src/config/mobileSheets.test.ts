@@ -9,10 +9,11 @@ const sourceFiles = (directory: string): string[] => readdirSync(directory, {wit
     return entry.isDirectory() ? sourceFiles(file) : file.endsWith(".ts") && !file.endsWith(".test.ts") ? [file] : [];
 });
 
-test("settings and sync route every confirmation through the shared adapter", () => {
+test("settings, sync and pre-references use the shared mobile dialog adapter", () => {
     const original: string[] = [];
-    let adapters = 0;
-    for (const file of [...sourceFiles("src/config"), ...sourceFiles("src/sync"), "src/mobile/menu/workspaceManager.ts"]) {
+    const preRefPanel = "src/protyle/hint/preBlockRefDialog.ts";
+    const adapters: string[] = [];
+    for (const file of [...sourceFiles("src/config"), ...sourceFiles("src/sync"), "src/mobile/menu/workspaceManager.ts", preRefPanel]) {
         const source = createSourceFile(file, readFileSync(file, "utf8"));
         const visit = (node: Node) => {
             if (isCallExpression(node) || isNewExpression(node)) {
@@ -21,14 +22,15 @@ test("settings and sync route every confirmation through the shared adapter", ()
                 if (name === "Dialog") {
                     original.push(`${relative("src", file).replaceAll("\\", "/")}:${name}`);
                 }
-                if (["AdaptiveDialog", "openInputDialog", "confirmDialog"].includes(name)) adapters++;
+                if (["AdaptiveDialog", "openInputDialog", "confirmDialog"].includes(name)) adapters.push(file);
             }
             node.forEachChild(visit);
         };
         visit(source);
     }
     assert.deepEqual(original.sort(), ["config/index.ts:Dialog"]);
-    assert.equal(adapters, 76);
+    assert.equal(adapters.filter(file => file === preRefPanel).length, 2, "pre-reference panel and destination selector");
+    assert.equal(adapters.filter(file => file !== preRefPanel).length, 77);
 });
 
 test("settings reuse shared viewport, delayed focus and pending save contracts", () => {

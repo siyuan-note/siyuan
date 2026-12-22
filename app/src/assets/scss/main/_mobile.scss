@@ -1,6 +1,7 @@
 @use "../util/mixin";
 @use "../util/function";
 @use "../component/svg";
+@use "../component/counter";
 
 // 给默认列提供触屏编辑宽度，WebKit 的自动表格布局可能忽略 col 的 min-width。
 .protyle-wysiwyg .table > div > table > colgroup > col[style*="min-width: 60px"],
@@ -62,6 +63,7 @@ html[data-frontend="mobile"] body.body--android {
   .side-panel > .b3-list--mobile {
     > [data-type="sidebar-bookmark"] > .bookmarkList::after,
     > [data-type="sidebar-tag"] > .tagList::after,
+    > [data-type="sidebar-preRef"] > .fn__flex-1:last-child::after,
     > [data-type="sidebar-inbox"] > .fn__flex-1:last-child::after,
     > [data-type="sidebar-backlink"] > .backlinkList::after,
     > [data-type="sidebar-backlink"] > .backlinkMList::after {
@@ -264,24 +266,6 @@ body.mobile-keyboard--open {
   img.b3-list-item__graphic {
     margin-inline-start: 2px;
     margin-inline-end: 6px;
-  }
-}
-
-.counter {
-  margin-left: 4px;
-  padding: 0 8px;
-  color: var(--b3-theme-on-surface-light);
-  border-radius: var(--b3-border-radius);
-  user-select: none;
-  background-color: var(--b3-theme-background-light);
-  line-height: 24px;
-  height: 24px;
-  font-size: 16px;
-
-  &.counter--compact {
-    font-size: 12px;
-    height: 22px;
-    line-height: 22px;
   }
 }
 
@@ -569,19 +553,7 @@ body.mobile-keyboard--open {
     }
 
     .counter {
-      box-sizing: border-box;
-      flex-shrink: 0;
-      min-width: 18px;
-      height: 18px;
-      margin-left: 0;
       margin-inline-start: 2px;
-      padding: 0 4px;
-      font-size: 11px;
-      font-variant-numeric: tabular-nums;
-      line-height: 18px;
-      text-align: center;
-      unicode-bidi: isolate;
-      white-space: nowrap;
     }
   }
 }
@@ -2374,6 +2346,14 @@ body.mobile-topbar--merged {
   }
 }
 
+.sy__preRef > .toolbar > .block__logo--counter {
+  margin-inline-start: 16px;
+  display: flex;
+  align-items: baseline;
+  font-size: 17px;
+  font-weight: normal;
+}
+
 .sy__backlink {
   min-height: 0;
 
@@ -2381,14 +2361,6 @@ body.mobile-topbar--merged {
     @extend .toolbar__text;
     margin: 0;
     font-weight: normal;
-
-    > .counter {
-      margin-left: 8px;
-      padding: 0;
-      background-color: transparent;
-      font-size: 12px;
-      color: var(--b3-theme-on-surface);
-    }
   }
 
   > .block__icons {

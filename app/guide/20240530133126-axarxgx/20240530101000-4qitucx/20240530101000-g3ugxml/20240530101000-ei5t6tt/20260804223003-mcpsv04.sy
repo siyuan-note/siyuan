@@ -6,7 +6,7 @@
 		"id": "20260804223003-mcpsv04",
 		"title": "MCP サービス",
 		"type": "doc",
-		"updated": "20261128151227"
+		"updated": "20261220143910"
 	},
 	"Children": [
 		{
@@ -106,6 +106,104 @@
 				{
 					"Type": "NodeText",
 					"Data": "クライアントに応じて API トークンまたは OAuth を選びます。どちらでも管理ツールを利用できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-n01v1ig",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261219202026-n01v1ig",
+				"updated": "20261220143910"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源クラウド MCP"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-hp0ku3n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-hp0ku3n",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "サブスクリプション会員は Windows、macOS、Linux、Docker で思源クラウド MCP を使用できます。クラウド同期やインターネットへの公開は不要です。買い切り版には含まれません。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-a848qn0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-a848qn0",
+				"updated": "20261220143910"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "対象のワークスペースの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "思源クラウド MCP"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で有効にし、アドレスをコピーします。ChatGPT、Claude、OpenCode などのクライアントでリモート MCP サーバーを追加し、コピーしたアドレスを貼り付けて OAuth を選びます。クライアントの登録方法は既定のままにしてください。承認前にコールバック先を確認してください。ローカルコールバックの場合、名前とアイコンだけではクライアントの身元を確認できません。ブラウザーで対象のワークスペースと同じ思源アカウントにログインします。端末とワークスペースを選択し、その端末の思源のダイアログで承認します。ダイアログを閉じた場合も、リクエストの有効期限内であれば同じ設定画面の保留中の一覧から承認または拒否できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-hzvzx9j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-hzvzx9j",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "アプリは書き込み、削除、管理操作を含む公開中の全 MCP ツールを使用できます。中継サーバーは通信内容を読み取れますが、リクエストとレスポンスの本文を保存しません。アプリには実行結果が渡ります。信頼できるアプリのみ承認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-qax6a5p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-qax6a5p",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選択した端末はオンラインにしてください。オフラインでも他の端末には切り替わりません。同じ設定画面で最近のアクセスを確認し、個別に承認を取り消せます。無効にするとクラウド MCP の全認可が取り消されます。読み取り専用モードでは、ツール一覧の確認、リクエストの拒否、認可の取り消し、サービスの無効化ができますが、ツールは実行できません。オフラインでの取り消しは端末ですぐに有効になり、元のアカウントで再接続するとクラウドに通知されます。Docker のワークスペースをコピーした場合は、コピー先でサービスを再度有効にし、個別に認可してください。"
 				}
 			]
 		},

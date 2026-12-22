@@ -6,7 +6,7 @@
 		"id": "20260804223001-mcpsv02",
 		"title": "MCP 服務",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261220143910"
 	},
 	"Children": [
 		{
@@ -106,6 +106,104 @@
 				{
 					"Type": "NodeText",
 					"Data": "依用戶端支援的方式，選擇 API token 或 OAuth。兩種方式都能呼叫管理工具。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-kw8vz5d",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261219202026-kw8vz5d",
+				"updated": "20261220143910"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源雲端 MCP"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-hoenhy2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-hoenhy2",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "訂閱會員可在 Windows、macOS、Linux 或 Docker 上使用思源雲端 MCP，無需啟用雲端同步或設定公網存取。一次性付費不包含此服務。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-95oo66q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-95oo66q",
+				"updated": "20261220143910"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在目標工作空間的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "思源雲端 MCP"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中啟用服務並複製位址。在 ChatGPT、Claude、OpenCode 等用戶端中新增遠端 MCP 服務，貼上位址並選擇 OAuth，用戶端註冊方式保留預設值。授權前請核對回呼位址。使用本機回呼時，名稱和圖示僅供參考，無法證明用戶端身分。在瀏覽器中登入與目標工作空間相同的思源帳號，選擇裝置與工作空間，然後在所選裝置的思源對話方塊中確認授權。關閉對話方塊後，仍可在請求到期前到上述設定的待確認清單中處理。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-veyzsvm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-veyzsvm",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "應用程式可以使用目前工作空間開放的所有 MCP 工具，包括寫入、刪除和管理操作。雲端中繼可讀取轉送內容，不儲存請求與回應本文。第三方應用程式會收到呼叫結果。請只授權信任的應用程式。"
+				}
+			]
+		},
+		{
+			"ID": "20261219202026-mzqt7lv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219202026-mzqt7lv",
+				"updated": "20261219202026"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請保持選定的裝置在線。裝置離線後請求不會轉給其他裝置。可在同一設定頁查看最近存取記錄、撤銷單一應用程式的授權或關閉服務以撤銷所有雲端 MCP 授權。唯讀模式下可以查看工具清單、拒絕請求、撤銷授權或關閉服務，無法呼叫工具。離線撤銷會立即在本機生效，使用原帳號連線後會自動通知雲端。複製 Docker 工作空間時，請在副本中重新啟用服務並單獨授權。"
 				}
 			]
 		},

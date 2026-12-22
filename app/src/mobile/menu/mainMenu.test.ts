@@ -40,6 +40,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
         }).outputText, {exports: flashcardModule, require: () => actions});
         runInNewContext(compiled, {
             exports,
+            document: {querySelector: (): null => null},
             window: {...host, siyuan: {
                 languages: new Proxy({}, {get: (_target, key) => key}),
                 config: {readonly: false, lang: "en_US", keymap: {general: {

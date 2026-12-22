@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261219162727"
 	},
 	"Children": [
 		{
@@ -176,6 +176,126 @@
 				{
 					"Type": "NodeText",
 					"Data": " 指定笔记本或父文档，思源会新建文档并插入引用。所选位置只对本次生效。绑定数据库条目时也可这样新建文档，创建成功后才会更改绑定。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-beybdpo",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261219162727-beybdpo",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "预引用"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-j82v61f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-j82v61f",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想先写下「机会成本」，以后再建文档？输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[机会成本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，在补全列表中选择「预引用」。也可以选中同一块内的文字，点击工具栏的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再选择「预引用」。修改搜索词可以指定其他标题，正文仍保留选中的文字。再次引用时输入部分标题即可复用。桌面端将鼠标悬停在预引用上可查看所有来源，点击来源可跳转到原文。点击预引用打开下拉菜单，移动端点按打开底部抽屉。可以在这里新建文档、新建子文档或选择位置新建文档。"
+				}
+			]
+		},
+		{
+			"ID": "20261220152315-bj6rk6e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-bj6rk6e",
+				"updated": "20261220152315"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想集中查看还没转换的预引用？桌面端点击右侧停靠栏中 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反向链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 下方的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 图标，移动端从右侧栏打开。所有预引用平铺在同一列表中，每行显示标题或日期、目标笔记本和引用处数。点击一行可查看来源、新建文档或引用已有块。加密笔记本中的预引用仅在原笔记本内查看。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-t4iey08",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-t4iey08",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在目标笔记本中创建唯一一篇同名文档后，其他文档里的同组预引用会自动变为块引用。目标文档里的同名预引用会保留。点击预引用即可查看来源，来源较多时可在列表内滚动。点铅笔可修改目标或锚文本。有重名时，先按路径选文档，再确认只转换此处、所选来源或全部来源。勾选一个来源块会转换块内所有同组预引用。改在另一个普通笔记本新建文档时，默认只转换此处。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-pb0lj6f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-pb0lj6f",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[明天"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，选择带日历图标的「预引用」即可提前引用明天的日记。日期在插入时确定，到当天也不会自动创建日记。加密笔记本解锁后，只能在本笔记本内使用预引用。"
 				}
 			]
 		},
@@ -882,7 +1002,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "输入 ]] 或 】】 完成引用时，思源先按标题精确查找文档，再忽略大小写查找，最后查找匹配的日记。如果都没找到，就会在默认位置新建文档。行内代码、代码块和行内公式中不会触发此操作。"
+					"Data": "默认情况下，输入 ]] 或 】】 完成引用时，思源先按标题精确查找文档，再忽略大小写查找，最后查找匹配的日记。如果都没找到，就会在默认位置新建文档。行内代码、代码块和行内公式中不会触发此操作。如果想稍后再建文档，可将 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "未找到文档时"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 设为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "插入预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。手动输入右括号后，当前笔记本中没有同名文档时就会插入预引用。遇到重名时可以按路径选择，也可以先保留预引用。"
 				}
 			]
 		},

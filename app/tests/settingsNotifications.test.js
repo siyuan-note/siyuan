@@ -57,6 +57,8 @@ test("cloud account pushes and responses deliver one login notification after UI
     const events = [];
     const sessions = [];
     const restoredAccounts = [];
+    const mcpAccounts = [];
+    const document = {};
     const order = [];
     class TestEvent {
         constructor(type) {this.type = type;}
@@ -76,7 +78,11 @@ test("cloud account pushes and responses deliver one login notification after UI
         node.declarationList.declarations.some(item => item.name.getText(source) === "applyCloudUserState"));
     const account = {};
     runInNewContext(compile(apply.getText(source)), {
-        exports: account, window, ...cloud, syncTabElement: {},
+        exports: account, window, document, ...cloud, syncTabElement: {},
+        refreshCloudMcp: root => {
+            assert.equal(root, document);
+            mcpAccounts.push(window.siyuan.user?.userId ?? null);
+        },
         restorePendingBuiltinAIRequests: () => restoredAccounts.push(window.siyuan.user?.userId ?? null),
         renderAccount: () => order.push("account"), refreshSyncCloudSpaceGroup: () => order.push("space"),
         onSetaccount: () => order.push("toolbar"), processSync: () => order.push("sync"),
@@ -97,5 +103,6 @@ test("cloud account pushes and responses deliver one login notification after UI
     assert.equal(events.length, 3);
     assert.deepEqual(sessions, ["alice", "bob", null, "bob"]);
     assert.deepEqual(restoredAccounts, ["alice", "alice", "alice", "bob", null, "bob"]);
+    assert.deepEqual(mcpAccounts, ["alice", "alice", "alice", "bob", null, "bob"]);
     assert.equal(order.at(-1), "login");
 });

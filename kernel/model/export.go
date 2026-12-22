@@ -3808,6 +3808,9 @@ func exportTree(tree *parse.Tree, exportOpts treeExportOptions) (ret *parse.Tree
 			return ast.WalkContinue
 		}
 
+		if treenode.IsPreBlockRef(n) {
+			replacePreRef(n, "", "")
+		}
 		if "" != n.ID {
 			currentTreeNodeIDs[n.ID] = true
 		}

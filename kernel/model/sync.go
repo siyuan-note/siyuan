@@ -8,11 +8,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
-	"net/http"
 	"net/url"
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -21,7 +19,6 @@ import (
 	"github.com/88250/go-humanize"
 	"github.com/88250/gulu"
 	"github.com/88250/lute/html"
-	"github.com/gorilla/websocket"
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/cloud"
 	"github.com/siyuan-note/eventbus"
@@ -454,26 +451,12 @@ func finishSyncPerception(cloudPublished bool, err error, reconnect bool) {
 	}
 	confSyncSnapshot := Conf.LoadSync()
 
-	if reconnect && nil == webSocketConn && confSyncSnapshot.Perception {
-		// 如果 websocket 连接已经断开，则重新连接
+	if reconnect && confSyncSnapshot.Perception {
 		connectSyncWebSocket()
 	}
-
-	if nil == err && cloudPublished && 1 == confSyncSnapshot.Mode && nil != webSocketConn && confSyncSnapshot.Perception {
-		connection := webSocketConn
-		if !reconnect {
-			// 退出只使用现有连接通知其他设备，限制写入等待，不重新连接云服务。
-			connection.SetWriteDeadline(time.Now().Add(3 * time.Second))
-			defer connection.SetWriteDeadline(time.Time{})
-		}
+	if err == nil && cloudPublished && confSyncSnapshot.Mode == 1 && confSyncSnapshot.Perception {
 		// 自动同步成功发布新云端版本后通知其他设备，纯下载不发送同步信号。
-		request := map[string]any{
-			"cmd":    "synced",
-			"synced": confSyncSnapshot.Synced,
-		}
-		if writeErr := connection.WriteJSON(request); nil != writeErr {
-			logging.LogErrorf("write websocket message failed: %v", writeErr)
-		}
+		notifySyncPublished(confSyncSnapshot.Synced, reconnect)
 	}
 }
 
@@ -1289,11 +1272,6 @@ func planSyncAfter(d time.Duration) {
 	syncPlanTimeLock.Unlock()
 }
 
-var (
-	webSocketConn     *websocket.Conn
-	webSocketConnLock = sync.Mutex{}
-)
-
 type OnlineKernel struct {
 	ID       string `json:"id"`
 	Hostname string `json:"hostname"`
@@ -1321,136 +1299,4 @@ func GetOnlineKernels() (ret []*OnlineKernel) {
 	return
 }
 
-var closedSyncWebSocket = atomic.Bool{}
-
-func closeSyncWebSocket() {
-	defer logging.Recover()
-
-	webSocketConnLock.Lock()
-	defer webSocketConnLock.Unlock()
-
-	if nil != webSocketConn {
-		webSocketConn.Close()
-		webSocketConn = nil
-		closedSyncWebSocket.Store(true)
-	}
-
-	logging.LogInfof("sync websocket closed")
-}
-
-func connectSyncWebSocket() {
-	confSyncReadSnapshot := Conf.LoadSync()
-
-	defer logging.Recover()
-
-	if !confSyncReadSnapshot.Enabled || !IsSubscriber() || conf.ProviderSiYuan != confSyncReadSnapshot.Provider {
-		return
-	}
-
-	if util.ContainerDocker == util.Container {
-		return
-	}
-
-	webSocketConnLock.Lock()
-	defer webSocketConnLock.Unlock()
-
-	if nil != webSocketConn {
-		return
-	}
-
-	//logging.LogInfof("connecting sync websocket...")
-	var dialErr error
-	webSocketConn, dialErr = dialSyncWebSocket()
-	if nil != dialErr {
-		logging.LogWarnf("connect sync websocket failed: %s", dialErr)
-		return
-	}
-	logging.LogInfof("sync websocket connected")
-
-	webSocketConn.SetCloseHandler(func(code int, text string) error {
-		logging.LogWarnf("sync websocket closed: %d, %s", code, text)
-		return nil
-	})
-
-	go func() {
-		defer logging.Recover()
-
-		for {
-			result := gulu.Ret.NewResult()
-			if readErr := webSocketConn.ReadJSON(&result); nil != readErr {
-				time.Sleep(1 * time.Second)
-				if closedSyncWebSocket.Load() {
-					return
-				}
-
-				reconnected := false
-				for range 7 {
-					time.Sleep(7 * time.Second)
-					if nil == Conf.GetUser() {
-						return
-					}
-
-					//logging.LogInfof("reconnecting sync websocket...")
-					webSocketConn, dialErr = dialSyncWebSocket()
-					if nil != dialErr {
-						logging.LogWarnf("reconnect sync websocket failed: %s", dialErr)
-						continue
-					}
-
-					logging.LogInfof("sync websocket reconnected")
-					reconnected = true
-					break
-				}
-				if !reconnected {
-					logging.LogWarnf("reconnect sync websocket failed, do not retry")
-					webSocketConn = nil
-					return
-				}
-
-				continue
-			}
-
-			logging.LogInfof("sync websocket message: %v", result)
-			data := result.Data.(map[string]any)
-			switch data["cmd"].(string) {
-			case "synced":
-				syncDataFromCloud()
-			case "kernels":
-				onlineKernelsLock.Lock()
-
-				onlineKernels = []*OnlineKernel{}
-				for _, kernel := range data["kernels"].([]any) {
-					kernelMap := kernel.(map[string]any)
-					onlineKernels = append(onlineKernels, &OnlineKernel{
-						ID:       kernelMap["id"].(string),
-						Hostname: kernelMap["hostname"].(string),
-						OS:       kernelMap["os"].(string),
-						Ver:      kernelMap["ver"].(string),
-					})
-				}
-
-				onlineKernelsLock.Unlock()
-			}
-		}
-	}()
-}
-
 var KernelID = gulu.Rand.String(7)
-
-func dialSyncWebSocket() (c *websocket.Conn, err error) {
-	endpoint := util.GetCloudWebSocketServer() + "/apis/siyuan/dejavu/ws"
-	header := http.Header{
-		"User-Agent":        []string{util.UserAgent},
-		"x-siyuan-uid":      []string{Conf.GetUser().UserId},
-		"x-siyuan-kernel":   []string{KernelID},
-		"x-siyuan-ver":      []string{util.Ver},
-		"x-siyuan-os":       []string{runtime.GOOS},
-		"x-siyuan-hostname": []string{util.GetDeviceName()},
-		"x-siyuan-repo":     []string{Conf.Sync.Load().CloudName},
-	}
-	c, _, err = websocket.DefaultDialer.Dial(endpoint, header)
-	if err == nil {
-		closedSyncWebSocket.Store(false)
-	}
-	return
-}

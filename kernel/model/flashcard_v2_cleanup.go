@@ -181,7 +181,7 @@ func scanFlashcardBlockPresence(ctx context.Context, dataDir string, blockIDs []
 			continue
 		}
 		switch root.Spec {
-		case "", "1", "2", "3", treenode.TableCellRichDocumentSpec, "5", treenode.DocumentTitleSpec, treenode.RichDocumentTitleSpec:
+		case "", "1", "2", "3", treenode.TableCellRichDocumentSpec, "5", treenode.DocumentTitleSpec, treenode.RichDocumentTitleSpec, treenode.PreBlockRefSpec:
 		default:
 			complete = false
 			continue

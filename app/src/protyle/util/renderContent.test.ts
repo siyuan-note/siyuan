@@ -23,6 +23,7 @@ const browserCases = async (renderSource: string, onGetSource: string, reloadSou
                 await new Promise<void>(resolve => { releaseDatabase = resolve; });
             }
         },
+        renderPreRefCounts: async (): Promise<void> => undefined,
         blockRender: (_protyle: IProtyle, root: Element) => calls.push({kind: "embed", root}),
         beginPerformance: noop,
     };

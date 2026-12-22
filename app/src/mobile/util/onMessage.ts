@@ -2,6 +2,8 @@ import {openMobileFileById} from "../editor";
 import {refreshSettingConfig} from "../../config/setting/sync";
 import {closeNotebookHistoryDialogs} from "../../history/notebookDialogs";
 import {closeDocumentTitleDialogs} from "../../protyle/header/documentTitleDialogs";
+import {closePreRefPanels, notifyPreRefDocks} from "../../protyle/hint/preBlockRef";
+import {showPreRefConversion} from "../../protyle/hint/preBlockRefNotice";
 import {clearDocumentCreationPlans} from "../../util/configuredDocument";
 import {closeNotebookLivePhotos} from "../../protyle/preview/livePhoto";
 import {
@@ -47,6 +49,7 @@ const dispatchMobileSidePanelConfigChange = () => {
 
 export const onMessage = (app: App, data: IWebSocketData) => {
     if (data) {
+        notifyPreRefDocks(data.cmd);
         switch (data.cmd) {
             case "syncPending":
                 document.getElementById("toolbarSync").classList.toggle("fn__none", !(data.data === true &&
@@ -125,6 +128,9 @@ export const onMessage = (app: App, data: IWebSocketData) => {
                 window.siyuan.config.publish = data.data;
                 setPublish();
                 break;
+            case "preRefConverted":
+                showPreRefConversion(app, data.data);
+                break;
             case "reloaddoc":
                 reloadSync(this, {upsertRootIDs: [data.data], removeRootIDs: []}, false, false, true);
                 break;
@@ -135,6 +141,7 @@ export const onMessage = (app: App, data: IWebSocketData) => {
             case "removeBox": {
                 closeDocumentTitleDialogs({notebookId: data.data.box});
                 closeNotebookHistoryDialogs(data.data.box);
+                closePreRefPanels(data.data.box);
                 clearDocumentCreationPlans(data.data.box);
                 closeNotebookLivePhotos(data.data.box);
                 removeMobileBacklinkContent({notebookId: data.data.box});

@@ -49,6 +49,7 @@
         <div class="toolbar__scroll">
             <svg data-type="sidebar-outline-tab" class="toolbar__icon toolbar__icon--active"><use xlink:href="#iconOutline"></use></svg>
             <svg data-type="sidebar-backlink-tab" class="toolbar__icon"><use xlink:href="#iconLink"></use></svg>
+            <svg data-type="sidebar-preRef-tab" class="toolbar__icon"><use xlink:href="#iconPreRef"></use></svg>
             <svg data-type="sidebar-agent-tab" class="toolbar__icon fn__none"><use xlink:href="#iconSparkles"></use></svg>
         </div>
         <button id="sidebarRightExit" class="toolbar__button ft__error ariaLabel fn__none" type="button">
@@ -59,6 +60,7 @@
     <div class="fn__flex-1 b3-list--mobile">
         <div class="fn__flex-column" data-type="sidebar-outline"></div>
         <div class="fn__flex-column fn__none" data-type="sidebar-backlink"></div>
+        <div class="fn__flex-column fn__none" data-type="sidebar-preRef"></div>
         <div class="fn__flex-column fn__none" data-type="sidebar-agent"></div>
     </div>
 </div>

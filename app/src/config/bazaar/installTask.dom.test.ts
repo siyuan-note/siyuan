@@ -22,7 +22,8 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     const progress = progressModule.exports as typeof import("../../dialog/processSystem");
     const mobileModule = {exports: {}};
     new Function("exports", "require", sources.mobile)(mobileModule.exports,
-        (name: string) => name === "../../dialog/processSystem" ? progress : {});
+        (name: string) => name === "../../dialog/processSystem" ? progress :
+            name === "../../protyle/hint/preBlockRef" ? {notifyPreRefDocks: (): void => undefined} : {});
     const mobileEvents = mobileModule.exports as typeof import("../../mobile/util/onMessage");
     const requests: {callback: (response: unknown) => void, fail: (response: unknown) => void,
         signal: AbortSignal, resolve: () => void, url: string, data: unknown}[] = [];

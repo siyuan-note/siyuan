@@ -1528,6 +1528,79 @@
     }
   }
 
+  &-cloud-mcp {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+
+    &__client {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow-wrap: anywhere;
+
+      img {
+        flex-shrink: 0;
+        box-sizing: border-box;
+        width: 24px;
+        height: 24px;
+        padding: 3px;
+        border-radius: 6px;
+        background-color: var(--b3-theme-on-primary);
+      }
+    }
+
+    &__warning {
+      margin-top: 8px;
+      color: var(--b3-card-warning-color);
+    }
+
+    &__section {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    &__row,
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    &__main {
+      flex: 1 1 160px;
+      min-width: 0;
+    }
+
+    &__app {
+      flex: 1;
+      min-width: 0;
+    }
+
+    &__actions {
+      margin-inline-start: auto;
+      justify-content: flex-end;
+    }
+
+    &__history {
+      display: grid;
+      gap: 8px;
+
+      .config-cloud-mcp__row {
+        justify-content: space-between;
+        gap: 0 8px;
+      }
+
+      time {
+        flex: 1 0 132px;
+      }
+    }
+  }
+
   &-ai-provider {
     &__model {
       &--dragging {

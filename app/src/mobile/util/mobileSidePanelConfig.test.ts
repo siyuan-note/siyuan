@@ -30,7 +30,7 @@ const assertCompleteConfig = (config: ReturnType<typeof normalizeMobileSidePanel
 };
 
 describe("mobile side panel config", () => {
-    it("migrates version 3 without changing positions or hiding docks", () => {
+    it("adds a visible pre-reference tab after backlinks when migrating version 3", () => {
         const stored = {
             version: 3,
             left: ["inbox", "pluginRight", "file", "bookmark", "tag"],
@@ -39,9 +39,21 @@ describe("mobile side panel config", () => {
         };
         const config = normalizeMobileSidePanelConfig(stored);
         assert.deepEqual(config.left, stored.left);
-        assert.deepEqual(config.right, stored.right);
+        assert.deepEqual(config.right, ["outline", "backlink", "preRef", "agent"]);
         assert.deepEqual(config.pluginDockIds, stored.pluginDockIds);
         assert.deepEqual(config.hidden, []);
+    });
+
+    it("shows pre-references by default and preserves explicit hiding and placement on reload", () => {
+        const initial = createDefaultMobileSidePanelConfig();
+        assert.deepEqual(initial.hidden, []);
+        assert.equal(initial.right.indexOf("preRef"), initial.right.indexOf("backlink") + 1);
+        const hidden = reduceMobileSidePanelConfig(initial, {type: "visibility", id: "preRef", visible: false});
+        const moved = reduceMobileSidePanelConfig(hidden, {type: "move", id: "preRef", side: "left", index: 0});
+        const restored = normalizeMobileSidePanelConfig(JSON.stringify(moved));
+        assert.deepEqual(restored.hidden, ["preRef"]);
+        assert.equal(restored.left[0], "preRef");
+        assertCompleteConfig(restored);
     });
 
     it("hides every dock without losing layout and restores visibility and reset defaults", () => {
@@ -106,7 +118,7 @@ describe("mobile side panel config", () => {
         }), pluginDocks);
 
         assert.deepEqual(config.left, ["file", "pluginRight", "tag"]);
-        assert.deepEqual(config.right, ["backlink", "outline", "bookmark", "inbox", "pluginLeft", "agent"]);
+        assert.deepEqual(config.right, ["backlink", "preRef", "outline", "bookmark", "inbox", "pluginLeft", "agent"]);
         assert.deepEqual(config.pluginDockIds, ["pluginRight", "pluginLeft"]);
         assertCompleteConfig(config);
     });
@@ -120,7 +132,7 @@ describe("mobile side panel config", () => {
             }, pluginDocks);
 
             assert.deepEqual(config.left, ["file", "bookmark", "tag", "inbox", "pluginLeft"]);
-            assert.deepEqual(config.right, ["backlink", "outline", "agent", "pluginRight"]);
+            assert.deepEqual(config.right, ["backlink", "preRef", "outline", "agent", "pluginRight"]);
             assert.deepEqual(config.pluginDockIds, ["pluginLeft", "pluginRight"]);
             assertCompleteConfig(config);
         });
@@ -184,7 +196,7 @@ describe("mobile side panel config", () => {
         }, pluginDocks);
 
         assert.deepEqual(config.left, ["tag", "outline", "pluginLeft", "bookmark", "inbox"]);
-        assert.deepEqual(config.right, ["file", "backlink", "agent", "pluginRight"]);
+        assert.deepEqual(config.right, ["file", "backlink", "preRef", "agent", "pluginRight"]);
         assert.deepEqual(config.pluginDockIds, ["pluginLeft", "pluginRight"]);
         assertCompleteConfig(config);
     });
@@ -218,7 +230,7 @@ describe("mobile side panel config", () => {
         }, pluginDocks);
 
         assert.deepEqual(config.left, DEFAULT_MOBILE_SIDE_PANEL_LEFT);
-        assert.deepEqual(config.right, ["outline", "pluginLeft", "backlink", "agent", "pluginRight"]);
+        assert.deepEqual(config.right, ["outline", "pluginLeft", "backlink", "preRef", "agent", "pluginRight"]);
         assertCompleteConfig(config);
     });
 
@@ -226,7 +238,7 @@ describe("mobile side panel config", () => {
         const state = normalizeMobileSidePanelConfig({
             version: MOBILE_SIDE_PANEL_CONFIG_VERSION,
             left: ["file", "missingPlugin"],
-            right: ["outline", "bookmark", "tag", "backlink", "inbox", "agent"],
+            right: ["outline", "bookmark", "tag", "backlink", "inbox", "agent", "preRef"],
             pluginDockIds: ["missingPlugin"],
         });
         const config = reduceMobileSidePanelConfig(state, {

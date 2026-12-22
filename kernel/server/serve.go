@@ -2473,6 +2473,7 @@ func jwtMiddleware(c *gin.Context) {
 
 func serveMCP(ginServer *gin.Engine) {
 	mcp.Serve(ginServer)
+	mcp.StartCloud()
 }
 
 func serveFixedStaticFiles(ginServer *gin.Engine) {

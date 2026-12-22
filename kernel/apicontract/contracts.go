@@ -109,6 +109,16 @@ var MCPOAuthAuthorize = define[EmptyRequest, BinaryContent]("mcpOAuthServerAutho
 // 授权票据绑定登录会话和浏览器。每个会话最多保留 8 个未兑换授权码，超出时替换该会话最早到期的授权码。
 var MCPOAuthConsent = define[MCPOAuthConsentRequest, BinaryContent]("mcpOAuthConsent", "/oauth/mcp/consent", PublicAccess, FormBody, HTTPContentOptions(HTTPContentVariant{Status: 302, ContentType: "text/html"}, HTTPContentVariant{Status: 400, ContentType: "text/html"}), "POST")
 
+// 仅管理员可查看本工作空间的思源云端 MCP 状态、待确认请求、授权和最近访问记录。
+// 默认关闭，支持桌面与 Docker 订阅用户，独立于云同步和本地 OAuth。时间为 Unix 毫秒，待确认项和授权项为到期时间。
+// state 为 disabled、connecting、online、offline、conflict、subscription、login 或 error。记录不含参数、正文和令牌。
+var MCPCloudGet = define[EmptyRequest, CloudMCPStatus]("mcpCloudGet", "/api/mcp/getCloud", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
+// 仅管理员可调用。action 为 enable、disable、accept、deny 或 revoke。后三项需要对应的 id。
+// 只读时仅允许拒绝、撤销和停用。撤销立即在本机生效，离线时将在原账号恢复连接后补发。
+// 每次授权均需本机确认。停用将撤销本机全部云端授权，重新启用需重新确认，不改变本地 MCP 工具开放配置。
+var MCPCloudUpdate = define[CloudMCPRequest, CloudMCPStatus]("mcpCloudUpdate", "/api/mcp/updateCloud", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
 // 返回内置 MCP 服务端 OAuth 的公开地址、开关和预注册客户端列表，不返回凭证摘要或客户端密钥。
 // 要求管理员权限；服务端 OAuth 与思源连接外部 MCP 的客户端 OAuth 配置相互独立，默认关闭。
 // OAuth 使用授权码与 PKCE S256，支持 client_secret_basic 和 client_secret_post，不支持动态注册。
@@ -1379,6 +1389,26 @@ var CreateDoc = define[FileTreeCreateRequest, FileTreeCreateData]("createDoc", "
 // 选择后的重试仍执行原日记复用、日期属性和正文模板流程，指定 date 时 selection.time 必须属于同一本地日期。
 var CreateDailyNote = define[FileTreeDailyNoteRequest, DailyNoteCreateResult]("createDailyNote", "/api/filetree/createDailyNote", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{DataOnError: true, AdditionalCodes: []int{1}}, "POST")
 
+// ListPreBlockRefs 列出已打开的普通笔记本中的预引用分组和处数。只读，管理员可用，无请求参数。
+// 不含加密笔记本、来源上下文和候选文档。没有分组时返回空数组，索引忙时返回 -1。
+var ListPreBlockRefs = define[EmptyRequest, []PreBlockRefGroup]("listPreBlockRefs", "/api/block/listPreBlockRefs", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
+
+// GetPreBlockRef 查询预引用候选和来源，不建文、不写入。管理员可在只读模式查看，要求笔记本已打开且索引完整。
+// 加密笔记本仅限本笔记本，查询和响应期间保持访问租约。无匹配返回空数组，权限或索引错误返回 -1。
+// 省略 hints 时返回候选和逐处来源（含 context 上下文）。传 hints 时仅返回主目标和 additional 的计数与匹配信息，
+// related 为 true 时额外返回至多 6 个包含标题关键词的已有分组，忽略不可访问或未就绪的目标，不用于自动转换。
+var GetPreBlockRef = define[GetPreBlockRefRequest, *PreBlockRefInfo]("getPreBlockRef", "/api/block/getPreBlockRef", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+
+// InsertPreBlockRef 向指定笔记本内的段落或标题块末尾追加引用，不自动创建目标。显式非空锚文本为静态。
+// 唯一匹配且非自身时写入正式引用。需要管理员写权限和笔记本访问租约，不支持跨加密边界，参数或写入错误返回 -1。
+var InsertPreBlockRef = define[InsertPreBlockRefRequest, *PreBlockRefResult]("insertPreBlockRef", "/api/block/insertPreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
+// ResolvePreBlockRef 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
+// 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
+// 默认目标必须位于原笔记本。跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
+// existingBlock 仅限普通笔记本，必须明确指定来源 blockIDs，允许选择非同名文档或内容块。
+var ResolvePreBlockRef = define[ResolvePreBlockRefRequest, *PreBlockRefResult]("resolvePreBlockRef", "/api/block/resolvePreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+
 // GetDailyNoteInfo 按日期属性预览日记，不创建文档；省略 date、传空串或 null 时查询当天。
 // 多个日期匹配优先选择模板目标，否则按 ID 升序选择；无日期匹配时再检查模板目标。
 // 路径有歧义时仍返回可选择的创建标题和路径，不创建文档；已有日期文档仍按日期属性复用。
@@ -1666,6 +1696,7 @@ var SetFlashcard = define[SetFlashcardRequest, *SettingFlashcard]("setFlashcard"
 // 单独提交非空 rtl 时固定方向，rtlFollowLang 为 null 时恢复跟随界面语言。
 // 锚文本长度 1–5120 保持不变，小于 1 回退 64；字体大小超出 9–72 回退 16。
 // backlinkGlobalSort、backlinkBlockSort、floatWindowMode、headingEmbedMode 仅接受 0、1、2，越界值回退 0。
+// 自动闭合开启时，手动输入闭合符按 refCloseAction 处理。0 沿用原引用及新建流程，1 在当前笔记本按标题匹配，缺失时插入预引用，重名时供选择。省略保留原值，null 或越界恢复默认 0。
 // databaseAttrClickMode、databaseAttrViewMode 仅接受 0、1；codeTabSpaces 仅接受 0、2、4、6、8，越界值回退 0。
 // 只提交 fontFamily、fontWeight 时按新的首选字体重建 fontFamilies；显式提交 fontFamilies 时以该列表为准。
 // hideBreadcrumbIcons 隐藏面包屑中有文字的路径项图标，独立于 globalBreadcrumb，默认关闭，null 恢复默认。

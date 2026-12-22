@@ -62,6 +62,7 @@ import {countBlockWord} from "../../layout/status";
 import {genTemplateDocTreePlanHTML} from "../../template/docTree";
 import {guardTemplateHTTPRequest} from "../../template/http";
 import {getDailyNoteHints} from "./dailyNote";
+import {appendPreRefSearchItems, getPreRefCloseItems, getPreRefHints} from "./preBlockRef";
 import {isTitleSlashContext, TITLE_INLINE_SLASH_IDS} from "./titleSlash";
 
 const slashBuiltinStyleIDs: Partial<Record<string, TBuiltinInlineStyleID>> = {
@@ -747,10 +748,28 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
     const closeContext = source === "hint" && !protyle.lite && ["[[", "【【"].includes(protyle.hint.splitChar) && key.trim() !== "" &&
         protyle.hint.closeKeyTyped && window.siyuan.config.editor?.autoCloseRefBrackets &&
         protyle.hint.getRefCloseContext(protyle);
+    if (closeContext && window.siyuan.config.editor.refCloseAction === 1) {
+        void getPreRefCloseItems(protyle, key).then(items => {
+            if (!createTarget.isCurrent()) return;
+            if (!protyle.hint.isRefCloseContextCurrent(protyle, closeContext) || window.siyuan.config.editor.refCloseAction !== 1) {
+                protyle.hint.genHTML([], protyle, true, source);
+                return;
+            }
+            if (items.length === 1) {
+                protyle.hint.fillRefClose(items[0].value, protyle, closeContext);
+            } else {
+                protyle.hint.genHTML(items, protyle, true, source);
+            }
+        });
+        return [];
+    }
     if (closeContext) {
         refParam.exactDocTitle = true;
     }
     const dailyNotes = source === "hint" ? getDailyNoteHints(key, protyle).catch((): IHintData[] => []) : Promise.resolve([] as IHintData[]);
+    const preRefs = (source === "hint" || source === "search") && !closeContext && key.trim() ?
+        dailyNotes.then(notes => getPreRefHints(key, protyle, notes, source === "search" ? key : "")).catch((): IHintData[] => []) :
+        Promise.resolve([] as IHintData[]);
     searchRef(refParam).then((response) => {
         if (!response) {
             if (createTarget.isCurrent()) {
@@ -803,7 +822,7 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
                 const name = item.name ? stripSearchMark(escapeSearchHighlight(item.name)) : item.refText.replaceAll(Constants.ZWSP, "");
                 let value = `<span data-type="block-ref" data-id="${item.id}" data-subtype="d">${name}</span>`;
                 if (source === "search") {
-                    value = `<span data-type="block-ref" data-id="${item.id}" data-subtype="s">${key}${Constants.ZWSP}${name}</span>`;
+                    value = `<span data-type="block-ref" data-id="${item.id}" data-subtype="s">${escapeHtml(key)}${Constants.ZWSP}${name}</span>`;
                 } else if (source === "av") {
                     const staticText = avStaticTextKey ? item.ial?.[avStaticTextKey] : "";
                     value = `<span data-type="block-ref" data-id="${item.id}" data-subtype="${getAVBindingCandidateSubtype(item.ial, avStaticTextKey)}">${staticText ? escapeHtml(staticText) : name}</span>`;
@@ -834,7 +853,32 @@ export const hintRef = (key: string, protyle: IProtyle, source: THintSource): IH
             } else if (createItemCount > 0 && dataList.length > createItemCount) {
                 dataList[createItemCount].focus = true;
             }
-            protyle.hint.genHTML(dataList, protyle, true, source, source === "av" ? key : undefined);
+            protyle.hint.genHTML(dataList, protyle, true, source, source === "av" || source === "search" ? key : undefined);
+            // 先展示普通搜索结果。补全返回后保留已有键盘焦点，过期的请求不重新打开菜单。
+            void preRefs.then(items => {
+                if (!items.length || !createTarget.isCurrent()) return;
+                if (source === "search") {
+                    const input = protyle.hint.element.querySelector("input");
+                    if (input?.value === key) {
+                        appendPreRefSearchItems(protyle, protyle.hint.element.lastElementChild, items, createItemCount > 0, response.blocks.length);
+                    }
+                    return;
+                }
+                const active = protyle.hint.element.querySelector<HTMLElement>(".b3-list-item--focus");
+                const focused = active?.dataset.value;
+                const scrolled = active?.parentElement.scrollTop > 0;
+                const offset = scrolled ? active.offsetTop - active.parentElement.scrollTop : 0;
+                const merged = createItemCount + response.blocks.length ? dataList.slice() : [];
+                if (focused) {
+                    merged.forEach(item => item.focus = encodeURIComponent(item.value) === focused);
+                }
+                merged.splice(createItemCount, 0, ...items);
+                protyle.hint.genHTML(merged, protyle, true, source);
+                if (scrolled) {
+                    const next = protyle.hint.element.querySelector<HTMLElement>(".b3-list-item--focus");
+                    if (next) next.parentElement.scrollTop = next.offsetTop - offset;
+                }
+            });
         });
     }).catch(() => {
         if (createTarget.isCurrent()) {

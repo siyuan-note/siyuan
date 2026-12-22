@@ -133,10 +133,6 @@
     &:hover [disabled].block__icon {
       opacity: .38;
     }
-
-    .counter {
-      background-color: var(--b3-theme-background);
-    }
   }
 
   &__icon {
@@ -238,12 +234,6 @@
     align-items: center;
     font-weight: 600;
     color: var(--b3-theme-on-background);
-
-    > .counter {
-      font-weight: normal;
-      height: auto;
-      line-height: normal;
-    }
 
     &--counter {
       align-items: baseline;

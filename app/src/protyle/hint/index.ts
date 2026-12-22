@@ -25,6 +25,7 @@ import {FLASHCARD_SLASH_TYPES} from "../../card/flashcardV2AuthoringTypes";
 import {getFrequentSlashItems, recordSlashExecution} from "./frequentSlashStorage";
 import {escapeAttr} from "../../util/escape";
 import {createDailyNoteReference} from "./dailyNote";
+import {appendPreRefSearchItems, getPreRefHints} from "./preBlockRef";
 import {captureDailyNoteSelection, insertDailyNoteReference} from "./dailyNoteSelection";
 import {
     getBlockRefAnchorText,
@@ -885,10 +886,9 @@ export class Hint {
         if (this.source === "hint" && this.element.closest("#keyboardToolbar")) {
             return getLiteSlashMenuHTML(data, !!isInAndroid());
         }
-        let hintsHTML = '<div style="flex: 1;overflow:auto;">';
-        if (this.source !== "hint") {
-            hintsHTML = '<input spellcheck="false" style="margin:0 8px 4px 8px" class="b3-text-field"><div style="flex: 1;overflow:auto;">';
-        }
+        let hintsHTML = this.source === "hint" ? "" :
+            '<input spellcheck="false" style="margin:0 8px 4px 8px" class="b3-text-field">';
+        hintsHTML += '<div class="protyle-hint__list">';
         const focusIndex = data.findIndex(item => item.focus);
         data.forEach((hintData, i) => {
             // https://github.com/siyuan-note/siyuan/issues/1229 提示时，新建文件不应默认选中
@@ -897,7 +897,7 @@ export class Hint {
                 hintsHTML += `<button data-id="${hintData.id || ""}" class="b3-menu__separator"></button>`;
             } else {
                 const entryKey = getSlashEntryKey(hintData);
-                hintsHTML += `<button data-id="${hintData.id || ""}"${entryKey ? ` data-slash-entry-key="${escapeAttr(entryKey)}"` : ""} style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${focusClass}" data-value="${encodeURIComponent(hintData.value)}">${hintData.html}</button>`;
+                hintsHTML += `<button data-id="${hintData.id || ""}"${entryKey ? ` data-slash-entry-key="${escapeAttr(entryKey)}"` : ""} class="b3-list-item b3-list-item--two${focusClass}" data-value="${encodeURIComponent(hintData.value)}">${hintData.html}</button>`;
             }
         });
         return `${hintsHTML}</div>`;
@@ -998,7 +998,7 @@ export class Hint {
         const sheet = openMobileEditorSheet(protyle, window.siyuan.languages.ref,
             `<div class="b3-dialog__content editor-tool-sheet__content">
     ${mobileEditorSearchInput()}
-    <div class="b3-list b3-list--background editor-tool-sheet__list"></div>
+    <div class="b3-list b3-list--background editor-tool-sheet__list protyle-hint__list"></div>
 </div>${mobileEditorSheetActions()}`, {range});
         if (!sheet) return;
         const input = sheet.dialog.element.querySelector("input");
@@ -1074,34 +1074,37 @@ export class Hint {
         if (isEncryptedBox(protyle.notebookId)) {
             searchParam.notebook = protyle.notebookId;
         }
+        const preRefs = source === "search" ? getPreRefHints(searchParam.k, protyle, [], oldValue).catch((): IHintData[] => []) :
+            Promise.resolve([] as IHintData[]);
         searchRef(searchParam).then((response) => {
             if (!response) {
                 showEmpty();
                 return;
             }
-            return promise.then((hideConfiguredCreate) => {
+            return promise.then(hideConfiguredCreate => {
                 if (!isCurrent()) {
                     return;
                 }
                 let searchHTML = "";
                 if (response.newDoc && !hideConfiguredCreate && getConfiguredEntryVisibility("editor.ref.newFile")) {
                     const blockRefText = `((newFile "${oldValue}"${Constants.ZWSP}'${response.k}${Lute.Caret}'))`;
-                    searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
+                    searchHTML += `<button class="b3-list-item b3-list-item--two${response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
 <span class="b3-list-item__text">${window.siyuan.languages.newFile} <mark>${response.k}</mark></span></div></button>`;
                 }
                 if (response.newDoc) {
                     const newFileName = Lute.UnEscapeHTMLStr(response.k);
                     if (getConfiguredEntryVisibility("editor.ref.newSubDoc")) {
                         const subDocRefText = `((newSubDoc "${oldValue}"${Constants.ZWSP}'${newFileName}${Lute.Caret}'))`;
-                        searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(subDocRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
+                        searchHTML += `<button class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(subDocRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFile"></use></svg>
 <span class="b3-list-item__text">${window.siyuan.languages.newSubDoc} <mark>${response.k}</mark></span></div></button>`;
                     }
                     if (getConfiguredEntryVisibility("editor.ref.newFileAtPath")) {
                         const pathRefText = `((newFileAtPath "${oldValue}"${Constants.ZWSP}'${newFileName}${Lute.Caret}'))`;
-                        searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(pathRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFolder"></use></svg>
+                        searchHTML += `<button class="b3-list-item b3-list-item--two${searchHTML === "" && response.blocks.length === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(pathRefText)}"><div class="b3-list-item__first"><svg class="b3-list-item__graphic"><use xlink:href="#iconFolder"></use></svg>
 <span class="b3-list-item__text">${window.siyuan.languages.newFileAtPath} <mark>${response.k}</mark></span></div></button>`;
                     }
                 }
+                const createHTML = searchHTML;
                 const avStaticTextKey = "av" === source && nodeElement ?
                     Constants.CUSTOM_SY_AV_STATIC_TEXT + (nodeElement.getAttribute("data-av-id") || "") : "";
                 response.blocks.forEach((item: IBlock, index: number) => {
@@ -1115,17 +1118,21 @@ export class Hint {
                         }
                         blockRefHTML = `<span data-type="block-ref" data-id="${item.id}" data-subtype="${getAVBindingCandidateSubtype(item.ial, avStaticTextKey)}">${refText}</span>`;
                     } else {
-                        const text = sheet ? escapeHtml(oldValue) : oldValue;
+                        const text = escapeHtml(oldValue);
                         blockRefHTML = `<span data-type="block-ref" data-id="${item.id}" data-subtype="s">${text}</span>`;
                     }
-                    searchHTML += `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two${index === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefHTML)}">
+                    searchHTML += `<button class="b3-list-item b3-list-item--two${index === 0 ? " b3-list-item--focus" : ""}" data-value="${encodeURIComponent(blockRefHTML)}">
 ${genHintItemHTML(item)}
 </button>`;
                 });
                 if (searchHTML === "") {
-                    searchHTML = `<button style="width: calc(100% - 16px)" class="b3-list-item b3-list-item--two" data-value="">${window.siyuan.languages.emptyContent}</button>`;
+                    searchHTML = `<button class="b3-list-item b3-list-item--two" data-value="">${window.siyuan.languages.emptyContent}</button>`;
                 }
                 list.innerHTML = searchHTML;
+                void preRefs.then(items => {
+                    if (!items.length || !isCurrent() || searchElement.value !== searchParam.k) return;
+                    appendPreRefSearchItems(protyle, list, items, !!createHTML, response.blocks.length);
+                });
                 if (!sheet) setPosition(this.element, parseInt(this.element.style.left), parseInt(this.element.style.right));
             });
         }).catch(showEmpty);
@@ -1434,6 +1441,15 @@ ${genHintItemHTML(item)}
                 if (dynamicTexts.length === 2) {
                     tempElement.innerText = dynamicTexts[1];
                 }
+            }
+            if (tempElement.dataset.type === "pre-block-ref") {
+                if (this.source === "search") {
+                    tempElement.dataset.subtype = "s";
+                }
+                protyle.toolbar.range = range;
+                focusByRange(range);
+                insertHTML(tempElement.outerHTML, protyle, false, true, false, undefined, undoContext);
+                return;
             }
             const refElement = protyle.toolbar.setInlineMark(protyle, "block-ref", "range", {
                 type: "id",

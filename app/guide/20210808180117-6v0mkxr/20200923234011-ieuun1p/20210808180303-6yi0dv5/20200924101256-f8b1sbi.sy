@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261219162727"
 	},
 	"Children": [
 		{
@@ -190,6 +190,126 @@
 				{
 					"Type": "NodeText",
 					"Data": "You can also create a document this way when linking a database entry. The existing link stays in place until the new document is created."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-uxc77yh",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261219162727-uxc77yh",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "### "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "Pre-references"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-je2e8lw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-je2e8lw",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To refer to a document before creating it, type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[Opportunity cost"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and choose Pre-reference. Alternatively, select text in one block, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ref"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on the toolbar, then select the pre-reference. You can change the search term to target a different title without changing the selected text. You can reuse the title by typing its first few letters. On desktop, hover over the pre-reference to see all its sources. Click a source to open it. Click the text to open the menu, or tap it on mobile to open the bottom sheet. You can create a document, create a child document or choose a location."
+				}
+			]
+		},
+		{
+			"ID": "20261220152315-qr9caso",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-qr9caso",
+				"updated": "20261220152315"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To see pending pre-references, click the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pre-reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " icon below "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backlinks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the right dock on desktop. On mobile, open the panel from the right sidebar. All pre-references appear in one list. Each row shows the title or date, target notebook and number of occurrences. Select a row to see its sources, create a document or reference an existing block. Pre-references in encrypted notebooks are visible only within those notebooks."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-37ewlw0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-37ewlw0",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When exactly one document in the target notebook has that title, matching pre-references in other documents become block references. Those inside the target document stay as they are. Open a pre-reference to see its sources. Scroll through the list to see more. Use the pencil to edit its target or anchor. For duplicate titles, choose a path and confirm whether to convert this occurrence, selected source blocks or all sources. Selecting a block converts every matching occurrence in it. Creating in another regular notebook affects only this occurrence unless you choose all sources."
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-zjbgs2e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-zjbgs2e",
+				"updated": "20261219162727"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "[[tomorrow"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and choose Pre-reference with the calendar icon to save tomorrow’s date. The date stays fixed. SiYuan will not create the note when that date arrives. In an unlocked encrypted notebook, pre-references are limited to that notebook."
 				}
 			]
 		},
@@ -915,7 +1035,25 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you type ]] or 】】 to finish a reference, SiYuan looks for an exact title match, then ignores case, then checks daily notes. If nothing matches, it creates a document in the default location for new references."
+					"Data": "By default, when you type ]] or 】】 to finish a reference, SiYuan looks for an exact title match, then ignores case, then checks daily notes. If nothing matches, it creates a document in the default location for new references. To defer creation, set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "When no document is found"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Insert a pre-reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Type the closing brackets to insert a pre-reference if the current notebook has no exact match. For duplicate titles, choose a path or leave a pre-reference."
 				}
 			]
 		},

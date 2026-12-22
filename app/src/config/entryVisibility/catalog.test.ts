@@ -60,9 +60,9 @@ test("card creation is an optional keyboard action in the no-selection context",
 
 test("reference creation visibility has stable paths and preserves existing defaults", () => {
     const path = "editor.ref";
-    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), ["newFile", "newSubDoc", "newFileAtPath"]);
+    assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key), ["newFile", "newSubDoc", "newFileAtPath", "preBlockRef"]);
     assert.equal(isEntryOrderSortable(path), false);
-    for (const key of ["newFile", "newSubDoc", "newFileAtPath"]) {
+    for (const key of ["newFile", "newSubDoc", "newFileAtPath", "preBlockRef"]) {
         const entryPath = `${path}.${key}`;
         const entry = getEntryCatalogNode(entryPath);
         assert.equal(entry.type, "entry");
@@ -588,6 +588,15 @@ test("dock catalog refreshes unique plugin docks and removes unloaded entries", 
     assert.equal(getDockEntryPosition(firstKey), undefined);
 });
 
+test("the pre-reference dock is visible by default below backlinks", () => {
+    const keys = getEntryCatalogChildren("dock").map(item => item.key);
+    assert.equal(keys.indexOf("preRef"), keys.indexOf("backlink") + 1);
+    assert.equal(getEntryParentPath("dock.preRef"), "dock");
+    assert.equal(getEntryCatalogNode("dock.preRef").simple, true);
+    assert.equal(getEntryCatalogDefaultVisibility("dock.preRef"), true);
+    assert.equal(getEntryCatalogCustomDefaultVisibility("dock.preRef"), true);
+});
+
 test("dock catalog exposes the built-in default positions", () => {
     const positions = {
         file: "LeftTop",
@@ -595,6 +604,7 @@ test("dock catalog exposes the built-in default positions", () => {
         bookmark: "LeftBottom",
         tag: "LeftBottom",
         backlink: "RightBottom",
+        preRef: "RightBottom",
         agentChat: "RightTop",
         inbox: "LeftTop",
         graph: "RightTop",

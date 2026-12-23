@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Xóa 1 thẻ ghi nhớ?",
+	"flashcardRemoveManyConfirm": "Xóa ${x} thẻ ghi nhớ?",
 	"automationUpdateBoundIcon": "Cập nhật cả biểu tượng của tài liệu và khối được liên kết",
 	"automationUpdateBoundIconTip": "Khi bật, thay đổi biểu tượng gốc sẽ hiển thị trong mọi cơ sở dữ liệu được liên kết",
 	"flashcardDeckRenameHint": "Bộ thẻ “${x}” sẽ được đổi tên thành “${y}”",

@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "क्या आप 1 फ़्लैशकार्ड हटाना चाहते हैं?",
+	"flashcardRemoveManyConfirm": "क्या आप ${x} फ़्लैशकार्ड हटाना चाहते हैं?",
 	"automationUpdateBoundIcon": "लिंक किए गए दस्तावेज़ों और ब्लॉक के आइकन भी बदलें",
 	"automationUpdateBoundIconTip": "सक्षम होने पर मूल आइकन में बदलाव उससे जुड़े सभी डेटाबेस में दिखाई देगा",
 	"flashcardDeckRenameHint": "डेक का नाम “${x}” से बदलकर “${y}” हो जाएगा",

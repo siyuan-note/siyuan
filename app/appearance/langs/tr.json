@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "1 bilgi kartı kaldırılsın mı?",
+	"flashcardRemoveManyConfirm": "${x} bilgi kartı kaldırılsın mı?",
 	"automationUpdateBoundIcon": "Bağlı belge ve blokların simgelerini de güncelle",
 	"automationUpdateBoundIconTip": "Etkinleştirildiğinde kaynak simgedeki değişiklik tüm bağlı veritabanlarına yansır",
 	"flashcardDeckRenameHint": "“${x}” destesinin adı “${y}” olarak değiştirilecek",

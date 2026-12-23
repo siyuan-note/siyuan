@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Удалить 1 карточку?",
+	"flashcardRemoveManyConfirm": "Удалить выбранные карточки (всего ${x})?",
 	"automationUpdateBoundIcon": "Менять также значки связанных документов и блоков",
 	"automationUpdateBoundIconTip": "Если включено, изменение значка источника отражается во всех связанных базах данных",
 	"flashcardDeckRenameHint": "Колода «${x}» будет переименована в «${y}»",

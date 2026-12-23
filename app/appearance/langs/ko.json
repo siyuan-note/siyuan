@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "플래시카드 1개를 제거하시겠습니까?",
+	"flashcardRemoveManyConfirm": "플래시카드 ${x}개를 제거하시겠습니까?",
 	"automationUpdateBoundIcon": "연결된 문서와 블록의 아이콘도 변경",
 	"automationUpdateBoundIconTip": "활성화하면 원본 아이콘 변경 사항이 연결된 모든 데이터베이스에 반영됩니다",
 	"flashcardDeckRenameHint": "덱 이름이 “${x}”에서 “${y}”(으)로 변경됩니다",

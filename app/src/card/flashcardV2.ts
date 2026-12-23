@@ -3675,7 +3675,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     const label = singleCard ? lang.flashcardReviewRemoveCard : lang.removeCard;
                     confirmDialog({
                         title: label,
-                        text: singleCard ? escapeHtml(lang.flashcardReviewRemoveTip) : `${escapeHtml(lang.selected)} ${selected.length}`,
+                        text: singleCard ? escapeHtml(lang.flashcardReviewRemoveTip) : flashcardRemovalText(selected.length),
                         confirmLabel: label,
                         isDelete: true,
                         confirm: () => { void execute(); },
@@ -4744,6 +4744,11 @@ export const openFlashcardV2ManagementByRoots = (rootIDs: string[], name: string
     });
 };
 
+const flashcardRemovalText = (count: number) => {
+    const lang = window.siyuan.languages;
+    return escapeHtml(count === 1 ? lang.flashcardRemoveOneConfirm : lang.flashcardRemoveManyConfirm.replace("${x}", count.toString()));
+};
+
 export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => confirmFlashcardV2ScopeRemoval("rootID", rootIDs);
 
 export const confirmFlashcardV2RemovalByBlocks = (blockIDs: string[]) => confirmFlashcardV2ScopeRemoval("primaryBlockID", blockIDs);
@@ -4793,7 +4798,7 @@ const confirmFlashcardV2ScopeRemoval = (field: "rootID" | "primaryBlockID", ids:
                     removable.map(item => [item.card.id, item.reviewState.stateRevisionID]))};
             confirmDialog({
                 title: lang.removeCard,
-                text: `<p>${escapeHtml(lang.selected)} ${removable.length}</p>` + (skipped ?
+                text: `<p>${flashcardRemovalText(removable.length)}</p>` + (skipped ?
                     `<p>${escapeHtml(lang.flashcardSessionSkipped)} ${skipped}</p><p>${escapeHtml(lang.flashcardConflictTip)}</p>` : ""),
                 confirmLabel: lang.removeCard,
                 isDelete: true,

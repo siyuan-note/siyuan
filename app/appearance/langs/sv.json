@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Ta bort 1 studiekort?",
+	"flashcardRemoveManyConfirm": "Ta bort ${x} studiekort?",
 	"automationUpdateBoundIcon": "Ändra även ikoner för länkade dokument och block",
 	"automationUpdateBoundIconTip": "När detta är aktiverat visas ändringen av källans ikon i alla länkade databaser",
 	"flashcardDeckRenameHint": "Kortleken ”${x}” får namnet ”${y}”",

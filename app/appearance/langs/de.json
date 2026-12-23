@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Eine Lernkarte entfernen?",
+	"flashcardRemoveManyConfirm": "${x} Lernkarten entfernen?",
 	"automationUpdateBoundIcon": "Symbole verknüpfter Dokumente und Blöcke ebenfalls ändern",
 	"automationUpdateBoundIconTip": "Wenn aktiviert, wird das Quellsymbol in allen verknüpften Datenbanken geändert",
 	"flashcardDeckRenameHint": "Der Kartenstapel „${x}“ wird in „${y}“ umbenannt",

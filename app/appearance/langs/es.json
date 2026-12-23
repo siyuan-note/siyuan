@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "¿Eliminar 1 tarjeta?",
+	"flashcardRemoveManyConfirm": "¿Eliminar ${x} tarjetas?",
 	"automationUpdateBoundIcon": "Actualizar también los iconos de documentos y bloques vinculados",
 	"automationUpdateBoundIconTip": "Al activar esta opción, el icono original cambia en todas las bases de datos vinculadas",
 	"flashcardDeckRenameHint": "El mazo «${x}» pasará a llamarse «${y}»",

@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Usunąć 1 fiszkę?",
+	"flashcardRemoveManyConfirm": "Usunąć wybrane fiszki (łącznie ${x})?",
 	"automationUpdateBoundIcon": "Zmieniaj też ikony powiązanych dokumentów i bloków",
 	"automationUpdateBoundIconTip": "Po włączeniu zmiana ikony źródła będzie widoczna we wszystkich powiązanych bazach danych",
 	"flashcardDeckRenameHint": "Nazwa talii zmieni się z „${x}” na „${y}”",

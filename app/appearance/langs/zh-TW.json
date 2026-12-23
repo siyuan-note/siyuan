@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "確定移除 1 張閃卡嗎？",
+	"flashcardRemoveManyConfirm": "確定移除 ${x} 張閃卡嗎？",
 	"automationUpdateBoundIcon": "同時修改綁定文件和區塊的圖示",
 	"automationUpdateBoundIconTip": "啟用後會修改原文件或區塊的圖示，所有綁定它的資料庫都會顯示新圖示",
 	"flashcardDeckRenameHint": "卡包「${x}」將重新命名為「${y}」",

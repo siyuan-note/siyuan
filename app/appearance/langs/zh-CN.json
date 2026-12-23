@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "确定移除 1 张闪卡吗？",
+	"flashcardRemoveManyConfirm": "确定移除 ${x} 张闪卡吗？",
 	"automationUpdateBoundIcon": "同时修改绑定文档和块的图标",
 	"automationUpdateBoundIconTip": "启用后会修改原文档或块的图标，所有绑定它的数据库都会显示新图标",
 	"flashcardDeckRenameHint": "卡包「${x}」将重命名为「${y}」",

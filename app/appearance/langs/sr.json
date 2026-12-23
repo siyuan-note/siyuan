@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Ukloniti 1 karticu za učenje?",
+	"flashcardRemoveManyConfirm": "Ukloniti izabrane kartice za učenje (ukupno ${x})?",
 	"automationUpdateBoundIcon": "Промени и иконе повезаних докумената и блокова",
 	"automationUpdateBoundIconTip": "Када је омогућено промена иконе извора се приказује у свим повезаним базама података",
 	"flashcardDeckRenameHint": "Назив шпила ће се променити из „${x}“ у „${y}“",

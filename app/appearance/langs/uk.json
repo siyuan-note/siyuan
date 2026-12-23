@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Видалити 1 картку?",
+	"flashcardRemoveManyConfirm": "Видалити вибрані картки (усього ${x})?",
 	"automationUpdateBoundIcon": "Також змінювати піктограми пов’язаних документів і блоків",
 	"automationUpdateBoundIconTip": "Якщо ввімкнено, зміна піктограми джерела відображається в усіх пов’язаних базах даних",
 	"flashcardDeckRenameHint": "Колоду «${x}» буде перейменовано на «${y}»",

@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "هل تريد إزالة بطاقة تعليمية واحدة؟",
+	"flashcardRemoveManyConfirm": "هل تريد إزالة البطاقات التعليمية المحددة (عددها ${x})؟",
 	"automationUpdateBoundIcon": "تحديث أيقونات المستندات والكتل المرتبطة أيضًا",
 	"automationUpdateBoundIconTip": "عند التفعيل تتغير أيقونة المصدر في جميع قواعد البيانات المرتبطة به",
 	"flashcardDeckRenameHint": "سيتغير اسم الحزمة من «${x}» إلى «${y}»",

@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Hapus 1 kartu flash?",
+	"flashcardRemoveManyConfirm": "Hapus ${x} kartu flash?",
 	"automationUpdateBoundIcon": "Perbarui juga ikon dokumen dan blok tertaut",
 	"automationUpdateBoundIconTip": "Jika diaktifkan, perubahan ikon sumber terlihat di semua basis data yang tertaut",
 	"flashcardDeckRenameHint": "Nama dek akan berubah dari “${x}” menjadi “${y}”",

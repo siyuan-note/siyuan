@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "להסיר כרטיסון אחד?",
+	"flashcardRemoveManyConfirm": "להסיר ${x} כרטיסונים?",
 	"automationUpdateBoundIcon": "עדכון גם של סמלי מסמכים ובלוקים מקושרים",
 	"automationUpdateBoundIconTip": "כאשר האפשרות מופעלת השינוי בסמל המקור מופיע בכל מסדי הנתונים המקושרים אליו",
 	"flashcardDeckRenameHint": "שם החפיסה ישתנה מ־„${x}” ל־„${y}”",

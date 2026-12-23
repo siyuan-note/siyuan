@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Remove 1 flashcard?",
+	"flashcardRemoveManyConfirm": "Remove ${x} flashcards?",
 	"automationUpdateBoundIcon": "Also update icons of bound documents and blocks",
 	"automationUpdateBoundIconTip": "When enabled, changes to the source icon appear in every database linked to it",
 	"flashcardDeckRenameHint": "The deck “${x}” will be renamed to “${y}”",

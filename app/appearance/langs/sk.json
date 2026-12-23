@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Odstrániť 1 kartičku?",
+	"flashcardRemoveManyConfirm": "Odstrániť vybrané kartičky (spolu ${x})?",
 	"automationUpdateBoundIcon": "Zmeniť aj ikony prepojených dokumentov a blokov",
 	"automationUpdateBoundIconTip": "Po zapnutí sa zmena ikony zdroja prejaví vo všetkých prepojených databázach",
 	"flashcardDeckRenameHint": "Balíček „${x}“ sa premenuje na „${y}“",

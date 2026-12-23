@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Remover 1 cartão de memorização?",
+	"flashcardRemoveManyConfirm": "Remover ${x} cartões de memorização?",
 	"automationUpdateBoundIcon": "Atualizar também os ícones de documentos e blocos vinculados",
 	"automationUpdateBoundIconTip": "Quando ativado, a alteração do ícone original aparece em todos os bancos de dados vinculados",
 	"flashcardDeckRenameHint": "O baralho “${x}” será renomeado para “${y}”",

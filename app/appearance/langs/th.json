@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "ต้องการลบแฟลชการ์ด 1 ใบหรือไม่",
+	"flashcardRemoveManyConfirm": "ต้องการลบแฟลชการ์ด ${x} ใบหรือไม่",
 	"automationUpdateBoundIcon": "อัปเดตไอคอนของเอกสารและบล็อกที่เชื่อมโยงด้วย",
 	"automationUpdateBoundIconTip": "เมื่อเปิดใช้งาน การเปลี่ยนไอคอนต้นฉบับจะปรากฏในทุกฐานข้อมูลที่เชื่อมโยง",
 	"flashcardDeckRenameHint": "ชื่อสำรับจะเปลี่ยนจาก “${x}” เป็น “${y}”",

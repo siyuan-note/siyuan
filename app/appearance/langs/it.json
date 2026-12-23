@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Rimuovere 1 flashcard?",
+	"flashcardRemoveManyConfirm": "Rimuovere ${x} flashcard?",
 	"automationUpdateBoundIcon": "Aggiorna anche le icone di documenti e blocchi collegati",
 	"automationUpdateBoundIconTip": "Se attivata, la modifica dell’icona originale appare in tutti i database collegati",
 	"flashcardDeckRenameHint": "Il mazzo «${x}» verrà rinominato «${y}»",

@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "1 flitskaart verwijderen?",
+	"flashcardRemoveManyConfirm": "${x} flitskaarten verwijderen?",
 	"automationUpdateBoundIcon": "Ook pictogrammen van gekoppelde documenten en blokken wijzigen",
 	"automationUpdateBoundIconTip": "Indien ingeschakeld wordt de wijziging van het bronpictogram in alle gekoppelde databases weergegeven",
 	"flashcardDeckRenameHint": "De naam van de kaartenset verandert van ‘${x}’ in ‘${y}’",

@@ -1,4 +1,6 @@
 {
+	"flashcardRemoveOneConfirm": "Supprimer 1 flashcard ?",
+	"flashcardRemoveManyConfirm": "Supprimer ${x} flashcards ?",
 	"automationUpdateBoundIcon": "Modifier aussi les icônes des documents et blocs liés",
 	"automationUpdateBoundIconTip": "Si cette option est activée, la modification de l’icône source apparaît dans toutes les bases de données liées",
 	"flashcardDeckRenameHint": "Le paquet « ${x} » sera renommé « ${y} »",

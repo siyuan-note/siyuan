@@ -5,6 +5,7 @@ import {fetchPost} from "../util/fetch";
 import {ContractFormData} from "../util/contractFormData";
 import type {APIPOSTRoutes} from "../types/api";
 import {highlightRender} from "../protyle/render/highlightRender";
+import {isInIOS} from "../protyle/util/compatibility";
 import {Constants} from "../constants";
 import {getFrontend, isBrowser, isMobile} from "../util/functions";
 import {getHostCapabilities} from "../util/hostCapabilities";
@@ -371,7 +372,7 @@ export const bazaar = {
 </div>`;
     },
     _genFundingHTML(funding: string, reserveSpace = true): string {
-        if (!funding) {
+        if (!funding || isInIOS()) {
             return "";
         }
         const space = reserveSpace ? '<span class="fn__space--small"></span>' : "";
@@ -384,6 +385,17 @@ export const bazaar = {
         } catch (e) {
             return `${space}<span data-type="copy-funding" data-funding="${escapeAttr(funding)}" class="block__icon block__icon--show ariaLabel" data-position="north" aria-label="${window.siyuan.languages.sponsor} ${escapeAttr(funding)}"><svg class="ft__pink"><use xlink:href="#iconHeart"></use></svg></span>`;
         }
+    },
+    _genReadmeFundingRow(resourceData: IBazaarItem): string {
+        if (isInIOS()) {
+            return "";
+        }
+        const fundingItems = getBazaarFundingItems(resourceData.funding);
+        if (fundingItems.length === 0 && resourceData.preferredFunding) {
+            fundingItems.push({url: resourceData.preferredFunding});
+        }
+        return bazaar._genReadmeMetaRow(window.siyuan.languages.bazaarFunding,
+            fundingItems.map((item) => bazaar._genReadmeFundingHTML(item)).join("<br>"), true);
     },
     _genReadmeFundingHTML(funding: {url: string, label?: string}): string {
         try {
@@ -1204,15 +1216,11 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
     <svg class="svg ft__on-surface" aria-hidden="true"><use xlink:href="#iconStar"></use></svg>
     <span>${formatCount(resourceData.stars)}</span>
 </span>` : "";
-        const fundingItems = getBazaarFundingItems(resourceData.funding);
-        if (fundingItems.length === 0 && resourceData.preferredFunding) {
-            fundingItems.push({url: resourceData.preferredFunding});
-        }
         const packageSection = `<section class="item__meta-section">
     <div class="item__meta-title">${window.siyuan.languages.bazaarPackageInfo}</div>
     ${bazaar._genReadmeMetaRow(window.siyuan.languages.bazaarPackageName, `<a href="${escapeAttr(resourceData.repoURL)}" target="_blank" title="${escapeAttr(resourceData.repoURL)}">${escapeHtml(displayData.name)}</a>`, true)}
     ${displayData.author ? bazaar._genReadmeMetaRow(window.siyuan.languages.author, `<a href="${escapeAttr(urls.join("/"))}" target="_blank" title="${escapeAttr(urls.join("/"))}">${escapeHtml(displayData.author)}</a>`, true) : ""}
-    ${fundingItems.length ? bazaar._genReadmeMetaRow(window.siyuan.languages.bazaarFunding, fundingItems.map((item) => bazaar._genReadmeFundingHTML(item)).join("<br>"), true) : ""}
+    ${bazaar._genReadmeFundingRow(resourceData)}
 </section>`;
         const backHeaderHTML = `<div class="item__header fn__pointer" data-type="goBack">
         <svg class="b3-list-item__graphic"><use xlink:href="#iconLeft"></use></svg>

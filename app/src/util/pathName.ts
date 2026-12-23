@@ -743,18 +743,6 @@ export const movePathTo = (options: {
             }
         }
     });
-    if (!isMobile() && !options.multiple && options.title !== window.siyuan.languages.specifyPath) {
-        dialog.element.addEventListener("dblclick", (event) => {
-            const target = event.target as Element;
-            if (event.button !== 0 || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
-                target.closest(".b3-list-item__toggle") || !target.closest(".b3-list-item--focus[data-path]")) {
-                return;
-            }
-            event.preventDefault();
-            event.stopPropagation();
-            submit();
-        });
-    }
     dialog.element.addEventListener("click", (event) => {
         let target = event.target as HTMLElement;
         while (target && !target.isEqualNode(dialog.element)) {

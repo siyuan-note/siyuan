@@ -283,9 +283,17 @@ const browserCases = async (languages: Record<string, string>) => {
     bridge.revealFile = revealFile;
     menuAction("markdownRevealFile"); await tick();
     check.equal(document.querySelector<HTMLElement>(".markdown-footer").hidden, true, "successful actions without session updates clear stale error DOM");
-    check.equal(document.querySelector(".markdown-tree__heading"), null);
+    const treeHeading = document.querySelector<HTMLElement>(".markdown-tree__heading");
+    check.equal(treeHeading.textContent, "Notes");
+    check.ok(treeHeading.checkVisibility());
+    check.equal(treeHeading.hasAttribute("data-tooltip"), false);
+    check.equal(treeHeading.querySelector("span").dataset.tooltip, "Notes");
     const initialTreeViewport = document.querySelector(".markdown-tree__viewport");
+    check.equal(initialTreeViewport.hasAttribute("data-tooltip"), false);
+    check.equal(initialTreeViewport.querySelector("[data-node-id]").getAttribute("data-tooltip"), "Projects");
     const treeBounds = initialTreeViewport.getBoundingClientRect();
+    await ipcRenderer.invoke("markdown-pointer-move", treeBounds.left + 20, treeBounds.bottom - 20);
+    check.equal(document.querySelector<HTMLElement>('[role="tooltip"]').hidden, true, "empty tree space has no tooltip");
     const firstTreeRow = initialTreeViewport.querySelector(".markdown-tree__row").getBoundingClientRect();
     check.equal(firstTreeRow.top - treeBounds.top, firstTreeRow.left - treeBounds.left,
         "the first file tree row has matching top and side insets");
@@ -1244,6 +1252,7 @@ const browserCases = async (languages: Record<string, string>) => {
     treeState = {kind: "permission-required", generation: 3, expanded: [], width: 240, visible: true};
     await testTree.refresh(); await tick();
     check.equal(treeViewport.hidden, true);
+    check.equal(document.querySelector<HTMLElement>(".markdown-tree__heading").hidden, true);
     check.ok(document.querySelector("#markdownTree").textContent.includes(languages.markdownFolderPermission));
     const listsBeforeCancel = treeLists;
     chosen = {kind: "cancelled"};
@@ -1269,7 +1278,7 @@ const browserCases = async (languages: Record<string, string>) => {
     finishChoose(treeState);
     await choosing; await tick();
     check.equal((document.querySelector("#markdownTree") as HTMLElement).hidden, false, "choosing a folder shows the tree even when its change notification arrives first");
-    check.equal(document.querySelector(".markdown-tree__viewport").getAttribute("data-tooltip"), "Chosen");
+    check.equal(document.querySelector(".markdown-tree__heading").textContent, "Chosen");
     check.equal(document.querySelectorAll("#markdownTree [data-row]").length, 0, "an empty root has no redundant collapsible row");
     const emptyNotice = document.querySelector<HTMLElement>(".markdown-tree__notice");
     check.equal(emptyNotice.hidden, false);

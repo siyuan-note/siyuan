@@ -57,11 +57,29 @@ func newAgentRun(id string, cancel context.CancelCauseFunc, authorized func() bo
 	return run
 }
 
-func (run *agentRun) publish(kind string, frame agentFrame, terminal bool) {
+func (run *agentRun) publish(kind string, frame agentFrame, terminal bool) error {
 	run.mu.Lock()
 	defer run.mu.Unlock()
 	if run.closed {
-		return
+		return nil
+	}
+	// 即使最早的 turn 帧已被淘汰，重连时仍需补发它，提前为它留出空间。
+	limit := maxAgentReplayBytes - len(run.turn.data)
+	if len(frame.data) > limit {
+		switch {
+		case terminal:
+			// 超长错误正文不影响终止通知，完整结果从会话读取。
+			var fallback bytes.Buffer
+			if err := encodeSSEEvent(&fallback, "error", apicontract.AISSEAgentError{Message: model.Conf.Language(28)}); err != nil {
+				return err
+			}
+			frame = agentFrame{data: fallback.Bytes()}
+		case kind == "confirm" || kind == "question" || kind == "browser_capability_call" || kind == "turn":
+			// 不裁剪确认参数，也不能静默丢弃正在等待客户端响应的调用。
+			return errors.New("agent interaction exceeds replay limit")
+		default:
+			return nil
+		}
 	}
 	switch kind {
 	case "turn":
@@ -78,7 +96,10 @@ func (run *agentRun) publish(kind string, frame agentFrame, terminal bool) {
 		}
 		run.pending = -1
 	}
-	for len(run.frames) > 0 && (run.size+len(frame.data) > maxAgentReplayBytes || len(run.frames) >= maxAgentReplayFrames) {
+	for len(run.frames) > 0 && (run.size+len(frame.data) > limit || len(run.frames) >= maxAgentReplayFrames-1) {
+		if run.first == run.pending && !terminal {
+			return nil
+		}
 		run.size -= len(run.frames[0].data)
 		run.frames[0] = agentFrame{}
 		run.frames = run.frames[1:]
@@ -91,6 +112,7 @@ func (run *agentRun) publish(kind string, frame agentFrame, terminal bool) {
 		close(run.changed)
 		run.changed = nil
 	}
+	return nil
 }
 
 func (run *agentRun) read(index int) (agentFrame, int, <-chan struct{}, bool) {
@@ -313,8 +335,7 @@ func (run *agentRun) emit(event agent.AgentEvent, terminal bool) error {
 	if err := encodeAgentEvent(&frame, event); err != nil {
 		return err
 	}
-	run.publish(event.Type, agentFrame{data: frame.Bytes(), ownerOnly: event.Type == "browser_capability_call"}, terminal)
-	return nil
+	return run.publish(event.Type, agentFrame{data: frame.Bytes(), ownerOnly: event.Type == "browser_capability_call"}, terminal)
 }
 
 func (run *agentRun) notifyBuiltin(data apicontract.AISSEBuiltinRequest) error {
@@ -322,8 +343,7 @@ func (run *agentRun) notifyBuiltin(data apicontract.AISSEBuiltinRequest) error {
 	if err := encodeSSEEvent(&frame, "builtin_request", data); err != nil {
 		return err
 	}
-	run.publish("builtin_request", agentFrame{data: frame.Bytes(), ownerOnly: true}, false)
-	return nil
+	return run.publish("builtin_request", agentFrame{data: frame.Bytes(), ownerOnly: true}, false)
 }
 
 var agentExiting bool // 由 sessionsMu 保护

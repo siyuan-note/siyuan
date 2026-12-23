@@ -1,4 +1,5 @@
 {
+	"agentRunUnconfirmed": "Nie udało się potwierdzić wysłania zadania. Sprawdź rozmowę przed ponowną próbą",
 	"agentSendTask": "Wyślij. Po rozłączeniu zadanie może nadal zmieniać notatki lub generować koszty",
 	"agentRunIncomplete": "Zadanie nie zostało ukończone. Przed ponowną próbą sprawdź, które czynności zostały wykonane",
 	"agentStopFailed": "Nie udało się potwierdzić zatrzymania zadania. Połącz się ponownie, aby sprawdzić jego stan",

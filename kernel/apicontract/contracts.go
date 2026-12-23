@@ -2064,6 +2064,7 @@ var AIEditorChat = define[AIEditorChatRequest, Null]("aiEditorChat", "/api/ai/ed
 // 未知原生版本保留原会话并报错；缺失终止事件、失败或不完整的响应不会执行工具调用。
 // 侧栏默认传入新的 operationID、sessionID、userEntryID 和 contentRevision，由内核托管至完成或停止。
 // 断开或消费停滞仅结束订阅，可用 watchRun 重新接收。旧调用省略 operationID 时断开仍取消生成。
+// 托管任务普通发送只能指定末尾的用户消息，只有显式 regenerate 才允许截断历史。
 // 同一会话并行启动返回 409。提交结果未知时先查询 getSession，不要重新发送消息。
 // 同轮重试保留原 thinking 轮次；上下文压缩的 thinking 事件携带该轮 roundID。
 // references 中带 messageID 的条目使用 ⟦id⟧ 定位整条消息引用；title 保存快照，压缩后的历史仍可引用原文。
@@ -2073,12 +2074,17 @@ var AIAgentChat = define[AIAgentChatRequest, Null]("agentChat", "/api/ai/agent/c
 // 不会再次执行模型请求或前端工具。任务已结束或标识不匹配返回 409，此时应重新读取会话。
 var AIAgentWatchRun = define[AIAgentRunRequest, Null]("agentWatchRun", "/api/ai/agent/watchRun", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, aiAgentSSEOptions(false), "POST")
 
+// 托管任务发起端在执行浏览器能力前，使用原 X-SiYuan-App-ID 和本次调用标识领取执行权。
+// 已领取、操作不匹配、停止或过期返回 409。无法确认领取成功时禁止执行或自动重试，旧的非托管调用无需领取。
+var AIAgentClaimBrowserCapability = define[AIClaimBrowserCapabilityRequest, Null]("agentClaimBrowserCapability", "/api/ai/agent/claimBrowserCapability", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalErrorStatuses: []int{409}}, "POST")
+
 // 停止指定会话中的确切操作，不撤销已执行的工具。另一操作占用时返回 409。空闲时在两分钟内阻止同一标识的迟到请求。
 var AIAgentStopRun = define[AIAgentRunRequest, Null]("agentStopRun", "/api/ai/agent/stopRun", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalErrorStatuses: []int{409}}, "POST")
 
 var AIMCPOAuthCallback = define[EmptyRequest, BinaryContent]("mcpOAuthCallback", "/api/ai/mcp/oauth/callback/:flowID", PublicAccess, NoBody, HTTPContentOptions(HTTPContentVariant{Status: 200, ContentType: "text/html"}, HTTPContentVariant{Status: 400, ContentType: "text/html"}, HTTPContentVariant{Status: 403, ContentType: "text/plain"}), "GET")
 
 // agentOperationID 仅在有可订阅的内核任务时返回，不属于可写入的会话内容。
+// lastAgentOperationID 只读，用于核对最后一次已提交的托管操作，旧会话或最后提交为非托管轮次时省略。
 // lastAgentFailure 由内核记录最近一轮未正常结束的用户消息及原因（interrupted、timeout、snapshot、error），下次提交时清除。
 // 会话保留扩展字段。图片附件只持久化来源元数据，不包含图片字节。
 // PDF 预览附件的 path 指向来源 PDF，pdfImage 记录 revision、page 和 object；恢复时认证读取来源并校验版本。

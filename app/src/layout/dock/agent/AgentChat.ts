@@ -251,6 +251,11 @@ export class AgentChat extends Model {
     private startingSessionID = "";
     private runRefreshTimer = 0;
     private runRefreshDelay = 500;
+    private disconnectedRuns = new Map<string, {
+        operationID?: string;
+        turnID?: string;
+        edit?: {entryID: string; data: AgentComposerData};
+    }>();
     private sessionViewChanging = false;
     private destroyed = false;
     private notifiedSessions = new Set<string>();
@@ -1537,7 +1542,7 @@ export class AgentChat extends Model {
     }
 
     private async saveSession(commitTurnID?: string): Promise<AgentSession | null> {
-        if (this.entries.length === 0) {
+        if (this.entries.length === 0 || this.disconnectedRuns.has(this.sessionId)) {
             return null;
         }
         const sessionID = this.sessionId;
@@ -1617,6 +1622,12 @@ export class AgentChat extends Model {
                     this.notifiedSessions.delete(run.sessionID);
                     if (run.disconnected) {
                         this.queuedMessages.pause(run.sessionID);
+                        this.pendingRecoverySessionIDs.add(run.sessionID);
+                        this.disconnectedRuns.set(run.sessionID, {
+                            operationID: run.watching ? undefined : run.operationID,
+                            turnID: run.turnID || (this.sessionId === run.sessionID ? this.currentTurnID : undefined),
+                            edit: this.sessionId === run.sessionID ? this.pendingEditDraft || undefined : undefined,
+                        });
                         if (this.sessionId === run.sessionID && !this.destroyed) {
                             this.mirrorLocked = true;
                             this.currentTurnID = "";
@@ -1986,16 +1997,18 @@ export class AgentChat extends Model {
     private async handleSessionRunError(run: ManagedAgentSessionRun, err: Error, userEntryId?: string,
                                         restoreSession = false) {
         this.queuedMessages.pause(run.sessionID);
+        if (err instanceof AgentHttpError && err.status === 409) {
+            // 先释放被拒绝的本地运行，再根据内核状态接管另一端已启动的任务。
+            run.disconnected = true;
+            if (!run.detached && this.sessionId === run.sessionID) {
+                showMessage(window.siyuan.languages.agentChatBusy, 3000);
+            }
+            return;
+        }
         if (run.detached || this.sessionId !== run.sessionID) {
             return;
         }
-        await this.runController.processView(run, async () => {
-            if (err instanceof AgentHttpError && err.status === 409) {
-                await this.handleConflictReject();
-                return;
-            }
-            await this.handleConfigError(err, userEntryId, restoreSession);
-        });
+        await this.runController.processView(run, () => this.handleConfigError(err, userEntryId, restoreSession));
     }
 
     private updateHostRunStatus() {
@@ -2117,11 +2130,38 @@ export class AgentChat extends Model {
             } catch (e) {
                 console.error("refresh agent run failed:", e);
             }
-            if (this.sessionId === sessionID && !this.destroyed && this.mirrorLocked && !this.sessionRuns.get(sessionID)) {
+            if (this.sessionId === sessionID && !this.destroyed && !this.sessionRuns.get(sessionID) &&
+                (this.mirrorLocked || this.disconnectedRuns.has(sessionID))) {
                 this.runRefreshDelay = Math.min(this.runRefreshDelay * 2, 10000);
                 this.scheduleRunRefresh(sessionID);
             }
         }, this.runRefreshDelay);
+    }
+
+    private reconcileDisconnectedRun(session: AgentSession) {
+        const pending = this.disconnectedRuns.get(session.id);
+        if (!pending || this.sessionId !== session.id || this.sessionRuns.get(session.id)) {
+            return;
+        }
+        if (session.agentRunning && !session.agentOperationID) {
+            // 内核已占用会话，但尚未建立可订阅的轮次。
+            this.scheduleRunRefresh(session.id);
+            return;
+        }
+        this.disconnectedRuns.delete(session.id);
+        this.pendingRecoverySessionIDs.delete(session.id);
+        const confirmed = (pending.operationID && (pending.operationID === session.agentOperationID ||
+            pending.operationID === session.lastAgentOperationID)) || (pending.turnID &&
+            (pending.turnID === session.lastCommittedTurnID || pending.turnID === session.recoveryTurnID));
+        if (pending.operationID && !confirmed) {
+            this.appendError(window.siyuan.languages.agentRunUnconfirmed);
+        }
+        if (pending.edit && !confirmed) {
+            this.pendingEditDraft = pending.edit;
+            if (!session.agentRunning) this.restorePendingEditDraft();
+        } else {
+            this.pendingEditDraft = null;
+        }
     }
 
     private async watchRun(session: AgentSession) {
@@ -2161,7 +2201,7 @@ export class AgentChat extends Model {
         if (this.sessionRuns.get(targetSessionId)?.operationID && this.isStreaming) {
             return;
         }
-        if (session.agentOperationID) {
+        if (session.agentOperationID || this.disconnectedRuns.has(targetSessionId)) {
             forceRender = true;
         } else if (this.pendingRecoverySessionIDs.has(targetSessionId) && session.agentRunning) {
             this.updateSessionRunLock(session);
@@ -2205,6 +2245,7 @@ export class AgentChat extends Model {
         } else {
             this.restoreScrollTop(savedScroll);
         }
+        this.reconcileDisconnectedRun(session);
         if (session.agentOperationID) {
             void this.watchRun(session);
         }
@@ -2217,6 +2258,10 @@ export class AgentChat extends Model {
     }
 
     private async recoverInterruptedTurn(sessionID: string, turnID = "") {
+        // 断线任务由 scheduleRunRefresh 重新订阅，不能同时走旧客户端的检查点提交路径。
+        if (this.disconnectedRuns.has(sessionID)) {
+            return;
+        }
         this.pendingRecoverySessionIDs.add(sessionID);
         if (this.recoveryInFlightSessionIDs.has(sessionID)) {
             return;
@@ -2374,6 +2419,7 @@ export class AgentChat extends Model {
         this.pendingSessionTitle = null;
         this.applyPermissionMode(getNewSessionPermissionMode());
         this.pendingRecoverySessionIDs.delete(deletedSessionID);
+        this.disconnectedRuns.delete(deletedSessionID);
         this.sessionErrors.delete(deletedSessionID);
         this.recoveryCommitTurnIDs.delete(deletedSessionID);
         this.pendingSessionTitles.delete(deletedSessionID);
@@ -2420,7 +2466,7 @@ export class AgentChat extends Model {
         this.pendingEditDraft = null;
         const previousSessionID = this.sessionId;
         const previousRun = this.sessionRuns.get(previousSessionID);
-        const hadActiveTurn = !!previousRun || this.isStreaming || !!this.currentTurnID;
+        const hadActiveTurn = !!previousRun || this.isStreaming || this.mirrorLocked || !!this.currentTurnID;
         if (hadActiveTurn) {
             this.pendingRecoverySessionIDs.add(previousSessionID);
         }
@@ -2430,7 +2476,6 @@ export class AgentChat extends Model {
         }
         this.abortController = null;
         this.setStreaming(false);
-        this.mirrorLocked = false;
         this.removeMirrorPlaceholder();
         if (previousRun) {
             this.runController.prepareForDetach(previousRun);
@@ -2540,6 +2585,7 @@ export class AgentChat extends Model {
                     } else {
                         this.scrollToBottom(true);
                     }
+                    this.reconcileDisconnectedRun(session);
                     const activeRun = this.sessionRuns.get(session.id);
                     if (activeRun) {
                         this.runController.attach(activeRun);
@@ -2902,7 +2948,7 @@ export class AgentChat extends Model {
         this.pendingEditDraft = null;
         const previousSessionID = this.sessionId;
         const previousRun = this.sessionRuns.get(previousSessionID);
-        const hadActiveTurn = !!previousRun || this.isStreaming || !!this.currentTurnID;
+        const hadActiveTurn = !!previousRun || this.isStreaming || this.mirrorLocked || !!this.currentTurnID;
         if (hadActiveTurn) {
             this.pendingRecoverySessionIDs.add(previousSessionID);
         }
@@ -3008,6 +3054,7 @@ export class AgentChat extends Model {
             await SessionStore.remove(id);
         }
         this.pendingRecoverySessionIDs.delete(id);
+        this.disconnectedRuns.delete(id);
         this.sessionErrors.delete(id);
         this.editorInsertions?.delete(id);
         this.recoveryCommitTurnIDs.delete(id);
@@ -3256,17 +3303,6 @@ export class AgentChat extends Model {
         } finally {
             await this.runController.finish(run);
         }
-    }
-
-    // 实例级互斥被拒（409）说明另一实例已在本轮保存之后抢先启动。此时磁盘可能已有对方的新消息，
-    // 不能再用本地快照回滚；直接重载权威会话，避免覆盖另一实例的数据。
-    private async handleConflictReject() {
-        this.requestStartTime = 0;
-        this.setStreaming(false);
-        await this.reloadFromDisk(true);
-        this.restorePendingEditDraft();
-        const L = window.siyuan.languages;
-        showMessage(L.agentChatBusy || "This session is busy in another instance", 3000);
     }
 
     private destroyEditingComposer() {

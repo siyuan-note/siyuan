@@ -178,18 +178,39 @@ type browserCapabilityResult struct {
 }
 
 var browserCapabilityChannelsMu sync.Mutex
-var browserCapabilityChannels = make(map[string]chan browserCapabilityResult)
+
+type pendingBrowserCapability struct {
+	result chan browserCapabilityResult
+	owner  *BackgroundRun
+}
+
+var browserCapabilityChannels = make(map[string]pendingBrowserCapability)
+
+// ClaimBrowserCapability 只有发起端可以领取一次尚在等待的调用。停止、离线或超时后不再分派。
+func ClaimBrowserCapability(sessionID, operationID, callID, app string) bool {
+	browserCapabilityChannelsMu.Lock()
+	defer browserCapabilityChannelsMu.Unlock()
+	pending := browserCapabilityChannels[callID]
+	owner := pending.owner
+	if owner == nil || owner.SessionID != sessionID || owner.OperationID != operationID || owner.App != app ||
+		!owner.BrowserConnected() || !owner.Authorized() {
+		return false
+	}
+	pending.owner = nil
+	browserCapabilityChannels[callID] = pending
+	return true
+}
 
 // BrowserCapabilityResult 由 API 在浏览器回传前端能力结果时调用，用于解除 Agent 的等待。
 func BrowserCapabilityResult(callID string, result string, structuredContent any, structuredContentSet, isError bool) bool {
 	browserCapabilityChannelsMu.Lock()
 	defer browserCapabilityChannelsMu.Unlock()
-	ch, ok := browserCapabilityChannels[callID]
+	pending, ok := browserCapabilityChannels[callID]
 	if !ok {
 		return false
 	}
 	select {
-	case ch <- browserCapabilityResult{
+	case pending.result <- browserCapabilityResult{
 		result:               result,
 		structuredContent:    structuredContent,
 		structuredContentSet: structuredContentSet,
@@ -1499,7 +1520,11 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							})
 							return
 						}
-						snapshotIDs = append(snapshotIDs, id)
+						if turn.OperationID != "" {
+							turn.Interactions = append(turn.Interactions, SessionEntry{ID: ast.NewNodeID(), Type: "snapshot", SnapshotID: id, RoundID: roundID})
+						} else {
+							snapshotIDs = append(snapshotIDs, id)
+						}
 						snapshotCreated = true
 						sendEvent(ctx, ch, AgentEvent{Type: "snapshot", RoundID: roundID, SnapshotID: id})
 					}
@@ -1511,12 +1536,10 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 						if !saveTurn("running") {
 							return
 						}
-						select {
-						case <-ctx.Done():
+						if !runAuthorized(ctx) {
 							skipRemainingTools(i, "Operation cancelled")
 							saveTurn("interrupted")
 							return
-						default:
 						}
 					}
 					var resultStr string
@@ -2132,7 +2155,7 @@ func handleBrowserCapability(ctx context.Context, tc openai.ToolCall, registrati
 	callID := ast.NewNodeID()
 	ch2 := make(chan browserCapabilityResult, 1)
 	browserCapabilityChannelsMu.Lock()
-	browserCapabilityChannels[callID] = ch2
+	browserCapabilityChannels[callID] = pendingBrowserCapability{result: ch2, owner: backgroundRun(ctx)}
 	browserCapabilityChannelsMu.Unlock()
 
 	sendEvent(ctx, ch, AgentEvent{
@@ -2197,7 +2220,7 @@ func handleBrowserCapability(ctx context.Context, tc openai.ToolCall, registrati
 func finishBrowserCapabilityWait(callID string, ch chan browserCapabilityResult) (browserCapabilityResult, bool) {
 	browserCapabilityChannelsMu.Lock()
 	registered, exists := browserCapabilityChannels[callID]
-	pending := exists && registered == ch
+	pending := exists && registered.result == ch
 	if pending {
 		delete(browserCapabilityChannels, callID)
 	}

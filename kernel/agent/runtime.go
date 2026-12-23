@@ -27,14 +27,16 @@ const (
 )
 
 type agentRuntime struct {
-	SchemaVersion  int                  `json:"schemaVersion"`
-	Revision       int64                `json:"revision"`
-	SessionID      string               `json:"sessionID"`
-	PermissionMode string               `json:"permissionMode,omitempty"`
-	AlwaysAllow    bool                 `json:"alwaysAllow,omitempty"`
-	ActiveTurn     *agentRuntimeTurn    `json:"activeTurn,omitempty"`
-	Compaction     *runtimeCompaction   `json:"compaction,omitempty"`
-	PluginWorkflow *pluginWorkflowState `json:"pluginWorkflow,omitempty"`
+	SchemaVersion  int               `json:"schemaVersion"`
+	Revision       int64             `json:"revision"`
+	SessionID      string            `json:"sessionID"`
+	PermissionMode string            `json:"permissionMode,omitempty"`
+	AlwaysAllow    bool              `json:"alwaysAllow,omitempty"`
+	ActiveTurn     *agentRuntimeTurn `json:"activeTurn,omitempty"`
+	// 同步等操作改变基线后保留冲突检查点，不让它参与后续轮次的自动恢复。
+	ConflictingTurns []*agentRuntimeTurn  `json:"conflictingTurns,omitempty"`
+	Compaction       *runtimeCompaction   `json:"compaction,omitempty"`
+	PluginWorkflow   *pluginWorkflowState `json:"pluginWorkflow,omitempty"`
 }
 
 type sessionPermissionController struct {
@@ -281,8 +283,8 @@ func beginRuntimeTurn(sessionID string, turn *agentRuntimeTurn) error {
 	if turn.BaseRevision >= 0 && numberToInt64(session["revision"]) != turn.BaseRevision {
 		return ErrSessionConflict
 	}
-	if findRuntimeUserAnchor(session, turn.UserEntryID) < 0 {
-		return fmt.Errorf("agent runtime user entry not found")
+	if _, err := runtimeUserAnchor(session, turn); err != nil {
+		return err
 	}
 	// 编辑重发的消息时间固定为本轮开始时间，不随后续检查点和恢复操作改变。
 	if turn.Mode == "regenerate" && turn.UserBlockHTML != nil && turn.UserTimestamp == 0 {
@@ -372,11 +374,36 @@ func FinalizeOrphanedTurn(sessionID string) error {
 	lock.Lock()
 	defer lock.Unlock()
 	runtime, err := loadRuntimeLocked(sessionID)
-	if err != nil || runtime.ActiveTurn == nil || runtime.ActiveTurn.State != "running" {
+	if err != nil || runtime.ActiveTurn == nil {
 		return err
 	}
-	runtime.ActiveTurn.State = "interrupted"
-	runtime.ActiveTurn.UpdatedAt = time.Now().UnixMilli()
+	turn := runtime.ActiveTurn
+	changed := turn.State == "running"
+	if changed {
+		turn.State = "interrupted"
+		turn.UpdatedAt = time.Now().UnixMilli()
+	}
+	if turn.OperationID != "" {
+		data, err := os.ReadFile(filepath.Join(sessionsDir(), sessionID, "session.json"))
+		if err != nil {
+			return err
+		}
+		var session map[string]any
+		if err = gulu.JSON.UnmarshalJSON(data, &session); err != nil {
+			return err
+		}
+		if session["id"] != sessionID {
+			return ErrSessionConflict
+		}
+		if session["lastCommittedTurnID"] != turn.TurnID && !backgroundBaseMatches(session, turn) {
+			runtime.ConflictingTurns = append(runtime.ConflictingTurns, turn)
+			runtime.ActiveTurn = nil
+			changed = true
+		}
+	}
+	if !changed {
+		return nil
+	}
 	return writeRuntimeLocked(sessionID, runtime)
 }
 
@@ -450,6 +477,21 @@ func findRuntimeUserAnchor(session map[string]any, userEntryID string) int {
 	return -1
 }
 
+// 启动和合并检查点时都检查追加位置，避免旧检查点或同修订号的不同内容截断已回答的对话。
+func runtimeUserAnchor(session map[string]any, turn *agentRuntimeTurn) (int, error) {
+	anchor := findRuntimeUserAnchor(session, turn.UserEntryID)
+	if turn.OperationID != "" && turn.Mode != "regenerate" {
+		entries, _ := session["entries"].([]any)
+		if anchor < 0 || anchor != len(entries)-1 {
+			return -1, ErrSessionConflict
+		}
+	}
+	if anchor < 0 {
+		return -1, fmt.Errorf("agent runtime user entry not found")
+	}
+	return anchor, nil
+}
+
 // applyRuntimeUserEdit 供会话提交和重连时的回放基线共用。回放时不提前合并正在流式输出的回答。
 func applyRuntimeUserEdit(entries []any, anchor int, turn *agentRuntimeTurn) {
 	if turn.Mode == "regenerate" && turn.UserContent != "" {
@@ -485,9 +527,9 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 		return nil
 	}
 	entries, _ := session["entries"].([]any)
-	anchor := findRuntimeUserAnchor(session, turn.UserEntryID)
-	if anchor < 0 {
-		return fmt.Errorf("agent runtime user entry not found")
+	anchor, err := runtimeUserAnchor(session, turn)
+	if err != nil {
+		return err
 	}
 	applyRuntimeUserEdit(entries, anchor, turn)
 
@@ -574,8 +616,25 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 	// 托管任务由内核保存交互记录，重新生成时不能把旧回答中的卡片带入新一轮。
 	merged := append([]any(nil), entries[:anchor+1]...)
 	if turn.OperationID != "" {
+		// 交互和快照在工具执行时依次记录，按模型轮次插回，避免后续轮次的确认卡片跑到第一轮之前。
+		byRound := make(map[string][]SessionEntry)
 		for _, interaction := range turn.Interactions {
-			merged = append(merged, interaction)
+			byRound[interaction.RoundID] = append(byRound[interaction.RoundID], interaction)
+		}
+		for _, raw := range authoritative {
+			entry, _ := raw.(map[string]any)
+			round, _ := entry["roundID"].(string)
+			for _, interaction := range byRound[round] {
+				merged = append(merged, interaction)
+			}
+			delete(byRound, round)
+			merged = append(merged, raw)
+		}
+		// 异常中止时可能没有对应的 assistant。
+		for _, interaction := range turn.Interactions {
+			if _, ok := byRound[interaction.RoundID]; ok {
+				merged = append(merged, interaction)
+			}
 		}
 	} else {
 		// 旧客户端提交的 UI 占位与模型协议消息并非一一对应，保留 UI 条目后按运行时顺序追加回答。
@@ -586,8 +645,8 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 				merged = append(merged, raw)
 			}
 		}
+		merged = append(merged, authoritative...)
 	}
-	merged = append(merged, authoritative...)
 
 	existingSnapshots := map[string]bool{}
 	for _, raw := range merged {
@@ -620,6 +679,14 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 	return nil
 }
 
+func backgroundBaseMatches(session map[string]any, turn *agentRuntimeTurn) bool {
+	if numberToInt64(session["revision"]) != turn.BaseRevision {
+		return false
+	}
+	_, err := runtimeUserAnchor(session, turn)
+	return err == nil
+}
+
 // mergeRuntimeIntoSessionLocked 仅在 API 返回值中叠加未提交 turn，不直接改写 session.json。
 func mergeRuntimeIntoSessionLocked(sessionID string, session map[string]any) error {
 	runtime, err := loadRuntimeLocked(sessionID)
@@ -634,6 +701,9 @@ func mergeRuntimeIntoSessionLocked(sessionID string, session map[string]any) err
 		return nil
 	}
 
+	if turn.OperationID != "" && !backgroundBaseMatches(session, turn) {
+		return nil
+	}
 	if err := applyRuntimeTurnToSessionLocked(session, turn); err != nil {
 		return err
 	}

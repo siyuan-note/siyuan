@@ -59,6 +59,7 @@ const createChat = () => {
         sessionErrors: new Map(),
         mirrorLocked: false,
         pendingRecoverySessionIDs: new Set(),
+        disconnectedRuns: new Map(),
         recoveryInFlightSessionIDs: new Set(),
         recoveryCommitTurnIDs: new Map(),
         messagesContainer: {

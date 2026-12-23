@@ -1,4 +1,5 @@
 {
+	"agentRunUnconfirmed": "Impossible de confirmer l’envoi de la tâche. Vérifiez la conversation avant de réessayer",
 	"agentSendTask": "Envoyer. La tâche peut encore modifier des notes ou entraîner des frais après la déconnexion",
 	"agentRunIncomplete": "La tâche n’a pas abouti. Vérifiez les actions effectuées avant de réessayer",
 	"agentStopFailed": "Impossible de confirmer l’arrêt de la tâche. Reconnectez-vous pour vérifier son état",

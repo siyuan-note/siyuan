@@ -315,7 +315,7 @@ func getSessionState(id string, includeRuntime bool, operationID string) (map[st
 		if loadErr != nil {
 			return nil, loadErr
 		}
-		if turn := runtime.ActiveTurn; turn != nil && turn.OperationID == operationID && turn.Mode == "regenerate" {
+		if turn := runtime.ActiveTurn; turn != nil && turn.OperationID == operationID && turn.BaseRevision == numberToInt64(session["revision"]) && turn.Mode == "regenerate" {
 			if anchor := findRuntimeUserAnchor(session, turn.UserEntryID); anchor >= 0 {
 				entries, _ := session["entries"].([]any)
 				applyRuntimeUserEdit(entries, anchor, turn)
@@ -359,6 +359,7 @@ func saveSessionStateLocked(meta sessionMeta, data []byte) (int64, map[string]an
 	delete(newData, "agentOperationID")
 	delete(newData, "lastAgentFailure")
 	delete(newData, "lastCommittedTurnID")
+	delete(newData, "lastAgentOperationID")
 	delete(newData, "pluginWorkflow")
 	// 置顶属于独立的列表元数据，旧客户端快照不能覆盖 setPinned 写入的状态。
 	delete(newData, "pinnedAt")
@@ -369,9 +370,9 @@ func saveSessionStateLocked(meta sessionMeta, data []byte) (int64, map[string]an
 
 	currentRevision := int64(0)
 	currentCommittedTurnID := ""
+	var existingData map[string]any
 	existing, err := os.ReadFile(path)
 	if err == nil && len(existing) > 0 {
-		var existingData map[string]any
 		if err := gulu.JSON.UnmarshalJSON(existing, &existingData); err != nil {
 			return 0, nil, fmt.Errorf("decode existing session data failed: %w", err)
 		} else {
@@ -416,6 +417,15 @@ func saveSessionStateLocked(meta sessionMeta, data []byte) (int64, map[string]an
 			}
 			if !isRuntimeTurnTerminal(runtime.ActiveTurn) {
 				return currentRevision, nil, ErrRuntimeNotFinalized
+			}
+			delete(newData, "lastAgentOperationID")
+			if turn := runtime.ActiveTurn; turn.OperationID != "" {
+				if turn.BaseRevision != currentRevision || existingData == nil {
+					return currentRevision, nil, ErrSessionConflict
+				}
+				// 恢复提交也必须从磁盘基线合并，不能信任前端已经截断或重复投影的 entries。
+				newData["entries"] = existingData["entries"]
+				newData["lastAgentOperationID"] = turn.OperationID
 			}
 			if meta.backgroundFailure != "" {
 				// 只记录原因和对应的用户消息，不把供应商错误原文或本机路径写进会话。

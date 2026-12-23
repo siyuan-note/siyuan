@@ -156,6 +156,9 @@ export class AgentRunController<TState> {
     }
 
     async handleEvent(run: ManagedAgentRun<TState>, event: ISSEResult) {
+        if (event.type === "browser_capability_call" && (run.stopping || run.watching || run.controller.signal.aborted)) {
+            return;
+        }
         if (event.type === "turn") {
             run.turnID = event.turnID;
         }

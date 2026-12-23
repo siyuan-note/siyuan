@@ -1,4 +1,5 @@
 {
+	"agentRunUnconfirmed": "No se pudo confirmar el envío de la tarea. Revisa la conversación antes de volver a intentarlo",
 	"agentSendTask": "Enviar. La tarea puede seguir modificando notas o generando cargos tras la desconexión",
 	"agentRunIncomplete": "La tarea no se completó. Comprueba qué acciones se realizaron antes de volver a intentarlo",
 	"agentStopFailed": "No se pudo confirmar que la tarea se haya detenido. Vuelve a conectarte para comprobar su estado",

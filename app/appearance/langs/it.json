@@ -1,4 +1,5 @@
 {
+	"agentRunUnconfirmed": "Impossibile confermare l’invio dell’attività. Controlla la conversazione prima di riprovare",
 	"agentSendTask": "Invia. L’attività può ancora modificare le note o comportare costi dopo la disconnessione",
 	"agentRunIncomplete": "L’attività non è stata completata. Verifica le azioni già eseguite prima di riprovare",
 	"agentStopFailed": "Impossibile confermare l’arresto dell’attività. Riconnettiti per verificarne lo stato",

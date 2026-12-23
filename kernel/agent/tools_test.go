@@ -563,7 +563,7 @@ func TestQuestionAndBrowserCapabilityResultsAreAcceptedOnce(t *testing.T) {
 	const callID = "test-browser-capability-call"
 	capabilityCh := make(chan browserCapabilityResult, 1)
 	browserCapabilityChannelsMu.Lock()
-	browserCapabilityChannels[callID] = capabilityCh
+	browserCapabilityChannels[callID] = pendingBrowserCapability{result: capabilityCh}
 	browserCapabilityChannelsMu.Unlock()
 	if !BrowserCapabilityResult(callID, "result", nil, false, false) ||
 		BrowserCapabilityResult(callID, "duplicate", nil, false, false) {
@@ -611,7 +611,7 @@ func TestWaitCompletionKeepsConcurrentlyAcceptedResults(t *testing.T) {
 	const callID = "test-browser-capability-timeout-race"
 	capabilityCh := make(chan browserCapabilityResult, 1)
 	browserCapabilityChannelsMu.Lock()
-	browserCapabilityChannels[callID] = capabilityCh
+	browserCapabilityChannels[callID] = pendingBrowserCapability{result: capabilityCh}
 	browserCapabilityChannelsMu.Unlock()
 	if !BrowserCapabilityResult(callID, "accepted", nil, false, false) {
 		t.Fatal("browser capability result was rejected")
@@ -768,5 +768,35 @@ func TestExecuteToolDoesNotStartAfterCancellation(t *testing.T) {
 	}, "", toolCapabilityForTest(t, toolName))
 	if invoked || result.Text == "" || !result.IsError || result.ExecutionUnknown {
 		t.Fatalf("pre-cancelled tool was handled incorrectly: invoked=%v, result=%#v", invoked, result)
+	}
+}
+
+func TestBrowserCapabilityClaim(t *testing.T) {
+	connected, active := true, true
+	ch := make(chan browserCapabilityResult, 1)
+	const id = "pending-call"
+	owner := &BackgroundRun{SessionID: "s", OperationID: "op", App: "app", BrowserConnected: func() bool { return connected }, Authorized: func() bool { return active }}
+	browserCapabilityChannelsMu.Lock()
+	browserCapabilityChannels[id] = pendingBrowserCapability{result: ch, owner: owner}
+	browserCapabilityChannelsMu.Unlock()
+	defer finishBrowserCapabilityWait(id, ch)
+	claim := func() bool { return ClaimBrowserCapability("s", "op", id, "app") }
+	if ClaimBrowserCapability("s", "op", id, "other") || ClaimBrowserCapability("s", "stale", id, "app") || ClaimBrowserCapability("other", "op", id, "app") {
+		t.Fatal("mismatched owner")
+	}
+	connected = false
+	if claim() {
+		t.Fatal("disconnected owner")
+	}
+	connected, active = true, false
+	if claim() {
+		t.Fatal("stopped task")
+	}
+	active = true
+	if !claim() || claim() {
+		t.Fatal("claim must succeed exactly once")
+	}
+	if !BrowserCapabilityResult(id, "ok", nil, false, false) || claim() {
+		t.Fatal("closed browser call")
 	}
 }

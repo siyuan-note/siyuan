@@ -26,7 +26,7 @@ import (
 
 // 通过两条独立的 HTTP 连接验证，不能用读完全部数据后才返回的 Recorder 模拟断线重连。
 func TestAPIContractAgentBackgroundRun(t *testing.T) {
-	for n, mode := range []string{"offline", "watch", "stop", "shutdown", "early", "question", "confirm", "timeout", "regenerate"} {
+	for n, mode := range []string{"offline", "watch", "stop", "shutdown", "early", "question", "confirm", "timeout", "regenerate", "old-user", "browser", "browser-stop"} {
 		t.Run(mode, func(t *testing.T) {
 			aiContractConfiguration(t)
 			model.Conf.Variables.Store(conf.NewVariables())
@@ -41,7 +41,14 @@ func TestAPIContractAgentBackgroundRun(t *testing.T) {
 			}()
 			op := `{"sessionID":"` + id + `","operationID":"original"}`
 			launch := `{"sessionID":"` + id + `","operationID":"original","userEntryID":"user","contentRevision":1,"model":"model","message":"hello","language":"English"}`
+			browser := mode == "browser" || mode == "browser-stop"
+			if browser {
+				launch = strings.TrimSuffix(launch, "}") + `,"frontendCapabilities":[{"id":"native/frontend/read_test","description":"Read test value","source":"native","inputSchema":{"type":"object"},"effects":{},"generation":1}]}`
+			}
 			previous := ""
+			if mode == "old-user" {
+				previous = `,{"type":"assistant","content":"answered"},{"type":"user","id":"later","content":"keep"},{"type":"assistant","content":"later answer"}`
+			}
 			if mode == "regenerate" {
 				previous = `,{"type":"assistant","content":"old answer"}`
 				launch = strings.Replace(launch, `"message":"hello"`, `"regenerate":true,"message":"new request"`, 1)
@@ -58,8 +65,27 @@ func TestAPIContractAgentBackgroundRun(t *testing.T) {
 			provider := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 				round := calls.Add(1)
 				w.Header().Set("Content-Type", "text/event-stream")
-				if interactive && round == 1 {
+				if (interactive || browser) && round == 1 {
 					name, args := "question", `{"questions":[{"header":"Choice","question":"Which?","options":[]}]}`
+					if browser {
+						var request struct {
+							Tools []struct{ Function struct{ Name string } }
+						}
+						if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+							t.Error(err)
+							return
+						}
+						name, args = "", "{}"
+						for _, tool := range request.Tools {
+							if strings.HasPrefix(tool.Function.Name, "frontend__native_frontend_read_test") {
+								name = tool.Function.Name
+							}
+						}
+						if name == "" {
+							t.Error("missing browser tool")
+							return
+						}
+					}
 					if mode == "confirm" {
 						name, args = "asset", `{"action":"clean","path":"","dryRun":true}`
 					}
@@ -85,6 +111,8 @@ func TestAPIContractAgentBackgroundRun(t *testing.T) {
 			engine.POST("/question", agentChatQuestion)
 			engine.POST("/confirm", agentChatConfirm)
 			engine.POST("/stop", agentStopRun)
+			engine.POST("/claim", agentClaimBrowserCapability)
+			engine.POST("/result", agentChatBrowserCapabilityResult)
 			engine.POST("/get", getSession)
 			engine.POST("/save", saveSession)
 			server := httptest.NewServer(engine)
@@ -107,7 +135,11 @@ func TestAPIContractAgentBackgroundRun(t *testing.T) {
 					t.Fatal(err)
 				}
 				req.Header.Set("Content-Type", "application/json")
-				req.Header.Set("X-SiYuan-App-ID", path)
+				app := path
+				if path == "/claim" || path == "/result" {
+					app = "/chat"
+				}
+				req.Header.Set("X-SiYuan-App-ID", app)
 				resp, err := server.Client().Do(req)
 				if err != nil {
 					t.Fatal(err)
@@ -143,6 +175,17 @@ func TestAPIContractAgentBackgroundRun(t *testing.T) {
 					}
 				}
 			}
+			if mode == "old-user" {
+				finish <- struct{}{}
+				if data := read(post("/chat", launch, 200)); !strings.Contains(data, "event:error") || calls.Load() != 0 {
+					t.Fatal("old user reached provider", data)
+				}
+				session, err := agent.GetSessionState(id, false)
+				if err != nil || session["revision"] != float64(1) || !strings.Contains(fmt.Sprint(session["entries"]), "later answer") {
+					t.Fatal(session, err)
+				}
+				return
+			}
 			if mode == "early" {
 				read(post("/stop", op, 200))
 				if data := read(post("/chat", launch, 200)); !strings.Contains(data, `"code":-1`) || calls.Load() != 0 {
@@ -152,6 +195,30 @@ func TestAPIContractAgentBackgroundRun(t *testing.T) {
 			}
 			original := post("/chat", launch, 200)
 			defer original.Body.Close()
+			if browser {
+				reader := bufio.NewReader(original.Body)
+				callID := readBackgroundBrowserCall(t, reader, func(confirmID string) {
+					read(post("/confirm", `{"confirmID":"`+confirmID+`","approved":true}`, 200))
+				})
+				claim := strings.TrimSuffix(op, "}") + `,"callID":"` + callID + `"}`
+				if mode == "browser-stop" {
+					read(post("/stop", op, 200))
+					read(post("/claim", claim, 409))
+					if _, err := io.ReadAll(reader); err != nil || calls.Load() != 1 {
+						t.Fatal("unexpected continuation after stop", err)
+					}
+					return
+				}
+				read(post("/claim", claim, 200))
+				read(post("/claim", claim, 409))
+				read(post("/result", `{"callID":"`+callID+`","result":"ready"}`, 200))
+				finish <- struct{}{}
+				data, err := io.ReadAll(reader)
+				if err != nil || !strings.Contains(string(data), "event:done") || calls.Load() != 2 {
+					t.Fatal(string(data), err)
+				}
+				return
+			}
 			first(bufio.NewReader(original.Body))
 			original.Body.Close()
 			sessionsMu.Lock()
@@ -242,8 +309,11 @@ func TestAPIContractAgentBackgroundRun(t *testing.T) {
 				}
 			}
 			read(post("/watch", op, 409))
+			if data := read(post("/get", `{"id":"`+id+`"}`, 200)); !strings.Contains(data, `"lastAgentOperationID":"original"`) {
+				t.Fatal("missing committed operation", data)
+			}
 			session, err := agent.GetSessionState(id, false)
-			if err != nil || session["lastCommittedTurnID"] != running.turnID || session["revision"] != float64(2) {
+			if err != nil || session["lastCommittedTurnID"] != running.turnID || session["lastAgentOperationID"] != "original" || session["revision"] != float64(2) {
 				t.Fatalf("commit: %#v %v", session, err)
 			}
 			if (mode == "offline" || mode == "watch") && !strings.Contains(fmt.Sprint(session["entries"]), "first second") {
@@ -296,7 +366,24 @@ func TestAgentRunReplay(t *testing.T) {
 	if len(run.frames) > maxAgentReplayFrames || run.first == 0 {
 		t.Fatal("replay window is unbounded")
 	}
-	run.publish("content", agentFrame{data: make([]byte, maxAgentReplayBytes)}, false)
+	// 单帧超过上限时不得挤掉待处理的问题，也不能截断审批参数后继续执行。
+	emit(agent.AgentEvent{Type: "question", QuestionID: "pending"})
+	large := agentFrame{data: make([]byte, maxAgentReplayBytes+1)}
+	if err := run.publish("content", large, false); err != nil {
+		t.Fatal(err)
+	}
+	if run.size+len(run.turn.data) > maxAgentReplayBytes || run.pending < run.first {
+		t.Fatal("oversized event lost the pending interaction or exceeded the budget")
+	}
+	emit(agent.AgentEvent{Type: "interaction_closed", CallID: "pending", Result: "submitted"})
+	if err := run.publish("confirm", large, false); err == nil {
+		t.Fatal("oversized confirmation silently accepted")
+	}
+	short := newAgentRun("error", cancel, func() bool { return true })
+	if err := short.publish("error", large, true); err != nil || !short.closed || short.size > maxAgentReplayBytes || len(short.frames) != 1 || !strings.Contains(string(short.frames[0].data), "event:error") {
+		t.Fatal("missing bounded terminal event", err)
+	}
+	run.publish("content", agentFrame{data: make([]byte, maxAgentReplayBytes-len(run.turn.data))}, false)
 	emit(agent.AgentEvent{Type: "question", QuestionID: "stale-question"})
 	emit(agent.AgentEvent{Type: "interaction_closed", CallID: "stale-question", Result: "submitted"})
 	emit(agent.AgentEvent{Type: "browser_capability_call", CallID: "owner-only", CapabilityID: "private-capability"})
@@ -341,5 +428,38 @@ func TestAgentRunStopFencesBuiltinRounds(t *testing.T) {
 	}
 	if _, err = operation.nextRound(); err != context.Canceled {
 		t.Fatal("new paid round after stop", err)
+	}
+}
+
+func readBackgroundBrowserCall(t *testing.T, reader *bufio.Reader, approve func(string)) string {
+	t.Helper()
+	var kind string
+	for {
+		line, err := reader.ReadString('\n')
+		if err != nil {
+			t.Fatal("missing browser capability call", err)
+		}
+		if strings.HasPrefix(line, "event:") {
+			kind = strings.TrimSpace(line[6:])
+		}
+		if !strings.HasPrefix(line, "data:") {
+			continue
+		}
+		switch kind {
+		case "confirm":
+			var confirm apicontract.AISSEConfirm
+			if err := json.Unmarshal([]byte(line[5:]), &confirm); err != nil {
+				t.Fatal(err)
+			}
+			approve(confirm.ConfirmID)
+		case "browser_capability_call":
+			var call apicontract.AISSEBrowserCapabilityCall
+			if err := json.Unmarshal([]byte(line[5:]), &call); err != nil || call.CallID == "" {
+				t.Fatal(line, err)
+			}
+			return call.CallID
+		case "error", "tool_result":
+			t.Fatal("unexpected event before browser call", line)
+		}
 	}
 }

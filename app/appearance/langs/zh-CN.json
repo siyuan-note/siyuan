@@ -1,4 +1,5 @@
 {
+	"agentRunUnconfirmed": "无法确认任务是否已提交，请先查看会话再重试",
 	"agentSendTask": "发送。断开连接后任务仍可能修改笔记或产生费用",
 	"agentRunIncomplete": "任务未完成，请先核对哪些操作已经生效再重试",
 	"agentStopFailed": "无法确认任务是否已停止，请重新连接后查看状态",

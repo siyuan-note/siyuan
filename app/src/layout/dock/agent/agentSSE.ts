@@ -249,15 +249,16 @@ async function streamAgentEvents(
             signal: paidNetwork?.signal || signal,
         });
 
+        // 代理错误无法证明内核未受理请求。订阅暂时不可用时同样只刷新会话，不重发消息。
+        if (run && (response.status >= 500 || response.status === 408 || (resume && [409, 429].includes(response.status)))) {
+            run.disconnected = true;
+            return;
+        }
         if (run && !resume && !response.headers.get("X-SiYuan-Agent-Operation")) {
             // 旧内核忽略 operationID，保留原来的停止和恢复行为。
             run.operationID = undefined;
         }
         if (!response.ok) {
-            if (resume && response.status === 409) {
-                run.disconnected = true;
-                return;
-            }
             if (paidKey) {
                 const failure = await response.json().catch((): null => null);
                 if (failure?.data?.reason || failure?.msg === "INSUFFICIENT_FUNDS") {
@@ -336,6 +337,22 @@ async function streamAgentEvents(
                 return;
             }
             if (!result) return;
+            if (result.type === "browser_capability_call" && run?.operationID) {
+                // 发起端可能挂起很久，收到缓存事件时另一端可能已经停止了任务。
+                if (resume || run.stopping) return;
+                try {
+                    const claim = await fetchWithAppId("/api/ai/agent/claimBrowserCapability", {
+                        method: "POST",
+                        headers: {"Content-Type": "application/json"},
+                        body: JSON.stringify({sessionID: run.sessionID, operationID: run.operationID, callID: result.callID}),
+                        signal: AbortSignal.timeout(10000),
+                    });
+                    if (!claim.ok || (await claim.json()).code !== 0 || run.stopping || !canDispatch()) return;
+                } catch {
+                    // 无法确认领取结果时保留订阅，等待内核的超时或终止通知。
+                    return;
+                }
+            }
             await onEvent(result);
             done ||= result.type === "done";
             terminalReceived ||= result.type === "done" || result.type === "error" || result.type === "interrupted";

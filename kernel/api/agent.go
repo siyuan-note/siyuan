@@ -291,7 +291,7 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 		})
 		running.run = run
 		ctx = agent.ContextWithBackgroundRun(ctx, agent.BackgroundRun{
-			OperationID: request.OperationID, BrowserConnected: run.ownerConnected.Load,
+			SessionID: req.SessionID, App: app, OperationID: request.OperationID, BrowserConnected: run.ownerConnected.Load,
 			Authorized: func() bool { return !run.stopping.Load() && run.authorized() },
 		})
 	}
@@ -486,6 +486,13 @@ func agentChatQuestionContract(c *gin.Context, req apicontract.AIQuestionRequest
 	}
 	return apicontract.SuccessWithoutData[apicontract.Null]()
 }
+
+var agentClaimBrowserCapability = contractHandler(apicontract.AIAgentClaimBrowserCapability, func(c *gin.Context, req apicontract.AIClaimBrowserCapabilityRequest) apicontract.Response[apicontract.Null] {
+	if !agent.ClaimBrowserCapability(req.SessionID, req.OperationID, req.CallID, c.GetHeader("X-SiYuan-App-ID")) {
+		return apicontract.AIAgentClaimBrowserCapability.WithHTTPStatus(apicontract.Failure[apicontract.Null](-1, "agent browser call unavailable"), http.StatusConflict)
+	}
+	return apicontract.SuccessWithoutData[apicontract.Null]()
+})
 
 var agentChatBrowserCapabilityResult = contractHandler(apicontract.AIAgentBrowserCapabilityResult, agentChatBrowserCapabilityResultContract)
 

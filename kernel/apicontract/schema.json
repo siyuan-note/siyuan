@@ -2061,6 +2061,26 @@
       ],
       "additionalProperties": false
     },
+    "AIClaimBrowserCapabilityRequestInput": {
+      "type": "object",
+      "properties": {
+        "callID": {
+          "type": "string"
+        },
+        "operationID": {
+          "type": "string"
+        },
+        "sessionID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "callID",
+        "operationID",
+        "sessionID"
+      ],
+      "additionalProperties": false
+    },
     "AIConfirmRequestInput": {
       "type": "object",
       "properties": {
@@ -6485,6 +6505,16 @@
             }
           ]
         },
+        "lastAgentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "lastCommittedTurnID": {
           "anyOf": [
             {
@@ -6804,6 +6834,16 @@
             }
           ]
         },
+        "lastAgentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "lastCommittedTurnID": {
           "anyOf": [
             {
@@ -7032,6 +7072,9 @@
         "lastAgentFailure": {
           "$ref": "#/$defs/AIAgentFailure"
         },
+        "lastAgentOperationID": {
+          "type": "string"
+        },
         "lastCommittedTurnID": {
           "type": "string"
         },
@@ -7229,6 +7272,9 @@
               "type": "null"
             }
           ]
+        },
+        "lastAgentOperationID": {
+          "type": "string"
         },
         "lastCommittedTurnID": {
           "anyOf": [
@@ -145503,6 +145549,89 @@
             "$ref": "#/$defs/AISSEUsage"
           }
         }
+      },
+      "additionalErrorStatuses": [
+        409
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/agent/claimBrowserCapability",
+      "handler": "agentClaimBrowserCapability",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIClaimBrowserCapabilityRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
       },
       "additionalErrorStatuses": [
         409

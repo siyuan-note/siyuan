@@ -80,6 +80,7 @@ const runCases = async sources => {
             Object.assign(chat, {
                 host: {mobile}, sessionId: session.id, sessionErrors: new Map(),
                 pendingRecoverySessionIDs: new Set(),
+                disconnectedRuns: new Map(),
                 sessionRuns: new Map(),
                 messagesContainer: document.createElement("div"),
                 isScrolledToBottom: () => true,

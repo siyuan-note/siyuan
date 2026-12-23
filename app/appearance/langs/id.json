@@ -1,4 +1,5 @@
 {
+	"agentRunUnconfirmed": "Pengiriman tugas tidak dapat dikonfirmasi. Periksa percakapan sebelum mencoba lagi",
 	"agentSendTask": "Kirim. Tugas masih dapat mengubah catatan atau menimbulkan biaya setelah koneksi terputus",
 	"agentRunIncomplete": "Tugas belum selesai. Periksa tindakan yang sudah dilakukan sebelum mencoba lagi",
 	"agentStopFailed": "Tidak dapat memastikan bahwa tugas telah berhenti. Hubungkan kembali untuk memeriksa statusnya",

@@ -218,3 +218,64 @@ test("a broken Agent stream reconnects by operation ID without resending the pro
     assert.deepEqual(requests[1].body, {sessionID: "session", operationID: "task"});
     assert.deepEqual(errors, []);
 });
+
+test("transient watch errors retain the operation without submitting a new chat", async () => {
+    const run = new AgentSessionRuns().begin("session");
+    run.operationID = "task";
+    const api = loadModule<typeof import("./agentSSE")>("src/layout/dock/agent/agentSSE.ts", {
+        require: () => ({
+            Constants: {SIYUAN_APPID: "client"},
+            fetchWithAppId: async (path: string) => {
+                assert.equal(path, "/api/ai/agent/watchRun");
+                return new Response("bad gateway", {status: 502});
+            },
+        }),
+    }, ScriptTarget.ES2022);
+    await api.watchAgentRun(run, () => assert.fail("unexpected event"), () => assert.fail("unexpected terminal failure"));
+    assert.equal(run.disconnected, true);
+    assert.equal(run.operationID, "task");
+});
+
+test("only a live owner can claim and dispatch a delayed browser call", async () => {
+    for (const mode of ["live", "stopped", "remoteStop", "stopDuringClaim", "lostClaim", "watch", "lostSubmission"]) {
+        const run = new AgentSessionRuns().begin("session");
+        const requests: string[] = [];
+        const events: string[] = [];
+        const api = loadModule<typeof import("./agentSSE")>("src/layout/dock/agent/agentSSE.ts", {
+            window: {setTimeout, clearTimeout},
+            TextDecoder, AbortSignal,
+            require: () => ({
+                Constants: {SIYUAN_APPID: "client"},
+                genUUID: () => "op",
+                isBuiltinAIModelID: () => false,
+                BuiltinAISendCancelled: class extends Error {},
+                BuiltinAIError: class extends Error {},
+                fetchWithAppId: async (path: string, request: RequestInit) => {
+                    requests.push(path);
+                    if (mode === "lostSubmission") throw new TypeError("offline");
+                    if (path.endsWith("/claimBrowserCapability")) {
+                        assert.deepEqual(JSON.parse(String(request.body)), {sessionID: "session", operationID: "op", callID: "call"});
+                        if (mode === "lostClaim") throw new TypeError("offline");
+                        if (mode === "stopDuringClaim") run.stopping = true;
+                        return mode === "remoteStop" ? Response.json({code: -1}, {status: 409}) : Response.json({code: 0});
+                    }
+                    if (mode === "stopped") run.stopping = true;
+                    const data = 'event:browser_capability_call\ndata:{"callID":"call","capabilityID":"demo"}\n\nevent:done\ndata:{"turnID":"turn"}\n\n';
+                    return new Response(data, {headers: {"Content-Type": "text/event-stream", "X-SiYuan-Agent-Operation": "1"}});
+                },
+            }),
+        }, ScriptTarget.ES2022);
+        if (mode === "watch") run.operationID = "op";
+        await api.fetchAgentSSE("send", "en", [], event => { events.push(event.type); },
+            () => assert.fail("unexpected error"), run.controller.signal, run.sessionID, "model",
+            undefined, undefined, undefined, undefined, "user", 1, undefined, run);
+        assert.equal(requests.length, ["live", "remoteStop", "stopDuringClaim", "lostClaim"].includes(mode) ? 2 : 1);
+        if (mode === "lostSubmission") {
+            assert.equal(run.disconnected, true);
+            assert.equal(run.operationID, "op");
+            assert.deepEqual(events, []);
+        } else {
+            assert.deepEqual(events, mode === "live" ? ["browser_capability_call", "done"] : ["done"], mode);
+        }
+    }
+});

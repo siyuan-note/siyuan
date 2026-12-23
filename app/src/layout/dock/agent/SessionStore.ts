@@ -133,6 +133,7 @@ export interface AgentSession {
     expectedRevision?: number;
     commitTurnID?: string;
     lastCommittedTurnID?: string;
+    lastAgentOperationID?: string;
     recoveryTurnID?: string;
     recoveryState?: string;
     recoveryRevision?: number;

@@ -14,6 +14,8 @@ import (
 
 // BackgroundRun 只持有内核运行所需的回调，不保留发起请求或前端连接。
 type BackgroundRun struct {
+	SessionID        string
+	App              string
 	OperationID      string
 	BrowserConnected func() bool
 	Authorized       func() bool

@@ -538,10 +538,17 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         policy.hydrate(element);
     };
 
+    let fullWidth = false;
     // Vditor 只监听窗口缩放，文件树展开、折叠或调整宽度时也需要按实际编辑区重算两侧留白。
     const updatePadding = () => {
         if (destroyed || instance.getCurrentMode() === "sv") return;
         const surface = activeSurface().element;
+        if (fullWidth) {
+            const gutter = "var(--markdown-heading-gutter, 10px)";
+            if (surface.style.paddingLeft !== gutter) surface.style.paddingLeft = gutter;
+            if (surface.style.paddingRight !== gutter) surface.style.paddingRight = gutter;
+            return;
+        }
         // 与 Vditor setPadding 的窄屏阈值和标题标记留白保持一致。
         const minimum = element.ownerDocument.defaultView.innerWidth <= 520 ? 10 : 35;
         const padding = Math.max(minimum, (surface.parentElement.clientWidth - instance.vditor.options.preview.maxWidth) / 2);
@@ -549,6 +556,8 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         surface.style.paddingRight = padding + "px";
     };
     const widthObserver = new ResizeObserver(updatePadding);
+    // 切换模式和拖动大纲时 Vditor 会重写行内边距，即使编辑器外框大小不变。
+    const paddingObserver = new MutationObserver(updatePadding);
     const destroy = () => {
         if (destroyed) return;
         destroyed = true;
@@ -560,6 +569,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         historyObserver.disconnect();
         popoverObserver?.disconnect();
         widthObserver.disconnect();
+        paddingObserver.disconnect();
         element.ownerDocument.defaultView.removeEventListener("resize", resizeOutline, true);
         outlineAnimation?.destroy();
         diagrams.destroy();
@@ -647,7 +657,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                                     if (visible) closingOutlineVersion = undefined;
                                 }
                             },
-                            styleTargets: () => [{element: activeSurface().element, properties: ["padding-left", "padding-right"]}],
+                            styleTargets: () => fullWidth ? [] : [{element: activeSurface().element, properties: ["padding-left", "padding-right"]}],
                         });
                         // 内部控件提供模式与快捷键入口，历史操作由标题行调用同一套撤销记录。
                         instance.vditor.toolbar.element.hidden = true;
@@ -741,6 +751,14 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         },
         setFullWidth(enabled) {
             if (destroyed) return;
+            fullWidth = enabled;
+            element.classList.toggle("markdown-editor--full-width", enabled);
+            paddingObserver.disconnect();
+            if (enabled) {
+                for (const surface of [instance.vditor.ir, instance.vditor.wysiwyg]) {
+                    paddingObserver.observe(surface.element, {attributes: true, attributeFilter: ["style"]});
+                }
+            }
             previewOptions.maxWidth = enabled ? Number.MAX_SAFE_INTEGER : defaultWidth;
             const preview = instance.vditor.preview?.previewElement;
             if (preview) preview.style.maxWidth = enabled ? "none" : defaultWidth + "px";

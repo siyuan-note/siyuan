@@ -206,12 +206,36 @@ const browserCases = async (languages: Record<string, string>) => {
                 if (mode === "sv") {
                     check.equal(getComputedStyle(document.querySelector(".vditor-preview .vditor-reset")).maxWidth, "none");
                 } else {
-                    check.equal(getComputedStyle(document.querySelector(`.vditor-${mode} .vditor-reset`)).paddingLeft, "35px");
+                    const surface = document.querySelector<HTMLElement>(`.vditor-${mode} .vditor-reset`);
+                    const checkGutter = () => {
+                        const style = getComputedStyle(surface);
+                        check.equal(style.paddingLeft, "44px");
+                        check.equal(style.paddingRight, style.paddingLeft);
+                        for (const heading of surface.querySelectorAll("h1, h2")) {
+                            const marker = getComputedStyle(heading, "::before");
+                            check.equal(marker.width, style.paddingLeft);
+                            check.equal(marker.marginLeft, "-" + style.paddingLeft);
+                            check.equal(marker.paddingRight, "0px");
+                            check.equal(marker.textAlign, "center");
+                            check.equal(marker.lineHeight, getComputedStyle(heading).lineHeight);
+                        }
+                    };
+                    checkGutter();
+                    const toggle = document.getElementById("markdownOutlineToggle");
+                    toggle.click(); await tick();
+                    document.querySelector(".vditor-outline__resize").dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight"}));
+                    await tick();
+                    checkGutter();
+                    toggle.click(); await tick();
+                    checkGutter();
                 }
                 await ipcRenderer.invoke("markdown-resize", 360, 800);
                 document.getElementById("markdownApp").style.setProperty("--markdown-font-size", "32px");
                 await tick();
                 checkTableWidths(mode);
+                if (mode !== "sv") {
+                    check.equal(getComputedStyle(document.querySelector(`.vditor-${mode} .vditor-reset`)).paddingLeft, "10px");
+                }
                 if (mode === "wysiwyg") await checkWysiwygPopover();
                 document.getElementById("markdownApp").style.removeProperty("--markdown-font-size");
                 await ipcRenderer.invoke("markdown-resize", 1100, 850);
@@ -356,7 +380,7 @@ const browserCases = async (languages: Record<string, string>) => {
     const checkWidth = (surface: HTMLElement, adaptive: boolean) => {
         const style = getComputedStyle(surface);
         check.equal(style.paddingLeft, style.paddingRight);
-        const expected = adaptive ? 35 : Math.max(35, (surface.parentElement.clientWidth - 800) / 2);
+        const expected = adaptive ? 44 : Math.max(35, (surface.parentElement.clientWidth - 800) / 2);
         check.equal(parseFloat(style.paddingLeft), expected);
     };
     check.equal(fullWidth.getAttribute("aria-checked"), "false");

@@ -588,6 +588,30 @@ button:focus-visible,
   line-height: 1.25em;
 }
 
+@media (width > 520px) {
+  .markdown-editor--full-width {
+    --markdown-heading-gutter: 44px;
+
+    .vditor-ir .vditor-reset > h1::before,
+    .vditor-ir .vditor-reset > h2::before,
+    .vditor-ir .vditor-reset > h3::before,
+    .vditor-ir .vditor-reset > h4::before,
+    .vditor-ir .vditor-reset > h5::before,
+    .vditor-ir .vditor-reset > h6::before,
+    .vditor-wysiwyg > .vditor-reset > h1::before,
+    .vditor-wysiwyg > .vditor-reset > h2::before,
+    .vditor-wysiwyg > .vditor-reset > h3::before,
+    .vditor-wysiwyg > .vditor-reset > h4::before,
+    .vditor-wysiwyg > .vditor-reset > h5::before,
+    .vditor-wysiwyg > .vditor-reset > h6::before {
+      width: var(--markdown-heading-gutter);
+      margin-left: calc(-1 * var(--markdown-heading-gutter));
+      padding-right: 0;
+      text-align: center;
+    }
+  }
+}
+
 .markdown-footer {
   // 通过后置顺序盖住同层抽屉的底部阴影，同时保持标题栏菜单在上方。
   position: relative;

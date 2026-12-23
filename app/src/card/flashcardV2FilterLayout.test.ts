@@ -34,6 +34,13 @@ test("filter grid declares its own spacing and wide field spans either column co
     assert.match(filter, /height: "70vh"/);
 });
 
+
+test("nested flashcard form sections use the same radius as form controls", () => {
+    assert.match(style, /&__v2-filter\s*\{[^}]*border-radius: var\(--b3-border-radius\);/);
+    const advanced = style.slice(style.lastIndexOf("&__v2-advanced {"));
+    assert.match(advanced, /&-section\s*\{[^}]*border-radius: var\(--b3-border-radius\);/);
+});
+
 test("the tag filter searches paths and keeps hidden selections in the query", {skip: !canRunBrowser, timeout: 45000}, async () => {
     const bindStart = source.indexOf("const bindFlashcardTagFilter =");
     const renderer = source.slice(source.indexOf("const flashcardTagFilterFields ="), bindStart);

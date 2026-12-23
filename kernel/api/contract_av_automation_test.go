@@ -37,6 +37,14 @@ func TestAVContractAutomationPrimaryKeyIcon(t *testing.T) {
 		if err := config.ValidateSpec(); err != nil {
 			t.Fatal(err)
 		}
+		action.UpdateBoundIcon = true
+		if config.ValidateSpec() == nil {
+			t.Fatal("format 11 must not change source icons")
+		}
+		config.Spec = 12
+		if err := config.ValidateSpec(); err != nil {
+			t.Fatal(err)
+		}
 		data, err := json.Marshal(toContractAVAutomationConfig(config))
 		if err != nil {
 			t.Fatal(err)
@@ -45,7 +53,7 @@ func TestAVContractAutomationPrimaryKeyIcon(t *testing.T) {
 		if err = json.Unmarshal(data, &saved); err != nil {
 			t.Fatal(err)
 		}
-		if got := saved.Rules[0].Actions[0].PrimaryKeyIcon; got == nil || *got != icon {
+		if got := saved.Rules[0].Actions[0].PrimaryKeyIcon; got == nil || *got != icon || !saved.Rules[0].Actions[0].UpdateBoundIcon {
 			t.Fatalf("icon assignment was lost: %s", data)
 		}
 	}

@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import random
 import re
 import subprocess
 import sys
@@ -24,15 +25,20 @@ class CommandFailure(Exception):
         self.exit_code = exit_code
 
 
-def retry(operation, name):
-    for attempt in range(3):
+def retry(operation, name, *, android_rate_limit=False):
+    # Maven Central can keep rejecting a shared runner beyond the old three-minute window.
+    # Back off longer with jitter for 429 only, without prolonging unrelated failures.
+    for attempt in range(4):
         try:
             return operation()
         except CommandFailure as error:
-            if not error.status or attempt == 2:
+            rate_limited = android_rate_limit and error.status == 429
+            retries = 3 if rate_limited else 2
+            if not error.status or attempt >= retries:
                 raise
-            delay = (60 if error.status == 429 else 10) * 2 ** attempt
-            print(f'{name}: HTTP {error.status}; retry {attempt + 1}/2 in {delay}s', flush=True)
+            delay = (120 * 2 ** attempt + random.randint(0, 30) if rate_limited
+                     else 10 * 2 ** attempt)
+            print(f'{name}: HTTP {error.status}; retry {attempt + 1}/{retries} in {delay}s', flush=True)
             time.sleep(delay)
 
 
@@ -182,7 +188,7 @@ def main():
         if args.mode == 'android':
             if not args.args:
                 parser.error('An Android Gradle command is required')
-            retry(lambda: android(args.args), 'Android dependency resolution')
+            retry(lambda: android(args.args), 'Android dependency resolution', android_rate_limit=True)
         else:
             tag = os.environ['GITHUB_REF_NAME']
             if not PRERELEASE.fullmatch(tag) or tag != f'v{os.environ["RELEASE_VERSION"]}':

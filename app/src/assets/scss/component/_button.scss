@@ -201,7 +201,17 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
     }
   }
 
-  &--snackbar {
+  &--white {
+    padding: 4px 8px;
+    font-size: 12px;
+    background-color: #fafbfc;
+    color: var(--b3-button-white-color, var(--b3-theme-primary));
+
+    @include feedback(#f3f4f6, #f3f4f6, var(--b3-button-shadow), var(--b3-button-active-shadow));
+  }
+
+  &--snackbar,
+  :where(.b3-snackbar__content) &--white {
     color: inherit;
     font-size: inherit;
     background-color: transparent;
@@ -212,17 +222,9 @@ $active: var(--b3-button-active, var(--b3-theme-primary-lighter));
     }
   }
 
-  &--snackbar-emphasis {
+  &--snackbar-emphasis,
+  :where(.b3-snackbar__content) &--white {
     background-color: color-mix(in srgb, currentColor 12%, transparent);
-  }
-
-  &--white {
-    padding: 4px 8px;
-    font-size: 12px;
-    background-color: #fafbfc;
-    color: var(--b3-button-white-color, var(--b3-theme-primary));
-
-    @include feedback(#f3f4f6, #f3f4f6, var(--b3-button-shadow), var(--b3-button-active-shadow));
   }
 
   &--error {

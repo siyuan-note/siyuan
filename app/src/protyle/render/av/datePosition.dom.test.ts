@@ -88,6 +88,12 @@ for (const [width, height, mobile] of [[1536, 825, false], [400, 600, false], [3
                 items.scrollTop = items.scrollHeight;
                 const clear = menu.querySelector('[data-type="clearDate"]').getBoundingClientRect();
                 ok(clear.bottom <= rect.bottom + 1 && clear.top >= rect.top, step + " clear reachable by scrolling");
+                const confirm = menu.querySelector("[data-date-confirm]")?.getBoundingClientRect();
+                if (confirm) {
+                    ok(clear.right <= confirm.left && confirm.right <= rect.right && confirm.bottom <= rect.bottom + 1,
+                        step + " confirm is reachable next to clear");
+                    ok(Math.min(clear.height, confirm.height) >= (mobile ? 44 : 28), step + " action targets");
+                }
                 items.scrollTop = 0;
             };
             check("initial");

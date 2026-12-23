@@ -4441,7 +4441,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the picker. This applies only to unbound entries. Bound documents and blocks keep their icons. All devices that open this database need to support automation format 11."
+					"Data": " in the picker. By default, only unbound entries change. To also update the original document or block when you add it to a database, turn on the switch under the icon in the Edit fields action. The new icon appears in every database linked to that source. All devices that open the database need automation format 11 for icon assignments and format 12 for this switch."
 				}
 			]
 		},

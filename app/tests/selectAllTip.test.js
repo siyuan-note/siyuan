@@ -308,7 +308,7 @@ if (process.versions.electron && process.type === "browser") {
         let code = 0;
         try {
             const sources = Object.fromEntries(["protyle/util/selectAllTip", "protyle/util/documentRange",
-                "protyle/wysiwyg/blockSelection", "protyle/scroll/index", "dialog/message", "mobile/util/multiSelectToolbar", "util/escape"].map(name => [name,
+                "protyle/wysiwyg/blockSelection", "protyle/scroll/index", "dialog/message", "dialog/messageAction", "mobile/util/multiSelectToolbar", "util/escape"].map(name => [name,
                 ts.transpileModule(readFileSync(path.join(__dirname, `../src/${name}.ts`), "utf8"), {
                     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},
                 }).outputText]));

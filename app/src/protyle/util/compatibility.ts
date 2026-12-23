@@ -485,8 +485,8 @@ export const writeClipboardData = async (data: IClipboardWriteData, options: ICl
     return {status: "failed"};
 };
 
-export const writeBlockDOMClipboard = async (lute: Lute, blockDOM: string) => {
-    const {textPlain, textHTML, textSiyuan} = buildBlockDOMClipboardData(lute, blockDOM);
+export const writeBlockDOMClipboard = async (lute: Lute, blockDOM: string, plainText?: string) => {
+    const {textPlain, textHTML, textSiyuan} = buildBlockDOMClipboardData(lute, blockDOM, plainText);
     const result = await writeClipboardData({
         textPlain,
         textHTML: prepareExternalClipboardHTML(textHTML),

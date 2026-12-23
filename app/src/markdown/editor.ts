@@ -41,7 +41,7 @@ interface VditorInstance {
     vditor: {
         currentMode: MarkdownEditorMode;
         lute: Record<string, (...args: string[]) => string> & {GetEmojis(): Record<string, string>};
-        options: {hint: {emoji: Record<string, string>}; outline: {enable: boolean}};
+        options: {hint: {emoji: Record<string, string>}; outline: {enable: boolean}; preview: {maxWidth: number}};
         ir: VditorSurface;
         wysiwyg: VditorSurface;
         sv: VditorSurface;
@@ -49,7 +49,7 @@ interface VditorInstance {
         outline: {element: HTMLElement; toggle(vditor: unknown, show: boolean, focus: boolean): void; render?(vditor: unknown): string};
         undo: {addToUndoStack(vditor: unknown): void};
         hint?: {timeId?: number};
-        preview?: {render(vditor: unknown): void};
+        preview?: {previewElement: HTMLElement; render(vditor: unknown): void};
         find?: {element: HTMLElement};
     };
     getValue(): string;
@@ -100,6 +100,7 @@ export interface MarkdownEditor {
     setMode(mode: MarkdownEditorMode): void;
     setTheme(theme: "light" | "dark"): void;
     setOutline(enabled: boolean): void;
+    setFullWidth(enabled: boolean): void;
     undo(): void;
     redo(): void;
     refreshResources(): void;
@@ -537,6 +538,17 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         policy.hydrate(element);
     };
 
+    // Vditor 只监听窗口缩放，文件树展开、折叠或调整宽度时也需要按实际编辑区重算两侧留白。
+    const updatePadding = () => {
+        if (destroyed || instance.getCurrentMode() === "sv") return;
+        const surface = activeSurface().element;
+        // 与 Vditor setPadding 的窄屏阈值和标题标记留白保持一致。
+        const minimum = element.ownerDocument.defaultView.innerWidth <= 520 ? 10 : 35;
+        const padding = Math.max(minimum, (surface.parentElement.clientWidth - instance.vditor.options.preview.maxWidth) / 2);
+        surface.style.paddingLeft = padding + "px";
+        surface.style.paddingRight = padding + "px";
+    };
+    const widthObserver = new ResizeObserver(updatePadding);
     const destroy = () => {
         if (destroyed) return;
         destroyed = true;
@@ -547,6 +559,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         observer.disconnect();
         historyObserver.disconnect();
         popoverObserver?.disconnect();
+        widthObserver.disconnect();
         element.ownerDocument.defaultView.removeEventListener("resize", resizeOutline, true);
         outlineAnimation?.destroy();
         diagrams.destroy();
@@ -698,6 +711,10 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         }
     });
 
+    const previewOptions = instance.vditor.options.preview;
+    const defaultWidth = previewOptions.maxWidth;
+    widthObserver.observe(element);
+
     // 先收敛过渡，Vditor 随后的 resize 计算才能读取最终面板宽度。
     element.ownerDocument.defaultView.addEventListener("resize", resizeOutline, true);
     return {
@@ -721,6 +738,13 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
             if (destroyed) return;
             instance.setTheme(theme === "dark" ? "dark" : "classic", theme, markdownCodeTheme(theme === "dark"));
             diagrams.setTheme(theme === "dark");
+        },
+        setFullWidth(enabled) {
+            if (destroyed) return;
+            previewOptions.maxWidth = enabled ? Number.MAX_SAFE_INTEGER : defaultWidth;
+            const preview = instance.vditor.preview?.previewElement;
+            if (preview) preview.style.maxWidth = enabled ? "none" : defaultWidth + "px";
+            updatePadding();
         },
         setOutline(enabled) {
             if (destroyed || !ready || isComposing()) return;

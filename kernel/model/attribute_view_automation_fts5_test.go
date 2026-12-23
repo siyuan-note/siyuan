@@ -662,6 +662,102 @@ func TestAutomationBatchUsesFinalStateOnce(t *testing.T) {
 	}
 }
 
+func TestAutomationBoundPrimaryKeyIcon(t *testing.T) {
+	for _, document := range []bool{true, false} {
+		t.Run(fmt.Sprintf("document=%t", document), func(t *testing.T) {
+			fixture, view, _, _ := setupAttributeViewItemsTest(t, false)
+			tree, err := LoadTreeByBlockID(fixture.targetID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			node := tree.Root
+			if !document {
+				node = node.FirstChild
+			}
+			id := node.ID
+			const original = "1f600"
+			node.SetIALAttr("icon", original)
+			if _, err = filesys.WriteTree(tree); err != nil {
+				t.Fatal(err)
+			}
+			treenode.UpsertBlockTree(tree)
+			other := av.NewAttributeView(ast.NewNodeID())
+			if err = av.SaveAttributeView(other); err != nil {
+				t.Fatal(err)
+			}
+			insert := func(db *av.AttributeView, itemID string) *Operation {
+				return &Operation{Action: "insertAttrViewBlock", AvID: db.ID, BlockID: fixture.sourceID, IgnoreDefaultFill: true,
+					Srcs: []map[string]any{{"id": id, "itemID": itemID, "isDetached": false}}}
+			}
+			otherItem, item := ast.NewNodeID(), ast.NewNodeID()
+			if err = PerformAttributeViewOperations([]*Operation{insert(other, otherItem)}); err != nil {
+				t.Fatal(err)
+			}
+			icon := "custom/task.png"
+			action := &av.AutomationAction{Type: "edit", Target: "current", PrimaryKeyIcon: &icon, UpdateBoundIcon: true, Fields: map[string]*av.AutomationValue{}}
+			rule := &av.AutomationRule{ID: ast.NewNodeID(), Name: "Notes", Enabled: true, Trigger: "added", Actions: []*av.AutomationAction{action}}
+			view.Automations = &av.AutomationConfig{Spec: 12, Rules: []*av.AutomationRule{rule}}
+			if err = av.SaveAttributeView(view); err != nil {
+				t.Fatal(err)
+			}
+			check := func(want string, present bool) {
+				t.Helper()
+				current, _, loadErr := getNodeByBlockID(nil, id)
+				if loadErr != nil || current == nil || current.IALAttr("icon") != want || current.IALAttr(av.NodeAttrViewStaticText+"-"+view.ID) != "" {
+					t.Fatalf("unexpected source, want %q: %v, %v", want, current, loadErr)
+				}
+				for db, row := range map[string]string{view.ID: item, other.ID: otherItem} {
+					got := readAttributeViewItemsTest(t, db).GetBlockValue(row)
+					if !present && db == view.ID {
+						if got != nil {
+							t.Fatal("undo kept inserted row")
+						}
+						continue
+					}
+					if got == nil || got.IsDetached || got.Block.ID != id || got.Block.Icon != want {
+						t.Fatalf("database %s did not reflect %q: %+v", db, want, got)
+					}
+				}
+			}
+			tx := &Transaction{fromAPI: true, DoOperations: []*Operation{insert(view, item)}, UndoOperations: []*Operation{{Action: "removeAttrViewBlock", AvID: view.ID, BlockID: fixture.sourceID, SrcIDs: []string{item}}}}
+			if err = PerformTxSync(tx); err != nil {
+				t.Fatal(err)
+			}
+			check(icon, true)
+			entry := GlobalUndoLog.Peek(fixture.sourceID)
+			if entry == nil {
+				t.Fatal("missing undo")
+			}
+			if err = PerformTxSync(&Transaction{DoOperations: entry.UndoOperationsForReplay(), isReplay: true}); err != nil {
+				t.Fatal(err)
+			}
+			check(original, false)
+			if err = PerformTxSync(&Transaction{DoOperations: entry.DoOperationsForReplay(), isReplay: true}); err != nil {
+				t.Fatal(err)
+			}
+			check(icon, true)
+			view = readAttributeViewItemsTest(t, view.ID)
+			rule = view.Automations.Rules[0]
+			for _, kv := range view.KeyValues {
+				if kv.Key.Type == av.KeyTypeSelect {
+					rule.KeyID = kv.Key.ID
+				}
+			}
+			rule.Trigger = "changed"
+			clear := ""
+			rule.Actions[0].PrimaryKeyIcon = &clear
+			if err = av.SaveAttributeView(view); err != nil {
+				t.Fatal(err)
+			}
+			if err = PerformAttributeViewOperations([]*Operation{{Action: "updateAttrViewCell", AvID: view.ID, BlockID: fixture.sourceID, KeyID: rule.KeyID, RowID: item,
+				Data: map[string]any{"mSelect": []any{map[string]any{"content": "Active", "color": "1"}}}}}); err != nil {
+				t.Fatal(err)
+			}
+			check("", true)
+		})
+	}
+}
+
 func TestAutomationPrimaryKeyIcon(t *testing.T) {
 	fixture, view, _, _ := setupAttributeViewItemsTest(t, true)
 	var statusID string

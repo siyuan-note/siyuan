@@ -186,7 +186,8 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 	const childEnv = "SIYUAN_TEST_BOOT_SYNC_STARTUP"
 	mode := os.Getenv(childEnv)
 	if mode == "" {
-		for _, mode := range []string{"desktop", "android", "ios", "harmony", "headless", "disabled", "source-changed", "reopen-failed",
+		for _, mode := range []string{"desktop", "android", "ios", "harmony", "headless", "headless-cached", "headless-missing-index",
+			"disabled", "source-changed", "reopen-failed",
 			"busy", "busy-manual", "busy-disabled", "busy-source", "busy-exhausted"} {
 			t.Run(mode, func(t *testing.T) {
 				cmd := exec.Command(os.Args[0], "-test.run=^TestBootSyncStartupLifecycle$", "-test.timeout=30s")
@@ -198,7 +199,7 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 		}
 		return
 	}
-	full, _, fullData := prepareAssetDownloadRepoTest(t)
+	full, partial, fullData := prepareAssetDownloadRepoTest(t)
 	Conf.NotebookCrypto = conf.NewNotebookCrypto()
 	Conf.Sync.Load().Perception = false
 	lastAutoPurgeRepo = time.Now()
@@ -211,11 +212,33 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
+	if mode == "headless-cached" {
+		if err := os.Remove(filepath.Join(fullData, "seed.txt")); err != nil {
+			t.Fatal(err)
+		}
+	}
 	if _, err := full.Index("remote startup changes", true, nil); err != nil {
 		t.Fatal(err)
 	}
 	if _, _, err := full.Sync(nil); err != nil {
 		t.Fatal(err)
+	}
+	if mode == "headless-cached" || mode == "headless-missing-index" {
+		head, err := full.GetCloudLatest(nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if mode == "headless-missing-index" {
+			// 保留最新引用，模拟其对应的云端索引缺失。
+			if err = os.Remove(filepath.Join(Conf.Sync.Load().Local.Endpoint, "main", "indexes", head.ID)); err != nil {
+				t.Fatal(err)
+			}
+		} else {
+			// 模拟上次启动已预取文件记录，尚未应用更新和删除就退出。
+			if _, err = partial.GetSyncCloudFiles(head, nil); err != nil {
+				t.Fatal(err)
+			}
+		}
 	}
 	busy := strings.HasPrefix(mode, "busy")
 	util.AttachUI = mode == "desktop" || busy
@@ -228,6 +251,15 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 		loading = addBootSyncSession(t, "loading")
 	}
 	BootSyncData()
+	if mode == "headless-missing-index" {
+		if BootSyncSucc.Load() != 1 || Conf.Sync.Load().LastResult != 2 {
+			t.Fatal("missing index was treated as an empty cloud")
+		}
+		if data, err := os.ReadFile(filepath.Join(util.DataDir, "seed.txt")); err != nil || string(data) != "seed" {
+			t.Fatalf("missing cloud index changed local data: %q %v", data, err)
+		}
+		return
+	}
 	if native {
 		BootSyncData()
 		if !bootSyncScheduled.Load() || checkSync(false, false, false) {
@@ -338,6 +370,11 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 		data, err := os.ReadFile(filepath.Join(util.DataDir, "remote.txt"))
 		if err != nil || string(data) != `{"synced":true}` {
 			t.Fatalf("ready startup failed to apply cloud changes: %q %v", data, err)
+		}
+		if mode == "headless-cached" {
+			if _, err := os.Stat(filepath.Join(util.DataDir, "seed.txt")); !os.IsNotExist(err) {
+				t.Fatalf("cached startup missed a remote deletion: %v", err)
+			}
 		}
 	}
 }

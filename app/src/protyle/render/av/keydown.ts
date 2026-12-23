@@ -3,7 +3,6 @@ import {deleteRow, insertRows, insertSiblingRow} from "./row";
 import {addDragFill, cellScrollIntoView, popTextCell, updateCellsValue} from "./cell";
 import {avContextmenu} from "./action";
 import {hasClosestByClassName} from "../../util/hasClosest";
-import {Constants} from "../../../constants";
 import {upDownHint} from "../../../util/upDownHint";
 import {clearSelect} from "../../util/clear";
 import {ensureAVTableAdjacentRow, getAVSelectedItems} from "./virtualScroll";
@@ -280,10 +279,7 @@ export const avKeydown = (event: KeyboardEvent, nodeElement: HTMLElement, protyl
             return true;
         }
 
-        if (!Constants.KEYCODELIST[event.keyCode] ||
-            (Constants.KEYCODELIST[event.keyCode].length === 1 &&
-                !event.metaKey && !event.ctrlKey &&
-                !["⇧", "⌃", "⌥", "⌘"].includes(Constants.KEYCODELIST[event.keyCode]))) {
+        if (typing) {
             if (!selectCellElement.style.backgroundColor) {
                 popTextCell(protyle, [selectCellElement]);
             } else {

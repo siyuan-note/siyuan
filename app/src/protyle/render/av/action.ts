@@ -93,6 +93,7 @@ import {
     getAVRichTextLute,
     getAVRichTextPreviewHTML,
     getAVRichTextSafeURL,
+    getAVTextCopyContent,
     getAVTextSource,
     renderAVRichTextElements
 } from "./richText";
@@ -917,11 +918,12 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
                 return true;
             }
             const cellElement = hasClosestByClassName(target, "av__cell") as HTMLElement;
-            const source = getAVTextSource(genCellValueByElement("text", cellElement));
+            const value = genCellValueByElement("text", cellElement);
+            const source = getAVTextSource(value);
             if (source.kind === "rich") {
                 const blockDOM = getAVRichTextBlockDOM(source.content);
                 if (blockDOM) {
-                    void writeBlockDOMClipboard(getAVRichTextLute(), blockDOM).then((copied) => {
+                    void writeBlockDOMClipboard(getAVRichTextLute(), blockDOM, getAVTextCopyContent(value)).then((copied) => {
                         if (copied) {
                             showMessage(window.siyuan.languages.copied);
                         }

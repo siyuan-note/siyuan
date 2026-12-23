@@ -1161,6 +1161,7 @@ const runCases = async (sources, css, mobile) => {
     };
     menu.style.fontSize = "";
     await tick();
+    document.documentElement.style.setProperty("--b3-font-size", "16px");
     await captureIcon("-before");
     await chooseIcon();
     assert.equal(latest().actions[0].primaryKeyIcon, undefined, "opening the picker leaves the rule untouched");
@@ -1171,9 +1172,32 @@ const runCases = async (sources, css, mobile) => {
     assert.equal(get(".av__automation-icon").textContent, "🚀");
     get("[data-enabled]").click();
     assert.equal(latest().enabled, true, "an icon alone is a complete assignment");
+    assert.equal(get("[data-update-bound-icon]").checked, false);
     await captureIcon("");
+    get("[data-update-bound-icon]").click();
+    assert.equal(latest().actions[0].updateBoundIcon, true);
+    assert.equal(transactions.at(-1).perform[0].data.spec, 12);
+    await captureIcon("-bound");
+    get("[data-update-bound-icon]").click();
+    assert.equal(latest().actions[0].updateBoundIcon, undefined);
+    get("[data-update-bound-icon]").click();
     menu.style.fontSize = "28px";
     await tick();
+    const boundIcon = get(".av__automation-bound-icon");
+    for (const text of boundIcon.querySelectorAll("span")) {
+        assert.ok(text.scrollWidth <= text.clientWidth + 1);
+    }
+    const title = boundIcon.firstElementChild.getBoundingClientRect();
+    const toggle = get("[data-update-bound-icon]").getBoundingClientRect();
+    assert.ok(Math.abs(title.top + title.height / 2 - toggle.top - toggle.height / 2) < 1);
+    assert.ok(toggle.right <= boundIcon.getBoundingClientRect().right + 1);
+    assert.ok(boundIcon.lastElementChild.getBoundingClientRect().top > title.bottom);
+    const iconButton = get('[data-action="choose-icon"]');
+    assert.equal(getComputedStyle(iconButton).fontSize, "12px");
+    const icon = get(".av__automation-icon").getBoundingClientRect();
+    const buttonRect = iconButton.getBoundingClientRect();
+    assert.equal(icon.width, 16);
+    assert.ok(Math.abs(icon.top + icon.height / 2 - buttonRect.top - buttonRect.height / 2) < 1);
     const iconRow = get(".av__automation-icon-row");
     assert.ok(iconRow.scrollWidth <= iconRow.clientWidth + 1);
     assert.ok(iconRow.firstElementChild.scrollWidth <= iconRow.firstElementChild.clientWidth + 1);
@@ -1182,13 +1206,21 @@ const runCases = async (sources, css, mobile) => {
     pickIcon("custom/task.png");
     await tick();
     assert.equal(latest().actions[0].primaryKeyIcon, "custom/task.png");
+    assert.equal(get("[data-update-bound-icon]").checked, true);
     await click('[data-action="choose-icon"]');
     pickIcon("");
     await tick();
     assert.equal(latest().actions[0].primaryKeyIcon, "", "clearing an icon is an explicit assignment");
     assert.equal(get('[data-action="choose-icon"]').textContent, lang.clear);
     assert.equal(latest().enabled, true);
+    assert.equal(latest().actions[0].updateBoundIcon, true);
+    await change("[data-action-type]", "add");
+    assert.equal(latest().actions[0].updateBoundIcon, undefined);
+    assert.equal(menu.querySelector("[data-update-bound-icon]"), null);
+    await change("[data-action-type]", "edit");
+    get("[data-update-bound-icon]").click();
     await click('[data-action="remove-icon"]');
+    assert.equal(latest().actions[0].updateBoundIcon, undefined);
     assert.equal(latest().actions[0].primaryKeyIcon, undefined);
     assert.equal(latest().enabled, false);
     await chooseIcon();
@@ -1225,7 +1257,7 @@ if (process.versions.electron && process.type === "browser") {
             ipcMain.handle("automation-pointer", (_event, x, y) => win.webContents.debugger.sendCommand("Input.dispatchMouseEvent", {type: "mouseMoved", x, y}));
             ipcMain.handle("automation-capture", async (_event, name) => {
                 if (!process.env.SIYUAN_AUTOMATION_CAPTURE_DIR) return;
-                assert.match(name, /^(desktop|mobile)-\d+-(daylight|midnight)(-icon(-before)?|-rename|-actions|-conditions|-collection|-review|-review-confirm|-review-unknown|-review-rules|-types|-types-large)?$/);
+                assert.match(name, /^(desktop|mobile)-\d+-(daylight|midnight)(-icon(-(before|bound))?|-rename|-actions|-conditions|-collection|-review|-review-confirm|-review-unknown|-review-rules|-types|-types-large)?$/);
                 win.webContents.invalidate();
                 await new Promise(resolve => setTimeout(resolve, 150));
                 fs.writeFileSync(path.join(process.env.SIYUAN_AUTOMATION_CAPTURE_DIR, name + ".png"), (await win.webContents.capturePage()).toPNG());

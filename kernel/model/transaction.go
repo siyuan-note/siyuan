@@ -2721,6 +2721,25 @@ func (tx *Transaction) doSetAttrs(operation *Operation) (ret *TxErr) {
 		}
 	}
 
+	if operation.attributeViewAutomation {
+		// 撤销和重做也要重新校验绑定范围，并在提交后统一广播最新属性。
+		if err = tx.validateAttributeViewBinding(operation.AvID, tree); err == nil {
+			err = tx.rememberAttributeViewMutationTree(id)
+		}
+		if err == nil {
+			err = setNodeAttrsWithTx(tx, node, tree, attrs)
+		}
+		if err != nil {
+			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error(), cause: err}
+		}
+		state := tx.attributeViewAutomations
+		if state.iconSources == nil {
+			state.iconSources = map[string]*ast.Node{}
+		}
+		state.iconSources[id] = node
+		return nil
+	}
+
 	if _, setErr := setNodeAttrs0(node, attrs, tree.Box); nil != setErr {
 		logging.LogErrorf("set attrs failed: %s", setErr)
 		return &TxErr{code: TxErrCodePushMsg, msg: setErr.Error(), id: id}

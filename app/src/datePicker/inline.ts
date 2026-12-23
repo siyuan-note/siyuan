@@ -33,6 +33,7 @@ const readInlineDateValue = (input: HTMLInputElement, normalizeDate?: (value: st
     const type = getInlineDateType(input);
     const draft = getDateInputDraft(input);
     if (type === "date") { return normalizeDate?.(draft) ?? draft; }
+    if (type === "time") { return getTimeInputValue(input); }
     if (type !== "datetime-local") { return draft; }
     const value = getDateTimeDraft(draft, normalizeDate);
     const split = splitInputs.get(input);
@@ -291,7 +292,8 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             const onFocus = () => activate(input);
             const onKey = (event: KeyboardEvent) => {
                 event.stopPropagation();
-                if (event.defaultPrevented || event.key !== "Enter" && event.key !== "Escape" &&
+                if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || composing.has(input) ||
+                    event.key !== "Enter" && event.key !== "Escape" &&
                     !(event.altKey && event.key === "ArrowDown")) { return; }
                 const forwarded = new view.KeyboardEvent("keydown", {key: event.key, code: event.code,
                     altKey: event.altKey, ctrlKey: event.ctrlKey, shiftKey: event.shiftKey,
@@ -305,7 +307,8 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             element.addEventListener("paste", event => {
                 if (composing.has(input) || !available(input)) { return; }
                 // 完整时间戳也显式修改了时间，沿用时间框的输入转发逻辑通知宿主。
-                pasteDateTime(event, {...getConstraints(input), dateFormat: options.dateFormat}, time, value => setInlineDateValue(input, value));
+                pasteDateTime(event, {...getConstraints(input), dateFormat: options.dateFormat}, time,
+                    value => setInlineDateValue(input, value), event.target === time ? normalizeDate(getDateInputDraft(input)) : undefined);
             });
             element.addEventListener("input", onInput, true);
             element.addEventListener("change", onChange, true);
@@ -380,7 +383,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
                 return;
             }
             if (event.key === "Enter") {
-                const time = splitInputs.get(input)?.time;
+                const time = getInlineDateType(input) === "time" ? input : splitInputs.get(input)?.time;
                 if (time) { commitTimeInput(time); }
                 validateInput(input);
             }
@@ -392,7 +395,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             if (writing || disposed) { return; }
             if (composing.has(input)) { event.stopImmediatePropagation(); return; }
             const valid = validateInput(input);
-            if (valid && options.dateFormat &&
+            if (valid && (options.dateFormat || getInlineDateType(input) === "time") &&
                 (event.type === "change" || (event as InputEvent).inputType === "insertFromPaste")) {
                 setInlineDateValue(input, getInlineDateValue(input));
             }
@@ -425,6 +428,12 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
         input.autocomplete = "off";
         input.spellcheck = false;
         Object.defineProperty(input, "showPicker", {configurable: true, writable: true, value: open});
+        const pasteTime = (event: ClipboardEvent) => {
+            if (getInlineDateType(input) === "time" && !composing.has(input) && available(input)) {
+                pasteDateTime(event, getConstraints(input), input, value => setInlineDateValue(input, value));
+            }
+        };
+        input.addEventListener("paste", pasteTime);
         input.addEventListener("focus", focus);
         input.addEventListener("keydown", key, true);
         input.addEventListener("input", change, true);
@@ -435,6 +444,7 @@ export const bindInlineDatePicker = (host: HTMLElement, source: HTMLInputElement
             bindDateSegments(input, false, () => splitInputs.get(input)?.time, layout);
         releases.push(() => {
             releaseSegments();
+            input.removeEventListener("paste", pasteTime);
             input.removeEventListener("focus", focus);
             input.removeEventListener("keydown", key, true);
             input.removeEventListener("input", change, true);

@@ -1,8 +1,7 @@
 import {addDays, addMonths, candidateForDay, dateToDays, daysInMonth, daysToDate, formatDate, getDateInputLayout, ICivilDate,
-    IDateConstraints, localToday, normalizeTimeDraft, parseDate, parsePastedDateTime, TDateInputFormat, validateDateValue, weekday} from "./model";
+    IDateConstraints, localToday, normalizeTimeDraft, parseDate, parsePastedDateTime, parsePastedTime, TDateInputFormat, validateDateValue, weekday} from "./model";
 import {createYearInputController} from "./yearInput";
 
-const compactTimeDrafts = new WeakMap<HTMLInputElement, {draft: string; value: string}>();
 const segmentDrafts = new WeakMap<HTMLInputElement, {display: string; draft: string}>();
 const segmentFocus = new WeakMap<HTMLInputElement, (last: boolean) => void>();
 
@@ -15,17 +14,16 @@ export const getDateInputDraft = (input: HTMLInputElement) => currentSegmentDraf
 
 export const setDateInputDraft = (input: HTMLInputElement, value: string) => {
     segmentDrafts.delete(input);
-    compactTimeDrafts.delete(input);
     input.value = value;
 };
 
 export const getTimeInputValue = (input: HTMLInputElement) => {
-    const compact = compactTimeDrafts.get(input);
     const segment = currentSegmentDraft(input);
     const draft = segment?.draft ?? input.value;
-    // 小时首位仍可续输。分钟已完整时，按显示的两位小时校验和提交，保留原始分段供后续输入。
-    if (segment && /^\d:\d{2}(?:$|:)/.test(draft)) { return segment.display; }
-    return compact?.draft === draft ? compact.value : normalizeTimeDraft(draft);
+    // 时和分都有数字时，按界面补零后的值校验和提交，保留原始分段供下一次按键续输。
+    if (segment && /^\d{1,2}:\d{1,2}(?:$|:)/.test(draft)) { return segment.display; }
+    if (draft.length < 5 && /^\d{1,2}:\d{1,2}$/.test(draft)) { return parsePastedTime(draft) || draft; }
+    return normalizeTimeDraft(draft);
 };
 
 export const commitTimeInput = (input: HTMLInputElement) => {
@@ -33,21 +31,39 @@ export const commitTimeInput = (input: HTMLInputElement) => {
     if (value !== getDateInputDraft(input)) { setDateInputDraft(input, value); }
 };
 
-export const pasteDateTime = (event: ClipboardEvent, options: IDateConstraints & {dateFormat?: TDateInputFormat},
-                              input: HTMLInputElement, setValue: (value: string) => void) => {
-    const text = event.clipboardData?.getData("text/plain").trim();
-    if (!text) { return; }
-    let value = parsePastedDateTime(text, options.dateFormat);
-    if (value === undefined) { return; }
-    event.preventDefault();
-    if (value === null) { return; }
-    // 整分钟控件先校验完整时间，仅在步长不匹配时舍去秒，避免截断后接受非法时间。
+const validPastedValue = (value: string, options: IDateConstraints) => {
+    if (!value) { return; }
     const validity = validateDateValue(value, options);
+    if (validity === "valid") { return value; }
+    // 整分钟控件先校验完整时间，仅在步长不匹配时舍去秒，避免截断后接受非法时间。
     if (validity === "step" && (!options.step || Number(options.step) === 60)) {
-        value = value.slice(0, value.indexOf("T") + 6);
-        if (validateDateValue(value, options) !== "valid") { return; }
-    } else if (validity !== "valid") { return; }
-    setValue(value);
+        const minutes = value.slice(0, value.indexOf("T") + 6);
+        if (validateDateValue(minutes, options) === "valid") { return minutes; }
+    }
+};
+
+export const pasteDateTime = (event: ClipboardEvent, options: IDateConstraints & {dateFormat?: TDateInputFormat},
+                              input: HTMLInputElement, setValue: (value: string) => void, currentDate?: string) => {
+    const text = event.clipboardData?.getData("text/plain").trim();
+    if (!text || input.readOnly || input.matches(":disabled")) { return; }
+    const timestamp = parsePastedDateTime(text, options.dateFormat);
+    if (timestamp !== undefined) {
+        event.preventDefault();
+        const value = validPastedValue(timestamp, options);
+        if (!value) { return; }
+        setValue(value);
+    } else {
+        // 一两位数字仍由浏览器替换选中的分段，完整时间则覆盖整个时间框。
+        if ((currentDate === undefined && options.type !== "time") || /^\d{1,2}$/.test(text)) { return; }
+        event.preventDefault();
+        const time = parsePastedTime(text);
+        if (!time) { return; }
+        // 日期尚未填完时只校验时间，不改动日期草稿。
+        const prefix = currentDate && parseDate(currentDate) ? currentDate + "T" : "";
+        const value = validPastedValue(prefix + time, prefix || options.type === "time" ? options : {type: "time", step: options.step});
+        if (!value) { return; }
+        setDateInputDraft(input, value.slice(prefix.length));
+    }
     input.dispatchEvent(new input.ownerDocument.defaultView.InputEvent("input", {bubbles: true, data: text, inputType: "insertFromPaste"}));
 };
 
@@ -189,14 +205,13 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             (input.selectionStart !== starts[index] || input.selectionEnd !== starts[index] + shown[index].length)) { return false; }
         else if (input.selectionStart > starts[index] + shown[index].length) { return false; }
 
-        compactTimeDrafts.delete(input);
         const width = Math.max(labels[index].length, parts[index].length);
         const last = index === parts.length - 1;
         const adjacent = adjacentInput?.();
         const terminal = last && (time || !adjacent?.isConnected || adjacent.readOnly || adjacent.matches(":disabled"));
         const selected = stable ? editing.mode === "selected" || editing.mode === "finished" :
             !replaceAll && input.selectionStart === starts[index] && input.selectionEnd === starts[index] + shown[index].length;
-        // 重新选中日或分钟时替换旧值，只有连续输入才移位。分钟可以单独输入 0。
+        // 重新选中日或分钟时替换旧值，只有连续输入才移位。
         const replaceLast = terminal && (time || index === layout.day) && (!stable || editing.mode === "selected");
         if (terminal && selected && !replaceLast && width === 2 && parts[index].length === width) {
             const shifted = (parts[index] + digit).slice(-width);
@@ -210,20 +225,24 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         }
 
         const startingTime = index === 0 && (!stable || editing.mode !== "append");
-        const previousDigits = startingTime ? "" : stable ? editing.digits : undefined;
+        // 仅在从空值或全选开始输入时把三位数字解析为 HMM，分段修改 22:05 时不能将 225 改为 02:25。
+        const previousDigits = startingTime ? (parts[1] ? undefined : "") : stable ? editing.digits : undefined;
         const digits = time && !suffix && previousDigits !== undefined ? previousDigits + digit : undefined;
         const value = (stable && editing.mode === "append" ? parts[index] : "") + digit;
-        const padSingleDigit = !time || index === 0 || digits === undefined;
-        const complete = value.length >= width || replaceLast && (time || digit !== "0") ||
-            width === 2 && padSingleDigit && Number(value) * 10 > max[index];
-        parts[index] = complete ? value.padStart(width, "0") : value;
+        // 分钟的第一位可直接确认，也可继续输入第二位，让校验能识别 60 等无效分钟。
+        const padSingleDigit = !time || index === 0;
+        const complete = digits?.length !== 3 && (value.length >= width || replaceLast && !time && digit !== "0" ||
+            width === 2 && padSingleDigit && Number(value) * 10 > max[index]);
+        if (digits?.length === 3 || digits?.length === 4) {
+            // 简写直接显示 H:mm，第四位到来时重排为 HH:mm。保留超出范围的分钟供校验。
+            parts[0] = digits.slice(0, -2).padStart(2, "0");
+            parts[1] = digits.slice(-2);
+        } else {
+            parts[index] = complete ? value.padStart(width, "0") : value;
+        }
         const target = complete && !last ? index + 1 : index;
         write(parts, target, separator, suffix);
         select(parts, target, !complete ? "append" : last ? "finished" : "replace", digits);
-        if (!complete && digits?.length === 3) {
-            const compact = normalizeTimeDraft(digits);
-            if (compact !== digits) { compactTimeDrafts.set(input, {draft: getDateInputDraft(input), value: compact}); }
-        }
         emit(digit);
         if (complete && last && !time && parseDate(layout.toISO(getDateInputDraft(input)))) { focusAdjacent(true); }
         return true;
@@ -237,7 +256,6 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             input.selectionStart > starts[index] + shown[index].length) { return false; }
         const changed = !!parts[index];
         parts[index] = "";
-        compactTimeDrafts.delete(input);
         write(parts, index, separator, suffix);
         select(parts, index, "replace");
         if (changed) { emit(undefined, inputType); }
@@ -258,7 +276,6 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         if (event.defaultPrevented || !event.cancelable || event.isComposing) { return; }
         if (event.inputType === "insertFromPaste") {
             segmentDrafts.delete(input);
-            compactTimeDrafts.delete(input);
             return;
         }
         if (event.inputType === "deleteContentBackward" || event.inputType === "deleteContentForward") {
@@ -274,7 +291,7 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
         } else if (hasSelection() && editing.mode === "replace" && event.data === separator) {
             editing.digits = undefined;
             event.preventDefault();
-        } else if (!time && event.data === separator && hasSelection() && editing.mode === "append" &&
+        } else if (event.data === separator && hasSelection() && editing.mode === "append" &&
             editing.index < labels.length - 1 && labels[editing.index].length === 2) {
             const {parts, suffix} = read();
             const index = editing.index;
@@ -314,7 +331,6 @@ export const bindDateSegments = (input: HTMLInputElement, time: boolean, adjacen
             return;
         }
         const step = event.key === "ArrowUp" ? 1 : -1;
-        compactTimeDrafts.delete(input);
         if (time) {
             parts[index] = String((Number(parts[index]) + step + max[index] + 1) % (max[index] + 1)).padStart(2, "0");
             write(parts, index, separator, suffix);
@@ -815,9 +831,11 @@ export const createDateField = (host: HTMLElement, options: IDateConstraints & {
         }
     });
     inputs.forEach(input => {
-        if (options.type === "datetime-local") {
+        if (timeInput) {
             input.addEventListener("paste", event => {
-                if (!composing.size) { pasteDateTime(event, options, input, setValue); }
+                if (!composing.size) {
+                    pasteDateTime(event, options, input, setValue, input === timeInput && dateInput ? readDate() : undefined);
+                }
             });
         }
         input.addEventListener("change", () => options.onChange?.("change"));

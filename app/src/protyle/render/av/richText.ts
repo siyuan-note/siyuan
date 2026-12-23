@@ -388,7 +388,7 @@ const parseAVRichTextKramdown = (markdown: string, lute = getAVRichTextLute()) =
         protectedStyle.protections);
 };
 
-const getAVRichTextPlainContent = (blockDOM: string, lute: Lute) => {
+export const getAVRichTextPlainContent = (blockDOM: string, lute: Lute) => {
     const template = document.createElement("template");
     template.innerHTML = blockDOM;
     const blocks = Array.from(template.content.querySelectorAll<HTMLElement>(

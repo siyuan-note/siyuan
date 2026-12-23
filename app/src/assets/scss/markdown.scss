@@ -259,6 +259,10 @@ button:focus-visible,
   overscroll-behavior: contain;
   z-index: 4;
 
+  [role="menuitemcheckbox"][aria-checked="false"] .b3-menu__icon--small {
+    visibility: hidden;
+  }
+
   &--workspace .b3-menu__label {
     white-space: nowrap;
     overflow: hidden;
@@ -349,6 +353,16 @@ button:focus-visible,
   inset: 0;
   background: var(--b3-mask-background);
   z-index: 1;
+}
+
+.markdown-tree__heading {
+  flex-shrink: 0;
+  margin: 8px 16px 0;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
 }
 
 .markdown-tree__notice {

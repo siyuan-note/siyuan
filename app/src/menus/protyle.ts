@@ -541,7 +541,7 @@ export const refMenu = (protyle: IProtyle, element: HTMLElement) => {
         label: window.siyuan.languages.openByNewWindow,
         icon: "iconOpenWindow",
         click() {
-            openNewWindowById(refBlockId);
+            checkReferenceFold(refBlockId, zoomIn => openNewWindowById(refBlockId, {zoomIn}));
         }
     }).element);
     /// #endif

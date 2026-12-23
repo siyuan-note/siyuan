@@ -1119,7 +1119,9 @@ test("workspace appearance capability persists independent source selections wit
     assert.equal(result.sources.fonts, id);
     await assert.rejects(call(window, "appearance", {sources: {theme: "../secret"}}));
     await assert.rejects(call(window, "preferences", {theme: "light"}));
+    await call(window, "preferences", {fullWidth: true});
     await call(window, "preferences", {mode: "sv"});
+    assert.equal((await call(window, "bootstrap")).preferences.fullWidth, true);
     const persisted = JSON.parse(await fs.readFile(path.join(directory, "config", "preferences.json"), "utf8"));
     assert.equal(persisted.mode, "sv");
     assert.deepEqual(persisted.sources, {theme: id, fonts: id});

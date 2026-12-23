@@ -6,6 +6,7 @@ import type {MarkdownResourceDirectory} from "./resourceDirectories";
 
 export interface MarkdownPreferences {
     mode: "ir" | "wysiwyg" | "sv";
+    fullWidth?: boolean;
     theme?: "system" | "light" | "dark";
     fontSize?: number;
     sources?: Partial<Record<MarkdownAppearanceGroup, string>>;

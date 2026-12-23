@@ -259,6 +259,10 @@ button:focus-visible,
   overscroll-behavior: contain;
   z-index: 4;
 
+  [role="menuitemcheckbox"][aria-checked="false"] .b3-menu__icon--small {
+    visibility: hidden;
+  }
+
   &--workspace .b3-menu__label {
     white-space: nowrap;
     overflow: hidden;

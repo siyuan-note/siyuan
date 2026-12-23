@@ -29,7 +29,7 @@ export const scrollEvent = (protyle: IProtyle, element: HTMLElement) => {
             if (inView || item.getElementsByClassName("av__views--fixed").length ||
                 item.getElementsByClassName("av__row--header--fixed").length ||
                 item.getElementsByClassName("av__row--footer--fixed").length) {
-                stickyRow(item, element, "all");
+                stickyRow(item, element, "all", !!avScrollTimeout);
             }
             visible ||= inView;
         });

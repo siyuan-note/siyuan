@@ -133,6 +133,9 @@ export const searchMarkRender = (protyle: IProtyle, keys: string[], hlId?: strin
             }
             protyle.highlight.ranges.push(item.range);
         });
+        if (protyle.lite && !protyle.highlight.styleElement.parentNode) {
+            protyle.element.append(protyle.highlight.styleElement);
+        }
         CSS.highlights.set("search-mark-" + protyle.highlight.styleElement.dataset.uuid, protyle.highlight.mark);
         if (typeof hlId !== "undefined") {
             CSS.highlights.set("search-mark-hl-" + protyle.highlight.styleElement.dataset.uuid, protyle.highlight.markHL);

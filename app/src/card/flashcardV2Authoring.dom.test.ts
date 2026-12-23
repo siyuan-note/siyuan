@@ -1235,7 +1235,10 @@ const mountBadgeMenu = (source: string) => {
             return button;
         },
         popup: () => element.classList.remove("fn__none"),
+        removeCB: undefined as () => void,
         remove: () => {
+            menu.removeCB?.();
+            menu.removeCB = undefined;
             element.replaceChildren();
             element.classList.add("fn__none");
             menu.data = undefined;
@@ -1251,6 +1254,7 @@ const mountBadgeMenu = (source: string) => {
 const badgeMenuArgument = "(" + mountBadgeMenu.toString() + ")(" + JSON.stringify(authoringSource("../menus/menuToggle.ts")) + ")";
 
 const imageAndBadgeCase = async (imageSource: string, badgeSource: string, authoringSource: string, menuToggle: object) => {
+    let tooltipAnchor: Element;
     const pending: Array<(items: IMenu[]) => void> = [];
     const root = document.createElement("div");
     root.className = "protyle";
@@ -1343,6 +1347,10 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
         "../util/imageURL": {isBrowserRenderableImagePath: () => true},
         "../util/pathName": {isEncryptedBox: (box: string) => box === "encrypted"},
         "./flashcardV2ImageEntry": {createFlashcardFromImage: (image: HTMLImageElement) => opened.push(image.dataset.src)},
+        "../dialog/tooltip": {
+            isTooltipOpenFor: (target: Element) => target === tooltipAnchor,
+            hideTooltip: () => { tooltipAnchor = undefined; },
+        },
         "../menus/menuToggle": menuToggle,
         "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>, writable: boolean) => {
             menus.push([[...blocks.keys()], writable]);
@@ -1450,11 +1458,14 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     const badgeCount = badges.length;
     editor.addEventListener("click", event => handleFlashcardV2Badge(event, protyle));
     const menu = window.siyuan.menus.menu.element;
+    tooltipAnchor = badges[0];
     badges[0].click();
+    const tooltipHidden = !tooltipAnchor && !badges[0].classList.contains("ariaLabel") && badges[0].getAttribute("aria-label") === "Cards";
     const immediate = menu.textContent;
     await new Promise(resolve => setTimeout(resolve, 0));
     badges[0].click();
     const dismissed = menu.classList.contains("fn__none");
+    const tooltipRestored = badges[0].classList.contains("ariaLabel");
     badges[0].click();
     await new Promise(resolve => setTimeout(resolve, 0));
     pending[0]([{label: "Stale"}]);
@@ -1467,6 +1478,7 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     renderFlashcardV2Badge(imageBlock);
     return {
         uploads, uploadSources, messages, opened, undos, menus, immediate, dismissed, afterStaleResult, loaded, badgeCount,
+        tooltipHidden, tooltipRestored,
         transactionSelections, unrelatedSelectionPreserved,
         remainingBadges: editor.querySelectorAll("[data-flashcard-badge]").length,
         original: editor.firstElementChild.textContent, stale: cancel.textContent,
@@ -1490,6 +1502,7 @@ test("image slash upload preserves surrounding text and its document, and the so
         opened: ["assets/diagram.png", "assets/diagram.png", "assets/diagram.png"],
         undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [[["image-block"], true], [["image-block"], true]],
         immediate: "Loading...", dismissed: true, afterStaleResult: "Loading...", loaded: "Preview",
+        tooltipHidden: true, tooltipRestored: true,
         badgeCount: 1, remainingBadges: 0, transactionSelections: [null, "unrelated", null], unrelatedSelectionPreserved: true,
         original: "Keep  the text", stale: "/image", image: "assets/diagram.png", blankImage: "assets/diagram.png",
         pastedImage: "assets/diagram.png", pastePrevented: true,
@@ -1526,6 +1539,7 @@ const overlappingBadgeCase = async (badgeSource: string, css: string, menuToggle
         "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source"}},
         "../util/pathName": {isEncryptedBox: () => false},
         "../menus/menuToggle": menuToggle,
+        "../dialog/tooltip": {isTooltipOpenFor: () => false},
         "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>) => {
             menus.push([...blocks.keys()]);
             return [{label: "Preview"}];

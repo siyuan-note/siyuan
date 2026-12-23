@@ -69,6 +69,9 @@ func TestCheckEncryptedBoxSendScope(t *testing.T) {
 	if _, err := AcquireEncryptedBoxOperations(ctx, []string{boxID}); err != nil {
 		t.Fatal(err)
 	}
+	if !EncryptedBoxScopeActive(ctx) {
+		t.Fatal("background task lost the active notebook lease")
+	}
 	if _, err := CheckEncryptedBoxSendScope(ctx, nil); !errors.Is(err, errEncryptedBoxOutsideSendScope) {
 		t.Fatalf("unapproved notebook returned %v", err)
 	}
@@ -76,6 +79,9 @@ func TestCheckEncryptedBoxSendScope(t *testing.T) {
 		t.Fatalf("approved notebook returned %v, %v", boxes, err)
 	}
 	setEncryptedBoxState(boxID, EncryptedBoxStateLocking)
+	if EncryptedBoxScopeActive(ctx) {
+		t.Fatal("background task can keep waiting after notebook locking begins")
+	}
 	if _, err := CheckEncryptedBoxSendScope(ctx, []string{boxID}); !errors.Is(err, ErrEncryptedBoxNotUnlocked) {
 		t.Fatalf("notebook locking after authorization returned %v", err)
 	}

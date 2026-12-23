@@ -54,6 +54,7 @@ type SessionListResult struct {
 }
 
 type sessionMeta struct {
+	backgroundFailure   string
 	ID                  string `json:"id"`
 	Title               string `json:"title"`
 	CreatedAt           int64  `json:"createdAt"`
@@ -281,6 +282,14 @@ func GetSession(id string) (map[string]any, error) {
 }
 
 func GetSessionState(id string, includeRuntime bool) (map[string]any, error) {
+	return getSessionState(id, includeRuntime, "")
+}
+
+func GetBackgroundSession(id, operationID string) (map[string]any, error) {
+	return getSessionState(id, false, operationID)
+}
+
+func getSessionState(id string, includeRuntime bool, operationID string) (map[string]any, error) {
 	if id == "" || !isValidSessionID(id) {
 		return nil, fmt.Errorf("invalid session id")
 	}
@@ -301,6 +310,18 @@ func GetSessionState(id string, includeRuntime bool) (map[string]any, error) {
 		if err := mergeRuntimeIntoSessionLocked(id, session); err != nil {
 			return nil, err
 		}
+	} else if operationID != "" {
+		runtime, loadErr := loadRuntimeLocked(id)
+		if loadErr != nil {
+			return nil, loadErr
+		}
+		if turn := runtime.ActiveTurn; turn != nil && turn.OperationID == operationID && turn.Mode == "regenerate" {
+			if anchor := findRuntimeUserAnchor(session, turn.UserEntryID); anchor >= 0 {
+				entries, _ := session["entries"].([]any)
+				applyRuntimeUserEdit(entries, anchor, turn)
+				session["entries"] = entries[:anchor+1]
+			}
+		}
 	}
 	permissionMode, err := resolveSessionPermissionModeLocked(id, session)
 	if err != nil {
@@ -318,7 +339,10 @@ func SaveSessionState(data []byte) (int64, map[string]any, error) {
 	lock := sessionLock(meta.ID)
 	lock.Lock()
 	defer lock.Unlock()
+	return saveSessionStateLocked(meta, data)
+}
 
+func saveSessionStateLocked(meta sessionMeta, data []byte) (int64, map[string]any, error) {
 	dir := filepath.Join(sessionsDir(), meta.ID)
 	path := filepath.Join(dir, "session.json")
 
@@ -332,6 +356,8 @@ func SaveSessionState(data []byte) (int64, map[string]any, error) {
 	delete(newData, "recoveryState")
 	delete(newData, "recoveryRevision")
 	delete(newData, "agentRunning")
+	delete(newData, "agentOperationID")
+	delete(newData, "lastAgentFailure")
 	delete(newData, "lastCommittedTurnID")
 	delete(newData, "pluginWorkflow")
 	// 置顶属于独立的列表元数据，旧客户端快照不能覆盖 setPinned 写入的状态。
@@ -367,7 +393,7 @@ func SaveSessionState(data []byte) (int64, map[string]any, error) {
 					// messages 是已废弃的旧会话字段，不再带入新格式；其他未知字段原样保留，
 					// 避免前后端版本不一致时擦除较新版本写入的数据。
 					if k != "messages" && k != "expectedRevision" && k != "commitTurnID" &&
-						k != "recoveryTurnID" && k != "recoveryState" && k != "recoveryRevision" && k != "agentRunning" && k != "pluginWorkflow" {
+						k != "recoveryTurnID" && k != "recoveryState" && k != "recoveryRevision" && k != "agentRunning" && k != "agentOperationID" && k != "pluginWorkflow" {
 						newData[k] = v
 					}
 				}
@@ -379,6 +405,7 @@ func SaveSessionState(data []byte) (int64, map[string]any, error) {
 		return 0, nil, ErrSessionConflict
 	}
 	if commitTurnID != "" {
+		delete(newData, "lastAgentFailure")
 		runtime, err := loadRuntimeLocked(meta.ID)
 		if err != nil {
 			return currentRevision, nil, fmt.Errorf("read agent runtime failed: %w", err)
@@ -389,6 +416,10 @@ func SaveSessionState(data []byte) (int64, map[string]any, error) {
 			}
 			if !isRuntimeTurnTerminal(runtime.ActiveTurn) {
 				return currentRevision, nil, ErrRuntimeNotFinalized
+			}
+			if meta.backgroundFailure != "" {
+				// 只记录原因和对应的用户消息，不把供应商错误原文或本机路径写进会话。
+				newData["lastAgentFailure"] = map[string]string{"reason": meta.backgroundFailure, "userEntryID": runtime.ActiveTurn.UserEntryID}
 			}
 			if err := applyRuntimeTurnToSessionLocked(newData, runtime.ActiveTurn); err != nil {
 				return currentRevision, nil, err

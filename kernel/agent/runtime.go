@@ -139,6 +139,8 @@ func SetSessionPermissionMode(sessionID, mode string) error {
 }
 
 type agentRuntimeTurn struct {
+	OperationID       string         `json:"operationID,omitempty"`
+	Interactions      []SessionEntry `json:"interactions,omitempty"`
 	TurnID            string         `json:"turnID"`
 	Mode              string         `json:"mode"`
 	UserEntryID       string         `json:"userEntryID"`
@@ -448,15 +450,8 @@ func findRuntimeUserAnchor(session map[string]any, userEntryID string) int {
 	return -1
 }
 
-func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeTurn) error {
-	if turn == nil {
-		return nil
-	}
-	entries, _ := session["entries"].([]any)
-	anchor := findRuntimeUserAnchor(session, turn.UserEntryID)
-	if anchor < 0 {
-		return fmt.Errorf("agent runtime user entry not found")
-	}
+// applyRuntimeUserEdit 供会话提交和重连时的回放基线共用。回放时不提前合并正在流式输出的回答。
+func applyRuntimeUserEdit(entries []any, anchor int, turn *agentRuntimeTurn) {
 	if turn.Mode == "regenerate" && turn.UserContent != "" {
 		entry, _ := entries[anchor].(map[string]any)
 		entry["content"] = turn.UserContent
@@ -483,6 +478,18 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 			delete(entry, "editorContext")
 		}
 	}
+}
+
+func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeTurn) error {
+	if turn == nil {
+		return nil
+	}
+	entries, _ := session["entries"].([]any)
+	anchor := findRuntimeUserAnchor(session, turn.UserEntryID)
+	if anchor < 0 {
+		return fmt.Errorf("agent runtime user entry not found")
+	}
+	applyRuntimeUserEdit(entries, anchor, turn)
 
 	// 当前 turn 的 assistant 内容以 runtime 为权威；前端只补充 thinking/confirm/question 等 UI 条目。
 	authoritative := make([]any, 0, len(turn.Delta)+1)
@@ -564,16 +571,20 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 		authoritative = append(authoritative, draft)
 	}
 
-	// regenerate 在启动前已经把旧回答截断到目标 user，因此 user 之后的 UI 条目都属于当前 turn。
-	// assistant 是模型协议消息，数量与前端展示占位并非一一对应。保留 UI 条目后按运行时顺序追加
-	// 权威 assistant，避免按占位序号替换造成思考卡片与中间回复错位。
+	// 托管任务由内核保存交互记录，重新生成时不能把旧回答中的卡片带入新一轮。
 	merged := append([]any(nil), entries[:anchor+1]...)
-	for _, raw := range entries[anchor+1:] {
-		entry, _ := raw.(map[string]any)
-		typeName, _ := entry["type"].(string)
-		switch typeName {
-		case "thinking", "confirm", "question", "snapshot", "rollback":
-			merged = append(merged, raw)
+	if turn.OperationID != "" {
+		for _, interaction := range turn.Interactions {
+			merged = append(merged, interaction)
+		}
+	} else {
+		// 旧客户端提交的 UI 占位与模型协议消息并非一一对应，保留 UI 条目后按运行时顺序追加回答。
+		for _, raw := range entries[anchor+1:] {
+			entry, _ := raw.(map[string]any)
+			switch entry["type"] {
+			case "thinking", "confirm", "question", "snapshot", "rollback":
+				merged = append(merged, raw)
+			}
 		}
 	}
 	merged = append(merged, authoritative...)

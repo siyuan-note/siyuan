@@ -202,6 +202,8 @@ func registerAiRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/ai/reindexEmbedding", contractRouteHandlers(apicontract.AIReindexEmbedding, reindexEmbedding)...)
 	ginServer.Handle("POST", "/api/ai/retryFailedEmbedding", contractRouteHandlers(apicontract.AIRetryFailedEmbedding, retryFailedEmbedding)...)
 	ginServer.Handle("POST", "/api/ai/agent/chat", contractRouteHandlers(apicontract.AIAgentChat, agentChat)...)
+	ginServer.Handle("POST", "/api/ai/agent/watchRun", contractRouteHandlers(apicontract.AIAgentWatchRun, agentWatchRun)...)
+	ginServer.Handle("POST", "/api/ai/agent/stopRun", contractRouteHandlers(apicontract.AIAgentStopRun, agentStopRun)...)
 	ginServer.Handle("POST", "/api/ai/agent/confirm", contractRouteHandlers(apicontract.AIAgentConfirm, agentChatConfirm)...)
 	ginServer.Handle("POST", "/api/ai/agent/setPermission", contractRouteHandlers(apicontract.AIAgentSetPermission, setAgentSessionPermission)...)
 	ginServer.Handle("POST", "/api/ai/agent/setPinned", contractRouteHandlers(apicontract.AISetSessionPinned, setAgentSessionPinned)...)

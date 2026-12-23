@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "Odoslať. Aj po odpojení môže úloha meniť poznámky alebo spôsobiť poplatky",
+	"agentRunIncomplete": "Úloha nebola dokončená. Pred ďalším pokusom skontrolujte, ktoré akcie sa vykonali",
+	"agentStopFailed": "Zastavenie úlohy sa nepodarilo potvrdiť. Znova sa pripojte a skontrolujte jej stav",
 	"preRefGroups": "Skupiny predbežných odkazov: ${x}",
 	"refCloseAction": "Ak sa dokument nenájde",
 	"insertPreBlockRef": "Vložiť predbežný odkaz",

@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "发送。断开连接后任务仍可能修改笔记或产生费用",
+	"agentRunIncomplete": "任务未完成，请先核对哪些操作已经生效再重试",
+	"agentStopFailed": "无法确认任务是否已停止，请重新连接后查看状态",
 	"preRefGroups": "共 ${x} 组预引用",
 	"refCloseAction": "未找到文档时",
 	"insertPreBlockRef": "插入预引用",

@@ -2062,12 +2062,24 @@ var AIEditorChat = define[AIEditorChatRequest, Null]("aiEditorChat", "/api/ai/ed
 
 // gemini-interactions 使用 store=false 和本地会话历史，nativeContent 版本 1 保留完整原生步骤及思考签名。
 // 未知原生版本保留原会话并报错；缺失终止事件、失败或不完整的响应不会执行工具调用。
-// 流式事件按序发送；消费停滞会取消生成，待工具结果和运行时检查点收尾后发送 interrupted。
+// 侧栏默认传入新的 operationID、sessionID、userEntryID 和 contentRevision，由内核托管至完成或停止。
+// 断开或消费停滞仅结束订阅，可用 watchRun 重新接收。旧调用省略 operationID 时断开仍取消生成。
+// 同一会话并行启动返回 409。提交结果未知时先查询 getSession，不要重新发送消息。
 // 同轮重试保留原 thinking 轮次；上下文压缩的 thinking 事件携带该轮 roundID。
 // references 中带 messageID 的条目使用 ⟦id⟧ 定位整条消息引用；title 保存快照，压缩后的历史仍可引用原文。
-var AIAgentChat = define[AIAgentChatRequest, Null]("agentChat", "/api/ai/agent/chat", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, aiAgentSSEOptions(), "POST")
+var AIAgentChat = define[AIAgentChatRequest, Null]("agentChat", "/api/ai/agent/chat", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, aiAgentSSEOptions(true), "POST")
+
+// 重新订阅 getSession 返回的 agentOperationID。重放本轮最近的可显示事件（最多 8 MiB、65536 帧）并继续实时推送，
+// 不会再次执行模型请求或前端工具。任务已结束或标识不匹配返回 409，此时应重新读取会话。
+var AIAgentWatchRun = define[AIAgentRunRequest, Null]("agentWatchRun", "/api/ai/agent/watchRun", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, aiAgentSSEOptions(false), "POST")
+
+// 停止指定会话中的确切操作，不撤销已执行的工具。另一操作占用时返回 409。空闲时在两分钟内阻止同一标识的迟到请求。
+var AIAgentStopRun = define[AIAgentRunRequest, Null]("agentStopRun", "/api/ai/agent/stopRun", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{AdditionalErrorStatuses: []int{409}}, "POST")
+
 var AIMCPOAuthCallback = define[EmptyRequest, BinaryContent]("mcpOAuthCallback", "/api/ai/mcp/oauth/callback/:flowID", PublicAccess, NoBody, HTTPContentOptions(HTTPContentVariant{Status: 200, ContentType: "text/html"}, HTTPContentVariant{Status: 400, ContentType: "text/html"}, HTTPContentVariant{Status: 403, ContentType: "text/plain"}), "GET")
 
+// agentOperationID 仅在有可订阅的内核任务时返回，不属于可写入的会话内容。
+// lastAgentFailure 由内核记录最近一轮未正常结束的用户消息及原因（interrupted、timeout、snapshot、error），下次提交时清除。
 // 会话保留扩展字段。图片附件只持久化来源元数据，不包含图片字节。
 // PDF 预览附件的 path 指向来源 PDF，pdfImage 记录 revision、page 和 object；恢复时认证读取来源并校验版本。
 var AIGetSession = define[AISessionIDRequest, *AISession]("getSession", "/api/ai/agent/getSession", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{AdditionalErrorStatuses: []int{500}}, "POST")

@@ -613,7 +613,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to send. You can customize this shortcut. Stopping a task keeps the text already shown and leaves completed actions in place. If the connection drops, reopen the conversation to recover saved content."
+					"Data": " to send. You can customize this shortcut. Stopping a task keeps the text already shown and leaves completed actions in place. As long as the kernel keeps running, submitted tasks continue when you disconnect or close the client. They may still change notes or incur charges. Reopen the conversation on any client with administrator access to the same kernel to follow progress, respond to pending approvals or questions before they expire, or stop the task."
 				}
 			]
 		},
@@ -1911,7 +1911,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When the app loses focus or is hidden, pending approvals, unanswered questions, and normally completed replies can trigger system notifications. Delivery depends on the client and system notification permissions. Locking the screen or losing the connection does not guarantee that a task will continue."
+					"Data": "When the app loses focus or is hidden, pending approvals, unanswered questions, and normally completed replies can trigger system notifications. Delivery depends on the client and system notification permissions. Actions that require the original client may fail if it disconnects. If the outcome is unclear, check whether the action took effect before trying again. Existing timeouts still apply. Tasks do not resume automatically after a kernel restart."
 				}
 			]
 		},

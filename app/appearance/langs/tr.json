@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "Gönder. Bağlantı kesildikten sonra da görev notları değiştirebilir veya ücret oluşturabilir",
+	"agentRunIncomplete": "Görev tamamlanmadı. Yeniden denemeden önce hangi işlemlerin gerçekleştiğini kontrol edin",
+	"agentStopFailed": "Görevin durduğu doğrulanamadı. Durumunu kontrol etmek için yeniden bağlanın",
 	"preRefGroups": "Ön başvuru grupları: ${x}",
 	"refCloseAction": "Belge bulunamadığında",
 	"insertPreBlockRef": "Ön başvuru ekle",

@@ -3,7 +3,7 @@ import {toggleMenu} from "../../../menus/menuToggle";
 import {fetchWithAppId} from "../../../util/fetchWithAppId";
 import {Model} from "../../Model";
 import type {App} from "../../../index";
-import {AGENT_USER_STOP, AgentHttpError, type BuiltinAgentTitleScope, fetchAgentSSE, IEditorContext, ISSEResult, IToolEffects} from "./agentSSE";
+import {AGENT_USER_STOP, AgentHttpError, type BuiltinAgentTitleScope, fetchAgentSSE, watchAgentRun, IEditorContext, ISSEResult, IToolEffects} from "./agentSSE";
 import {genUUID} from "../../../util/genID";
 import {AGENT_QUOTE_SELECTOR, AgentQuote, quotePreview, readAgentQuote} from "./agentQuote";
 import {bindSelectionQuote} from "./selectionQuote";
@@ -244,11 +244,13 @@ export class AgentChat extends Model {
     private composerResize?: ReturnType<typeof bindAgentComposerResize>;
     private composer: ReturnType<typeof mountComposer> | null = null;
     private sendBtn: HTMLElement;
-    private stopBtn: HTMLElement;
+    private stopBtn: HTMLButtonElement;
     private queueElement: HTMLElement;
     private queueRenderState = "";
     private queuedMessages = new AgentMessageQueue<QueuedAgentMessage>();
     private startingSessionID = "";
+    private runRefreshTimer = 0;
+    private runRefreshDelay = 500;
     private sessionViewChanging = false;
     private destroyed = false;
     private notifiedSessions = new Set<string>();
@@ -433,6 +435,8 @@ export class AgentChat extends Model {
         this.stopBuiltinAccountWatch?.();
         this.unbindSelectionQuote?.();
         this.destroyed = true;
+        window.clearTimeout(this.runRefreshTimer);
+        this.sessionRuns.disconnect();
         this.pendingNotificationTarget = undefined;
         this.notifiedSessions.forEach(sessionID => clearAgentInteractionNotifications(sessionID));
         this.notifiedSessions.clear();
@@ -570,7 +574,7 @@ export class AgentChat extends Model {
             '<span class="agent-chat__reasoning-effort-label"></span></button>' +
             "</div>" +
             '<button class="agent-chat__send b3-button b3-button--icon b3-button--text ariaLabel" aria-label="' +
-            escapeAriaLabel((L.agentSend || "Send") +
+            escapeAriaLabel((L.agentSendTask || L.agentSend || "Send") +
                 updateHotkeyAfterTip(window.siyuan.config.keymap.general.agentSend.custom)) +
             '"><svg><use xlink:href="#iconSend"></use></svg></button>' +
             '<button class="agent-chat__stop b3-button b3-button--icon b3-button--cancel fn__none ariaLabel" aria-label="' + (L.agentStop || "Stop") + '"><svg><use xlink:href="#iconSquareStop"></use></svg></button>' +
@@ -584,7 +588,7 @@ export class AgentChat extends Model {
         this.composerResize = bindAgentComposerResize(panel, this.composerHost,
             panel.querySelector(".agent-chat__input-resize .protyle-block-resize"));
         this.sendBtn = panel.querySelector(".agent-chat__send") as HTMLElement;
-        this.stopBtn = panel.querySelector(".agent-chat__stop") as HTMLElement;
+        this.stopBtn = panel.querySelector(".agent-chat__stop") as HTMLButtonElement;
         this.queueElement = panel.querySelector(".agent-chat__queue");
         this.queueRenderState = "";
         this.imageUploadButton = panel.querySelector(".agent-chat__image-upload") as HTMLButtonElement;
@@ -1161,7 +1165,7 @@ export class AgentChat extends Model {
                             undefined,
                             undefined,
                             userEntryId,
-                            SessionStore.getRevision(run.sessionID));
+                            SessionStore.getRevision(run.sessionID), undefined, run);
                     } finally {
                         await this.runController.finish(run);
                     }
@@ -1611,7 +1615,18 @@ export class AgentChat extends Model {
                     this.clearRunAbortController(run);
                     clearAgentInteractionNotifications(run.sessionID);
                     this.notifiedSessions.delete(run.sessionID);
-                    if (run.finishedNormally && !run.detached && this.sessionId === run.sessionID) {
+                    if (run.disconnected) {
+                        this.queuedMessages.pause(run.sessionID);
+                        if (this.sessionId === run.sessionID && !this.destroyed) {
+                            this.mirrorLocked = true;
+                            this.currentTurnID = "";
+                            this.requestStartTime = 0;
+                            this.setStreaming(false);
+                            this.scheduleRunRefresh(run.sessionID);
+                        }
+                        return;
+                    }
+                    if (run.finishedNormally && !run.watching && !run.detached && this.sessionId === run.sessionID) {
                         void this.sendQueuedMessage();
                     }
                 },
@@ -2090,7 +2105,47 @@ export class AgentChat extends Model {
         }
     }
 
-    // 镜像端从磁盘拉取整条会话权威数据重绘。仅 entries 变化时清空重绘，避免无谓跳变。
+    // 断线后只读取权威会话。即使首个 turn 事件未到达，也不能重发用户消息。
+    private scheduleRunRefresh(sessionID: string) {
+        window.clearTimeout(this.runRefreshTimer);
+        this.runRefreshTimer = window.setTimeout(async () => {
+            if (this.destroyed || this.sessionId !== sessionID || this.sessionRuns.get(sessionID)) {
+                return;
+            }
+            try {
+                await this.reloadFromDisk(true);
+            } catch (e) {
+                console.error("refresh agent run failed:", e);
+            }
+            if (this.sessionId === sessionID && !this.destroyed && this.mirrorLocked && !this.sessionRuns.get(sessionID)) {
+                this.runRefreshDelay = Math.min(this.runRefreshDelay * 2, 10000);
+                this.scheduleRunRefresh(sessionID);
+            }
+        }, this.runRefreshDelay);
+    }
+
+    private async watchRun(session: AgentSession) {
+        if (!session.agentOperationID || !session.agentRunning || this.destroyed || this.sessionId !== session.id ||
+            this.sessionRuns.get(session.id) || this.isStreaming) {
+            return;
+        }
+        this.mirrorLocked = false;
+        this.pendingRecoverySessionIDs.delete(session.id);
+        this.removeMirrorPlaceholder();
+        this.currentTurnID = "";
+        this.requestStartTime = Date.now();
+        const run = this.runController.begin();
+        run.operationID = session.agentOperationID;
+        run.watching = true;
+        this.setStreaming(true);
+        try {
+            await watchAgentRun(run, event => this.runController.handleEvent(run, event),
+                err => this.handleSessionRunError(run, err));
+        } finally {
+            await this.runController.finish(run);
+        }
+    }
+
     private async reloadFromDisk(forceRender = false, saveError?: unknown) {
         const conflict = saveError && saveError instanceof SessionRevisionConflict ? saveError : undefined;
         forceRender ||= !!conflict;
@@ -2103,7 +2158,12 @@ export class AgentChat extends Model {
         if (!session) {
             return;
         }
-        if (this.pendingRecoverySessionIDs.has(targetSessionId) && session.agentRunning) {
+        if (this.sessionRuns.get(targetSessionId)?.operationID && this.isStreaming) {
+            return;
+        }
+        if (session.agentOperationID) {
+            forceRender = true;
+        } else if (this.pendingRecoverySessionIDs.has(targetSessionId) && session.agentRunning) {
             this.updateSessionRunLock(session);
             return;
         }
@@ -2144,6 +2204,9 @@ export class AgentChat extends Model {
             this.scrollToBottom(true);
         } else {
             this.restoreScrollTop(savedScroll);
+        }
+        if (session.agentOperationID) {
+            void this.watchRun(session);
         }
         // 重绘会清空 DOM（含占位条）；若仍处于其他实例的流式中，重新显示占位条。
         if (this.mirrorLocked) {
@@ -2480,6 +2543,8 @@ export class AgentChat extends Model {
                     const activeRun = this.sessionRuns.get(session.id);
                     if (activeRun) {
                         this.runController.attach(activeRun);
+                    } else if (session.agentOperationID) {
+                        void this.watchRun(session);
                     } else if (this.mirrorLocked) {
                         this.showMirrorPlaceholder();
                     } else {
@@ -2776,6 +2841,15 @@ export class AgentChat extends Model {
                     break;
             }
         }
+        const failure = session.lastAgentFailure;
+        if (failure && !session.agentRunning && !this.isStreaming && !this.sessionErrors.has(session.id)) {
+            const labels = window.siyuan.languages;
+            this.sessionErrors.set(session.id, {
+                message: failure.reason === "timeout" ? labels._kernel[379] : labels.agentRunIncomplete,
+                userEntryID: failure.userEntryID,
+                snapshotFailed: failure.reason === "snapshot",
+            });
+        }
         const error = this.sessionErrors.get(session.id);
         if (error) {
             const lastUser = [...displayEntries].reverse().find(entry => entry.type === "user");
@@ -3038,7 +3112,8 @@ export class AgentChat extends Model {
             return;
         }
         if (!queued && (this.isCurrentSessionRunning() || this.queuedMessages.get(sessionID).length > 0)) {
-            if (this.isCurrentSessionRunning() && !this.sessionRuns.get(sessionID)) {
+            const run = this.sessionRuns.get(sessionID);
+            if (this.isCurrentSessionRunning() && (!run || run.watching || run.stopping)) {
                 return;
             }
             this.queuedMessages.add(sessionID, {
@@ -3174,6 +3249,8 @@ export class AgentChat extends Model {
                 frontendCapabilities,
                 userEntryId,
                 SessionStore.getRevision(run.sessionID),
+                undefined,
+                run,
             );
             if (title && !run.detached && this.sessionId === run.sessionID) this.tryGenerateTitle(title);
         } finally {
@@ -3395,7 +3472,11 @@ export class AgentChat extends Model {
     private async handleSSEEvent(event: ISSEResult) {
         try {
             switch (event.type) {
+                case "interaction_closed":
+                    this.closeRunInteraction(event.id, event.status);
+                    break;
                 case "turn":
+                    this.runRefreshDelay = 500;
                     this.currentTurnID = event.turnID;
                     break;
                 case "content":
@@ -3499,9 +3580,14 @@ export class AgentChat extends Model {
             }
         } catch (e) {
             console.error("agent SSE event handler error:", e, event);
+            const run = this.sessionRuns.get(this.sessionId);
             if (this.abortController) {
                 this.abortController.abort();
                 this.abortController = null;
+            }
+            if (run?.operationID) {
+                run.disconnected = true;
+                return;
             }
             this.flushTokenUpdate();
             this.requestStartTime = 0;
@@ -4331,6 +4417,7 @@ export class AgentChat extends Model {
                 lastUserEntry.id,
                 SessionStore.getRevision(run.sessionID),
                 editedData?.blockHTML,
+                run,
             );
         } finally {
             await this.runController.finish(run);
@@ -4442,11 +4529,20 @@ export class AgentChat extends Model {
         }
         this.updateTokenDisplay();
         const sessionID = this.sessionId;
-        const canonicalSession = await this.saveSession(this.currentTurnID);
+        const run = this.sessionRuns.get(sessionID);
+        const canonicalSession = run?.operationID ? await SessionStore.load(sessionID) : await this.saveSession(this.currentTurnID);
+        if (run?.operationID && (!canonicalSession || canonicalSession.agentRunning)) {
+            // 终止事件与读取结果之间也可能断网或开始下一轮。不能用旧版本继续发送排队消息。
+            run.disconnected = true;
+            return;
+        }
+        if (run?.operationID && this.sessionId === sessionID) {
+            this.currentTurnID = "";
+            this.pendingRecoverySessionIDs.delete(sessionID);
+        }
         this.pendingEditDraft = null;
         if (this.sessionId === sessionID) {
-            // 提交时后端会用 runtime 重建本轮 assistant/tool 结果。直接采用提交响应中的权威会话，
-            // 避免下一轮普通保存又用前端流式快照覆盖，也避免额外 GET 的失败/乱序窗口。
+            // 内核按检查点合并本轮结果。必须采用已提交的会话，避免下一轮保存覆盖工具结果。
             if (canonicalSession) {
                 const atBottom = this.isScrolledToBottom();
                 const savedScroll = this.messagesContainer.scrollTop;
@@ -4718,8 +4814,31 @@ export class AgentChat extends Model {
     private async stopGeneration() {
         const sessionID = this.sessionId;
         const sessionRun = this.sessionRuns.get(sessionID);
-        if (sessionRun?.controller.signal.aborted) return;
+        if (sessionRun?.controller.signal.aborted || sessionRun?.stopping) return;
         this.queuedMessages.pause(sessionID);
+        if (sessionRun?.operationID) {
+            sessionRun.stopping = true;
+            this.updateSendButtonState();
+            try {
+                const response = await fetchWithAppId("/api/ai/agent/stopRun", {
+                    method: "POST",
+                    headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({sessionID, operationID: sessionRun.operationID}),
+                    signal: AbortSignal.timeout(10000),
+                });
+                if (!response.ok || (await response.json()).code !== 0) {
+                    throw new Error("stop agent operation failed");
+                }
+            } catch (error) {
+                console.error("stop agent run failed:", error);
+                if (this.sessionRuns.get(sessionID) === sessionRun) {
+                    sessionRun.stopping = false;
+                    this.updateSendButtonState();
+                    showMessage(window.siyuan.languages.agentStopFailed);
+                }
+            }
+            return;
+        }
         this.pendingRecoverySessionIDs.add(sessionID);
         if (sessionRun?.detached) {
             this.sessionRuns.abort(sessionID, new DOMException(AGENT_USER_STOP, "AbortError"));
@@ -4927,8 +5046,36 @@ export class AgentChat extends Model {
         }
     }
 
+    private closeRunInteraction(id: string, status: string) {
+        const card = Array.from(this.messagesContainer.querySelectorAll<HTMLElement>("[data-agent-interaction-id]"))
+            .find(element => element.dataset.agentInteractionId === id);
+        if (!card) {
+            return;
+        }
+        const kind = card.dataset.agentInteractionType === "question" ? "question" : "confirm";
+        const entry = this.entries.find(item => item.id === card.dataset.messageId) ||
+            this.pendingConfirms.find(item => item.id === card.dataset.messageId);
+        if (entry?.type === "confirm" || entry?.type === "question") {
+            entry.status = status;
+        }
+        clearAgentInteractionNotifications(this.sessionId, {sessionID: this.sessionId, kind, interactionID: id});
+        const labels = window.siyuan.languages;
+        const actions = card.querySelector(".agent-chat__confirm-actions, .agent-chat__question-submit");
+        if (actions) {
+            const label = document.createElement("span");
+            label.className = "agent-chat__confirm-done";
+            label.textContent = status === "submitted" ? labels.agentQuestionSubmitted :
+                status === "approved" ? labels.agentConfirmApprove : status === "always" ? labels.agentConfirmAlways :
+                    status === "rejected" ? labels.agentConfirmReject : labels.agentNotificationExpired;
+            actions.replaceChildren(label);
+        }
+        card.classList.add("agent-chat__msg--confirmed");
+        card.querySelectorAll<HTMLInputElement>("input, textarea, button").forEach(input => input.disabled = true);
+    }
+
     private async postConfirm(confirmID: string, approved: boolean, always: boolean,
                               sessionID: string, confirmEntryID: string): Promise<boolean> {
+        const hosted = this.sessionRuns.get(sessionID)?.operationID;
         const body: Record<string, unknown> = {confirmID: confirmID, approved: approved};
         if (always) {
             body.always = true;
@@ -4962,7 +5109,9 @@ export class AgentChat extends Model {
             this.applyPermissionMode("allowSession");
         }
         try {
-            await this.saveSession();
+            if (!hosted) {
+                await this.saveSession();
+            }
         } catch (e) {
             console.error("save agent confirmation state failed:", e);
         }
@@ -5132,6 +5281,9 @@ export class AgentChat extends Model {
                 inputs.forEach((input) => input.disabled = true);
                 const accepted = await this.postQuestionAnswer(questionID, answers, sessionID, questionEntryId);
                 if (!accepted) {
+                    if (el.classList.contains("agent-chat__msg--confirmed")) {
+                        return;
+                    }
                     (submitBtn as HTMLButtonElement).disabled = false;
                     inputs.forEach((input) => input.disabled = false);
                     showMessage(window.siyuan.languages._kernel[28], 3000);
@@ -5152,6 +5304,7 @@ export class AgentChat extends Model {
 
     private async postQuestionAnswer(questionID: string, answers: string[],
                                      sessionID: string, questionEntryID: string): Promise<boolean> {
+        const hosted = this.sessionRuns.get(sessionID)?.operationID;
         try {
             const resp = await fetchWithAppId("/api/ai/agent/question", {
                 method: "POST",
@@ -5180,7 +5333,9 @@ export class AgentChat extends Model {
             entry.answers = answers;
         }
         try {
-            await this.saveSession();
+            if (!hosted) {
+                await this.saveSession();
+            }
         } catch (e) {
             console.error("save agent question state failed:", e);
         }
@@ -5559,7 +5714,10 @@ export class AgentChat extends Model {
         const uploading = this.composer?.isUploading() || false;
         const starting = this.startingSessionID === this.sessionId;
         const run = sessionRunning ? this.sessionRuns.get(this.sessionId) : undefined;
-        const disabled = (sessionRunning && (!run || run.controller.signal.aborted)) || starting || !this.selectedModel ||
+        if (this.stopBtn) {
+            this.stopBtn.disabled = !!run?.stopping;
+        }
+        const disabled = (sessionRunning && (!run || run.watching || run.stopping || run.controller.signal.aborted)) || starting || !this.selectedModel ||
             this.sessionViewChanging || modelUnavailable || uploading || !this.hasComposerInput();
         if (disabled) {
             this.sendBtn.setAttribute("disabled", "disabled");
@@ -5579,7 +5737,7 @@ export class AgentChat extends Model {
         }
         const L = window.siyuan.languages;
         const sendLabel = sessionRunning || this.queuedMessages.get(this.sessionId).length > 0 ?
-            L.agentQueueMessage : L.agentSend;
+            L.agentQueueMessage : L.agentSendTask || L.agentSend;
         if (sendLabel) {
             this.sendBtn.setAttribute("aria-label", sendLabel +
                 updateHotkeyAfterTip(window.siyuan.config.keymap.general.agentSend.custom));

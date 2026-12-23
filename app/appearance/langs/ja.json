@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "送信。切断後もタスクによってノートが変更されたり、料金が発生したりする場合があります",
+	"agentRunIncomplete": "タスクが完了しませんでした。再試行する前に、どの操作が反映されたか確認してください",
+	"agentStopFailed": "タスクが停止したか確認できませんでした。再接続して状態を確認してください",
 	"preRefGroups": "事前参照のグループ数：${x}",
 	"refCloseAction": "文書が見つからない場合",
 	"insertPreBlockRef": "事前参照を挿入",

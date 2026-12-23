@@ -126,7 +126,19 @@ type AIFrontendCapability struct {
 	Generation    uint64                   `json:"generation" api:"optional,nullable"`
 }
 
+type AIAgentRunRequest struct {
+	SessionID   string `json:"sessionID"`
+	OperationID string `json:"operationID"`
+}
+
+type AISSEInteractionClosed struct {
+	ID     string `json:"id"`
+	Status string `json:"status"`
+}
+
 type AIAgentChatRequest struct {
+	// 新版侧栏为每次发送生成唯一标识，旧调用省略时沿用请求级生命周期。
+	OperationID string `json:"operationID,omitempty" api:"optional"`
 	// 兼容先获取发送快照的客户端。直接发送思源内置模型请求时只需提供计费请求键。
 	BuiltinRequestKey    string                 `json:"builtinRequestKey,omitempty" api:"optional"`
 	SessionID            string                 `json:"sessionID" api:"optional,nullable"`
@@ -143,7 +155,13 @@ type AIAgentChatRequest struct {
 	ReasoningEffort      string                 `json:"reasoningEffort,omitempty" api:"optional,nullable"`
 }
 
+type AIAgentFailure struct {
+	UserEntryID string `json:"userEntryID"`
+	Reason      string `json:"reason"`
+}
+
 type AISessionFields struct {
+	LastAgentFailure      *AIAgentFailure  `json:"lastAgentFailure,omitempty" api:"optional,nullable"`
 	ID                    string           `json:"id"`
 	Title                 string           `json:"title,omitempty" api:"optional,nullable"`
 	Titled                bool             `json:"titled,omitempty" api:"optional,nullable"`
@@ -172,6 +190,7 @@ type AISessionFields struct {
 	RecoveryTurnID      string `json:"recoveryTurnID,omitempty" api:"optional,nullable"`
 	RecoveryState       string `json:"recoveryState,omitempty" api:"optional,nullable"`
 	RecoveryRevision    int64  `json:"recoveryRevision,omitempty" api:"optional,nullable"`
+	AgentOperationID    string `json:"agentOperationID,omitempty" api:"optional"`
 	AgentRunning        bool   `json:"agentRunning,omitempty" api:"optional,nullable"`
 }
 type AISessionSaveData struct {
@@ -263,13 +282,16 @@ type AISSEBuiltinRequest struct {
 func aiEditorSSEOptions() ResponseOptions {
 	return SSEOptions(SSEEvent[AISSEStart]("start"), SSEEvent[AISSEToken]("reasoning"), SSEEvent[AISSEToken]("content"), SSEEvent[AISSEMessage]("error"), SSEEvent[AISSEMessage]("truncated"), SSEEvent[AISSEFinish]("done"))
 }
-func aiAgentSSEOptions() ResponseOptions {
-	options := SSEOptions(SSEEvent[AISSETurn]("turn"), SSEEvent[AISSEToken]("content"), SSEEvent[AISSEThinking]("thinking"),
+func aiAgentSSEOptions(owner bool) ResponseOptions {
+	events := []SSEEventDefinition{SSEEvent[AISSETurn]("turn"), SSEEvent[AISSEToken]("content"), SSEEvent[AISSEThinking]("thinking"),
 		SSEEvent[AISSEToken]("reasoning"), SSEEvent[AISSEConfirm]("confirm"), SSEEvent[AIPermissionData]("permission"),
 		SSEEvent[AISSEToolCall]("tool_call"), SSEEvent[AISSEToolResult]("tool_result"), SSEEvent[AISSEAgentError]("error"),
 		SSEEvent[AISSEMessage]("interrupted"), SSEEvent[AISSEUsage]("usage"), SSEEvent[AISSETurn]("done"), SSEEvent[AISSERetry]("retry"),
-		SSEEvent[AISSEQuestion]("question"), SSEEvent[AISSEBrowserCapabilityCall]("browser_capability_call"),
-		SSEEvent[AISSESnapshot]("snapshot"), SSEEvent[AISSEBuiltinRequest]("builtin_request"))
+		SSEEvent[AISSEQuestion]("question"), SSEEvent[AISSEInteractionClosed]("interaction_closed"), SSEEvent[AISSESnapshot]("snapshot")}
+	if owner {
+		events = append(events, SSEEvent[AISSEBrowserCapabilityCall]("browser_capability_call"), SSEEvent[AISSEBuiltinRequest]("builtin_request"))
+	}
+	options := SSEOptions(events...)
 	options.AdditionalErrorStatuses = []int{409}
 	return options
 }

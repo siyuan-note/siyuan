@@ -11,6 +11,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"strconv"
 	"sync"
@@ -43,6 +44,7 @@ type agentChatReq struct {
 }
 
 type runningSession struct {
+	run       *agentRun
 	app       string
 	turnID    string
 	committed bool
@@ -147,6 +149,10 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 	if err != nil {
 		return apicontract.Failure[apicontract.Null](-1, err.Error())
 	}
+	background := request.OperationID != ""
+	if background && (req.SessionID == "" || req.UserEntryID == "" || req.ContentRevision == nil || *req.ContentRevision < 0 || len(request.OperationID) > 96) {
+		return apicontract.Failure[apicontract.Null](-1, "invalid agent operation")
+	}
 	selectedProvider, selectedModel := resolveAgentProvider(confAISnapshot, req.Model)
 	if selectedProvider == nil || selectedModel == nil {
 		return apicontract.Failure[apicontract.Null](-1, model.Conf.Language(193))
@@ -196,6 +202,14 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 				}
 				return nil
 			}
+			if background {
+				// BeforeSend 仍须先保存每轮原键。通知仅供发起端实时显示，不等待连接刷新。
+				data := apicontract.AISSEBuiltinRequest{RequestKey: round.RequestKey}
+				if round.RequestKey == managedRound.RequestKey && request.Message != "" && running.run.ownerConnected.Load() && managedRound.Session.Current() {
+					data.TitleSnapshotID = storeBuiltinAITitleForApp(running.app, managedRound, builtinAITitleSourceDigest(request.Message, managedHistory.ResolvedMessage))
+				}
+				return round, running.run.notifyBuiltin(data)
+			}
 			// 先交付该轮原键，断流后界面可用它查询结算。
 			notice := builtinAgentRoundNotice{key: round.RequestKey, flushed: make(chan struct{})}
 			select {
@@ -229,20 +243,39 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 
 	app := running.app
 
+	parent := c.Request.Context()
+	var release func()
+	if background {
+		// 不能把 Gin 请求的租约带到响应结束之后。在原租约有效时为任务独立取得所需租约。
+		parent, release = model.WithEncryptedBoxOperationScope(context.Background())
+		if _, err = model.AcquireEncryptedBoxOperations(parent, managedHistory.AllowedNotebookIDs); err != nil {
+			release()
+			return apicontract.Failure[apicontract.Null](-1, "FORBIDDEN")
+		}
+	} else if managed {
+		parent = encryptedBoxRequestScope(c)
+	}
 	// 实例级互斥：同一 session 同时只允许一个活跃流。
 	// 检查和占用在同一把锁内完成，成功占用后才启动 Agent goroutine。
 	sessionsMu.Lock()
-	if _, ok := runningSessions[req.SessionID]; ok {
+	if background && agentStopPendingLocked(req.SessionID, request.OperationID) {
 		sessionsMu.Unlock()
+		release()
+		return apicontract.Failure[apicontract.Null](-1, model.Conf.Language(468))
+	}
+	if runningSessions[req.SessionID] != nil || agentExiting || util.IsExiting.Load() || (background && len(runningSessions) >= maxBackgroundRuns) {
+		sessionsMu.Unlock()
+		if release != nil {
+			release()
+		}
 		return apicontract.AIAgentChat.WithHTTPStatus(apicontract.Failure[apicontract.Null](-1, "session is busy in another instance"), http.StatusConflict)
 	}
 	if managed && findBuiltinAgentOperationLocked(managedRound.Session, app, managedRound.RequestKey) != nil {
 		sessionsMu.Unlock()
+		if release != nil {
+			release()
+		}
 		return apicontract.AIAgentChat.WithHTTPStatus(apicontract.Failure[apicontract.Null](-1, "REQUEST_IN_PROGRESS"), http.StatusConflict)
-	}
-	parent := c.Request.Context()
-	if managed {
-		parent = encryptedBoxRequestScope(c)
 	}
 	ctx, cancel := context.WithCancelCause(parent)
 	ctx = util.ContextWithOpenAIResponsesBaseURL(ctx, selectedProvider.BaseURL)
@@ -251,9 +284,21 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 		maxRetries = 0
 		running.builtin.cancel = cancel
 	}
+	if background {
+		authorized := agentRunAuthorization(c)
+		run := newAgentRun(request.OperationID, cancel, func() bool {
+			return authorized() && (!managed || managedRound.Session.Current()) && model.EncryptedBoxScopeActive(parent)
+		})
+		running.run = run
+		ctx = agent.ContextWithBackgroundRun(ctx, agent.BackgroundRun{
+			OperationID: request.OperationID, BrowserConnected: run.ownerConnected.Load,
+			Authorized: func() bool { return !run.stopping.Load() && run.authorized() },
+		})
+	}
 	runningSessions[req.SessionID] = running
 	sessionsMu.Unlock()
-	return apicontract.StreamSSE[apicontract.Null](func(_ http.ResponseWriter, _ *http.Request) {
+
+	start := func() <-chan agent.AgentEvent {
 
 		contentRevision := int64(-1)
 		if req.ContentRevision != nil {
@@ -262,10 +307,17 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 		contextLimit := agent.ResolveModelContextLimit(selectedProvider.BaseURL, selectedModel.Name, selectedModel.ContextLength)
 		imageCapabilityKey := fmt.Sprintf("%s\x00%s\x00%s\x00%s\x00%s",
 			selectedProvider.ID, selectedModel.ID, selectedProvider.BaseURL, selectedProvider.Protocol, selectedModel.Name)
-		eventCh := agent.AgentChat(ctx, client, selectedProvider.Protocol, selectedModel.Name, imageCapabilityKey,
+		return agent.AgentChat(ctx, client, selectedProvider.Protocol, selectedModel.Name, imageCapabilityKey,
 			contextLimit, req.SessionID, req.UserEntryID, contentRevision, req.Message, req.BlockHTML, req.Language,
 			req.References, req.EditorContext, req.FrontendCapabilities, req.Regenerate, confirmTimeout, maxRetries,
 			req.ReasoningEffort, requestTimeout, streamIdleTimeout)
+	}
+	if background {
+		go running.serveRun(ctx, req.SessionID, start(), release, confAISnapshot.Agent.SessionTimeout)
+		return running.run.subscribe(c, true)
+	}
+	return apicontract.StreamSSE[apicontract.Null](func(_ http.ResponseWriter, _ *http.Request) {
+		eventCh := start()
 		defer cancel(nil)
 		streamClosed := false
 		defer func() {
@@ -382,7 +434,7 @@ func finishRunningSession(sessionID string, running *runningSession) {
 	delete(runningSessions, sessionID)
 	sessionsMu.Unlock()
 	broadcastAgentSessionChanged(running.app, sessionID, "streamEnd")
-	if uncommitted {
+	if uncommitted || running.run != nil {
 		util.BroadcastByType("agentChat", "agentSessionChanged", 0, "", map[string]string{
 			"sessionID": sessionID,
 			"action":    "update",
@@ -501,7 +553,16 @@ func getSessionContract(c *gin.Context, req apicontract.AISessionIDRequest) apic
 			return apicontract.AIGetSession.WithHTTPStatus(apicontract.Failure[*apicontract.AISession](-1, err.Error()), http.StatusInternalServerError)
 		}
 	}
-	session, err := agent.GetSessionState(req.ID, !running)
+	var session map[string]any
+	var err error
+	if current := runningSessions[req.ID]; running && current.run != nil && current.turnID != "" && current.run.authorized() {
+		session, err = agent.GetBackgroundSession(req.ID, current.run.operationID)
+		if err == nil && session["lastCommittedTurnID"] != current.turnID {
+			session["agentOperationID"] = current.run.operationID
+		}
+	} else {
+		session, err = agent.GetSessionState(req.ID, !running)
+	}
 	if err == nil && running {
 		session["agentRunning"] = true
 	}
@@ -548,7 +609,7 @@ func saveSessionContract(c *gin.Context, req apicontract.AISession) apicontract.
 	}
 	sessionsMu.Lock()
 	running := runningSessions[meta.ID]
-	if running != nil && running.app != c.GetHeader("X-SiYuan-App-ID") {
+	if running != nil && (running.run != nil || running.app != c.GetHeader("X-SiYuan-App-ID")) {
 		sessionsMu.Unlock()
 		return apicontract.AISaveSession.WithHTTPStatus(apicontract.Failure[apicontract.AISessionSaveData](-1, "session is running in another instance"), http.StatusConflict)
 	}
@@ -657,6 +718,10 @@ type sessionMeta struct {
 }
 
 func writeSSE(c *gin.Context, event agent.AgentEvent) error {
+	return encodeAgentEvent(c.Writer, event)
+}
+
+func encodeAgentEvent(writer io.Writer, event agent.AgentEvent) error {
 	var arguments map[string]apicontract.JSONValue
 	switch event.Type {
 	case "confirm", "tool_call", "question", "browser_capability_call":
@@ -670,18 +735,20 @@ func writeSSE(c *gin.Context, event agent.AgentEvent) error {
 	}
 	switch event.Type {
 	case "turn":
-		return writeSSEEvent(c, "turn", apicontract.AISSETurn{TurnID: event.TurnID})
+		return encodeSSEEvent(writer, "turn", apicontract.AISSETurn{TurnID: event.TurnID})
+	case "interaction_closed":
+		return encodeSSEEvent(writer, event.Type, apicontract.AISSEInteractionClosed{ID: event.CallID, Status: event.Result})
 	case "content":
-		return writeSSEEvent(c, "content", apicontract.AISSEToken{Token: event.Token})
+		return encodeSSEEvent(writer, "content", apicontract.AISSEToken{Token: event.Token})
 	case "thinking":
-		return writeSSEEvent(c, "thinking", apicontract.AISSEThinking{
+		return encodeSSEEvent(writer, "thinking", apicontract.AISSEThinking{
 			Reasoning: event.Reasoning,
 			RoundID:   event.RoundID,
 		})
 	case "reasoning":
-		return writeSSEEvent(c, "reasoning", apicontract.AISSEToken{Token: event.Token})
+		return encodeSSEEvent(writer, "reasoning", apicontract.AISSEToken{Token: event.Token})
 	case "confirm":
-		return writeSSEEvent(c, "confirm", apicontract.AISSEConfirm{
+		return encodeSSEEvent(writer, "confirm", apicontract.AISSEConfirm{
 			Name:      event.Name,
 			Arguments: arguments,
 			ConfirmID: event.ConfirmID,
@@ -689,29 +756,29 @@ func writeSSE(c *gin.Context, event agent.AgentEvent) error {
 			Forced:    event.ForcedConfirm,
 		})
 	case agent.AgentEventPermission:
-		return writeSSEEvent(c, agent.AgentEventPermission, apicontract.AIPermissionData{
+		return encodeSSEEvent(writer, agent.AgentEventPermission, apicontract.AIPermissionData{
 			PermissionMode: event.PermissionMode,
 		})
 	case "tool_call":
-		return writeSSEEvent(c, "tool_call", apicontract.AISSEToolCall{
+		return encodeSSEEvent(writer, "tool_call", apicontract.AISSEToolCall{
 			Name:      event.Name,
 			CallID:    event.ToolCallID,
 			RoundID:   event.RoundID,
 			Arguments: arguments,
 		})
 	case "tool_result":
-		return writeSSEEvent(c, "tool_result", apicontract.AISSEToolResult{
+		return encodeSSEEvent(writer, "tool_result", apicontract.AISSEToolResult{
 			Name:    event.Name,
 			CallID:  event.ToolCallID,
 			RoundID: event.RoundID,
 			Result:  event.Result,
 		})
 	case "error":
-		return writeSSEEvent(c, "error", apicontract.AISSEAgentError{Message: event.Error, SnapshotFailed: event.SnapshotFailed})
+		return encodeSSEEvent(writer, "error", apicontract.AISSEAgentError{Message: event.Error, SnapshotFailed: event.SnapshotFailed})
 	case "interrupted":
-		return writeSSEEvent(c, "interrupted", apicontract.AISSEMessage{Message: event.Error})
+		return encodeSSEEvent(writer, "interrupted", apicontract.AISSEMessage{Message: event.Error})
 	case "usage":
-		return writeSSEEvent(c, "usage", apicontract.AISSEUsage{
+		return encodeSSEEvent(writer, "usage", apicontract.AISSEUsage{
 			PromptTokens:     event.PromptTokens,
 			CompletionTokens: event.CompletionTokens,
 			LastPromptTokens: event.LastPromptTokens,
@@ -720,20 +787,20 @@ func writeSSE(c *gin.Context, event agent.AgentEvent) error {
 			ContextLimit:     event.ContextLimit,
 		})
 	case "done":
-		return writeSSEEvent(c, "done", apicontract.AISSETurn{TurnID: event.TurnID})
+		return encodeSSEEvent(writer, "done", apicontract.AISSETurn{TurnID: event.TurnID})
 	case "retry":
-		return writeSSEEvent(c, "retry", apicontract.AISSERetry{
+		return encodeSSEEvent(writer, "retry", apicontract.AISSERetry{
 			Attempt:    event.RetryAttempt,
 			MaxRetries: event.RetryMax,
 		})
 	case "question":
-		return writeSSEEvent(c, "question", apicontract.AISSEQuestion{
+		return encodeSSEEvent(writer, "question", apicontract.AISSEQuestion{
 			QuestionID: event.QuestionID,
 			RoundID:    event.RoundID,
 			Arguments:  arguments,
 		})
 	case "browser_capability_call":
-		return writeSSEEvent(c, "browser_capability_call", apicontract.AISSEBrowserCapabilityCall{
+		return encodeSSEEvent(writer, "browser_capability_call", apicontract.AISSEBrowserCapabilityCall{
 			CallID:       event.CallID,
 			Name:         event.Name,
 			CapabilityID: event.CapabilityID,
@@ -741,7 +808,7 @@ func writeSSE(c *gin.Context, event agent.AgentEvent) error {
 			Arguments:    arguments,
 		})
 	case "snapshot":
-		return writeSSEEvent(c, "snapshot", apicontract.AISSESnapshot{
+		return encodeSSEEvent(writer, "snapshot", apicontract.AISSESnapshot{
 			SnapshotID: event.SnapshotID,
 			RoundID:    event.RoundID,
 		})
@@ -750,11 +817,15 @@ func writeSSE(c *gin.Context, event agent.AgentEvent) error {
 }
 
 func writeSSEEvent[Payload any](c *gin.Context, eventType string, data Payload) error {
+	return encodeSSEEvent(c.Writer, eventType, data)
+}
+
+func encodeSSEEvent[Payload any](writer io.Writer, eventType string, data Payload) error {
 	b, err := json.Marshal(data)
 	if err != nil {
 		return err
 	}
-	_, err = fmt.Fprintf(c.Writer, "event:%s\ndata:%s\n\n", eventType, string(b))
+	_, err = fmt.Fprintf(writer, "event:%s\ndata:%s\n\n", eventType, string(b))
 	return err
 }
 

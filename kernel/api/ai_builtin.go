@@ -213,6 +213,10 @@ func builtinAIRoundForAccount(ctx context.Context, effort string) (model.Builtin
 }
 
 func storeBuiltinAITitle(c *gin.Context, round model.BuiltinAIRound, digest [32]byte) string {
+	return storeBuiltinAITitleForApp(c.GetHeader("X-SiYuan-App-ID"), round, digest)
+}
+
+func storeBuiltinAITitleForApp(app string, round model.BuiltinAIRound, digest [32]byte) string {
 	var nonce [24]byte
 	if _, err := rand.Read(nonce[:]); err != nil {
 		return ""
@@ -230,7 +234,7 @@ func storeBuiltinAITitle(c *gin.Context, round model.BuiltinAIRound, digest [32]
 		return ""
 	}
 	builtinAITitles.values[id] = builtinAITitleSnapshot{
-		round: round, appID: c.GetHeader("X-SiYuan-App-ID"), expiresAt: now.Add(5 * time.Minute), digest: digest,
+		round: round, appID: app, expiresAt: now.Add(5 * time.Minute), digest: digest,
 	}
 	return id
 }

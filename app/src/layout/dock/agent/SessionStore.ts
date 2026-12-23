@@ -136,6 +136,8 @@ export interface AgentSession {
     recoveryTurnID?: string;
     recoveryState?: string;
     recoveryRevision?: number;
+    agentOperationID?: string;
+    lastAgentFailure?: {userEntryID: string; reason: string};
     agentRunning?: boolean;
 }
 

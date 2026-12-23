@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "傳送。斷線後任務仍可能修改筆記或產生費用",
+	"agentRunIncomplete": "任務未完成，請先確認哪些操作已經生效再重試",
+	"agentStopFailed": "無法確認任務是否已停止，請重新連線後檢視狀態",
 	"preRefGroups": "共 ${x} 組預引用",
 	"refCloseAction": "未找到文件時",
 	"insertPreBlockRef": "插入預引用",

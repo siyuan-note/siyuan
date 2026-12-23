@@ -159,6 +159,10 @@ export class AgentRunController<TState> {
         if (event.type === "turn") {
             run.turnID = event.turnID;
         }
+        if (event.type === "interaction_closed") {
+            this.removeInteraction(run.sessionID, "confirm", event.id);
+            this.removeInteraction(run.sessionID, "question", event.id);
+        }
         if (event.type === "tool_result") {
             run.pendingInteractions = run.pendingInteractions.filter(pending => pending.type === "confirm" ?
                 pending.name !== event.name : event.name !== "question" ||
@@ -198,7 +202,7 @@ export class AgentRunController<TState> {
         }
         this.view.completed(run);
         this.view.changed();
-        if (detached) {
+        if (detached && !run.disconnected) {
             this.view.finishedDetached(run, attached);
         }
     }

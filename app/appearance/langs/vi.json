@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "Gửi. Tác vụ vẫn có thể sửa ghi chú hoặc phát sinh phí sau khi ngắt kết nối",
+	"agentRunIncomplete": "Tác vụ chưa hoàn tất. Hãy kiểm tra những thao tác đã thực hiện trước khi thử lại",
+	"agentStopFailed": "Không thể xác nhận tác vụ đã dừng. Hãy kết nối lại để kiểm tra trạng thái",
 	"preRefGroups": "Nhóm tham chiếu trước: ${x}",
 	"refCloseAction": "Khi không tìm thấy tài liệu",
 	"insertPreBlockRef": "Chèn tham chiếu trước",

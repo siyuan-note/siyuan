@@ -795,6 +795,9 @@ func markPendingWorkspaceExit() {
 	}
 }
 
+// OnAgentShutdown 在退出同步、卸载插件及关闭数据库前停止托管任务。中途放弃退出时恢复准入。
+var OnAgentShutdown func(context.Context) (func(), error)
+
 func closeKernel(ctx context.Context, force, setCurrentWorkspace bool, execInstallPkg int, recovery *util.WorkspaceExitState) (exitCode int, installPkgPath string) {
 	diagnostic := util.WatchOperation("exit kernel", "wait for exit lock")
 	defer diagnostic.Finish()
@@ -827,6 +830,17 @@ func closeKernel(ctx context.Context, force, setCurrentWorkspace bool, execInsta
 			OnKernelPluginsStart()
 		}
 	}()
+
+	if OnAgentShutdown != nil {
+		diagnostic.Stage("stop background agent runs")
+		stopCtx, cancel := context.WithTimeout(ctx, 10*time.Second)
+		resume, err := OnAgentShutdown(stopCtx)
+		cancel()
+		defer resume()
+		if err != nil && !force {
+			return 1, ""
+		}
+	}
 
 	diagnostic.Stage("flush editing transactions")
 	util.PushMsg(Conf.Language(95), 10000*60)

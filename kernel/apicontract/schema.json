@@ -236,6 +236,9 @@
             }
           ]
         },
+        "operationID": {
+          "type": "string"
+        },
         "reasoningEffort": {
           "anyOf": [
             {
@@ -290,6 +293,38 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "AIAgentFailure": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "userEntryID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "userEntryID"
+      ],
+      "additionalProperties": false
+    },
+    "AIAgentFailureInput": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string"
+        },
+        "userEntryID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "reason",
+        "userEntryID"
+      ],
       "additionalProperties": false
     },
     "AIAgentGoogleToolCallProviderData": {
@@ -524,6 +559,22 @@
           ]
         }
       },
+      "additionalProperties": false
+    },
+    "AIAgentRunRequestInput": {
+      "type": "object",
+      "properties": {
+        "operationID": {
+          "type": "string"
+        },
+        "sessionID": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "operationID",
+        "sessionID"
+      ],
       "additionalProperties": false
     },
     "AIAgentToolCall": {
@@ -3660,6 +3711,22 @@
       ],
       "additionalProperties": false
     },
+    "AISSEInteractionClosed": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "status": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "status"
+      ],
+      "additionalProperties": false
+    },
     "AISSEMessage": {
       "type": "object",
       "properties": {
@@ -4561,6 +4628,62 @@
           "anyOf": [
             {
               "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/JSONValue"
+      }
+    },
+    "AISessionExtensionAIAgentFailure": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "userEntryID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/JSONValue"
+      }
+    },
+    "AISessionExtensionAIAgentFailureInput": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "userEntryID": {
+          "anyOf": [
+            {
+              "type": "string"
             },
             {
               "type": "null"
@@ -6223,6 +6346,16 @@
     "AISessionExtensionAISessionFields": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "agentRunning": {
           "anyOf": [
             {
@@ -6341,6 +6474,16 @@
         },
         "id": {
           "type": "string"
+        },
+        "lastAgentFailure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AISessionExtensionAIAgentFailure"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "lastCommittedTurnID": {
           "anyOf": [
@@ -6522,6 +6665,16 @@
     "AISessionExtensionAISessionFieldsInput": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "agentRunning": {
           "anyOf": [
             {
@@ -6640,6 +6793,16 @@
         },
         "id": {
           "type": "string"
+        },
+        "lastAgentFailure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AISessionExtensionAIAgentFailureInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "lastCommittedTurnID": {
           "anyOf": [
@@ -6821,6 +6984,9 @@
     "AISessionFields": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "type": "string"
+        },
         "agentRunning": {
           "type": "boolean"
         },
@@ -6862,6 +7028,9 @@
         },
         "id": {
           "type": "string"
+        },
+        "lastAgentFailure": {
+          "$ref": "#/$defs/AIAgentFailure"
         },
         "lastCommittedTurnID": {
           "type": "string"
@@ -6929,6 +7098,9 @@
     "AISessionFieldsInput": {
       "type": "object",
       "properties": {
+        "agentOperationID": {
+          "type": "string"
+        },
         "agentRunning": {
           "anyOf": [
             {
@@ -7047,6 +7219,16 @@
         },
         "id": {
           "type": "string"
+        },
+        "lastAgentFailure": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AIAgentFailureInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
         },
         "lastCommittedTurnID": {
           "anyOf": [
@@ -145284,6 +145466,9 @@
           "error": {
             "$ref": "#/$defs/AISSEAgentError"
           },
+          "interaction_closed": {
+            "$ref": "#/$defs/AISSEInteractionClosed"
+          },
           "interrupted": {
             "$ref": "#/$defs/AISSEMessage"
           },
@@ -146816,6 +147001,89 @@
     },
     {
       "method": "POST",
+      "path": "/api/ai/agent/stopRun",
+      "handler": "agentStopRun",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIAgentRunRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "type": "null"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "additionalErrorStatuses": [
+        409
+      ]
+    },
+    {
+      "method": "POST",
       "path": "/api/ai/agent/title",
       "handler": "agentChatTitle",
       "authorization": [
@@ -146892,6 +147160,122 @@
           }
         ]
       }
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/agent/watchRun",
+      "handler": "agentWatchRun",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/AIAgentRunRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      },
+      "output": "sse",
+      "sse": {
+        "events": {
+          "confirm": {
+            "$ref": "#/$defs/AISSEConfirm"
+          },
+          "content": {
+            "$ref": "#/$defs/AISSEToken"
+          },
+          "done": {
+            "$ref": "#/$defs/AISSETurn"
+          },
+          "error": {
+            "$ref": "#/$defs/AISSEAgentError"
+          },
+          "interaction_closed": {
+            "$ref": "#/$defs/AISSEInteractionClosed"
+          },
+          "interrupted": {
+            "$ref": "#/$defs/AISSEMessage"
+          },
+          "permission": {
+            "$ref": "#/$defs/AIPermissionData"
+          },
+          "question": {
+            "$ref": "#/$defs/AISSEQuestion"
+          },
+          "reasoning": {
+            "$ref": "#/$defs/AISSEToken"
+          },
+          "retry": {
+            "$ref": "#/$defs/AISSERetry"
+          },
+          "snapshot": {
+            "$ref": "#/$defs/AISSESnapshot"
+          },
+          "thinking": {
+            "$ref": "#/$defs/AISSEThinking"
+          },
+          "tool_call": {
+            "$ref": "#/$defs/AISSEToolCall"
+          },
+          "tool_result": {
+            "$ref": "#/$defs/AISSEToolResult"
+          },
+          "turn": {
+            "$ref": "#/$defs/AISSETurn"
+          },
+          "usage": {
+            "$ref": "#/$defs/AISSEUsage"
+          }
+        }
+      },
+      "additionalErrorStatuses": [
+        409
+      ]
     },
     {
       "method": "POST",

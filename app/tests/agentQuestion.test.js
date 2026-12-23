@@ -20,7 +20,8 @@ const runCases = async sources => {
     const resolve = require("node:path").posix;
     const cache = {};
     let session;
-    const stub = {Model: class {}, SessionStore: {load: async () => session}};
+    const stub = {Model: class {}, SessionStore: {load: async () => session, newSessionId: () => "live-card"},
+        clearAgentInteractionNotifications: () => {}};
     const load = name => {
         if (!sources[name]) {
             return stub;
@@ -33,7 +34,7 @@ const runCases = async sources => {
         }
         return cache[name];
     };
-    window.siyuan = {languages: {}};
+    window.siyuan = {languages: {agentQuestionSubmitted: "Submitted"}};
     const {AgentChat} = load("layout/dock/agent/AgentChat");
     const cases = [
         {answers: ["plain answer"], customValue: "plain answer"},
@@ -47,6 +48,23 @@ const runCases = async sources => {
         {answers: undefined, customValue: ""},
     ];
     for (const mobile of [false, true]) {
+        // 另一端回答后，本端立即关闭交互卡。迟到的冲突响应不能重新启用已过期的输入。
+        const live = Object.create(AgentChat.prototype);
+        const container = document.createElement("div");
+        Object.assign(live, {
+            host: {mobile}, sessionId: "session", messagesContainer: container, entries: [], currentContent: "",
+            flushTokenUpdate: () => {}, finishActiveThinking: () => {}, flushThinkingStep: () => {},
+            scrollToBottom: () => {}, insertBeforeAI: el => container.appendChild(el), postQuestionAnswer: async () => false,
+        });
+        live.appendQuestion("pending", {questions: [{question: "Choose", options: [{label: "A"}]}]}, "round");
+        container.querySelector("button").click();
+        live.closeRunInteraction("pending", "submitted");
+        await Promise.resolve();
+        check.equal(live.entries[0].status, "submitted");
+        check.equal(container.querySelector(".agent-chat__confirm-done").textContent, "Submitted");
+        check.equal(container.querySelector("button"), null);
+        check.ok(Array.from(container.querySelectorAll("input")).every(input => input.disabled));
+
         for (const sample of cases) {
             const options = sample.options || ["Option", "Other option"];
             session = {id: "session", entries: [
@@ -62,6 +80,7 @@ const runCases = async sources => {
             Object.assign(chat, {
                 host: {mobile}, sessionId: session.id, sessionErrors: new Map(),
                 pendingRecoverySessionIDs: new Set(),
+                sessionRuns: new Map(),
                 messagesContainer: document.createElement("div"),
                 isScrolledToBottom: () => true,
             });

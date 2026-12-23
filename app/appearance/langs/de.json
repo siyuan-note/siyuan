@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "Senden. Auch nach dem Trennen der Verbindung kann die Aufgabe Notizen ändern oder Kosten verursachen",
+	"agentRunIncomplete": "Aufgabe unvollständig. Prüfe vor einem erneuten Versuch, welche Aktionen ausgeführt wurden",
+	"agentStopFailed": "Der Stopp der Aufgabe konnte nicht bestätigt werden. Stelle die Verbindung wieder her, um den Status zu prüfen",
 	"preRefGroups": "Gruppen von Vorabverweisen: ${x}",
 	"refCloseAction": "Wenn kein Dokument gefunden wird",
 	"insertPreBlockRef": "Vorverweis einfügen",

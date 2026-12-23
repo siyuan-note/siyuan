@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "Send. The task may still edit notes or incur charges after you disconnect",
+	"agentRunIncomplete": "The task did not finish. Check which actions took effect before trying again",
+	"agentStopFailed": "Could not confirm that the task stopped. Reconnect to check its status",
 	"preRefGroups": "Pre-reference groups: ${x}",
 	"refCloseAction": "When no document is found",
 	"insertPreBlockRef": "Insert a pre-reference",

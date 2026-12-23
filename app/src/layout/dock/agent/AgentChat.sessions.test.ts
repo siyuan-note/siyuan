@@ -20,13 +20,25 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
     setPermission = async (_id: string, mode: AgentPermissionMode) => mode) => {
     const exports = {} as {AgentChat: {prototype: object}};
     const writes: {key: string; value: unknown}[] = [];
+    const watched: string[] = [];
+    const stops: {path: string; body: Record<string, unknown>}[] = [];
+    let finishWatch: () => void;
     const modelWrites: {scene: string; model: string}[] = [];
     let nextSession = 0;
     const account = {session: "alice:1", defaultModel: ""};
     runInNewContext(compiled, {
         exports,
         DOMException,
+        AbortSignal,
         require: () => ({AgentRunController, Constants, AGENT_USER_STOP: "agent-user-stop", Model: class {},
+            watchAgentRun: (run: {operationID: string}) => {
+                watched.push(run.operationID);
+                return new Promise<void>(resolve => { finishWatch = resolve; });
+            },
+            fetchWithAppId: (path: string, request: RequestInit) => {
+                stops.push({path, body: JSON.parse(String(request.body))});
+                return Response.json({code: 0});
+            },
             SessionStore: {load, setPermission, init: async (): Promise<SessionIndexItem[]> => [],
                 newSessionId: () => `new-${++nextSession}`},
             setStorageVal: (key: string, value: unknown) => writes.push({key, value}), SessionRevisionConflict,
@@ -55,6 +67,7 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
     Object.assign(chat, {
         sessionId: "second",
         sessionRuns: new AgentSessionRuns(),
+        sessionErrors: new Map(),
         queuedMessages: new AgentMessageQueue(),
         notifiedSessions: new Set(),
         isStreaming: true,
@@ -95,7 +108,7 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
         "clearThinking", "observeStickTarget", "flushThinkingStep"]) {
         chat[method] = (): void => undefined;
     }
-    return {chat, account, attributes, storage, writes, modelWrites};
+    return {chat, account, attributes, storage, writes, modelWrites, watched, stops, finishWatch: () => finishWatch()};
 };
 
 test("navigation can leave a conflicted session while other save failures still block it", async () => {
@@ -460,4 +473,40 @@ test("recovery waits for finalization before reloading or committing", async () 
     assert.equal(reloads, 1);
     assert.equal(commits, 1);
     assert.equal(chat.pendingRecoverySessionIDs.has("first"), false);
+});
+
+test("opening a hosted run subscribes once, keeps drafts local and stops the matching operation across clients", async () => {
+    const {chat, watched, stops, attributes, finishWatch} = createChat(async () =>
+        session({agentRunning: true, agentOperationID: "hosted"}));
+    chat.sessionId = "first";
+    chat.isStreaming = false;
+    await chat.reloadFromDisk(true);
+    await chat.reloadFromDisk(true);
+    assert.deepEqual(watched, ["hosted"]);
+    const run = chat.sessionRuns.get("first");
+    assert.equal(chat.isStreaming, true);
+    assert.equal(attributes.has("disabled"), true);
+    assert.equal(chat.stopBtn.disabled, false);
+    await Promise.all([chat.stopGeneration(), chat.stopGeneration()]);
+    assert.equal(chat.stopBtn.disabled, true);
+    assert.deepEqual(stops, [{path: "/api/ai/agent/stopRun", body: {sessionID: "first", operationID: "hosted"}}]);
+    assert.equal(run.controller.signal.aborted, false);
+    finishWatch();
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(chat.sessionRuns.get("first"), undefined);
+});
+
+test("a disconnected sender reloads the committed result without saving its incomplete view", async () => {
+    const {chat, attributes} = createChat(async () => session({lastCommittedTurnID: "turn"}));
+    chat.sessionId = "first";
+    chat.saveSession = () => assert.fail("no client commit on disconnect");
+    const run = chat.sessionRuns.begin("first");
+    run.operationID = "hosted";
+    run.disconnected = true;
+    chat.currentTurnID = "turn";
+    await chat.runController.finish(run);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.equal(chat.mirrorLocked, false);
+    assert.equal(chat.currentTurnID, "");
+    assert.equal(attributes.has("disabled"), false);
 });

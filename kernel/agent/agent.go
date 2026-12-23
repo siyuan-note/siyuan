@@ -326,6 +326,7 @@ func newAgentUserMessage(content, entryID string, references []Reference, editor
 // SessionEntry 与前端 SessionStore.ts 中 entries 元素一一对应，
 // 是会话持久化的唯一数据源（不再单独持久化 messages）。
 type SessionEntry struct {
+	Effects              *mcptools.ToolEffects  `json:"effects,omitempty"`
 	ID                   string                 `json:"id,omitempty"`
 	Type                 string                 `json:"type"` // user|thinking|assistant|confirm|snapshot|rollback
 	Content              string                 `json:"content,omitempty"`
@@ -579,6 +580,10 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 			BaseRevision: contentRevision,
 			State:        "running",
 			UpdatedAt:    time.Now().UnixMilli(),
+		}
+		if background := backgroundRun(ctx); background != nil {
+			turn.OperationID = background.OperationID
+			ctx = context.WithValue(ctx, backgroundTurnKey{}, turn)
 		}
 		if regenerate {
 			turn.Mode = "regenerate"
@@ -848,10 +853,8 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 		}
 
 		for {
-			select {
-			case <-ctx.Done():
+			if !runAuthorized(ctx) {
 				return
-			default:
 			}
 
 			roundID := fmt.Sprintf("%s_%d", turn.TurnID, modelRound)
@@ -1384,6 +1387,17 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							})
 						}
 
+						if backgroundRun(ctx) != nil {
+							status := "rejected"
+							if timedOut {
+								status = "expired"
+							} else if result.always {
+								status = "always"
+							} else if result.approved {
+								status = "approved"
+							}
+							finishInteraction(ctx, ch, SessionEntry{ID: ast.NewNodeID(), Type: "confirm", Name: tc.Function.Name, Args: confirmationArgs, ConfirmID: confirmID, Status: status, RoundID: roundID, Effects: &approvedEffects})
+						}
 						if timedOut || !result.approved {
 							if rejectionMsg == "" {
 								rejectionMsg = "User rejected this operation"
@@ -1428,6 +1442,11 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 					if toolInputErr == nil {
 						// 用户确认期间能力可能被禁用、卸载或重新注册，快照和执行前必须复核同一份注册。
 						toolInputErr = validateCapabilityCall(ctx, registration, args)
+					}
+					if !runAuthorized(ctx) {
+						skipRemainingTools(i, "Operation cancelled")
+						saveTurn("interrupted")
+						return
 					}
 					if toolInputErr == nil {
 						toolInputErr = validateCapabilityEffects(registration, action, approvedEffects)
@@ -1982,7 +2001,19 @@ func handleQuestion(ctx context.Context, args map[string]any, roundID string, ch
 }
 
 func waitForQuestion(ctx context.Context, args map[string]any, questionID, roundID string,
-	ch chan<- AgentEvent, timeout time.Duration, validate func([]string) bool) (QuestionAnswer, string) {
+	ch chan<- AgentEvent, timeout time.Duration, validate func([]string) bool) (response QuestionAnswer, outcome string) {
+	if backgroundRun(ctx) != nil {
+		defer func() {
+			entry := SessionEntry{ID: ast.NewNodeID(), Type: "question", QuestionID: questionID, RoundID: roundID, Answers: response.Answers, Status: "submitted"}
+			if outcome != "" {
+				entry.Status = "expired"
+			}
+			if data, err := json.Marshal(args["questions"]); err == nil {
+				_ = json.Unmarshal(data, &entry.Questions)
+			}
+			finishInteraction(ctx, ch, entry)
+		}()
+	}
 	ch2 := make(chan QuestionAnswer, 1)
 	questionChannelsMu.Lock()
 	questionChannels[questionID] = ch2
@@ -2092,6 +2123,9 @@ func resolveQuestionTimeout(confirmTimeout time.Duration) time.Duration {
 // handleBrowserCapability 通过 SSE 把前端能力调用发送到浏览器，并等待浏览器回传结果。
 func handleBrowserCapability(ctx context.Context, tc openai.ToolCall, registration *capabilityRegistration,
 	args map[string]any, ch chan<- AgentEvent, timeout time.Duration) executedToolResult {
+	if run := backgroundRun(ctx); run != nil && !run.BrowserConnected() {
+		return executedToolResult{Text: "The originating client is offline. Browser capability was not executed.", IsError: true}
+	}
 	if !capabilityStillExecutable(registration, args) {
 		return executedToolResult{Text: "Browser capability is disabled or no longer available.", IsError: true}
 	}

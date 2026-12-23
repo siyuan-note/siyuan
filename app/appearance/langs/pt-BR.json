@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "Enviar. A tarefa ainda pode alterar notas ou gerar cobranças após a desconexão",
+	"agentRunIncomplete": "A tarefa não foi concluída. Verifique quais ações foram executadas antes de tentar novamente",
+	"agentStopFailed": "Não foi possível confirmar se a tarefa parou. Reconecte-se para verificar o status",
 	"preRefGroups": "Grupos de pré-referências: ${x}",
 	"refCloseAction": "Quando nenhum documento for encontrado",
 	"insertPreBlockRef": "Inserir pré-referência",

@@ -1,4 +1,7 @@
 {
+	"agentSendTask": "Skicka. Uppgiften kan fortfarande ändra anteckningar eller medföra kostnader efter att du kopplat från",
+	"agentRunIncomplete": "Uppgiften slutfördes inte. Kontrollera vilka åtgärder som utfördes innan du försöker igen",
+	"agentStopFailed": "Det gick inte att bekräfta att uppgiften stoppades. Anslut igen för att kontrollera statusen",
 	"preRefGroups": "Grupper med förhandsreferenser: ${x}",
 	"refCloseAction": "När inget dokument hittas",
 	"insertPreBlockRef": "Infoga en förhandsreferens",

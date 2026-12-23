@@ -66,6 +66,12 @@ const browserCases = async (sourceCode: string) => {
         "../layout/dock/fileTreeAnimation": {expandFileTree() {}},
     })[name] || {});
     const tick = () => new Promise(resolve => setTimeout(resolve, 0));
+    const doubleClick = (target: Element, init: MouseEventInit = {}) => {
+        for (const detail of [1, 2]) {
+            target.dispatchEvent(new MouseEvent("click", {bubbles: true, detail, ...init}));
+        }
+        target.dispatchEvent(new MouseEvent("dblclick", {bubbles: true, detail: 2, ...init}));
+    };
     for (mobile of [false, true]) {
         let result: {paths: string[], boxes: string[]};
         let valid = false;
@@ -109,6 +115,10 @@ const browserCases = async (sourceCode: string) => {
         check.equal(confirm.textContent, "Confirm (2)", "navigation must preserve checked items");
         row(list, "b", "/beta.sy").click();
         check.equal(confirm.textContent, "Confirm (3)");
+        valid = true;
+        doubleClick(row(list, "b", "/beta.sy"));
+        check.equal(dialog.isConnected, true);
+        valid = false;
         confirm.click();
         check.equal(result, undefined, "failed validation must retain the dialog and selection");
         check.equal(dialog.isConnected, true);
@@ -133,9 +143,47 @@ const browserCases = async (sourceCode: string) => {
         normal.querySelector<HTMLButtonElement>(".b3-button--text").click();
         check.deepEqual(single, ["/"]);
 
+        for (const searchResults of [false, true]) {
+            let destination: string[];
+            let allowed = true;
+            api.movePathTo({flashcard: false, title: searchResults ? "Choose location and create document" : undefined,
+                validate: () => allowed, cb: paths => { destination = paths; }});
+            const picker = document.body.lastElementChild;
+            doubleClick(picker.querySelector(".b3-list-item__arrow"));
+            check.equal(picker.isConnected, true);
+            let target: Element;
+            if (searchResults) {
+                const query = picker.querySelector("input");
+                query.value = "b";
+                query.dispatchEvent(new Event("input"));
+                await tick();
+                target = picker.querySelector("#foldList .b3-list-item__showall");
+            } else {
+                picker.querySelector<HTMLElement>(".b3-list-item__toggle").click();
+                target = picker.querySelector('[data-path="/other.sy"] .b3-list-item__text');
+            }
+            allowed = false;
+            doubleClick(target);
+            check.equal(destination, undefined);
+            check.equal(picker.isConnected, true);
+            allowed = true;
+            doubleClick(target, {ctrlKey: true});
+            check.equal(destination, undefined);
+            doubleClick(target);
+            if (mobile) {
+                check.equal(picker.isConnected, true);
+                picker.querySelector<HTMLButtonElement>(".b3-button--cancel").click();
+            } else {
+                check.deepEqual(destination, [searchResults ? "/beta.sy" : "/other.sy"]);
+                check.equal(picker.isConnected, false);
+            }
+        }
+
         let legacy: string[];
         api.movePathTo({title: "Specify path", flashcard: false, sourceNotebookIds: ["a"], cb: (_paths, boxes) => { legacy = boxes; }});
         const specified = document.body.lastElementChild as HTMLElement;
+        doubleClick(specified.querySelector('[data-box="a"]'));
+        check.equal(specified.isConnected, true);
         specified.querySelector('[data-box="b"]').dispatchEvent(new MouseEvent("click", {bubbles: true, ctrlKey: true}));
         specified.querySelector<HTMLButtonElement>(".b3-button--text").click();
         check.deepEqual(legacy, ["a", "b"]);
@@ -156,7 +204,12 @@ const browserCases = async (sourceCode: string) => {
         }});
         const dialog = document.body.lastElementChild as HTMLElement;
         const confirm = dialog.querySelector<HTMLButtonElement>(".b3-button--text");
-        confirm.click();
+        if (mobile) {
+            confirm.click();
+        } else {
+            doubleClick(dialog.querySelector(".b3-list-item__text"));
+            check.equal(requests, 1);
+        }
         confirm.click();
         dialog.querySelector<HTMLButtonElement>(".b3-button--cancel").click();
         check.equal(requests, 1);

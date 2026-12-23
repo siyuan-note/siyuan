@@ -41,6 +41,12 @@
     }
   }
 
+  &[data-name="status-locations"] {
+    display: flex;
+    flex-direction: column;
+    max-height: 50vh;
+  }
+
   &__filter {
     min-width: 260px;
     max-width: 420px;

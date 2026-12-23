@@ -297,7 +297,7 @@ export class Files extends Model {
                 event.stopPropagation();
                 return;
             }
-            if (!target.closest(".b3-list-item__text") || !isNotCtrl(event) || event.altKey || event.shiftKey) {
+            if ((target.tagName !== "LI" && !target.closest(".b3-list-item__text")) || !isNotCtrl(event) || event.altKey || event.shiftKey) {
                 this.parentDocClick.cancel();
             }
             const ulElement = target.closest<HTMLElement>("li[data-tree-key]");
@@ -305,6 +305,8 @@ export class Files extends Model {
             if (ulElement) {
                 const notebookId = getDocTreeItem(ulElement)?.notebookId;
                 while (target && !target.isEqualNode(this.element)) {
+                    const titleRow = target.classList.contains("b3-list-item__text") ? target.parentElement :
+                        target === event.target && target.tagName === "LI" ? target : undefined;
                     if (isNotCtrl(event) && !event.shiftKey && target.classList.contains("b3-list-item__icon") && window.siyuan.config.system.container !== "ios") {
                         event.preventDefault();
                         event.stopPropagation();
@@ -417,14 +419,14 @@ export class Files extends Model {
                         event.stopPropagation();
                         break;
                     } else if (event.button === 0 && isNotCtrl(event) && !event.altKey && !event.shiftKey &&
-                        target.classList.contains("b3-list-item__text") &&
-                        (target.parentElement.getAttribute("data-type") === "navigation-file" ||
-                            (target.parentElement.getAttribute("data-type") === "navigation-root" && target.parentElement.getAttribute("data-node-id"))) &&
+                        titleRow &&
+                        (titleRow.getAttribute("data-type") === "navigation-file" ||
+                            (titleRow.getAttribute("data-type") === "navigation-root" && titleRow.getAttribute("data-node-id"))) &&
                         window.siyuan.config.fileTree.parentDocTitleClickMode !== 0 &&
-                        (getDocTreeItem(target.parentElement)?.subFileCount || 0) > 0) {
-                        this.lastSelectedElement = target.parentElement;
-                        this.setCurrent(target.parentElement, false);
-                        const row = target.parentElement;
+                        (getDocTreeItem(titleRow)?.subFileCount || 0) > 0) {
+                        this.lastSelectedElement = titleRow;
+                        this.setCurrent(titleRow, false);
+                        const row = titleRow;
                         // 单击展开且不双击打开时立即切换，无需等待双击判定
                         if (window.siyuan.config.fileTree.parentDocTitleClickMode !== 2) {
                             this.toggleLeaf(row, notebookId);

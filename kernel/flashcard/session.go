@@ -43,10 +43,12 @@ type StudyQueueRequest struct {
 
 // StudyQueueResult 返回持久化的会话与稳定卡片顺序。
 type StudyQueueResult struct {
-	Batch              OperationBatch `json:"batch"`
-	Session            StudySession   `json:"session"`
-	SessionCards       []SessionCard  `json:"sessionCards"`
-	PresetDailyLimited bool           `json:"presetDailyLimited,omitempty"`
+	Batch                  OperationBatch `json:"batch"`
+	Session                StudySession   `json:"session"`
+	SessionCards           []SessionCard  `json:"sessionCards"`
+	PresetDailyLimited     bool           `json:"presetDailyLimited,omitempty"`
+	ConflictBlocked        bool           `json:"conflictBlocked,omitempty"`
+	MigrationLimitConflict bool           `json:"migrationLimitConflict,omitempty"`
 }
 
 // SessionQueueCard 返回会话位置与当前卡片、排期状态。
@@ -201,61 +203,29 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 		}
 		query = &QueryAST{Version: QueryVersion, Root: root}
 	}
-	results, err := store.projection.SearchCards(ctx, query, options)
+	setIDs := request.ReviewSetIDs
+	if request.ReviewSetID != "" {
+		setIDs = []string{request.ReviewSetID}
+	}
+	results, err := store.projection.studyCandidates(ctx, query, options, setIDs, mode)
 	if err != nil {
 		return StudyQueueResult{}, err
 	}
-	if len(request.ReviewSetIDs) > 0 {
-		members := map[string]bool{}
-		for _, setID := range request.ReviewSetIDs {
-			revision, found, setErr := store.projection.CurrentEntity(ctx, EntityReviewSet, setID)
-			if setErr != nil {
-				return StudyQueueResult{}, setErr
-			}
-			if !found || revision.Deleted {
-				return StudyQueueResult{}, errors.New("flashcard review set was not found")
-			}
-			ids, setErr := store.projection.ReviewSetCardIDs(ctx, setID, options)
-			if setErr != nil {
-				return StudyQueueResult{}, setErr
-			}
-			for _, id := range ids {
-				members[id] = true
-			}
+	conflictBlocked := false
+	if len(results) == 0 {
+		// 仅在空队列且有冲突时复查同一范围。诊断结果不进入会话，也不绕过后续评分校验。
+		count, countErr := store.projection.ConflictCount(ctx)
+		if countErr != nil {
+			return StudyQueueResult{}, countErr
 		}
-		filtered := results[:0]
-		for _, result := range results {
-			if members[result.Card.ID] {
-				filtered = append(filtered, result)
+		if count > 0 {
+			options.IncludeConflicts = true
+			candidates, queryErr := store.projection.studyCandidates(ctx, query, options, setIDs, mode)
+			if queryErr != nil {
+				return StudyQueueResult{}, queryErr
 			}
+			conflictBlocked = len(candidates) > 0
 		}
-		results = filtered
-	}
-	if request.ReviewSetID != "" {
-		memberIDs, memberErr := store.projection.ReviewSetCardIDs(ctx, request.ReviewSetID, options)
-		if memberErr != nil {
-			return StudyQueueResult{}, memberErr
-		}
-		members := make(map[string]struct{}, len(memberIDs))
-		for _, cardID := range memberIDs {
-			members[cardID] = struct{}{}
-		}
-		filtered := results[:0]
-		for _, result := range results {
-			if _, included := members[result.Card.ID]; included {
-				filtered = append(filtered, result)
-			}
-		}
-		results = filtered
-	}
-	if mode == "normal" {
-		filtered := results[:0]
-		for _, result := range results {
-			if result.ReviewState.Due <= request.Now {
-				filtered = append(filtered, result)
-			}
-		}
-		results = filtered
 	}
 	seed := request.Seed
 	if seed == "" {
@@ -295,6 +265,10 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	}
 	presetDailyLimited := len(eligibleBeforeDailyLimit) > len(results) &&
 		len(limitStudyQueue(eligibleBeforeDailyLimit, newLimit, reviewLimit)) > len(selected)
+	migrationLimitConflict, err := store.projection.usesConflictingMigrationLimit(ctx, selected, setIDs)
+	if err != nil {
+		return StudyQueueResult{}, err
+	}
 	cardIDs := make([]string, len(selected))
 	for index := range selected {
 		cardIDs[index] = selected[index].Card.ID
@@ -359,7 +333,34 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	if err != nil {
 		return StudyQueueResult{}, err
 	}
-	return StudyQueueResult{Batch: batch, Session: session, SessionCards: sessionCards, PresetDailyLimited: presetDailyLimited}, nil
+	return StudyQueueResult{Batch: batch, Session: session, SessionCards: sessionCards, PresetDailyLimited: presetDailyLimited,
+		ConflictBlocked: conflictBlocked, MigrationLimitConflict: migrationLimitConflict}, nil
+}
+
+func (projection *Projection) studyCandidates(ctx context.Context, query *QueryAST, options CardSearchOptions,
+	setIDs []string, mode string) ([]CardSearchResult, error) {
+	results, err := projection.SearchCards(ctx, query, options)
+	if err != nil {
+		return nil, err
+	}
+	members := map[string]bool{}
+	for _, id := range setIDs {
+		ids, setErr := projection.ReviewSetCardIDs(ctx, id, options)
+		if setErr != nil {
+			return nil, setErr
+		}
+		for _, cardID := range ids {
+			members[cardID] = true
+		}
+	}
+	filtered := results[:0]
+	for _, result := range results {
+		if len(setIDs) > 0 && !members[result.Card.ID] || mode == "normal" && result.ReviewState.Due > options.Now {
+			continue
+		}
+		filtered = append(filtered, result)
+	}
+	return filtered, nil
 }
 
 func (store *Store) sessionCardChoiceOptions(ctx context.Context, card Card, seed string,

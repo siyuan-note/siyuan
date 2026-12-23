@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "تمنع التعارضات المراجعة في هذه الجلسة. اختر النسخة التي تريد الاحتفاظ بها في ${path}",
+	"flashcardMigrationLimitConflict": "تختلف الحدود اليومية المُرحّلة. تستخدم هذه الجلسة الحدود المحددة. اختر النسخة التي تريد الاحتفاظ بها في ${path}",
 	"flashcardRemoveOneConfirm": "هل تريد إزالة بطاقة تعليمية واحدة؟",
 	"flashcardRemoveManyConfirm": "هل تريد إزالة البطاقات التعليمية المحددة (عددها ${x})؟",
 	"automationUpdateBoundIcon": "تحديث أيقونات المستندات والكتل المرتبطة أيضًا",

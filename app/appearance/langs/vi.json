@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Xung đột khiến bạn không thể ôn tập trong phiên này. Chọn phiên bản muốn giữ trong ${path}",
+	"flashcardMigrationLimitConflict": "Các giới hạn hằng ngày đã di chuyển khác nhau. Phiên này dùng giới hạn đang chọn. Chọn phiên bản muốn giữ trong ${path}",
 	"flashcardRemoveOneConfirm": "Xóa 1 thẻ ghi nhớ?",
 	"flashcardRemoveManyConfirm": "Xóa ${x} thẻ ghi nhớ?",
 	"automationUpdateBoundIcon": "Cập nhật cả biểu tượng của tài liệu và khối được liên kết",

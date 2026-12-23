@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "I conflitti impediscono il ripasso in questa sessione. Scegli la versione da mantenere in ${path}",
+	"flashcardMigrationLimitConflict": "I limiti giornalieri migrati sono diversi. Questa sessione usa i limiti selezionati. Scegli la versione da mantenere in ${path}",
 	"flashcardRemoveOneConfirm": "Rimuovere 1 flashcard?",
 	"flashcardRemoveManyConfirm": "Rimuovere ${x} flashcard?",
 	"automationUpdateBoundIcon": "Aggiorna anche le icone di documenti e blocchi collegati",

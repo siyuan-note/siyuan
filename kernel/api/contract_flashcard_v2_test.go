@@ -225,9 +225,13 @@ func TestAPIContractFlashcardPresetMetadataAndDailyLimit(t *testing.T) {
 	} {
 		compareFlashcardResponse[apicontract.FlashcardV2EntityPage](t, "/api/flashcard/listEntities", page)
 	}
-	for _, limited := range []bool{false, true} {
-		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession",
-			flashcardv2.StudyQueueResult{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: limited})
+	for _, result := range []flashcardv2.StudyQueueResult{
+		{SessionCards: []flashcardv2.SessionCard{}},
+		{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: true},
+		{SessionCards: []flashcardv2.SessionCard{}, ConflictBlocked: true},
+		{SessionCards: []flashcardv2.SessionCard{{CardID: "card", Status: "queued"}}, MigrationLimitConflict: true},
+	} {
+		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession", result)
 	}
 }
 

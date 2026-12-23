@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "ข้อมูลขัดแย้งกันจึงทบทวนในรอบนี้ไม่ได้ เลือกเวอร์ชันที่ต้องการเก็บไว้ใน ${path}",
+	"flashcardMigrationLimitConflict": "ขีดจำกัดรายวันที่ย้ายมาไม่ตรงกัน รอบนี้ใช้ขีดจำกัดที่เลือกอยู่ เลือกเวอร์ชันที่ต้องการเก็บไว้ใน ${path}",
 	"flashcardRemoveOneConfirm": "ต้องการลบแฟลชการ์ด 1 ใบหรือไม่",
 	"flashcardRemoveManyConfirm": "ต้องการลบแฟลชการ์ด ${x} ใบหรือไม่",
 	"automationUpdateBoundIcon": "อัปเดตไอคอนของเอกสารและบล็อกที่เชื่อมโยงด้วย",

@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Konflik menghalangi pengulangan dalam sesi ini. Pilih versi yang ingin disimpan di ${path}",
+	"flashcardMigrationLimitConflict": "Batas harian hasil migrasi berbeda. Sesi ini menggunakan batas yang dipilih. Pilih versi yang ingin disimpan di ${path}",
 	"flashcardRemoveOneConfirm": "Hapus 1 kartu flash?",
 	"flashcardRemoveManyConfirm": "Hapus ${x} kartu flash?",
 	"automationUpdateBoundIcon": "Perbarui juga ikon dokumen dan blok tertaut",

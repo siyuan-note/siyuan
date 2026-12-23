@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "競合のため今回は復習できません。「${path}」で残すバージョンを選択してください",
+	"flashcardMigrationLimitConflict": "移行した 1 日の上限が一致しないため、今回は選択中の上限を使用します。「${path}」で残すバージョンを選択してください",
 	"flashcardRemoveOneConfirm": "フラッシュカードを 1 枚削除しますか？",
 	"flashcardRemoveManyConfirm": "フラッシュカードを ${x} 枚削除しますか？",
 	"automationUpdateBoundIcon": "紐づけた文書やブロックのアイコンも変更する",

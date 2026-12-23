@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Сукоби спречавају понављање у овој сесији. У одељку „${path}“ изаберите верзију коју желите да задржите",
+	"flashcardMigrationLimitConflict": "Пренета дневна ограничења се разликују. У овој сесији важе изабрана ограничења. У одељку „${path}“ изаберите верзију коју желите да задржите",
 	"flashcardRemoveOneConfirm": "Ukloniti 1 karticu za učenje?",
 	"flashcardRemoveManyConfirm": "Ukloniti izabrane kartice za učenje (ukupno ${x})?",
 	"automationUpdateBoundIcon": "Промени и иконе повезаних докумената и блокова",

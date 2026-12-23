@@ -38738,6 +38738,12 @@
         "batch": {
           "$ref": "#/$defs/FlashcardV2OperationBatch"
         },
+        "conflictBlocked": {
+          "type": "boolean"
+        },
+        "migrationLimitConflict": {
+          "type": "boolean"
+        },
         "presetDailyLimited": {
           "type": "boolean"
         },

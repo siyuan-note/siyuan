@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Conflicten verhinderen het herhalen in deze sessie. Kies in ‘${path}’ welke versie je wilt behouden",
+	"flashcardMigrationLimitConflict": "De gemigreerde daglimieten verschillen. Deze sessie gebruikt de geselecteerde limieten. Kies in ‘${path}’ welke versie je wilt behouden",
 	"flashcardRemoveOneConfirm": "1 flitskaart verwijderen?",
 	"flashcardRemoveManyConfirm": "${x} flitskaarten verwijderen?",
 	"automationUpdateBoundIcon": "Ook pictogrammen van gekoppelde documenten en blokken wijzigen",

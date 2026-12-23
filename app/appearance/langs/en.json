@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Conflicts prevent review in this session. Choose which version to keep in ${path}",
+	"flashcardMigrationLimitConflict": "Migrated daily limits differ. This session uses the selected limits. Choose which version to keep in ${path}",
 	"flashcardRemoveOneConfirm": "Remove 1 flashcard?",
 	"flashcardRemoveManyConfirm": "Remove ${x} flashcards?",
 	"automationUpdateBoundIcon": "Also update icons of bound documents and blocks",

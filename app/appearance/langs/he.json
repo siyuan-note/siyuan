@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "התנגשויות מונעות חזרה במפגש זה. יש לבחור איזו גרסה לשמור ב־${path}",
+	"flashcardMigrationLimitConflict": "המגבלות היומיות שהועברו שונות זו מזו. במפגש זה חלות המגבלות שנבחרו. יש לבחור איזו גרסה לשמור ב־${path}",
 	"flashcardRemoveOneConfirm": "להסיר כרטיסון אחד?",
 	"flashcardRemoveManyConfirm": "להסיר ${x} כרטיסונים?",
 	"automationUpdateBoundIcon": "עדכון גם של סמלי מסמכים ובלוקים מקושרים",

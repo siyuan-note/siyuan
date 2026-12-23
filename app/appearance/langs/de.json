@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Konflikte verhindern die Wiederholung in dieser Sitzung. Wähle unter „${path}“ die Version aus, die du behalten möchtest",
+	"flashcardMigrationLimitConflict": "Die migrierten Tageslimits unterscheiden sich. Für diese Sitzung gelten die ausgewählten Limits. Wähle unter „${path}“ die Version aus, die du behalten möchtest",
 	"flashcardRemoveOneConfirm": "Eine Lernkarte entfernen?",
 	"flashcardRemoveManyConfirm": "${x} Lernkarten entfernen?",
 	"automationUpdateBoundIcon": "Symbole verknüpfter Dokumente und Blöcke ebenfalls ändern",

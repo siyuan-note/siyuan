@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "資料衝突導致本次無法複習。請在「${path}」中選擇要保留的版本",
+	"flashcardMigrationLimitConflict": "遷移的每日額度不一致，本次使用目前選取的額度。請在「${path}」中選擇要保留的版本",
 	"flashcardRemoveOneConfirm": "確定移除 1 張閃卡嗎？",
 	"flashcardRemoveManyConfirm": "確定移除 ${x} 張閃卡嗎？",
 	"automationUpdateBoundIcon": "同時修改綁定文件和區塊的圖示",

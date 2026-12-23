@@ -33,7 +33,7 @@ import {flushMobileSecondaryEditor, flushSecondaryEditorSave, registerMobileSeco
 import {registerEditorSave} from "../protyle/util/editorSave";
 import {openMobileReferencedBlock} from "../mobile/util/openReference";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
-import type {QueryFlashcardsData} from "../types/api";
+import type {FlashcardV2StudyQueueResult, QueryFlashcardsData} from "../types/api";
 import {isFlashcardV2Object, readFlashcardV2Revision} from "./flashcardV2Contract";
 import {isBrowser, isMobile, isWindow} from "../util/functions";
 import {genUUID} from "../util/genID";
@@ -959,10 +959,16 @@ ${weakCount ? `<button type="button" data-type="practice-weak" class="b3-button 
 <button type="button" data-type="finish" class="b3-button b3-button--wrap ${early ? "b3-button--outline" : "b3-button--text"}">${lang.flashcardFinishSession}</button></span>`;
 };
 
+const sessionConflictMessage = (message: string) => {
+    const lang = window.siyuan.languages;
+    return escapeHtml(message.replace("${path}", `${lang.flashcardManageCards} - ${lang.conflict}`));
+};
+
 const sessionCompletionContent = (reviewMode: IFlashcardV2ReviewSessionOptions["reviewMode"],
-    weakCount = 0, presetDailyLimited = false) => `<div class="card__empty-icon">🔮</div>
-<span>${escapeHtml(presetDailyLimited ? window.siyuan.languages.flashcardPresetDailyLimited : window.siyuan.languages.flashcardNoEligibleCards)}</span>
-${reviewMode === "normal" && !presetDailyLimited ? `<span class="ft__on-surface card__v2-completion-tip">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
+    weakCount = 0, presetDailyLimited = false, conflictBlocked = false) => `<div class="card__empty-icon">🔮</div>
+<span>${conflictBlocked ? sessionConflictMessage(window.siyuan.languages.flashcardReviewConflictBlocked) :
+        escapeHtml(presetDailyLimited ? window.siyuan.languages.flashcardPresetDailyLimited : window.siyuan.languages.flashcardNoEligibleCards)}</span>
+${reviewMode === "normal" && !presetDailyLimited && !conflictBlocked ? `<span class="ft__on-surface card__v2-completion-tip">${escapeHtml(window.siyuan.languages.flashcardNoEligibleCardsTip)}</span>` : ""}
 ${weakCount ? `<div class="fn__hr"></div><span class="ft__on-surface">${window.siyuan.languages.flashcardReviewReinforcementTip}</span>` : ""}
 ${sessionCompletionActions(weakCount)}`;
 
@@ -1571,14 +1577,18 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
     const resumeReservation = resume && trackOpenFlashcardV2Review(sessionID);
     const now = Date.now();
     let sessionStarted = false;
-    const onSessionReady = (response?: {data: {session: {reinforcementTotal?: number}, sessionCards: unknown[], presetDailyLimited?: boolean}}) => {
+    const onSessionReady = (response?: {data: FlashcardV2StudyQueueResult}) => {
         const total = response?.data?.session?.reinforcementTotal;
         const loaded = response?.data?.sessionCards?.length;
         if (total > loaded && !mount?.signal.aborted) {
             showMessage(window.siyuan.languages.flashcardReinforcementTruncated
                 .replace("${loaded}", loaded.toLocaleString()).replace("${total}", total.toLocaleString()), 8000);
         }
+        if (response?.data?.migrationLimitConflict && !mount?.signal.aborted) {
+            showMessage(sessionConflictMessage(window.siyuan.languages.flashcardMigrationLimitConflict), 8000);
+        }
         const initiallyLimited = Boolean(response?.data?.presetDailyLimited);
+        const conflictBlocked = Boolean(response?.data?.conflictBlocked);
         sessionStarted = true;
         const renderQueue = (queue: IFlashcardV2SessionQueueCard[]) => {
             if (!transfer && !resume) {
@@ -1622,7 +1632,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                         title: escapeHtml(name),
                         mobileSheet,
                         width: "520px",
-                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode, 0, initiallyLimited)}</div>`,
+                        content: `<div class="b3-dialog__content card__empty card__empty--space card__v2-completion">${sessionCompletionContent(options.reviewMode, 0, initiallyLimited, conflictBlocked)}</div>`,
                         destroyCallback: () => completionProbe.abort(),
                     }, mount, true);
                     completionDialog.element.setAttribute("data-flashcard-v2-review", "");

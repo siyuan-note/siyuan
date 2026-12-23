@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Çakışmalar bu oturumda tekrarı engelliyor. ${path} bölümünde saklanacak sürümü seçin",
+	"flashcardMigrationLimitConflict": "Taşınan günlük sınırlar farklı. Bu oturumda seçili sınırlar geçerlidir. ${path} bölümünde saklanacak sürümü seçin",
 	"flashcardRemoveOneConfirm": "1 bilgi kartı kaldırılsın mı?",
 	"flashcardRemoveManyConfirm": "${x} bilgi kartı kaldırılsın mı?",
 	"automationUpdateBoundIcon": "Bağlı belge ve blokların simgelerini de güncelle",

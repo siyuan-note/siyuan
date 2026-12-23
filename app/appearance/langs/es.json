@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Los conflictos impiden repasar en esta sesión. Elige qué versión conservar en ${path}",
+	"flashcardMigrationLimitConflict": "Los límites diarios migrados difieren. Esta sesión usa los límites seleccionados. Elige qué versión conservar en ${path}",
 	"flashcardRemoveOneConfirm": "¿Eliminar 1 tarjeta?",
 	"flashcardRemoveManyConfirm": "¿Eliminar ${x} tarjetas?",
 	"automationUpdateBoundIcon": "Actualizar también los iconos de documentos y bloques vinculados",

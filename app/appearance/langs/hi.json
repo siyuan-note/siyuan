@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "डेटा के टकराव के कारण इस सत्र में समीक्षा नहीं हो सकती। ${path} में वह संस्करण चुनें जिसे आप रखना चाहते हैं",
+	"flashcardMigrationLimitConflict": "माइग्रेट की गई दैनिक सीमाएँ अलग हैं। इस सत्र में चुनी गई सीमाएँ लागू हैं। ${path} में वह संस्करण चुनें जिसे आप रखना चाहते हैं",
 	"flashcardRemoveOneConfirm": "क्या आप 1 फ़्लैशकार्ड हटाना चाहते हैं?",
 	"flashcardRemoveManyConfirm": "क्या आप ${x} फ़्लैशकार्ड हटाना चाहते हैं?",
 	"automationUpdateBoundIcon": "लिंक किए गए दस्तावेज़ों और ब्लॉक के आइकन भी बदलें",

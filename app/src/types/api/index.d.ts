@@ -1734,7 +1734,7 @@ export type FlashcardV2StatisticsTimePoint = { "correct": number; "durationKnown
 
 export type FlashcardV2StudyQueueRequestInput = { "cardIDs"?: Array<string> | null; "includeBuried"?: boolean | null; "includePaused"?: boolean | null; "includeSuspended"?: boolean | null; "newLimit"?: number | null; "normalOrder"?: "due" | "difficulty" | "lapses" | "random"; "now"?: number | null; "operationID"?: string | null; "query"?: FlashcardV2QueryASTInput | null; "reinforcementLimit"?: number | null; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reviewDayEnd"?: number | null; "reviewDayStart"?: number | null; "reviewLimit"?: number | null; "reviewMode"?: string | null; "reviewSetID"?: string | null; "reviewSetIDs"?: Array<string> | null; "seed"?: string | null; "sessionID"?: string | null; };
 
-export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "presetDailyLimited"?: boolean; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
+export type FlashcardV2StudyQueueResult = { "batch": FlashcardV2OperationBatch; "conflictBlocked"?: boolean; "migrationLimitConflict"?: boolean; "presetDailyLimited"?: boolean; "session": FlashcardV2StudySession; "sessionCards": Array<FlashcardV2SessionCard> | null; };
 
 export type FlashcardV2StudySession = { "cardIDs"?: Array<string>; "endedAt"?: number; "id": string; "includeBuried": boolean; "includePaused": boolean; "includeSuspended": boolean; "newLimit": number; "queryAST"?: JSONValue; "reinforcementLimit"?: number; "reinforcementOrder"?: "due" | "difficulty" | "lapses" | "random"; "reinforcementTotal"?: number; "reviewDayEnd"?: number; "reviewDayStart"?: number; "reviewLimit": number; "reviewMode": string; "reviewSetID"?: string; "reviewSetIDs"?: Array<string>; "seed": string; "selectionDigest": string; "startedAt": number; "status": string; };
 
@@ -7387,6 +7387,9 @@ export interface APIPOSTRoutes {
      * 和 random（按会话种子打乱）。并列时保留原顺序，重试须使用相同排序，已有会话保持原队列。
      * 强化模式可用 reinforcementOrder 临时排序，并用 reinforcementLimit 设置独立总上限（1 到 500）。
      * 省略独立总上限时沿用新旧卡限额。使用独立总上限时，session.reinforcementTotal 报告截断前卡片数。
+     * 首次创建时，若范围和到期条件匹配的卡片均被冲突排除，返回空队列和 conflictBlocked=true。
+     * 旧版迁移仅每日额度不同时，按当前选中版本复习，受影响的非空队列返回 migrationLimitConflict=true。
+     * 两个标记不写入会话，未触发或重试时省略。其他冲突仍按原规则排除或拒绝。
      */
     "/api/flashcard/startSession": {
         request: FlashcardV2StudyQueueRequestInput;
@@ -7396,7 +7399,7 @@ export interface APIPOSTRoutes {
         authorization?: readonly ["authenticated","admin","writable"];
     };
     /**
-     * 批量返回复习集的卡片数和到期数。成功响应的 summaries 省略有未解决冲突的复习集。
+     * 批量返回复习集的卡片数和到期数。成功响应的 summaries 省略因冲突无法复习的复习集，仅旧版迁移每日额度不同时仍返回摘要。
      * 请求最多包含 1000 个不同的复习集，now 为正数的毫秒时间戳；复习集不存在或查询失败时返回 code=-1 和空 data。
      */
     "/api/flashcard/summarizeReviewSets": {

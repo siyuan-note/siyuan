@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Konflikty bránia opakovaniu v tejto relácii. V časti „${path}“ vyberte verziu, ktorú chcete ponechať",
+	"flashcardMigrationLimitConflict": "Prenesené denné limity sa líšia. V tejto relácii platia vybrané limity. V časti „${path}“ vyberte verziu, ktorú chcete ponechať",
 	"flashcardRemoveOneConfirm": "Odstrániť 1 kartičku?",
 	"flashcardRemoveManyConfirm": "Odstrániť vybrané kartičky (spolu ${x})?",
 	"automationUpdateBoundIcon": "Zmeniť aj ikony prepojených dokumentov a blokov",

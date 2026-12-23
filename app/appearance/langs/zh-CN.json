@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "数据冲突导致本轮无法复习。请在「${path}」中选择要保留的版本",
+	"flashcardMigrationLimitConflict": "迁移的每日额度不一致，本轮使用当前选中的额度。请在「${path}」中选择要保留的版本",
 	"flashcardRemoveOneConfirm": "确定移除 1 张闪卡吗？",
 	"flashcardRemoveManyConfirm": "确定移除 ${x} 张闪卡吗？",
 	"automationUpdateBoundIcon": "同时修改绑定文档和块的图标",

@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Konflikty uniemożliwiają powtórkę w tej sesji. Wybierz wersję do zachowania w „${path}”",
+	"flashcardMigrationLimitConflict": "Przeniesione limity dzienne różnią się. W tej sesji obowiązują wybrane limity. Wybierz wersję do zachowania w „${path}”",
 	"flashcardRemoveOneConfirm": "Usunąć 1 fiszkę?",
 	"flashcardRemoveManyConfirm": "Usunąć wybrane fiszki (łącznie ${x})?",
 	"automationUpdateBoundIcon": "Zmieniaj też ikony powiązanych dokumentów i bloków",

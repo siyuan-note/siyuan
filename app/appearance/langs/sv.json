@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "Konflikter hindrar repetition i det här passet. Välj vilken version du vill behålla under ${path}",
+	"flashcardMigrationLimitConflict": "De migrerade dagsgränserna skiljer sig åt. Det här passet använder de valda gränserna. Välj vilken version du vill behålla under ${path}",
 	"flashcardRemoveOneConfirm": "Ta bort 1 studiekort?",
 	"flashcardRemoveManyConfirm": "Ta bort ${x} studiekort?",
 	"automationUpdateBoundIcon": "Ändra även ikoner för länkade dokument och block",

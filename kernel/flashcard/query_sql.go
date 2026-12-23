@@ -43,6 +43,8 @@ type CardSearchOptions struct {
 	Offset              int      `json:"offset"`
 	// 将内部查询限制在当前会话或管理页的卡片范围内。
 	scopedCardIDsJSON string
+	// 卡包摘要使用复习入口的冲突规则，同时保留待编辑卡的统计。
+	reviewSummary bool
 }
 
 // CardSearchResult 返回卡片、共享复习状态和当前卡源配置。
@@ -316,14 +318,18 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 		where = append(where, effectivePrioritySQL+" <> 'paused'")
 	}
 	if !options.IncludeConflicts {
-		conflict := unresolvedCardConflict()
+		conflict := unresolvedCardConflict(options.ForStudy || options.reviewSummary)
 		where = append(where, "NOT "+conflict.sql)
 		args = append(args, conflict.args...)
 	}
 	return where, args, nil
 }
 
-func unresolvedCardConflict() compiledQuery {
+func unresolvedCardConflict(forStudy bool) compiledQuery {
+	presetFilter := ""
+	if forStudy {
+		presetFilter = " AND ec.entity_id NOT IN (SELECT entity_id FROM legacy_limit_conflicts WHERE entity_type = 'schedulerPreset')"
+	}
 	return compiledQuery{sql: `EXISTS (SELECT 1 FROM entity_conflicts ec
 			WHERE ec.resolved = 0 AND (
 				(ec.entity_type IN (?, ?) AND ec.entity_id = c.id) OR
@@ -334,7 +340,7 @@ func unresolvedCardConflict() compiledQuery {
 					SELECT ref.id FROM card_source_refs ref WHERE ref.source_id = c.source_id
 				)) OR
 				(ec.entity_type = ? AND ec.entity_id =
-					` + effectivePresetSQL + `) OR
+					` + effectivePresetSQL + presetFilter + `) OR
 				(ec.entity_type = ? AND ec.entity_id IN (
 					SELECT policy.id FROM study_policies policy
 					JOIN card_source_refs primary_ref ON primary_ref.id = s.primary_ref_id
@@ -391,7 +397,7 @@ func (projection *Projection) searchCardsWithFilter(ctx context.Context, where [
 	limit, offset int, includeConflicts bool, orderedCardIDs []string) ([]CardSearchResult, error) {
 	conflict := compiledQuery{sql: "NULL"}
 	if includeConflicts {
-		conflict = unresolvedCardConflict()
+		conflict = unresolvedCardConflict(false)
 	}
 	from := cardSearchFromSQL
 	queryArgs := append(conflict.args, EntityCard, EntityReviewState)
@@ -547,7 +553,7 @@ func (projection *Projection) fillReviewSetIDs(ctx context.Context, cards []Card
 	return nil
 }
 
-// ReviewSetSummaries 批量计算复习集列表摘要，跳过有未解决冲突的复习集。
+// ReviewSetSummaries 批量计算复习集列表摘要，跳过因冲突无法复习的复习集。
 func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetIDs []string,
 	now int64) (map[string]ReviewSetSummary, error) {
 	if now <= 0 || len(reviewSetIDs) > 1000 {
@@ -563,7 +569,7 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 		}
 		seen[reviewSetID] = struct{}{}
 	}
-	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true}
+	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true, reviewSummary: true}
 	eligibleResults, err := projection.SearchCards(ctx, nil, options)
 	if err != nil {
 		return nil, err
@@ -639,6 +645,14 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		conflicted, conflictErr := projection.entityHasUnresolvedConflict(ctx, EntityReviewSet, reviewSetID)
 		if conflictErr != nil {
 			return ReviewSetCardPage{}, conflictErr
+		}
+		if conflicted && (options.ForStudy || options.reviewSummary) {
+			var limitsOnly bool
+			if err = projection.db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM legacy_limit_conflicts
+				WHERE entity_type = ? AND entity_id = ?)`, EntityReviewSet, reviewSetID).Scan(&limitsOnly); err != nil {
+				return ReviewSetCardPage{}, err
+			}
+			conflicted = !limitsOnly
 		}
 		if conflicted {
 			return ReviewSetCardPage{}, errReviewSetConflict

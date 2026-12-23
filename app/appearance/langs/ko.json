@@ -1,4 +1,6 @@
 {
+	"flashcardReviewConflictBlocked": "충돌로 인해 이번 세션에서 복습할 수 없습니다. ‘${path}’에서 유지할 버전을 선택하세요",
+	"flashcardMigrationLimitConflict": "이전한 일일 한도가 서로 달라 이번 세션에는 현재 선택한 한도를 적용합니다. ‘${path}’에서 유지할 버전을 선택하세요",
 	"flashcardRemoveOneConfirm": "플래시카드 1개를 제거하시겠습니까?",
 	"flashcardRemoveManyConfirm": "플래시카드 ${x}개를 제거하시겠습니까?",
 	"automationUpdateBoundIcon": "연결된 문서와 블록의 아이콘도 변경",

@@ -1167,6 +1167,7 @@
 
     &:not(.av__richtext-editor--sheet) {
       position: absolute;
+      resize: horizontal;
       box-sizing: border-box;
       border: 1px solid var(--b3-border-color);
       border-radius: var(--b3-border-radius-b);

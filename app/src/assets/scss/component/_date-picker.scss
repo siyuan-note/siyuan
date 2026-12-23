@@ -147,6 +147,7 @@
 
   &__month-heading {
     display: flex;
+    flex: 0 1 10em;
     align-items: center;
     gap: 4px;
     min-width: 0;
@@ -157,6 +158,7 @@
   }
 
   &__month-toggle {
+    flex: 1;
     min-width: 0;
   }
 

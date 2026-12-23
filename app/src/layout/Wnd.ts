@@ -305,6 +305,12 @@ export class Wnd {
             }
         });
         const tabHeadersElement = this.headersElement.parentElement;
+        tabHeadersElement.addEventListener("dragenter", (event) => {
+            if (event.dataTransfer.types.includes(Constants.SIYUAN_DROP_TAB)) {
+                event.preventDefault();
+                event.dataTransfer.dropEffect = "move";
+            }
+        });
         tabHeadersElement.addEventListener("dragleave", (event: DragEvent) => {
             const isBlockDrag = event.dataTransfer.types.includes(Constants.SIYUAN_DROP_BLOCK);
             const isTabDrag = event.dataTransfer.types.includes(Constants.SIYUAN_DROP_TAB);
@@ -381,6 +387,7 @@ export class Wnd {
                 return;
             }
             event.preventDefault();
+            event.dataTransfer.dropEffect = "move";
             const tabBarElement = it.firstElementChild as HTMLElement;
             dragOverScroll(event, tabBarElement.getBoundingClientRect(), tabBarElement, "x");
             let oldTabHeaderElement = tabBarElement.querySelector("li[data-clone='true']") as HTMLElement;
@@ -406,19 +413,17 @@ export class Wnd {
             }
             const newTabHeaderElement = hasClosestByAttribute(event.target, "data-type", "tab-header");
             if (!newTabHeaderElement) {
-                if (!oldTabHeaderElement.classList.contains("item--pin")) {
-                    it.classList.add("layout-tab-bars--drag");
-                }
                 return;
             }
-            it.classList.remove("layout-tab-bars--drag");
             if (newTabHeaderElement !== oldTabHeaderElement &&
                 ((oldTabHeaderElement.classList.contains("item--pin") && newTabHeaderElement.classList.contains("item--pin")) ||
                     (!oldTabHeaderElement.classList.contains("item--pin") && !newTabHeaderElement.classList.contains("item--pin")))) {
                 const rect = newTabHeaderElement.getClientRects()[0];
                 if (event.clientX > rect.left + rect.width / 2) {
-                    newTabHeaderElement.after(oldTabHeaderElement);
-                } else {
+                    if (newTabHeaderElement.nextElementSibling !== oldTabHeaderElement) {
+                        newTabHeaderElement.after(oldTabHeaderElement);
+                    }
+                } else if (newTabHeaderElement.previousElementSibling !== oldTabHeaderElement) {
                     newTabHeaderElement.before(oldTabHeaderElement);
                 }
             }

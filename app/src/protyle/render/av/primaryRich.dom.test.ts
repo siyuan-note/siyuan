@@ -177,6 +177,35 @@ const cases = async (sources: Record<string, string>, styles: Record<string, str
     const template = document.createElement("template"); template.innerHTML = initial;
     check.equal(template.content.querySelector('[data-type="strong"]'), null);
     check.equal(template.content.querySelector("[contenteditable]").textContent, plain.block.content);
+    const literal = "(8*3.5 / 12*3.5 / 16*2.5) + 2*M.2";
+    const richText = modules.richText;
+    window.siyuan.config.editor.markdown = {...window.siyuan.config.editor.markdown, inlineAsterisk: false};
+    const editor = parser.createAVRichTextEditorLute();
+    const typed = editor.SpinBlockDOM(dom(literal + Lute.Caret)).replaceAll("<wbr>", "");
+    check.doesNotMatch(typed, /data-type="em"/);
+    const savedLiteral = richText.serializeAVRichTextBlockDOM(typed);
+    check.equal(savedLiteral.plainText, literal);
+    const literalPrimary = primary.createAVPrimaryEditValue(typed, plain);
+    check.equal(literalPrimary.block.content, literal);
+    check.doesNotMatch(literalPrimary.block.richBlockDOM, /data-type="em"/);
+    check.doesNotMatch(primary.createAVPrimaryEditValue(dom("user_name"), plain).block.richBlockDOM, /data-type="text"/);
+    const mixed = richText.serializeAVRichTextBlockDOM(dom('8*3 <span data-type="strong">or</span> 12*3'));
+    check.equal(mixed.plainText, "8*3 or 12*3");
+    check.match(mixed.blockDOM, /data-type="strong"/);
+    window.siyuan.config.editor.markdown.inlineAsterisk = true;
+    parser.configureAVRichTextEditorLute(editor);
+    check.match(editor.SpinBlockDOM(dom("*italic*" + Lute.Caret)), /data-type="em"/);
+    for (const text of [literal, "8*3\n* test", "**literal** _em_ ==mark== ~~strike~~ ～～strike～～ ^sup^ ~sub~ #tag# $math$"]) {
+        let html = dom(text + ' <span data-type="em">italic</span>');
+        for (let round = 0; round < 3; round++) {
+            const saved = richText.serializeAVRichTextBlockDOM(html);
+            check.equal(saved.plainText, text + " italic");
+            template.innerHTML = richText.getAVRichTextPreviewHTML(saved.markdown);
+            check.equal(template.content.querySelector("p").textContent, text + " italic");
+            check.deepEqual(Array.from(template.content.querySelectorAll('[data-type="em"]'), span => span.textContent), ["italic"]);
+            html = richText.getAVRichTextBlockDOM(saved.markdown);
+        }
+    }
     const edit = primary.createAVPrimaryEditValue(dom('<span data-type="strong">Changed</span>'), source);
     check.equal(edit.block.content, "Changed");
     check.equal(edit.block.rich, null);
@@ -296,7 +325,6 @@ const cases = async (sources: Record<string, string>, styles: Record<string, str
         check.ok(template.content.querySelector(selector), entry);
         parser.configureAVRichTextEditorLute(input);
         const edited = input.SpinBlockDOM(inserted);
-        const richText = modules.richText;
         const saved = richText.serializeAVRichTextBlockDOM(edited);
         check.equal(saved.markdown, '![1/b3log](/emojis/1/b3log.png "1/b3log")'.repeat(2) + " 😀");
         const text = richText.createAVRichTextValue(saved.markdown, saved.plainText);

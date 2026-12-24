@@ -1051,7 +1051,7 @@ func (filter *attributeViewPublishAccessFilter) filterViewable(attrView *av.Attr
 	switch viewable.GetType() {
 	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		table := av.TableFromViewable(viewable)
-		filter.filterGroupValue(attrView, table.BaseInstance)
+		filter.filterGroups(attrView, table.BaseInstance)
 		for _, row := range table.Rows {
 			if nil == row {
 				continue
@@ -1063,12 +1063,9 @@ func (filter *attributeViewPublishAccessFilter) filterViewable(attrView *av.Attr
 				filter.filterBaseValue(attrView, row.ID, cell.BaseValue)
 			}
 		}
-		for _, group := range table.Groups {
-			filter.filterViewable(attrView, group)
-		}
 	case av.LayoutTypeGallery:
 		gallery := viewable.(*av.Gallery)
-		filter.filterGroupValue(attrView, gallery.BaseInstance)
+		filter.filterGroups(attrView, gallery.BaseInstance)
 		for _, card := range gallery.Cards {
 			if nil == card {
 				continue
@@ -1080,12 +1077,9 @@ func (filter *attributeViewPublishAccessFilter) filterViewable(attrView *av.Attr
 				filter.filterBaseValue(attrView, card.ID, value.BaseValue)
 			}
 		}
-		for _, group := range gallery.Groups {
-			filter.filterViewable(attrView, group)
-		}
 	case av.LayoutTypeKanban:
 		kanban := viewable.(*av.Kanban)
-		filter.filterGroupValue(attrView, kanban.BaseInstance)
+		filter.filterGroups(attrView, kanban.BaseInstance)
 		for _, card := range kanban.Cards {
 			if nil == card {
 				continue
@@ -1097,10 +1091,50 @@ func (filter *attributeViewPublishAccessFilter) filterViewable(attrView *av.Attr
 				filter.filterBaseValue(attrView, card.ID, value.BaseValue)
 			}
 		}
-		for _, group := range kanban.Groups {
-			filter.filterViewable(attrView, group)
-		}
 	}
+}
+
+// 分组名称也来自行值。分页和仅请求元数据时不能依据本页行数判断分组是否可见。
+func (filter *attributeViewPublishAccessFilter) filterGroups(attrView *av.AttributeView, instance *av.BaseInstance) {
+	if instance == nil {
+		return
+	}
+	filter.filterGroupValue(attrView, instance)
+	if len(instance.Groups) == 0 {
+		return
+	}
+	if attrView == nil {
+		instance.Groups = nil
+		return
+	}
+	view := attrView.GetView(instance.ID)
+	if view == nil {
+		instance.Groups = nil
+		return
+	}
+	members := make(map[string][]string, len(view.Groups))
+	for _, group := range view.Groups {
+		members[group.ID] = group.GroupItemIDs
+	}
+	key := view.GetGroupKey(attrView)
+	canReadGroup := func(id string) bool {
+		if key == nil || !filter.isItemAccessable(attrView, id) {
+			return false
+		}
+		if view.Group.ValueSource == av.ValueSourceRendered {
+			return filter.checkRenderTemplateDependencies(attrView, key, id)
+		}
+		return filter.checkKeyDependencies(attrView, key, id, map[string]bool{})
+	}
+	groups := instance.Groups[:0]
+	for _, group := range instance.Groups {
+		if ids := members[group.GetID()]; len(ids) > 0 && !slices.ContainsFunc(ids, canReadGroup) {
+			continue
+		}
+		filter.filterViewable(attrView, group)
+		groups = append(groups, group)
+	}
+	instance.Groups = groups
 }
 
 func (filter *attributeViewPublishAccessFilter) filterGroupValue(attrView *av.AttributeView, instance *av.BaseInstance) {
@@ -1110,6 +1144,7 @@ func (filter *attributeViewPublishAccessFilter) filterGroupValue(attrView *av.At
 	value, changed := filter.filterValue(attrView, instance.GroupKey, instance.GroupValue, instance.GroupValue.BlockID)
 	if changed {
 		instance.GroupValue = value
+		instance.Name = value.String(false)
 	}
 }
 
@@ -1121,17 +1156,7 @@ func (filter *attributeViewPublishAccessFilter) filterBaseValue(attrView *av.Att
 	if nil != attrView {
 		key, _ = attrView.GetKey(baseValue.Value.KeyID)
 	}
-	value, changed := filter.filterValue(attrView, key, baseValue.Value, itemID)
-	if "" != value.RenderedContent && !filter.checkRenderTemplateDependencies(attrView, key, itemID) {
-		if !changed {
-			value = cloneAttributeViewSensitiveValue(value)
-			changed = true
-		}
-		value.RenderedContent = ""
-	}
-	if changed {
-		baseValue.Value = value
-	}
+	baseValue.Value, _ = filter.filterValue(attrView, key, baseValue.Value, itemID)
 }
 
 func (filter *attributeViewPublishAccessFilter) checkRenderTemplateDependencies(attrView *av.AttributeView,
@@ -1155,14 +1180,25 @@ func (filter *attributeViewPublishAccessFilter) filterValue(attrView *av.Attribu
 	if nil == value {
 		return value, false
 	}
+	changed := false
 	switch value.Type {
 	case av.KeyTypeRelation:
-		return filter.filterRelationValue(key, value)
+		value, changed = filter.filterRelationValue(key, value)
 	case av.KeyTypeRollup:
-		return filter.filterRollupValue(attrView, key, value, itemID)
-	default:
-		return value, false
+		value, changed = filter.filterRollupValue(attrView, key, value, itemID)
+	case av.KeyTypeTemplate:
+		if key == nil || key.Type != av.KeyTypeTemplate || !filter.checkKeyDependencies(attrView, key, itemID, map[string]bool{}) {
+			return clearAttributeViewSensitiveValue(value), true
+		}
 	}
+	if value.RenderedContent != "" && !filter.checkRenderTemplateDependencies(attrView, key, itemID) {
+		if !changed {
+			value = cloneAttributeViewSensitiveValue(value)
+		}
+		value.RenderedContent = ""
+		changed = true
+	}
+	return value, changed
 }
 
 func (filter *attributeViewPublishAccessFilter) filterRelationValue(key *av.Key, value *av.Value) (*av.Value, bool) {
@@ -1308,8 +1344,12 @@ func (filter *attributeViewPublishAccessFilter) checkKeyDependencies(attrView *a
 	case av.KeyTypeRollup:
 		targetAttrView, targetKey, targetItemIDs, ok := filter.getRollupTarget(attrView, key, itemID)
 		if !ok {
-			value := attrView.GetValue(key.ID, itemID)
-			return nil == value || nil == value.Rollup || 1 > len(value.Rollup.Contents)
+			// 汇总结果在渲染时生成，存储值为空并不表示模板未读取受限数据。
+			if key.Rollup == nil {
+				return false
+			}
+			relation := attrView.GetValue(key.Rollup.RelationKeyID, itemID)
+			return relation == nil || relation.Relation == nil || len(relation.Relation.BlockIDs) == 0
 		}
 		for _, targetItemID := range targetItemIDs {
 			if !filter.isItemAccessable(targetAttrView, targetItemID) ||
@@ -1318,7 +1358,11 @@ func (filter *attributeViewPublishAccessFilter) checkKeyDependencies(attrView *a
 			}
 		}
 	case av.KeyTypeTemplate:
-		for _, dependency := range sql.GetTemplateKeyRelevantKeys(attrView, key) {
+		dependencies := sql.GetTemplateKeyRelevantKeys(attrView, key)
+		if len(dependencies) == 0 {
+			return false
+		}
+		for _, dependency := range dependencies {
 			if dependency.ID == key.ID {
 				continue
 			}
@@ -1393,7 +1437,10 @@ func clearAttributeViewSensitiveValue(value *av.Value) *av.Value {
 		ret.Relation = &av.ValueRelation{}
 	case av.KeyTypeRollup:
 		ret.Rollup = &av.ValueRollup{}
+	case av.KeyTypeTemplate:
+		ret.Template = &av.ValueTemplate{}
 	}
+	ret.RenderedContent = ""
 	return ret
 }
 

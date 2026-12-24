@@ -139,7 +139,7 @@ func renderAttributeViewTable(attrView *av.AttributeView, view *av.View, query s
 		fillAttributeViewTemplateValues(attrView, view, ret, ials, renderContext)
 	}
 
-	filterByQuery(query, ret)
+	FilterAttributeViewByQuery(query, ret)
 	manualSort(view, ret)
 	return
 }

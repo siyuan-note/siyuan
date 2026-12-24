@@ -18,6 +18,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/conf"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -705,6 +706,17 @@ func TestFilterBlockAttributeViewKeysByPublishAccessRemovesForbiddenRowValues(t 
 	}
 
 	publicKeys := newTestBlockAttributeViewKeys(attrView, []string{avBlockID}, publicRowID)
+	for _, values := range publicKeys.KeyValues {
+		if values.Key.ID == textKeyID {
+			values.Key.RenderTemplate = ".action{.Rollup}"
+			values.Values[0].RenderedContent = "PRIVATE_RENDERED_CANARY"
+		}
+	}
+	templateID := ast.NewNodeID()
+	publicKeys.KeyValues = append(publicKeys.KeyValues, &av.KeyValues{
+		Key:    &av.Key{ID: templateID, Type: av.KeyTypeTemplate, Template: ".action{.Relation}"},
+		Values: []*av.Value{{KeyID: templateID, BlockID: publicRowID, Type: av.KeyTypeTemplate, Template: &av.ValueTemplate{Content: "PRIVATE_TEMPLATE_CANARY"}}},
+	})
 	forbiddenKeys := newTestBlockAttributeViewKeys(attrView, []string{avBlockID}, forbiddenRowID)
 	detachedKeys := newTestBlockAttributeViewKeys(attrView, []string{avBlockID}, detachedRowID)
 	input := []*BlockAttributeViewKeys{forbiddenKeys, publicKeys, detachedKeys}
@@ -2006,4 +2018,92 @@ func TestPublishIndividualBlockAccess(t *testing.T) {
 	check(PublishAccessAllowed, 1)
 	access[0].Disable = true
 	check(PublishAccessDenied, 0)
+}
+
+func TestPublishTemplateDependenciesAndSearch(t *testing.T) {
+	relation := &av.Key{ID: "rel", Name: "Related", Type: av.KeyTypeRelation, Relation: &av.Relation{AvID: "target"}}
+	rollup := &av.Key{ID: "sum", Name: "Total", Type: av.KeyTypeRollup, Rollup: &av.Rollup{RelationKeyID: "rel", KeyID: "amount"}}
+	template := &av.Key{ID: "display", Name: "Display", Type: av.KeyTypeTemplate}
+	source := &av.AttributeView{ID: "source", KeyValues: []*av.KeyValues{
+		{Key: relation, Values: []*av.Value{{BlockID: "row", Type: av.KeyTypeRelation, Relation: &av.ValueRelation{BlockIDs: []string{"item"}}}}},
+		{Key: rollup}, {Key: template},
+	}}
+	target := &av.AttributeView{ID: "target", KeyValues: []*av.KeyValues{{Key: &av.Key{ID: "amount", Type: av.KeyTypeNumber}}}}
+	filter := &attributeViewPublishAccessFilter{attributeViews: map[string]*av.AttributeView{"target": target},
+		attributeAccess: map[string]bool{"target": true}, itemAccess: map[string]map[string]bool{"target": {"item": true}}}
+	original := &av.Value{KeyID: template.ID, BlockID: "row", Type: av.KeyTypeTemplate, Template: &av.ValueTemplate{Content: "derived"}}
+	for _, expression := range []string{".action{.Related}", ".action{.Total}"} {
+		template.Template = expression
+		for _, test := range []struct {
+			database, row bool
+			matches       int
+		}{{false, true, 0}, {true, false, 0}, {true, true, 1}} {
+			filter.attributeAccess["target"] = test.database
+			filter.itemAccess["target"]["item"] = test.row
+			table := &av.Table{Rows: []*av.TableRow{{ID: "row", Cells: []*av.TableCell{{BaseValue: &av.BaseValue{Value: original, ValueType: av.KeyTypeTemplate}}}}}}
+			filter.filterViewable(source, table)
+			sql.FilterAttributeViewByQuery("derived", table)
+			if len(table.Rows) != test.matches || original.Template.Content != "derived" {
+				t.Fatalf("unexpected template filtering for %s, %+v", expression, test)
+			}
+		}
+	}
+}
+
+func TestPublishGroupMetadataUsesStoredMembership(t *testing.T) {
+	view := &av.View{ID: "view", Group: &av.ViewGroup{Field: "text"}, Groups: []*av.View{
+		{ID: "restricted", GroupItemIDs: []string{"private"}},
+		{ID: "shared", GroupItemIDs: []string{"private", "public"}},
+		{ID: "empty"},
+	}}
+	source := &av.AttributeView{ID: "source", Views: []*av.View{view}, KeyValues: []*av.KeyValues{{Key: &av.Key{ID: "text", Type: av.KeyTypeText}}}}
+	filter := &attributeViewPublishAccessFilter{itemAccess: map[string]map[string]bool{"source": {"private": false, "public": true}}}
+	for _, layout := range []av.LayoutType{av.LayoutTypeTable, av.LayoutTypeGallery, av.LayoutTypeKanban} {
+		instance := &av.BaseInstance{ID: view.ID}
+		for _, group := range view.Groups {
+			instance.Groups = append(instance.Groups, &av.Table{BaseInstance: &av.BaseInstance{ID: group.ID, Name: group.ID, GroupValue: &av.Value{Type: av.KeyTypeText, Text: &av.ValueText{Content: group.ID}}}})
+		}
+		var result av.Viewable = &av.Table{BaseInstance: instance}
+		if layout == av.LayoutTypeGallery {
+			result = &av.Gallery{BaseInstance: instance}
+		}
+		if layout == av.LayoutTypeKanban {
+			result = &av.Kanban{BaseInstance: instance}
+		}
+		filter.filterViewable(source, result)
+		if len(instance.Groups) != 2 || instance.Groups[0].GetID() != "shared" || instance.Groups[1].GetID() != "empty" {
+			t.Fatalf("unexpected groups in %s: %+v", layout, instance.Groups)
+		}
+	}
+}
+
+func TestPublishGroupRenderingWithAndWithoutRows(t *testing.T) {
+	_, db, _, ids := relationDetailFixture(t)
+	restricted := db.GetBlockValue(ids[1])
+	restricted.IsDetached = false
+	restricted.Block.ID = ast.NewNodeID()
+	view := db.Views[0]
+	view.Group = &av.ViewGroup{Field: db.GetBlockKey().ID, Method: av.GroupMethodValue, Order: av.GroupOrderAsc}
+	regenAttrViewGroups(db)
+	if err := av.SaveAttributeView(db); err != nil {
+		t.Fatal(err)
+	}
+	access := PublishAccess{{ID: restricted.Block.ID, Disable: true}}
+	filter := func(v av.Viewable) av.Viewable {
+		return FilterAttributeViewByPublishAccess(nil, access, db.ID, "", v)
+	}
+	for _, metadataOnly := range []bool{true, false} {
+		result, _, _, err := RenderAttributeViewWithTargetOptions("", db.ID, view.ID, "", 1, 50, nil, "", false, metadataOnly, "", "",
+			AttributeViewRenderOptions{ReadOnly: true, ScopeFilter: filter})
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := json.Marshal(filter(result))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if strings.Contains(string(data), "Target 1") || !strings.Contains(string(data), "Target 2") {
+			t.Fatalf("incorrect group visibility with ignoreRows=%v: %s", metadataOnly, data)
+		}
+	}
 }

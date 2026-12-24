@@ -1478,8 +1478,8 @@ func removeMissingField(attrView *av.AttributeView, view *av.View, missingKeyID 
 	}
 }
 
-// filterByQuery 根据搜索条件过滤
-func filterByQuery(query string, collection av.Collection) {
+// FilterAttributeViewByQuery 根据搜索条件过滤
+func FilterAttributeViewByQuery(query string, collection av.Collection) {
 	query = strings.TrimSpace(query)
 	if "" != query {
 		query = strings.Join(strings.Fields(query), " ") // 将连续空格转换为一个空格

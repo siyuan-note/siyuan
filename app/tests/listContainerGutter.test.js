@@ -44,12 +44,13 @@ const sources = (full = false) => {
         .map(node => node.getText(source)).join("\n");
     const body = full ? render.body.getText(source) :
         render.body.getText(source).split("const shouldRenderInsert")[0] + "return html; }";
-    const helpers = ["protyle/gutter/container.ts", "protyle/gutter/hover.ts", "protyle/wysiwyg/getBlock.ts", "protyle/gutter/layout.ts",
+    const helpers = ["util/escape.ts", "protyle/gutter/container.ts", "protyle/gutter/hover.ts", "protyle/wysiwyg/getBlock.ts", "protyle/gutter/layout.ts",
         "protyle/util/hasClosest.ts", "protyle/render/autoDirection.ts", "mobile/util/blockSelection.ts",
         "protyle/ui/padding.ts", "protyle/ui/gutterVisibility.ts", "protyle/util/backlinkFontSize.ts"].map(file => {
         const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
         return source.statements.filter(node => ts.isVariableStatement(node) &&
-            node.declarationList.declarations.some(declaration => ["getListItemGutterContainer", "getTopAloneElement",
+            node.declarationList.declarations.some(declaration => ["SINGLE_PASS_ESCAPE_MAX_LENGTH", "escapeHtmlTextAndAttr",
+                "getListItemGutterContainer", "getTopAloneElement",
                 "getSbChildBlockCount", "getParentBlock", "getGutterMarginHeight", "getFixedGutterPosition",
                 "getBacklinkGutterContentTop", "getListGutterAnchorLeft", "getContainerGutterSpace", "isContainerGutterBridge", "getGutterPaneRect",
                 "cancelGutterHover", "renderGutterOnHover", "pendingGutterHovers", "gutterHoverPaths",
@@ -310,8 +311,14 @@ ${legacyMindmap ? 'custom-sy-list-mindmap="1"' : ""}>${content}${attr}</div>${p(
                     check.deepEqual(hover(marker), before, "database marker uses the same vertical offset on first entry");
                     check.deepEqual(hover(target), before, "entering the database from its marker does not move the gutter");
                     const row = container.querySelector(".av__row");
+                    row.dataset.id = 'row "A" &amp; B';
+                    row.parentElement.dataset.groupId = 'group "C" &quot; D';
                     hover(row.firstElementChild);
-                    check.equal(gutter.element.querySelector("button").dataset.rowId, "row");
+                    for (const action of ["NodeAttributeViewRow", "NodeAttributeViewRowMenu"]) {
+                        const button = gutter.element.querySelector(`button[data-type="${action}"]`);
+                        check.equal(button.dataset.rowId, row.dataset.id);
+                        check.equal(button.dataset.groupId, row.parentElement.dataset.groupId);
+                    }
                     check.equal(parseFloat(gutter.element.style.top), row.getBoundingClientRect().top,
                         "database row actions stay beside the hovered row");
                     check.deepEqual(hover(marker), before, "returning to the marker leaves database row actions");

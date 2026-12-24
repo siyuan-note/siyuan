@@ -1,5 +1,4 @@
 import * as assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {loadModule} from "../../../testSupport/loadModule";
 import * as escape from "../../../util/escape";
@@ -51,16 +50,6 @@ test("kanban groups, previous groups and menu fields preserve literal identifier
     const menu = columns[0].querySelector('[data-type="av-kanban-group-more"]');
     assert.equal(menu.dataset.groupId, id);
     assert.equal(menu.dataset.colId, field);
-});
-
-test("row action buttons share escaped row and group identifiers", () => {
-    const gutter = readFileSync("src/protyle/gutter/index.ts", "utf8");
-    const attributes = gutter.split("const rowAttributes = `")[1].split("`")[0];
-    assert.ok(attributes.includes('data-row-id="${escapeHtmlTextAndAttr(rowElement.dataset.id)}"'));
-    assert.ok(attributes.includes('data-group-id="${escapeHtmlTextAndAttr(bodyElement.dataset.groupId || "")}"'));
-    for (const type of ["NodeAttributeViewRow", "NodeAttributeViewRowMenu"]) {
-        assert.ok(gutter.includes('data-type="' + type + '" ${rowAttributes}'));
-    }
 });
 
 test("relation and rollup references preserve literal block IDs", () => {

@@ -44,7 +44,7 @@ const runCases = async () => {
         const row = {avID: "database", itemID, valueID: "primary-value", databaseBlockID: "carrier-b"};
         const primary = {id: row.valueID, keyID: "primary", blockID: itemID, type: "block",
             isDetached: detached, block: {content: "Title", ...(detached ? {} : {id: "bound-block"})}};
-        tables = [{avID: row.avID, blockIDs: ["carrier-a", "carrier-b"], keyValues: [
+        tables = [{avID: row.avID, blockIDs: ["carrier-a", "carrier-b", 'carrier "C" &amp; D'], keyValues: [
             {key: {id: "primary", type: "block"}, values: [primary]},
         ]}];
         const element = document.createElement("div");
@@ -59,6 +59,7 @@ const runCases = async () => {
         let block = element.querySelector('[data-type="NodeAttributeView"]');
         assert.equal(block.dataset.nodeId, "carrier-b");
         assert.equal(block.dataset.attributeId, itemID);
+        assert.deepEqual(JSON.parse(block.querySelector(".popover__block").dataset.id), tables[0].blockIDs);
         assert.equal(block.querySelector("[data-row-id]").dataset.rowId, itemID);
         assert.equal(window.attributeTableData.get(block), tables[0]);
         for (const type of ["select", "relation", "date", "edit"]) {
@@ -236,6 +237,7 @@ const runElectron = async () => {
         // 执行实际渲染、菜单请求和事务组装函数，隔离网络、富文本显示、关联视图生命周期与编辑器外壳。
         const sources = [extract("capabilities.generated"), extract("capabilities"), extract("host"), extract("cellValue"), extract("dragFillValue", ["rebindAVCellValue"]),
             extract("attributePanelLayout"),
+            extract("../../../util/escape", ["SINGLE_PASS_ESCAPE_MAX_LENGTH", "escapeHtmlTextAndAttr"]),
             extract("blockAttr", ["renderAVAttribute", "renderAttributeViewBacklinks"]),
             extract("openMenuPanel", ["openMenuPanel"]), extract("cell", ["updateCellsValue"]),
             extract("primaryFocus", ["focusDatabasePrimary"]),

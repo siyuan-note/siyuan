@@ -711,7 +711,7 @@ export class WYSIWYG {
         });
     }
 
-    // text block-ref file-annotation-ref a 结尾处打字应为普通文本
+    // 行内元素边界处的普通文本输入
     private escapeInline(protyle: IProtyle, range: Range, event: InputEvent) {
         if (!event.data && event.inputType !== "insertLineBreak") {
             return;
@@ -732,27 +732,23 @@ export class WYSIWYG {
             return;
         }
 
-        let dataLength = inputData.length;
-        if (inputData === "<" || inputData === ">") {
-            // 使用 inlineElement.innerHTML 会出现 https://ld246.com/article/1627185027423 中的第2个问题
-            dataLength = 4;
-        } else if (inputData === "&") {
-            // https://github.com/siyuan-note/siyuan/issues/12239
-            dataLength = 5;
-        }
         // https://github.com/siyuan-note/siyuan/issues/5924
-        if (currentTypes.length > 0 && range.toString() === "" && range.startOffset === inputData.length &&
-            inlineElement.tagName === "SPAN" &&
-            inlineElement.textContent.replace(Constants.ZWSP, "") !== inputData &&
-            inlineElement.textContent.replace(Constants.ZWSP, "").length >= inputData.length &&
-            !hasPreviousSibling(range.startContainer) && !hasPreviousSibling(inlineElement)) {
-            const html = inlineElement.innerHTML.replace(Constants.ZWSP, "");
-            inlineElement.innerHTML = html.substr(dataLength);
-            const textNode = document.createTextNode(inputData);
-            inlineElement.before(textNode);
-            range.selectNodeContents(textNode);
-            range.collapse(false);
-            return;
+        if (currentTypes.length > 0 && range.collapsed && range.startOffset === inputData.length &&
+            inlineElement.tagName === "SPAN" && range.startContainer instanceof Text &&
+            !hasPreviousSibling(range.startContainer) &&
+            inlineElement.textContent.replace(Constants.ZWSP, "").length > inputData.length) {
+            const previous = hasPreviousSibling(inlineElement);
+            // 软换行后的链接与段首链接一样，首字符前输入的文字不属于链接。
+            const afterBreak = previous && (previous.nodeName === "BR" ||
+                (previous.nodeType === Node.TEXT_NODE && previous.textContent.endsWith("\n")));
+            if (!previous || (afterBreak && currentTypes.includes("a"))) {
+                const textNode = range.startContainer;
+                textNode.splitText(range.startOffset);
+                inlineElement.before(textNode);
+                range.selectNodeContents(textNode);
+                range.collapse(false);
+                return;
+            }
         }
         if (// 表格行内公式之前无法插入文字 https://github.com/siyuan-note/siyuan/issues/3908
             inlineElement.tagName === "SPAN" &&
@@ -769,6 +765,14 @@ export class WYSIWYG {
             const position = getSelectionOffset(inlineElement, protyle.wysiwyg.element, range);
             const html = inlineElement.innerHTML;
             if (position.start === inlineElement.textContent.length) {
+                let dataLength = inputData.length;
+                if (inputData === "<" || inputData === ">") {
+                    // 使用 inlineElement.innerHTML 会出现 https://ld246.com/article/1627185027423 中的第2个问题
+                    dataLength = 4;
+                } else if (inputData === "&") {
+                    // https://github.com/siyuan-note/siyuan/issues/12239
+                    dataLength = 5;
+                }
                 // 使用 inlineElement.textContent **$a$b** 中数学公式消失
                 inlineElement.innerHTML = html.substr(0, html.length - dataLength);
                 const textNode = document.createTextNode(inputData);

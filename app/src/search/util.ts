@@ -928,7 +928,8 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
                             const activeElement = document.activeElement;
                             const shouldRestoreFocus = (inputElement: HTMLInputElement | HTMLTextAreaElement) =>
                                 !activeElement || activeElement === document.body ||
-                                activeElement === inputElement || target.contains(activeElement);
+                                activeElement === inputElement || target.contains(activeElement) ||
+                                (searchType === "doc" && activeElement === inputElement.closest(".b3-dialog__container"));
                             if (searchType === "asset") {
                                 if (!target.classList.contains("b3-list-item--focus")) {
                                     assetsElement.querySelector(".b3-list-item--focus").classList.remove("b3-list-item--focus");
@@ -1270,6 +1271,18 @@ const scrollToCurrent = (contentElement: HTMLElement, currentRange: Range, conte
     contentElement.scrollTop += currentRange.getBoundingClientRect().top - contentRect.top - contentRect.height / 2;
 };
 
+const renderSearchBreadcrumb = (protyle: IProtyle, node: Node, initialId?: string) => {
+    if (protyle.element.id !== "searchPreview" || !protyle.contentElement.contains(node)) {
+        return;
+    }
+    const isTitle = protyle.title?.element.contains(node);
+    const block = isTitle ? protyle.title.element : hasClosestBlock(node);
+    // onGet 已按结果块渲染面包屑，标题和容器内的实际命中可能需要重新定位。
+    if (block && (isTitle || block.getAttribute("data-node-id") !== initialId)) {
+        void protyle.breadcrumb?.render(protyle, false, block);
+    }
+};
+
 const renderNextSearchMark = (options: {
     id: string,
     edit: Protyle,
@@ -1293,6 +1306,7 @@ const renderNextSearchMark = (options: {
             }
         });
         if (currentRange) {
+            renderSearchBreadcrumb(options.edit.protyle, currentRange.startContainer);
             if (!currentRange.toString()) {
                 const itemElement = hasClosestByClassName(currentRange.startContainer, "av__row") ||
                     hasClosestByClassName(currentRange.startContainer, "av__gallery-item") ||
@@ -1322,6 +1336,7 @@ const renderNextSearchMark = (options: {
     }
     if (matchElement) {
         matchElement.classList.add("search-mark--hl");
+        renderSearchBreadcrumb(options.edit.protyle, matchElement);
         options.edit.protyle.contentElement.scrollTop = options.edit.protyle.contentElement.scrollTop + matchElement.getBoundingClientRect().top - contentRect.top - contentRect.height / 2;
     }
 };
@@ -1451,12 +1466,16 @@ export const getArticle = (options: {
                                         } else {
                                             scrollToCurrent(options.edit.protyle.contentElement, currentRange, contentRect);
                                         }
+                                        return currentRange;
                                     } else {
                                         highlightById(options.edit.protyle, options.id, "center");
                                     }
                                 };
                                 try {
-                                    highlightKeys();
+                                    const currentRange = highlightKeys();
+                                    if (currentRange) {
+                                        renderSearchBreadcrumb(protyle, currentRange.startContainer, options.id);
+                                    }
                                 } finally {
                                     showPreview();
                                 }
@@ -1473,10 +1492,13 @@ export const getArticle = (options: {
                                 isValid: isCurrent,
                             });
                         } else {
-                            const matchElements = options.edit.protyle.wysiwyg.element.querySelectorAll('span[data-type~="search-mark"]');
-                            if (matchElements.length > 0) {
-                                matchElements[0].classList.add("search-mark--hl");
-                                protyle.contentElement.scrollTop += matchElements[0].getBoundingClientRect().top -
+                            const matchSelector = 'span[data-type~="search-mark"]';
+                            const matchElement = protyle.wysiwyg.element.querySelector(`[data-node-id="${options.id}"] ${matchSelector}`) ||
+                                protyle.wysiwyg.element.querySelector(matchSelector);
+                            if (matchElement) {
+                                matchElement.classList.add("search-mark--hl");
+                                renderSearchBreadcrumb(protyle, matchElement, options.id);
+                                protyle.contentElement.scrollTop += matchElement.getBoundingClientRect().top -
                                     contentRect.top - contentRect.height / 2;
                             }
                             showPreview();

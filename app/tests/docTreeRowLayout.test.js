@@ -82,11 +82,11 @@ const browserCases = (source, css, mobile) => {
                     row.classList.add("dragover__top");
                     check.equal(parseFloat(getComputedStyle(row, "::after").left), toggleBounds.width);
                     const text = row.querySelector(".b3-list-item__text");
-                    check.equal(getComputedStyle(text).textOverflow, "ellipsis");
-                    const contentRange = document.createRange();
-                    contentRange.selectNodeContents(text);
-                    check.ok(contentRange.getBoundingClientRect().height > text.clientHeight,
-                        "long titles remain clipped inside the available row width");
+                    const style = getComputedStyle(text);
+                    check.equal(style.textOverflow, "clip");
+                    check.equal(style.whiteSpace, "nowrap");
+                    check.equal(style.overflowX, mobile ? "auto" : "hidden");
+                    check.ok(text.scrollWidth > text.clientWidth, "long titles overflow horizontally within the row");
                     if (mobile) {
                         const arrowBounds = toggle.firstElementChild.getBoundingClientRect();
                         const hit = document.elementFromPoint(arrowBounds.left + arrowBounds.width / 2,

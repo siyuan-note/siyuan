@@ -184,6 +184,19 @@ body.mobile-keyboard--open {
     > .b3-list-item__text {
       overflow-x: auto;
       scrollbar-width: none;
+      animation: none;
+
+      &[data-title-fade="right"] {
+        mask-image: linear-gradient(to left, transparent, #000 12px);
+      }
+
+      &[data-title-fade="both"] {
+        mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+      }
+
+      &[data-title-fade="left"] {
+        mask-image: linear-gradient(to right, transparent, #000 12px);
+      }
 
       &::-webkit-scrollbar {
         display: none;

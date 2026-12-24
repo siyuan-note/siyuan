@@ -58,6 +58,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
     const opened: HTMLElement[] = [];
     const navigated: string[] = [];
     const copied: string[] = [];
+    let copiedRich: string;
     const selected: HTMLElement[] = [];
     const inserted: Array<{row: HTMLElement, above: boolean}> = [];
     let contextRow: HTMLElement;
@@ -118,7 +119,7 @@ const checkClicks = async (code: string, mobile: boolean) => {
         }
     }
     const dependencies = {
-        Constants: {SIZE_DRAG_THRESHOLD: 5, KEYCODELIST: {32: " ", 45: "Insert"}},
+        Constants: {SIZE_DRAG_THRESHOLD: 5},
         protyle, isMobile: () => mobile, isOnlyMeta: (event: MouseEvent) => event.ctrlKey || event.metaKey,
         shouldUseNativeTextMenu: () => false, focusSideBlock() {},
         hasClosestByClassName: closest, hasClosestBlock: closestAV, getAVHost: closestAV,
@@ -168,6 +169,16 @@ const checkClicks = async (code: string, mobile: boolean) => {
         isAVTextType: (type: string) => type === "text",
         getCellText: (cell: HTMLElement) => cell.querySelector(".av__celltext").textContent,
         writeText: (text: string) => copied.push(text),
+        getAVRichTextBlockDOM: (content: string) => content,
+        getAVRichTextLute: () => ({BlockDOM2StdMd: (html: string) => html, BlockDOM2HTML: (html: string) => html}),
+        cleanListMindmapHTML: (html: string) => html,
+        removeZWJ: (html: string) => html,
+        prepareExternalClipboardHTML: (html: string) => html,
+        writeClipboardData: async (data: {textPlain: string, textSiyuan: string}) => {
+            copied.push(data.textPlain);
+            copiedRich = data.textSiyuan;
+            return {status: "rich"};
+        },
         showMessage() {},
         getAVRichTextPreviewHTML: (content: string) => "<strong>" + content + '</strong><a href="https://example.com/full">link</a>',
         renderAVRichTextElements() {},
@@ -338,6 +349,15 @@ const checkClicks = async (code: string, mobile: boolean) => {
             press(" ", {ctrlKey: true});
             press(" ", {isComposing: true});
             check(opened.length === before, `${view}: modified space and IME composition do not open the cell`);
+            start.dataset.dtype = "date";
+            for (const shortcut of [{ctrlKey: true, keyCode: 80}, {metaKey: true, keyCode: 80},
+                {altKey: true, keyCode: 80}, {ctrlKey: true, keyCode: 0}]) {
+                check(!press("p", shortcut).defaultPrevented && opened.length === before,
+                    `${view}: settings shortcuts leave the date field closed`);
+            }
+            press("5", {keyCode: 53});
+            check(opened.length === before + 1, `${view}: plain digits can still open the date field`);
+            start.dataset.dtype = "text";
         }
         protyle.disabled = true;
         element.setAttribute("contenteditable", "false");
@@ -372,6 +392,16 @@ const checkClicks = async (code: string, mobile: boolean) => {
         copyButton.remove();
         check(copied.at(-1) === plain && !document.querySelector("[data-av-richtext-editor]"),
             `${view}: the copy button copies the text without opening the preview`);
+        const originalValue = formattedCell.dataset.cellValue;
+        formattedCell.dataset.cellValue = encodeURIComponent(JSON.stringify({type: "text", text: {
+            content: "复旦大学", rich: {spec: 1, format: "kramdown", content: '<span data-type="text">复旦大学</span>'},
+        }}));
+        end.append(copyButton);
+        send("click", copyButton);
+        copyButton.remove();
+        check(copied.at(-1) === "复旦大学", `${view}: rich field copy uses the plain value without markup`);
+        check(copiedRich.includes('<span data-type="text">复旦大学</span>'), "internal clipboard preserves rich text");
+        formattedCell.dataset.cellValue = originalValue;
         plainCell.textContent = "value";
         send("click", link);
         check(navigated.at(-1) === "https://example.com" && !document.querySelector("[data-av-richtext-editor]"),
@@ -438,6 +468,10 @@ ${declaration(cellSource, "genCellValueByElement")}
 ${declaration(richTextValueSource, "AV_RICH_TEXT_SPEC")}
 ${declaration(richTextValueSource, "AV_RICH_TEXT_FORMAT")}
 ${declaration(richTextValueSource, "getAVTextSource")}
+${declaration(richTextValueSource, "getAVTextPlainContent")}
+${declaration(richTextValueSource, "getAVTextCopyContent")}
+${readFileSync("src/protyle/util/blockDOMClipboard.ts", "utf8").replace(/^import .*;$/gm, "").replace(/^export /gm, "")}
+${declaration(ts.createSourceFile("compatibility.ts", readFileSync("src/protyle/util/compatibility.ts", "utf8")), "writeBlockDOMClipboard")}
 ${declaration(action, "followAVRichTextLink")}
 ${declaration(action, "openReadonlyAVText")}
 ${avClick.getText(action).replace(/^export /, "")}

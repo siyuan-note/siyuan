@@ -62,11 +62,11 @@ const createHarness = async (mode: MarkdownEditorMode = "wysiwyg") => {
     const pending: boolean[] = [];
     const normalize = (content: string) => content.replace(/^- {2,}/gm, "- ");
     const instance = {
-        version: "4.0.2-alpha.15",
+        version: "4.0.2-alpha.17",
         vditor: {
             ...surfaces,
             lute: {GetEmojis: () => ({})},
-            options: {hint: {emoji: {}}, outline: {enable: false}},
+            options: {hint: {emoji: {}}, outline: {enable: false}, preview: {maxWidth: 800}},
             toolbar: {element: new TestElement()},
             outline: {element: {style: {display: "none"}}, toggle() {}},
             undo: {addToUndoStack: () => historyBaselines++},
@@ -108,6 +108,7 @@ const createHarness = async (mode: MarkdownEditorMode = "wysiwyg") => {
                 hydrate() {}, reset() {}, destroy() {}}),
         }),
         Node: TestElement, Element: TestElement, HTMLTextAreaElement: class extends TestElement {},
+        ResizeObserver: class { observe() {} disconnect() {} },
         MutationObserver: class { observe() {} disconnect() {} },
         Event: class {},
         queueMicrotask,

@@ -115,9 +115,12 @@ test("date panels embed a shared calendar without changing range, batch, clear o
                 inputs[endpoint].value = "2026-02-30";
                 inputs[endpoint].dispatchEvent(new Event("input", {bubbles: true}));
                 if (fireChange) { inputs[endpoint].dispatchEvent(new Event("change", {bubbles: true})); }
-                if (endpoint === 1) { inputs[2].click(); }
+                if (endpoint === 1) {
+                    inputs[2].click();
+                    equal(inputs[2].checked, true, "Invalid end remains visible for correction");
+                }
                 inputs[3].click();
-                equal(inputs[3].checked, false, "Invalid start or hidden end draft blocks include-time toggle");
+                equal(inputs[3].checked, false, "Invalid start or end draft blocks include-time toggle");
                 equal(inputs[endpoint].value, "2026-02-30", "Time toggle never sanitizes invalid text into empty");
                 inputs[3].click();
                 equal(inputs[endpoint].value, "2026-02-30", "Repeated time toggles preserve invalid text");
@@ -483,6 +486,68 @@ test("date panels embed a shared calendar without changing range, batch, clear o
         equal(confirmations, 3, "Enter from the minute segment closes the panel");
         equal(updates.length, beforeConfirm + 3, "Enter saves the edited time once");
         equal(updates.at(-1).content, new Date(2026, 11, 18, 0, 18).getTime(), "Saved time matches the display");
+        for (const [digits, expected] of [["225", "22:05"], ["22:5", "22:05"], ["2205", "22:05"], ["055", "05:05"],
+            ["5", "05:15"], ["226", "22:06"], ["2260", "22:60"]]) {
+            mount(true);
+            const time = panel.querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
+            time.focus();
+            time.setSelectionRange(0, 2);
+            for (const data of digits) {
+                time.dispatchEvent(new InputEvent("beforeinput", {data, inputType: "insertText", bubbles: true, cancelable: true}));
+            }
+            equal(time.value, expected, "Segment display after typing " + digits);
+            const count = updates.length;
+            dayKey("Enter");
+            if (digits === "2260") {
+                equal(updates.length, count, "An invalid minute cannot commit its first digit");
+                close();
+                continue;
+            }
+            equal(updates.length, count + 1, "Enter confirms the displayed time once for " + digits);
+            equal(updates.at(-1).content, new Date("2026-12-18T" + expected).getTime(), "Saved time matches " + expected);
+        }
+        inputs = mount(true);
+        inputs[0].focus();
+        inputs[0].setSelectionRange(5, 7);
+        press("5");
+        press("5");
+        dayKey("Enter");
+        equal(updates.at(-1).content, new Date(2026, 4, 5, 23, 15).getTime(), "Enter accepts a single digit for month and day");
+        inputs = mount(true);
+        inputs[0].focus();
+        inputs[0].setSelectionRange(8, 10);
+        press("5");
+        const confirm = panel.querySelector<HTMLButtonElement>("[data-date-confirm]");
+        const count = updates.length;
+        confirm.click();
+        equal(updates.length, count + 1, "The confirm button saves a one-digit day exactly once");
+        equal(updates.at(-1).content, new Date(2026, 11, 5, 23, 15).getTime(), "The button preserves the time");
+        for (const [digits, start, expected] of [["225", 0, "02:25"], ["1:05", 0, "01:05"], ["60", 3, "23:60"]] as const) {
+            mount(true);
+            const time = panel.querySelector<HTMLInputElement>('[data-date-picker-part="time"]');
+            time.focus();
+            time.setSelectionRange(start, 5);
+            for (const data of digits) {
+                time.dispatchEvent(new InputEvent("beforeinput", {data, inputType: "insertText", bubbles: true, cancelable: true}));
+            }
+            const before = updates.length;
+            equal(time.value, expected, "Time matches its intended value before confirmation");
+            time.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", keyCode: 229, bubbles: true}));
+            equal(updates.length, before, "IME processing never forwards Enter as confirmation");
+            panel.querySelector<HTMLButtonElement>("[data-date-confirm]").click();
+            close();
+            equal(updates.length, before + Number(start === 0), "Only valid times are saved once");
+            if (start === 0) {
+                equal(updates.at(-1).content, new Date("2026-12-18T" + expected).getTime(), "Button confirms visible time");
+            }
+        }
+        initial.isNotTime = true;
+        for (const date of ["0004-02-29", "0013-12-22", "0099-12-31"]) {
+            inputs = mount(true);
+            fillDate(inputs[0], date);
+            close();
+            equal(updates.at(-1).content, new Date(date + "T00:00").getTime(), "Early years preserve the month and day");
+        }
         Object.assign(initial, savedInitial);
         panel.removeEventListener("click", onClose);
 
@@ -552,7 +617,7 @@ test("date panels embed a shared calendar without changing range, batch, clear o
                 await check("nativeInput", `No input event for digit ${key}`);
             };
             for (const endpoint of [0, 1]) {
-                for (const [digits, drafts] of [["1234", ["01:mm", "12:mm", "12:03", "12:34"]], ["2912", ["02:mm", "29:mm", "29:01", "29:12"]]] as const) {
+                for (const [digits, drafts] of [["1234", ["01:mm", "12:mm", "01:23", "12:34"]], ["2912", ["02:mm", "29:mm", "02:91", "29:12"]]] as const) {
                     await run(`nativeDatePanel.mount(); window.nativeTime = nativeDatePanel.panel.querySelectorAll('[data-date-picker-part="time"]')[${endpoint}]; nativeTime.focus(); nativeTime.select();`);
                     for (const [index, key] of [...digits].entries()) {
                         await typeDigit(key, true);
@@ -573,6 +638,42 @@ test("date panels embed a shared calendar without changing range, batch, clear o
                     }
                 }
             }
+            for (const endpoint of [0, 1]) {
+                for (const minutesOnly of [true, false]) {
+                    await run(`nativeDatePanel.mount(true);
+                        window.nativeBefore = nativeDatePanel.updates.length;
+                        window.nativeTime = nativeDatePanel.panel.querySelectorAll('[data-date-picker-part="time"]')[${endpoint}];
+                        nativeTime.focus();
+                        nativeTime.value = "22:43";
+                        nativeTime.setSelectionRange(${minutesOnly ? "3, 5" : "0, 2"});`);
+                    for (const key of minutesOnly ? "5" : "225") { await typeDigit(key, true); }
+                    await check('nativeTime.value === "22:05" && nativeTime.validity.valid', "A single minute digit is valid before Enter");
+                    await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyDown", key: "Enter", windowsVirtualKeyCode: 13});
+                    await win.webContents.debugger.sendCommand("Input.dispatchKeyEvent", {type: "keyUp", key: "Enter", windowsVirtualKeyCode: 13});
+                    await check(`nativeDatePanel.updates.length === nativeBefore + 1 &&
+                        nativeDatePanel.updates.at(-1).${endpoint ? "content2" : "content"} === new Date(2026, 1, ${endpoint ? 20 : 10}, 22, 5).getTime()`,
+                    "Enter stores 22:05 on the edited endpoint");
+                    await run("nativeDatePanel.close()");
+                }
+            }
+            for (const [zone, date, time] of [["America/New_York", "2027-03-14", "02:30"], ["Asia/Shanghai", "1970-01-01", "08:00"]]) {
+                await win.webContents.debugger.sendCommand("Emulation.setTimezoneOverride", {timezoneId: zone});
+                await run(`window.nativeBefore = nativeDatePanel.updates.length;
+                    window.nativeDate = nativeDatePanel.mount(true)[0];
+                    window.nativeTime = nativeDatePanel.panel.querySelector('[data-date-picker-part="time"]');
+                    nativeDate.value = "${date}"; nativeTime.value = "${time}";
+                    nativeTime.dispatchEvent(new Event("input", {bubbles:true}));
+                    nativeDatePanel.panel.querySelector("[data-date-confirm]").click();`);
+                await check("!nativeDate.validity.valid && nativeDatePanel.updates.length === nativeBefore",
+                    "Unrepresentable local time must neither shift nor clear the stored value");
+                await run(`nativeTime.value = "09:30";
+                    nativeTime.dispatchEvent(new Event("input", {bubbles:true}));
+                    nativeDatePanel.panel.querySelector("[data-date-confirm]").click();
+                    nativeDatePanel.close();`);
+                await check(`nativeDatePanel.updates.length === nativeBefore + 1 &&
+                    nativeDatePanel.updates.at(-1).content === new Date("${date}T09:30").getTime()`, "Corrected time saves once");
+            }
+            await win.webContents.debugger.sendCommand("Emulation.setTimezoneOverride", {timezoneId: ""});
             await run("nativeDatePanel.mount()");
             await win.webContents.executeJavaScript("new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))");
             const image = await win.webContents.capturePage();

@@ -6,6 +6,7 @@ package model
 
 import (
 	"bytes"
+	"errors"
 
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/editor"
@@ -13,35 +14,53 @@ import (
 	"github.com/88250/lute/render"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/filesys"
+	"github.com/siyuan-note/siyuan/kernel/sql"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-func AutoSpace(rootID string) (err error) {
-	tree, err := LoadTreeByBlockID(rootID)
-	if err != nil {
-		return
-	}
-
-	logging.LogInfof("formatting tree [%s]...", rootID)
-	util.PushProtyleLoading(rootID, Conf.Language(116))
-	defer ReloadProtyle(rootID)
-
+func AutoSpace(rootID string) error {
 	FlushTxQueue()
-
-	generateOpTypeHistory(tree, HistoryOpFormat)
-	newTree := autoSpaceTree(tree)
-	if err = autoSpaceRichTableCells(newTree.Root); err != nil {
-		return
-	}
-	err = writeTreeUpsertQueue(newTree)
+	bt, err := lookupBlockTreeInBox(rootID, "", true)
 	if err != nil {
-		return
+		return err
 	}
+	tree, original, err := filesys.LoadTreeSnapshot(bt.BoxID, bt.Path, util.NewLute())
+	if err != nil {
+		return err
+	}
+
+	logging.LogInfof("formatting tree [%s]...", tree.ID)
+	generateOpTypeHistory(tree, HistoryOpFormat)
+	if err = formatDocumentSnapshot(tree, original); err != nil {
+		if errors.Is(err, util.ErrFileChanged) {
+			return errors.New(Conf.Language(508))
+		}
+		return err
+	}
+
+	// 引用和嵌入块刷新依赖最新索引。
+	sql.FlushQueue()
+	ReloadProtyle(tree.ID)
+	logging.LogInfof("formatted tree [%s]", tree.ID)
+	return nil
+}
+
+func formatDocumentSnapshot(tree *parse.Tree, original []byte) error {
+	newTree := autoSpaceTree(tree)
+	if err := autoSpaceRichTableCells(newTree.Root); err != nil {
+		return err
+	}
+	// 排版期间其他窗口仍可编辑，仅在源文件未变化时提交整篇文档。
+	size, err := filesys.WriteTreeIfUnchanged(newTree, original)
+	if err != nil {
+		return err
+	}
+	sql.UpsertTreeQueue(newTree)
+	refreshDocInfoWithSize(newTree, size)
 	invalidateDocumentHistory(newTree.ID)
-	logging.LogInfof("formatted tree [%s]", rootID)
-	util.RandomSleep(500, 700)
-	return
+	return nil
 }
 
 func autoSpaceRichTableCells(root *ast.Node) (err error) {

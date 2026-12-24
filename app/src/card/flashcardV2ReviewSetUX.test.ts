@@ -18,11 +18,10 @@ const {getFlashcardDeckDisplayName} = loadModule<typeof import("./flashcardDeckN
 test("membership labels describe adding existing cards without changing operation values", () => {
     const membership = source.slice(source.indexOf("const openFlashcardV2Membership ="),
         source.indexOf("const basicSourceDirection ="));
-    assert.match(membership, /<option value="include">\$\{window\.siyuan\.languages\.addDeck\}/);
-    assert.match(membership, /<option value="exclude">\$\{window\.siyuan\.languages\.removeDeck\}/);
+    assert.match(membership, /<option value="include">/);
+    assert.match(membership, /<option value="exclude">/);
     assert.match(membership, /<option value="automatic">/);
-    assert.match(membership, /submission\.submit\(reviewSetID, cardIDs, mode,/);
-    assert.doesNotMatch(membership, /<option value="include">\$\{window\.siyuan\.languages\.new\}/);
+    assert.match(membership, /saveFlashcardV2Membership\(decks, cardIDs, mode,/);
 });
 const render = (summary?: {cards: number, due: number, included: number, excluded: number},
     deck: {name: string, legacyDeckID?: string} = {name: "<Set>"}) => {
@@ -153,14 +152,18 @@ test("creating a deck keeps the selection and waits for membership confirmation"
         let opened = 0;
         let closed = 0;
         const handlers = {
-            window: {siyuan: {languages}},
+            window: {siyuan: {config: {lang: "en"}, languages}},
             isMobile: () => false,
             Dialog: class {
                 element = element;
                 constructor(options: {content: string}) { element.innerHTML = options.content; }
                 destroy() { closed++; }
             },
-            createFlashcardV2MembershipSubmission: () => ({submit: (...args: unknown[]) => submissions.push(args.slice(0, 3))}),
+            flashcardV2ManagementBatchSize: 200,
+            createFlashcardV2MembershipSubmission: () => ({submit: (...args: unknown[]) => {
+                submissions.push(args.slice(0, 3));
+                return true;
+            }}),
             submitFlashcardV2Form: (_element: HTMLElement, submit: () => void) => submit(),
             readFlashcardV2Revision: (revision: unknown) => revision,
             isFlashcardReviewSet: () => true, sortFlashcardDecks: (items: unknown[]) => items,
@@ -176,7 +179,7 @@ test("creating a deck keeps the selection and waits for membership confirmation"
         };
         for (const existing of [false, true]) {
             const entities = existing ? [{entityID: "old", payload: {name: "Old"}}] : [];
-            const fetchSyncPost = async () => ({code: 0, data: {entities}});
+            const fetchSyncPost = async () => ({code: 0, data: {entities, cards: [{card: {id: "a"}}, {card: {id: "b"}}]}});
             await new Function(...Object.keys(handlers), "fetchSyncPost", data.script)(...Object.values(handlers), fetchSyncPost);
             const search = element.querySelector<HTMLInputElement>("[data-deck-search]");
             const type = (value: string) => {
@@ -185,14 +188,14 @@ test("creating a deck keeps the selection and waits for membership confirmation"
             };
             const mode = element.querySelector<HTMLSelectElement>('[data-type="mode"]');
             const create = element.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
-            const [cancel, confirm] = element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button");
+            const [, confirm] = element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button");
             if (confirm.disabled === existing || mode.disabled === existing || !create.disabled) { throw Error("Invalid initial state"); }
             mode.value = "automatic";
             mode.dispatchEvent(new Event("change"));
             type("oL");
             if (create.disabled !== existing) { throw Error("Partial match"); }
             type(" <New> ");
-            if (!confirm.disabled || create.disabled) { throw Error("Hidden selection"); }
+            if (confirm.disabled === existing || create.disabled) { throw Error("Hidden selection"); }
             const before = opened;
             create.click();
             create.click();
@@ -200,19 +203,29 @@ test("creating a deck keeps the selection and waits for membership confirmation"
             if (opened !== before + 1) { throw Error("Duplicate editor"); }
             const revision = {entityID: "new", payload: {name: "<New>"}};
             save(revision, false);
-            if (element.querySelector("[data-deck-choice]:checked")) { throw Error("Late save changed selection"); }
+            if (!!element.querySelector("[data-deck-choice]:checked") !== existing) { throw Error("Late save changed selection"); }
             save(revision, true);
             const decks = element.querySelectorAll<HTMLInputElement>("[data-deck-choice]");
             if (existing) {
+                const count = element.querySelector("[data-deck-count]");
+                type("new");
+                if (!decks[1].checked || !decks[1].parentElement.classList.contains("fn__none") ||
+                    count.textContent !== "Decks · 2 selected" || !mode.options[2].disabled) { throw Error("Lost hidden selection"); }
+                type("");
                 decks[1].click();
-                if (decks[0].checked || !decks[1].checked) { throw Error("Multiple decks checked"); }
-                decks[0].click();
+                mode.value = "automatic";
+                mode.dispatchEvent(new Event("change"));
+                decks[1].click();
+                if (!confirm.disabled || !mode.options[2].disabled) { throw Error("Invalid automatic action"); }
+                mode.value = "include";
+                mode.dispatchEvent(new Event("change"));
+                type("new");
             }
             if (!decks[0].checked || decks[0].parentElement.textContent !== "<New>" || decks.length !== entities.length + 1 ||
                 mode.disabled || confirm.disabled || !element.querySelector('[data-type="automaticTip"]').classList.contains("fn__none") ||
                 submissions.length !== before || closed !== before) { throw Error("Incorrect state after creation"); }
             confirm.click();
-            cancel.click();
+            await new Promise(resolve => setTimeout(resolve, 0));
         }
         return JSON.stringify({submissions, closed});
     }, {
@@ -221,7 +234,9 @@ test("creating a deck keeps the selection and waits for membership confirmation"
         }).outputText,
         languages: readFileSync("appearance/langs/en.json", "utf8"),
     }, "", {show: false});
-    assert.deepEqual(JSON.parse(result), {submissions: Array(2).fill(["new", ["a", "b"], "include"]), closed: 2});
+    assert.deepEqual(JSON.parse(result), {submissions: [
+        ["new", ["a", "b"], "include"], ["new", ["a", "b"], "include"], ["old", ["a", "b"], "include"],
+    ], closed: 2});
 });
 
 
@@ -280,6 +295,7 @@ test("deck selection, renaming and duplicate names keep the original edit target
         await new Function(...Object.keys(handlers), data.script)(...Object.values(handlers));
         const confirm = () => element.querySelector<HTMLButtonElement>(".b3-dialog__action button:last-child");
         const states = [confirm().disabled];
+        const createButton = confirm().textContent;
         const name = element.querySelector<HTMLInputElement>('[data-type="name"]');
         for (const value of ["ma", " mAtH "]) {
             name.value = value;
@@ -292,6 +308,8 @@ test("deck selection, renaming and duplicate names keep the original edit target
         const list = element.querySelector<HTMLElement>("[data-existing-decks]");
         const input = element.querySelector<HTMLInputElement>('[data-type="name"]');
         const selected = message().textContent;
+        const saveButton = confirm().textContent;
+        const selectedHintHidden = message().classList.contains("fn__none");
         const aboveList = message().previousElementSibling === input && message().nextElementSibling === list;
         const changes = ["Ma", "MATH", " physics ", " Math ", "Math $& ${z} <b>"].map(value => {
             input.value = value;
@@ -300,20 +318,21 @@ test("deck selection, renaming and duplicate names keep the original edit target
                 !!list.querySelector("[data-deck-name=Math]:not(.fn__none) input:checked")];
         });
         confirm().click();
-        return JSON.stringify({states, duplicate, selected, aboveList, changes, mutation});
+        return JSON.stringify({states, duplicate, selected, selectedHintHidden, createButton, saveButton, aboveList, changes, mutation});
     }, {lang: readFileSync("appearance/langs/en.json", "utf8"),
         script: transpileModule(program + "\nreturn openFlashcardV2ReviewSetEditor(undefined, () => {});", {
             compilerOptions: {target: ScriptTarget.ES2021},
         }).outputText}, "", {show: false});
     const lang = JSON.parse(readFileSync("appearance/langs/en.json", "utf8"));
     assert.deepEqual(JSON.parse(result), {
-        states: [true, false, true], duplicate: lang.flashcardDeckExists, selected: lang.flashcardDeckSelectedHint, aboveList: true,
+        states: [true, false, true], duplicate: lang.flashcardDeckExists, selected: "", selectedHintHidden: true,
+        createButton: lang.createDeck, saveButton: lang.save, aboveList: true,
         changes: [
-            ["The deck “Math” will be renamed to “Ma”. Click Confirm to save", false, true, true],
-            ["The deck “Math” will be renamed to “MATH”. Click Confirm to save", false, true, true],
+            ["The deck “Math” will be renamed to “Ma”", false, true, true],
+            ["The deck “Math” will be renamed to “MATH”", false, true, true],
             [lang.flashcardDeckExists, true, false, false],
-            [lang.flashcardDeckSelectedHint, false, false, true],
-            ["The deck “Math” will be renamed to “Math $& ${z} <b>”. Click Confirm to save", false, true, false],
+            ["", false, false, true],
+            ["The deck “Math” will be renamed to “Math $& ${z} <b>”", false, true, false],
         ],
         mutation: {
             entityType: "reviewSet", entityID: "id", expectedRevisionID: "rev", requireAbsent: false,

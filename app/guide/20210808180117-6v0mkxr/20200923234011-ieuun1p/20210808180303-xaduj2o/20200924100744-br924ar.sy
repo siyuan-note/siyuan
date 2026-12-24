@@ -6,7 +6,7 @@
 		"id": "20200924100744-br924ar",
 		"title": "Assets",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261223170307"
 	},
 	"Children": [
 		{
@@ -56,12 +56,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016111305-wsz5ty2",
-				"updated": "20261016111305"
+				"updated": "20261223170307"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For full-text searches within files and OCR text, see "
+					"Data": "To find the block containing an image, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Global Search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and enter a few words that OCR recognized in the image. To search the contents of attachments, see "
 				},
 				{
 					"Type": "NodeTextMark",

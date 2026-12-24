@@ -74,7 +74,7 @@ require (
 	github.com/sashabaranov/go-openai v1.44.0
 	github.com/shirou/gopsutil/v4 v4.26.11
 	github.com/siyuan-note/dataparser v0.0.0-20260115084335-b57cb8bc7c17
-	github.com/siyuan-note/dejavu v0.0.0-20261221081221-df4feecea405
+	github.com/siyuan-note/dejavu v0.0.0-20261224151901-566df2c3d40f
 	github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044
 	github.com/siyuan-note/eventbus v0.0.0-20260530125927-d77c74260dce
 	github.com/siyuan-note/filelock v0.0.0-20261117030440-cd4f949beba4
@@ -103,7 +103,7 @@ require (
 	golang.org/x/time v0.16.0
 )
 
-require github.com/88250/lute v1.7.9-0.20261219080734-4df5224256bc
+require github.com/88250/lute v1.7.9-0.20261224095912-ba42c38bc228
 
 require (
 	github.com/alecthomas/chroma/v2 v2.27.0 // indirect

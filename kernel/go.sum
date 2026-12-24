@@ -14,10 +14,8 @@ github.com/88250/go-sqlite3 v1.14.13-0.20261023044249-ae36e402e11a h1:iLZDK9lOrG
 github.com/88250/go-sqlite3 v1.14.13-0.20261023044249-ae36e402e11a/go.mod h1:6JTjA44L93a0QCyJef5YvlPoKXntQPjzWv5gtm9sB6w=
 github.com/88250/gulu v1.2.3-0.20261027015724-890e40ac7f1c h1:e3b1FDTF3QSXYL4Ts7SNHM0k6pF1oheUltSIfAZI/5I=
 github.com/88250/gulu v1.2.3-0.20261027015724-890e40ac7f1c/go.mod h1:+ynqZu9Ep0aCc/wxiKIN2q0EXthGVNN94HlUNIZEVTY=
-github.com/88250/lute v1.7.9-0.20261218063012-3c8854e9adbd h1:ulLDAJ0Nq8v5Qo38zr4zdFZzjOmmlH25121m6Uubcfg=
-github.com/88250/lute v1.7.9-0.20261218063012-3c8854e9adbd/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
-github.com/88250/lute v1.7.9-0.20261219080734-4df5224256bc h1:1VnWe9xGqOqRLf9rqgYg5HQlV55WjWkUtdsuvC4+LDM=
-github.com/88250/lute v1.7.9-0.20261219080734-4df5224256bc/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
+github.com/88250/lute v1.7.9-0.20261224095912-ba42c38bc228 h1:1nVQfqCbaTTVsrAwcM8X2OP5WToxOwN9jTBoVpJsGTk=
+github.com/88250/lute v1.7.9-0.20261224095912-ba42c38bc228/go.mod h1:h/ggQpM7i6cXwck2SUocUSfu12zW39vOgYETtt7pALA=
 github.com/88250/pdfcpu v0.3.14-0.20250424122812-f10e8d9d8d46 h1:Bq1JsDfVbHKUxNL/B2JXd8cC/1h6aFjrlXpGycnh0Hk=
 github.com/88250/pdfcpu v0.3.14-0.20250424122812-f10e8d9d8d46/go.mod h1:fVfOloBzs2+W2VJCCbq60XIxc3yJHAZ0Gahv1oO0gyI=
 github.com/88250/vitess-sqlparser v0.0.0-20210205111146-56a2ded2aba1 h1:48T899JQDwyyRu9yXHePYlPdHtpJfrJEUGBMH3SMBWY=
@@ -424,8 +422,8 @@ github.com/shurcooL/gofontwoff v0.0.0-20181114050219-180f79e6909d/go.mod h1:05Ut
 github.com/simplereach/timeutils v1.2.0/go.mod h1:VVbQDfN/FHRZa1LSqcwo4kNZ62OOyqLLGQKYB3pB0Q8=
 github.com/siyuan-note/dataparser v0.0.0-20260115084335-b57cb8bc7c17 h1:cZbH1QcW/LWYtaKBv2i0O96qVm6HXKeEE3Z74VYdUHM=
 github.com/siyuan-note/dataparser v0.0.0-20260115084335-b57cb8bc7c17/go.mod h1:zE2SJ4t+2lFAeLgmhi27YtfzdyOWh3l9DXXUr9m/xU0=
-github.com/siyuan-note/dejavu v0.0.0-20261221081221-df4feecea405 h1:9PfYpq/XNLxnPAFYWDSBoCfRX1EVZ4uEzzhsVxyIg+k=
-github.com/siyuan-note/dejavu v0.0.0-20261221081221-df4feecea405/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
+github.com/siyuan-note/dejavu v0.0.0-20261224151901-566df2c3d40f h1:gsIN+ZiYjghmGoeC8V/JM7cq4YwpqedAl/zOk9anLko=
+github.com/siyuan-note/dejavu v0.0.0-20261224151901-566df2c3d40f/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044 h1:b1/Q4DSREDvGh1/NbzR9873EKrjakdoUtsNlghWxUOI=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044/go.mod h1:t6jXpJdrXzRsdQF+XGaw35f16JVZcDyIkk5/6//ywnY=
 github.com/siyuan-note/eventbus v0.0.0-20260530125927-d77c74260dce h1:356bfC3pucxXuYpZIwaQ3viVCbq5RbRuvBhb4xtoBR0=

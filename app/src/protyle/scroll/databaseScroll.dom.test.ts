@@ -13,8 +13,10 @@ test("editor scroll updates visible databases and releases offscreen fixed bars 
     const result = await runBrowserCase(async sources => {
         const check = (ok: boolean, reason: string) => { if (!ok) throw Error(reason); };
         const row = {} as typeof import("../render/av/row");
+        let scrollOnly: boolean;
         new Function("exports", "require", sources.row)(row, () => ({
-            hasTopClosestByAttribute: () => false, updateFrozenColumns: () => {},
+            hasTopClosestByAttribute: () => false,
+            updateFrozenColumns: (_block: HTMLElement, reuseWidth: boolean) => { scrollOnly = reuseWidth; },
         }));
         const style = document.createElement("style");
         document.head.append(style);
@@ -35,9 +37,9 @@ test("editor scroll updates visible databases and releases offscreen fixed bars 
             const dependencies = {
                 Constants: {TIMEOUT_LOAD: 300}, isMobile: () => entry === "mobile",
                 hideElements: () => {}, scheduleAVHorizontalScrollbar: () => {},
-                stickyRow: (block: HTMLElement, viewport: HTMLElement, status: "all") => {
+                stickyRow: (block: HTMLElement, viewport: HTMLElement, status: "all", reuseWidth: boolean) => {
                     sticky.push(block.id);
-                    row.stickyRow(block, viewport, status);
+                    row.stickyRow(block, viewport, status, reuseWidth);
                 },
                 trimAVRowsSync: (block: HTMLElement) => trimmed.push(block.id),
             };
@@ -62,6 +64,9 @@ test("editor scroll updates visible databases and releases offscreen fixed bars 
                 check(trimmed.join() === "a,b", `${entry} at ${top}: trim ${trimmed}`);
             };
             move(100, "a");
+            check(scrollOnly === false, "remeasure frozen columns on the first scroll frame");
+            move(150, "a");
+            check(scrollOnly, "reuse frozen column measurements while scrolling");
             check(getComputedStyle(outer).willChange === "scroll-position", "scroll hint during active scroll");
             const fixed = ".av__views--fixed, .av__row--header--fixed, .av__row--footer--fixed";
             check(root.children[0].querySelectorAll(fixed).length === 3, "first toolbar, header and totals are fixed");
@@ -76,6 +81,7 @@ test("editor scroll updates visible databases and releases offscreen fixed bars 
             move(1900, "");
             check(getComputedStyle(outer).willChange !== "scroll-position", "offscreen tables do not activate scroll hint");
             move(120, "a");
+            check(scrollOnly === false, "remeasure frozen columns after idle");
         }
         return "passed";
     }, sources, "", {show: false});

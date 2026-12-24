@@ -35,6 +35,7 @@ import {bindMousePointerTouchBridge, isMousePointerTouchEvent} from "../util/mou
 import {getRelativeReorderRequest} from "../../util/fileTreeMove";
 import {type IDocSortModeChanged, updateFileTreeSortMode} from "../../util/fileTreeSort";
 import {MobileOpenedFileSelection} from "./mobileOpenedFileSelection";
+import {bindTreeTitleScroll} from "./treeTitleScroll";
 import {insertMobileMultiSelectMenu, renderMultiSelectToolbar, updateMultiSelectToolbar} from "../util/multiSelectToolbar";
 import {PinnedDocs} from "../../layout/dock/PinnedDocs";
 import {ParentDocClick} from "../../layout/dock/parentDocClick";
@@ -141,6 +142,7 @@ export class MobileFiles extends Model {
             openMobileFileById(app, id, [Constants.CB_GET_SCROLL], undefined, notebook);
         }, true);
         this.closeElement = this.scrollElement.nextElementSibling as HTMLElement;
+        bindTreeTitleScroll(filesElement, this.lifecycleEvents.signal);
         this.selectionElement = document.createElement("div");
         this.selectionElement.className = "protyle-util fn__none";
         this.selectionElement.style.cssText = "position:relative;margin:8px;flex-shrink:0";

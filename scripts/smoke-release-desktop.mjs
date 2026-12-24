@@ -2,7 +2,7 @@ import {execFileSync, spawn} from "node:child_process";
 import {createHash} from "node:crypto";
 import {once} from "node:events";
 import {createReadStream, createWriteStream} from "node:fs";
-import {access, copyFile, mkdir, mkdtemp, writeFile} from "node:fs/promises";
+import {access, copyFile, mkdir, mkdtemp, stat, writeFile} from "node:fs/promises";
 import {createServer} from "node:net";
 import {homedir} from "node:os";
 import path from "node:path";
@@ -47,6 +47,15 @@ async function install(target, asset, scratch) {
         .find(file => /^\/opt\/.+\/siyuan$/.test(file));
     if (!executable) throw new Error("Executable missing from the installed package");
     return executable;
+}
+
+export async function verifyInstalledExecutables(target, executable) {
+    await access(executable);
+    if (target === "windows") {
+        const helper = path.join(path.dirname(executable), "resources", "kernel", "elevator.exe");
+        const info = await stat(helper);
+        if (!info.isFile() || !info.size) throw new Error(`Invalid Windows elevation helper: ${helper}`);
+    }
 }
 
 async function findPort() {
@@ -142,7 +151,7 @@ async function main() {
     await writeFile(path.join(confDir, "workspace.json"), JSON.stringify([workspace]), {flag: "wx"});
     console.log(`Installing ${filename} (${sha256})`);
     const executable = await install(target, asset, scratch);
-    await access(executable);
+    await verifyInstalledExecutables(target, executable);
     const port = await findPort();
     const log = createWriteStream(path.join(results, "application.log"));
     const args = [`--workspace=${workspace}`, `--remote-debugging-port=${port}`];

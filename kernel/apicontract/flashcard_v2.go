@@ -1017,7 +1017,9 @@ type FlashcardV2StudyQueueResult struct {
 	Session      FlashcardV2StudySession   `json:"session" api:"optional,nullable"`
 	SessionCards []FlashcardV2SessionCard  `json:"sessionCards" api:"optional,nullable"`
 	// 首次创建正常复习时，每日额度减少了本轮可纳入的卡片。
-	PresetDailyLimited bool `json:"presetDailyLimited,omitempty" api:"optional,nullable"`
+	PresetDailyLimited     bool `json:"presetDailyLimited,omitempty" api:"optional,nullable"`
+	ConflictBlocked        bool `json:"conflictBlocked,omitempty" api:"optional,nullable"`
+	MigrationLimitConflict bool `json:"migrationLimitConflict,omitempty" api:"optional,nullable"`
 }
 
 type FlashcardV2StudySession struct {

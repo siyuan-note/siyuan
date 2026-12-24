@@ -992,8 +992,22 @@
   flex-direction: column;
 }
 
-.agent-session-popup__search {
+.agent-session-popup__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
   margin: 0 8px 4px;
+}
+
+.agent-session-popup__search {
+  min-width: 0;
+}
+
+.agent-session-popup input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-inline-end: 8px;
+  accent-color: var(--b3-theme-primary);
 }
 
 @keyframes agent-session-status-pulse {
@@ -1405,9 +1419,19 @@
     z-index: 20;
     background: var(--b3-theme-background);
 
-    .agent-session-popup__search {
+    .agent-session-popup__tools {
       margin: 8px;
+    }
+
+    .agent-session-popup__search,
+    .agent-session-popup__tools .b3-button,
+    .agent-session-popup__tools label {
       min-height: 36px;
+    }
+
+    .agent-session-popup__tools label {
+      display: flex;
+      align-items: center;
     }
 
     .b3-list-item {

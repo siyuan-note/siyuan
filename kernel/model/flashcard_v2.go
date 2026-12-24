@@ -452,7 +452,11 @@ func MutateFlashcardV2Entities(ctx context.Context, operationID string,
 	if err != nil {
 		return flashcardv2.EntityMutationResult{}, err
 	}
-	return store.MutateEntities(ctx, operationID, mutations)
+	result, err := store.MutateEntities(ctx, operationID, mutations)
+	if err == nil {
+		err = store.Projection().PresentPresetLimits(ctx, result.Revisions)
+	}
+	return result, err
 }
 
 func validateFlashcardV2Mutations(mutations []flashcardv2.EntityMutation) error {
@@ -640,6 +644,7 @@ func ListFlashcardV2Entities(ctx context.Context, entityType flashcardv2.EntityT
 	}
 	page, err := store.Projection().ListEntities(ctx, entityType, options)
 	if err == nil && entityType == flashcardv2.EntitySchedulerPreset {
+		err = store.Projection().PresentPresetLimits(ctx, page.Entities)
 		page.DefaultPresetID = flashcardv2.LegacyPresetID()
 		page.DefaultPresetWeights = flashcardV2Weights(conf.DefaultFSRSWeights())
 	}
@@ -877,7 +882,13 @@ func ListFlashcardV2Conflicts(ctx context.Context, limit int, reviewSetID string
 	if err != nil {
 		return nil, err
 	}
-	return store.Projection().ListEntityConflicts(ctx, limit, reviewSetID)
+	groups, err := store.Projection().ListEntityConflicts(ctx, limit, reviewSetID)
+	for i := range groups {
+		if err == nil && groups[i].EntityType == flashcardv2.EntitySchedulerPreset {
+			err = store.Projection().PresentPresetLimits(ctx, groups[i].Revisions)
+		}
+	}
+	return groups, err
 }
 
 // ResolveFlashcardV2Conflict 以用户选择的分支生成覆盖全部并发父修订的合并修订。

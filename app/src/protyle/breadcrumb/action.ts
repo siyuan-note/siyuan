@@ -3,7 +3,8 @@ import {getAllModels, getAllWnds} from "../../layout/getAll";
 /// #endif
 import {addLoading} from "../ui/initUI";
 import {showMessage} from "../../dialog/message";
-import {fetchPost} from "../../util/fetch";
+import {registerEditorSave} from "../util/editorSave";
+import {fetchPost, fetchSyncPost} from "../../util/fetch";
 import {Constants} from "../../constants";
 import {hideAllElements, hideElements} from "../ui/hideElements";
 import {hasClosestByClassName} from "../util/hasClosest";
@@ -11,6 +12,49 @@ import {resize} from "../util/resize";
 import {disabledProtyle, enableProtyle} from "../util/onGet";
 import {isWindow} from "../../util/functions";
 import {Wnd} from "../../layout/Wnd";
+
+const formattingDocuments = new Set<string>();
+
+export const optimizeTypography = async (protyle: IProtyle) => {
+    const id = protyle.block.rootID;
+    if (!id || protyle.lite || protyle.disabled || formattingDocuments.has(id)) {
+        return;
+    }
+    formattingDocuments.add(id);
+    const current = () => protyle.block.rootID === id && protyle.element.isConnected;
+    let status: HTMLElement;
+    const timer = setTimeout(() => {
+        if (!current()) {
+            return;
+        }
+        status = document.createElement("div");
+        // 复用加载标记，切换文档时由 removeLoading 一并清理。
+        status.className = "protyle__formatting wysiwygLoading";
+        status.setAttribute("role", "status");
+        status.innerHTML = '<span class="b3-loading b3-loading--small" aria-hidden="true"></span>';
+        status.append(window.siyuan.languages.optimizingTypography);
+        protyle.element.append(status);
+    }, Constants.TIMEOUT_LOAD);
+    const save = registerEditorSave(protyle);
+    let saved = false;
+    try {
+        hideElements(["toolbar"], protyle);
+        await protyle.getInstance().flushPendingTransactions();
+        await save.flush();
+        saved = true;
+        if (current() && !protyle.disabled) {
+            await fetchSyncPost("/api/format/autoSpace", {id});
+        }
+    } catch (error) {
+        console.error(error);
+        showMessage(saved ? window.siyuan.languages.confirmActionFailed : window.siyuan.languages.settingsPendingSaveError, 5000, "error");
+    } finally {
+        save.dispose();
+        clearTimeout(timer);
+        status?.remove();
+        formattingDocuments.delete(id);
+    }
+};
 
 export const net2LocalAssets = (protyle: IProtyle, type: "Assets" | "Img") => {
     if (protyle.element.querySelector(".wysiwygLoading")) {

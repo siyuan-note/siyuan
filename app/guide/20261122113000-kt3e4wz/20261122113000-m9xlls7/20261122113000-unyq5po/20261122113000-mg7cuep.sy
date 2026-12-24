@@ -6,7 +6,7 @@
 		"id": "20261122113000-mg7cuep",
 		"title": "Ресурсы",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261223170307"
 	},
 	"Children": [
 		{
@@ -56,12 +56,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-tkvjvqp",
-				"updated": "20261126150544"
+				"updated": "20261223170307"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "О поиске по содержимому файлов и тексту OCR см."
+					"Data": "Откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Глобальный поиск"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и введите несколько слов, распознанных на изображении с помощью OCR. В результатах появится блок с этим изображением. О поиске по тексту вложений см. "
 				},
 				{
 					"Type": "NodeTextMark",

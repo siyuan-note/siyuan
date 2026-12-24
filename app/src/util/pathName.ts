@@ -300,6 +300,7 @@ export const movePathTo = (options: {
     if (exitDialog) {
         return;
     }
+    const supportsMultiple = options.multiple || options.title === window.siyuan.languages.specifyPath;
     const dialog = new Dialog({
         titleIcon: "iconMove",
         title: `<div>
@@ -320,8 +321,8 @@ export const movePathTo = (options: {
     <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
     <button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button>
 </div>`,
-        width: isMobile() ? "92vw" : "50vw",
-        height: isMobile() ? "80vh" : "70vh",
+        width: supportsMultiple ? "50vw" : "min(600px, 50vw)",
+        height: supportsMultiple ? "70vh" : "min(432px, 70vh)",
         destroyCallback() {
             if (options.restoreFocus) {
                 options.restoreFocus();
@@ -780,7 +781,7 @@ export const movePathTo = (options: {
                 if (currentItemElements.length === 0) {
                     return;
                 }
-                if (options.title === window.siyuan.languages.specifyPath && isOnlyMeta(event)) {
+                if (supportsMultiple && isOnlyMeta(event)) {
                     if (currentItemElements.length === 1 && currentItemElements[0] === target) {
                         // 至少需选中一个
                     } else {

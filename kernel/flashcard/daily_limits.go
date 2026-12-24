@@ -20,7 +20,7 @@ type presetDailyUsage struct {
 type presetDailyBudget struct {
 	usage    map[string]presetDailyUsage
 	reviewed map[string]struct{}
-	presets  map[string]SchedulerPreset
+	presets  map[string]presetOptions
 }
 
 // StudyDayOptions 保存当前查询时刻及客户端本地复习日界。
@@ -63,7 +63,7 @@ func (projection *Projection) dailyPresetBudget(ctx context.Context, start, end 
 	}
 	defer rows.Close()
 	budget := &presetDailyBudget{usage: map[string]presetDailyUsage{}, reviewed: map[string]struct{}{},
-		presets: map[string]SchedulerPreset{}}
+		presets: map[string]presetOptions{}}
 	for rows.Next() {
 		var eventID, cardID, presetID string
 		var beforePayload []byte
@@ -115,9 +115,17 @@ func (budget *presetDailyBudget) selectCard(ctx context.Context, projection *Pro
 		if err = decodeStrictJSON(revision.Payload, &preset); err != nil {
 			return false, err
 		}
+		enabled, err := projection.includeNewInReviewLimit(ctx, revision)
+		if err != nil {
+			return false, err
+		}
+		preset.IncludeNewInReviewLimit = &enabled
 		budget.presets[presetID] = preset
 	}
 	usage := budget.usage[presetID]
+	if *preset.IncludeNewInReviewLimit && usage.newCards+usage.reviewCards >= preset.ReviewLimit {
+		return false, nil
+	}
 	if state == "new" {
 		if usage.newCards >= preset.NewLimit {
 			return false, nil
@@ -133,21 +141,49 @@ func (budget *presetDailyBudget) selectCard(ctx context.Context, projection *Pro
 	return true, nil
 }
 
+// 先分配本轮能入选的旧卡，再给新卡分配剩余额度。按原下标返回，保留优先级、临时排序和指定顺序。
+func (budget *presetDailyBudget) selectCards(ctx context.Context, projection *Projection, count, reviewLimit int,
+	candidate func(int) (cardID, presetID, state string)) ([]bool, error) {
+	selected := make([]bool, count)
+	for _, newCards := range []bool{false, true} {
+		for i := range count {
+			id, presetID, state := candidate(i)
+			if (state == "new") != newCards {
+				continue
+			}
+			if !newCards && reviewLimit == 0 {
+				break
+			}
+			allowed, err := budget.selectCard(ctx, projection, id, presetID, state)
+			if err != nil {
+				return nil, err
+			}
+			selected[i] = allowed
+			if allowed && !newCards {
+				reviewLimit--
+			}
+		}
+	}
+	return selected, nil
+}
+
 func (projection *Projection) limitStudyQueueByPreset(ctx context.Context, results []CardSearchResult,
-	start, end int64) ([]CardSearchResult, error) {
+	start, end int64, reviewLimit int) ([]CardSearchResult, error) {
 	budget, err := projection.dailyPresetBudget(ctx, start, end)
 	if err != nil {
 		return nil, err
 	}
+	allowed, err := budget.selectCards(ctx, projection, len(results), reviewLimit, func(i int) (string, string, string) {
+		item := &results[i]
+		return item.Card.ID, item.EffectivePresetID, item.ReviewState.State
+	})
+	if err != nil {
+		return nil, err
+	}
 	selected := make([]CardSearchResult, 0, len(results))
-	for _, result := range results {
-		allowed, selectErr := budget.selectCard(ctx, projection, result.Card.ID, result.EffectivePresetID,
-			result.ReviewState.State)
-		if selectErr != nil {
-			return nil, selectErr
-		}
-		if allowed {
-			selected = append(selected, result)
+	for i, ok := range allowed {
+		if ok {
+			selected = append(selected, results[i])
 		}
 	}
 	return selected, nil
@@ -219,6 +255,7 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 	if err != nil {
 		return nil, err
 	}
+	candidates := make([]int, 0, len(queue))
 	for index := range queue {
 		item := &queue[index]
 		if item.SessionCard.Status == "reviewed" {
@@ -233,14 +270,7 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 			if !repeat {
 				continue
 			}
-			allowed, selectErr := budget.selectCard(ctx, projection, item.Card.ID, current.EffectivePresetID,
-				current.ReviewState.State)
-			if selectErr != nil {
-				return nil, selectErr
-			}
-			if allowed {
-				item.RepeatDue = current.ReviewState.Due
-			}
+			candidates = append(candidates, index)
 			continue
 		}
 		if item.SessionCard.Status != "queued" && item.SessionCard.Status != "shown" {
@@ -258,12 +288,23 @@ func (projection *Projection) SessionQueueAt(ctx context.Context, sessionID stri
 			item.SessionCard.SkipReason = "no-longer-eligible"
 			continue
 		}
-		allowed, selectErr := budget.selectCard(ctx, projection, item.Card.ID, current.EffectivePresetID,
-			current.ReviewState.State)
-		if selectErr != nil {
-			return nil, selectErr
-		}
-		if !allowed {
+		candidates = append(candidates, index)
+	}
+	allowed, err := budget.selectCards(ctx, projection, len(candidates), len(candidates), func(i int) (string, string, string) {
+		id := queue[candidates[i]].Card.ID
+		current := eligible[id]
+		return id, current.EffectivePresetID, current.ReviewState.State
+	})
+	if err != nil {
+		return nil, err
+	}
+	for i, index := range candidates {
+		item := &queue[index]
+		if item.SessionCard.Status == "reviewed" {
+			if allowed[i] {
+				item.RepeatDue = eligible[item.Card.ID].ReviewState.Due
+			}
+		} else if !allowed[i] {
 			item.SessionCard.Status = "skipped"
 			item.SessionCard.SkipReason = "preset-daily-limit"
 		}

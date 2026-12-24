@@ -389,7 +389,7 @@ export const setInlineStyle = async (set = true, servePath = "../../../", export
 .b3-typography:where(:not(.b3-typography--default)) :where(code:not(.hljs)), .protyle-wysiwyg :where(span[data-type~=code]) { font-weight: var(--b3-font-weight-editor-code) }
 .b3-typography :where(strong code:not(.hljs)) { font-weight: inherit }${window.siyuan.config.editor.justify ? "\n.protyle-wysiwyg [data-node-id] { text-align: justify }" : ""}`;
     if (editorFontFamilies) {
-        style += `\n.b3-typography:not(.b3-typography--default), .protyle-wysiwyg, .protyle-title {${editorFontWeight ? `font-weight: ${editorFontWeight};` : ""}font-family: var(--b3-font-family-emoji-reset), var(--b3-font-family-editor), var(--b3-font-family)}`;
+        style += `\n.b3-typography:not(.b3-typography--default, .document-title-preview), .protyle-wysiwyg, .protyle-title {${editorFontWeight ? `font-weight: ${editorFontWeight};` : ""}font-family: var(--b3-font-family-emoji-reset), var(--b3-font-family-editor), var(--b3-font-family)}`;
     }
     const backlinkFontSize = window.siyuan.config.editor.backlinkFontSize;
     if (set && backlinkFontSize > 0) {

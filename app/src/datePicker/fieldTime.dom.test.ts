@@ -28,7 +28,8 @@ test("popup time drafts normalize on blur and commit while preserving constraint
                 const event = new InputEvent("beforeinput", {bubbles: true, cancelable: true, inputType: "insertText", data});
                 ok(!time.dispatchEvent(event) && time.value === "10:00", "Only time digits and separators are accepted");
             }
-            for (const [raw, expected] of [["000", "00:00"], ["945", "09:45"], ["0945", "09:45"], ["1234", "12:34"], ["2359", "23:59"]]) {
+            for (const [raw, expected] of [["000", "00:00"], ["945", "09:45"], ["0945", "09:45"], ["1234", "12:34"],
+                ["2359", "23:59"], ["22:5", "22:05"], ["1:05", "01:05"]]) {
                 edit(time, raw);
                 ok(time.value === raw && field.validate(), "Typing keeps the draft while recognizing complete numeric time");
                 ok(field.commit() === prefix + expected && time.value === expected, "Commit normalizes numeric time");
@@ -61,7 +62,7 @@ test("popup time drafts normalize on blur and commit while preserving constraint
             ok(precise.commit() === prefix + "11:22:33.456", "Explicit seconds and milliseconds are preserved");
             precise.destroy();
         }
-        for (const [digits, expected] of [["123", "01:23"], ["236", "02:36"], ["1234", "12:34"], ["10123", "10:23"]]) {
+        for (const [digits, expected] of [["123", "01:23"], ["236", "02:36"], ["1234", "12:34"], ["10123", "10:23"], ["2:05", "02:05"]]) {
             const field = modules.field.createDateField(host, {type: "datetime-local", value: "2026-11-12T09:45", languages});
             const time = host.querySelector<HTMLInputElement>('.date-picker__fields input[placeholder^="HH:mm"]');
             time.focus();
@@ -69,6 +70,7 @@ test("popup time drafts normalize on blur and commit while preserving constraint
             for (const data of digits) {
                 time.dispatchEvent(new InputEvent("beforeinput", {bubbles: true, cancelable: true, inputType: "insertText", data}));
             }
+            ok(time.value === expected, "Popup shows the confirmation value before Enter");
             ok(field.commit() === "2026-11-12T" + expected && time.value === expected, "Popup confirms compact time and supports continued entry");
             field.destroy();
         }

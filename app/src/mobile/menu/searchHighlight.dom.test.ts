@@ -53,6 +53,22 @@ const browserCases = async (source: string) => {
     const highlighted = () => protyle.highlight.ranges[protyle.highlight.rangeIndex];
     const longText = "line<br>".repeat(80);
 
+    // 轻量编辑器按需挂载搜索高亮样式，后续搜索复用同一节点。
+    setup('<div data-node-id="hit">needle</div>');
+    protyle.lite = true;
+    const style = protyle.highlight.styleElement;
+    const marker = document.createComment("marker");
+    for (let i = 0; i < 2; i++) {
+        await new Promise<void>(resolve => api.searchMarkRender(protyle, ["needle"], "hit", resolve));
+        check.equal(style.parentNode, protyle.element);
+        check.equal(highlighted().toString(), "needle");
+        if (i === 0) style.after(marker);
+    }
+    check.equal(style.nextSibling, marker);
+    marker.remove();
+    style.remove();
+    protyle.lite = false;
+
     // 共用的桌面端高亮仍按块选择当前命中，并排除工具栏文字和跨越排除节点的匹配。
     setup('<div data-node-id="other">needle</div><div data-node-id="hit">nee<strong>dle</strong>' +
         '<span class="excluded">needle</span>end</div>');

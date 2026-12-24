@@ -134,10 +134,12 @@ func CheckNativeToolInputs(t *testing.T, channel string, want map[string]tools.T
 				!slices.Equal(slices.Sorted(slices.Values(source.Required)), slices.Sorted(slices.Values(schema.Required))) {
 				t.Errorf("%s: top-level parameters or required fields changed", channel)
 			}
-			if channel == util.OpenAIProtocolChatCompletions || channel == util.OpenAIProtocolResponses || channel == "chatgpt" {
-				if schema.AnyOf != nil || schema.OneOf != nil || schema.AllOf != nil || schema.Not != nil || schema.Enum != nil || schema.Const != nil {
-					t.Error("unsupported OpenAI root constraint")
-				}
+			openAI := channel == util.OpenAIProtocolChatCompletions || channel == util.OpenAIProtocolResponses || channel == "chatgpt"
+			if (openAI || channel == util.AnthropicProtocolMessages) && (schema.AnyOf != nil || schema.OneOf != nil || schema.AllOf != nil) {
+				t.Errorf("%s: unsupported root oneOf, anyOf or allOf", channel)
+			}
+			if openAI && (schema.Not != nil || schema.Enum != nil || schema.Const != nil) {
+				t.Errorf("%s: unsupported root not, enum or const", channel)
 			}
 			checkSchemaNode(t, channel+"."+name, schema, channel == "mcp")
 		})

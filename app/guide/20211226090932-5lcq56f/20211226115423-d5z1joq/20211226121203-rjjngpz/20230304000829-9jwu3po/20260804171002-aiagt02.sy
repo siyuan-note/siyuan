@@ -365,6 +365,47 @@
 			]
 		},
 		{
+			"ID": "20261224120924-01vi283",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261224120924-01vi283",
+				"updated": "20261224120924"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理會話"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中點選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多選"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，勾選要刪除的會話。依標題搜尋後，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "全選"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會選取所有符合條件的會話，包括尚未顯示的結果。執行中的會話無法選取，置頂會話需個別勾選。確認刪除前請核對數量，刪除會話不會復原智能體已執行的操作。"
+				}
+			]
+		},
+		{
 			"ID": "20261128151227-s4q8rwe",
 			"Type": "NodeHeading",
 			"Properties": {

@@ -216,6 +216,7 @@ func registerAiRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/ai/agent/getSession", contractRouteHandlers(apicontract.AIGetSession, getSession)...)
 	ginServer.Handle("POST", "/api/ai/agent/saveSession", contractRouteHandlers(apicontract.AISaveSession, saveSession)...)
 	ginServer.Handle("POST", "/api/ai/agent/removeSession", contractRouteHandlers(apicontract.AIRemoveSession, removeSession)...)
+	ginServer.Handle("POST", "/api/ai/agent/removeSessions", contractRouteHandlers(apicontract.AIRemoveSessions, removeSessions)...)
 	ginServer.Handle("POST", "/api/ai/agent/lsSkills", contractRouteHandlers(apicontract.AIListSkills, lsSkills)...)
 	ginServer.Handle("POST", "/api/ai/memory/list", contractRouteHandlers(apicontract.AIMemoryList, listAIMemory)...)
 	ginServer.Handle("POST", "/api/ai/memory/get", contractRouteHandlers(apicontract.AIMemoryGet, getAIMemory)...)

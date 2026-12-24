@@ -14,6 +14,34 @@ const compiled = ts.transpileModule(`export const bazaar = {${render.join(",")}}
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
 }).outputText;
 
+test("native iOS omits funding links, copy actions and preferred funding fallbacks from cards and details", () => {
+    const methods = ["_genFundingHTML", "_genReadmeFundingRow", "_genReadmeFundingHTML", "_genReadmeMetaRow"]
+        .map(name => object.properties.find(property => property.name?.getText(source) === name).getText(source));
+    const code = ts.transpileModule(`export const bazaar = {${methods.join(",")}};`, {
+        compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
+    }).outputText;
+    const url = "https://example.org/sponsor";
+    const exports = {};
+    let ios = true;
+    runInNewContext(code, {
+        exports, URL, isInIOS: () => ios, escapeAttr: value => value, escapeHtml: value => value,
+        getBazaarFundingItems: funding => funding?.links || [],
+        window: {siyuan: {languages: {sponsor: "Donate", bazaarFunding: "Funding"}}},
+    });
+    const {bazaar} = exports;
+    const item = {funding: {links: [{url}, {url: "account"}]}};
+    assert.equal(bazaar._genFundingHTML(url), "");
+    assert.equal(bazaar._genFundingHTML("account", false), "");
+    assert.equal(bazaar._genReadmeFundingRow(item), "");
+    assert.equal(bazaar._genReadmeFundingRow({preferredFunding: url}), "");
+    ios = false;
+    assert.match(bazaar._genFundingHTML(url), /#iconHeart/);
+    assert.match(bazaar._genFundingHTML("account", false), /copy-funding/);
+    assert.match(bazaar._genReadmeFundingRow(item), /Funding[\s\S]*href=.*copy-funding/);
+    assert.ok(bazaar._genReadmeFundingRow({preferredFunding: url}).includes(url));
+    assert.equal(bazaar._genReadmeFundingRow({}), "");
+});
+
 test("update cards keep rating before funding and updating as the final action", () => {
     const method = object.properties.find(property => property.name?.getText(source) === "_genUpdateItemHTML");
     const code = ts.transpileModule(`export const bazaar = {${method.getText(source)}};`, {

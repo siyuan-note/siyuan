@@ -31,8 +31,30 @@ import {openAVCustomColorDialog} from "./colorDialog";
 import {isMobile} from "../../../util/functions";
 import {isAVContinuousInputKey, prepareAVContinuousInput} from "./continuousInput";
 import {getAVCellSelection} from "./selectionState";
+import {cloneAVCellValueSnapshot} from "./cellValue";
 
-let cellValues: IAVCellValue[];
+const selectPanels = new WeakMap<HTMLElement[], {value: IAVCellValue, previousSelections: Set<string>}[]>();
+const selectionKey = (value: IAVCellValue) => JSON.stringify(value.mSelect?.map(option => option.content) || []);
+
+const getSelectCellValue = (elements: HTMLElement[], index: number, current?: IAVCellValue) => {
+    const state = selectPanels.get(elements)[index];
+    const value = current || cloneAVCellValueSnapshot(getAVBatchSourceValue(elements[index], state.value));
+    if (value.type === "mSelect") {
+        // 连续点击时，较早的刷新可能覆盖视图缓存。仅对本面板已替换的选项组合沿用最新选择，
+        // 其他组合按并发编辑处理，保留刷新后的单元格标识及撤销基准。
+        const incoming = selectionKey(value);
+        const latest = selectionKey(state.value);
+        if (incoming !== latest && state.previousSelections.has(incoming)) {
+            value.mSelect = state.value.mSelect.map(option => ({...option}));
+            state.previousSelections.add(latest);
+        } else {
+            if (incoming !== latest) state.previousSelections.clear();
+            state.previousSelections.add(incoming);
+        }
+    }
+    state.value = value;
+    return value;
+};
 
 const filterSelectHTML = (key: string, options: {
     name: string,
@@ -120,9 +142,8 @@ export const removeCellOption = (protyle: IProtyle, cellElements: HTMLElement[],
                 item = cellElements[elementIndex] = (blockElement.querySelector(`.av__gallery-item[data-id="${rowID}"] .av__cell[data-field-id="${item.dataset.fieldId}"]`)) as HTMLElement;
             }
         }
-        const cellValue: IAVCellValue = selectedCell ? selectedCell.cell.value : inputTarget?.values[elementIndex] ||
-            (batchMode === "replace" ? cellValues[elementIndex] : getAVBatchSourceValue(item, cellValues[elementIndex]));
-        const oldValue = JSON.parse(JSON.stringify(cellValue));
+        const cellValue = getSelectCellValue(cellElements, elementIndex, selectedCell?.cell.value || inputTarget?.values[elementIndex]);
+        const oldValue = cloneAVCellValueSnapshot(cellValue);
         if (batchMode !== "replace") {
             cellValue.mSelect = cellValue.mSelect?.filter(option => option.content !== target.dataset.content) || [];
         } else if (elementIndex === 0) {
@@ -136,7 +157,6 @@ export const removeCellOption = (protyle: IProtyle, cellElements: HTMLElement[],
         } else {
             cellValue.mSelect = mSelectValue;
         }
-        cellValues[elementIndex] = cellValue;
         doOperations.push({
             action: "updateAttrViewCell",
             id: cellValue.id,
@@ -214,9 +234,8 @@ export const setColOption = (protyle: IProtyle, data: IAV, target: HTMLElement, 
                     blockElement.querySelector(`.av__gallery-item[data-id="${rowID}"] .av__cell[data-field-id="${colId}"]`)) as HTMLElement;
             }
             if (cellElement) cellElements[index] = cellElement;
-            const value = selectedCell ? selectedCell.cell.value : inputTarget?.values[index] || cellValues[index];
+            const value = getSelectCellValue(cellElements, index, selectedCell?.cell.value || inputTarget?.values[index]);
             update(value);
-            cellValues[index] = value;
             if (cellElement && !cellElement.classList.contains("custom-attr__avvalue")) {
                 updateAttrViewCellAnimation(cellElement, value);
             }
@@ -671,9 +690,8 @@ export const addColOptionOrCell = (protyle: IProtyle, data: IAV, cellElements: H
             return;
         }
         if (selectedCell) item = inputTarget.elements[index];
-        const cellValue: IAVCellValue = selectedCell ? selectedCell.cell.value : inputTarget?.values[index] ||
-            (batchMode === "replace" ? cellValues[index] : getAVBatchSourceValue(item, cellValues[index]));
-        const oldValue = JSON.parse(JSON.stringify(cellValue));
+        const cellValue = getSelectCellValue(cellElements, index, selectedCell?.cell.value || inputTarget?.values[index]);
+        const oldValue = cloneAVCellValueSnapshot(cellValue);
         if (batchMode === "remove") {
             cellValue.mSelect = cellValue.mSelect?.filter(option =>
                 option.content !== currentElement.dataset.name) || [];
@@ -715,7 +733,6 @@ export const addColOptionOrCell = (protyle: IProtyle, data: IAV, cellElements: H
         } else {
             cellValue.mSelect = mSelectValue;
         }
-        cellValues[index] = cellValue;
         cellDoOperations.push({
             action: "updateAttrViewCell",
             id: cellValue.id,
@@ -789,20 +806,20 @@ export const addColOptionOrCell = (protyle: IProtyle, data: IAV, cellElements: H
 
 export const getSelectHTML = (fields: IAVColumn[], cellElements: HTMLElement[], init = false, blockElement: Element) => {
     if (init) {
-        // 快速选中后如果 render 了再使用 genCellValueByElement 获取的元素和当前选中的不一致， https://github.com/siyuan-note/siyuan/issues/11268
-        cellValues = [];
         const isCustomAttr = cellElements[0].classList.contains("custom-attr__avvalue");
-        cellElements.forEach(item => {
-            cellValues.push(genCellValueByElement(isCustomAttr ? item.dataset.type as TAVCol : getTypeByCellElement(item), item));
-        });
+        selectPanels.set(cellElements, cellElements.map(item => ({
+            value: genCellValueByElement(isCustomAttr ? item.dataset.type as TAVCol : getTypeByCellElement(item), item),
+            previousSelections: new Set<string>(),
+        })));
     }
+    const cellValues = selectPanels.get(cellElements);
     const colId = getColId(cellElements[0], blockElement.getAttribute("data-av-type") as TAVView);
     const colData = fields.find(item => {
         if (item.id === colId) {
             return item;
         }
     });
-    cellValues.forEach(value => {
+    cellValues.forEach(({value}) => {
         value.mSelect?.forEach(item => {
             item.resolvedColor = colData.options?.find(option => option.name === item.content)?.resolvedColor;
         });
@@ -810,7 +827,7 @@ export const getSelectHTML = (fields: IAVColumn[], cellElements: HTMLElement[], 
     let selectedHTML = "";
     const selected: string[] = [];
     const batchMode = getAVBatchEditMode(cellElements[0]);
-    const visibleValues = batchMode === "replace" ? cellValues[0].mSelect : [];
+    const visibleValues = batchMode === "replace" ? cellValues[0].value.mSelect : [];
     const canSort = colData.type === "mSelect" && visibleValues?.length > 1;
     visibleValues?.forEach((item) => {
         const option = colData.options?.find((colOption) => colOption.name === item.content);

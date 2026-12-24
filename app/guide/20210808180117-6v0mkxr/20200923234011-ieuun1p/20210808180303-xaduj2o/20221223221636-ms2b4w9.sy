@@ -1660,7 +1660,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to adjust target retention, daily limits and advanced FSRS settings. Decks using the same preset share a daily allowance. A daily limit of 0 allocates no cards of that type today. Deck limits apply to one session. The default session limits apply when you start outside a deck or create a deck. You can edit the built-in default preset. New presets inherit its values, and restoring the default weights takes effect when you save."
+					"Data": " to adjust target retention, daily limits and advanced FSRS settings. Decks using the same preset share a daily allowance. A daily limit of 0 allocates no cards of that type today. Deck limits apply to one session. The default session limits apply when you start outside a deck or create a deck. You can edit the built-in default preset. New presets count new cards and reviews separately by default. To prioritize due cards, count new cards toward the daily review limit. For example, if 30 reviews fill part of a daily limit of 40, you can study up to 10 new cards. The daily new card limit still applies. Older clients count the two limits separately. Save to apply the restored default weights."
 				}
 			]
 		},
@@ -1884,7 +1884,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Decks organize cards for review. Choosing Follow deck rules clears manual inclusion or exclusion and uses the deck filters; without filters, the cards leave that deck. Cards, schedules and review history are preserved. You can create a deck directly in the deck picker. Saving selects the new deck. Confirm to add the selected cards. A card can belong to multiple decks while sharing its review schedule and history. Deleting a deck does not delete its cards or review history"
+									"Data": "You can add cards to several decks or remove them from several decks at once. Checked decks hidden by the search still count and are included when you confirm. Select just one deck to use Follow deck rules. This clears manual inclusion or exclusion and uses the deck filters. Without filters, the cards leave that deck. Cards, schedules and review history are preserved. You can create a deck directly in the deck picker. Saving selects the new deck. Confirm to add the selected cards. A card can belong to multiple decks while sharing its review schedule and history. Deleting a deck does not delete its cards or review history"
 								}
 							]
 						}

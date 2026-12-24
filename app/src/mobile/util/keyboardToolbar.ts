@@ -104,6 +104,7 @@ import {TTextBlockSelection} from "../../protyle/toolbar/blockTypeCore";
 import {getMobileToolbarContextPath} from "../../config/entryVisibility/mobileToolbarContext";
 import {createKeyboardSelectionScroll} from "./keyboardSelectionScroll";
 import {getCaretOverflowDirection, getCaretScrollDelta} from "../../protyle/wysiwyg/caretScrollCore";
+import {getVerticalCaretRect} from "../../protyle/wysiwyg/verticalCaret";
 
 const getCurrentEditor = () => getMobileToolbarProtyle()?.getInstance() || getDocumentEditor();
 let toolbarProtyle: IProtyle;
@@ -1338,10 +1339,17 @@ const scrollKeyboardSelection = (container: HTMLElement) => {
     const renderGutter = () => {
         restoreGutterBySelection(editor.protyle);
     };
-    const cursorTop = getSelectionPosition(contentElement, range.cloneRange()).top;
-    const viewportBounds = getVisibleViewportBounds();
     const cursorElement = range.startContainer.nodeType === Node.ELEMENT_NODE ?
         range.startContainer as Element : range.startContainer.parentElement;
+    // 块内换行后 WebView 可能不返回光标矩形，按相邻字符定位，避免滚回长段落顶部。
+    const editable = range.collapsed && cursorElement.closest('[contenteditable="true"]');
+    const cursorTop = editable ? getVerticalCaretRect(editable, range)?.top :
+        getSelectionPosition(contentElement, range.cloneRange()).top;
+    if (cursorTop === undefined) {
+        renderGutter();
+        return false;
+    }
+    const viewportBounds = getVisibleViewportBounds();
     // 自动滚动时额外预留一行，避免输入文字被键盘工具栏遮挡。
     const extraLineHeight = parseFloat(getComputedStyle(cursorElement).lineHeight) ||
         window.siyuan.config.editor.fontSize * 1.625;

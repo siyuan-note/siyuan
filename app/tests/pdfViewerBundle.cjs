@@ -12,6 +12,7 @@ module.exports = async ({annotations = false} = {}) => {
         "../../protyle/util/compatibility": "export const setStorageVal = async () => {}; export const updateHotkeyTip = x => x; export const isInMobileApp = () => false;",
         "../../util/functions": "export const isMobile = () => window.pdfTestMobile === true;",
         "../../protyle/util/hasClosest": "export const hasClosestByClassName = (el, name) => el.closest?.('.' + name);",
+        "../../dialog/message": "export const showMessage = message => window.pdfMessages?.push(message);",
         "../../dialog/adaptiveDialog": `export class AdaptiveDialog {
             constructor() { throw new Error('Unexpected PDF overlay in viewer fixture'); }
         }`,

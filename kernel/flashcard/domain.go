@@ -20,7 +20,7 @@ const (
 	FormatVersion = 2
 
 	// ProjectionSchemaVersion 是本地 SQLite 投影的结构版本。
-	ProjectionSchemaVersion = 6
+	ProjectionSchemaVersion = 7
 
 	// SchedulerVersionFSRS6 标识当前确定性 FSRS 状态转换实现。
 	SchedulerVersionFSRS6 = "go-fsrs-v3.3.1-fsrs6"

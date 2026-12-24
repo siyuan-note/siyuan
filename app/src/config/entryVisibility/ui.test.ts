@@ -31,6 +31,25 @@ test("entry profile cards show Full first without changing the active saved prof
     }
 });
 
+test("desktop menu settings omit redundant help while mobile keeps local profile guidance", () => {
+    const code = transpileModule(readFileSync("src/config/entryVisibility/ui.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS},
+    }).outputText;
+    let mobile = false;
+    const exports = {} as {genEntryVisibilityHtml: () => string};
+    const languages = {entryVisibility: "Entry settings", entryVisibilityTip: "Redundant desktop help",
+        mobileToolbarEntryTip: "Profiles are stored locally", import: "Import", export: "Export", entryCreateProfile: "New profile"};
+    runInNewContext(code, {exports, window: {siyuan: {languages}}, require: () => ({
+        isMobile: () => mobile, getHostCapabilities: () => ({importExport: true}), DOCK_ORDER_SCOPES_BY_SIDE: {},
+    })});
+    const desktop = exports.genEntryVisibilityHtml();
+    assert.match(desktop, /Entry settings/);
+    assert.doesNotMatch(desktop, /Redundant desktop help|Profiles are stored locally/);
+    assert.match(desktop, /New profile/);
+    mobile = true;
+    assert.match(exports.genEntryVisibilityHtml(), /Profiles are stored locally/);
+});
+
 test("entry settings show exit only on native tablets without changing the persisted catalog", () => {
     const source = readFileSync(resolve(process.cwd(), "src/config/entryVisibility/ui.ts"), "utf8");
     const compiled = transpileModule(source + "\nexports.catalog = getVisibleEntryCatalog;", {

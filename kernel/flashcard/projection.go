@@ -66,6 +66,10 @@ var projectionSchema = []string{
 		checksum TEXT NOT NULL,
 		UNIQUE(writer_id, sequence)
 	)`,
+	`CREATE TABLE IF NOT EXISTS legacy_migration_batches (
+		batch_id TEXT PRIMARY KEY,
+		input_digest TEXT NOT NULL
+	)`,
 	`CREATE TABLE IF NOT EXISTS entity_revisions (
 		revision_id TEXT PRIMARY KEY,
 		entity_type TEXT NOT NULL,
@@ -103,6 +107,18 @@ var projectionSchema = []string{
 		PRIMARY KEY(entity_type, entity_id, revision_id)
 	)`,
 	`CREATE INDEX IF NOT EXISTS idx_entity_conflicts_unresolved ON entity_conflicts(resolved, entity_type, entity_id)`,
+	// 只有来自同一批旧文件、仅每日额度不同且当前版本仍在冲突中的配置，才允许继续复习。
+	`CREATE VIEW IF NOT EXISTS legacy_limit_conflicts AS
+		SELECT c.entity_type, c.entity_id
+		FROM entity_conflicts c
+		JOIN entities current ON current.entity_type = c.entity_type AND current.entity_id = c.entity_id
+		JOIN entity_revisions r ON r.revision_id = c.revision_id
+		LEFT JOIN legacy_migration_batches m ON m.batch_id = r.batch_id
+		WHERE c.resolved = 0 AND c.entity_type IN ('schedulerPreset', 'reviewSet')
+		GROUP BY c.entity_type, c.entity_id
+		HAVING COUNT(*) = COUNT(m.batch_id) AND COUNT(DISTINCT m.input_digest) = 1
+			AND MAX(r.revision_id = current.revision_id) = 1
+			AND COUNT(DISTINCT json_remove(r.payload, '$.newLimit', '$.reviewLimit')) = 1`,
 	`CREATE TABLE IF NOT EXISTS events (
 		event_id TEXT PRIMARY KEY,
 		event_type TEXT NOT NULL,
@@ -238,6 +254,9 @@ func (projection *Projection) applyBatch(ctx context.Context, batch OperationBat
 	}
 	sourceChanged := false
 	if !operationExists {
+		if err = projectLegacyMigrationBatch(ctx, tx, &batch); err != nil {
+			return err
+		}
 		for index := range batch.Changes {
 			change := &batch.Changes[index]
 			switch change.Kind {
@@ -500,6 +519,12 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 	if currentID == revision.RevisionID {
 		return nil
 	}
+	// 多台设备迁移出的根修订可能等价。后续修改可以引用其中任意一个，重放顺序也可能先子后父。
+	if len(revision.ParentRevisionIDs) != 1 || revision.ParentRevisionIDs[0] != currentID {
+		if handled, selectErr := selectLegacyMigrationBranches(ctx, tx, revision, currentID); handled || selectErr != nil {
+			return selectErr
+		}
+	}
 	currentIsAncestor, err := isAncestorRevision(ctx, tx, currentID, revision.RevisionID)
 	if err != nil {
 		return err
@@ -515,6 +540,11 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 		return err
 	}
 	if incomingIsAncestor {
+		// 跨设备重放时，旧版编辑的预设可能先于中间修订到达。父链补齐后复核此前暂时分叉的预设。
+		if revision.EntityType == EntitySchedulerPreset && len(revision.ParentRevisionIDs) != 0 {
+			return resolveEntityConflicts(ctx, tx, &EntityRevision{EntityType: revision.EntityType,
+				EntityID: revision.EntityID, RevisionID: currentID})
+		}
 		return nil
 	}
 	selectedID := currentID
@@ -525,14 +555,18 @@ func selectCurrentRevision(ctx context.Context, tx *sql.Tx, revision *EntityRevi
 			return err
 		}
 	}
+	return recordEntityConflicts(ctx, tx, revision, selectedID, []string{currentID, revision.RevisionID})
+}
+
+func recordEntityConflicts(ctx context.Context, tx *sql.Tx, revision *EntityRevision, selectedID string, ids []string) error {
 	detectedAt := time.Now().UnixMilli()
-	if _, err = tx.ExecContext(ctx, `UPDATE entity_conflicts SET selected_revision_id = ?
+	if _, err := tx.ExecContext(ctx, `UPDATE entity_conflicts SET selected_revision_id = ?
 		WHERE entity_type = ? AND entity_id = ? AND resolved = 0`, selectedID, revision.EntityType,
 		revision.EntityID); err != nil {
 		return fmt.Errorf("update flashcard entity conflicts: %w", err)
 	}
-	for _, conflictRevisionID := range []string{currentID, revision.RevisionID} {
-		if _, err = tx.ExecContext(ctx, `INSERT INTO entity_conflicts
+	for _, conflictRevisionID := range ids {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO entity_conflicts
 			(entity_type, entity_id, revision_id, selected_revision_id, detected_at, resolved)
 			VALUES (?, ?, ?, ?, ?, 0)
 			ON CONFLICT(entity_type, entity_id, revision_id) DO UPDATE SET
@@ -571,7 +605,9 @@ func resolveEntityConflicts(ctx context.Context, tx *sql.Tx, revision *EntityRev
 			return resolveErr
 		}
 		if !resolved {
-			return nil
+			// 同步可能继续推进冲突中的一条分支。等价迁移根的冲突列表应只提供各分支的最新版本。
+			_, err = selectLegacyMigrationBranches(ctx, tx, revision, revision.RevisionID)
+			return err
 		}
 	}
 	if _, err = tx.ExecContext(ctx, `UPDATE entity_conflicts

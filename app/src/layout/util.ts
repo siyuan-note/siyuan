@@ -5,6 +5,7 @@ import {withFetchTimeout} from "../util/fetchTimeout";
 import {Wnd} from "./Wnd";
 import {fitAndroidTabletToolbar} from "./androidTabletInsets";
 import {Tab} from "./Tab";
+import {scheduleDocumentTitlePreview} from "../protyle/header/documentTitlePreview";
 import type {Model} from "./Model";
 import {Graph} from "./dock/Graph";
 import {Editor} from "../editor";
@@ -547,15 +548,22 @@ export const JSONToCenter = (
         }
         (layout as Wnd).addTab(child, false, false, json.activeTime);
     } else if (json.instance === "Editor" && json.blockId) {
+        const header = (layout as Tab).headElement;
         if (isSensitiveLayoutData(json)) {
-            (layout as Tab).headElement.removeAttribute("data-init-active");
+            header.removeAttribute("data-init-active");
             removedTabs.push(layout as Tab);
             return;
         }
         if (window.siyuan.config.fileTree.openFilesUseCurrentTab) {
-            (layout as Tab).headElement.classList.add("item--unupdate");
+            header.classList.add("item--unupdate");
         }
-        (layout as Tab).headElement.setAttribute("data-initdata", JSON.stringify(json));
+        const initData = JSON.stringify(json);
+        header.dataset.initdata = initData;
+        // 布局恢复后仅为尚未激活的页签补读标题，激活后由编辑器接管。
+        if (json.rootId && json.notebookId) {
+            scheduleDocumentTitlePreview(header.querySelector(".item__text"), json.rootId, json.notebookId,
+                () => header.dataset.initdata === initData);
+        }
     } else if (json.instance === "Asset") {
         (layout as Tab).addModel(new Asset({
             app,

@@ -3598,6 +3598,50 @@
       },
       "additionalProperties": false
     },
+    "AIRemoveSessionsData": {
+      "type": "object",
+      "properties": {
+        "deleted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "failed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "running": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "deleted",
+        "failed",
+        "running"
+      ],
+      "additionalProperties": false
+    },
+    "AIRemoveSessionsRequestInput": {
+      "type": "object",
+      "properties": {
+        "ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "ids"
+      ],
+      "additionalProperties": false
+    },
     "AIRerankTestData": {
       "type": "object",
       "properties": {
@@ -39070,6 +39114,12 @@
       "properties": {
         "batch": {
           "$ref": "#/$defs/FlashcardV2OperationBatch"
+        },
+        "conflictBlocked": {
+          "type": "boolean"
+        },
+        "migrationLimitConflict": {
+          "type": "boolean"
         },
         "presetDailyLimited": {
           "type": "boolean"
@@ -146559,6 +146609,86 @@
         409,
         500
       ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/ai/agent/removeSessions",
+      "handler": "removeSessions",
+      "authorization": [
+        "authenticated",
+        "admin",
+        "writable"
+      ],
+      "body": "structJSON",
+      "request": {
+        "$ref": "#/$defs/AIRemoveSessionsRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/AIRemoveSessionsData"
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
     },
     {
       "method": "POST",

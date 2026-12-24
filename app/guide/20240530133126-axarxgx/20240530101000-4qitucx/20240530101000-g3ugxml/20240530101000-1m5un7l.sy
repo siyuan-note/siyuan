@@ -7,7 +7,7 @@
 		"id": "20240530101000-1m5un7l",
 		"title": "アセット",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261223170307"
 	},
 	"Children": [
 		{
@@ -55,12 +55,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016111305-bmxf6if",
-				"updated": "20261016111305"
+				"updated": "20261223170307"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "グローバル検索"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "ファイルの内容や OCR テキストの検索については、"
+					"Data": " に画像から OCR で読み取った語句を入力すると、その画像を含むブロックが見つかります。添付ファイル内のテキストを検索する方法については、"
 				},
 				{
 					"Type": "NodeTextMark",

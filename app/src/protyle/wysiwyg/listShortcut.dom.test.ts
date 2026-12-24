@@ -16,14 +16,14 @@ const browserCases = async (source: string) => {
     document.body.append(root);
     const calls: {nodeElement: HTMLElement, type: string}[] = [];
     const noop = (): undefined => undefined;
-    window.siyuan = {config: {keymap: {general: {}, editor: {
+    window.siyuan = {config: {editor: {cursorSurroundingLines: 0}, keymap: {general: {}, editor: {
         general: {}, heading: {}, list: {}, insert: {
             list: {custom: "⌘J"}, "ordered-list": {custom: "⇧⌘J"}, check: {custom: "⌘L"},
         },
     }}}, menus: {menu: {element: hidden(), remove: noop}}} as any;
     const dependencies = {
         CALLOUT_PRESETS: new Array<import("./calloutType").ICalloutPreset>(),
-        Constants: {KEYCODELIST: {27: "Escape", 38: "↑", 74: "J", 76: "L"}, MENU_BLOCK_MULTI: "multi",
+        Constants: {KEYCODELIST: {27: "Escape", 38: "↑", 40: "↓", 74: "J", 76: "L"}, MENU_BLOCK_MULTI: "multi",
             CUSTOM_SY_LIST_MINDMAP: "custom-sy-list-mindmap"},
         bindVerticalNavigationReset: noop, getAVTemplateInteractiveElement: noop,
         handleDocumentBoundaryHotkey: noop,
@@ -35,7 +35,8 @@ const browserCases = async (source: string) => {
         isMac: () => false,
         isInIOS: () => false,
         isProtyleListItemFragment: () => false,
-        getAdjacentVisibleBlock: (element: Element) => element.previousElementSibling,
+        getAdjacentVisibleBlock: (element: Element, direction: string) =>
+            direction === "up" ? element.previousElementSibling : element.nextElementSibling,
         hideElements: (panels: string[]) => {
             if (panels.includes("select")) {
                 root.querySelectorAll(".protyle-wysiwyg--select, .protyle-wysiwyg--select-mode").forEach(element =>
@@ -141,10 +142,38 @@ const browserCases = async (source: string) => {
     const otherRange = getEditorRange(other);
     check.ok(other.contains(otherRange.startContainer), "range fallback stays within its editor");
     other.remove();
+
+    // 选区超过一屏后反向收缩时，滚动跟随活动端，起点保持不变。
+    root.style.cssText = "height: 180px; overflow: auto; font: 16px/30px monospace";
+    root.innerHTML = Array.from({length: 20}, (_, i) =>
+        `<div data-node-id="p${i}" data-type="NodeParagraph"><div contenteditable="true">Line ${i}</div></div>`).join("");
+    root.focus();
+    getSelection().collapse(root.children[3].firstChild.firstChild, 0);
+    await press("Escape", 27);
+    window.siyuan.config.editor.cursorSurroundingLines = 2;
+    await press("ArrowDown", 40);
+    check.equal(root.getBoundingClientRect().bottom - root.children[4].getBoundingClientRect().bottom, 60);
+    for (let i = 0; i < 8; i++) {
+        await press("ArrowDown", 40, false, true);
+    }
+    const active = () => root.querySelector("[select-end]");
+    check.equal(active(), root.children[12]);
+    check.equal(root.getBoundingClientRect().bottom - active().getBoundingClientRect().bottom, 60);
+    for (let i = 0; i < 5; i++) {
+        await press("ArrowUp", 38, false, true);
+    }
+    check.equal(active(), root.children[7]);
+    check.equal(root.querySelector("[select-start]"), root.children[4]);
+    check.equal(active().getBoundingClientRect().top - root.getBoundingClientRect().top, 60);
+    window.siyuan.config.editor.cursorSurroundingLines = 0;
+    for (let i = 0; i < 4; i++) {
+        await press("ArrowDown", 40, false, true);
+    }
+    check.equal(active().getBoundingClientRect().bottom, root.getBoundingClientRect().bottom);
     return "Keyboard block selection cases passed";
 };
 
-test("keyboard and gutter selection route all three mindmap list shortcuts to the editor", {
+test("keyboard block selection preserves scroll margins and routes mindmap shortcuts to the editor", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -167,12 +196,17 @@ test("keyboard and gutter selection route all three mindmap list shortcuts to th
         extract("../util/hotKey", ["matchHotKey", "matchAuxiliaryHotKey"]),
         extract("../util/compatibility", ["isNotCtrl", "isOnlyMeta"]),
         `const {BLOCK_SELECTION_CLASS, getBlockSelectionModeElement, setBlockSelectionModeElement,
-            clearBlockSelectionMode, getBlockOperationElements, getBlockSelectionStatusIDs} = (() => {${extract("blockSelection")}
+            clearBlockSelectionMode, clearBlockSelection, isContinuousBlockSelection,
+            getBlockOperationElements, getBlockSelectionStatusIDs} = (() => {${extract("blockSelection")}
             return {BLOCK_SELECTION_CLASS, getBlockSelectionModeElement, setBlockSelectionModeElement,
-                clearBlockSelectionMode, getBlockOperationElements, getBlockSelectionStatusIDs};})();`, extract("listContext"),
+                clearBlockSelectionMode, clearBlockSelection, isContinuousBlockSelection,
+                getBlockOperationElements, getBlockSelectionStatusIDs};})();`, extract("listContext"),
         (extract("../util/selectionOffsets", ["focusByRange"]) +
-        extract("../util/selection", ["getEditorRange", "focusBlock"])),
+        extract("../util/selection", ["getEditorRange", "focusBlock", "setFirstNodeRange"])),
         extract("../gutter/index", ["restoreGutterRange"]),
+        extract("caretScrollCore", ["getCaretScrollDelta"]),
+        extract("caretScroll", ["getLineHeight", "scrollBlockSelectionIntoView"]),
+        extract("commonHotkey", ["getStartEndElement", "upSelect", "downSelect"]),
         extract("verticalNavigation", ["focusAtomicRegion", "focusVerticalBlockSelection"]), extract("keydown"),
     ].join("\n"), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-list-shortcut-test-"));

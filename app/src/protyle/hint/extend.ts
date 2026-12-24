@@ -173,8 +173,6 @@ export const getBuiltinSlashMenuItems = (protyle: IProtyle): IHintData[] => {
         !isEncryptedBox(protyle.notebookId) ?
         FLASHCARD_SLASH_TYPES.map(({id, label, mode}) => ({
             id, filter: [window.siyuan.languages[label], window.siyuan.languages.riffCard, "flashcard"],
-            description: mode === "qa" ? window.siyuan.languages.flashcardQASlash :
-                mode === "multiLineSteps" ? window.siyuan.languages.flashcardMultiLineSlash : undefined,
             value: "flashcard:" + mode,
             icon: "iconRiffCard",
         })) : []), {

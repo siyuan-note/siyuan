@@ -149,15 +149,17 @@ func (projection *Projection) FilterLegacyQuickCardsByPreset(ctx context.Context
 		}
 		return candidates[i].ReviewState.Due < candidates[j].ReviewState.Due
 	})
+	allowed, err := budget.selectCards(ctx, projection, len(candidates), len(candidates), func(i int) (string, string, string) {
+		card := &candidates[i]
+		return card.Card.ID, eligible[card.Card.ID].EffectivePresetID, card.ReviewState.State
+	})
+	if err != nil {
+		return nil, err
+	}
 	selected := make([]LegacyQuickCard, 0, len(candidates))
-	for _, card := range candidates {
-		allowed, selectErr := budget.selectCard(ctx, projection, card.Card.ID,
-			eligible[card.Card.ID].EffectivePresetID, card.ReviewState.State)
-		if selectErr != nil {
-			return nil, selectErr
-		}
-		if allowed {
-			selected = append(selected, card)
+	for i, ok := range allowed {
+		if ok {
+			selected = append(selected, candidates[i])
 		}
 	}
 	return selected, nil

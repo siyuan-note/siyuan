@@ -30,6 +30,9 @@ const getKeymapLabel = (key: string) => {
     if (key === "spaceRepetition") {
         return window.siyuan.languages.keymapFlashcardReviewScope;
     }
+    if (key === "flashcardReviewDocumentTree") {
+        return window.siyuan.languages.flashcardCustomReview;
+    }
     if (key === "quickMakeCard") {
         return window.siyuan.languages.configGroupCardCreation;
     }

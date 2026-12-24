@@ -1,8 +1,28 @@
 import assert from "node:assert/strict";
 import {once} from "node:events";
+import {mkdir, mkdtemp, rm, writeFile} from "node:fs/promises";
 import {createServer} from "node:http";
+import {tmpdir} from "node:os";
+import path from "node:path";
 import {test} from "node:test";
-import {waitForStartup} from "./smoke-release-desktop.mjs";
+import {verifyInstalledExecutables, waitForStartup} from "./smoke-release-desktop.mjs";
+
+test("only Windows packages require a nonempty elevation helper beside the kernel", async t => {
+    const root = await mkdtemp(path.join(tmpdir(), "siyuan-smoke-"));
+    t.after(() => rm(root, {recursive: true, force: true}));
+    const executable = path.join(root, "SiYuan.exe");
+    const kernel = path.join(root, "resources", "kernel");
+    const helper = path.join(kernel, "elevator.exe");
+    await mkdir(kernel, {recursive: true});
+    await writeFile(executable, "app");
+    await verifyInstalledExecutables("linux", executable);
+    await verifyInstalledExecutables("macos", executable);
+    await assert.rejects(verifyInstalledExecutables("windows", executable), {code: "ENOENT", path: helper});
+    await writeFile(helper, "");
+    await assert.rejects(verifyInstalledExecutables("windows", executable), /elevator\.exe/);
+    await writeFile(helper, "helper");
+    await verifyInstalledExecutables("windows", executable);
+});
 
 async function setup(t) {
     const server = createServer((request, response) => {

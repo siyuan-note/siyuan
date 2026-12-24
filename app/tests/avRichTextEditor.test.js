@@ -220,15 +220,19 @@ const runCases = async (sources, appDirectory) => {
         await settle();
         const compact = panel.getBoundingClientRect();
         const cell = state.anchorElement.getBoundingClientRect();
+        assert.equal(getComputedStyle(panel).resize, "horizontal");
         assert.equal(compact.width, 240, JSON.stringify({viewport: innerWidth, cell, panel: compact, style: panel.style.cssText}));
         assert.ok(compact.height < 90 && compact.height > 20, JSON.stringify(compact));
         assert.ok(compact.top <= cell.top && compact.bottom > cell.top);
         assert.ok(compact.right <= innerWidth - 8);
 
+        panel.style.width = "420px";
         fragment.input.innerHTML = Array.from({length: 40}, (_, index) => `<div>Line ${index + 1}</div>`).join("");
         await settle();
         const expanded = panel.getBoundingClientRect();
         const scroller = panel.querySelector(".protyle-content");
+        assert.equal(expanded.width, 420);
+        assert.equal(expanded.right, innerWidth - 8);
         assert.ok(expanded.height > compact.height);
         assert.equal(expanded.bottom, innerHeight - 8);
         assert.ok(scroller.scrollHeight > scroller.clientHeight);
@@ -526,6 +530,7 @@ const checkMobileSafeArea = async (safeTop, width, height) => {
             containerClassName: "mobile-av-richtext-sheet"});
         await new Promise(resolve => setTimeout(resolve, 180));
         const panel = dialog.element.querySelector(".mobile-sheet-panel");
+        assert.equal(getComputedStyle(panel.querySelector(".av__richtext-editor")).resize, "none");
         const grip = panel.querySelector(".b3-menu__title--root");
         assert.equal(panel.getBoundingClientRect().height, height / 2);
         for (const [type, y] of [["touchstart", 100], ["touchmove", 40], ["touchend", 40]]) {

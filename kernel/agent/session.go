@@ -530,6 +530,15 @@ func SetSessionPinned(id string, pinned bool) (int64, error) {
 }
 
 func DeleteSession(id string) error {
+	if err := DeleteSessionFiles(id); err != nil {
+		return err
+	}
+	PruneSessionIndex([]string{id})
+	return nil
+}
+
+// DeleteSessionFiles 删除会话目录。批量删除完成后统一调用 PruneSessionIndex 更新索引。
+func DeleteSessionFiles(id string) error {
 	if id == "" || !isValidSessionID(id) {
 		return fmt.Errorf("invalid session id")
 	}
@@ -538,19 +547,23 @@ func DeleteSession(id string) error {
 	defer lock.Unlock()
 
 	dir := filepath.Join(sessionsDir(), id)
-	if err := os.RemoveAll(dir); err != nil {
-		return err
-	}
+	return os.RemoveAll(dir)
+}
 
+func PruneSessionIndex(ids []string) {
 	indexMu.Lock()
+	defer indexMu.Unlock()
 	index := loadSessionIndex()
-	if index != nil {
-		delete(index, id)
+	before := len(index)
+	for _, id := range ids {
+		// 删除目录后其他实例可能已经重新写入会话，保留其新索引。
+		if _, err := os.Stat(filepath.Join(sessionsDir(), id)); os.IsNotExist(err) {
+			delete(index, id)
+		}
+	}
+	if len(index) != before {
 		saveSessionIndex(index)
 	}
-	indexMu.Unlock()
-
-	return nil
 }
 
 func numberToInt64(value any) int64 {

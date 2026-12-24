@@ -372,7 +372,13 @@ export const openMenuPanel = (options: IOpenAVPanelOptions) => {
     if (options.data) {
         renderData(options.data);
     } else {
+        const dialog = window.siyuan.dialogs?.at(-1);
         fetchPost("/api/av/renderAttributeView", fetchPayload, response => {
+            // 加载字段期间打开了设置等对话框，迟到的编辑面板不能覆盖新对话框或抢走焦点。
+            if (options.cellElements?.length && window.siyuan.dialogs?.at(-1) !== dialog) {
+                options.destroyCallback?.();
+                return;
+            }
             if (response.code === 0 && isAVRenderData(response.data)) void renderData(response.data);
             else if (relationHost) showMessage(window.siyuan.languages._attrView.relatedDatabaseViewUnavailable);
         });

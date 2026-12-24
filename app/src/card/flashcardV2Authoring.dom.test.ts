@@ -497,25 +497,37 @@ test("desktop review details stay open over counter descendants and close with t
 const clozeAuthoringCase = async (program: string, occlusion: string, form: string) => {
     let sequence = 0;
     const genUUID = () => "id-" + ++sequence;
+    const errors: string[] = [];
     const load = (script: string) => {
         const exports = {};
-        new Function("exports", "require", script)(exports, () => ({genUUID}));
+        new Function("exports", "require", script)(exports, () => ({
+            genUUID, TABLE_CELL_RICH_ATTRIBUTE: "data-sy-table-cell-rich", showMessage: (message: string) => errors.push(message),
+        }));
         return exports;
     };
     const phrase = '<span data-type="mark text" style="color:red">长期执政</span><span data-type="mark">的马克思主义</span>' +
         '<span data-type="mark strong">政党</span>';
-    let dom = "<div>" + phrase + "、怎么建设" + phrase + "</div>";
+    const paragraph = (id: string, content: string, index = 1) =>
+        `<div data-type="NodeParagraph" data-node-id="${id}" data-node-index="${index}"><div contenteditable="true">${content}</div></div>`;
+    let dom = paragraph("block", phrase + "、怎么建设" + phrase);
+    const current: Record<string, string> = {};
+    const batches: {id: string, data: string}[][] = [];
+    let rejectSource = false;
+    let mobile = false;
     const blocks = {heading: "<h2>Area</h2>", formula: '<div data-type="NodeMathBlock" data-content="A=xy"></div>',
         note: "<p>Use the side lengths</p>"};
     let saved: {blockIDs: string[], contextBlockIDs?: string[], inlineOcclusions: {id: string}[],
         clozeGroups: {id: string, occlusionIDs: string[], blockIDs: string[]}[]};
     let previewed: typeof saved;
     const marked: string[] = [];
+    window.siyuan.languages.flashcardMarksChanged = "reopen";
+    window.siyuan.languages.flashcardSaveFailed = "retry";
+    window.siyuan.languages.flashcardRichCellUnsupported = "rich";
     const deps = {
         ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
         sortFlashcardDecks: (items: unknown[]) => items,
         ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
-        flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => false,
+        flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => mobile,
         markFlashcardV2SourceBlock: (id: string) => marked.push(id),
         refreshFlashcardV2Badges: () => {},
         FlashcardV2DraftPreview: class {
@@ -531,14 +543,28 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
             }
             destroy() { this.element.remove(); }
         },
-        fetchPost: (url: string, request: typeof saved & {blocks: {data: string}[]}, reply: (response?: unknown) => void) => {
+        fetchSyncPost: async (url: string, request: {ids: string[], blocks: {id: string, data: string}[]}) => {
+            if (url === "/api/block/getBlockDOMs") {
+                return {code: 0, data: Object.fromEntries(request.ids.map(id => [id, id === "block" ? dom : current[id]]))};
+            }
+            if (url !== "/api/block/batchUpdateBlock") { throw new Error(url); }
+            batches.push(request.blocks);
+            request.blocks.forEach(({id, data}) => {
+                if (id === "block") { dom = data; }
+                else { current[id] = data; }
+            });
+            return {code: 0};
+        },
+        fetchPost: (url: string, request: typeof saved, reply: (response?: unknown) => void) => {
             switch (url) {
                 case "/api/flashcard/listEntities": return reply({data: {entities: []}});
                 case "/api/block/getBlockDOMs": return reply({data: {block: dom, ...blocks}});
-                case "/api/block/batchUpdateBlock": dom = request.blocks[0].data; return reply();
                 case "/api/flashcard/previewAdvancedSource": previewed = request; return reply({data: {models: [], doms: blocks}});
                 case "/api/flashcard/updateAdvancedSource":
-                case "/api/flashcard/createAdvancedSource": saved = request; return reply();
+                case "/api/flashcard/createAdvancedSource":
+                    if (rejectSource) { return; }
+                    saved = request;
+                    return reply();
                 default: throw new Error(url);
             }
         },
@@ -603,11 +629,77 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     mode.dispatchEvent(new Event("change"));
     confirm().click();
     await new Promise(resolve => setTimeout(resolve, 0));
-    return {defaults, groupCount, split, ids, written, reopened, separated, inlineBlocked,
-        marked, blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
+    const previous = {defaults, groupCount, split, ids, written, reopened, separated, inlineBlocked,
+        marked: [...marked], blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
+
+    const save = async () => {
+        confirm().click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    };
+    const mark = (text: string) => `<span data-type="mark">${text}</span>`;
+    const first = paragraph("first", mark("one") + " and " + mark("two"));
+    const nested = paragraph("nested", mark("three"));
+    const table = (rich: boolean) => '<div data-node-id="table" data-type="NodeTable"><table><tbody><tr>' +
+        "<td>" + mark("four") + '</td><td data-sy-table-cell-rich="original">' +
+        (rich ? mark("five") : "context") + "</td></tr></tbody></table></div>";
+    const container = '<div data-node-id="list" data-type="NodeList"><div data-node-id="item" data-type="NodeListItem">' +
+        nested + "</div></div>";
+    current.first = first;
+    current.nested = nested;
+    current.table = table(false);
+    batches.length = 0;
+    saved = undefined;
+    dom = paragraph("unmarked", "intro") + first.replace('index="1"', 'index="2"') + container + table(false) + paragraph("end", "end");
+    open(["block"]);
+    current.nested = paragraph("nested", "someone else edited this");
+    await save();
+    const stale = {writes: batches.length, saved: !!saved, message: errors.pop(), canRetry: !confirm().disabled};
+    current.nested = nested;
+    rejectSource = true;
+    await save();
+    const failed = {writes: batches.length, saved: !!saved, message: errors.pop(), canRetry: !confirm().disabled};
+    rejectSource = false;
+    await save();
+    const documentSave = {batches: [...batches], saved};
+    batches.length = 0;
+    saved = undefined;
+    const invalid: string[] = [];
+    for (const snapshot of [first + first, '<div data-node-id="block" data-type="NodeDocument">' + mark("bad") + "</div>",
+        "<div>" + mark("orphan") + "</div>"]) {
+        dom = snapshot;
+        open(["block"]);
+        await save();
+        invalid.push(errors.pop());
+    }
+    const rejected = {invalid, writes: batches.length, saved: !!saved};
+    mobile = true;
+    dom = table(true);
+    saved = undefined;
+    batches.length = 0;
+    open(["block", "note"]);
+    const changeMode = (value: string) => {
+        const select = document.querySelector<HTMLSelectElement>('[data-type="mode"]');
+        select.value = value;
+        select.dispatchEvent(new Event("change"));
+    };
+    const blocked = ["cloze", "orderedSingle", "orderedCards"].map(value => {
+        changeMode(value);
+        const warning = document.querySelector('[data-type="richCellWarning"]');
+        confirm().dispatchEvent(new Event("click"));
+        return confirm().disabled && preview().disabled && !warning.classList.contains("fn__none") && warning.textContent === "rich";
+    });
+    changeMode("typedAnswer");
+    const otherMode = !confirm().disabled && document.querySelector('[data-type="richCellWarning"]').classList.contains("fn__none");
+    const rich = {blocked, otherMode, writes: batches.length, saved: !!saved};
+    dom = container;
+    current.nested = nested;
+    open(["block"]);
+    changeMode("orderedCards");
+    await save();
+    return {...previous, stale, failed, documentSave, rejected, rich, mobileWrites: batches.map(batch => batch.map(item => item.id))};
 };
 
-test("cloze groups keep adjacent marks together and allow whole blocks to stay visible across edits", async () => {
+test("cloze editing preserves groups and context and writes only to unchanged content blocks", async () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");
     const snippet = source.slice(source.indexOf("const flashcardV2BlockText ="), source.indexOf("const bindFlashcardV2ImageEditor =")) +
         source.slice(source.indexOf("const flashcardV2AdvancedEditMode ="), source.indexOf("const flashcardV2AdvancedModeLabel =")) +
@@ -616,6 +708,20 @@ test("cloze groups keep adjacent marks together and allow whole blocks to stay v
     const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts")];
     const result = await runInAuthoringBrowser("window.siyuan={languages:{}};window.DOMPurify={sanitize:value=>value};(" + clozeAuthoringCase.toString() +
         ")(..." + JSON.stringify(scripts) + ");");
+    assert.deepEqual(result.stale, {writes: 0, saved: false, message: "reopen", canRetry: true});
+    assert.deepEqual(result.failed, {writes: 1, saved: false, message: "retry", canRetry: true});
+    assert.deepEqual(result.rejected, {invalid: ["reopen", "reopen", "reopen"], writes: 0, saved: false});
+    const {batches, saved} = result.documentSave;
+    assert.equal(batches.length, 1);
+    assert.deepEqual(batches[0].map((item: {id: string}) => item.id), ["first", "nested", "table"]);
+    assert.deepEqual(saved.blockIDs, ["block"]);
+    assert.deepEqual(saved.inlineOcclusions.map((item: {blockID: string}) => item.blockID), Array(4).fill("block"));
+    const updatedMarks = batches[0].flatMap(({data}: {data: string}) =>
+        [...data.matchAll(/data-occlusion-id="([^"]+)"/g)].map(match => match[1]));
+    assert.deepEqual(updatedMarks, saved.inlineOcclusions.map((item: {id: string}) => item.id));
+    assert.match(batches[0][2].data, /data-sy-table-cell-rich="original">context/);
+    assert.deepEqual(result.rich, {blocked: [true, true, true], otherMode: true, writes: 0, saved: false});
+    assert.deepEqual(result.mobileWrites, [["nested"]]);
     assert.deepEqual(result.defaults, [0, 0, 0, 1, 1, 1]);
     assert.equal(result.groupCount, 2);
     assert.deepEqual(result.split, [0, 2, 0, 1, 1, 1]);
@@ -1235,7 +1341,10 @@ const mountBadgeMenu = (source: string) => {
             return button;
         },
         popup: () => element.classList.remove("fn__none"),
+        removeCB: undefined as () => void,
         remove: () => {
+            menu.removeCB?.();
+            menu.removeCB = undefined;
             element.replaceChildren();
             element.classList.add("fn__none");
             menu.data = undefined;
@@ -1251,6 +1360,7 @@ const mountBadgeMenu = (source: string) => {
 const badgeMenuArgument = "(" + mountBadgeMenu.toString() + ")(" + JSON.stringify(authoringSource("../menus/menuToggle.ts")) + ")";
 
 const imageAndBadgeCase = async (imageSource: string, badgeSource: string, authoringSource: string, menuToggle: object) => {
+    let tooltipAnchor: Element;
     const pending: Array<(items: IMenu[]) => void> = [];
     const root = document.createElement("div");
     root.className = "protyle";
@@ -1343,6 +1453,10 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
         "../util/imageURL": {isBrowserRenderableImagePath: () => true},
         "../util/pathName": {isEncryptedBox: (box: string) => box === "encrypted"},
         "./flashcardV2ImageEntry": {createFlashcardFromImage: (image: HTMLImageElement) => opened.push(image.dataset.src)},
+        "../dialog/tooltip": {
+            isTooltipOpenFor: (target: Element) => target === tooltipAnchor,
+            hideTooltip: () => { tooltipAnchor = undefined; },
+        },
         "../menus/menuToggle": menuToggle,
         "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>, writable: boolean) => {
             menus.push([[...blocks.keys()], writable]);
@@ -1450,11 +1564,14 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     const badgeCount = badges.length;
     editor.addEventListener("click", event => handleFlashcardV2Badge(event, protyle));
     const menu = window.siyuan.menus.menu.element;
+    tooltipAnchor = badges[0];
     badges[0].click();
+    const tooltipHidden = !tooltipAnchor && !badges[0].classList.contains("ariaLabel") && badges[0].getAttribute("aria-label") === "Cards";
     const immediate = menu.textContent;
     await new Promise(resolve => setTimeout(resolve, 0));
     badges[0].click();
     const dismissed = menu.classList.contains("fn__none");
+    const tooltipRestored = badges[0].classList.contains("ariaLabel");
     badges[0].click();
     await new Promise(resolve => setTimeout(resolve, 0));
     pending[0]([{label: "Stale"}]);
@@ -1467,6 +1584,7 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     renderFlashcardV2Badge(imageBlock);
     return {
         uploads, uploadSources, messages, opened, undos, menus, immediate, dismissed, afterStaleResult, loaded, badgeCount,
+        tooltipHidden, tooltipRestored,
         transactionSelections, unrelatedSelectionPreserved,
         remainingBadges: editor.querySelectorAll("[data-flashcard-badge]").length,
         original: editor.firstElementChild.textContent, stale: cancel.textContent,
@@ -1490,6 +1608,7 @@ test("image slash upload preserves surrounding text and its document, and the so
         opened: ["assets/diagram.png", "assets/diagram.png", "assets/diagram.png"],
         undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [[["image-block"], true], [["image-block"], true]],
         immediate: "Loading...", dismissed: true, afterStaleResult: "Loading...", loaded: "Preview",
+        tooltipHidden: true, tooltipRestored: true,
         badgeCount: 1, remainingBadges: 0, transactionSelections: [null, "unrelated", null], unrelatedSelectionPreserved: true,
         original: "Keep  the text", stale: "/image", image: "assets/diagram.png", blankImage: "assets/diagram.png",
         pastedImage: "assets/diagram.png", pastePrevented: true,
@@ -1526,6 +1645,7 @@ const overlappingBadgeCase = async (badgeSource: string, css: string, menuToggle
         "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source"}},
         "../util/pathName": {isEncryptedBox: () => false},
         "../menus/menuToggle": menuToggle,
+        "../dialog/tooltip": {isTooltipOpenFor: () => false},
         "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>) => {
             menus.push([...blocks.keys()]);
             return [{label: "Preview"}];

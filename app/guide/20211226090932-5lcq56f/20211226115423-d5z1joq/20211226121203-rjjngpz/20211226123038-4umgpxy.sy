@@ -6,7 +6,7 @@
 		"id": "20211226123038-4umgpxy",
 		"title": "資料文件",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261223170307"
 	},
 	"Children": [
 		{
@@ -52,12 +52,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016111305-dy1rcih",
-				"updated": "20261016111305"
+				"updated": "20261223170307"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在檔案內容和 OCR 文字中搜尋，請參考"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "全域搜尋"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中輸入 OCR 從圖片中辨識出的幾個字，就能找到圖片所在的區塊。要搜尋附件內文，請參考"
 				},
 				{
 					"Type": "NodeTextMark",

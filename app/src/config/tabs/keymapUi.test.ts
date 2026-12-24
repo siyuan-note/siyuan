@@ -136,7 +136,7 @@ test("a shortcut search keeps an edited row visible until the next explicit sear
     }
 });
 
-test("callout shortcut rows use localized labels without requiring separate translation keys", () => {
+test("flashcard and callout shortcuts use localized command labels", () => {
     const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === "getKeymapLabel"));
@@ -147,9 +147,11 @@ test("callout shortcut rows use localized labels without requiring separate tran
     const exports = {} as {label: (key: string) => string};
     runInNewContext(code, {exports, CALLOUT_PRESETS, window: {siyuan: {languages: {
         callout: "提示块", quote: "引述块", flashcardReviewPreferredDeck: "复习首选卡包",
+        flashcardCustomReview: "自定义复习", flashcardReviewDocumentTree: "复习当前文档及子文档的闪卡",
         flashcardReviewAll: "复习全部卡片", flashcardResumePreviousReview: "继续上次复习",
     }}}});
     assert.equal(exports.label("riffCard"), "复习首选卡包");
+    assert.equal(exports.label("flashcardReviewDocumentTree"), "自定义复习");
     assert.equal(exports.label("flashcardResumePreviousReview"), "继续上次复习");
     assert.equal(exports.label("flashcardReviewAll"), "复习全部卡片");
     for (const preset of CALLOUT_PRESETS) {

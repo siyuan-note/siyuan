@@ -365,6 +365,47 @@
 			]
 		},
 		{
+			"ID": "20261224120924-hvusgad",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261224120924-hvusgad",
+				"updated": "20261224120924"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manage sessions"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-select"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and check the sessions to delete. After a title search, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Select all"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " includes matches beyond the visible list. Running sessions cannot be selected. Check pinned sessions individually. Review the count before confirming deletion. Deleting sessions does not undo the agent’s actions."
+				}
+			]
+		},
+		{
 			"ID": "20261128151227-ahmbg9x",
 			"Type": "NodeHeading",
 			"Properties": {

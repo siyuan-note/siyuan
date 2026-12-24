@@ -15,16 +15,86 @@ function checkPDFSyntax() {
     }
 }
 
+async function checkPDFViewer(win, source) {
+    // 桌面布局预加载 PDF.js，重新导航以隔离前面测试注入的兼容脚本和 Worker。
+    await win.loadURL(win.webContents.getURL());
+    const css = require("sass").compile(path.join(__dirname, "../src/assets/scss/pdf/_pdf.scss")).css;
+    await win.webContents.insertCSS(css + ".testViewer {position:absolute; inset:0;} .fn__none, .hidden {display:none!important;}");
+    await win.webContents.executeJavaScript(`(async () => {
+        const check = (value, message) => { if (!value) throw new Error(message); };
+        const pdfSource = ${JSON.stringify(source)};
+        const rejections = [];
+        window.addEventListener("unhandledrejection", event => rejections.push(String(event.reason)));
+        window.pdfjsLib = await import("/stage/protyle/js/pdf/pdf.min.mjs");
+        delete AbortSignal.any;
+        window.siyuan = {languages: new Proxy({}, {get: (_, key) => key}), storage: {}};
+        window.pdfMessages = [];
+        const {webViewerLoad, getPdfViewerHTML} = await import("/viewer.mjs");
+        const openViewer = source => {
+            const url = URL.createObjectURL(new Blob([source], {type: "application/pdf"}));
+            const element = document.createElement("div");
+            element.className = "testViewer";
+            element.innerHTML = getPdfViewerHTML();
+            document.body.append(element);
+            const viewer = webViewerLoad(url, element);
+            element.dataset.loading = "true";
+            return {viewer, element, url};
+        };
+        const waitForLoad = async ({element}) => {
+            for (let i = 0; i < 300; i++) {
+                if (!element.hasAttribute("data-loading")) return;
+                await new Promise(resolve => setTimeout(resolve, 25));
+            }
+            throw new Error("PDF viewer did not clear the loading state");
+        };
+        const closeViewer = async ({viewer, element, url}) => {
+            await viewer.destroy();
+            element.remove();
+            URL.revokeObjectURL(url);
+        };
+        const failed = openViewer(pdfSource);
+        await waitForLoad(failed);
+        check(!failed.viewer.initialized && window.pdfMessages.shift() === "loadingError", "missing viewer startup error");
+        await closeViewer(failed);
+        const cancelled = openViewer(pdfSource);
+        const closing = closeViewer(cancelled);
+        const valid = openViewer(pdfSource);
+        const invalid = openViewer("invalid PDF");
+        await Promise.all([closing, waitForLoad(valid), waitForLoad(invalid)]);
+        check(typeof AbortSignal.any === "function" && valid.viewer.pagesCount === 1 && valid.viewer.url === valid.url,
+            "desktop viewer failed to initialize with its own document");
+        check(!cancelled.viewer.initialized && window.pdfMessages.length === 1 && window.pdfMessages[0] === "invalidFileError",
+            "unexpected PDF errors: " + JSON.stringify(window.pdfMessages));
+        await Promise.all([closeViewer(valid), closeViewer(invalid)]);
+        check(document.querySelectorAll('script[src*="/webview-compat.js"]').length === 1, "duplicate compatibility scripts");
+        check(!rejections.length, "unexpected rejections: " + rejections.join(", "));
+    })()`);
+}
+
 async function runElectron() {
     const {app, BrowserWindow} = require("electron");
     app.setPath("userData", process.argv[2]);
     await app.whenReady();
     const win = new BrowserWindow({show: false});
     const root = path.resolve(__dirname, "../stage/protyle");
+    const viewerBundle = await require("./pdfViewerBundle.cjs")();
+    let failCompatibility = true;
     const server = require("node:http").createServer((request, response) => {
         const name = decodeURIComponent(new URL(request.url, "http://localhost").pathname);
         if (name === "/") { response.end("<html><body></body></html>"); return; }
-        const file = path.resolve(root, "." + name);
+        if (name === "/viewer.mjs") {
+            response.setHeader("Content-Type", "text/javascript");
+            response.end(viewerBundle);
+            return;
+        }
+        // 首次启动模拟兼容脚本加载失败，随后验证重试及并发打开。
+        if (name === "/stage/protyle/js/webview-compat.js" && failCompatibility) {
+            failCompatibility = false;
+            response.writeHead(404);
+            response.end();
+            return;
+        }
+        const file = path.resolve(root, "." + name.replace(/^\/stage\/protyle\//, "/"));
         if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) { response.writeHead(404); response.end(); return; }
         response.setHeader("Content-Type", "text/javascript");
         response.end(fs.readFileSync(file));
@@ -40,7 +110,7 @@ async function runElectron() {
         }).outputText;
         const reset = require("sass").compile(path.join(__dirname, "../src/assets/scss/util/_reset.scss")).css;
         await win.webContents.insertCSS(reset);
-        const result = await win.webContents.executeJavaScript(`(async () => {
+        const pdfSource = await win.webContents.executeJavaScript(`(async () => {
             const check = (value, message) => { if (!value) throw new Error(message); };
             const native = {clone: structuredClone, parse: URL.parse, any: AbortSignal.any, group: Object.groupBy};
             ${compat}
@@ -177,9 +247,9 @@ async function runElectron() {
             check(getComputedStyle(color).backgroundColor === "rgb(221, 238, 255)", "light color fallback failed");
             document.documentElement.dataset.themeMode = "dark";
             check(getComputedStyle(color).backgroundColor === "rgb(34, 51, 68)", "dark color fallback failed to switch");
-            return true;
+            return pdfSource;
         })()`);
-        assert.equal(result, true);
+        await checkPDFViewer(win, pdfSource);
     } catch (error) { console.error(error); code = 1; }
     finally { win.destroy(); server.close(); app.exit(code); }
 }
@@ -188,7 +258,7 @@ if (process.versions.electron && process.type === "browser") {
     runElectron().catch(error => { console.error(error); require("electron").app.exit(1); });
 } else {
     require("node:test").test("PDF modules avoid class static blocks unsupported by WebView 92", checkPDFSyntax);
-    require("node:test").test("legacy WebView fallbacks preserve cloning, workers, focus and theme switching", {
+    require("node:test").test("legacy WebView fallbacks preserve PDF viewer loading and retry, cloning, workers, focus and theme switching", {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
         timeout: 45000,
     }, async () => {

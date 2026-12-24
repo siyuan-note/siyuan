@@ -49,7 +49,8 @@ const fixture = () => {
     const gutter = {element, render: (...args: unknown[]) => calls.push(args), getNodeElement: () => current};
     const owner = {element: pane, gutter, wysiwyg: {element: {contains: (item: typeof neighbor) => root.has(item)}}};
     const protyle = owner as unknown as IProtyle;
-    const render = (target = neighbor) => api.renderGutterOnHover(protyle, target as unknown as HTMLElement);
+    const render = (target = neighbor, cell?: Element) =>
+        api.renderGutterOnHover(protyle, target as unknown as HTMLElement, cell, !!cell);
     const cancel = () => api.cancelGutterHover(element as unknown as HTMLElement);
     const flush = () => {
         const callbacks = Array.from(timers.values());
@@ -186,6 +187,38 @@ test("horizontal, compact, hidden and current-block gutters render immediately",
         f.render(mode === "current" ? f.current : f.neighbor);
         assert.equal(f.calls.length, 1, mode);
         assert.equal(f.timers.size, 0, mode);
+    }
+});
+
+test("scrolling past database cells defers hidden gutters until the last hovered cell settles", () => {
+    for (const pointerEvents of [false, true]) {
+        const f = fixture();
+        f.bind(pointerEvents);
+        f.classes.add("fn__none");
+        let hovered = true;
+        const cell = {matches: (selector: string) => selector === ":hover" && hovered,
+            closest: () => f.owner.element} as unknown as Element;
+        for (let i = 0; i < 5; i++) {
+            f.render(f.neighbor, cell);
+            f.dispatch("scroll");
+            f.flush();
+        }
+        assert.equal(f.calls.length, 0);
+        f.render(f.neighbor, cell);
+        hovered = false;
+        f.flush();
+        assert.equal(f.calls.length, 0);
+        hovered = true;
+        f.render(f.neighbor, cell);
+        f.render(f.neighbor, cell);
+        f.dispatch(pointerEvents ? "pointermove" : "mousemove", {target: cell, buttons: 0, pointerType: "mouse"});
+        assert.equal(f.timers.size, 1);
+        f.flush();
+        assert.equal(f.calls.length, 1);
+        f.render(f.other);
+        assert.equal(f.calls.length, 2, "ordinary blocks remain immediate");
+        f.render();
+        assert.equal(f.calls.length, 3, "idle database hover remains immediate");
     }
 });
 

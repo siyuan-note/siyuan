@@ -6,7 +6,7 @@ import {getIconByType} from "../../editor/getIcon";
 import {fetchPost, fetchSyncPost} from "../../util/fetch";
 import {Constants} from "../../constants";
 import {MenuItem} from "../../menus/Menu";
-import {net2LocalAssets, updateReadonly} from "./action";
+import {net2LocalAssets, optimizeTypography, updateReadonly} from "./action";
 import {openFileAttr} from "../../menus/commonMenuItem";
 import {toggleEditMode} from "../util/toggleEditMode";
 import {RecordMedia, RecordMediaInputEndedError} from "../util/RecordMedia";
@@ -28,7 +28,6 @@ import {ipcRenderer} from "electron";
 /// #endif
 import {onGet} from "../util/onGet";
 import {hasUnloadedDocumentBlocks} from "../util/documentRange";
-import {hideElements} from "../ui/hideElements";
 import {reloadProtyle} from "../util/reload";
 import {Menu} from "../../plugin/Menu";
 import {getNoContainerElement} from "../wysiwyg/getBlock";
@@ -1139,10 +1138,7 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
                             accelerator: window.siyuan.config.keymap.editor.general.optimizeTypography.custom,
                             icon: "iconFormat",
                             click: () => {
-                                hideElements(["toolbar"], protyle);
-                                fetchPost("/api/format/autoSpace", {
-                                    id: protyle.block.rootID
-                                });
+                                void optimizeTypography(protyle);
                             }
                         }).element);
                     }
@@ -1368,23 +1364,27 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
         }
         refreshUndoButtons(protyle);
         /// #if !MOBILE
-        let range: Range;
         let blockElement: Element;
         if (nodeElement &&
             !nodeElement.classList.contains("list")   // 列表 id 不会返回数据，因此不进行处理 https://github.com/siyuan-note/siyuan/issues/11685
         ) {
             blockElement = nodeElement;
-        } else if (getSelection().rangeCount > 0) {
-            range = getSelection().getRangeAt(0);
-            if (!protyle.wysiwyg.element.isEqualNode(range.startContainer) && !protyle.wysiwyg.element.contains(range.startContainer)) {
-                if (protyle.element.id === "searchPreview") {
-                    // https://github.com/siyuan-note/siyuan/issues/8807
-                    blockElement = hasClosestBlock(protyle.wysiwyg.element.querySelector('[data-type="search-mark"]')) as Element;
-                } else {
-                    blockElement = getNoContainerElement(protyle.wysiwyg.element.firstElementChild) || protyle.wysiwyg.element.firstElementChild;
+        } else {
+            const selection = getSelection();
+            const start = selection.rangeCount > 0 && selection.getRangeAt(0).startContainer;
+            const editor = protyle.wysiwyg.element;
+            if (start && editor.contains(start)) {
+                blockElement = hasClosestBlock(start) || undefined;
+            }
+            if (!blockElement && protyle.element.id === "searchPreview") {
+                // 预览首次渲染时高亮尚未就绪，先按搜索结果块定位。
+                const hit = protyle.highlight.ranges[protyle.highlight.rangeIndex]?.startContainer;
+                const mark = hit && hit !== editor && editor.contains(hit) ? hit : editor.querySelector(".search-mark--hl");
+                blockElement = hasClosestBlock(mark) || Array.from(editor.querySelectorAll(`[data-node-id="${protyle.block.id}"]`))
+                    .find(item => !isInEmbedBlock(item));
+                if (blockElement?.classList.contains("list")) {
+                    blockElement = getNoContainerElement(blockElement) || undefined;
                 }
-            } else {
-                blockElement = hasClosestBlock(range.startContainer) as Element;
             }
         }
         if (!blockElement) {

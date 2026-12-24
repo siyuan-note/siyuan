@@ -43,9 +43,11 @@ Read the relevant [code and product conventions](#code-and-product-conventions) 
 
 ### UI, CSS and icons
 
+- Prefer self-explanatory controls with specific action labels, clear selection states and sensible defaults. Do not add persistent helper text by default or repeat information already conveyed by a control. Make secondary details available in context while keeping consequences for data, privacy, cost, or operation scope visible before the action.
 - Keep `:has()` out of stylesheets for performance. Expand selector groups with commas. Use `:where()` only to reduce a single selector's specificity.
 - Reuse [shared styles](app/src/assets/scss/component/) and existing menu, dialog, tooltip and drag APIs. Use checked submenu items for single choices with a parent arrow, desktop hover and mobile tap.
-- Keep layout in feature CSS and control styling in shared components or modifiers. Avoid specificity overrides, inline styles and `!important` for restyling. Use theme variables for narrow exceptions and preserve theme hooks, keyboard focus and disabled states.
+- Keep layout in feature CSS and control styling in shared components or modifiers. Use the standard theme radius for controls and inner form sections; use larger radii for enclosing panels or deliberately rounded shapes. Avoid specificity overrides, inline styles and `!important` for restyling. Use theme variables for narrow exceptions and preserve theme hooks, keyboard focus and disabled states.
+- Check changed controls alongside adjacent controls. Keep persistent help only when it prevents a misunderstanding or improves a decision. Verify access to secondary help by keyboard and touch whenever applicable.
 - Check light and dark themes, narrow layouts, large fonts and touch targets as applicable. For shared positioning, transforms, containment or overflow, check descendant frames, overlays and clipping. For settings dialogs check detail overlays, drag areas and scrollbars across widths.
 - Prefer paths from `app/appearance/icons/litheness/icon.js`, then official [Lucide](https://lucide.dev/icons/) paths. Adapt only attributes and add previews to `app/appearance/icons/index.html` in matching order.
 - Identify affected platforms. For shared behavior, inspect and update desktop and `app/src/mobile/` together. Verify both and their interactions.

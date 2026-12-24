@@ -1,4 +1,5 @@
 import {Constants} from "../constants";
+import {hideTooltip, isTooltipOpenFor} from "../dialog/tooltip";
 import {toggleMenu} from "../menus/menuToggle";
 import {isEncryptedBox} from "../util/pathName";
 
@@ -192,6 +193,11 @@ export const handleFlashcardV2Badge = (event: MouseEvent, protyle: IProtyle) => 
             Array.from(sources).every(([id, source]) => source.isConnected && source.matches(sourceSelector) &&
                 source.getAttribute("data-node-id") === id);
         void toggleMenu({target: badge, build: async (menu, session) => {
+            if (isTooltipOpenFor(badge)) {
+                hideTooltip();
+            }
+            badge.classList.remove("ariaLabel");
+            menu.removeCB = () => badge.classList.add("ariaLabel");
             const lang = window.siyuan.languages;
             const loading = menu.addItem({label: lang.loading, disabled: true});
             session.show(() => {

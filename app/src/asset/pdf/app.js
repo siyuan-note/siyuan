@@ -76,6 +76,8 @@ import {Preferences} from "./genericcom.js";
 import {SecondaryToolbar} from "./secondary_toolbar";
 import {Toolbar} from "./toolbar";
 import {ViewHistory} from "./view_history.js";
+import {showMessage} from "../../dialog/message";
+import {ensureBrowserCompatibility} from "../../protyle/util/browserCompat";
 import {hasClosestByClassName} from "../../protyle/util/hasClosest";
 import {Constants} from "../../constants";
 import {getPdfInstance, hlPDFRect} from "../anno";
@@ -93,10 +95,7 @@ class PDFViewerApplication {
     constructor(pdfId) {
         this.pdfId = pdfId
         this.initialBookmark = document.location.hash.substring(1);
-        this._initializedCapability = {
-            ...Promise.withResolvers(),
-            settled: false,
-        }
+        this.initialized = false;
         this.appConfig = null
         /** @type {PDFDocumentProxy} */
         this.pdfDocument = null
@@ -183,6 +182,12 @@ class PDFViewerApplication {
     async initialize(appConfig) {
         this.appConfig = appConfig;
 
+        // 桌面布局预加载 PDF.js，未经过移动端的兼容性检查。创建触控管理器前需补齐 AbortSignal.any 等 API。
+        await ensureBrowserCompatibility();
+        if (this._destroyed) {
+            return;
+        }
+
         // Ensure that `Preferences`, and indirectly `AppOptions`, have initialized
         // before creating e.g. the various viewer components.
         try {
@@ -253,8 +258,7 @@ class PDFViewerApplication {
         this.bindEvents();
         this.bindWindowEvents();
 
-        this._initializedCapability.settled = true;
-        this._initializedCapability.resolve();
+        this.initialized = true;
     }
 
     /**
@@ -689,7 +693,8 @@ class PDFViewerApplication {
     }
 
     async run(config) {
-        await this.initialize(config);
+        this.initializedPromise = this.initialize(config);
+        await this.initializedPromise;
         if (this._destroyed) {
             return;
         }
@@ -699,12 +704,13 @@ class PDFViewerApplication {
         if (typeof PDFJSDev === "undefined" || PDFJSDev.test("GENERIC")) {
             const queryString = document.location.search.substring(1);
             const params = parseQueryString(queryString);
-            file = params.get("file") ?? AppOptions.get("defaultUrl");
+            // 并发打开多个页签时，等待兼容脚本期间其他阅读器可能已开始初始化。
+            file = params.get("file") ?? appConfig.file;
             validateFileURL(file);
         } else if (PDFJSDev.test("MOZCENTRAL")) {
             file = window.location.href;
         } else if (PDFJSDev.test("CHROME")) {
-            file = AppOptions.get("defaultUrl");
+            file = appConfig.file;
         }
 
         if (typeof PDFJSDev === "undefined" || PDFJSDev.test("GENERIC")) {
@@ -775,7 +781,8 @@ class PDFViewerApplication {
 
         if (typeof PDFJSDev === "undefined" || PDFJSDev.test("GENERIC")) {
             if (file) {
-                this.open({url: file});
+                // 销毁阅读器只等待初始化，不能等待仍需用户输入密码的文档。
+                this.open({url: file}).catch(reason => this._documentError(reason));
             } else {
                 this._hideViewBookmark();
             }
@@ -790,14 +797,6 @@ class PDFViewerApplication {
 
     get externalServices() {
         return shadow(this, "externalServices", new ExternalServices());
-    }
-
-    get initialized() {
-        return this._initializedCapability.settled;
-    }
-
-    get initializedPromise() {
-        return this._initializedCapability.promise;
     }
 
     touchPinchCallback(origin, prevDistance, distance, panX, panY) {
@@ -867,7 +866,7 @@ class PDFViewerApplication {
     }
 
     get page() {
-        return this.pdfViewer.currentPageNumber;
+        return this.pdfViewer?.currentPageNumber ?? this.pdfId;
     }
 
     set page(val) {
@@ -1140,18 +1139,7 @@ class PDFViewerApplication {
                 }
                 void this.passwordPrompt.finish();
 
-                // NOTE
-                let key = "loadingError";
-                if (reason instanceof InvalidPDFException) {
-                    key = "invalidFileError";
-                } else if (reason instanceof ResponseException) {
-                    key = reason.missing ? "missingFileError" : "unexpectedResponseError";
-                }
-                return this._documentError(window.siyuan.languages[key], {message: reason.message}).then(
-                    () => {
-                        throw reason;
-                    }
-                );
+                throw reason;
             }
         );
     }
@@ -1224,18 +1212,26 @@ class PDFViewerApplication {
      * Report the error; used for errors affecting loading and/or parsing of
      * the entire PDF document.
      */
-    async _documentError(key, moreInfo = null) {
+    _documentError(reason) {
+        if (this._destroyed) {
+            return;
+        }
         this._unblockDocumentLoadEvent();
+        this.appConfig.appContainer.removeAttribute("data-loading");
+        this.loadingBar?.hide();
 
-        const message = await this._otherError(
-            key || "pdfjs-loading-error",
-            moreInfo
-        );
-
-        this.eventBus.dispatch("documenterror", {
+        let key = "loadingError";
+        if (reason instanceof InvalidPDFException) {
+            key = "invalidFileError";
+        } else if (reason instanceof ResponseException) {
+            key = reason.missing ? "missingFileError" : "unexpectedResponseError";
+        }
+        const message = this._otherError(key, reason);
+        showMessage(message, 6000, "error");
+        this.eventBus?.dispatch("documenterror", {
             source: this,
             message,
-            reason: moreInfo?.message ?? null,
+            reason: reason?.message ?? null,
         });
     }
 
@@ -1247,7 +1243,7 @@ class PDFViewerApplication {
      *                              optionally a 'stack' property.
      * @returns {string} A (localized) error message that is human readable.
      */
-    async _otherError(key, moreInfo = null) {
+    _otherError(key, moreInfo = null) {
         // NOTE
         const message = window.siyuan.languages[key] || key;
 
@@ -1357,6 +1353,11 @@ class PDFViewerApplication {
                 /* Unable to read from storage; ignoring errors. */
             });
 
+        const onPageError = reason => {
+            if (pdfDocument === this.pdfDocument) {
+                this._documentError(reason);
+            }
+        };
         firstPagePromise.then(pdfPage => {
             if (this._destroyed || pdfDocument !== this.pdfDocument) {
                 return;
@@ -1364,7 +1365,7 @@ class PDFViewerApplication {
             this.loadingBar?.setWidth(this.appConfig.viewerContainer);
             this._initializeAnnotationStorageCallbacks(pdfDocument);
 
-            Promise.all([
+            return Promise.all([
                 animationStarted,
                 storedPromise,
                 pageLayoutPromise,
@@ -1493,12 +1494,9 @@ class PDFViewerApplication {
                     // blank on load, always trigger rendering here.
                     pdfViewer.update();
                     // NOTE: 没有渲染完就切换页签导致 https://ld246.com/article/1677072688346
-                    const tabElement = hasClosestByClassName(pdfViewer.container, "fn__flex-1")
-                    if (tabElement) {
-                        tabElement.removeAttribute("data-loading")
-                    }
+                    this.appConfig.appContainer.removeAttribute("data-loading");
                 });
-        });
+        }).catch(onPageError);
 
         pagesPromise.then(
             () => {
@@ -1506,9 +1504,7 @@ class PDFViewerApplication {
 
                 this._initializeAutoPrint(pdfDocument, openActionPromise);
             },
-            reason => {
-                this._documentError("pdfjs-loading-error", {message: reason.message});
-            }
+            onPageError
         );
 
         onePageRendered.then(data => {
@@ -2377,7 +2373,7 @@ if (typeof PDFJSDev === "undefined" || PDFJSDev.test("GENERIC")) {
         this.open({
             url: URL.createObjectURL(file),
             originalUrl: file.name,
-        });
+        }).catch(reason => this._documentError(reason));
     };
 
     // eslint-disable-next-line no-var

@@ -18,6 +18,7 @@ import (
 	"time"
 
 	"github.com/88250/gulu"
+	"github.com/88250/lute/ast"
 	"github.com/gin-gonic/gin"
 	"github.com/sashabaranov/go-openai"
 	"github.com/siyuan-note/siyuan/kernel/agent"
@@ -603,6 +604,41 @@ func removeSessionContract(c *gin.Context, req apicontract.AISessionIDRequest) a
 	// 通知其他实例：会话已删除，刷新列表；若为当前会话则清空视图。
 	broadcastAgentSessionChanged(c.GetHeader("X-SiYuan-App-ID"), req.ID, "delete")
 	return apicontract.SuccessWithoutData[apicontract.Null]()
+}
+
+var removeSessions = contractHandler(apicontract.AIRemoveSessions, removeSessionsContract)
+
+func removeSessionsContract(c *gin.Context, req apicontract.AIRemoveSessionsRequest) apicontract.Response[apicontract.AIRemoveSessionsData] {
+	if len(req.IDs) == 0 {
+		return apicontract.Failure[apicontract.AIRemoveSessionsData](-1, "missing session IDs")
+	}
+	seen := make(map[string]bool, len(req.IDs))
+	for _, id := range req.IDs {
+		if seen[id] || !ast.IsNodeIDPattern(id) {
+			return apicontract.Failure[apicontract.AIRemoveSessionsData](-1, "invalid or duplicate session ID")
+		}
+		seen[id] = true
+	}
+
+	result := apicontract.AIRemoveSessionsData{Deleted: []string{}, Running: []string{}, Failed: []string{}}
+	for _, id := range req.IDs {
+		// 运行检查与删除互斥，每次只锁一个会话的删除过程，允许其他会话在批次中途启动和结束。
+		sessionsMu.Lock()
+		if _, running := runningSessions[id]; running {
+			result.Running = append(result.Running, id)
+		} else if err := agent.DeleteSessionFiles(id); err != nil {
+			result.Failed = append(result.Failed, id)
+		} else {
+			result.Deleted = append(result.Deleted, id)
+		}
+		sessionsMu.Unlock()
+	}
+	if len(result.Deleted) > 0 {
+		agent.PruneSessionIndex(result.Deleted)
+		util.BroadcastByTypeAndExcludeApp(c.GetHeader("X-SiYuan-App-ID"), "agentChat", "agentSessionChanged", 0, "",
+			gin.H{"action": "delete", "sessionIDs": result.Deleted})
+	}
+	return apicontract.Success(result)
 }
 
 var saveSession = contractHandler(apicontract.AISaveSession, saveSessionContract)

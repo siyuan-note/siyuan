@@ -1139,7 +1139,18 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
             assert.equal(html.includes("Practice tip"), weakCount > 0);
         }
     }
-    assert.match(source, /sessionCompletionContent\(options.reviewMode, 0, initiallyLimited\)/);
+    const blocked = runInNewContext(transpileModule(`${source.slice(start, end)}
+        sessionCompletionContent("normal", 0, false, true);`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {escapeHtml, window: {siyuan: {languages: {
+        flashcardManageCards: "Manage <cards>", conflict: "Conflict", flashcardReviewConflictBlocked: "Blocked. See ${path}",
+        flashcardNoEligibleCards: "Empty", flashcardNoEligibleCardsTip: "Rules",
+    }}}}) as string;
+    assert.ok(blocked.includes(escapeHtml("Blocked. See Manage <cards> - Conflict")));
+    assert.doesNotMatch(blocked, /Empty|Rules/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, 0, initiallyLimited, conflictBlocked\)/);
+    assert.match(source, /response\?\.data\?\.migrationLimitConflict && !mount\?\.signal.aborted/);
+    assert.match(source, /showMessage\(sessionConflictMessage\(window.siyuan.languages.flashcardMigrationLimitConflict\)/);
     assert.match(source, /sessionCompletionContent\(options.reviewMode, weakCount, queueHasDailyLimit\(\)\)/);
 });
 

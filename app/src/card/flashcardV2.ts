@@ -80,7 +80,8 @@ import {flashcardV2DocumentTreeQuery, flashcardV2LocationQuery, type IFlashcardQ
 import {flashcardV2FlagColors, flashcardV2FlagIcon, flashcardV2FlagLabel, flashcardV2FlagMenuItems, setFlashcardV2FlagIcon} from "./flashcardV2Flag";
 import {
     appendFlashcardV2ClozeTargets,
-    resolveFlashcardV2InlineOcclusions,
+    flashcardV2MarkUpdates,
+    prepareFlashcardV2InlineOcclusions,
     type IFlashcardV2InlineOcclusion,
 } from "./flashcardV2Occlusion";
 import {
@@ -196,6 +197,7 @@ interface IFlashcardPreset {
     weights: number[];
     newLimit: number;
     reviewLimit: number;
+    includeNewInReviewLimit?: boolean;
     buryNewSiblings: boolean;
     buryReviewSiblings: boolean;
     leechThreshold: number;
@@ -260,6 +262,7 @@ const isFlashcardPreset = (value: unknown): value is IFlashcardPreset => isFlash
     value.schedulerVersion === "go-fsrs-v3.3.1-fsrs6" &&
     [value.requestRetention, value.maximumInterval, value.newLimit, value.reviewLimit, value.leechThreshold]
         .every((item) => typeof item === "number") &&
+    (value.includeNewInReviewLimit === undefined || typeof value.includeNewInReviewLimit === "boolean") &&
     [value.buryNewSiblings, value.buryReviewSiblings].every((item) => typeof item === "boolean") &&
     Array.isArray(value.weights) && value.weights.every((item) => typeof item === "number") &&
     ["tag", "suspend", "tagAndSuspend"].includes(String(value.leechAction));
@@ -871,7 +874,7 @@ ${flashcardTagFilterFields(tags, tagFilters)}
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.sort}</div><select data-type="order" class="b3-select fn__block"><option value="priorityDue">${window.siyuan.languages.sortDefault}</option><option value="due">${window.siyuan.languages.flashcardDueTime}</option><option value="added">${window.siyuan.languages.createdTime}</option><option value="random">${window.siyuan.languages.random}</option></select></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.newLimit ?? window.siyuan.config.flashcard.newCardLimit}"></label>
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.flashcardSessionReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" value="${current?.reviewLimit ?? window.siyuan.config.flashcard.reviewCardLimit}"></label>
-</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
+</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${current ? lang.save : lang.createDeck}</button></div>`,
         });
         const filterElements = [...dialog.element.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-filter]")];
         filterElements.forEach((element) => {
@@ -911,12 +914,10 @@ ${flashcardTagFilterFields(tags, tagFilters)}
             if (duplicate) {
                 hint.textContent = initialQuery ? lang.flashcardDeckNameTaken : lang.flashcardDeckExists;
             } else if (renaming) {
-                const names = {x: displayName, y: value, z: lang.confirm};
-                hint.textContent = lang.flashcardDeckRenameHint.replace(/\$\{([xyz])\}/g, (_, key: keyof typeof names) => names[key]);
-            } else if (current) {
-                hint.textContent = lang.flashcardDeckSelectedHint;
+                const names = {x: displayName, y: value};
+                hint.textContent = lang.flashcardDeckRenameHint.replace(/\$\{([xy])\}/g, (_, key: keyof typeof names) => names[key]);
             } else {
-                hint.textContent = value ? lang.flashcardDeckCreateHint.replace("${x}", lang.confirm) : "";
+                hint.textContent = "";
             }
             hint.classList.toggle("fn__none", !hint.textContent);
         };
@@ -992,7 +993,7 @@ const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPr
 <div class="card__v2-preset-content"><div>${escapeHtml(revision.payload.name)}${isDefault ? ` <span class="b3-list-item__meta">${escapeHtml(window.siyuan.languages.default)}</span>` : ""}</div>
 <dl class="card__v2-preset-summary">
 <div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyNewLimit)}</dt><dd>${revision.payload.newLimit}</dd></div>
-<div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyReviewLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
+<div><dt>${escapeHtml(revision.payload.includeNewInReviewLimit ? window.siyuan.languages.flashcardDailyTotalLimit : window.siyuan.languages.flashcardDailyReviewLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
 <div><dt>${escapeHtml(window.siyuan.languages.flashcardTargetRetention)}</dt><dd>${retention}</dd></div>
 </dl></div>
 <span data-type="copy" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.copy}"><svg><use xlink:href="#iconCopy"></use></svg></span>
@@ -1024,8 +1025,9 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
         content: `<div class="b3-dialog__content card__v2-form">
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.name}</div><input data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(current?.name || "")}"></label>
 <label class="b3-label"><div class="b3-label__text">${lang.flashcardTargetRetention}</div><input data-type="retention" class="b3-text-field fn__block" required type="number" min="0.01" max="0.99" step="0.01" value="${revision ? retention : Math.min(0.99, Math.max(0.01, Math.round(retention * 100) / 100))}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamRequestRetentionTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? 20}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? 200}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? 20}"></label>
+<label class="b3-label"><div data-type="reviewLimitLabel" class="b3-label__text">${current?.includeNewInReviewLimit ? lang.flashcardDailyTotalLimit : lang.flashcardDailyReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? 200}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<label class="b3-label"><div class="fn__flex"><input data-type="includeNewInReviewLimit" class="b3-switch fn__flex-center" type="checkbox"${current?.includeNewInReviewLimit ? " checked" : ""}><span class="fn__space"></span>${lang.flashcardIncludeNewInReviewLimit}</div><div class="b3-label__text ft__on-surface">${lang.flashcardIncludeNewInReviewLimitTip}</div></label>
 <details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${lang.configGroupAdvanced}</span></summary><div class="card__v2-form-section">
 <div class="card__v2-form-section">
 <label class="b3-label"><div class="b3-label__text">${lang.flashcardPresetMaximumInterval}</div><input data-type="maximumInterval" class="b3-text-field fn__block" required type="number" min="1" max="36500" step="1" value="${revision ? interval : Math.min(36500, interval)}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamMaximumIntervalTip}</div></label>
@@ -1049,6 +1051,11 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
     const entityID = revision?.entityID || genUUID();
     const operationFor = createFlashcardV2Operation();
     const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
+    const includeNew = dialog.element.querySelector<HTMLInputElement>('[data-type="includeNewInReviewLimit"]');
+    includeNew.addEventListener("change", () => {
+        dialog.element.querySelector('[data-type="reviewLimitLabel"]').textContent =
+            includeNew.checked ? lang.flashcardDailyTotalLimit : lang.flashcardDailyReviewLimit;
+    });
     const leechAction = dialog.element.querySelector('[data-type="leechAction"]') as HTMLSelectElement;
     leechAction.value = current?.leechAction || "tag";
     const weightsField = dialog.element.querySelector<HTMLTextAreaElement>('[data-type="weights"]');
@@ -1086,6 +1093,7 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
             weights,
             newLimit,
             reviewLimit,
+            includeNewInReviewLimit: includeNew.checked !== Boolean(revision?.payload.includeNewInReviewLimit) ? includeNew.checked : undefined,
             buryNewSiblings: (dialog.element.querySelector('[data-type="buryNew"]') as HTMLInputElement).checked,
             buryReviewSiblings: (dialog.element.querySelector('[data-type="buryReview"]') as HTMLInputElement).checked,
             leechThreshold,
@@ -1157,6 +1165,7 @@ export const openFlashcardV2Presets = (source?: HTMLElement) => {
                     }, defaultPresetWeights, {
                         ...(revisions.find((entry) => entry.entityID === defaultPresetID) || revisions[0])?.payload,
                         name: "",
+                        includeNewInReviewLimit: false,
                         buryNewSiblings: false,
                         buryReviewSiblings: false,
                     });
@@ -1460,55 +1469,91 @@ const createFlashcardV2MembershipSubmission = () => {
 const flashcardDeckChoice = (id: string, name: string, checked = false) =>
     `<label class="card__v2-checkbox" data-deck-name="${escapeAttr(name)}"><input type="checkbox" data-deck-choice value="${escapeAttr(id)}"${checked ? " checked" : ""}><span>${escapeHtml(name)}</span></label>`;
 
+const saveFlashcardV2Membership = async (decks: string[], cardIDs: string | string[], mode: "include" | "exclude" | "automatic",
+    submission: ReturnType<typeof createFlashcardV2MembershipSubmission>, onSaved: () => void) => {
+    if (mode === "automatic") {
+        return decks.length === 1 && submission.submit(decks[0], cardIDs, mode, onSaved);
+    }
+    // 按实际归属跳过无需变更的卡片，避免把动态匹配固定为手动加入，或为包外卡片新增排除规则。
+    const ids = [...new Set(typeof cardIDs === "string" ? [cardIDs] : cardIDs)];
+    const now = Date.now();
+    for (let start = 0; start < ids.length; start += flashcardV2ManagementBatchSize) {
+        const batch = ids.slice(start, start + flashcardV2ManagementBatchSize);
+        const response = await fetchSyncPost("/api/flashcard/queryCards", {
+            query: {version: 1, root: {operator: "predicate", field: "cardID", comparator: "in", value: batch}},
+            options: {now, includeInactive: true, includeSuspended: true, includeBuried: true,
+                includePaused: true, includeConflicts: true, includeReviewSetIDs: true, limit: batch.length},
+        });
+        if (response.code !== 0 || response.data.cards?.length !== batch.length) { return false; }
+        const memberships = new Map(response.data.cards.map(item => [item.card.id, new Set(item.reviewSetIDs)]));
+        if (batch.some(id => !memberships.has(id))) { return false; }
+        for (const deck of decks) {
+            const changes = batch.filter(id => memberships.get(id).has(deck) === (mode === "exclude"));
+            if (changes.length && !await submission.submit(deck, changes, mode, onSaved)) { return false; }
+        }
+    }
+    return true;
+};
+
 const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => void) => {
+    const lang = window.siyuan.languages;
     return loadFlashcardDeckRevisions(reviewSets => {
         const dialog = new Dialog({
             titleIcon: "iconDeck",
-            title: window.siyuan.languages.flashcardApplyDeck,
+            title: lang.flashcardApplyDeck,
             width: isMobile() ? "92vw" : "460px",
             content: `<div class="b3-dialog__content card__v2-form">
 <div class="b3-label">
-<div class="fn__flex"><span class="b3-label__text fn__flex-1 fn__flex-center">${window.siyuan.languages.flashcardReviewSet}</span>
-<button type="button" data-type="createDeck" class="b3-button b3-button--outline">${window.siyuan.languages.createDeck}</button></div>
+<div class="fn__flex"><span data-deck-count class="fn__flex-1 fn__flex-center ft__primary" role="status"></span>
+<button type="button" data-type="createDeck" class="b3-button b3-button--outline">${lang.createDeck}</button></div>
 ${flashcardDeckSearch()}
 <div class="card__v2-filter-tags" data-deck-list>
-${reviewSets.map((revision, index) => flashcardDeckChoice(revision.entityID, getFlashcardDeckDisplayName(revision.payload), index === 0)).join("")}
+${reviewSets.map(revision => flashcardDeckChoice(revision.entityID, getFlashcardDeckDisplayName(revision.payload), reviewSets.length === 1)).join("")}
 <span data-deck-empty class="ft__on-surface" role="status"></span>
 </div>
 </div>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.manage}</div><select data-type="mode" class="b3-select fn__block"><option value="include">${window.siyuan.languages.addDeck}</option><option value="exclude">${window.siyuan.languages.removeDeck}</option><option value="automatic">${window.siyuan.languages.flashcardMembershipAutomatic}</option></select><div data-type="automaticTip" class="b3-label__text ft__on-surface fn__none">${window.siyuan.languages.flashcardMembershipAutomaticTip}</div></label>
-</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDeckAction}</div><select data-type="mode" class="b3-select fn__block">
+<option value="include"></option>
+<option value="exclude"></option>
+<option value="automatic">${lang.flashcardMembershipAutomatic}</option>
+</select>
+<div data-type="singleDeckTip" class="b3-label__text ft__on-surface fn__none" role="status">${lang.flashcardSingleDeckRuleTip}</div>
+<div data-type="automaticTip" class="b3-label__text ft__on-surface fn__none">${lang.flashcardMembershipAutomaticTip}</div></label>
+</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${lang.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${lang.confirm}</button></div>`,
         });
         const list = dialog.element.querySelector<HTMLElement>("[data-deck-list]");
-        const selected = () => list.querySelector<HTMLInputElement>("[data-deck-choice]:checked");
+        const selected = () => Array.from(list.querySelectorAll<HTMLInputElement>("[data-deck-choice]:checked"), input => input.value);
+        const count = dialog.element.querySelector<HTMLElement>("[data-deck-count]");
+        const singleDeckTip = dialog.element.querySelector<HTMLElement>('[data-type="singleDeckTip"]');
         const modeSelect = dialog.element.querySelector<HTMLSelectElement>('[data-type="mode"]');
         const automaticTip = dialog.element.querySelector<HTMLElement>('[data-type="automaticTip"]');
-        const updateAutomaticTip = () => automaticTip.classList.toggle("fn__none", modeSelect.value !== "automatic");
-        modeSelect.addEventListener("change", updateAutomaticTip);
-        updateAutomaticTip();
         const submission = createFlashcardV2MembershipSubmission();
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
         const createDeck = dialog.element.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
         const isOpen = () => dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
         let opening = false;
         const updateSelection = () => {
-            modeSelect.disabled = buttons[1].disabled = opening || !selected();
+            const size = selected().length;
+            const multiple = size > 1;
+            count.textContent = lang.flashcardSelectedDecks.replace("${x}", size.toLocaleString(window.siyuan.config.lang));
+            modeSelect.options[0].textContent = multiple ? lang.flashcardAddToDecks : lang.addDeck;
+            modeSelect.options[1].textContent = multiple ? lang.flashcardRemoveFromDecks : lang.removeDeck;
+            modeSelect.options[2].disabled = size !== 1;
+            modeSelect.disabled = opening || !size;
+            // 切换到多选时不擅自将「按卡包规则」改为加入或移除，等待用户明确选择操作。
+            const automatic = modeSelect.value === "automatic";
+            buttons[1].disabled = modeSelect.disabled || (automatic && multiple);
+            singleDeckTip.classList.toggle("fn__none", !multiple);
+            automaticTip.classList.toggle("fn__none", !automatic || size !== 1);
         };
-        list.addEventListener("change", event => {
-            const choice = event.target as HTMLInputElement;
-            if (choice.checked) {
-                list.querySelectorAll<HTMLInputElement>("[data-deck-choice]").forEach(input => input.checked = input === choice);
-            }
-            updateSelection();
-        });
+        modeSelect.addEventListener("change", updateSelection);
+        list.addEventListener("change", updateSelection);
         const search = bindFlashcardDeckSearch(dialog.element, (found, typed) => {
             createDeck.disabled = opening || !typed || found;
             list.querySelector("[data-deck-empty]").textContent = typed ?
-                window.siyuan.languages.flashcardCreateMissingDeck.replace("${x}", window.siyuan.languages.createDeck) : window.siyuan.languages.flashcardNoDecksFound;
-            const choice = selected();
-            if (choice?.closest(".fn__none")) { choice.checked = false; }
-            updateSelection();
+                lang.flashcardCreateMissingDeck.replace("${x}", lang.createDeck) : lang.flashcardNoDecksFound;
         });
+        updateSelection();
         createDeck.addEventListener("click", async () => {
             if (createDeck.disabled || !isOpen()) { return; }
             opening = createDeck.disabled = true;
@@ -1518,33 +1563,37 @@ ${reviewSets.map((revision, index) => flashcardDeckChoice(revision.entityID, get
                     if (!canContinue || !isOpen()) { return; }
                     for (const choice of list.querySelectorAll<HTMLInputElement>("[data-deck-choice]")) {
                         if (choice.value === saved.entityID) { choice.parentElement.remove(); }
-                        choice.checked = false;
                     }
                     list.insertAdjacentHTML("afterbegin", flashcardDeckChoice(saved.entityID, getFlashcardDeckDisplayName(saved.payload), true));
+                    modeSelect.value = "include";
                     search.value = "";
                     search.dispatchEvent(new Event("input"));
                     list.scrollTop = 0;
-                    modeSelect.value = "include";
-                    updateAutomaticTip();
+                    updateSelection();
                 }, search.value.trim(), undefined, isOpen);
             } finally {
                 opening = false;
                 search.dispatchEvent(new Event("input"));
+                updateSelection();
             }
         });
         buttons[0].addEventListener("click", () => dialog.destroy());
         buttons[1].addEventListener("click", () => {
-            const reviewSetID = selected()?.value;
-            const mode = modeSelect.value as "include" | "exclude" | "automatic";
-            if (!reviewSetID || !isOpen() || opening) {
+            const decks = selected();
+            const mode = modeSelect.value;
+            if (buttons[1].disabled || !decks.length || !isOpen() || (mode !== "include" && mode !== "exclude" && mode !== "automatic")) {
                 return;
             }
-            void submitFlashcardV2Form(dialog.element, () => submission.submit(reviewSetID, cardIDs, mode, () => {
-                callback();
-                if (isOpen()) {
-                    dialog.destroy();
+            void submitFlashcardV2Form(dialog.element, async () => {
+                let changed = false;
+                try {
+                    const saved = await saveFlashcardV2Membership(decks, cardIDs, mode, submission, () => { changed = true; });
+                    if (saved && isOpen()) { dialog.destroy(); }
+                    return saved;
+                } finally {
+                    if (changed) { callback(); }
                 }
-            }));
+            });
         });
     });
 };
@@ -3677,7 +3726,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                     const label = singleCard ? lang.flashcardReviewRemoveCard : lang.removeCard;
                     confirmDialog({
                         title: label,
-                        text: singleCard ? escapeHtml(lang.flashcardReviewRemoveTip) : `${escapeHtml(lang.selected)} ${selected.length}`,
+                        text: singleCard ? escapeHtml(lang.flashcardReviewRemoveTip) : flashcardRemovalText(selected.length),
                         confirmLabel: label,
                         isDelete: true,
                         confirm: () => { void execute(); },
@@ -4746,6 +4795,11 @@ export const openFlashcardV2ManagementByRoots = (rootIDs: string[], name: string
     });
 };
 
+const flashcardRemovalText = (count: number) => {
+    const lang = window.siyuan.languages;
+    return escapeHtml(count === 1 ? lang.flashcardRemoveOneConfirm : lang.flashcardRemoveManyConfirm.replace("${x}", count.toString()));
+};
+
 export const confirmFlashcardV2RemovalByRoots = (rootIDs: string[]) => confirmFlashcardV2ScopeRemoval("rootID", rootIDs);
 
 export const confirmFlashcardV2RemovalByBlocks = (blockIDs: string[]) => confirmFlashcardV2ScopeRemoval("primaryBlockID", blockIDs);
@@ -4795,7 +4849,7 @@ const confirmFlashcardV2ScopeRemoval = (field: "rootID" | "primaryBlockID", ids:
                     removable.map(item => [item.card.id, item.reviewState.stateRevisionID]))};
             confirmDialog({
                 title: lang.removeCard,
-                text: `<p>${escapeHtml(lang.selected)} ${removable.length}</p>` + (skipped ?
+                text: `<p>${flashcardRemovalText(removable.length)}</p>` + (skipped ?
                     `<p>${escapeHtml(lang.flashcardSessionSkipped)} ${skipped}</p><p>${escapeHtml(lang.flashcardConflictTip)}</p>` : ""),
                 confirmLabel: lang.removeCard,
                 isDelete: true,
@@ -5710,41 +5764,6 @@ const flashcardV2BlockText = (blockID: string, dom: string) => {
         template.content.firstElementChild.getAttribute("data-content") : "";
     const text = (formula || template.content.textContent)?.replace(/\s+/g, " ").trim();
     return text || blockID;
-};
-
-const prepareFlashcardV2InlineOcclusions = (blockIDs: string[], doms: Record<string, string>) => {
-    const blocks = [...new Set(blockIDs)].map((blockID) => {
-        const template = document.createElement("template");
-        template.innerHTML = doms[blockID] || "";
-        return {blockID, template, marks: [...template.content.querySelectorAll<HTMLElement>('span[data-type~="mark"]')]};
-    });
-    const resolved = resolveFlashcardV2InlineOcclusions(blocks.flatMap(({blockID, marks}) =>
-        marks.map((mark) => ({id: mark.dataset.occlusionId, blockID, label: mark.textContent || ""}))),
-    () => Lute.NewNodeID());
-    const continuations = new Set<string>();
-    let index = 0;
-    const sources = blocks.map(({blockID, template, marks}) => {
-        const changes = marks.flatMap((mark, position) => {
-            const id = resolved.ids[index++];
-            // 字色等格式会把连续高亮拆成多个节点。只关联直接相邻且都没有挖空 ID 的标记，保留各自的 ID 供单独分组。
-            const previous = marks[position - 1];
-            if (previous && mark.previousSibling === previous && !previous.dataset.occlusionId && !mark.dataset.occlusionId) {
-                continuations.add(id);
-            }
-            return mark.dataset.occlusionId === id ? [] : [{id, position}];
-        });
-        return {blockID, template, changes};
-    });
-    const pending = new Set(sources.flatMap(({changes}) => changes.map(({id}) => id)));
-    const updates = (selected: ReadonlySet<string>) => sources.flatMap(({blockID, template, changes}) => {
-        const included = changes.filter(({id}) => selected.has(id));
-        if (!included.length) { return []; }
-        const copy = template.content.cloneNode(true) as DocumentFragment;
-        const marks = copy.querySelectorAll<HTMLElement>('span[data-type~="mark"]');
-        included.forEach(({id, position}) => { marks[position].dataset.occlusionId = id; });
-        return [{id: blockID, data: copy.firstElementChild.outerHTML, dataType: "dom" as const}];
-    });
-    return {targets: resolved.targets, continuations, pending, updates};
 };
 
 const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
@@ -6970,7 +6989,7 @@ const openFlashcardV2AdvancedSourceEditor = (blockIDs: string[], edit?: IFlashca
             const openDialog = (doms: Record<string, string>, imageSource?: { assetID: string, blockID: string }) => {
                 const pluginTypes = listFlashcardV2PluginTypes().filter((item) => item.registration.create);
                 const preparedInline = prepareFlashcardV2InlineOcclusions(blockIDs,
-                    clozeDraft ? {...doms, [clozeDraft.blockID]: clozeDraft.dom} : doms);
+                    clozeDraft ? {...doms, [clozeDraft.blockID]: clozeDraft.dom} : doms, () => Lute.NewNodeID());
                 const initialOcclusionIDs = new Set([
                     ...(edit?.generationConfig.occlusions || []).map((occlusion) => occlusion.id),
                     ...(edit?.generationConfig.steps || []).flatMap((step) => step.occlusionIDs),
@@ -7184,6 +7203,7 @@ ${membershipCardIDs?.length ? `<div class="card__v2-advanced-section-action"><bu
         ${pluginTypes.map((item) => `<option value="${escapeAttr(item.sourceType)}">${escapeHtml(item.registration.displayName || item.registration.typeName)}</option>`).join("")}
     </select>
 </label>
+<div data-type="richCellWarning" class="b3-label__text ft__error fn__none">${window.siyuan.languages.flashcardRichCellUnsupported}</div>
 ${clozeEditorHTML}
 ${imageEditorHTML}
 ${choiceEditorHTML}
@@ -7237,6 +7257,10 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 dialog.element.querySelector('[data-type="sourceMembership"]')?.addEventListener("click",
                     () => openFlashcardV2Membership(membershipCardIDs, () => undefined));
                 const hasUnwrittenMarks = () => clozePending || clozeTargets.some(target => preparedInline.pending.has(target.id));
+                const usesInlineMarks = (mode: string) => usesInlineTargets &&
+                    (mode === "cloze" || mode === "orderedSingle" || mode === "orderedCards");
+                const hasRichCellMarks = (mode: string) => usesInlineMarks(mode) && clozeTargets.some(target => preparedInline.richCellIDs.has(target.id));
+                const richCellWarning = dialog.element.querySelector('[data-type="richCellWarning"]');
                 const hasValidClozeGroups = () => usesInlineTargets ?
                     clozeSelects.length > 0 && clozeSelects.every((select) => select.selectedOptions.length > 0) :
                     clozeSelects.some((select) => select.selectedOptions.length > 0);
@@ -7246,12 +7270,15 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     const orderedMode = modeElement.value === "orderedSingle" || modeElement.value === "orderedCards";
                     const imageMode = modeElement.value === "imageOcclusion";
                     const choiceMode = modeElement.value === "choiceSingle" || modeElement.value === "choiceMultiple";
-                    buttons[1].disabled = dialog.element.getAttribute("aria-busy") === "true" || (clozeMode || orderedMode) && clozeTargets.length === 0 ||
+                    const unsupported = hasRichCellMarks(modeElement.value);
+                    richCellWarning.classList.toggle("fn__none", !unsupported);
+                    buttons[1].disabled = dialog.element.getAttribute("aria-busy") === "true" || unsupported ||
+                        (clozeMode || orderedMode) && clozeTargets.length === 0 ||
                         clozeMode && !hasValidClozeGroups() ||
                         imageMode && !imageEditor?.hasShapes() ||
                         choiceMode && !choiceInputs.some((input) => input.checked);
                     const unavailable = modeElement.value.startsWith("plugin:") || choiceMode && dynamicChoice?.checked ||
-                        (clozeMode || orderedMode) && usesInlineTargets && hasUnwrittenMarks() ||
+                        usesInlineMarks(modeElement.value) && hasUnwrittenMarks() ||
                         imageMode && imageEditor?.getConfig().assetID !== persistedImageAsset;
                     previewButton.disabled = buttons[1].disabled || previewButton.dataset.busy === "true" || unavailable;
                     previewButton.title = unavailable ? window.siyuan.languages.flashcardDraftPreviewUnsupported : "";
@@ -7417,6 +7444,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 const submit = (preview = false) => {
                     const mode = modeElement.value;
                     if (!validateFlashcardV2Fields(dialog.element) ||
+                        hasRichCellMarks(mode) ||
                         mode === "cloze" && !hasValidClozeGroups() ||
                         mode === "imageOcclusion" && !imageEditor?.hasShapes()) {
                         return;
@@ -7441,8 +7469,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     })) : undefined;
                     if (preview && (mode.startsWith("plugin:") ||
                         (mode === "choiceSingle" || mode === "choiceMultiple") && dynamicChoice?.checked ||
-                        (mode === "cloze" || mode === "orderedSingle" || mode === "orderedCards") &&
-                        usesInlineTargets && hasUnwrittenMarks() ||
+                        usesInlineMarks(mode) && hasUnwrittenMarks() ||
                         mode === "imageOcclusion" && imageEditor.getConfig().assetID !== persistedImageAsset)) {
                         showMessage(window.siyuan.languages.flashcardDraftPreviewUnsupported);
                         return;
@@ -7466,8 +7493,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         blockIDs: mode === "imageOcclusion" ? [imageSource.blockID] : selectedIDs(),
                         contextBlockIDs: contextBlockIDs.length ? contextBlockIDs : undefined,
                         clozeGroups,
-                        inlineOcclusions: (mode === "cloze" || mode === "orderedSingle" ||
-                        mode === "orderedCards") && usesInlineTargets && clozeTargets.length > 0 ?
+                        inlineOcclusions: usesInlineMarks(mode) && clozeTargets.length > 0 ?
                             clozeTargets.map(({id, blockID, displayOrder}) => ({id, blockID, displayOrder})) :
                             undefined,
                         imageConfig: mode === "imageOcclusion" ? imageEditor.getConfig() : undefined,
@@ -7526,21 +7552,22 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     }
                     const operation = operationFor(payload);
                     void submitFlashcardV2Form(dialog.element, async () => {
-                        if (usesInlineTargets && (mode === "cloze" || mode === "orderedSingle" ||
-                            mode === "orderedCards") && hasUnwrittenMarks()) {
+                        if (usesInlineMarks(mode) && hasUnwrittenMarks()) {
                             const selected = new Set(clozeTargets.map(target => target.id));
-                            const updates = preparedInline.updates(selected);
-                            let updated: boolean;
+                            const changes = preparedInline.changesFor(selected);
+                            if (!changes) { return window.siyuan.languages.flashcardMarksChanged; }
                             if (clozePending) {
-                                updated = await clozeDraft.save(updates[0]?.data || clozeDraft.dom);
+                                const draft = changes.get(clozeDraft.blockID);
+                                if (changes.size !== (draft ? 1 : 0)) { return window.siyuan.languages.flashcardMarksChanged; }
+                                if (!await clozeDraft.save(draft?.after.outerHTML || clozeDraft.dom)) { return false; }
                             } else {
-                                updated = false;
-                                await fetchPost("/api/block/batchUpdateBlock", {blocks: updates}, () => {
-                                    updated = true;
-                                });
-                            }
-                            if (!updated) {
-                                return false;
+                                const current = await fetchSyncPost("/api/block/getBlockDOMs", {ids: [...changes.keys()]});
+                                if (current.code !== 0 || !current.data) { return false; }
+                                const blocks = flashcardV2MarkUpdates(changes, current.data);
+                                if (!blocks) { return window.siyuan.languages.flashcardMarksChanged; }
+                                if (blocks.length && (await fetchSyncPost("/api/block/batchUpdateBlock", {blocks})).code !== 0) {
+                                    return false;
+                                }
                             }
                             // 卡源保存重试不重复覆盖已经写入的标记。
                             clozePending = false;

@@ -2956,6 +2956,9 @@ func getAgentRequestErrorMessage(err error, _ []openai.ChatCompletionMessage) st
 			if len(runes) > 1000 {
 				message = string(runes[:1000]) + "..."
 			}
+			if apiErr.HTTPStatusCode >= http.StatusBadRequest {
+				return fmt.Sprintf("HTTP %d: %s", apiErr.HTTPStatusCode, message)
+			}
 			return kernelModel.Conf.Language(28) + ": " + message
 		}
 	}

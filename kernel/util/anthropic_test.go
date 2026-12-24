@@ -30,6 +30,35 @@ func writeAnthropicEvents(w http.ResponseWriter, events ...string) {
 	}
 }
 
+func TestAnthropicToolInputSchema(t *testing.T) {
+	for _, keyword := range []string{"oneOf", "anyOf", "allOf"} {
+		t.Run(keyword, func(t *testing.T) {
+			branches := []any{map[string]any{"required": []any{"name"}}}
+			properties := map[string]any{"item": map[string]any{"type": "object", keyword: branches}}
+			schema := map[string]any{
+				"type": "object", "properties": properties, "required": []any{"item"},
+				keyword: []any{map[string]any{"required": []any{"item"}}},
+			}
+			before, _ := json.Marshal(schema)
+			request := openai.ChatCompletionRequest{
+				Messages: []openai.ChatCompletionMessage{{Role: "user", Content: "hello"}},
+				Tools:    []openai.Tool{{Type: openai.ToolTypeFunction, Function: &openai.FunctionDefinition{Name: "test", Parameters: schema}}},
+			}
+			payload, err := buildAnthropicRequest(t.Context(), request)
+			if err != nil {
+				t.Fatal(err)
+			}
+			want := map[string]any{"type": "object", "properties": properties, "required": []any{"item"}}
+			if len(payload.Tools) != 1 || !reflect.DeepEqual(payload.Tools[0].InputSchema, want) {
+				t.Fatalf("unexpected Anthropic tools: %#v", payload.Tools)
+			}
+			if after, _ := json.Marshal(request.Tools[0].Function.Parameters); string(before) != string(after) {
+				t.Fatalf("shared tool schema changed: %s", after)
+			}
+		})
+	}
+}
+
 func TestAnthropicContextWindowTruncation(t *testing.T) {
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		var request anthropicRequest

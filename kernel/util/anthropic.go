@@ -216,7 +216,8 @@ func buildAnthropicRequest(ctx context.Context, request openai.ChatCompletionReq
 			return ret, errors.New("Anthropic Messages only supports function tools in this client")
 		}
 		ret.Tools = append(ret.Tools, anthropicTool{
-			Name: tool.Function.Name, Description: tool.Function.Description, InputSchema: tool.Function.Parameters,
+			Name: tool.Function.Name, Description: tool.Function.Description,
+			InputSchema: modelToolParameters(tool.Function.Parameters, "oneOf", "anyOf", "allOf"),
 		})
 	}
 	if request.ToolChoice != nil {

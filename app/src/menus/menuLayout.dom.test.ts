@@ -78,6 +78,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
         "util/pathName": {},
         "util/upDownHint": {},
         "dialog/message": {},
+        "dialog/confirmDialog": {},
         "util/hostCapabilities": {getHostCapabilities: () => ({localFileSystem: false})},
         "asset/pdf/internal_evt.js": {internalOpt: {}},
         "asset/pdf/pdf_viewer.js": {PagesCountLimit: {FORCE_SCROLL_MODE_PAGE: 10000}},
@@ -941,7 +942,27 @@ const browserCases = async (sources: Record<string, string>, css: string,
     const trigger = document.createElement("button");
     document.body.append(trigger);
     const deletedSessions: string[] = [];
+    Object.assign(window.siyuan.languages, themeLabels.find(item => item.language === "zh-CN").labels);
+    const checkBatchLayout = async (root: HTMLElement) => {
+        root.querySelector<HTMLButtonElement>('[data-type="multi"]').click();
+        await settle();
+        root.querySelector<HTMLInputElement>('[data-type="all"]').click();
+        const remove = root.querySelector<HTMLButtonElement>('[data-type="delete"]');
+        check.equal(remove.textContent, "删除（90）");
+        for (const mode of ["light", "dark"]) {
+            root.style.colorScheme = mode;
+            root.style.fontSize = mode === "light" ? "16px" : "22px";
+            root.style.width = "280px";
+            const list = root.querySelector<HTMLElement>(".b3-list");
+            const bounds = root.getBoundingClientRect();
+            const button = remove.getBoundingClientRect();
+            check.ok(button.bottom <= bounds.bottom && button.right <= bounds.right && button.width > 0);
+            check.ok(list.clientHeight > 0 && list.getBoundingClientRect().bottom <= button.top);
+            check.ok(list.scrollHeight > list.clientHeight, "Session results scroll independently of batch controls");
+        }
+    };
     const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {
+        isBusy: () => false,
         onRename: async () => {},
         onDelete: async (id: string) => { deletedSessions.push(id); },
     });
@@ -1007,6 +1028,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     pointer(sessionItems, .3);
     pointer(sessionItems, .7);
     check.notEqual(sessionItems.scrollTop, afterSubmenu, "The result list scrolls again when the action submenu closes");
+    await checkBatchLayout(sessionRoot);
     sessions.destroy();
     trigger.remove();
 
@@ -1116,7 +1138,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
 
     const mobileTrigger = document.createElement("button");
     document.body.append(mobileTrigger);
-    const mobileSessions = new AgentSessionPanel(mobileTrigger, document.body, () => "", () => "Untitled", {}, true);
+    const mobileSessions = new AgentSessionPanel(mobileTrigger, document.body, () => "", () => "Untitled", {isBusy: () => false}, true);
     await mobileSessions.render();
     const mobileSessionRoot = document.querySelector<HTMLElement>(".agent-session-popup--mobile");
     mobileSessionRoot.getAnimations().forEach(animation => animation.cancel());
@@ -1125,6 +1147,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     pointer(mobileSessionItems, .3);
     pointer(mobileSessionItems, .7);
     check.equal(mobileSessionItems.scrollTop, 0, "Mobile session lists preserve their touch interaction");
+    await checkBatchLayout(mobileSessionRoot);
     mobileSessions.destroy();
     mobileTrigger.remove();
     return "Menu layout cases passed";
@@ -1164,7 +1187,7 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
                 compilerOptions: {target: ScriptTarget.ES2021},
             }).outputText;
     }
-    const css = ["component/_menu.scss", "component/_list.scss", "component/_text-field.scss", "util/_function.scss",
+    const css = ["component/_button.scss", "component/_menu.scss", "component/_list.scss", "component/_text-field.scss", "util/_function.scss",
         "business/_av.scss", "business/_av-calendar.scss", "business/_ai_agent.scss", "pdf/_pdf.scss",
         "protyle/_mindmap-view.scss"].map(name =>
         compile(path.join(__dirname, "../assets/scss", name), {logger: Logger.silent}).css).join("\n");

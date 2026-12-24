@@ -12,7 +12,10 @@ import {useShell} from "../../../util/pathName";
 import {getHostCapabilities} from "../../../util/hostCapabilities";
 import {isInMobileApp, isPhablet} from "../../../protyle/util/compatibility";
 import {bindMenuMouseScroll} from "../../../menus/menuMouseScroll";
+import {confirmDialog} from "../../../dialog/confirmDialog";
 import {showMessage} from "../../../dialog/message";
+
+const PAGE_SIZE = 30;
 
 export class AgentSessionPanel {
     private popup: HTMLElement | null = null;
@@ -21,6 +24,9 @@ export class AgentSessionPanel {
     private total = 0;
     private page = 0;
     private isLoadingMore = false;
+    private multiSelect = false;
+    private selected = new Set<string>();
+    private listVersion = 0;
     private searchTimer: number | null = null;
     private searchKeyword = "";
     private removeCloseListeners: (() => void) | undefined;
@@ -33,6 +39,8 @@ export class AgentSessionPanel {
         private callbacks: {
             onSwitch: (id: string) => Promise<void>;
             onDelete: (id: string) => Promise<void>;
+            onDeleteMany: (ids: string[]) => Promise<void>;
+            isBusy: (id: string) => boolean;
             onRename: (id: string, title: string) => Promise<void>;
             getStatus?: (id: string) => AgentSessionRunStatus | undefined;
             getTitle?: (id: string) => string | undefined;
@@ -78,6 +86,10 @@ export class AgentSessionPanel {
             }
         });
         this.popup = null;
+        this.listVersion++;
+        this.isLoadingMore = false;
+        this.multiSelect = false;
+        this.selected.clear();
         this.searchKeyword = "";
         this.items = [];
         this.total = 0;
@@ -96,7 +108,7 @@ export class AgentSessionPanel {
         this.isRendering = true;
         this.close(true);
         try {
-            const result = await SessionStore.list({page: 1, pageSize: 30});
+            const result = await SessionStore.list({page: 1, pageSize: PAGE_SIZE});
             this.items = result.sessions;
             this.total = result.total;
             this.page = 1;
@@ -111,8 +123,13 @@ export class AgentSessionPanel {
             let html = this.mobile ? '<div class="toolbar toolbar--border">' +
                 '<svg class="toolbar__icon" data-type="back"><use xlink:href="#iconLeft"></use></svg>' +
                 '<span class="toolbar__text">' + L.manageSessions + "</span></div>" : "";
-            html += '<input spellcheck="false" class="b3-text-field agent-session-popup__search" placeholder="' + L.agentSessionSearch + '">';
-            html += '<div class="b3-list b3-list--background fn__flex-1"></div>';
+            html += '<div class="agent-session-popup__tools">' +
+                '<input spellcheck="false" class="b3-text-field fn__flex-1 agent-session-popup__search" placeholder="' + L.agentSessionSearch + '">' +
+                '<button class="b3-button b3-button--small b3-button--text" data-type="multi">' + L.multiSelect + "</button></div>" +
+                '<div class="b3-list b3-list--background fn__flex-1"></div>' +
+                '<div class="agent-session-popup__tools fn__none" data-type="batch">' +
+                '<label class="fn__flex-1"><input type="checkbox" data-type="all"> ' + L.selectAll + "</label>" +
+                '<button class="b3-button b3-button--small b3-button--remove" data-type="delete" disabled></button></div>';
 
             this.popup.innerHTML = html;
 
@@ -124,6 +141,36 @@ export class AgentSessionPanel {
             this.renderItems(itemsContainer, result.sessions, false);
             const searchInput = this.popup.querySelector(".agent-session-popup__search") as HTMLInputElement;
             this.popup.querySelector('[data-type="back"]')?.addEventListener("click", () => this.close());
+            const multi = this.popup.querySelector<HTMLButtonElement>('[data-type="multi"]');
+            multi.addEventListener("click", () => {
+                this.multiSelect = !this.multiSelect;
+                multi.textContent = this.multiSelect ? L.cancel : L.multiSelect;
+                this.popup.querySelector('[data-type="batch"]').classList.toggle("fn__none", !this.multiSelect);
+                this.filter(searchInput.value, itemsContainer, 0);
+            });
+            this.popup.querySelector('[data-type="all"]').addEventListener("change", (event) => {
+                if ((event.target as HTMLInputElement).checked) {
+                    this.items.filter(item => !item.pinnedAt && !this.isBusy(item)).forEach(item => this.selected.add(item.id));
+                } else {
+                    this.selected.clear();
+                }
+                this.updateSelection();
+            });
+            this.popup.querySelector('[data-type="delete"]').addEventListener("click", () => {
+                const ids = Array.from(this.selected);
+                const popup = this.popup;
+                confirmDialog({
+                    title: L.delete,
+                    isDelete: true,
+                    text: L.agentSessionDeleteConfirm.replace("${count}", String(ids.length)),
+                    confirm: async () => {
+                        await this.callbacks.onDeleteMany(ids);
+                        if (popup === this.popup) {
+                            await this.refresh();
+                        }
+                    },
+                });
+            });
             searchInput.addEventListener("input", (event: InputEvent) => {
                 event.stopPropagation();
                 if (event.isComposing) {
@@ -145,7 +192,7 @@ export class AgentSessionPanel {
                 if (this.isLoadingMore) {
                     return;
                 }
-                if (this.items.length >= this.total) {
+                if (this.page * PAGE_SIZE >= this.total) {
                     return;
                 }
                 if (itemsContainer.scrollHeight - itemsContainer.scrollTop - itemsContainer.clientHeight <= 30) {
@@ -201,7 +248,10 @@ export class AgentSessionPanel {
                 window.addEventListener("resize", onResize);
                 viewport?.addEventListener("resize", onResize);
             }
-            const closeOut = () => {
+            const closeOut = (event: MouseEvent) => {
+                if (this.multiSelect && (event.target as Element).closest(".b3-dialog")) {
+                    return;
+                }
                 this.close();
             };
             const closeTimer = setTimeout(() => {
@@ -235,7 +285,7 @@ export class AgentSessionPanel {
             const L = window.siyuan.languages;
             for (let i = 0; i < listItems.length; i++) {
                 const s = listItems[i];
-                const isActive = s.id === currentId;
+                const isActive = !this.multiSelect && s.id === currentId;
                 const status = this.callbacks.getStatus?.(s.id) || (s.agentRunning ? "running" : undefined);
                 const statusLabel = status === "running" ? (L.agentThinking || "Thinking") :
                     (L.agentNotifyDone || "Agent response completed");
@@ -244,10 +294,12 @@ export class AgentSessionPanel {
                 const title = this.callbacks.getTitle?.(s.id) || s.title || defaultTitle;
                 html += '<div class="b3-list-item' + (this.mobile ? "" : " b3-list-item--hide-action") +
                     (isActive ? " b3-list-item--focus" : "") + '" data-id="' + s.id + '">' +
+                    (this.multiSelect ? '<input type="checkbox" aria-label="' + escapeHtmlTextAndAttr(title) + '"' +
+                        (this.isBusy(s) ? " disabled" : "") + ">" : "") +
                     statusHTML +
                     (s.pinnedAt ? '<svg class="b3-list-item__graphic ariaLabel" aria-label="' + escapeHtml(L.pinDoc) + '"><use xlink:href="#iconPin"></use></svg>' : "") +
                     '<span class="b3-list-item__text ariaLabel" data-position="parentW" aria-label="' + escapeHtmlTextAndAttr(title) + '">' + escapeHtmlTextAndAttr(title) + "</span>" +
-                    '<span class="b3-list-item__action b3-tooltips b3-tooltips__nw" data-id="' + s.id + '" aria-label="' + window.siyuan.languages.rename + '"><svg><use xlink:href="#iconEdit"></use></svg></span>' +
+                    (this.multiSelect ? "" : '<span class="b3-list-item__action b3-tooltips b3-tooltips__nw" data-id="' + s.id + '" aria-label="' + window.siyuan.languages.rename + '"><svg><use xlink:href="#iconEdit"></use></svg></span>' +
                     '<span class="b3-list-item__action b3-tooltips b3-tooltips__nw agent-session-more" data-id="' + s.id + '" aria-label="' + (L.more || "More") + '">' +
                         '<svg><use xlink:href="#iconMore"></use></svg>' +
                         '<div class="b3-menu__submenu">' +
@@ -258,7 +310,7 @@ export class AgentSessionPanel {
                             '<button class="b3-menu__item b3-menu__item--warning" data-action="delete"><svg class="b3-menu__icon"><use xlink:href="#iconTrashcan"></use></svg><span class="b3-menu__label">' + escapeHtml(L.delete) + "</span></button>" +
                             "</div>" +
                         "</div>" +
-                    "</span>" +
+                    "</span>") +
                     "</div>";
             }
         }
@@ -271,7 +323,11 @@ export class AgentSessionPanel {
             container.firstElementChild.classList.add("b3-list-item--focus");
         }
         this.bindEvents(container);
-        this.highlightCurrent();
+        if (this.multiSelect) {
+            this.updateSelection();
+        } else {
+            this.highlightCurrent();
+        }
     }
 
     private bindEvents(container: HTMLElement) {
@@ -316,6 +372,18 @@ export class AgentSessionPanel {
             const item = hasClosestByClassName(target, "b3-list-item");
             if (item) {
                 const id = (item as HTMLElement).getAttribute("data-id") || "";
+                if (this.multiSelect) {
+                    const checkbox = item.querySelector("input");
+                    if (checkbox && !checkbox.disabled) {
+                        if (this.selected.has(id)) {
+                            this.selected.delete(id);
+                        } else {
+                            this.selected.add(id);
+                        }
+                        this.updateSelection();
+                    }
+                    return;
+                }
                 if (id && id !== this.getCurrentSessionId()) {
                     this.close();
                     this.callbacks.onSwitch(id);
@@ -328,33 +396,66 @@ export class AgentSessionPanel {
         if (this.isLoadingMore) {
             return;
         }
+        if (this.multiSelect) {
+            const start = this.page * PAGE_SIZE;
+            this.page++;
+            this.renderItems(container, this.items.slice(start, start + PAGE_SIZE), true);
+            return;
+        }
+        const version = this.listVersion;
         this.isLoadingMore = true;
         try {
-            const result = await SessionStore.list({page: this.page + 1, pageSize: 30, keyword: this.searchKeyword});
+            const result = await SessionStore.list({page: this.page + 1, pageSize: PAGE_SIZE, keyword: this.searchKeyword});
+            if (version !== this.listVersion) {
+                return;
+            }
             this.page = result.page;
             this.items = this.items.concat(result.sessions);
             this.total = result.total;
             this.renderItems(container, result.sessions, true);
         } finally {
-            this.isLoadingMore = false;
+            if (version === this.listVersion) {
+                this.isLoadingMore = false;
+            }
         }
     }
 
-    private filter(keyword: string, container: HTMLElement) {
+    private isBusy(item: SessionIndexItem) {
+        return item.agentRunning || this.callbacks.isBusy(item.id);
+    }
+
+    private updateSelection() {
+        const all = this.popup.querySelector<HTMLInputElement>('[data-type="all"]');
+        const eligible = this.items.filter(item => !item.pinnedAt && !this.isBusy(item));
+        all.disabled = !eligible.length;
+        all.checked = eligible.length > 0 && eligible.every(item => this.selected.has(item.id));
+        all.indeterminate = !all.checked && eligible.some(item => this.selected.has(item.id));
+        this.popup.querySelectorAll<HTMLInputElement>(".b3-list-item input").forEach(input => {
+            input.checked = this.selected.has(input.parentElement.dataset.id);
+        });
+        const remove = this.popup.querySelector<HTMLButtonElement>('[data-type="delete"]');
+        remove.disabled = !this.selected.size;
+        remove.textContent = window.siyuan.languages.agentSessionDelete.replace("${count}", String(this.selected.size));
+    }
+
+    private filter(keyword: string, container: HTMLElement, delay = 300) {
         this.searchKeyword = keyword.trim();
+        this.listVersion++;
+        this.items = [];
+        this.page = 0;
+        this.total = 0;
+        this.selected.clear();
+        container.replaceChildren();
+        if (this.multiSelect) {
+            this.updateSelection();
+        }
         if (this.searchTimer !== null) {
             clearTimeout(this.searchTimer);
         }
-        this.searchTimer = window.setTimeout(async () => {
-            const result = await SessionStore.list({page: 1, pageSize: 30, keyword: this.searchKeyword});
-            this.items = result.sessions;
-            this.total = result.total;
-            this.page = 1;
+        this.searchTimer = window.setTimeout(() => {
             this.searchTimer = null;
-            this.renderItems(container, result.sessions, false);
-            container.scrollTop = 0;
-            this.highlightCurrent();
-        }, 300);
+            void this.refresh();
+        }, delay);
     }
 
     private startRename(id: string, rowEl: HTMLElement) {
@@ -417,11 +518,20 @@ export class AgentSessionPanel {
         if (!itemsContainer) {
             return;
         }
-        const result = await SessionStore.list({page: 1, pageSize: 30, keyword: this.searchKeyword});
+        const version = ++this.listVersion;
+        this.isLoadingMore = false;
+        // 多选时一次读取全部匹配的索引，按页渲染，滚动和刷新不会自动选中新会话。
+        const result = await SessionStore.list({page: 1, pageSize: this.multiSelect ? 0x7fffffff : PAGE_SIZE, keyword: this.searchKeyword});
+        if (version !== this.listVersion) {
+            return;
+        }
         this.items = result.sessions;
         this.total = result.total;
-        this.page = 1;
-        this.renderItems(itemsContainer, result.sessions, false);
+        this.page = this.multiSelect ? Math.max(1, this.page) : 1;
+        if (this.multiSelect) {
+            this.selected = new Set(this.items.filter(item => this.selected.has(item.id) && !this.isBusy(item)).map(item => item.id));
+        }
+        this.renderItems(itemsContainer, this.items.slice(0, this.page * PAGE_SIZE), false);
     }
 
     private showMoreMenu(anchor: HTMLElement, id: string) {

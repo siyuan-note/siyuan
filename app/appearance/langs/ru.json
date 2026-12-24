@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Удалить (${count})",
+	"agentSessionDeleteConfirm": "Удалить выбранные сессии (${count}) без возможности восстановления? Уже выполненные агентом действия не будут отменены.",
+	"agentSessionDeleteResult": "Удалено: ${deleted} · Занято: ${busy} · Ошибок: ${failed}",
 	"flashcardSelectedDecks": "Выбрано колод: ${x}",
 	"flashcardDeckAction": "Действие",
 	"flashcardAddToDecks": "Добавить в колоды",

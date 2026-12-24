@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Elimina (${count})",
+	"agentSessionDeleteConfirm": "Eliminare definitivamente le sessioni selezionate (${count})? Le azioni già eseguite dall’agente non verranno annullate.",
+	"agentSessionDeleteResult": "Eliminate: ${deleted} · In uso: ${busy} · Non riuscite: ${failed}",
 	"flashcardSelectedDecks": "Mazzi selezionati: ${x}",
 	"flashcardDeckAction": "Azione",
 	"flashcardAddToDecks": "Aggiungi ai mazzi",

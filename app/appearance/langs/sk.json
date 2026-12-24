@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Odstrániť (${count})",
+	"agentSessionDeleteConfirm": "Natrvalo odstrániť vybrané relácie (${count})? Akcie, ktoré už agent vykonal, sa nevrátia späť.",
+	"agentSessionDeleteResult": "Odstránené: ${deleted} · Zaneprázdnené: ${busy} · Neúspešné: ${failed}",
 	"flashcardSelectedDecks": "Počet vybraných balíčkov: ${x}",
 	"flashcardDeckAction": "Akcia",
 	"flashcardAddToDecks": "Pridať do balíčkov",

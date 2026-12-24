@@ -361,6 +361,43 @@
 			]
 		},
 		{
+			"ID": "20261224120924-863napw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261224120924-863napw",
+				"updated": "20261224120924"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "セッション管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複数選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、削除するセッションにチェックを入れます。タイトルで検索してから "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "すべて選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、まだ表示されていない検索結果も対象になります。実行中のセッションは選択できません。ピン留めしたセッションは個別に選択してください。削除を確定する前に件数を確認してください。セッションを削除しても、エージェントが実行した操作は元に戻りません。"
+				}
+			]
+		},
+		{
 			"ID": "20261128151227-luurwbk",
 			"Type": "NodeHeading",
 			"Properties": {

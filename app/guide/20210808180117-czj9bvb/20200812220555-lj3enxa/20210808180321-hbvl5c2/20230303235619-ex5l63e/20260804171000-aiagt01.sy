@@ -365,6 +365,47 @@
 			]
 		},
 		{
+			"ID": "20261224120924-70gpigq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261224120924-70gpigq",
+				"updated": "20261224120924"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理会话"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中点击 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多选"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，勾选要删除的会话。按标题搜索后，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "全选"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会选中所有匹配的会话，包括尚未显示的结果。运行中的会话不能选择，置顶会话需单独勾选。确认删除前请核对数量，删除会话不会撤销智能体已执行的操作。"
+				}
+			]
+		},
+		{
 			"ID": "20261128151227-wpgn11j",
 			"Type": "NodeHeading",
 			"Properties": {

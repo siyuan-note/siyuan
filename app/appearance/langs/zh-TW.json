@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "刪除（${count}）",
+	"agentSessionDeleteConfirm": "確定永久刪除選取的 ${count} 個會話嗎？刪除會話不會復原智能體已執行的操作。",
+	"agentSessionDeleteResult": "已刪除 ${deleted} 個會話，略過 ${busy} 個忙碌的會話，${failed} 個刪除失敗",
 	"flashcardSelectedDecks": "已選 ${x} 個卡包",
 	"flashcardDeckAction": "操作",
 	"flashcardAddToDecks": "加入卡包",

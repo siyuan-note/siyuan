@@ -365,6 +365,47 @@
 			]
 		},
 		{
+			"ID": "20261224120924-lc74kvb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261224120924-lc74kvb",
+				"updated": "20261224120924"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В окне "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Управление сессиями"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Множественный выбор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и отметьте сеансы для удаления. После поиска по заголовку команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Выбрать все"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " охватывает и те результаты, которые ещё не отображаются. Активные сеансы выбрать нельзя. Закреплённые сеансы отметьте отдельно. Перед подтверждением проверьте количество сеансов. Их удаление не отменяет действий агента."
+				}
+			]
+		},
+		{
 			"ID": "20261128151227-xu1nimx",
 			"Type": "NodeHeading",
 			"Properties": {

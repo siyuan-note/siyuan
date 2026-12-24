@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Ta bort (${count})",
+	"agentSessionDeleteConfirm": "Ta bort de markerade sessionerna (${count}) permanent? Åtgärder som agenten redan har utfört ångras inte.",
+	"agentSessionDeleteResult": "Borttagna: ${deleted} · Upptagna: ${busy} · Misslyckade: ${failed}",
 	"flashcardSelectedDecks": "Valda kortlekar: ${x}",
 	"flashcardDeckAction": "Åtgärd",
 	"flashcardAddToDecks": "Lägg till i kortlekar",

@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Verwijderen (${count})",
+	"agentSessionDeleteConfirm": "Geselecteerde sessies (${count}) definitief verwijderen? Eerdere acties van de agent worden niet ongedaan gemaakt.",
+	"agentSessionDeleteResult": "Verwijderd: ${deleted} · Bezig: ${busy} · Mislukt: ${failed}",
 	"flashcardSelectedDecks": "Geselecteerde kaartensets: ${x}",
 	"flashcardDeckAction": "Actie",
 	"flashcardAddToDecks": "Aan kaartensets toevoegen",

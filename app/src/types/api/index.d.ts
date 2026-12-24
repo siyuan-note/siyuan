@@ -200,6 +200,10 @@ export type AIReference = { "id": string; "messageID"?: string; "title": string;
 
 export type AIReferenceInput = { "id"?: string | null; "messageID"?: string | null; "title"?: string | null; };
 
+export type AIRemoveSessionsData = { "deleted": Array<string>; "failed": Array<string>; "running": Array<string>; };
+
+export type AIRemoveSessionsRequestInput = { "ids": Array<string>; };
+
 export type AIRerankTestData = { "matched": boolean; "msg"?: string; };
 
 export type AISSEAgentError = { "message": string; "snapshotFailed"?: boolean; };
@@ -3691,6 +3695,19 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
         additionalErrorStatuses: [409,500];
+    };
+    /**
+     * Delete the specified agent session directories without undoing tool actions. Requires a nonempty list of distinct,
+     * valid session IDs. Explicit IDs include pinned sessions. Already absent sessions count as deleted.
+     * Returns deleted, running (skipped) and failed IDs in request order. Partial success does not roll back deletions.
+     * The single-session removeSession endpoint retains its existing behavior.
+     */
+    "/api/ai/agent/removeSessions": {
+        request: AIRemoveSessionsRequestInput;
+        response: { "code": 0; "data": AIRemoveSessionsData; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };
+        body: "structJSON";
+        /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
+        authorization?: readonly ["authenticated","admin","writable"];
     };
     "/api/ai/agent/removeSkill": {
         request: AISkillNameRequestInput;

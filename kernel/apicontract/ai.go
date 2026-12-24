@@ -56,6 +56,16 @@ type AISessionIDRequest struct {
 	ID string `json:"id" api:"optional,nullable"`
 }
 
+type AIRemoveSessionsRequest struct {
+	IDs []string `json:"ids" api:"nonnullable"`
+}
+
+type AIRemoveSessionsData struct {
+	Deleted []string `json:"deleted" api:"nonnullable"`
+	Running []string `json:"running" api:"nonnullable"`
+	Failed  []string `json:"failed" api:"nonnullable"`
+}
+
 type AISessionPinnedRequest struct {
 	ID     string `json:"id"`
 	Pinned bool   `json:"pinned"`

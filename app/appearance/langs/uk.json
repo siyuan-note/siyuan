@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Видалити (${count})",
+	"agentSessionDeleteConfirm": "Назавжди видалити вибрані сесії (${count})? Уже виконані агентом дії не буде скасовано.",
+	"agentSessionDeleteResult": "Видалено: ${deleted} · Зайнято: ${busy} · Помилок: ${failed}",
 	"flashcardSelectedDecks": "Вибрано колод: ${x}",
 	"flashcardDeckAction": "Дія",
 	"flashcardAddToDecks": "Додати до колод",

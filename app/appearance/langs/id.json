@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Hapus (${count})",
+	"agentSessionDeleteConfirm": "Hapus sesi yang dipilih (${count}) secara permanen? Tindakan yang telah dilakukan agen tidak akan dibatalkan.",
+	"agentSessionDeleteResult": "Dihapus: ${deleted} · Sibuk: ${busy} · Gagal: ${failed}",
 	"flashcardSelectedDecks": "Dek yang dipilih: ${x}",
 	"flashcardDeckAction": "Tindakan",
 	"flashcardAddToDecks": "Tambahkan ke dek",

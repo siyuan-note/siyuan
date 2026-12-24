@@ -23,12 +23,18 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
     const modelWrites: {scene: string; model: string}[] = [];
     let nextSession = 0;
     const account = {session: "alice:1", defaultModel: ""};
+    const messages: string[] = [];
+    const store = {
+        load, setPermission, init: async (): Promise<SessionIndexItem[]> => [],
+        newSessionId: () => `new-${++nextSession}`,
+        list: async () => ({sessions: [] as {id: string}[]}),
+        removeMany: async (ids: string[]) => ({deleted: ids, running: [] as string[], failed: [] as string[]}),
+    };
     runInNewContext(compiled, {
         exports,
         DOMException,
         require: () => ({AgentRunController, Constants, AGENT_USER_STOP: "agent-user-stop", Model: class {},
-            SessionStore: {load, setPermission, init: async (): Promise<SessionIndexItem[]> => [],
-                newSessionId: () => `new-${++nextSession}`},
+            SessionStore: store, showMessage: (message: string) => messages.push(message),
             setStorageVal: (key: string, value: unknown) => writes.push({key, value}), SessionRevisionConflict,
             getBuiltinAISession: () => account.session,
             getBuiltinAIDefault: () => account.defaultModel,
@@ -42,7 +48,7 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
             getAgentDefaultModelID: () => "model",
             clearAgentInteractionNotifications: () => {}}),
         window: {
-            siyuan: {languages: {}, storage, config: {ai: {}}},
+            siyuan: {languages: {agentSessionDeleteResult: "${deleted}/${busy}/${failed}"}, storage, config: {ai: {}}},
             setTimeout: (callback: () => void) => { queueMicrotask(callback); return 1; },
             clearTimeout: (): void => undefined,
         },
@@ -54,6 +60,9 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
     const attributes = new Set<string>();
     Object.assign(chat, {
         sessionId: "second",
+        sessionViewChange: Promise.resolve(),
+        notificationDrafts: new Map(),
+        sessionErrors: new Map(),
         sessionRuns: new AgentSessionRuns(),
         queuedMessages: new AgentMessageQueue(),
         notifiedSessions: new Set(),
@@ -95,7 +104,7 @@ const createChat = (load: (id: string) => Promise<AgentSession>, storage: Record
         "clearThinking", "observeStickTarget", "flushThinkingStep"]) {
         chat[method] = (): void => undefined;
     }
-    return {chat, account, attributes, storage, writes, modelWrites};
+    return {chat, account, attributes, storage, writes, modelWrites, store, messages};
 };
 
 test("navigation can leave a conflicted session while other save failures still block it", async () => {
@@ -288,6 +297,55 @@ test("notification navigation preserves rich drafts and unfinished user-message 
     assert.equal(chat.pendingEditDraft.data, edit);
     await chat.performSwitchSession("second");
     assert.equal(data.text, "Second draft");
+});
+
+test("batch deletion keeps busy and failed drafts and leaves the current queue running", async () => {
+    const {chat, store, messages} = createChat(async () => null);
+    chat.queuedMessages.add("second", {id: "pending"});
+    for (const id of ["first", "second", "failed", "remote"]) {
+        chat.notificationDrafts.set(id, {});
+    }
+    store.removeMany = async ids => {
+        assert.deepEqual(Array.from(ids), ["first", "failed", "remote"]);
+        return {deleted: ["first"], running: ["remote"], failed: ["failed"]};
+    };
+    await chat.deleteSessions(["first", "second", "failed", "remote"]);
+    assert.equal(chat.sessionId, "second");
+    assert.equal(chat.queuedMessages.isPaused("second"), false);
+    assert.deepEqual(Array.from(chat.notificationDrafts.keys()), ["second", "failed", "remote"]);
+    assert.deepEqual(messages, ["1/2/1"]);
+});
+
+test("a successful batch resets the deleted view once before switching to a survivor", async () => {
+    for (const survivor of ["third", ""]) {
+        const {chat, store} = createChat(async () => null);
+        chat.isStreaming = false;
+        chat.entries = [{id: "old"}];
+        chat.showWelcome = () => {};
+        store.list = async () => ({sessions: survivor ? [{id: survivor}] : []});
+        chat.performSwitchSession = async (id: string) => {
+            assert.equal(chat.entries.length, 0);
+            assert.equal(chat.sessionId, "new-1");
+            chat.sessionId = id;
+        };
+        await chat.deleteSessions(["second", "first"]);
+        assert.equal(chat.sessionId, survivor || "new-1");
+        assert.equal(chat.entries.length, 0);
+    }
+});
+
+test("a remote batch refreshes once and resets only a deleted current view", () => {
+    const {chat} = createChat(async () => null);
+    chat.isStreaming = false;
+    let refreshes = 0;
+    let resets = 0;
+    chat.sessionPanel = {refresh: () => { refreshes++; }};
+    chat.handleCurrentSessionDeleted = () => { resets++; };
+    chat.onWsMessage({cmd: "agentSessionChanged", data: {action: "delete", sessionIDs: ["first"]}});
+    assert.equal(resets, 0);
+    chat.onWsMessage({cmd: "agentSessionChanged", data: {action: "delete", sessionIDs: ["second", "third"]}});
+    assert.equal(resets, 1);
+    assert.equal(refreshes, 2);
 });
 
 test("session pin notifications refresh the list without disturbing conversations or drafts", () => {

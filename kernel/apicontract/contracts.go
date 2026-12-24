@@ -1993,6 +1993,13 @@ var AIAgentTitle = define[AITitleRequest, string]("agentChatTitle", "/api/ai/age
 // Missing pinnedAt in older sessions means unpinned. Pinning survives index reconstruction.
 var AIListSessions = define[AISessionsRequest, AISessionList]("lsSessions", "/api/ai/agent/lsSessions", AuthenticatedAccess|AdminAccess, StructJSONBody, ResponseOptions{}, "POST")
 var AIRemoveSession = define[AISessionIDRequest, Null]("removeSession", "/api/ai/agent/removeSession", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{AdditionalErrorStatuses: []int{409, 500}}, "POST")
+
+// Delete the specified agent session directories without undoing tool actions. Requires a nonempty list of distinct,
+// valid session IDs. Explicit IDs include pinned sessions. Already absent sessions count as deleted.
+// Returns deleted, running (skipped) and failed IDs in request order. Partial success does not roll back deletions.
+// The single-session removeSession endpoint retains its existing behavior.
+var AIRemoveSessions = define[AIRemoveSessionsRequest, AIRemoveSessionsData]("removeSessions", "/api/ai/agent/removeSessions", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
+
 var AIListSkills = define[EmptyRequest, []AISkillInfo]("lsSkills", "/api/ai/agent/lsSkills", AuthenticatedAccess|AdminAccess, NoBody, ResponseOptions{}, "POST")
 
 // AIListBuiltinSkills 独立于斜杠菜单的普通技能发现，只返回只读元数据，包括已禁用条目。

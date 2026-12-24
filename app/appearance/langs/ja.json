@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "削除（${count}）",
+	"agentSessionDeleteConfirm": "選択した ${count} 件のセッションを完全に削除しますか？エージェントが実行した操作は元に戻りません。",
+	"agentSessionDeleteResult": "削除済み ${deleted} 件、処理中のためスキップ ${busy} 件、削除失敗 ${failed} 件",
 	"flashcardSelectedDecks": "選択中のデッキ：${x}",
 	"flashcardDeckAction": "操作",
 	"flashcardAddToDecks": "デッキに追加",

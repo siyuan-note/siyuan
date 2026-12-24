@@ -681,6 +681,8 @@ export class AgentChat extends Model {
             {
                 onSwitch: (id) => this.switchSession(id),
                 onDelete: (id) => this.deleteSession(id),
+                onDeleteMany: (ids) => this.deleteSessions(ids),
+                isBusy: (id) => this.isSessionBusy(id),
                 onRename: async (id, title) => {
                     const sessionRunning = !!this.sessionRuns.get(id);
                     if (id === this.sessionId) {
@@ -2005,14 +2007,21 @@ export class AgentChat extends Model {
         if (!data || data.cmd !== "agentSessionChanged") {
             return;
         }
-        const payload = data.data as { sessionID: string; action: string } | undefined;
+        const payload = data.data as { sessionID?: string; sessionIDs?: string[]; action: string } | undefined;
         if (!payload) {
             return;
         }
         // 所有变更都刷新会话列表（标题/时间/增删）。
         this.sessionPanel?.refresh();
-        // 只处理当前会话；其他会话的变化仅体现在列表刷新里。
-        if (payload.sessionID !== this.sessionId) {
+        // 批量删除也清理后台会话的本地状态，只有当前会话被删除才重置视图。
+        if (payload.action === "delete" && payload.sessionIDs) {
+            for (const id of payload.sessionIDs) {
+                this.clearDeletedSession(id);
+            }
+            if (!payload.sessionIDs.includes(this.sessionId)) {
+                return;
+            }
+        } else if (payload.sessionID !== this.sessionId) {
             return;
         }
         if (payload.action === "permission") {
@@ -2330,7 +2339,6 @@ export class AgentChat extends Model {
     private enqueueSessionViewChange(task: () => Promise<void>): Promise<void> {
         const change = this.sessionViewChange.then(async () => {
             this.sessionViewChanging = true;
-            this.queuedMessages.pause(this.sessionId);
             try {
                 await task();
             } finally {
@@ -2349,6 +2357,7 @@ export class AgentChat extends Model {
     }
 
     private async performSwitchSession(id: string) {
+        this.queuedMessages.pause(this.sessionId);
         if (id === this.sessionId) {
             return;
         }
@@ -2823,6 +2832,7 @@ export class AgentChat extends Model {
     }
 
     private async performCreateSession() {
+        this.queuedMessages.pause(this.sessionId);
         this.saveNotificationDraft();
         this.destroyEditingComposer();
         this.pendingEditDraft = null;
@@ -2907,16 +2917,44 @@ export class AgentChat extends Model {
         this.scrollToBottom(true);
     }
 
+    private isSessionBusy(id: string) {
+        return !!this.sessionRuns.get(id) || id === this.startingSessionID ||
+            (id === this.sessionId && (this.isStreaming || !!this.currentTurnID || this.pendingRecoverySessionIDs.has(id)));
+    }
+
+    private async deleteSessions(ids: string[]) {
+        await this.enqueueSessionViewChange(async () => {
+            const ready = ids.filter(id => !this.isSessionBusy(id));
+            const result = ready.length ? await SessionStore.removeMany(ready) : {deleted: [], running: [], failed: []};
+            for (const id of result.deleted) {
+                this.clearDeletedSession(id);
+            }
+            if (result.deleted.includes(this.sessionId)) {
+                // 先清空已删除的会话，避免切换时将旧记录写回磁盘。
+                this.mirrorLocked = false;
+                this.handleCurrentSessionDeleted();
+                this.composer?.clearHistory();
+                this.composer?.clear();
+                const next = (await SessionStore.list({pageSize: 1})).sessions[0];
+                if (next) {
+                    await this.performSwitchSession(next.id);
+                }
+            }
+            if (result.deleted.length !== ids.length) {
+                showMessage(window.siyuan.languages.agentSessionDeleteResult
+                    .replace("${deleted}", String(result.deleted.length))
+                    .replace("${busy}", String(ids.length - ready.length + result.running.length))
+                    .replace("${failed}", String(result.failed.length)));
+            }
+        });
+    }
+
     private async deleteSession(id: string) {
-        if (this.sessionRuns.get(id) || (id === this.sessionId && (this.isStreaming || !!this.currentTurnID ||
-            this.pendingRecoverySessionIDs.has(id)))) {
+        if (this.isSessionBusy(id)) {
             const L = window.siyuan.languages;
             showMessage(L.agentChatBusy || "This session is busy in another instance", 3000);
             return;
         }
-        this.scrollBottomBySession.delete(id);
-        this.notificationDrafts.delete(id);
-        this.queuedMessages.clear(id);
         const wasCurrent = id === this.sessionId;
         if (wasCurrent) {
             const result = await SessionStore.list({page: 1, pageSize: 2});
@@ -2933,6 +2971,15 @@ export class AgentChat extends Model {
         } else {
             await SessionStore.remove(id);
         }
+        this.clearDeletedSession(id);
+    }
+
+    private clearDeletedSession(id: string) {
+        this.scrollBottomBySession.delete(id);
+        this.notificationDrafts.delete(id);
+        this.queuedMessages.clear(id);
+        this.sessionRuns.markRead(id);
+        this.notifiedSessions.delete(id);
         this.pendingRecoverySessionIDs.delete(id);
         this.sessionErrors.delete(id);
         this.editorInsertions?.delete(id);

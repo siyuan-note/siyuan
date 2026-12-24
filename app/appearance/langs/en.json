@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Delete (${count})",
+	"agentSessionDeleteConfirm": "Permanently delete the selected sessions (${count})? This will not undo actions the agent has already performed.",
+	"agentSessionDeleteResult": "Deleted: ${deleted} · Busy: ${busy} · Failed: ${failed}",
 	"flashcardSelectedDecks": "Decks · ${x} selected",
 	"flashcardDeckAction": "Action",
 	"flashcardAddToDecks": "Add to decks",

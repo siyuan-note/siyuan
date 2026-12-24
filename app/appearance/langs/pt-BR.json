@@ -1,4 +1,7 @@
 {
+	"agentSessionDelete": "Excluir (${count})",
+	"agentSessionDeleteConfirm": "Excluir permanentemente as sessões selecionadas (${count})? As ações já realizadas pelo agente não serão desfeitas.",
+	"agentSessionDeleteResult": "Excluídas: ${deleted} · Em uso: ${busy} · Falhas: ${failed}",
 	"flashcardSelectedDecks": "Baralhos selecionados: ${x}",
 	"flashcardDeckAction": "Ação",
 	"flashcardAddToDecks": "Adicionar aos baralhos",

@@ -422,8 +422,8 @@ github.com/shurcooL/gofontwoff v0.0.0-20181114050219-180f79e6909d/go.mod h1:05Ut
 github.com/simplereach/timeutils v1.2.0/go.mod h1:VVbQDfN/FHRZa1LSqcwo4kNZ62OOyqLLGQKYB3pB0Q8=
 github.com/siyuan-note/dataparser v0.0.0-20260115084335-b57cb8bc7c17 h1:cZbH1QcW/LWYtaKBv2i0O96qVm6HXKeEE3Z74VYdUHM=
 github.com/siyuan-note/dataparser v0.0.0-20260115084335-b57cb8bc7c17/go.mod h1:zE2SJ4t+2lFAeLgmhi27YtfzdyOWh3l9DXXUr9m/xU0=
-github.com/siyuan-note/dejavu v0.0.0-20261222175410-24c0d1110ed3 h1:3TN1wzwOHfwYWcQhFDYRNnZ6MQbmep4Jta6AXlBZpFE=
-github.com/siyuan-note/dejavu v0.0.0-20261222175410-24c0d1110ed3/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
+github.com/siyuan-note/dejavu v0.0.0-20261224151901-566df2c3d40f h1:gsIN+ZiYjghmGoeC8V/JM7cq4YwpqedAl/zOk9anLko=
+github.com/siyuan-note/dejavu v0.0.0-20261224151901-566df2c3d40f/go.mod h1:X4hr2xlslr1Lro+y929eg5yWMpfuijZk4GZDsAl/CAc=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044 h1:b1/Q4DSREDvGh1/NbzR9873EKrjakdoUtsNlghWxUOI=
 github.com/siyuan-note/encryption v0.0.0-20260715062728-9cb8e9548044/go.mod h1:t6jXpJdrXzRsdQF+XGaw35f16JVZcDyIkk5/6//ywnY=
 github.com/siyuan-note/eventbus v0.0.0-20260530125927-d77c74260dce h1:356bfC3pucxXuYpZIwaQ3viVCbq5RbRuvBhb4xtoBR0=

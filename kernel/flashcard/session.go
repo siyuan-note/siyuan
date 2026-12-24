@@ -250,7 +250,7 @@ func (store *Store) StartStudySession(ctx context.Context, request StudyQueueReq
 	var eligibleBeforeDailyLimit []CardSearchResult
 	if mode == "normal" {
 		eligibleBeforeDailyLimit = results
-		results, err = store.projection.limitStudyQueueByPreset(ctx, results, request.ReviewDayStart, request.ReviewDayEnd)
+		results, err = store.projection.limitStudyQueueByPreset(ctx, results, request.ReviewDayStart, request.ReviewDayEnd, reviewLimit)
 		if err != nil {
 			return StudyQueueResult{}, err
 		}

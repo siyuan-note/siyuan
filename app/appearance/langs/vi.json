@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Giới hạn ôn tập hằng ngày",
+	"flashcardIncludeNewInReviewLimit": "Tính thẻ mới vào giới hạn ôn tập hằng ngày",
+	"flashcardIncludeNewInReviewLimitTip": "Khi bật các thẻ đến hạn ôn tập được ưu tiên. Hạn mức còn lại dành cho thẻ mới",
 	"flashcardRichCellUnsupported": "Không thể tạo chỗ trống từ phần tô sáng trong ô văn bản có định dạng. Hãy chọn khối khác",
 	"flashcardMarksChanged": "Nội dung đã thay đổi. Hãy mở lại trình chỉnh sửa thẻ ghi nhớ",
 	"agentSessionDeleteConfirm": "Xóa vĩnh viễn các phiên đã chọn (${count})? Các hành động mà tác nhân đã thực hiện sẽ không bị hoàn tác.",

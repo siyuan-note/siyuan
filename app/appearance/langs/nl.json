@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Daglimiet voor herhalingen",
+	"flashcardIncludeNewInReviewLimit": "Nieuwe kaarten meetellen voor de daglimiet voor herhalingen",
+	"flashcardIncludeNewInReviewLimitTip": "Bij inschakeling krijgen kaarten die aan herhaling toe zijn voorrang. Nieuwe kaarten gebruiken de resterende ruimte",
 	"flashcardRichCellUnsupported": "Markeringen in cellen met opgemaakte tekst kunnen niet als invulvelden worden gebruikt. Selecteer andere blokken",
 	"flashcardMarksChanged": "De inhoud is gewijzigd. Open de kaarteditor opnieuw",
 	"agentSessionDeleteConfirm": "Geselecteerde sessies (${count}) definitief verwijderen? Eerdere acties van de agent worden niet ongedaan gemaakt.",

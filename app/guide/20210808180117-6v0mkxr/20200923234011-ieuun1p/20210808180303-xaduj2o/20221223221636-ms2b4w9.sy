@@ -1660,7 +1660,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to adjust target retention, daily limits and advanced FSRS settings. Decks using the same preset share a daily allowance. A daily limit of 0 allocates no cards of that type today. Deck limits apply to one session. The default session limits apply when you start outside a deck or create a deck. You can edit the built-in default preset. New presets inherit its values, and restoring the default weights takes effect when you save."
+					"Data": " to adjust target retention, daily limits and advanced FSRS settings. Decks using the same preset share a daily allowance. A daily limit of 0 allocates no cards of that type today. Deck limits apply to one session. The default session limits apply when you start outside a deck or create a deck. You can edit the built-in default preset. New presets count new cards and reviews separately by default. To prioritize due cards, count new cards toward the daily review limit. For example, if 30 reviews fill part of a daily limit of 40, you can study up to 10 new cards. The daily new card limit still applies. Older clients count the two limits separately. Save to apply the restored default weights."
 				}
 			]
 		},

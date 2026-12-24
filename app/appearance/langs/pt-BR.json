@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Limite diário de revisões",
+	"flashcardIncludeNewInReviewLimit": "Incluir novos cartões no limite diário de revisões",
+	"flashcardIncludeNewInReviewLimitTip": "Quando ativado os cartões com revisão pendente têm prioridade. Os novos cartões usam a cota restante",
 	"flashcardRichCellUnsupported": "Os destaques em células com texto formatado não podem ser usados para criar lacunas. Selecione outros blocos",
 	"flashcardMarksChanged": "O conteúdo mudou. Reabra o editor de cartões",
 	"agentSessionDeleteConfirm": "Excluir permanentemente as sessões selecionadas (${count})? As ações já realizadas pelo agente não serão desfeitas.",

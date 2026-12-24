@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "일일 복습 한도",
+	"flashcardIncludeNewInReviewLimit": "새 카드를 일일 복습 한도에 포함",
+	"flashcardIncludeNewInReviewLimitTip": "활성화하면 복습할 카드를 먼저 배정하고 남은 한도 내에서 새 카드를 배정합니다",
 	"flashcardRichCellUnsupported": "서식 있는 텍스트 셀의 강조 표시는 빈칸으로 만들 수 없습니다. 다른 블록을 선택하세요",
 	"flashcardMarksChanged": "내용이 변경되었습니다. 플래시카드 편집기를 다시 여세요",
 	"agentSessionDeleteConfirm": "선택한 세션 ${count}개를 영구 삭제할까요? 에이전트가 이미 수행한 작업은 취소되지 않습니다.",

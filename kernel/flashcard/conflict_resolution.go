@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"reflect"
 	"slices"
 	"sort"
 	"strings"
@@ -154,6 +155,13 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 		return EntityRevision{}, err
 	}
 	changes := []Change{{Kind: RecordEntityRevision, Revision: &merge}}
+	if merge.EntityType == EntitySchedulerPreset && !merge.Deleted {
+		enabled, readErr := store.projection.includeNewInReviewLimit(ctx, selected)
+		if readErr != nil {
+			return EntityRevision{}, readErr
+		}
+		changes = append(changes, presetLimitChange(merge.RevisionID, merge.EntityID, merge.UpdatedAt, enabled))
+	}
 	if err = store.projection.ValidateBusinessChanges(ctx, changes); err != nil {
 		return EntityRevision{}, err
 	}
@@ -186,7 +194,7 @@ func (projection *Projection) unchangedSourceRefRevision(ctx context.Context, se
 
 func (store *Store) conflictResolutionFromBatch(ctx context.Context, batch OperationBatch,
 	request ConflictResolutionRequest) (EntityRevision, error) {
-	if len(batch.Changes) != 1 || batch.Changes[0].Kind != RecordEntityRevision ||
+	if len(batch.Changes) == 0 || len(batch.Changes) > 2 || batch.Changes[0].Kind != RecordEntityRevision ||
 		batch.Changes[0].Revision == nil {
 		return EntityRevision{}, ErrOperationConflict
 	}
@@ -213,6 +221,13 @@ func (store *Store) conflictResolutionFromBatch(ctx context.Context, batch Opera
 	expectedPayload, err := conflictResolutionPayload(request.OperationID, selectedRevision)
 	if err != nil || !bytes.Equal(expectedPayload, revision.Payload) {
 		return EntityRevision{}, ErrOperationConflict
+	}
+	if len(batch.Changes) == 2 {
+		enabled, readErr := store.projection.includeNewInReviewLimit(ctx, selectedRevision)
+		if readErr != nil || revision.EntityType != EntitySchedulerPreset ||
+			!reflect.DeepEqual(batch.Changes[1], presetLimitChange(revision.RevisionID, revision.EntityID, revision.UpdatedAt, enabled)) {
+			return EntityRevision{}, ErrOperationConflict
+		}
 	}
 	return revision, nil
 }

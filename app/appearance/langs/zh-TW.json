@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "每日複習上限",
+	"flashcardIncludeNewInReviewLimit": "新卡占用每日複習額度",
+	"flashcardIncludeNewInReviewLimitTip": "啟用後優先為到期舊卡分配複習額度，新卡使用剩餘額度",
 	"flashcardRichCellUnsupported": "富文字儲存格中的醒目提示暫不支援挖空，請選擇其他區塊",
 	"flashcardMarksChanged": "內文已變更，請重新開啟閃卡編輯器",
 	"agentSessionDeleteConfirm": "確定永久刪除選取的 ${count} 個會話嗎？刪除會話不會復原智能體已執行的操作。",

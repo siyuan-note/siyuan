@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "الحد اليومي للمراجعة",
+	"flashcardIncludeNewInReviewLimit": "احتساب البطاقات الجديدة ضمن الحد اليومي للمراجعة",
+	"flashcardIncludeNewInReviewLimitTip": "عند التفعيل تُعطى الأولوية للبطاقات المستحقة للمراجعة وتُخصّص الحصة المتبقية للبطاقات الجديدة",
 	"flashcardRichCellUnsupported": "لا يمكن إخفاء النص المميز داخل خلايا النص المنسق. حدد كتلاً أخرى",
 	"flashcardMarksChanged": "تغيّر المحتوى. أعد فتح محرر البطاقات",
 	"agentSessionDeleteConfirm": "هل تريد حذف الجلسات المحددة (${count}) نهائيًا؟ لن يؤدي ذلك إلى التراجع عن الإجراءات التي نفذها الوكيل.",

@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Denný limit opakovaní",
+	"flashcardIncludeNewInReviewLimit": "Započítať nové kartičky do denného limitu opakovaní",
+	"flashcardIncludeNewInReviewLimitTip": "Po zapnutí majú prednosť kartičky na opakovanie. Zvyšok limitu sa použije na nové kartičky",
 	"flashcardRichCellUnsupported": "Zo zvýraznení v bunkách s formátovaným textom nemožno vytvárať medzery na dopĺňanie. Vyberte iné bloky",
 	"flashcardMarksChanged": "Obsah sa zmenil. Znova otvorte editor kartičiek",
 	"agentSessionDeleteConfirm": "Natrvalo odstrániť vybrané relácie (${count})? Akcie, ktoré už agent vykonal, sa nevrátia späť.",

@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Daily review limit",
+	"flashcardIncludeNewInReviewLimit": "Count new cards toward the daily review limit",
+	"flashcardIncludeNewInReviewLimitTip": "When enabled due cards take priority and new cards use the remaining allowance",
 	"flashcardRichCellUnsupported": "Highlights in rich text cells cannot be used for cloze deletions. Select other blocks",
 	"flashcardMarksChanged": "The content has changed. Reopen the flashcard editor",
 	"agentSessionDeleteConfirm": "Permanently delete the selected sessions (${count})? This will not undo actions the agent has already performed.",

@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Tägliches Wiederholungslimit",
+	"flashcardIncludeNewInReviewLimit": "Neue Karten auf das tägliche Wiederholungslimit anrechnen",
+	"flashcardIncludeNewInReviewLimitTip": "Bei Aktivierung haben fällige Karten Vorrang. Neue Karten nutzen das verbleibende Kontingent",
 	"flashcardRichCellUnsupported": "Markierungen in Rich-Text-Zellen können nicht als Lücken verwendet werden. Wähle andere Blöcke aus",
 	"flashcardMarksChanged": "Der Inhalt hat sich geändert. Öffne den Karteikarteneditor erneut",
 	"agentSessionDeleteConfirm": "Ausgewählte Sitzungen (${count}) endgültig löschen? Bereits ausgeführte Aktionen des Agenten werden dadurch nicht rückgängig gemacht.",

@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Limite giornaliero di ripassi",
+	"flashcardIncludeNewInReviewLimit": "Includi le nuove carte nel limite giornaliero di ripassi",
+	"flashcardIncludeNewInReviewLimitTip": "Se attivato viene data priorità alle carte da ripassare. Le nuove carte usano la quota rimanente",
 	"flashcardRichCellUnsupported": "Il testo evidenziato nelle celle con testo formattato non può essere usato per creare lacune. Seleziona altri blocchi",
 	"flashcardMarksChanged": "Il contenuto è cambiato. Riapri l’editor delle schede",
 	"agentSessionDeleteConfirm": "Eliminare definitivamente le sessioni selezionate (${count})? Le azioni già eseguite dall’agente non verranno annullate.",

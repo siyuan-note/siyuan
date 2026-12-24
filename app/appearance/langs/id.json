@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Batas ulasan harian",
+	"flashcardIncludeNewInReviewLimit": "Hitung kartu baru dalam batas ulasan harian",
+	"flashcardIncludeNewInReviewLimitTip": "Jika diaktifkan kartu yang jatuh tempo diutamakan. Sisa kuota digunakan untuk kartu baru",
 	"flashcardRichCellUnsupported": "Sorotan di sel teks berformat tidak dapat digunakan untuk isian rumpang. Pilih blok lain",
 	"flashcardMarksChanged": "Konten telah berubah. Buka kembali editor kartu belajar",
 	"agentSessionDeleteConfirm": "Hapus sesi yang dipilih (${count}) secara permanen? Tindakan yang telah dilakukan agen tidak akan dibatalkan.",

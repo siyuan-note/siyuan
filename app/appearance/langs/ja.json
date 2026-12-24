@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "1日の復習上限",
+	"flashcardIncludeNewInReviewLimit": "新規カードを1日の復習上限に含める",
+	"flashcardIncludeNewInReviewLimitTip": "有効にすると復習期限を迎えたカードを優先し、残りの枠を新規カードに割り当てます",
 	"flashcardRichCellUnsupported": "リッチテキストのセル内のハイライトは穴埋めに使用できません。他のブロックを選択してください",
 	"flashcardMarksChanged": "内容が変更されました。フラッシュカードの編集画面を開き直してください",
 	"agentSessionDeleteConfirm": "選択した ${count} 件のセッションを完全に削除しますか？エージェントが実行した操作は元に戻りません。",

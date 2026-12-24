@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "每日复习上限",
+	"flashcardIncludeNewInReviewLimit": "新卡占用每日复习额度",
+	"flashcardIncludeNewInReviewLimitTip": "启用后优先为到期旧卡分配复习额度，新卡使用剩余额度",
 	"flashcardRichCellUnsupported": "富文本单元格中的高亮暂不支持挖空，请选择其他块",
 	"flashcardMarksChanged": "正文已变化，请重新打开闪卡编辑器",
 	"agentSessionDeleteConfirm": "确定永久删除选中的 ${count} 个会话吗？删除会话不会撤销智能体已执行的操作。",

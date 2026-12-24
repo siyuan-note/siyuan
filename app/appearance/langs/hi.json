@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "दैनिक पुनरावृत्ति सीमा",
+	"flashcardIncludeNewInReviewLimit": "नए कार्ड दैनिक पुनरावृत्ति सीमा में गिनें",
+	"flashcardIncludeNewInReviewLimitTip": "सक्षम होने पर पुनरावृत्ति के लिए नियत कार्ड को प्राथमिकता मिलती है और शेष कोटा नए कार्ड को मिलता है",
 	"flashcardRichCellUnsupported": "रिच टेक्स्ट सेल में हाइलाइट किए गए पाठ से रिक्त स्थान नहीं बनाए जा सकते। दूसरे ब्लॉक चुनें",
 	"flashcardMarksChanged": "सामग्री बदल गई है। फ़्लैशकार्ड संपादक फिर से खोलें",
 	"agentSessionDeleteConfirm": "चुने गए सत्रों (${count}) को हमेशा के लिए हटाएँ? एजेंट की पहले से की गई कार्रवाइयाँ पूर्ववत नहीं होंगी।",

@@ -197,6 +197,7 @@ interface IFlashcardPreset {
     weights: number[];
     newLimit: number;
     reviewLimit: number;
+    includeNewInReviewLimit?: boolean;
     buryNewSiblings: boolean;
     buryReviewSiblings: boolean;
     leechThreshold: number;
@@ -261,6 +262,7 @@ const isFlashcardPreset = (value: unknown): value is IFlashcardPreset => isFlash
     value.schedulerVersion === "go-fsrs-v3.3.1-fsrs6" &&
     [value.requestRetention, value.maximumInterval, value.newLimit, value.reviewLimit, value.leechThreshold]
         .every((item) => typeof item === "number") &&
+    (value.includeNewInReviewLimit === undefined || typeof value.includeNewInReviewLimit === "boolean") &&
     [value.buryNewSiblings, value.buryReviewSiblings].every((item) => typeof item === "boolean") &&
     Array.isArray(value.weights) && value.weights.every((item) => typeof item === "number") &&
     ["tag", "suspend", "tagAndSuspend"].includes(String(value.leechAction));
@@ -991,7 +993,7 @@ const renderFlashcardV2Preset = (revision: IFlashcardEntityRevision<IFlashcardPr
 <div class="card__v2-preset-content"><div>${escapeHtml(revision.payload.name)}${isDefault ? ` <span class="b3-list-item__meta">${escapeHtml(window.siyuan.languages.default)}</span>` : ""}</div>
 <dl class="card__v2-preset-summary">
 <div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyNewLimit)}</dt><dd>${revision.payload.newLimit}</dd></div>
-<div><dt>${escapeHtml(window.siyuan.languages.flashcardDailyReviewLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
+<div><dt>${escapeHtml(revision.payload.includeNewInReviewLimit ? window.siyuan.languages.flashcardDailyTotalLimit : window.siyuan.languages.flashcardDailyReviewLimit)}</dt><dd>${revision.payload.reviewLimit}</dd></div>
 <div><dt>${escapeHtml(window.siyuan.languages.flashcardTargetRetention)}</dt><dd>${retention}</dd></div>
 </dl></div>
 <span data-type="copy" class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.copy}"><svg><use xlink:href="#iconCopy"></use></svg></span>
@@ -1023,8 +1025,9 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
         content: `<div class="b3-dialog__content card__v2-form">
 <label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.name}</div><input data-type="name" required class="b3-text-field fn__block" value="${escapeAttr(current?.name || "")}"></label>
 <label class="b3-label"><div class="b3-label__text">${lang.flashcardTargetRetention}</div><input data-type="retention" class="b3-text-field fn__block" required type="number" min="0.01" max="0.99" step="0.01" value="${revision ? retention : Math.min(0.99, Math.max(0.01, Math.round(retention * 100) / 100))}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamRequestRetentionTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? 20}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
-<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? 200}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDailyNewLimit}</div><input data-type="newLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.newLimit ?? 20}"></label>
+<label class="b3-label"><div data-type="reviewLimitLabel" class="b3-label__text">${current?.includeNewInReviewLimit ? lang.flashcardDailyTotalLimit : lang.flashcardDailyReviewLimit}</div><input data-type="reviewLimit" class="b3-text-field fn__block" required type="number" min="0" step="1" value="${current?.reviewLimit ?? 200}"><div class="b3-label__text ft__on-surface">${lang.flashcardDailyLimitTip}</div></label>
+<label class="b3-label"><div class="fn__flex"><input data-type="includeNewInReviewLimit" class="b3-switch fn__flex-center" type="checkbox"${current?.includeNewInReviewLimit ? " checked" : ""}><span class="fn__space"></span>${lang.flashcardIncludeNewInReviewLimit}</div><div class="b3-label__text ft__on-surface">${lang.flashcardIncludeNewInReviewLimitTip}</div></label>
 <details class="card__v2-details card__v2-disclosure"><summary>${flashcardV2DisclosureIcon}<span>${lang.configGroupAdvanced}</span></summary><div class="card__v2-form-section">
 <div class="card__v2-form-section">
 <label class="b3-label"><div class="b3-label__text">${lang.flashcardPresetMaximumInterval}</div><input data-type="maximumInterval" class="b3-text-field fn__block" required type="number" min="1" max="36500" step="1" value="${revision ? interval : Math.min(36500, interval)}"><div class="b3-label__text ft__on-surface">${lang.flashcardFSRSParamMaximumIntervalTip}</div></label>
@@ -1048,6 +1051,11 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
     const entityID = revision?.entityID || genUUID();
     const operationFor = createFlashcardV2Operation();
     const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
+    const includeNew = dialog.element.querySelector<HTMLInputElement>('[data-type="includeNewInReviewLimit"]');
+    includeNew.addEventListener("change", () => {
+        dialog.element.querySelector('[data-type="reviewLimitLabel"]').textContent =
+            includeNew.checked ? lang.flashcardDailyTotalLimit : lang.flashcardDailyReviewLimit;
+    });
     const leechAction = dialog.element.querySelector('[data-type="leechAction"]') as HTMLSelectElement;
     leechAction.value = current?.leechAction || "tag";
     const weightsField = dialog.element.querySelector<HTMLTextAreaElement>('[data-type="weights"]');
@@ -1085,6 +1093,7 @@ const openFlashcardV2PresetEditor = (revision: IFlashcardEntityRevision<IFlashca
             weights,
             newLimit,
             reviewLimit,
+            includeNewInReviewLimit: includeNew.checked !== Boolean(revision?.payload.includeNewInReviewLimit) ? includeNew.checked : undefined,
             buryNewSiblings: (dialog.element.querySelector('[data-type="buryNew"]') as HTMLInputElement).checked,
             buryReviewSiblings: (dialog.element.querySelector('[data-type="buryReview"]') as HTMLInputElement).checked,
             leechThreshold,
@@ -1156,6 +1165,7 @@ export const openFlashcardV2Presets = (source?: HTMLElement) => {
                     }, defaultPresetWeights, {
                         ...(revisions.find((entry) => entry.entityID === defaultPresetID) || revisions[0])?.payload,
                         name: "",
+                        includeNewInReviewLimit: false,
                         buryNewSiblings: false,
                         buryReviewSiblings: false,
                     });

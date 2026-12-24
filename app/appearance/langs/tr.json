@@ -1,4 +1,7 @@
 {
+	"flashcardDailyTotalLimit": "Günlük tekrar sınırı",
+	"flashcardIncludeNewInReviewLimit": "Yeni kartları günlük tekrar sınırına dahil et",
+	"flashcardIncludeNewInReviewLimitTip": "Etkinleştirildiğinde tekrar zamanı gelen kartlara öncelik verilir. Kalan kota yeni kartlar için kullanılır",
 	"flashcardRichCellUnsupported": "Zengin metin hücrelerindeki vurgular boşluk doldurma için kullanılamaz. Başka bloklar seçin",
 	"flashcardMarksChanged": "İçerik değişti. Bilgi kartı düzenleyicisini yeniden açın",
 	"agentSessionDeleteConfirm": "Seçilen oturumlar (${count}) kalıcı olarak silinsin mi? Aracının daha önce gerçekleştirdiği işlemler geri alınmaz.",

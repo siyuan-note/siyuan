@@ -10,7 +10,7 @@ minimumReleaseAgeExclude:
   - dmg-builder@26.15.6
   - electron-builder-squirrel-windows@26.15.6
   - electron-builder@26.15.6
-  - vditor@4.0.2-alpha.16
+  - vditor@4.0.2-alpha.17
   - '@typescript/typescript-aix-ppc64@7.1.2'
   - '@typescript/typescript-android-arm64@7.1.2'
   - '@typescript/typescript-darwin-arm64@7.1.2'

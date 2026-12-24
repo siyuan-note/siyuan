@@ -4408,6 +4408,7 @@
 		"504": "No se encontró el índice de la última instantánea sincronizada ni en el espacio de trabajo ni en la carpeta de sincronización",
 		"505": "El ID de archivo recibido de la carpeta de sincronización no coincide con la instantánea",
 		"506": "Parte del contenido leído de la carpeta de sincronización no superó la verificación",
-		"507": "La misma entrada del historial apunta a versiones distintas del archivo en el espacio de trabajo y en la carpeta de sincronización"
+		"507": "La misma entrada del historial apunta a versiones distintas del archivo en el espacio de trabajo y en la carpeta de sincronización",
+		"508": "El documento ha cambiado. Vuelve a optimizar la tipografía"
 	}
 }

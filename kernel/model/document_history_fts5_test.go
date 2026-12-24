@@ -8,6 +8,7 @@ package model
 
 import (
 	"bytes"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -304,6 +305,34 @@ func requireDocumentHistoryCleared(t *testing.T, changed, unrelated string) {
 	}
 	if canUndo, canRedo, _ := GlobalUndoLog.State(unrelated); !canUndo || !canRedo {
 		t.Fatal("unrelated document lost history")
+	}
+}
+
+func TestAutoSpacePreservesConcurrentEdit(t *testing.T) {
+	fixture := setupStructureTransactionTest(t)
+	setupFoldTransactionDatabase(t, fixture)
+	latest, err := LoadTreeByBlockID(fixture.sourceID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	tree, original, err := filesys.LoadTreeSnapshot(latest.Box, latest.Path, util.NewLute())
+	if err != nil {
+		t.Fatal(err)
+	}
+	latest.Root.FirstChild.AppendChild(&ast.Node{Type: ast.NodeText, Tokens: []byte("新输入SiYuan")})
+	if _, err = filesys.WriteTree(latest); err != nil {
+		t.Fatal(err)
+	}
+	seedDocumentHistory(t, latest.ID)
+	if err = formatDocumentSnapshot(tree, original); !errors.Is(err, util.ErrFileChanged) {
+		t.Fatalf("expected an edit conflict, got %v", err)
+	}
+	saved, err := filesys.LoadTree(latest.Box, latest.Path, util.NewLute())
+	if err != nil || !strings.Contains(saved.Root.FirstChild.Text(), "新输入SiYuan") {
+		t.Fatalf("concurrent input lost: %v", err)
+	}
+	if undo, redo, _ := GlobalUndoLog.State(latest.ID); !undo || !redo {
+		t.Fatal("conflict cleared document history")
 	}
 }
 

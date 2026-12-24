@@ -4408,6 +4408,7 @@
 		"504": "De index van de laatst gesynchroniseerde momentopname is niet gevonden in de werkruimte of de synchronisatiemap",
 		"505": "De bestands-ID uit de synchronisatiemap komt niet overeen met de momentopname",
 		"506": "Een deel van de bestandsinhoud uit de synchronisatiemap heeft de controle niet doorstaan",
-		"507": "Dezelfde vermelding in de geschiedenis verwijst in de werkruimte en de synchronisatiemap naar verschillende bestandsversies"
+		"507": "Dezelfde vermelding in de geschiedenis verwijst in de werkruimte en de synchronisatiemap naar verschillende bestandsversies",
+		"508": "Het document is gewijzigd. Probeer de typografie opnieuw te optimaliseren"
 	}
 }

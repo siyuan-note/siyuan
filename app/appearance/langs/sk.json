@@ -4408,6 +4408,7 @@
 		"504": "Index poslednej synchronizovanej snímky sa nenašiel v pracovnom priestore ani v priečinku synchronizácie",
 		"505": "Identifikátor súboru z priečinka synchronizácie nezodpovedá snímke",
 		"506": "Časť obsahu súborov načítaných z priečinka synchronizácie neprešla overením",
-		"507": "Rovnaká položka histórie odkazuje v pracovnom priestore a v priečinku synchronizácie na rôzne verzie súboru"
+		"507": "Rovnaká položka histórie odkazuje v pracovnom priestore a v priečinku synchronizácie na rôzne verzie súboru",
+		"508": "Dokument sa zmenil. Skúste znova optimalizovať typografiu"
 	}
 }

@@ -4408,6 +4408,7 @@
 		"504": "Indexet för den senast synkroniserade ögonblicksbilden hittades varken i arbetsytan eller i synkroniseringsmappen",
 		"505": "Fil-ID:t som togs emot från synkroniseringsmappen matchar inte ögonblicksbilden",
 		"506": "Visst filinnehåll som lästes från synkroniseringsmappen klarade inte verifieringen",
-		"507": "Samma historikpost pekar på olika filversioner i arbetsytan och i synkroniseringsmappen"
+		"507": "Samma historikpost pekar på olika filversioner i arbetsytan och i synkroniseringsmappen",
+		"508": "Dokumentet har ändrats. Försök optimera typografin igen"
 	}
 }

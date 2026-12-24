@@ -4408,6 +4408,7 @@
 		"504": "Indeks snapshot yang terakhir disinkronkan tidak ditemukan di ruang kerja maupun di folder sinkronisasi",
 		"505": "ID berkas dari folder sinkronisasi tidak sesuai dengan snapshot",
 		"506": "Sebagian isi berkas yang dibaca dari folder sinkronisasi gagal diverifikasi",
-		"507": "Entri riwayat yang sama merujuk ke versi berkas yang berbeda di ruang kerja dan di folder sinkronisasi"
+		"507": "Entri riwayat yang sama merujuk ke versi berkas yang berbeda di ruang kerja dan di folder sinkronisasi",
+		"508": "Dokumen telah berubah. Coba optimalkan tipografi lagi"
 	}
 }

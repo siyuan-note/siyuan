@@ -4408,6 +4408,7 @@
 		"504": "Indeksu ostatniej zsynchronizowanej migawki nie znaleziono ani w obszarze roboczym, ani w folderze synchronizacji",
 		"505": "Identyfikator pliku z folderu synchronizacji nie pasuje do migawki",
 		"506": "Weryfikacja części zawartości plików odczytanych z folderu synchronizacji nie powiodła się",
-		"507": "Ten sam wpis historii wskazuje różne wersje pliku w obszarze roboczym i w folderze synchronizacji"
+		"507": "Ten sam wpis historii wskazuje różne wersje pliku w obszarze roboczym i w folderze synchronizacji",
+		"508": "Dokument został zmieniony. Spróbuj ponownie zoptymalizować typografię"
 	}
 }

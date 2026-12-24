@@ -4408,6 +4408,7 @@
 		"504": "The index for the last synced snapshot was not found in the workspace or the sync folder",
 		"505": "The file ID received from the sync folder does not match the snapshot",
 		"506": "Some file content read from the sync folder failed verification",
-		"507": "The same history entry refers to different file versions in the workspace and the sync folder"
+		"507": "The same history entry refers to different file versions in the workspace and the sync folder",
+		"508": "The document has changed. Try optimizing typography again"
 	}
 }

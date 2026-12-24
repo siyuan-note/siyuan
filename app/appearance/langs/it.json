@@ -4408,6 +4408,7 @@
 		"504": "L’indice dell’ultima istantanea sincronizzata non è stato trovato né nell’area di lavoro né nella cartella di sincronizzazione",
 		"505": "L’ID del file ricevuto dalla cartella di sincronizzazione non corrisponde all’istantanea",
 		"506": "Parte del contenuto letto dalla cartella di sincronizzazione non ha superato la verifica",
-		"507": "La stessa voce della cronologia indica versioni diverse del file nell’area di lavoro e nella cartella di sincronizzazione"
+		"507": "La stessa voce della cronologia indica versioni diverse del file nell’area di lavoro e nella cartella di sincronizzazione",
+		"508": "Il documento è stato modificato. Riprova a ottimizzare la tipografia"
 	}
 }

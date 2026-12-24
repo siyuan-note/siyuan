@@ -4408,6 +4408,7 @@
 		"504": "Indeks poslednjeg sinhronizovanog snimka nije pronađen ni u radnom prostoru ni u fascikli za sinhronizaciju",
 		"505": "Identifikator datoteke iz fascikle za sinhronizaciju ne odgovara snimku",
 		"506": "Deo sadržaja datoteka pročitanih iz fascikle za sinhronizaciju nije prošao proveru",
-		"507": "Isti zapis istorije upućuje na različite verzije datoteke u radnom prostoru i u fascikli za sinhronizaciju"
+		"507": "Isti zapis istorije upućuje na različite verzije datoteke u radnom prostoru i u fascikli za sinhronizaciju",
+		"508": "Dokument je izmenjen. Pokušajte ponovo da optimizujete tipografiju"
 	}
 }

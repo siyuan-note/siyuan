@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "타이포그래피 최적화 중...",
 	"flashcardDailyTotalLimit": "일일 복습 한도",
 	"flashcardIncludeNewInReviewLimit": "새 카드를 일일 복습 한도에 포함",
 	"flashcardIncludeNewInReviewLimitTip": "활성화하면 복습할 카드를 먼저 배정하고 남은 한도 내에서 새 카드를 배정합니다",

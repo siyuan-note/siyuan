@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "正在优化排版...",
 	"flashcardDailyTotalLimit": "每日复习上限",
 	"flashcardIncludeNewInReviewLimit": "新卡占用每日复习额度",
 	"flashcardIncludeNewInReviewLimitTip": "启用后优先为到期旧卡分配复习额度，新卡使用剩余额度",

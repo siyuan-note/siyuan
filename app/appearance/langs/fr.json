@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "Optimisation de la typographie...",
 	"flashcardDailyTotalLimit": "Limite quotidienne de révisions",
 	"flashcardIncludeNewInReviewLimit": "Inclure les nouvelles cartes dans la limite quotidienne de révisions",
 	"flashcardIncludeNewInReviewLimitTip": "Si cette option est activée les cartes à réviser sont prioritaires. Les nouvelles cartes utilisent le quota restant",

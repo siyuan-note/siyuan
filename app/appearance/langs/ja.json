@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "タイポグラフィを最適化しています...",
 	"flashcardDailyTotalLimit": "1日の復習上限",
 	"flashcardIncludeNewInReviewLimit": "新規カードを1日の復習上限に含める",
 	"flashcardIncludeNewInReviewLimitTip": "有効にすると復習期限を迎えたカードを優先し、残りの枠を新規カードに割り当てます",

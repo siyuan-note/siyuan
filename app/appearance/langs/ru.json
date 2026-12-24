@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "Оптимизация типографики...",
 	"flashcardDailyTotalLimit": "Дневной лимит повторений",
 	"flashcardIncludeNewInReviewLimit": "Учитывать новые карточки в дневном лимите повторений",
 	"flashcardIncludeNewInReviewLimitTip": "При включении приоритет получают карточки, которые пора повторить. Оставшийся лимит отводится новым карточкам",

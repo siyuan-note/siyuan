@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "Optimizando la tipografía...",
 	"flashcardDailyTotalLimit": "Límite diario de repasos",
 	"flashcardIncludeNewInReviewLimit": "Incluir las tarjetas nuevas en el límite diario de repasos",
 	"flashcardIncludeNewInReviewLimitTip": "Al activar esta opción se da prioridad a los repasos pendientes. Las tarjetas nuevas usan el cupo restante",

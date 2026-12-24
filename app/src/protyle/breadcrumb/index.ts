@@ -6,7 +6,7 @@ import {getIconByType} from "../../editor/getIcon";
 import {fetchPost, fetchSyncPost} from "../../util/fetch";
 import {Constants} from "../../constants";
 import {MenuItem} from "../../menus/Menu";
-import {net2LocalAssets, updateReadonly} from "./action";
+import {net2LocalAssets, optimizeTypography, updateReadonly} from "./action";
 import {openFileAttr} from "../../menus/commonMenuItem";
 import {toggleEditMode} from "../util/toggleEditMode";
 import {RecordMedia, RecordMediaInputEndedError} from "../util/RecordMedia";
@@ -28,7 +28,6 @@ import {ipcRenderer} from "electron";
 /// #endif
 import {onGet} from "../util/onGet";
 import {hasUnloadedDocumentBlocks} from "../util/documentRange";
-import {hideElements} from "../ui/hideElements";
 import {reloadProtyle} from "../util/reload";
 import {Menu} from "../../plugin/Menu";
 import {getNoContainerElement} from "../wysiwyg/getBlock";
@@ -1139,10 +1138,7 @@ ${isMobile() ? `<button class="${menuButtonClass}" data-type="command-panel" dat
                             accelerator: window.siyuan.config.keymap.editor.general.optimizeTypography.custom,
                             icon: "iconFormat",
                             click: () => {
-                                hideElements(["toolbar"], protyle);
-                                fetchPost("/api/format/autoSpace", {
-                                    id: protyle.block.rootID
-                                });
+                                void optimizeTypography(protyle);
                             }
                         }).element);
                     }

@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "Optimizing typography...",
 	"flashcardDailyTotalLimit": "Daily review limit",
 	"flashcardIncludeNewInReviewLimit": "Count new cards toward the daily review limit",
 	"flashcardIncludeNewInReviewLimitTip": "When enabled due cards take priority and new cards use the remaining allowance",

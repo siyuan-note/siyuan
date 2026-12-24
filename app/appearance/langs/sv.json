@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "Optimerar typografin...",
 	"flashcardDailyTotalLimit": "Daglig repetitionsgräns",
 	"flashcardIncludeNewInReviewLimit": "Räkna in nya kort i den dagliga repetitionsgränsen",
 	"flashcardIncludeNewInReviewLimitTip": "När funktionen är aktiverad får kort som ska repeteras förtur. Nya kort använder den återstående kvoten",

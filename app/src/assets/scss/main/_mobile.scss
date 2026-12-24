@@ -842,6 +842,13 @@ body.mobile-topbar--merged {
     will-change: transform;
   }
 
+  > .protyle__formatting {
+    top: auto;
+    bottom: calc(var(--mobile-bottom-bar-offset) + 12px);
+    right: calc(env(safe-area-inset-right) + 16px);
+    max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 32px);
+  }
+
   > .protyle-content {
     // 将正文高亮和吸顶元素限制在独立层叠上下文内，避免滚动时覆盖导航栏。
     isolation: isolate;

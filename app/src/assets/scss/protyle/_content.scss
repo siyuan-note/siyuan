@@ -11,6 +11,29 @@
     outline: none;
   }
 
+  &__formatting {
+    position: absolute;
+    top: 48px;
+    right: 16px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    max-width: calc(100% - 32px);
+    padding: 6px 12px;
+    border: 1px solid var(--b3-border-color);
+    border-radius: var(--b3-border-radius);
+    background-color: var(--b3-theme-background);
+    box-shadow: var(--b3-point-shadow);
+    color: var(--b3-theme-on-background);
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    user-select: none;
+  }
+
   &.rtl {
     .protyle-title__input:not([dir]),
     .protyle-wysiwyg .p,

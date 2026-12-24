@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "Otimizando a tipografia...",
 	"flashcardDailyTotalLimit": "Limite diário de revisões",
 	"flashcardIncludeNewInReviewLimit": "Incluir novos cartões no limite diário de revisões",
 	"flashcardIncludeNewInReviewLimitTip": "Quando ativado os cartões com revisão pendente têm prioridade. Os novos cartões usam a cota restante",

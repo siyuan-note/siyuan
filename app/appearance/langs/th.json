@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "กำลังปรับปรุงการจัดพิมพ์...",
 	"flashcardDailyTotalLimit": "ขีดจำกัดการทบทวนรายวัน",
 	"flashcardIncludeNewInReviewLimit": "นับบัตรใหม่รวมในขีดจำกัดการทบทวนรายวัน",
 	"flashcardIncludeNewInReviewLimitTip": "เมื่อเปิดใช้งานจะจัดสรรโควตาให้บัตรที่ถึงกำหนดทบทวนก่อน แล้วจึงใช้โควตาที่เหลือกับบัตรใหม่",

@@ -1,4 +1,5 @@
 {
+	"optimizingTypography": "Ottimizzazione della tipografia...",
 	"flashcardDailyTotalLimit": "Limite giornaliero di ripassi",
 	"flashcardIncludeNewInReviewLimit": "Includi le nuove carte nel limite giornaliero di ripassi",
 	"flashcardIncludeNewInReviewLimitTip": "Se attivato viene data priorità alle carte da ripassare. Le nuove carte usano la quota rimanente",

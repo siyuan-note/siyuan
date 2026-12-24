@@ -180,6 +180,15 @@ body.mobile-keyboard--open {
     --file-tree-indent: 22px;
     --file-tree-toggle-size: 32px;
     --file-tree-toggle-padding: 8px;
+
+    > .b3-list-item__text {
+      overflow-x: auto;
+      scrollbar-width: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
   }
 
   @container file-tree (min-width: 0px) {

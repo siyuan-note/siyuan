@@ -7,7 +7,7 @@ import {promisify} from "node:util";
 import {compile} from "sass";
 import {transpileModule, ModuleKind, ScriptTarget} from "../../testSupport/typescript.mjs";
 
-const checkLayout = (markup: string, mobile: boolean, source: string) => {
+const checkLayout = async (markup: string, mobile: boolean, source: string) => {
     const check = require("node:assert/strict");
     document.body.innerHTML = markup;
     const panel = document.querySelector<HTMLElement>(".file-tree, [data-type='sidebar-file']");
@@ -154,6 +154,37 @@ const checkLayout = (markup: string, mobile: boolean, source: string) => {
     }
     row.style.setProperty("--file-tree-depth", "30");
     check.ok(title.clientWidth > 0 && row.scrollWidth <= row.clientWidth + 1, "deep rows do not push actions outside the panel");
+
+    const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const pinTitle = pinned.querySelector<HTMLElement>(".b3-list-item__text");
+    await settle();
+    for (const label of [title, pinTitle]) {
+        check.ok(label.scrollWidth > label.clientWidth);
+        check.equal(getComputedStyle(label).textOverflow, "clip");
+        check.equal(getComputedStyle(label).overflowX, mobile ? "auto" : "hidden");
+        check.notEqual(getComputedStyle(label).maskImage, "none", "long titles fade");
+    }
+    const height = row.offsetHeight;
+    if (mobile) {
+        const action = row.querySelector(".b3-list-item__action");
+        const left = action.getBoundingClientRect().left;
+        const startMask = getComputedStyle(title).maskImage;
+        title.scrollLeft = 30;
+        await settle();
+        check.equal(getComputedStyle(title).maskImage, startMask);
+        title.scrollLeft = title.scrollWidth;
+        await settle();
+        check.ok(title.scrollLeft > 30);
+        check.equal(getComputedStyle(title).maskImage, "none", "the last character is visible at the end");
+        check.equal(action.getBoundingClientRect().left, left);
+        check.equal(pinTitle.scrollLeft, 0);
+    }
+    title.textContent = "短标题";
+    pinned.style.width = "740px";
+    await settle();
+    check.equal(getComputedStyle(title).maskImage, "none", "renaming restores the entire short title");
+    check.equal(getComputedStyle(pinTitle).maskImage, "none", "widening restores the entire pinned title");
+    check.equal(row.offsetHeight, height);
 };
 
 test("desktop and mobile document panels support fixed and scrolling pinned sections", {
@@ -187,7 +218,7 @@ app.whenReady().then(async () => {
         await win.loadURL("data:text/html,<html><body></body></html>");
         for (const {markup, css, mobile} of ${JSON.stringify(layouts)}) {
             const failure = await win.webContents.executeJavaScript("document.head.innerHTML = '<style>' + " + JSON.stringify(css) + " + '</style>';" +
-                "(() => { const __name = value => value; try { (" + ${JSON.stringify(checkLayout.toString())} + ")(" +
+                "(async () => { const __name = value => value; try { await (" + ${JSON.stringify(checkLayout.toString())} + ")(" +
                 JSON.stringify(markup) + "," + mobile + "," + JSON.stringify(${JSON.stringify(pinned)}) + "); } catch (error) { return error.stack; } })()");
             if (failure) throw new Error((mobile ? "Mobile: " : "Desktop: ") + failure);
         }

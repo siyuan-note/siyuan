@@ -40,6 +40,27 @@
   > .b3-list-item__icon {
     font-family: var(--b3-font-family-emoji-file-tree, "Emojis File Tree", var(--b3-font-family-emoji));
   }
+
+  > .b3-list-item__text {
+    overflow: hidden;
+    white-space: nowrap;
+
+    // 标题放得下时滚动时间线不生效。滑到最右端时取消渐隐，露出完整的末字。
+    @supports (animation-timeline: scroll(self x)) {
+      animation: file-tree-title-fade step-end;
+      animation-timeline: scroll(self x);
+    }
+  }
+}
+
+@keyframes file-tree-title-fade {
+  from {
+    mask-image: linear-gradient(to left, transparent, #000 12px);
+  }
+
+  to {
+    mask-image: none;
+  }
 }
 
 // 窄面板优先给文档名留空间，拖放提示和展开热区沿用相同的缩进。
@@ -484,7 +505,10 @@
       border: 0;
       padding: 0;
       color: var(--b3-theme-on-background);
-      @include mixin.text-clamp(1);
+
+      &:where(:not(.file-tree__row > *)) {
+        @include mixin.text-clamp(1);
+      }
 
       // 搜索列表中自定义图标
       & > img:not(.emoji),

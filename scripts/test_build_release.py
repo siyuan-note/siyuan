@@ -96,6 +96,21 @@ class BuildTests(unittest.TestCase):
         self.assertEqual(packed, ["amd64", "arm64"])
         self.assertTrue(self.builder.android_prebuilt)
 
+    def test_signing_pin_environment_priority_and_cleanup(self):
+        for values, expected in [
+            ({"CODE_SIGN_KEY": "new", "SIYUAN_SIGNING_PIN": "old"}, "new"),
+            ({"CODE_SIGN_KEY": "new"}, "new"),
+            ({"SIYUAN_SIGNING_PIN": "old"}, "old"),
+            ({}, None),
+        ]:
+            with patch.dict(build.os.environ):
+                for key in ("CODE_SIGN_KEY", "SIYUAN_SIGNING_PIN"):
+                    build.os.environ.pop(key, None)
+                build.os.environ.update(values)
+                self.assertEqual(build.take_signing_pin(), expected)
+                self.assertNotIn("CODE_SIGN_KEY", build.os.environ)
+                self.assertNotIn("SIYUAN_SIGNING_PIN", build.os.environ)
+
     def test_signing_pin_uses_hidden_input_or_supplied_value(self):
         with patch.object(build.getpass, "getpass", return_value="hidden-pin") as prompt:
             self.assertEqual(build.read_signing_pin(), "hidden-pin")
@@ -114,13 +129,15 @@ class BuildTests(unittest.TestCase):
 
     def test_signing_preflight_keeps_pin_out_of_arguments_and_environment(self):
         result = subprocess.CompletedProcess([], 0, stdout="", stderr="")
-        with patch.dict(build.os.environ, {"SIYUAN_SIGNING_PIN": "secret", "PSModulePath": "foreign"}), \
+        with patch.dict(build.os.environ, {"CODE_SIGN_KEY": "secret", "SIYUAN_SIGNING_PIN": "secret",
+                                           "PSModulePath": "foreign"}), \
                 patch.object(build.subprocess, "run", return_value=result) as run:
             build.check_signing_pin("secret", "A" * 40)
         command = run.call_args.args[0]
         self.assertNotIn("secret", " ".join(command))
         self.assertEqual(json.loads(run.call_args.kwargs["input"]),
                          {"pin": "secret", "thumbprint": "A" * 40, "files": []})
+        self.assertNotIn("CODE_SIGN_KEY", run.call_args.kwargs["env"])
         self.assertNotIn("SIYUAN_SIGNING_PIN", run.call_args.kwargs["env"])
         self.assertNotIn("PSModulePath", run.call_args.kwargs["env"])
 
@@ -906,6 +923,22 @@ class RecordTests(unittest.TestCase):
         self.assertEqual(progress["status"], "interrupted")
         self.assertEqual(progress["stages"][0]["status"], "interrupted")
         self.assertIsNone(build.ACTIVE_RECORD)
+
+    def test_ssh_passphrase_only_reaches_fetch_environment(self):
+        builder = build.Builder(self.args, "3.8.4", self.root, self.record)
+        builder.ssh_passphrase = "test-credential"
+        result = subprocess.CompletedProcess([], 0)
+        with contextlib.redirect_stdout(io.StringIO()), self.record.session(), \
+                patch.object(build.subprocess, "run", return_value=result) as run:
+            builder.wsl(["git", "fetch", "origin", "refs/heads/dev"])
+            env = run.call_args.kwargs["env"]
+            self.assertIn(build.SSH_SECRET + "/u", env["WSLENV"].split(":"))
+            self.assertEqual(env[build.SSH_SECRET], "test-credential")
+            self.assertNotIn("test-credential", str(run.call_args.args))
+            self.assertNotIn("test-credential", str(self.progress()))
+            builder.wsl(["git", "status"], capture=True)
+            self.assertNotIn(build.SSH_SECRET, run.call_args.kwargs["env"])
+        self.assertNotIn("test-credential", (self.directory / "build.log").read_text(encoding="utf-8"))
 
     def test_ssh_authentication_keeps_terminal_handles(self):
         builder = build.Builder(self.args, "3.8.4", self.root, self.record)

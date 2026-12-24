@@ -7,7 +7,7 @@
 		"id": "20240530101000-zprnpfi",
 		"title": "ブロックハイパーリンク",
 		"type": "doc",
-		"updated": "20261128151639"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-p3shnw1",
 				"id": "20240530101000-1d00f3r",
-				"updated": "20240530101000"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -32,13 +32,9 @@
 			"Properties": {
 				"ID": "20240530101000-cw7ccbj",
 				"id": "20240530101000-mcr1380",
-				"updated": "20240530101000"
+				"updated": "20261211132203"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブラウザやハイパーリンクに対応している他のソフトウェアなど、別の場所から SiYuan デスクトップアプリケーションを起動したい場合は、"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -46,7 +42,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ ハイパーリンクを使用できます。"
+					"Data": " で始まるリンクをブラウザーや別のアプリに貼り付けると、そこから思源のデスクトップ版を開き、該当するブロックに移動できます。"
 				}
 			]
 		},
@@ -76,7 +72,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "最初に、対象ブロックのあるノートブックを SiYuan で開きます。以下の入口からリンクをコピーし、ハイパーリンク対応アプリに貼り付けて開き、デスクトップ版で元のブロックに移動するか確認します。リンクは既存の内容を指し、ノートを相手にコピーするものではありません。受け取る側にもそのブロックへのアクセスが必要です。"
+					"Data": "リンクを開く前に、対象ブロックのノートブックを開いてください。リンクを送ってもノートへのアクセス権は付与されません。"
 				}
 			]
 		},
@@ -117,7 +113,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ブロックメニュー"
+									"TextMarkTextContent": "ブロックアイコンメニュー"
 								},
 								{
 									"Type": "NodeText",
@@ -135,7 +131,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ブロックのハイパーリンクをコピー"
+									"TextMarkTextContent": "ハイパーリンクとしてコピー"
 								},
 								{
 									"Type": "NodeText",
@@ -197,7 +193,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Windows と macOS では、起動後にシステムに対して自動的に "
+									"Data": "Windows と macOS では、SiYuan の起動時に "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -206,7 +202,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ プロトコルの登録を行います"
+									"Data": " プロトコルの登録をシステムに要求します"
 								}
 							]
 						}
@@ -322,7 +318,29 @@
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
+																	"TextMarkTextContent": "[Desktop Entry]"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " に "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
 																	"TextMarkTextContent": "MimeType=x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " を追加します。MimeType 行がすでにある場合は、末尾に "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "x-scheme-handler/siyuan;"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " を追加します"
 																}
 															]
 														}

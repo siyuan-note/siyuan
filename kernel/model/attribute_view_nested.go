@@ -14,7 +14,6 @@ import (
 
 	"github.com/siyuan-note/siyuan/kernel/av"
 	"github.com/siyuan-note/siyuan/kernel/sql"
-	"github.com/siyuan-note/siyuan/kernel/treenode"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -184,16 +183,9 @@ func nestedIdentityRows(source *av.AttributeView, view *av.View, historical bool
 	if primary == nil {
 		return nil
 	}
-	boundIDs := []string{}
-	for _, value := range primary.Values {
-		if !historical && value != nil && value.Block != nil && !value.IsDetached && value.Block.ID != "" {
-			boundIDs = append(boundIDs, value.Block.ID)
-		}
-	}
-	existing := treenode.ExistBlockTrees(boundIDs)
 	rows := map[string]*av.TableRow{}
 	for _, value := range primary.Values {
-		if value == nil || value.Block == nil || (!historical && !value.IsDetached && (value.Block.ID == "" || !existing[value.Block.ID])) {
+		if value == nil || value.Block == nil || (!historical && !value.HasItemIdentity()) {
 			continue
 		}
 		rows[value.BlockID] = &av.TableRow{ID: value.BlockID, Cells: []*av.TableCell{{BaseValue: &av.BaseValue{ID: value.ID, Value: value, ValueType: av.KeyTypeBlock}}}}
@@ -241,6 +233,7 @@ func nestedPageEnd(page, size, count int) int {
 }
 
 type nestedProjection struct {
+	matchesFilter func(av.Item) bool
 	parents       map[string]string
 	children      map[string][]string
 	roots         []string
@@ -252,11 +245,11 @@ type nestedProjection struct {
 	rowRank       map[string]int
 }
 
-func projectNestedRows(index *av.SubItemsIndex, rows []*av.TableRow, matched map[string]bool) *nestedProjection {
-	ret := &nestedProjection{parents: map[string]string{}, children: map[string][]string{}, rootOf: map[string]string{}, keep: map[string]bool{}, matched: matched, rows: map[string]*av.TableRow{}, matchedByRoot: map[string][]*av.TableRow{}, rowRank: map[string]int{}}
-	for rank, row := range rows {
+// 先按本次请求可见的条目划分子树，范围外的父项不参与筛选和路径补齐。
+func newNestedProjection(index *av.SubItemsIndex, rows []*av.TableRow) *nestedProjection {
+	ret := &nestedProjection{parents: map[string]string{}, children: map[string][]string{}, rootOf: map[string]string{}, keep: map[string]bool{}, matched: map[string]bool{}, rows: map[string]*av.TableRow{}, matchedByRoot: map[string][]*av.TableRow{}, rowRank: map[string]int{}}
+	for _, row := range rows {
 		ret.rows[row.ID] = row
-		ret.rowRank[row.ID] = rank
 	}
 	for _, row := range rows {
 		parent := index.Parents[row.ID]
@@ -280,27 +273,31 @@ func projectNestedRows(index *av.SubItemsIndex, rows []*av.TableRow, matched map
 			ret.rootOf[member] = root
 		}
 	}
-	for id := range matched {
-		for id != "" && ret.rows[id] != nil && !ret.keep[id] {
-			ret.keep[id] = true
-			id = ret.parents[id]
+	return ret
+}
+
+func (p *nestedProjection) projectMatches(rows []*av.TableRow) {
+	for id := range p.matched {
+		for id != "" && p.rows[id] != nil && !p.keep[id] {
+			p.keep[id] = true
+			id = p.parents[id]
 		}
 	}
-	for _, row := range rows {
-		if matched[row.ID] {
-			ret.matchedByRoot[ret.rootOf[row.ID]] = append(ret.matchedByRoot[ret.rootOf[row.ID]], row)
+	for rank, row := range rows {
+		p.rowRank[row.ID] = rank
+		if p.matched[row.ID] {
+			p.matchedByRoot[p.rootOf[row.ID]] = append(p.matchedByRoot[p.rootOf[row.ID]], row)
 		}
-		if !ret.keep[row.ID] {
+		if !p.keep[row.ID] {
 			continue
 		}
-		parent := ret.parents[row.ID]
+		parent := p.parents[row.ID]
 		if parent == "" {
-			ret.roots = append(ret.roots, row.ID)
+			p.roots = append(p.roots, row.ID)
 		} else {
-			ret.children[parent] = append(ret.children[parent], row.ID)
+			p.children[parent] = append(p.children[parent], row.ID)
 		}
 	}
-	return ret
 }
 
 func copyNestedCalculations(dest, source *av.Table) {
@@ -443,30 +440,47 @@ func renderNestedAttributeView(attrView *av.AttributeView, view *av.View, query 
 		plan = options.ScopeFilter(plan)
 	}
 	planTable := av.TableFromViewable(plan)
-	all := append([]*av.TableRow(nil), planTable.Rows...)
+	all := slices.Clone(planTable.Rows)
+	projection := newNestedProjection(index, all)
 	if len(view.Filters) > 0 || filterContext != nil {
 		cached := map[string]*av.AttributeView{}
 		further := sql.GetFurtherCollectionsWithContext(attrView, cached, context)
-		av.FilterWithContext(plan, attrView, further, cached, filterContext)
+		if view.SubItemsFilterRootsOnly && len(view.Filters) > 0 {
+			// 仅视图筛选按顶层条目决定整棵子树的去留，当前文档筛选和搜索仍逐条判断。
+			projection.matchesFilter = av.NewViewFilterMatcher(planTable, attrView, further, cached)
+			roots := map[string]bool{}
+			for _, row := range all {
+				if projection.parents[row.ID] == "" && (projection.matchesFilter == nil || projection.matchesFilter(row)) {
+					roots[row.ID] = true
+				}
+			}
+			planTable.Rows = planTable.Rows[:0]
+			for _, row := range all {
+				if roots[projection.rootOf[row.ID]] {
+					planTable.Rows = append(planTable.Rows, row)
+				}
+			}
+			av.FilterByContext(planTable, attrView, further, cached, filterContext)
+		} else {
+			av.FilterWithContext(plan, attrView, further, cached, filterContext)
+		}
 	}
-	matched := map[string]bool{}
-	matchedRows := []*av.TableRow{}
+	matched := projection.matched
 	for _, row := range planTable.Rows {
 		if nestedQueryMatches(row, query) {
 			matched[row.ID] = true
-			matchedRows = append(matchedRows, row)
 		}
 	}
 	planTable.Rows = all
 	av.Sort(plan, attrView)
-	matchedRows = nil
+	matchedRows := []*av.TableRow{}
 	for _, row := range planTable.Rows {
 		if matched[row.ID] {
 			matchedRows = append(matchedRows, row)
 		}
 	}
 	globalCalc := nestedCalculation(planTable, matchedRows, attrView)
-	projection := projectNestedRows(index, planTable.Rows, matched)
+	projection.projectMatches(planTable.Rows)
 	statusIDsByRoot := map[string][]string{}
 	for id := range options.ItemStatuses {
 		if projection.rows[id] != nil {
@@ -686,7 +700,13 @@ func renderNestedPage(attrView *av.AttributeView, view, group *av.View, projecti
 		stack = stack[:len(stack)-1]
 		ids = append(ids, node.id)
 		children := projection.children[node.id]
-		hierarchy[node.id] = &av.ItemHierarchy{ParentID: projection.parents[node.id], Depth: node.depth, ChildCount: len(children), Context: !projection.matched[node.id], Expanded: expanded[node.id]}
+		// 分页后只判断当前可见的子项。淡化不影响统计，搜索补齐的祖先继续按上下文显示。
+		matched := projection.matched[node.id]
+		hierarchy[node.id] = &av.ItemHierarchy{
+			ParentID: projection.parents[node.id], Depth: node.depth, ChildCount: len(children),
+			Context: !matched, Expanded: expanded[node.id],
+			FilterMismatch: node.depth > 0 && matched && projection.matchesFilter != nil && !projection.matchesFilter(projection.rows[node.id]),
+		}
 		if !expanded[node.id] || len(children) == 0 {
 			continue
 		}

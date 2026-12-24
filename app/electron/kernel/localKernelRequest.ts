@@ -17,11 +17,11 @@ const createLocalKernelRequest = ({fetch: fetchKernel, timeoutMs, scheduleTimer,
         scheduleTimer: (callback: () => void, ms: number) => unknown;
         cancelTimer: (timer: unknown) => void;
     }) => {
-    const fetchJSON = async (url: string): Promise<Record<string, any>> => {
+    const fetchJSON = async (url: string, signal: AbortSignal, remainingMs = timeoutMs): Promise<Record<string, any>> => {
         const abortController = new AbortController();
-        const timer = scheduleTimer(() => abortController.abort(), timeoutMs);
+        const timer = scheduleTimer(() => abortController.abort(), Math.min(timeoutMs, remainingMs));
         try {
-            const response = await fetchKernel(url, {signal: abortController.signal});
+            const response = await fetchKernel(url, {signal: AbortSignal.any([signal, abortController.signal])});
             return await response.json();
         } catch (error) {
             if (abortController.signal.aborted) {

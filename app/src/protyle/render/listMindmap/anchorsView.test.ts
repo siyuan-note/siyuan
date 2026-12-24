@@ -2,19 +2,18 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import * as routing from "./routing";
 import * as relationGeometry from "./relationGeometry";
 import type {ListMindmapRelation} from "./model";
 
 // 执行视图实际的拖动和回退方法，指针及元素替身只提供浏览器事件边界。
-const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"));
 const declaration = source.statements.find(item => isClassDeclaration(item) && item.name?.text === "ListMindmapView");
 assert.ok(declaration && isClassDeclaration(declaration));
 const names = ["resolveRelationRoute", "calculateRelationRoute", "previewRouteDrag", "canReconnectRelation",
     "pointerMove", "pointerUp", "cancelPointer", "resetRelationAnchors", "resetRelationRoute", "renderRouteControls"];
-const methods = declaration.members.filter(item => names.includes(item.name?.getText(source)));
+const methods = declaration.members.filter(item => names.includes(getNameOfDeclaration(item)?.getText(source)));
 assert.equal(methods.length, names.length);
 const compiled = transpileModule(`class View { ${methods.map(item => item.getText(source)).join("\n")} }
 globalThis.View = View;`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

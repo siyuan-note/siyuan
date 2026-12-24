@@ -2,21 +2,21 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source, {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022},
 }).outputText;
 const scrollCode = compile(readFileSync("src/boot/globalEvent/dragover.ts", "utf8"));
 const columnCode = compile(readFileSync("src/boot/globalEvent/avColumnDragScroll.ts", "utf8"));
-const eventSource = createSourceFile("event.ts", readFileSync("src/boot/globalEvent/event.ts", "utf8"), ScriptTarget.Latest, true);
+const eventSource = createSourceFile("event.ts", readFileSync("src/boot/globalEvent/event.ts", "utf8"));
 const eventBindings: string[] = [];
-const visit = (node: import("typescript").Node) => {
+const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isCallExpression(node) && node.expression.getText(eventSource) === "window.addEventListener" &&
         ['"dragover"', '"drop"', '"dragend"', '"dragleave"'].includes(node.arguments[0]?.getText(eventSource))) {
         eventBindings.push(node.getText(eventSource));
     }
-    forEachChild(node, visit);
+    node.forEachChild(visit);
 };
 visit(eventSource);
 const eventCode = compile(`let scrollTarget; const KANBAN_GROUP_DRAG_TYPE = "gutter-nodeattributeview|group|";

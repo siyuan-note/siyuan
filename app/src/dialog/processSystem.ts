@@ -3,7 +3,8 @@ import {clearReloadSnapshot} from "../layout/reloadSnapshot";
 import {renderBazaarInstall, updateBazaarInstallProgress} from "../config/bazaar/installTask";
 import {getSettingsWindowHost} from "../config/setting/windowContext";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
-import {withFetchTimeout} from "../util/fetchTimeout";
+import {isEncryptedBox} from "../util/pathName";
+import {exportSystemLog} from "../util/exportSystemLog";
 /// #if !MOBILE
 import {exportLayout} from "../layout/util";
 import {getDockByType} from "../layout/tabUtil";
@@ -21,7 +22,7 @@ import {escapeHtml, escapeHtmlTextAndAttr} from "../util/escape";
 import {needSubscribe} from "../util/needSubscribe";
 import {hideAllElements} from "../protyle/ui/hideElements";
 import {saveMobileLayout} from "../mobile/util/saveLayout";
-import {isInAndroid, isInHarmony, isInIOS, saveExportFile, setStorageVal} from "../protyle/util/compatibility";
+import {isInAndroid, isInHarmony, isInIOS, setStorageVal} from "../protyle/util/compatibility";
 import {emitToPlugins} from "../plugin/EventBusCore";
 import {createHostQuitGuard} from "./hostQuit";
 import {requestSystemExit, updateExitProgressStatus} from "./exitRequest";
@@ -140,6 +141,25 @@ export const setDefRefCount = (data: {
     }
 };
 
+let lockingNotebooks = false;
+
+export const lockAllEncryptedNotebooks = async () => {
+    if (lockingNotebooks || window.siyuan.config.readonly || window.siyuan.isPublish) {
+        return;
+    }
+    lockingNotebooks = true;
+    try {
+        // 先提交本窗口尚未发送的标题和正文，再由内核统一锁定，避免遗漏其他窗口或未挂载的笔记本。
+        await Promise.all(getAllEditor().filter(editor => editor?.protyle?.wysiwyg && isEncryptedBox(editor.protyle.notebookId))
+            .map(editor => editor.flushPendingTransactions()));
+        await fetchSyncPost("/api/notebook/lockAllEncryptedNotebooks", {});
+    } catch {
+        showMessage(window.siyuan.languages.confirmActionFailed, 0, "error");
+    } finally {
+        lockingNotebooks = false;
+    }
+};
+
 export const lockScreen = async () => {
     if (window.siyuan.config.readonly || window.siyuan.isPublish) {
         return;
@@ -248,6 +268,7 @@ export const exitSiYuan = async (setCurrentWorkspace = true) => {
     await requestSystemExit({force: false, setCurrentWorkspace}, (response) => {
         if (response.code === 1) { // 同步执行失败
             confirmDialog({
+                titleIcon: "iconCloud",
                 title: window.siyuan.languages.sync,
                 text: escapeHtml(window.siyuan.languages._kernel[96]),
                 confirm: () => {
@@ -286,6 +307,7 @@ export const exitSiYuan = async (setCurrentWorkspace = true) => {
                     message + paragraphBreak + announcement;
             }
             confirmDialog({
+                titleIcon: "iconDownload",
                 title: window.siyuan.languages.updateVersion,
                 text: message,
                 confirm: () => {
@@ -315,6 +337,7 @@ export const transactionError = (msg?: string) => {
     const canExportLog = getHostCapabilities().importExport;
     const dialog = new Dialog({
         disableClose: true,
+        titleIcon: "iconTriangleAlert",
         title: `${window.siyuan.languages.stateExcepted} v${Constants.SIYUAN_VERSION}`,
         content: `<div class="b3-dialog__content" style="max-height: calc(100vh - 182px)" id="transactionError">
     ${window.siyuan.languages.rebuildIndexTip}
@@ -331,28 +354,7 @@ export const transactionError = (msg?: string) => {
     });
     dialog.element.setAttribute("data-key", Constants.DIALOG_STATEEXCEPTED);
     const exportButton = dialog.element.querySelector<HTMLButtonElement>('[data-action="export-log"]');
-    exportButton?.addEventListener("click", async () => {
-        exportButton.disabled = true;
-        try {
-            const response = await withFetchTimeout(
-                signal => fetchSyncPost("/api/system/exportLog", {}, undefined, true, signal), undefined, 30000);
-            if (!dialog.element.isConnected || response.code !== 0) {
-                return;
-            }
-            if (response.data?.zip) {
-                await saveExportFile(response.data.zip);
-            } else {
-                showMessage(window.siyuan.languages._kernel[290], 6000, "error");
-            }
-        } catch (error) {
-            console.warn(error);
-            if (dialog.element.isConnected) {
-                showMessage(window.siyuan.languages._kernel[290], 6000, "error");
-            }
-        } finally {
-            exportButton.disabled = false;
-        }
-    });
+    exportButton?.addEventListener("click", () => exportSystemLog(exportButton, dialog.element));
     dialog.element.querySelector('[data-action="exit"]').addEventListener("click", () => {
         /// #if MOBILE
         exitSiYuan();
@@ -420,7 +422,8 @@ export const bootSync = () => {
         if (response.code === 1) {
             const dialog = new Dialog({
                 width: isMobile() ? "92vw" : "50vw",
-                title: "🌩️ " + window.siyuan.languages.bootSyncFailed,
+                titleIcon: "iconCloudError",
+                title: window.siyuan.languages.bootSyncFailed,
                 content: `<div class="b3-dialog__content">${sanitizeKernelHTML(response.msg)}</div>
 <div class="b3-dialog__action">
     <button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div>
@@ -464,71 +467,63 @@ export const downloadProgress = (data: { id: string, percent: number }) => {
 let lastSyncResult: number;
 
 export const processSync = (data?: IWebSocketData) => {
-    if (data?.code === 1 || data?.code === 2) {
+    const finished = data?.code === 1 || data?.code === 2 || data?.code === Constants.SYNC_RESULT_CLOUD_PENDING;
+    // 只有实时消息中的 0 表示同步中，不能用启动时的配置值恢复动画。
+    if (finished || data?.code === 0) {
         lastSyncResult = data.code;
     }
     if (data?.code === 1) {
         window.dispatchEvent(new CustomEvent("siyuan-sync-success"));
     }
+    const syncing = lastSyncResult === 0;
     const syncDisabled = !window.siyuan.config.sync.enabled || (0 === window.siyuan.config.sync.provider && needSubscribe(""));
-    // A configuration response started before the latest event must not overwrite its result.
     const result = lastSyncResult ?? window.siyuan.config.sync.lastResult;
+    const cloudPending = !syncDisabled && window.siyuan.config.sync.provider === 0 && result === Constants.SYNC_RESULT_CLOUD_PENDING;
     const syncIcon = syncDisabled ? "#iconCloudOff" : result === 2 ? "#iconCloudError" :
-        result === 1 ? "#iconCloudSucc" : "#iconCloud";
-    /// #if MOBILE
-    const menuSyncUseElement = document.querySelector("#menuSyncNow use");
-    const barSyncUseElement = document.querySelector("#toolbarSync use");
-    if (!data) {
-        if (barSyncUseElement?.parentElement?.classList.contains("fn__rotate")) {
-            // 同步进行中时保持旋转状态，待同步完成后由同步结果消息更新图标 https://github.com/siyuan-note/siyuan/issues/18597
+        result === 1 ? "#iconCloudSucc" : cloudPending ? "#iconClock" : "#iconCloud";
+    const updateIcon = (element: Element) => {
+        const use = element?.querySelector("use");
+        if (!use) {
             return;
         }
-        menuSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        barSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        return;
+        const svg = use.parentElement;
+        const loading = element.querySelector(".b3-loading");
+        element.setAttribute("aria-busy", String(syncing));
+        if (!syncing) {
+            if (loading) {
+                loading.remove();
+                svg.classList.remove("fn__none");
+            }
+            use.setAttribute("xlink:href", syncIcon);
+        } else if (!loading) {
+            const spinner = document.createElement("span");
+            spinner.className = "b3-loading b3-loading--small" + (svg.classList.contains("b3-menu__icon") ? " b3-menu__icon" : "");
+            spinner.setAttribute("aria-hidden", "true");
+            svg.classList.add("fn__none");
+            svg.after(spinner);
+        }
+    };
+    /// #if MOBILE
+    const toolbar = document.querySelector("#toolbarSync");
+    const pendingLabel = cloudPending ? window.siyuan.languages._kernel[482] : "";
+    const menuSyncLabel = document.querySelector("#menuSyncNow .b3-menu__label");
+    if (menuSyncLabel) {
+        menuSyncLabel.textContent = pendingLabel || window.siyuan.languages.syncNow;
     }
-    menuSyncUseElement?.parentElement?.classList.remove("fn__rotate");
-    barSyncUseElement?.parentElement?.classList.remove("fn__rotate");
-    if (data.code === 0) {  // syncing
-        menuSyncUseElement?.parentElement?.classList.add("fn__rotate");
-        barSyncUseElement?.parentElement?.classList.add("fn__rotate");
-        menuSyncUseElement?.setAttribute("xlink:href", "#iconRefresh");
-        barSyncUseElement?.setAttribute("xlink:href", "#iconRefresh");
-    } else if (data.code === 2) {    // error
-        menuSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        barSyncUseElement?.setAttribute("xlink:href", syncIcon);
-    } else if (data.code === 1) {   // success
-        menuSyncUseElement?.setAttribute("xlink:href", syncIcon);
-        barSyncUseElement?.setAttribute("xlink:href", syncIcon);
-    }
+    toolbar?.setAttribute("aria-label", pendingLabel || window.siyuan.languages.accountSync);
+    updateIcon(toolbar);
+    updateIcon(document.querySelector("#menuSyncNow"));
     /// #else
     const iconElement = document.querySelector("#barSync");
     if (!iconElement) {
         return;
     }
-    const useElement = iconElement.querySelector("use");
+    iconElement.classList.toggle("toolbar__item--active", syncing);
+    updateIcon(iconElement);
+    /// #endif
     if (!data) {
-        if (iconElement.classList.contains("toolbar__item--active")) {
-            // 同步进行中时保持旋转状态，待同步完成后由同步结果消息更新图标 https://github.com/siyuan-note/siyuan/issues/18597
-            return;
-        }
-        iconElement.classList.remove("toolbar__item--active");
-        useElement.setAttribute("xlink:href", syncIcon);
         return;
     }
-    iconElement.firstElementChild.classList.remove("fn__rotate");
-    if (data.code === 0) {  // syncing
-        iconElement.classList.add("toolbar__item--active");
-        iconElement.firstElementChild.classList.add("fn__rotate");
-        useElement.setAttribute("xlink:href", "#iconRefresh");
-    } else if (data.code === 2) {    // error
-        iconElement.classList.remove("toolbar__item--active");
-        useElement.setAttribute("xlink:href", syncIcon);
-    } else if (data.code === 1) {   // success
-        iconElement.classList.remove("toolbar__item--active");
-        useElement.setAttribute("xlink:href", syncIcon);
-    }
-    /// #endif
     if (data.code === 0) {
         emitToPlugins("sync-start", data);
     } else if (data.code === 1) {

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isIfStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {escapeHtml} from "../../util/escape";
 
 const {parse} = require("ifdef-loader/preprocessor");
@@ -57,9 +57,9 @@ for (const mobile of [false, true]) {
 }
 
 test("the shared block menu exposes popovers in editable and read-only embeds", () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/gutter/index.ts", "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/gutter/index.ts", "utf8"));
     let branch = "";
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isIfStatement(node) && node.expression.getText(source) === 'type === "NodeBlockQueryEmbed"') {
             branch = node.thenStatement.getText(source);
         }

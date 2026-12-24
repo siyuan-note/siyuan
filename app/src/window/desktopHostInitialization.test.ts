@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 describe("desktop host initialization", () => {
     it("awaits host capabilities before loading extensions in both desktop windows", () => {

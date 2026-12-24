@@ -8,6 +8,7 @@ import {getWindowPathname} from "../window/windowNavigation";
 import {showOpenDialog, showSaveDialog} from "./dialogs";
 import {flushWindowWorkspaces, windowWorkspaces} from "../window/windowWorkspaces";
 import {captureWindowGeometry, restoreWindowGeometry} from "../window/windowGeometry";
+import {getKdeWindowButtonLayout} from "../window/kdeWindowButtons";
 import type {BrowserWindow} from "electron";
 import type {GetHandler} from "./getContract";
 import {Channel} from "../shared/channels";
@@ -108,6 +109,8 @@ const windowCommandHandlers: Record<string, GetHandler> = {
     "isAlwaysOnTop": isAlwaysOnTop,
     "isFullScreen": isFullScreen,
     "isMaximized": isMaximized,
+    // 窗口按钮属于本机客户端，连接远程内核时仍按本机桌面环境布局。
+    "getWindowButtonLayout": () => getKdeWindowButtonLayout(),
     "printToPDF": printToPDF,
     [Channel.SIYUAN_OPEN_FILE]: openFile,
     [Channel.SIYUAN_WINDOW_WORKSPACE_SET]: windowWorkspace,

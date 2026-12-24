@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import test, {before, describe} from "node:test";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getExportImageLayoutScale, getExportImageSize, isExportImageSizeSupported, updateExportImageLayout} from "./imageLayout";
 
 test("image limits account for device pixels, side length and bitmap area", () => {
@@ -166,6 +166,7 @@ size-adjust: 85%;
             },
             saveExportFile: async () => {}},
         "../../util/hostCapabilities": {getHostCapabilities: () => ({documentImportExport: true}),
+            getJSEmbedRestriction: (): undefined => undefined,
             sanitizeKernelHTML: (value: string) => value},
         "../../menus/util": {writePNGBlob: async (blob: Blob) => {
             rememberBlob(blob);

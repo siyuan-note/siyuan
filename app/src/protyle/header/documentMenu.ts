@@ -239,16 +239,16 @@ export const openDocumentMenu = (options: {
                     openFlashcardV2ManagementByRoots([id], docInfo.name);
                 }
             }, ...flashcardDocumentTreeMenuItems(app, id), {
+                ...flashcardCreationMenu([id]),
+                icon: undefined,
+                iconHTML: "",
+            }, {
                 id: "removeCard",
                 iconHTML: "",
                 label: window.siyuan.languages.removeCard,
                 click: () => {
                     confirmFlashcardV2RemovalByRoots([id]);
                 }
-            }, {
-                ...flashcardCreationMenu([id]),
-                icon: undefined,
-                iconHTML: "",
             }];
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "riffCard",

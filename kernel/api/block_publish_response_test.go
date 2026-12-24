@@ -376,7 +376,7 @@ func TestContractBlockPublishResponses(t *testing.T) {
 	t.Run("ContractTreeStatReaderBodyOnly", func(t *testing.T) {
 		const path = "/api/block/getTreeStat"
 		route := contractRouteHandlers(apicontract.GetTreeStat, getTreeStat)
-		body := fmt.Sprintf(`{"id":%q,"includeEmbed":true}`, publicDocID)
+		body := fmt.Sprintf(`{"id":%q,"includeEmbed":true,"includeLocations":true}`, publicDocID)
 		reader := postWithCookie(model.RoleReader, nil, path, body, route...)
 		base := postWithCookie(model.RoleReader, nil, path, singleBody(publicDocID), route...)
 		if normalize(reader, publicDocID) != normalize(base, publicDocID) {
@@ -388,6 +388,11 @@ func TestContractBlockPublishResponses(t *testing.T) {
 		}
 		admin := postWithCookie(model.RoleAdministrator, nil, path, body, route...)
 		adminData := admin["data"].(map[string]any)
+		locations, ok := adminData["locations"].([]any)
+		if !ok || len(locations) != 2 || locations[0].(map[string]any)["blockID"] != publicParaID ||
+			locations[0].(map[string]any)["text"] != publicAnchor || locations[1].(map[string]any)["kind"] != "ref" {
+			t.Fatalf("unexpected document locations: %v", adminData)
+		}
 		embedStat, ok := adminData["embedStat"].(map[string]any)
 		if !ok || embedStat["resultCount"] != float64(1) || adminData["statWithEmbed"] == nil {
 			t.Fatalf("administrator did not receive embed statistics: %v", admin)

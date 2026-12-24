@@ -83,22 +83,20 @@ const TABLE_CELL_CUSTOM_STYLE_PROPERTY = /^--custom-[a-z0-9-]{1,128}$/;
 const previewCache = new Map<string, string>();
 const PREVIEW_CACHE_LIMIT = 256;
 let richTextLute: Lute | undefined;
+let tableInputLute: Lute | undefined;
 
-// 数据库存储的是稳定的 Kramdown 片段，解析不能跟随用户的 Markdown 语法开关变化。
-export const getAVRichTextLute = () => {
-    if (!richTextLute) {
-        richTextLute = getAgentLute({
-            emojiSite: "/emojis",
-            emojis: {},
-            headingAnchor: false,
-            listStyle: false,
-            paragraphBeginningSpace: true,
-            sanitize: true,
-        });
-        configureAVRichTextLute(richTextLute);
-    }
-    return richTextLute;
-};
+const createRichTextLute = (emoji: boolean) => configureAVRichTextLute(getAgentLute({
+    emojiSite: "/emojis",
+    emojis: {},
+    headingAnchor: false,
+    listStyle: false,
+    paragraphBeginningSpace: true,
+    sanitize: true,
+}), emoji);
+
+// 输入时解析表情短码，读取已存的 Kramdown 时保留字面文本，两个实例的语法开关互不影响。
+export const getAVRichTextLute = () => richTextLute ??= createRichTextLute(false);
+export const getTableCellInputLute = () => tableInputLute ??= createRichTextLute(true);
 
 const replaceWithText = (element: Element) => {
     element.replaceWith(document.createTextNode(element.textContent || ""));
@@ -180,7 +178,31 @@ export const getAVRichTextUnsupportedPasteBlocks = (blockDOM: string, images = f
     return Array.from(names);
 };
 
-export const sanitizeAVRichTextBlockDOM = (blockDOM: string, codeSettings = false, tableCellCustomInline = false) => {
+// 存储语法将短码视为普通文字。用带有同名替代文字和标题的本地图片保存表情，避免依赖工作空间的表情映射。
+const storeRichTextEmojis = (root: DocumentFragment) => {
+    root.querySelectorAll<HTMLImageElement>('img.emoji[src^="/emojis/"]').forEach(image => {
+        const wrapper = document.createElement("span");
+        wrapper.className = "img";
+        wrapper.dataset.type = "img";
+        image.replaceWith(wrapper);
+        image.removeAttribute("class");
+        image.title = image.alt;
+        wrapper.append(image);
+    });
+};
+
+const restoreRichTextEmojis = (root: DocumentFragment) => {
+    root.querySelectorAll<HTMLImageElement>('img[src^="/emojis/"][alt][title]').forEach(image => {
+        if (!image.alt || image.title !== image.alt || !image.getAttribute("src").startsWith(`/emojis/${image.alt}.`)) {
+            return;
+        }
+        image.className = "emoji";
+        image.closest(".img")?.replaceWith(image);
+    });
+};
+
+export const sanitizeAVRichTextBlockDOM = (blockDOM: string, codeSettings = false, tableCellCustomInline = false,
+                                          emojiMode: "inline" | "image" = "inline") => {
     const template = document.createElement("template");
     template.innerHTML = blockDOM;
     // 在过滤临时属性前恢复边界，避免把显示占位符当成富文本内容保存。
@@ -286,12 +308,16 @@ export const sanitizeAVRichTextBlockDOM = (blockDOM: string, codeSettings = fals
         element.setAttribute("src", source);
         element.setAttribute("data-src", source);
     });
+    if (emojiMode === "inline") {
+        restoreRichTextEmojis(template.content);
+    }
     return (template.innerHTML || "").trim();
 };
 
 const cleanAVRichTextBlockDOMStructure = (blockDOM: string, preserveBlockIDs = false) => {
     const template = document.createElement("template");
     template.innerHTML = blockDOM;
+    storeRichTextEmojis(template.content);
     template.content.querySelectorAll(".protyle-attr, .protyle-icons").forEach((element) => element.remove());
     template.content.querySelectorAll<HTMLElement>("*").forEach((element) => {
         (preserveBlockIDs ? ["data-node-index", "updated"] : ["data-node-id", "data-node-index", "updated"]).forEach((attribute) => {
@@ -304,12 +330,44 @@ const cleanAVRichTextBlockDOMStructure = (blockDOM: string, preserveBlockIDs = f
     return (template.innerHTML || "").trim();
 };
 
-const protectAVRichTextStyleBackslashes = (
+// 输入阶段已识别实际格式，剩余行级标记按字面文本保存，避免存储解析器重新解释。
+const protectAVRichTextMarkers = (root: DocumentFragment) => {
+    root.querySelectorAll('[data-type="NodeParagraph"] > [contenteditable="true"], ' +
+        '[data-type="NodeHeading"] > [contenteditable="true"]').forEach(editable => {
+        // 一对标记可能分布在已有格式的两侧。避免把 user_name 等单个标记的普通主键升级为富文本。
+        if (!/([*_~～^#$=])[\s\S]*?\1/.test(editable.textContent)) {
+            return;
+        }
+        Array.from(editable.childNodes).forEach(node => {
+            if (node.nodeType !== Node.TEXT_NODE || !/[*_~～^#$=]/.test(node.textContent)) {
+                return;
+            }
+            // 行级标记不能跨越可能被解析为新块的行首。
+            const fragment = document.createDocumentFragment();
+            node.textContent.split("\n").forEach((line, index) => {
+                if (index) fragment.append("\n");
+                if (!line) return;
+                const span = document.createElement("span");
+                span.dataset.type = "text";
+                span.textContent = line;
+                fragment.append(span);
+            });
+            node.replaceWith(fragment);
+        });
+    });
+};
+
+const protectAVRichTextForStorage = (
     blockDOM: string,
     encoding: ReturnType<typeof createAVRichTextStyleBackslashEncoding>,
+    tableCell: boolean,
 ) => {
     const template = document.createElement("template");
     template.innerHTML = blockDOM;
+    // 普通表格已在处理单元格空白时单独转义。
+    if (!tableCell) {
+        protectAVRichTextMarkers(template.content);
+    }
     template.content.querySelectorAll<HTMLElement>('span[data-type~="text"][style]').forEach((element) => {
         element.setAttribute("style", encoding.protectStyle(element.getAttribute("style") || ""));
     });
@@ -362,7 +420,7 @@ const parseAVRichTextKramdown = (markdown: string, lute = getAVRichTextLute()) =
         protectedStyle.protections);
 };
 
-const getAVRichTextPlainContent = (blockDOM: string, lute: Lute) => {
+export const getAVRichTextPlainContent = (blockDOM: string, lute: Lute) => {
     const template = document.createElement("template");
     template.innerHTML = blockDOM;
     const blocks = Array.from(template.content.querySelectorAll<HTMLElement>(
@@ -389,11 +447,12 @@ export const serializeAVRichTextBlockDOM = (blockDOM: string, lute = getAVRichTe
         cleanBlockDOM = cleanAVRichTextBlockDOMStructure(sanitizedBlockDOM, true);
     }
     const styleBackslashEncoding = createAVRichTextStyleBackslashEncoding(cleanBlockDOM);
-    const protectedBlockDOM = protectAVRichTextStyleBackslashes(cleanBlockDOM, styleBackslashEncoding);
+    const protectedBlockDOM = protectAVRichTextForStorage(cleanBlockDOM, styleBackslashEncoding, tableCellCustomInline);
     const markdown = protectedBlockDOM ?
         styleBackslashEncoding.encodeMarkdown(lute.BlockDOM2Md(protectedBlockDOM).trim()) : "";
     const normalizedBlockDOM = markdown ?
-        sanitizeAVRichTextBlockDOM(parseAVRichTextKramdown(markdown, lute), codeSettings, tableCellCustomInline) : "";
+        sanitizeAVRichTextBlockDOM(parseAVRichTextKramdown(markdown, lute), codeSettings, tableCellCustomInline,
+            tableCellCustomInline ? "inline" : "image") : "";
     return {
         blockDOM: normalizedBlockDOM,
         markdown,
@@ -416,6 +475,7 @@ const prepareAVRichTextPreviewHTML = (html: string) => {
     const template = document.createElement("template");
     template.innerHTML = window.DOMPurify.sanitize(html, {...AV_RICH_TEXT_PREVIEW_SANITIZE_OPTIONS,
         ADD_TAGS: ["img"], ADD_ATTR: ["src", "alt", "title"]});
+    restoreRichTextEmojis(template.content);
     template.content.querySelectorAll<HTMLElement>(AV_RICH_TEXT_PREVIEW_TEXT_ONLY_TAGS.join(","))
         .forEach((element) => {
         // BlockDOM2HTML 使用 sup 输出备注内容；这里只保留文本，避免备注伪造可交互标记。

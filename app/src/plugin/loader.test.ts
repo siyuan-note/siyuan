@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 import type {App} from "../index";
 import {getPluginDockEntryKey} from "./dockKey";
 import {updatePluginDockShowStates} from "../layout/dock/pluginDockState";

@@ -558,11 +558,11 @@ func queryRawStmt(stmt string, limit int) (ret []map[string]any, err error) {
 }
 
 func queryRawStmtWithLimitInfo(stmt string, limit int, info *QueryLimitInfo) (ret []map[string]any, err error) {
-	return queryRawStmtRows(stmt, limit, info, false)
+	return queryRawStmtRows(stmt, limit, info, false, "")
 }
 
-func queryRawStmtRows(stmt string, limit int, info *QueryLimitInfo, enforceLimit bool) (ret []map[string]any, err error) {
-	rows, err := query(stmt)
+func queryRawStmtRows(stmt string, limit int, info *QueryLimitInfo, enforceLimit bool, boxID string) (ret []map[string]any, err error) {
+	rows, err := queryForBox(boxID, stmt)
 	if err != nil {
 		if strings.Contains(err.Error(), "syntax error") {
 			return

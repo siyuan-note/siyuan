@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const {ModuleKind, transpileModule} = require("typescript");
+const {ModuleKind, transpileModule} = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 const sass = require("sass");
 

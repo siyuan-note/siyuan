@@ -3,7 +3,7 @@ const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const createPreview = mode => {
     const source = readFileSync(path.join(__dirname, "../src/protyle/export/index.ts"), "utf8");
@@ -11,13 +11,13 @@ const createPreview = mode => {
         source.indexOf("const getExportPath =")), {compilerOptions: {target: ts.ScriptTarget.ES2021}}).outputText;
     let html;
     let time = 1000;
-    const renderPDF = new Function("window", "Constants", "ipcRenderer", "getAvailableExportPath", "getHostCapabilities",
+    const renderPDF = new Function("window", "Constants", "ipcRenderer", "getAvailableExportPath", "getHostCapabilities", "getJSEmbedRestriction",
         "getIconScript", "getSnippetCSS", "getSnippetJS", "getExportLanguages", "setInlineStyle", "getCustomFontStyle",
         "getPluginStyle", "fetchPost", "headingPageBreakControls", "Date", "replaceLocalPath", ts.transpileModule(readFileSync(path.join(__dirname, "../src/protyle/export/scriptLiteral.ts"), "utf8").replace("export const", "const"), {compilerOptions: {target: ts.ScriptTarget.ES2021}}).outputText + compiled + ";return renderPDF;")(
         {siyuan: {config: {appearance: {themeLight: "daylight"}, editor: {}, export: {}, system: {}},
             storage: {pdf: {paged: true}}, languages: {_kernel: {16: "Untitled"}}}},
         {LOCAL_EXPORTPDF: "pdf", SIYUAN_VERSION: "test", NODE_ENV: mode}, {invoke: async () => 0},
-        async () => "", () => ({}), () => "", () => "", () => "", () => "{}", async () => "", async () => "",
+        async () => "", () => ({}), () => undefined, () => "", () => "", () => "", () => "{}", async () => "", async () => "",
         async () => "", (_url, data) => html = data.content, () => "", {now: () => ++time}, name => name);
     return async () => {
         await renderPDF("root");

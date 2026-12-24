@@ -362,6 +362,9 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 	result.AnkiConnectNotebook = value.AnkiConnectNotebook
 	result.ShowOtherImageMasks = value.ShowOtherImageMasks
 	result.PreferredReviewSetID = value.PreferredReviewSetID
+	result.DocumentReviewMode = value.DocumentReviewMode
+	result.DocumentNormalOrder = value.DocumentNormalOrder
+	result.DocumentReinforcementOrder = value.DocumentReinforcementOrder
 	result.OpenMode = value.OpenMode
 	result.NewCardLimit = value.NewCardLimit
 	result.ReviewCardLimit = value.ReviewCardLimit
@@ -415,6 +418,10 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.DisplayImgName = value.DisplayImgName
 	result.DisplayImgTitleAbove = value.DisplayImgTitleAbove
 	result.DisplayImgAlt = value.DisplayImgAlt
+	if value.UploadImgMaxWidthPercent != nil {
+		uploadImgMaxWidthPercent := *value.UploadImgMaxWidthPercent
+		result.UploadImgMaxWidthPercent = &uploadImgMaxWidthPercent
+	}
 	result.DatabaseShowIcon = value.DatabaseShowIcon
 	result.DatabaseShowRelationIcon = value.DatabaseShowRelationIcon
 	result.DatabaseAttrShow = value.DatabaseAttrShow
@@ -450,6 +457,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.DynamicLoadBlocks = value.DynamicLoadBlocks
 	result.Justify = value.Justify
 	result.RTL = value.RTL
+	result.RTLFollowLang = value.RTLFollowLang
 	result.AutoDirection = value.AutoDirection
 	result.Spellcheck = value.Spellcheck
 	result.SpellcheckLanguages = value.SpellcheckLanguages
@@ -462,6 +470,7 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.BacklinkContainChildren = value.BacklinkContainChildren
 	result.BacklinkHideReference = value.BacklinkHideReference
 	result.BacklinkShowBottom = value.BacklinkShowBottom
+	result.BacklinkFontSize = value.BacklinkFontSize
 	result.BacklinkSort = value.BacklinkSort
 	result.BacklinkGlobalSort = value.BacklinkGlobalSort
 	result.BacklinkBlockSort = value.BacklinkBlockSort
@@ -559,6 +568,8 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.CloseTabOnDoubleClick = value.CloseTabOnDoubleClick
 	result.CloseWindowOnLastTabClosed = value.CloseWindowOnLastTabClosed
 	result.RestoreDocPosition = value.RestoreDocPosition
+	result.FixedPinnedDocs = value.FixedPinnedDocs
+	result.MobileFixedPinnedDocs = value.MobileFixedPinnedDocs
 	result.DocIconClickMode = value.DocIconClickMode
 	result.ParentDocTitleClickMode = value.ParentDocTitleClickMode
 	boxDocEnabled := value.BoxDocEnabled
@@ -690,6 +701,7 @@ func settingAppearancePayload(value *conf.Appearance) *apicontract.SettingAppear
 	result.CodeBlockThemeLight = value.CodeBlockThemeLight
 	result.CodeBlockThemeDark = value.CodeBlockThemeDark
 	result.Lang = value.Lang
+	result.LangOS = value.LangOS
 	result.ThemeJS = value.ThemeJS
 	result.CloseButtonBehavior = value.CloseButtonBehavior
 	result.HideToolbar = value.HideToolbar

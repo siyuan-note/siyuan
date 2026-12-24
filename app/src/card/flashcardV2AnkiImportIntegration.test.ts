@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeHtml, escapeAttr} from "../util/escape";
 
 const compile = (source: string) => transpileModule(source, {
@@ -16,7 +16,8 @@ const operation = forms.slice(forms.indexOf("export const createFlashcardV2Opera
     forms.indexOf("export const reportFlashcardV2Field =")).replace("export const", "const");
 const flush = async () => { for (let i = 0; i < 16; i++) { await Promise.resolve(); } };
 
-const setup = async (previewData: unknown = {noteTypes: [], decks: [], unsupported: []}) => {
+const setup = async (previewData: unknown = {noteTypes: [], decks: [], unsupported: []},
+    selection?: {folder: boolean, names: string[], mobile?: boolean}) => {
     let uuid = 0;
     const createFlashcardV2Operation = runInNewContext(compile(`${operation}\ncreateFlashcardV2Operation;`), {
         genUUID: () => `operation-${++uuid}`,
@@ -26,6 +27,9 @@ const setup = async (previewData: unknown = {noteTypes: [], decks: [], unsupport
         exports: helpers, require: () => ({createFlashcardV2Operation}),
     });
     let fileChange: () => void;
+    const files = selection ? selection.names.map(path => ({name: path.split("/").pop(), webkitRelativePath: path})) : [{name: "fixture.apkg"}];
+    const rows = files.map(() => ({textContent: "", classList: {toggle() {}}}));
+    const progress = {textContent: ""};
     const requests: Array<{url: string, data: Record<string, unknown>, signal?: AbortSignal, timeout?: number,
         success: (response: unknown) => void, failure?: (response: unknown) => void, settle: () => void}> = [];
     const confirmations: Array<{yes: () => void, no: () => void}> = [];
@@ -34,20 +38,21 @@ const setup = async (previewData: unknown = {noteTypes: [], decks: [], unsupport
         target: {value: string, disabled: boolean}, content: string, close: () => void}> = [];
     const exports = {} as {openFlashcardV2AnkiPreview: () => void};
     runInNewContext(compile(`${readiness}\n${preview}`), {
-        exports, createFlashcardV2AnkiImportState: helpers.createFlashcardV2AnkiImportState,
-        document: {createElement: () => ({files: [{name: "fixture.apkg"}], type: "", accept: "",
+        exports, genUUID: () => `operation-${++uuid}`, createFlashcardV2AnkiImportState: helpers.createFlashcardV2AnkiImportState,
+        document: {createElement: () => ({files, ...(selection ? {webkitdirectory: false} : {}), type: "", accept: "",
             addEventListener: (_event: string, cb: () => void) => { fileChange = cb; }, click() {}})},
         window: {siyuan: {notebooks: [{id: "notebook", name: "Notebook"}],
             languages: new Proxy({}, {get: (_, key) => String(key)})}},
         ContractFormData: class {constructor(value: unknown) { Object.assign(this, value); }},
         Dialog: class {
-            readonly element: {isConnected: boolean, dataset: Record<string, string>, querySelectorAll: () => unknown[], querySelector: () => unknown};
+            readonly element: {isConnected: boolean, dataset: Record<string, string>, querySelectorAll: (selector: string) => unknown[], querySelector: (selector: string) => unknown};
             constructor(private options: {beforeClose?: () => boolean, content: string}) {
                 const clicks: Array<() => void> = [];
                 const buttons = [0, 1].map(index => ({disabled: false, textContent: index === 0 ? "cancel" : "import",
-                    addEventListener: (_event: string, cb: () => void) => { clicks[index] = cb; }}));
+                    remove() {}, addEventListener: (_event: string, cb: () => void) => { clicks[index] = cb; }}));
                 const target = {value: "notebook", disabled: false};
-                this.element = {isConnected: true, dataset: {}, querySelectorAll: () => buttons, querySelector: () => target};
+                this.element = {isConnected: true, dataset: {}, querySelectorAll: selector => selector.includes("status") ? rows : buttons,
+                    querySelector: selector => selector.includes("progress") ? progress : target};
                 dialogs.push({clicks, buttons, target, content: options.content, close: () => this.destroy()});
             }
             destroy() {
@@ -57,8 +62,11 @@ const setup = async (previewData: unknown = {noteTypes: [], decks: [], unsupport
             }
         },
         confirmDialog: ({confirm, cancel}: {confirm: () => void, cancel: () => void}) => confirmations.push({yes: confirm, no: cancel}),
-        isMobile: () => false, statisticsItem: () => "", escapeHtml,
+        isMobile: () => selection?.mobile || false, statisticsItem: () => "", escapeHtml,
         escapeAttr, showMessage: (message: string) => messages.push(message),
+        fetchSyncPost: (url: string, data: Record<string, unknown>) => new Promise((resolve, reject) => {
+            requests.push({url, data, success: resolve, failure: reject, settle() {}});
+        }),
         fetchPost: (url: string, data: Record<string, unknown>, success: (response: unknown) => void,
             _headers?: unknown, failure?: (response: unknown) => void, signal?: AbortSignal, timeout?: number) =>
             new Promise<void>(settle => { requests.push({url, data, success, failure, signal, timeout, settle}); }),
@@ -66,14 +74,17 @@ const setup = async (previewData: unknown = {noteTypes: [], decks: [], unsupport
     const respond = async (index: number, data?: unknown, networkFailure = false) => {
         const request = requests[index];
         if (networkFailure) { request.failure?.({code: 400, msg: "Request timed out"}); }
-        else if (data !== undefined) { request.success({data}); }
+        else if (data !== undefined) { request.success({code: 0, data}); }
         request.settle();
         await flush();
     };
     exports.openFlashcardV2AnkiPreview();
+    if (selection) {
+        dialogs.shift().clicks[selection.folder ? 1 : 0]();
+    }
     fileChange();
-    await respond(0, previewData);
-    return {requests, dialogs, confirmations, messages, respond,
+    if (!selection) { await respond(0, previewData); }
+    return {requests, dialogs, confirmations, messages, respond, rows, progress,
         imports: () => requests.filter(request => request.url.endsWith("importAnkiPackage"))};
 };
 
@@ -232,5 +243,70 @@ test("Anki network failures are visible only while the preview remains open", as
             assert.equal(h.dialogs[0].buttons[1].disabled, false);
             assert.equal(h.dialogs[0].buttons[0].textContent, "cancel");
         }
+    }
+});
+
+test("Anki folder previews only packages and retries only failed writes with the same ID", async () => {
+    const h = await setup(undefined, {folder: true, names: ["dir/c.apkg", "dir/a.APKG", "dir/x.zip", "dir/b/<b>.apkg"]});
+    const dialog = h.dialogs[0];
+    assert.match(dialog.content, /dir\/b\/&lt;b>/);
+    assert.doesNotMatch(dialog.content, /x.zip/);
+    assert.equal(h.requests.length, 1);
+    await h.respond(0, {cardCount: 1, unsupported: ["warning"]});
+    assert.match(h.rows[0].textContent, /warning/);
+    await h.respond(1, undefined, true);
+    await h.respond(2, {cardCount: 2});
+    assert.equal(h.rows[1].textContent, "flashcardLoadFailed");
+    dialog.clicks[1]();
+    dialog.clicks[1]();
+    await h.respond(3, {state: "Active"});
+    assert.equal(h.imports().length, 1);
+    assert.equal(h.requests[4].data.preserveMissing, "true");
+    assert.equal(h.requests[4].data.notebookID, "notebook");
+    await h.respond(4, {cards: 1});
+    await h.respond(5, undefined, true);
+    assert.notEqual(h.requests[4].data.operationID, h.requests[5].data.operationID);
+    assert.equal(dialog.buttons[1].textContent, "retry");
+    assert.equal(dialog.target.disabled, true);
+    dialog.clicks[1]();
+    await h.respond(6, {state: "Active"});
+    assert.equal(h.requests[7].data.operationID, h.requests[5].data.operationID);
+    await h.respond(7, {cards: 2});
+    assert.equal(h.progress.textContent, "imported 2 / 3");
+    assert.equal(h.imports().length, 3);
+});
+
+test("Anki folder with one package preserves missing sources and an empty selection uploads nothing", async () => {
+    const empty = await setup(undefined, {folder: true, names: ["folder/file.txt"]});
+    assert.equal(empty.requests.length, 0);
+    assert.equal(empty.messages.length, 1);
+    const h = await setup(undefined, {folder: true, names: ["folder/file.apkg"]});
+    await h.respond(0, {cardCount: 1});
+    h.dialogs[0].clicks[1]();
+    await h.respond(1, {state: "Active"});
+    assert.equal(h.imports()[0].data.preserveMissing, "true");
+    await h.respond(2, {cards: 1});
+});
+
+test("closing a mobile multi-file import stops subsequent previews and writes", async () => {
+    for (const stage of ["preview", "readiness", "import"]) {
+        const h = await setup(undefined, {mobile: true, folder: false, names: ["a.apkg", "b.apkg"]});
+        const dialog = h.dialogs[0];
+        if (stage === "preview") {
+            dialog.close();
+            await h.respond(0, {cardCount: 1});
+            assert.equal(h.requests.length, 1);
+            continue;
+        }
+        await h.respond(0, {cardCount: 1});
+        await h.respond(1, {cardCount: 2});
+        dialog.clicks[1]();
+        if (stage === "readiness") { dialog.close(); }
+        await h.respond(2, {state: "Active"});
+        if (stage === "import") {
+            dialog.close();
+            await h.respond(3, {cards: 1});
+        }
+        assert.equal(h.imports().length, stage === "import" ? 1 : 0);
     }
 });

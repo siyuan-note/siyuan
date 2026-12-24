@@ -3,6 +3,7 @@ import {createMarkdownDiagramPreview} from "./diagramPreview";
 import {createMarkdownCapabilityToken} from "./identity";
 import {MARKDOWN_DOCUMENT_BYTES, MARKDOWN_RENDER_BYTES, MARKDOWN_RECOVERY_BYTES, markdownByteLength} from "./limits";
 import {externalMarkdownLink, markdownLinkDestination} from "./link";
+import {getBlockLinkID} from "../util/nodeID";
 import {createMarkdownPanelAnimation} from "./panelAnimation";
 import {createMarkdownResourcePolicy, isRelativeMarkdownResource, MarkdownResourceResolver} from "./resourcePolicy";
 
@@ -40,7 +41,7 @@ interface VditorInstance {
     vditor: {
         currentMode: MarkdownEditorMode;
         lute: Record<string, (...args: string[]) => string> & {GetEmojis(): Record<string, string>};
-        options: {hint: {emoji: Record<string, string>}; outline: {enable: boolean}};
+        options: {hint: {emoji: Record<string, string>}; outline: {enable: boolean}; preview: {maxWidth: number}};
         ir: VditorSurface;
         wysiwyg: VditorSurface;
         sv: VditorSurface;
@@ -48,7 +49,7 @@ interface VditorInstance {
         outline: {element: HTMLElement; toggle(vditor: unknown, show: boolean, focus: boolean): void; render?(vditor: unknown): string};
         undo: {addToUndoStack(vditor: unknown): void};
         hint?: {timeId?: number};
-        preview?: {render(vditor: unknown): void};
+        preview?: {previewElement: HTMLElement; render(vditor: unknown): void};
         find?: {element: HTMLElement};
     };
     getValue(): string;
@@ -81,6 +82,7 @@ export interface MarkdownEditorOptions {
     onHistoryChange?(state: {canUndo: boolean; canRedo: boolean}): void;
     onOutlineChange?(state: MarkdownOutlineState): void;
     onLink?(url: string): void;
+    onBlockLink?(blockID: string): void;
     onDocumentLink?(reference: string): void;
     resolveResource?: MarkdownResourceResolver;
     onResourceUnavailable?(reference?: string): void;
@@ -98,6 +100,7 @@ export interface MarkdownEditor {
     setMode(mode: MarkdownEditorMode): void;
     setTheme(theme: "light" | "dark"): void;
     setOutline(enabled: boolean): void;
+    setFullWidth(enabled: boolean): void;
     undo(): void;
     redo(): void;
     refreshResources(): void;
@@ -116,6 +119,9 @@ const createVditor: MarkdownVditorFactory = (element, settings) => {
     const Constructor = dependency.default ?? dependency;
     return new Constructor(element, settings);
 };
+
+// 与主编辑器的默认明暗代码主题保持一致。
+const markdownCodeTheme = (dark: boolean) => dark ? "base16/dracula" : "github";
 
 const languages = new Set(["de_DE", "en_US", "es_ES", "fr_FR", "ja_JP", "ko_KR", "pt_BR", "ru_RU", "sv_SE", "vi_VN", "zh_CN", "zh_TW"]);
 export const markdownEditorLanguage = (language = "en_US"): string => {
@@ -369,7 +375,9 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
     const followLink = (link: Element) => {
         const destination = markdownLinkDestination(link, policy.originalAttribute);
         if (!destination) return;
-        if (externalMarkdownLink(destination)) options.onLink?.(destination);
+        const blockID = getBlockLinkID(destination);
+        if (blockID && options.onBlockLink) options.onBlockLink(blockID);
+        else if (externalMarkdownLink(destination)) options.onLink?.(destination);
         else options.onDocumentLink?.(destination);
     };
 
@@ -530,6 +538,26 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         policy.hydrate(element);
     };
 
+    let fullWidth = false;
+    // Vditor 只监听窗口缩放，文件树展开、折叠或调整宽度时也需要按实际编辑区重算两侧留白。
+    const updatePadding = () => {
+        if (destroyed || instance.getCurrentMode() === "sv") return;
+        const surface = activeSurface().element;
+        if (fullWidth) {
+            const gutter = "var(--markdown-heading-gutter, 10px)";
+            if (surface.style.paddingLeft !== gutter) surface.style.paddingLeft = gutter;
+            if (surface.style.paddingRight !== gutter) surface.style.paddingRight = gutter;
+            return;
+        }
+        // 与 Vditor setPadding 的窄屏阈值和标题标记留白保持一致。
+        const minimum = element.ownerDocument.defaultView.innerWidth <= 520 ? 10 : 35;
+        const padding = Math.max(minimum, (surface.parentElement.clientWidth - instance.vditor.options.preview.maxWidth) / 2);
+        surface.style.paddingLeft = padding + "px";
+        surface.style.paddingRight = padding + "px";
+    };
+    const widthObserver = new ResizeObserver(updatePadding);
+    // 切换模式和拖动大纲时 Vditor 会重写行内边距，即使编辑器外框大小不变。
+    const paddingObserver = new MutationObserver(updatePadding);
     const destroy = () => {
         if (destroyed) return;
         destroyed = true;
@@ -540,6 +568,8 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         observer.disconnect();
         historyObserver.disconnect();
         popoverObserver?.disconnect();
+        widthObserver.disconnect();
+        paddingObserver.disconnect();
         element.ownerDocument.defaultView.removeEventListener("resize", resizeOutline, true);
         outlineAnimation?.destroy();
         diagrams.destroy();
@@ -570,8 +600,8 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                 toolbar: ["headings", "bold", "italic", "link", "list", "undo", "redo", "edit-mode"],
                 preview: {mode: recoverySourceOnly ? "editor" : "both", actions: [], delay: 150, markdown: {sanitize: true},
                     theme: {current: dark ? "dark" : "light"},
-                    hljs: {style: dark ? "github-dark" : "github"},
-                    math: {engine: "KaTeX"}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
+                    hljs: {style: markdownCodeTheme(dark)},
+                    math: {engine: "KaTeX", inlineDigit: true}, render: {media: {enable: false}, diagram: {enable: false}}, transform: policy.sanitize,
                     parse: () => {
                         policy.hydrate(element);
                         if (finishInitialPreview) {
@@ -602,7 +632,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                 after: () => queueMicrotask(() => {
                     try {
                         if (destroyed) return;
-                        if (instance.version !== "4.0.2-alpha.14") throw new Error("Unsupported Markdown editor version");
+                        if (instance.version !== "4.0.2-alpha.17") throw new Error("Unsupported Markdown editor version");
                         if (element.id) instance.vditor.outline.element.id = `${element.id}-outline`;
                         outlineAnimation = createMarkdownPanelAnimation({
                             element: instance.vditor.outline.element,
@@ -627,7 +657,7 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
                                     if (visible) closingOutlineVersion = undefined;
                                 }
                             },
-                            styleTargets: () => [{element: activeSurface().element, properties: ["padding-left", "padding-right"]}],
+                            styleTargets: () => fullWidth ? [] : [{element: activeSurface().element, properties: ["padding-left", "padding-right"]}],
                         });
                         // 内部控件提供模式与快捷键入口，历史操作由标题行调用同一套撤销记录。
                         instance.vditor.toolbar.element.hidden = true;
@@ -691,6 +721,10 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         }
     });
 
+    const previewOptions = instance.vditor.options.preview;
+    const defaultWidth = previewOptions.maxWidth;
+    widthObserver.observe(element);
+
     // 先收敛过渡，Vditor 随后的 resize 计算才能读取最终面板宽度。
     element.ownerDocument.defaultView.addEventListener("resize", resizeOutline, true);
     return {
@@ -712,8 +746,23 @@ export const createMarkdownEditor = async (options: MarkdownEditorOptions,
         },
         setTheme(theme) {
             if (destroyed) return;
-            instance.setTheme(theme === "dark" ? "dark" : "classic", theme, theme === "dark" ? "github-dark" : "github");
+            instance.setTheme(theme === "dark" ? "dark" : "classic", theme, markdownCodeTheme(theme === "dark"));
             diagrams.setTheme(theme === "dark");
+        },
+        setFullWidth(enabled) {
+            if (destroyed) return;
+            fullWidth = enabled;
+            element.classList.toggle("markdown-editor--full-width", enabled);
+            paddingObserver.disconnect();
+            if (enabled) {
+                for (const surface of [instance.vditor.ir, instance.vditor.wysiwyg]) {
+                    paddingObserver.observe(surface.element, {attributes: true, attributeFilter: ["style"]});
+                }
+            }
+            previewOptions.maxWidth = enabled ? Number.MAX_SAFE_INTEGER : defaultWidth;
+            const preview = instance.vditor.preview?.previewElement;
+            if (preview) preview.style.maxWidth = enabled ? "none" : defaultWidth + "px";
+            updatePadding();
         },
         setOutline(enabled) {
             if (destroyed || !ready || isComposing()) return;

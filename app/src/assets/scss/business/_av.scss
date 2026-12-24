@@ -1,4 +1,101 @@
+@use "../util/mixin";
 @use "block";
+
+.av__chart {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+
+  details {
+    margin: 8px 0;
+  }
+
+  details > summary {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-block-size: var(--b3-ui-list-height, 28px);
+    list-style: none;
+    cursor: pointer;
+    color: var(--b3-theme-on-surface);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+  }
+
+  details[open] > summary > .b3-list-item__arrow {
+    transform: rotate(90deg);
+  }
+
+  button:focus-visible {
+    @include mixin.focus-ring(2px, -2px);
+  }
+
+  table {
+    border-collapse: collapse;
+    margin-top: 8px;
+    max-width: 100%;
+    font-size: 87.5%;
+  }
+
+  th {
+    background-color: var(--b3-table-even-background);
+  }
+
+  td, th {
+    padding: 4px 12px;
+    overflow-wrap: anywhere;
+    border-bottom: 1px solid var(--b3-border-color);
+    text-align: start;
+
+    &:last-child {
+      text-align: end;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.av__chart-settings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px clamp(4px, 2%, 16px);
+  margin-block: 8px;
+}
+
+.av__chart-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: center;
+  gap: 1px 4px;
+  font-size: var(--b3-font-size, 14px);
+  max-inline-size: min(100%, 16em);
+  text-align: start;
+  white-space: nowrap;
+
+  svg {
+    inline-size: .7em;
+    block-size: .7em;
+  }
+}
+
+.av__chart-caption {
+  grid-column: 1 / -1;
+  color: var(--b3-theme-on-surface-light);
+}
+
+.av__chart-pages {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.av__chart-plot {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 40vh, 400px);
+}
 
 .av__cell-plain-preview {
   white-space: pre-wrap;
@@ -484,15 +581,6 @@
       &.av__row--hl {
         background-color: var(--b3-theme-primary-lightest);
 
-        &::before {
-          content: "";
-          position: absolute;
-          inset: 0;
-          border-radius: var(--b3-border-radius);
-          box-shadow: 0 1px 2px var(--b3-border-color);
-          pointer-events: none;
-        }
-
         > .av__cell {
           background-color: transparent;
         }
@@ -520,6 +608,13 @@
           flex: 1 1 12em;
           min-width: 8em;
           max-width: none;
+        }
+
+        &[data-dtype="date"],
+        &[data-dtype="created"],
+        &[data-dtype="updated"],
+        &[data-dtype="number"] {
+          color: var(--b3-theme-on-surface);
         }
       }
     }
@@ -587,13 +682,37 @@
     overflow-y: hidden;
     cursor: auto;
 
-    &--grouped {
-      width: 100%;
+    &--grouped > .av__scroll > .av__group-title {
+      contain: inline-size;
     }
 
     &.fn__block {
       overflow: visible;
+
+      // 卡片、看板等视图没有表格的横向滚动容器，大字号或长翻译下由工具栏自身滚动。
+      > .av__header > .av__views--mobile {
+        overflow-x: auto;
+      }
     }
+  }
+
+  // 分组内容折叠后，继续用可见列和表头控件撑开工具栏。
+  &__group-width {
+    display: flex;
+    font-size: 87.5%;
+    height: 0;
+    overflow: clip;
+    visibility: hidden;
+
+    > span {
+      flex-shrink: 0;
+    }
+  }
+
+  &__row--header > .block__icons > .block__icon svg,
+  &__group-width > .block__icons > .block__icon svg {
+    height: 1em;
+    width: 1em;
   }
 
   &__pulse {
@@ -741,6 +860,14 @@
       @extend .block__icon--inset;
       --b3-icon-background-inset: 4px;
       min-height: 32px;
+
+      // 窄屏收紧图标内部留白，保留相邻按钮的触控间隔。
+      &:not(.av__mobile-view) {
+        --b3-icon-background-inset: 3px;
+        flex: 0 1 calc(1em + 16px);
+        min-width: max(24px, 1em + 8px);
+        padding-inline: 1px;
+      }
     }
 
     > [data-type="av-filter"] {
@@ -748,7 +875,13 @@
     }
 
     > .av__new {
+      --b3-av-new-padding: 4px;
       flex-shrink: 0;
+
+      .b3-button {
+        min-width: 28px;
+        min-height: 28px;
+      }
     }
 
     > .av__search,
@@ -793,16 +926,15 @@
       font-size: inherit;
       line-height: 1.625;
       min-height: 24px;
-      transition: var(--b3-background-transition);
 
-      &:hover,
+      &:where(:not(:disabled, [aria-disabled="true"])):hover,
       &:focus-visible {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 88%, black);
         box-shadow: none;
       }
 
-      &:active {
+      &:where(:not(:disabled, [aria-disabled="true"])):active {
         background-color: var(--b3-theme-primary);
         background-color: color-mix(in srgb, var(--b3-theme-primary) 80%, black);
         box-shadow: none;
@@ -810,7 +942,7 @@
 
       &:first-child {
         border-radius: var(--b3-border-radius) 0 0 var(--b3-border-radius);
-        padding: 0 .5em;
+        padding: 0 var(--b3-av-new-padding, .5em);
       }
 
       &:last-child {
@@ -919,15 +1051,16 @@
       background-color: var(--b3-menu-background);
       box-shadow: none;
       outline: none;
+      @include mixin.control-transition(border-color, box-shadow);
 
-      &:hover {
-        background-color: var(--b3-menu-background);
+      &:where(:not(:disabled, [aria-disabled="true"])):hover {
+        border-color: mixin.$field-hover-border;
         box-shadow: none;
       }
 
       &:focus {
-        border-color: var(--b3-theme-primary-light);
-        box-shadow: 0 0 0 .6px var(--b3-theme-primary-lighter);
+        border-color: mixin.$focus-color;
+        box-shadow: mixin.$field-focus-shadow;
       }
     }
 
@@ -1034,6 +1167,7 @@
 
     &:not(.av__richtext-editor--sheet) {
       position: absolute;
+      resize: horizontal;
       box-sizing: border-box;
       border: 1px solid var(--b3-border-color);
       border-radius: var(--b3-border-radius-b);
@@ -1108,7 +1242,7 @@
 
   &__row {
     display: flex;
-    border-bottom: 1px solid var(--b3-theme-surface-lighter);
+    border-bottom: 1px solid var(--b3-av-grid-line, var(--b3-theme-surface-lighter));
     position: relative;
     font-size: 87.5%;
 
@@ -1159,11 +1293,9 @@
 
     &--header {
       z-index: 3;
-
-      & > .block__icons > .block__icon svg {
-        height: 1em;
-        width: 1em;
-      }
+      border-bottom-color: var(--b3-border-color);
+      color: var(--b3-theme-on-surface);
+      font-weight: 500;
     }
 
     &--footer {
@@ -1283,11 +1415,12 @@
         position: absolute;
         border-radius: inherit;
         background-color: var(--b3-av-item-background, var(--b3-theme-background));
+        opacity: var(--b3-av-item-opacity, 1);
       }
 
       &:hover {
         &:not(.av__gallery-item--select)::before {
-          background-color: var(--b3-theme-surface-light);
+          background-color: var(--b3-av-item-background, var(--b3-theme-surface-light));
         }
 
         .av__gallery-actions {
@@ -1411,7 +1544,7 @@
       white-space: nowrap;
       font-size: 85%;
       min-height: calc(1.625em + 4px);
-      padding: 5px 4px;
+      padding: 6px;
 
       &--compact {
         display: flex;
@@ -1459,6 +1592,10 @@
         border-right: 0;
         min-height: calc(1.625em + 4px);
 
+        &[data-dtype="block"] .av__cellprimary {
+          font-weight: 600;
+        }
+
         &:hover {
           background-color: var(--b3-list-hover);
           border-radius: var(--b3-border-radius);
@@ -1500,7 +1637,7 @@
     }
 
     &-name {
-      opacity: 0.38;
+      color: var(--b3-theme-on-surface);
       padding: 2px 4px;
       width: 100%;
       white-space: normal;
@@ -1510,7 +1647,7 @@
     &-tip {
       box-sizing: border-box;
       display: none;
-      opacity: 0.38;
+      color: var(--b3-theme-on-surface-light);
       padding: 2px 4px;
       width: 100%;
       position: absolute;
@@ -1659,7 +1796,7 @@
       }
 
       &--select {
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         border-color: var(--b3-theme-primary);
       }
     }
@@ -1670,7 +1807,7 @@
     position: relative;
     padding: 5px 8px;
     flex-shrink: 0;
-    border-right: 1px solid var(--b3-theme-surface-lighter);
+    border-right: 1px solid var(--b3-av-grid-line, var(--b3-theme-surface-lighter));
     overflow: hidden;
     cursor: pointer;
     //  display: flex; 不需要使用，否则 av__celltext 会占满单元格，导致链接列点击空白无法进行编辑
@@ -1748,6 +1885,18 @@
 
     &[data-wrap="false"] {
       white-space: nowrap;
+
+      &[data-dtype="date"] .av__celltext,
+      &[data-dtype="created"] .av__celltext,
+      &[data-dtype="updated"] .av__celltext {
+        display: block;
+        text-overflow: ellipsis;
+      }
+    }
+
+    &[data-dtype="number"],
+    &[data-dtype="date"] {
+      font-variant-numeric: tabular-nums;
     }
 
     &.dragover__left::after,
@@ -1769,24 +1918,26 @@
       right: -2.5px;
     }
 
-    &--select {
-      background-color: var(--b3-theme-primary-lightest);
-
-      &::after {
-        content: '';
-        position: absolute;
-        top: 2px;
-        left: 2px;
-        right: 2px;
-        bottom: 2px;
-        border-radius: var(--b3-border-radius-s);
-        box-shadow: 0 0 0 2px var(--b3-theme-primary-lighter);
-        pointer-events: none;
-      }
+    &--select,
+    &--active {
+      // 将选区叠在条件配色和单元格自定义底色上，拖动填充时也能看清覆盖范围。
+      background-image: linear-gradient(var(--b3-theme-primary-lightest), var(--b3-theme-primary-lightest));
     }
 
-    &--active {
-      background-color: var(--b3-theme-primary-lightest);
+    &--select::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      right: 2px;
+      bottom: 2px;
+      border-radius: var(--b3-border-radius-s);
+      box-shadow: 0 0 0 2px var(--b3-theme-primary-lighter);
+      pointer-events: none;
+    }
+
+    &--active.av__cell--select::after {
+      box-shadow: 0 0 0 2px var(--b3-theme-primary);
     }
 
     &--header {
@@ -2598,31 +2749,12 @@
         position: absolute;
         inset: 0;
         background-color: var(--b3-av-kanban-background);
-        opacity: 0.16;
+        opacity: .14;
         border-radius: inherit;
       }
 
-      .av__gallery-item {
-        position: relative;
-        box-shadow: rgba(0, 0, 0, 0.04) 0 2px 4px 0, var(--b3-av-kanban-background) 0 0 0 1px;
-
-        &::before {
-          background-color: var(--b3-av-item-background, var(--b3-av-kanban-background));
-          opacity: var(--b3-av-item-opacity, 0.26);
-        }
-
-        &:hover:not(.av__gallery-item--select)::before {
-          background-color: var(--b3-av-item-background, var(--b3-av-kanban-background));
-          opacity: var(--b3-av-item-opacity, 0.38);
-        }
-      }
-
-      .av__gallery-cover {
-        border-bottom-color: var(--b3-av-kanban-background);
-      }
-
       .av__gallery-add {
-        box-shadow: rgba(0, 0, 0, 0.04) 0 2px 4px 0, var(--b3-av-kanban-background) 0 0 0 1px;
+        box-shadow: inset 0 0 0 1px var(--b3-border-color);
 
         &::before {
           content: "";
@@ -2630,15 +2762,14 @@
           inset: 0;
           background-color: var(--b3-av-kanban-background);
           border-radius: inherit;
-          opacity: 0.26;
+          opacity: .1;
         }
 
         &:hover {
           background-color: transparent;
 
           &::before {
-            background-color: var(--b3-av-kanban-background);
-            opacity: 0.38;
+            opacity: .24;
           }
         }
       }
@@ -2928,12 +3059,20 @@ img.av__cellassetimg {
     white-space: nowrap;
   }
 
-  .av__relation-table-check {
-    background-color: var(--b3-menu-background);
-    left: 0;
-    padding: 8px;
+  .av__relation-table-check,
+  .av__relation-table-primary {
+    // 主题菜单和单元格底色可能半透明，固定列需要不透明的底层遮住滚动内容。
+    --b3-av-cell-background: var(--b3-menu-background);
+    background-color: Canvas;
+    background-image: linear-gradient(var(--b3-av-cell-background), var(--b3-av-cell-background)),
+      linear-gradient(var(--b3-theme-background), var(--b3-theme-background));
     position: sticky;
     z-index: 2;
+  }
+
+  .av__relation-table-check {
+    left: 0;
+    padding: 8px;
 
     svg {
       height: 16px;
@@ -2942,10 +3081,7 @@ img.av__cellassetimg {
   }
 
   .av__relation-table-primary {
-    background-color: var(--b3-menu-background);
     left: 32px;
-    position: sticky;
-    z-index: 2;
 
     .fn__grab {
       cursor: grab;
@@ -3459,6 +3595,39 @@ img.av__cellassetimg {
     white-space: nowrap;
   }
 
+  &-bound-icon {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: 4px 8px;
+    align-items: center;
+    font-size: max(14px, 87.5%);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+
+    > .ft__smaller {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &-icon-row {
+    grid-column: 1 / 3;
+    overflow-wrap: anywhere;
+  }
+
+  &-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    font-size: 14px;
+    line-height: 1;
+    margin-right: 4px;
+    object-fit: contain;
+  }
+
   &-field[data-template-assignment] {
     > .av__automation-value {
       grid-column: 1 / -1;
@@ -3606,6 +3775,7 @@ img.av__cellassetimg {
 .av__sub-items {
   display: inline-flex;
   align-items: center;
+  height: 1.625em;
   position: absolute;
   left: 8px;
   top: 5px;
@@ -3618,17 +3788,48 @@ img.av__cellassetimg {
     box-sizing: border-box;
   }
 
-  .av__sub-items-space {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 24px;
-    height: 24px;
-    color: var(--b3-theme-on-surface);
+  &--leaf {
+    opacity: 0;
     pointer-events: none;
 
+    &:focus-within {
+      opacity: 1;
+      pointer-events: auto;
+    }
+  }
+}
+
+@media (any-hover: hover) {
+  .av__row:hover .av__sub-items--leaf {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.av__sub-items-end {
+  > div {
+    position: sticky;
+    left: 0;
+    width: fit-content;
+    display: flex;
+  }
+
+  .av[data-av-type="table"] & {
+    border-bottom: 1px solid var(--b3-av-grid-line, var(--b3-theme-surface-lighter));
+
+    > div {
+      // 为行首复选框及两侧外边距预留空间。
+      margin-left: calc(1.25em * .875 + 10px);
+      left: calc(1.25em * .875 + 10px);
+    }
+  }
+
+  .av__button {
+    margin: 0;
+    min-height: 36px;
+
     svg {
-      width: 14px;
+      width: 24px;
       height: 14px;
     }
   }
@@ -3639,12 +3840,25 @@ img.av__cellassetimg {
   color: var(--b3-theme-on-surface);
 }
 
+// 保持冻结列容器不透明，横向滚动时遮住下方的单元格。
+.av__row--filter-mismatch:not(.av__row--select):not(.av__row--hl):not(:focus-within) {
+  > .av__cell:not(.av__cell--select):not(.av__cell--active),
+  > .av__colsticky > .av__cell:not(.av__cell--select):not(.av__cell--active) {
+    opacity: .7;
+  }
+}
+
 .av__sub-items-count {
   display: flex;
   align-items: center;
   font-size: 75%;
   padding: 4px 8px;
   white-space: nowrap;
+}
+
+// 与左侧返回按钮占用的宽度对称，移动端的返回按钮位于独立标题栏。
+.av__sub-items-title {
+  margin-right: 28px;
 }
 
 .av__sub-items-preview {

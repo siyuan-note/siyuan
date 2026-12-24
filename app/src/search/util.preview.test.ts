@@ -2,22 +2,26 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const source = readFileSync(__dirname + "/util.ts", "utf8");
-const code = transpileModule(source.slice(source.indexOf("export const getArticle ="),
-    source.indexOf("export const replace =")), {
+const code = transpileModule(source.slice(source.indexOf("const scrollToCurrent ="),
+    source.indexOf("export const replace =")).replace("const renderNextSearchMark =", "export const renderNextSearchMark ="), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-test("search preview applies query, attributes and rich title only after document navigation completes", () => {
+test("search preview applies query, attributes and title after navigation without taking focus", () => {
     const callbacks: Array<(response: unknown) => void> = [];
-    let render: {beforeAVRender: () => void, afterCB: () => void, isValid: () => boolean};
+    let render: {beforeAVRender: () => void, afterCB: () => void, isValid: () => boolean, suppressFocus: boolean};
     const applied: string[] = [];
     let current = true;
     const protyle = {notebookId: "box", scroll: {lastScrollTop: 3}, query: {key: "old"},
         contentElement: {classList: {add() {}, remove() {}}}, options: {render: {title: true}},
-        title: {render: () => applied.push("title")}, wysiwyg: {renderCustom: () => applied.push("attributes")}};
+        title: {render: (_owner: unknown, _response: unknown, suppressFocus: boolean) => {
+            assert.equal(suppressFocus, true);
+            applied.push("title");
+        }}, wysiwyg: {renderCustom: () => applied.push("attributes")}};
     const api: {getArticle?: (options: unknown) => void} = {};
     runInNewContext(code, {exports: api,
         window: {siyuan: {config: {editor: {dynamicLoadBlocks: 128}}}}, Constants: {CB_GET_HTML: "html"},
@@ -30,6 +34,7 @@ test("search preview applies query, attributes and rich title only after documen
     api.getArticle({id: "new-root", edit: {protyle}, value: "new"});
     callbacks[0]({code: 0, data: {ial: {title: "New title"}}});
     callbacks[1]({code: 0, data: {rootID: "new-root"}});
+    assert.equal(render.suppressFocus, true);
     assert.equal(protyle.query.key, "old");
     assert.deepEqual(applied, []);
     render.beforeAVRender();
@@ -106,4 +111,87 @@ test("search preview reveals only the current result after positioning or a rend
     const failed = await preview("failed");
     failed.onAVRenderError();
     assert.equal(classes.has("fn__hidden"), false);
+});
+
+test("search breadcrumbs follow identical hits across results and wrap without moving focus", {skip: !canRunBrowser}, async () => {
+    const output = await runBrowserCase(async sources => {
+        const input = document.createElement("input");
+        const editor = document.createElement("div");
+        editor.className = "protyle-wysiwyg";
+        editor.id = "searchPreview";
+        document.body.append(input, editor);
+        input.focus();
+        Object.assign(window, {siyuan: {config: {editor: {dynamicLoadBlocks: 128}}}});
+        const requested: string[] = [];
+        const dependencies: any = {
+            refreshUndoButtons() {}, waitForPendingTransactions: async () => {},
+            fetchPost: (_url: string, data: {id: string}) => requested.push(data.id),
+            restoreTableVirtualizationDOM() {}, getNoContainerElement: (element: Element) => element,
+        };
+        for (const module of [sources.closest, sources.breadcrumb, sources.marks]) {
+            new Function("exports", "require", module)(dependencies, () => dependencies);
+        }
+        const breadcrumb = Object.create(dependencies.Breadcrumb.prototype);
+        breadcrumb.renderRequestID = 0;
+        breadcrumb.element = document.createElement("div");
+        const protyle = {
+            element: editor, wysiwyg: {element: editor}, contentElement: editor, breadcrumb,
+            options: {render: {breadcrumb: true}}, block: {rootID: "doc", id: ""}, scroll: {},
+            highlight: {mark: new Highlight(), markHL: new Highlight(), ranges: [] as Range[], rangeIndex: 0,
+                styleElement: document.createElement("style")},
+        };
+        for (const css of [true, false]) {
+            protyle.highlight.ranges = [];
+            const api: any = {};
+            let ready: () => void;
+            const context = {
+                ...dependencies, exports: api, isSupportCSSHL: () => css, Constants: {CB_GET_HTML: "html"},
+                beginSearchPreviewRequest: () => () => true, isEncryptedBox: () => false, addLoading() {},
+                checkFold: (_id: string, cb: (zoom: boolean) => void) => cb(false),
+                fetchPost: (_url: string, _data: unknown, cb: (response: unknown) => void) => cb({code: 0, data: {keywords: ["same"]}}),
+                onGet: async (options: any) => {
+                    options.beforeAVRender();
+                    await breadcrumb.render(protyle);
+                    await options.afterAVRender();
+                    if (!css) ready();
+                },
+                locateSearchAVPreview: async (): Promise<undefined> => undefined,
+                searchMarkRender: (owner: unknown, keys: string[], id: string, position: () => void) =>
+                    dependencies.searchMarkRender(owner, keys, id, () => { position(); ready(); }),
+            };
+            new Function(...Object.keys(context), sources.preview)(...Object.values(context));
+            const check = async (id: string) => {
+                await Promise.resolve();
+                if (requested.length !== 1 || requested[0] !== id || document.activeElement !== input) {
+                    throw Error(`CSS highlights: ${css}, expected ${id}, requested ${requested} or lost focus`);
+                }
+                requested.length = 0;
+            };
+            for (const id of ["first", "second"]) {
+                protyle.block.id = id;
+                editor.innerHTML = ["first", "second", "third"].map(block =>
+                    `<div data-type="NodeParagraph" data-node-id="${block}">${css ? "same" : '<span data-type="search-mark">same</span>'}</div>`).join("");
+                await new Promise<void>(resolve => {
+                    ready = resolve;
+                    api.getArticle({id, edit: {protyle}, value: "same"});
+                });
+                await check(id);
+            }
+            for (const id of ["third", "first", "second"]) {
+                api.renderNextSearchMark({id: "second", edit: {protyle}});
+                await check(id);
+                await breadcrumb.render(protyle, true);
+                await check(id);
+            }
+            getSelection().collapse(editor.lastElementChild.firstChild, 0);
+            await breadcrumb.render(protyle);
+            await check("third");
+            getSelection().removeAllRanges();
+        }
+        return "Passed";
+    }, {...browserSources({
+        closest: "src/protyle/util/hasClosest.ts", breadcrumb: "src/protyle/breadcrumb/index.ts",
+        marks: "src/protyle/render/searchMarkRender.ts",
+    }), preview: code}, "", {show: false});
+    assert.match(output, /Passed/);
 });

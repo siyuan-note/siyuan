@@ -13,7 +13,8 @@ body {
   --b3-snackbar-right: 30px;
   --b3-snackbar-top: max(22px, calc(var(--b3-window-controls-height, 0px) + 16px));
   --mobile-top-safe-area: env(safe-area-inset-top);
-  --mobile-topbar-height: 48px;
+  --mobile-toolbar-control-size: 48px;
+  --mobile-topbar-height: var(--mobile-toolbar-control-size);
   --mobile-breadcrumb-height: 42px;
   --mobile-bottom-bar-height: 48px;
   --mobile-bottom-bar-gap: 8px;
@@ -70,19 +71,6 @@ html[data-frontend="mobile"] body.body--android {
     }
   }
 
-  // 背景延伸到手势导航区域，渐变使滚动内容平滑过渡到系统手势条。
-  &::after {
-    position: fixed;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    z-index: 4;
-    height: calc(var(--android-navigation-bar-height, 0px) * 2);
-    pointer-events: none;
-    background: linear-gradient(to bottom, transparent, var(--b3-theme-background));
-    content: "";
-  }
-
   .protyle-wysiwyg[data-readonly="false"] span[data-type~="inline-math"] {
     // 继承父节点的编辑状态，避免原生光标经过公式时断开输入法连接；输入前由编辑器校正公式边界。
     -webkit-user-modify: inherit;
@@ -121,10 +109,22 @@ body.mobile-keyboard--open {
   -webkit-user-select: none;
   user-select: none;
 
-  > .protyle-breadcrumb__icon {
+  > [data-type="mobile-menu"] {
+    align-self: center;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    min-height: var(--mobile-breadcrumb-control-size, 36px);
+
+    > .protyle-breadcrumb__icon {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+
+  &__actions > .block__icon {
+    min-width: var(--mobile-breadcrumb-control-size, 36px);
+    min-height: var(--mobile-breadcrumb-control-size, 36px);
+    justify-content: center;
+    margin-left: var(--mobile-breadcrumb-control-gap, 0);
   }
 
   &--fullscreen {
@@ -180,6 +180,35 @@ body.mobile-keyboard--open {
     --file-tree-indent: 22px;
     --file-tree-toggle-size: 32px;
     --file-tree-toggle-padding: 8px;
+
+    > .b3-list-item__text {
+      overflow-x: auto;
+      scrollbar-width: none;
+      animation: none;
+
+      &[data-title-fade="right"] {
+        mask-image: linear-gradient(to left, transparent, #000 12px);
+      }
+
+      &[data-title-fade="both"] {
+        mask-image: linear-gradient(to right, transparent, #000 12px, #000 calc(100% - 12px), transparent);
+      }
+
+      &[data-title-fade="left"] {
+        mask-image: linear-gradient(to right, transparent, #000 12px);
+      }
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+  }
+
+  @container file-tree (min-width: 0px) {
+    .file-tree__row {
+      --file-tree-indent: clamp(12px, 25cqi - 64px, 22px);
+      --file-tree-offset: min(calc(var(--file-tree-depth) * var(--file-tree-indent)), max(0px, 100cqi - 224px));
+    }
   }
 
   .b3-list-item__toggle--hl {
@@ -307,14 +336,20 @@ body.mobile-keyboard--open {
       opacity: .38;
     }
 
-    &--active,
-    &:not(.toolbar__icon-deactivate):active {
-      background-color: var(--b3-list-hover);
+    &--active {
+      color: var(--b3-theme-primary-text, var(--b3-theme-on-surface));
+      background-color: var(--b3-list-focus, var(--b3-list-hover));
     }
 
-    @media (hover: hover) {
-      &:not(.toolbar__icon-deactivate):hover {
+    &:not(.toolbar__icon-deactivate, .toolbar__icon--active, [disabled]) {
+      &:active {
         background-color: var(--b3-list-hover);
+      }
+
+      @media (hover: hover) {
+        &:hover {
+          background-color: var(--b3-list-hover);
+        }
       }
     }
 
@@ -333,8 +368,8 @@ body.mobile-keyboard--open {
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 48px;
-    height: 48px;
+    width: var(--mobile-toolbar-control-size);
+    height: var(--mobile-toolbar-control-size);
     padding: 0;
     flex-shrink: 0;
     border: 0;
@@ -350,6 +385,11 @@ body.mobile-keyboard--open {
     svg {
       width: 20px;
       height: 20px;
+    }
+
+    > .b3-loading {
+      color: var(--b3-loading-color, inherit);
+      pointer-events: none;
     }
 
     &:active {
@@ -489,11 +529,11 @@ body.mobile-keyboard--open {
 
 #sidebar,
 #sidebarRight {
-  background-color: var(--b3-theme-background);
+  background-color: var(--b3-sidebar-background, var(--b3-theme-background));
 
   .toolbar {
     &--dark {
-      background-color: var(--b3-theme-background);
+      background-color: var(--b3-sidebar-background, var(--b3-theme-background));
     }
 
     &__icon {
@@ -779,10 +819,14 @@ body.mobile-topbar--merged {
   // 绝对定位的主编辑器需继承键盘占位，保持软键盘与工具栏菜单切换时的滚动视口高度。
   padding-bottom: inherit;
 
-  &.protyle--database-row-navigation > .protyle-breadcrumb > .protyle-breadcrumb__icon {
-    min-width: 24px;
-    overflow: hidden;
-    text-overflow: ellipsis;
+  &.protyle--database-row-navigation {
+    // 数据库行预览还需容纳前后两条记录的导航按钮。
+    --mobile-breadcrumb-control-size: 24px;
+    --mobile-breadcrumb-control-gap: 8px;
+
+    > .protyle-breadcrumb > [data-type="mobile-menu"] {
+      min-width: var(--mobile-breadcrumb-control-size);
+    }
   }
 
   > .protyle-breadcrumb {
@@ -796,6 +840,13 @@ body.mobile-topbar--merged {
     border-radius: 0;
     transform: translate3d(0, var(--mobile-bar-translate-y, 0), 0);
     will-change: transform;
+  }
+
+  > .protyle__formatting {
+    top: auto;
+    bottom: calc(var(--mobile-bottom-bar-offset) + 12px);
+    right: calc(env(safe-area-inset-right) + 16px);
+    max-width: calc(100% - env(safe-area-inset-left) - env(safe-area-inset-right) - 32px);
   }
 
   > .protyle-content {
@@ -1217,6 +1268,7 @@ body.mobile-topbar--merged {
       }
 
       &__content {
+        --bazaar-plugin-drag-width: 28px;
         margin: 12px max(12px, env(safe-area-inset-right)) 1px max(12px, env(safe-area-inset-left));
 
         .b3-card {
@@ -1284,7 +1336,7 @@ body.mobile-topbar--merged {
         > .b3-card__img {
           align-self: auto;
           grid-row: 1;
-          margin: 12px 0 12px 12px;
+          margin: 12px 0 12px var(--bazaar-drag-width, 12px);
         }
 
         > .b3-card__actions--right {
@@ -1400,8 +1452,8 @@ body.mobile-topbar--merged {
 
   .config-title {
     color: var(--b3-theme-on-surface);
-    font-size: 13px;
-    font-weight: normal;
+    font-size: 14px;
+    font-weight: 600;
     line-height: 20px;
     margin: 0;
     padding: 8px 16px;
@@ -1590,7 +1642,7 @@ body.mobile-topbar--merged {
       text-overflow: ellipsis;
 
       &.protyle-toolbar__item--current {
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       }
     }
 
@@ -1723,15 +1775,17 @@ body.mobile-topbar--merged {
 
 #empty {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: fit-content(calc(100% - 24px));
+  align-content: safe center;
   justify-content: center;
+  overflow: auto;
   box-sizing: border-box;
   padding-bottom: var(--mobile-bottom-bar-offset);
 
   .b3-list-item {
-    width: 200px;
+    min-width: 0;
+    min-height: 44px;
   }
 }
 
@@ -1753,6 +1807,14 @@ body.mobile-topbar--merged {
     width: auto !important;
     min-width: 0 !important;
     max-width: none !important;
+
+    &[data-name="breadcrumb-mobile-path"]:not(.b3-menu--expanded) {
+      max-height: max-content;
+
+      > .b3-menu__items {
+        flex-basis: auto;
+      }
+    }
   }
 
   &__accelerator--hotkey {
@@ -2422,7 +2484,7 @@ body.mobile-topbar--merged {
 }
 
 .b3-snackbars {
-  --b3-snackbar-top: calc(var(--mobile-top-safe-area) + 35px);
+  --b3-snackbar-top: calc(var(--mobile-top-safe-area) + max(var(--mobile-topbar-height), var(--mobile-breadcrumb-height)) + 4px);
 }
 
 @media (max-width: 520px) {
@@ -2481,6 +2543,11 @@ body.mobile-topbar--merged {
 .av__row[data-id] > .av__cell,
 .av__row[data-id] > .av__colsticky--freeze > .av__cell {
   align-content: center;
+}
+
+.av__cell > .av__sub-items {
+  top: 50%;
+  transform: translateY(-50%);
 }
 
 .av__cell[data-dtype="block"]:not(.av__cell--header) {

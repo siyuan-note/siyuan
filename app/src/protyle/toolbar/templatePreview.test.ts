@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {withFetchTimeout} from "../../util/fetchTimeout";
 import {trackSettingRequest} from "../../config/setting/pending";
 import {trackEditorSaveRequest} from "../util/editorSave";

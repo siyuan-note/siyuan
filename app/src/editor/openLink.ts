@@ -1,4 +1,4 @@
-import {getAssetExtension, isLocalPath, isNetworkFilePath} from "../util/pathName";
+import {getAssetExtension, isFileURL, isLocalPath, isNetworkFilePath} from "../util/pathName";
 /// #if !BROWSER
 import {shell} from "electron";
 /// #endif
@@ -20,7 +20,7 @@ import {
 } from "./assetOpen";
 import {emitOpenAsset, emitOpenLink, resolveOpenLinkEvent} from "./openLinkEvent";
 import {resolvePdfAssetLink} from "./pdfAssetLink";
-import {canOpenExternalURL, getHostCapabilities} from "../util/hostCapabilities";
+import {canOpenExternalURL, canOpenRemoteAppLink, getHostCapabilities} from "../util/hostCapabilities";
 /// #if !MOBILE
 import {openAssetNewWindow} from "../window/openNewWindow";
 /// #endif
@@ -29,7 +29,7 @@ import {openMobilePDF} from "../mobile/pdf";
 /// #endif
 
 const isPreviewableAsset = (assetPath: string) => {
-    if (isLocalPath(assetPath) && !assetPath.startsWith("assets/") && !assetPath.startsWith("file://")) {
+    if (isLocalPath(assetPath) && !assetPath.startsWith("assets/") && !isFileURL(assetPath)) {
         return false;
     }
     const extension = getAssetExtension(assetPath).toLowerCase();
@@ -84,12 +84,14 @@ export const openAssetByAction = (
     /// #endif
 };
 
-export const openLink = (app: App, aLink: string, event?: MouseEvent, ctrlIsPressed = false) => {
+export const openLink = (app: App, aLink: string, trigger?: MouseEvent | KeyboardEvent, ctrlIsPressed = false) => {
+    // 打开快捷键仅用于确认用户操作，组合键不参与资源打开方式和块链接的分屏判断。
+    const event = trigger && !("key" in trigger) ? trigger : undefined;
     let linkAddress = Lute.UnEscapeHTMLStr(aLink);
     const originalLinkAddress = linkAddress;
     const isAsset = linkAddress.startsWith("assets/");
     let pdfParams;
-    if (isLocalPath(linkAddress) && !linkAddress.startsWith("file://")) {
+    if (isLocalPath(linkAddress) && !isFileURL(linkAddress)) {
         if (linkAddress.startsWith("assets/")) {
             const resolvedPdfLink = resolvePdfAssetLink(linkAddress);
             linkAddress = resolvedPdfLink.linkAddress;
@@ -156,7 +158,8 @@ export const openLink = (app: App, aLink: string, event?: MouseEvent, ctrlIsPres
         openAssetByAction(app, linkAddress, pdfParams, action);
     } else if (linkAddress) {
         /// #if !BROWSER
-        if (!canOpenExternalURL(linkAddress)) {
+        if (URL.parse(linkAddress)?.protocol === "file:" ||
+            (!canOpenExternalURL(linkAddress) && !canOpenRemoteAppLink(linkAddress, trigger, getHostCapabilities()))) {
             return;
         }
         shell.openExternal(linkAddress).catch((e) => {

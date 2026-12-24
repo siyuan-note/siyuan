@@ -37,9 +37,26 @@ const blockDataStore = new WeakMap<HTMLElement, IAV>();
 const bodyStates = new WeakMap<HTMLElement, IBodyState>();
 const trimPending = new WeakSet<HTMLElement>();
 
+// 子项新增按钮独立于数据行，但测量、裁剪和回填时跟随前一行。
+const getSubItemsEnd = (row: Element) => {
+    const end = row.nextElementSibling;
+    return end?.classList.contains("av__sub-items-end") ? end : undefined;
+};
+
+const getVirtualRowRect = (row: HTMLElement) => {
+    const rect = row.getBoundingClientRect();
+    const extra = getSubItemsEnd(row)?.getBoundingClientRect().height || 0;
+    return {top: rect.top, bottom: rect.bottom + extra, height: rect.height + extra};
+};
+
+const removeVirtualRow = (row: HTMLElement) => {
+    getSubItemsEnd(row)?.remove();
+    row.remove();
+};
+
 const measureTableRows = (bodyEl: HTMLElement, state: IBodyState, reset = false) => {
     const rows = Array.from(bodyEl.querySelectorAll<HTMLElement>(".av__row[data-id]"));
-    const heights = rows.map(row => row.getBoundingClientRect?.().height || row.offsetHeight || 36);
+    const heights = rows.map(row => getVirtualRowRect(row).height || row.offsetHeight || 36);
     const sorted = heights.slice().sort((a, b) => a - b);
     const median = sorted[Math.floor(sorted.length / 2)] || 36;
     const firstCell = rows[0]?.querySelector?.<HTMLElement>(".av__cell");
@@ -154,7 +171,7 @@ const queueTableViewportFill = (blockElement: HTMLElement, bodyElement: HTMLElem
         return;
     }
     const first = rows[0].getBoundingClientRect();
-    const last = rows[rows.length - 1].getBoundingClientRect();
+    const last = getVirtualRowRect(rows[rows.length - 1]);
     if (state.renderedStart > state.dataOffset && first.top > viewport.top ||
         state.renderedEnd < state.dataOffset + (state.view as IAVTable).rows.length - 1 && last.bottom < viewport.bottom) {
         const signature = [state.renderedStart, state.renderedEnd, first.top, last.bottom, viewport.top, viewport.bottom]
@@ -184,7 +201,7 @@ const rebuildTableWindow = (bodyEl: HTMLElement, state: IBodyState,
         rowsHTML += getRowHTML({data: state.view, row: rows[i - state.dataOffset], rowIndex: i,
             pinIndex: state.pinIndex, type: bodyEl.closest<HTMLElement>(".av").dataset.avType as TAVView});
     }
-    bodyEl.querySelectorAll(".av__row[data-id], .av__spacer:not(.av__spacer--bottom)").forEach(row => row.remove());
+    bodyEl.querySelectorAll(".av__row[data-id], .av__sub-items-end, .av__spacer:not(.av__spacer--bottom)").forEach(row => row.remove());
     endMarker.insertAdjacentHTML("beforebegin", rowsHTML);
     state.renderedStart = renderWindow.renderedStart;
     state.renderedEnd = renderWindow.renderedEnd;
@@ -403,7 +420,7 @@ const doTrim = (blockElement: HTMLElement, elementRect: DOMRect): void => {
         const firstTop = currentRows[0].getBoundingClientRect().top;
         const bottomSpacerElement = bodyEl.querySelector(".av__spacer--bottom") as HTMLElement;
         const firstRowRect = currentRows[0].getBoundingClientRect();
-        const lastRowRect = currentRows[currentRows.length - 1].getBoundingClientRect();
+        const lastRowRect = getVirtualRowRect(currentRows[currentRows.length - 1]);
         const viewportTop = Math.max(elementRect.top, blockRect.top);
         const viewportBottom = Math.min(elementRect.bottom, blockRect.bottom);
         const windowOutsideBuffer = lastRowRect.bottom < topLimit || firstRowRect.top > bottomLimit;
@@ -436,7 +453,7 @@ const doTrim = (blockElement: HTMLElement, elementRect: DOMRect): void => {
             const rowsPerViewport = Math.ceil(viewportHeight / Math.max(rowHeight, 1));
             // renderedStartTop 远在视口下方，说明视口正落在 spacer 空白区，顶部行未渲染
             if (renderedStartTop - viewportStartTop > rowHeight * rowsPerViewport) {
-                currentRows.forEach(row => row.remove());
+                currentRows.forEach(removeVirtualRow);
                 spacerElement.remove();
                 const newEnd = Math.min(dataStart + rowsPerViewport - 1, dataEnd);
                 let rowsHTML = "";
@@ -462,7 +479,7 @@ const doTrim = (blockElement: HTMLElement, elementRect: DOMRect): void => {
         }
         let foundFirstVisible = false;
         for (let i = 0; i < currentRows.length; i++) {
-            const rect = currentRows[i].getBoundingClientRect();
+            const rect = getVirtualRowRect(currentRows[i]);
             if (rect.top === firstTop) {
                 galleryColumn++;
             }
@@ -512,7 +529,7 @@ const doTrim = (blockElement: HTMLElement, elementRect: DOMRect): void => {
         if (!isScrollingUp || windowedTable) {
             if (toRemoveAbove.length > 0) {
                 // 计算被移除行的总高度并累加到 topSpacerHeight，保持文档总高度不变、视口不跳
-                topElement = toRemoveAbove[toRemoveAbove.length - 1].nextElementSibling as HTMLElement;
+                topElement = currentRows[toRemoveAbove.length];
                 let removeHeight = 0;
                 if (type === "gallery") {
                     // gallery 多列网格：用容器 scrollHeight 差值精确计算（含 gap，避免逐行估算不准）
@@ -526,9 +543,7 @@ const doTrim = (blockElement: HTMLElement, elementRect: DOMRect): void => {
                     const removeStartTop = toRemoveAbove[0].getBoundingClientRect().top;
                     const removeEndTop = topElement.getBoundingClientRect().top;
                     removeHeight = removeEndTop - removeStartTop;
-                    toRemoveAbove.forEach((row) => {
-                        row.remove();
-                    });
+                    toRemoveAbove.forEach(removeVirtualRow);
                 } else { // kanban
                     // grid 布局中 spacer 与行、行与行之间均有 16px gap，每行都需计入
                     removeHeight = toRemoveAbove.reduce((sum, row) => sum + row.offsetHeight + 16, 0);
@@ -549,7 +564,7 @@ const doTrim = (blockElement: HTMLElement, elementRect: DOMRect): void => {
         }
         if (isScrollingUp || windowedTable) {
             if (toRemoveBelow.length > 0) {
-                toRemoveBelow.forEach(row => row.remove());
+                toRemoveBelow.forEach(removeVirtualRow);
                 state.renderedEnd = state.renderedEnd - toRemoveBelow.length;
             }
         }
@@ -733,7 +748,11 @@ export const ensureAVTableAdjacentRow = (rowElement: HTMLElement, direction: "pr
     if (!bodyElement) {
         return;
     }
-    const adjacentElement = direction === "previous" ? rowElement.previousElementSibling : rowElement.nextElementSibling;
+    const end = getSubItemsEnd(rowElement) || rowElement;
+    let adjacentElement = direction === "previous" ? rowElement.previousElementSibling : end.nextElementSibling;
+    if (direction === "previous" && adjacentElement?.classList.contains("av__sub-items-end")) {
+        adjacentElement = adjacentElement.previousElementSibling;
+    }
     if (adjacentElement?.matches(".av__row[data-id]")) {
         return adjacentElement as HTMLElement;
     }
@@ -750,7 +769,8 @@ export const ensureAVTableAdjacentRow = (rowElement: HTMLElement, direction: "pr
     }
     const row = dataRows[targetIndex - state.dataOffset];
     state.pinIndex = getTablePinIndex(state.view as IAVTable);
-    rowElement.insertAdjacentHTML(direction === "previous" ? "beforebegin" : "afterend", getRowHTML({
+    const anchor = direction === "previous" ? rowElement : end;
+    anchor.insertAdjacentHTML(direction === "previous" ? "beforebegin" : "afterend", getRowHTML({
         data: state.view,
         row,
         rowIndex: targetIndex,
@@ -761,7 +781,7 @@ export const ensureAVTableAdjacentRow = (rowElement: HTMLElement, direction: "pr
         state.renderedStart = targetIndex;
         const topSpacer = bodyElement.querySelector(".av__spacer:not(.av__spacer--bottom)") as HTMLElement;
         const inserted = bodyElement.querySelector<HTMLElement>(`.av__row[data-index="${targetIndex}"]`);
-        const height = inserted?.getBoundingClientRect().height || state.rowHeight || 36;
+        const height = (inserted && getVirtualRowRect(inserted).height) || state.rowHeight || 36;
         state.rowHeights?.set(targetIndex - state.dataOffset, height);
         state.topSpacerHeight = Math.max(0, state.topSpacerHeight - height);
         if (state.topSpacerHeight === 0) {

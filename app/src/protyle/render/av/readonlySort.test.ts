@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../../../testSupport/typescript.mjs";
 import {loadModule} from "../../../testSupport/loadModule";
 
 test("locked sorting uses checked field submenus, refreshes without transactions and rejects stale clicks", () => {

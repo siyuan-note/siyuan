@@ -2,10 +2,10 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {getZoomFocusScrollAttr, shouldFocusAfterZoom} from "../protyle/util/focusRestore";
 
-const source = createSourceFile("protyle.ts", readFileSync("src/menus/protyle.ts", "utf8"), ScriptTarget.ES2021, true);
+const source = createSourceFile("protyle.ts", readFileSync("src/menus/protyle.ts", "utf8"));
 const declaration = source.statements.find(statement => isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "zoomOut"));
 const compiled = transpileModule(declaration.getText(source).replace(/^export /, "") + "\nglobalThis.zoom = zoomOut;", {

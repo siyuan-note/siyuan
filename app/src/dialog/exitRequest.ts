@@ -50,6 +50,7 @@ export const requestSystemExit = (options: {
                     return;
                 }
                 confirmation = confirmDialog({
+                    titleIcon: "iconCloud",
                     title: languages.sync,
                     text: escapeHtml(languages.skipExitSyncConfirm),
                     confirm: () => {

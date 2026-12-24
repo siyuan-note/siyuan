@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {ModuleKind, ScriptTarget, createSourceFile, forEachChild, isMethodDeclaration, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, createSourceFile, isMethodDeclaration, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string,
                             themeLabels: {language: string, labels: Record<string, string>}[]) => {
@@ -25,13 +25,12 @@ const browserCases = async (sources: Record<string, string>, css: string,
             updateHotkeyTip: (value: string) => value},
         "util/functions": {isMobile: () => mobile},
         "layout/getTopBarHeight": {getTopBarHeight: () => 32},
-        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap",
+        constants: {Constants: {TIMEOUT_DBLCLICK: 10, ATTRIBUTE_MENU_KEYMAP: "data-keymap", KEYCODELIST: {38: "↑", 40: "↓"},
             CUSTOM_SY_EMBED_BREADCRUMB_PARENT_PATH: "custom-sy-embed-breadcrumb-parent-path"}},
         "protyle/render/blockRender": {blockRender() {}},
         "protyle/undo": {electronUndo() {}},
         "util/escape": {escapeAttr: (value: string) => value || "", escapeHtml: (value: string) => value || "",
             escapeHtmlTextAndAttr: (value: string) => value || ""},
-        "menus/menuKeyboard": {setMenuInputCurrent() {}},
         "plugin/EventBusCore": {forEachPluginSubscriber() {}},
         "mobile/util/keyboardToolbar": {activeBlur() {}},
         "block/popoverLifecycle": {setPopoverMenuOpen() {}},
@@ -79,6 +78,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
         "util/pathName": {},
         "util/upDownHint": {},
         "dialog/message": {},
+        "dialog/confirmDialog": {},
         "util/hostCapabilities": {getHostCapabilities: () => ({localFileSystem: false})},
         "asset/pdf/internal_evt.js": {internalOpt: {}},
         "asset/pdf/pdf_viewer.js": {PagesCountLimit: {FORCE_SCROLL_MODE_PAGE: 10000}},
@@ -125,7 +125,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     document.head.append(style);
     Object.assign(window, {siyuan: {languages: {back: "Back"}, zIndex: 0, storage: {}, config: {appearance: {}},
         mobile: {size: {portrait: {height1: innerHeight}}}, menus: {}}});
-    const {Menu, MenuItem, markMenuInnerScroll}: typeof import("./Menu") = load("menus/Menu");
+    const {Menu, MenuItem, bindMenuKeydown, markMenuInnerScroll}: typeof import("./Menu") = load("menus/Menu");
     const {Menu: PluginMenu}: typeof import("../plugin/Menu") = load("plugin/Menu");
     const settle = async () => {
         for (let i = 0; i < 3; i++) {
@@ -305,6 +305,20 @@ const browserCases = async (sources: Record<string, string>, css: string,
     await settle();
     fitsViewport(anchored.element);
     check.ok(anchored.element.getBoundingClientRect().bottom <= rect.top + .5);
+    const arrowKey = (event: KeyboardEvent) => { if (bindMenuKeydown(event)) { event.preventDefault(); } };
+    window.addEventListener("keydown", arrowKey);
+    const items = anchored.element.querySelectorAll<HTMLButtonElement>(".b3-menu__item");
+    anchor.focus();
+    anchor.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", keyCode: 40, bubbles: true}));
+    check.equal(document.activeElement, anchor, "navigating from the trigger keeps focus outside the menu");
+    items[1].focus();
+    check.equal(anchored.element.querySelector(".b3-menu__item--current"), items[1], "tab focus updates the keyboard selection");
+    items[0].focus();
+    items[0].dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowDown", keyCode: 40, bubbles: true}));
+    check.equal(document.activeElement, items[1], "focus follows the highlighted button");
+    items[1].dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowUp", keyCode: 38, bubbles: true}));
+    check.equal(document.activeElement, items[0]);
+    window.removeEventListener("keydown", arrowKey);
     dispose(anchored);
     anchor.remove();
 
@@ -928,7 +942,28 @@ const browserCases = async (sources: Record<string, string>, css: string,
     const trigger = document.createElement("button");
     document.body.append(trigger);
     const deletedSessions: string[] = [];
+    Object.assign(window.siyuan.languages, themeLabels.find(item => item.language === "zh-CN").labels);
+    const checkBatchLayout = async (root: HTMLElement) => {
+        root.querySelector<HTMLButtonElement>('[data-type="multi"]').click();
+        await settle();
+        root.querySelector<HTMLInputElement>('[data-type="all"]').click();
+        const remove = root.querySelector<HTMLButtonElement>('[data-type="delete"]');
+        check.equal(remove.textContent, "删除");
+        check.equal(remove.disabled, false);
+        for (const mode of ["light", "dark"]) {
+            root.style.colorScheme = mode;
+            root.style.fontSize = mode === "light" ? "16px" : "22px";
+            root.style.width = "280px";
+            const list = root.querySelector<HTMLElement>(".b3-list");
+            const bounds = root.getBoundingClientRect();
+            const button = remove.getBoundingClientRect();
+            check.ok(button.bottom <= bounds.bottom && button.right <= bounds.right && button.width > 0);
+            check.ok(list.clientHeight > 0 && list.getBoundingClientRect().bottom <= button.top);
+            check.ok(list.scrollHeight > list.clientHeight, "Session results scroll independently of batch controls");
+        }
+    };
     const sessions = new AgentSessionPanel(trigger, document.body, () => "", () => "Untitled", {
+        isBusy: () => false,
         onRename: async () => {},
         onDelete: async (id: string) => { deletedSessions.push(id); },
     });
@@ -994,6 +1029,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     pointer(sessionItems, .3);
     pointer(sessionItems, .7);
     check.notEqual(sessionItems.scrollTop, afterSubmenu, "The result list scrolls again when the action submenu closes");
+    await checkBatchLayout(sessionRoot);
     sessions.destroy();
     trigger.remove();
 
@@ -1103,7 +1139,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
 
     const mobileTrigger = document.createElement("button");
     document.body.append(mobileTrigger);
-    const mobileSessions = new AgentSessionPanel(mobileTrigger, document.body, () => "", () => "Untitled", {}, true);
+    const mobileSessions = new AgentSessionPanel(mobileTrigger, document.body, () => "", () => "Untitled", {isBusy: () => false}, true);
     await mobileSessions.render();
     const mobileSessionRoot = document.querySelector<HTMLElement>(".agent-session-popup--mobile");
     mobileSessionRoot.getAnimations().forEach(animation => animation.cancel());
@@ -1112,6 +1148,7 @@ const browserCases = async (sources: Record<string, string>, css: string,
     pointer(mobileSessionItems, .3);
     pointer(mobileSessionItems, .7);
     check.equal(mobileSessionItems.scrollTop, 0, "Mobile session lists preserve their touch interaction");
+    await checkBatchLayout(mobileSessionRoot);
     mobileSessions.destroy();
     mobileTrigger.remove();
     return "Menu layout cases passed";
@@ -1122,7 +1159,7 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     timeout: 45000,
 }, async () => {
     const sources = Object.fromEntries(["menus/Menu", "menus/menuPosition", "menus/menuMouseScroll", "menus/menuGroup", "menus/sheetOpen", "menus/sheetActions", "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState",
-        "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
+        "util/setPosition", "util/zIndex", "protyle/util/hasClosest", "plugin/Menu", "menus/menuKeyboard", "menus/overlayOwnership", "protyle/render/av/openMenuPanel", "protyle/render/av/cellPanelPosition", "protyle/render/av/renderData", "protyle/render/av/viewVisibility",
         "asset/pdf/viewerTemplate", "asset/pdf/secondary_toolbar.js", "protyle/render/av/calendar/undated", "protyle/gutter/embedBreadcrumbMenu",
         "layout/dock/agent/AgentSessionPanel", "protyle/render/listMindmap/appearance"].map(name => [name,
         transpileModule(readFileSync(path.join(__dirname, "..", name.endsWith(".js") ? name : name + ".ts"), "utf8"), {
@@ -1136,13 +1173,13 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
     const background = readFileSync(path.join(__dirname, "../protyle/header/Background.ts"), "utf8");
     const {parse} = require("ifdef-loader/preprocessor");
     for (const mobile of [false, true]) {
-        const source = createSourceFile("Background.ts", parse(background, {MOBILE: mobile, BROWSER: true}), ScriptTarget.Latest, true);
+        const source = createSourceFile("Background.ts", parse(background, {MOBILE: mobile, BROWSER: true}));
         let openTag: string;
-        const findOpenTag = (node: import("typescript").Node) => {
+        const findOpenTag = (node: import("../testSupport/typescript.mjs").Node) => {
             if (isMethodDeclaration(node) && node.name.getText(source) === "openTag") {
                 openTag = node.getText(source);
             }
-            forEachChild(node, findOpenTag);
+            node.forEachChild(findOpenTag);
         };
         findOpenTag(source);
         assert.ok(openTag);
@@ -1151,7 +1188,7 @@ test("menus adapt to layout changes and optional whole-menu mouse scrolling", {
                 compilerOptions: {target: ScriptTarget.ES2021},
             }).outputText;
     }
-    const css = ["component/_menu.scss", "component/_list.scss", "component/_text-field.scss", "util/_function.scss",
+    const css = ["component/_button.scss", "component/_menu.scss", "component/_list.scss", "component/_text-field.scss", "util/_function.scss",
         "business/_av.scss", "business/_av-calendar.scss", "business/_ai_agent.scss", "pdf/_pdf.scss",
         "protyle/_mindmap-view.scss"].map(name =>
         compile(path.join(__dirname, "../assets/scss", name), {logger: Logger.silent}).css).join("\n");
@@ -1173,6 +1210,8 @@ app.whenReady().then(async () => {
         event.sender.sendInputEvent({type, x, y, button: "left", clickCount: 1}));
     try {
         await win.loadURL("about:blank");
+        win.webContents.debugger.attach("1.3");
+        await win.webContents.debugger.sendCommand("Emulation.setFocusEmulationEnabled", {enabled: true});
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(source)}));
         win.destroy();
         app.exit(0);

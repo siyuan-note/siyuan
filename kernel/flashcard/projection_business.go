@@ -267,6 +267,8 @@ var requiredProjectionObjects = []projectionObject{
 	{typ: "table", name: "revision_parents"},
 	{typ: "table", name: "entities"},
 	{typ: "table", name: "entity_conflicts"},
+	{typ: "table", name: "legacy_migration_batches"},
+	{typ: "view", name: "legacy_limit_conflicts"},
 	{typ: "table", name: "events"},
 	{typ: "table", name: "writer_sequences"},
 	{typ: "table", name: "writer_high_watermarks"},

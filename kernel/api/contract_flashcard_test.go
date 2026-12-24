@@ -19,7 +19,7 @@ import (
 
 func TestAPIContractFlashcardQueryCompatibility(t *testing.T) {
 	for _, body := range []string{
-		`{}`, `null`, `{"QUERY":null,"OPTIONS":null,"unknown":1}`,
+		`{}`, `null`, `{"options":{"includeReviewSetIDs":true}}`, `{"QUERY":null,"OPTIONS":null,"unknown":1}`,
 		`{"query":{"version":1,"root":{"operator":"matchAll"}},"options":{"now":1786431600000,"limit":0}}`,
 		`{"options":{"sortBy":"createdAt","sortDescending":true,"limit":20,"offset":40}}`,
 		`{"query":{"version":1,"root":{"operator":"and","children":[{"operator":"predicate","field":"editLater","comparator":"equal","value":true},{"operator":"predicate","field":"cardID","comparator":"in","value":["a","b"]}]}}}`,
@@ -62,7 +62,7 @@ func TestAPIContractFlashcardQueryCompatibility(t *testing.T) {
 func TestAPIContractFlashcardSearchSerialization(t *testing.T) {
 	conflicted := true
 	item := model.FlashcardV2CardSearchResult{CardSearchResult: flashcardv2.CardSearchResult{
-		HasUnresolvedConflict: &conflicted,
+		HasUnresolvedConflict: &conflicted, ReviewSetIDs: []string{"a", "b"},
 		Card: flashcardv2.Card{ID: "card", SourceID: "source", TemplateID: "template", VariantKey: "forward",
 			VariantData: json.RawMessage(`{"number":9007199254740993}`), GenerationStatus: flashcardv2.GenerationActive,
 			Flag: 2, PresetOverrideID: "preset", PriorityOverride: "learning", CreatedAt: 123, UpdatedAt: 456,

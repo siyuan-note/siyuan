@@ -48,19 +48,25 @@ const genRangeRow = (
     max: number,
     step: number,
     value: number,
-): string =>
-    `<div class="fn__flex b3-label config-item config-range">
+    includeZero?: boolean,
+): string => {
+    const rangeMin = includeZero ? min - step : min;
+    const rangeValue = includeZero && value === 0 ? rangeMin : value;
+    const values = buildRangeValues(min, max, step);
+    if (includeZero) values.unshift(0);
+    return `<div class="fn__flex b3-label config-item config-range">
     ${genConfigItemMainHtml(title, desc)}
     <span class="fn__space"></span>
     <div class="config-range__desktop b3-tooltips b3-tooltips__n fn__flex-center" aria-label="${value}">
-        <input class="b3-slider fn__size200" id="${id}" max="${max}" min="${min}" step="${step}" type="range" value="${value}">
+        <input class="b3-slider fn__size200" id="${id}" max="${max}" min="${rangeMin}" step="${step}" type="range" value="${rangeValue}"${includeZero ? ` data-zero-at-min aria-valuetext="${value}"` : ""}>
     </div>
     <select class="config-range__mobile b3-select fn__flex-center fn__size200" data-control-id="${id}">
-    ${buildRangeValues(min, max, step)
+    ${values
         .map((v) => `<option value="${v}" ${value === v ? "selected" : ""}>${v}</option>`)
         .join("")}
     </select>
 </div>`;
+};
 
 const genTextBlockFieldHtml = (
     id: string,
@@ -218,7 +224,7 @@ const renderControlParts = (parts: RowPart[]): string => {
 </div>`;
         case "range": {
             const num = control.readConfig() as number;
-            return genRangeRow(control.id, title, desc ?? "", control.min, control.max, control.step, num);
+            return genRangeRow(control.id, title, desc ?? "", control.min, control.max, control.step, num, control.includeZero);
         }
         case "select":
             return `<div class="fn__flex b3-label config-item">

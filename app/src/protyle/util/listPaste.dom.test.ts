@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
     .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -105,7 +105,7 @@ test("empty list parents preserve nested identities in one reversible list updat
     timeout: 45000,
 }, async () => {
     const file = "src/protyle/util/insertHTML.ts";
-    const ast = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+    const ast = createSourceFile(file, readFileSync(file, "utf8"));
     const insert = ast.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(ast) === "insertHTML"));
     assert.ok(insert);

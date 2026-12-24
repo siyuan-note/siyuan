@@ -47,9 +47,6 @@ var businessReferenceChecks = []referenceCheck{
 	{name: "card missing review state", query: `SELECT c.id FROM cards c
 		LEFT JOIN review_states rs ON rs.card_id = c.id
 		WHERE c.generation_status <> 'deleted' AND rs.card_id IS NULL LIMIT 1`},
-	{name: "review set membership", query: `SELECT m.id FROM review_set_memberships m
-		LEFT JOIN review_sets s ON s.id = m.review_set_id LEFT JOIN cards c ON c.id = m.card_id
-		WHERE s.id IS NULL OR c.id IS NULL LIMIT 1`},
 	{name: "flashcard tag parent", query: `SELECT t.id FROM tags t
 		LEFT JOIN tags p ON p.id = t.parent_id WHERE t.parent_id <> '' AND p.id IS NULL LIMIT 1`},
 	{name: "flashcard tag assignment", query: `SELECT a.id FROM tag_assignments a
@@ -66,6 +63,47 @@ var businessReferenceChecks = []referenceCheck{
 		WHERE ss.id IS NULL OR c.id IS NULL LIMIT 1`},
 	{name: "legacy card alias", query: `SELECT a.id FROM legacy_card_aliases a
 		LEFT JOIN cards c ON c.id = a.card_id WHERE c.id IS NULL LIMIT 1`},
+}
+
+// 同步时卡包或卡片可能晚于成员关系到达，也可能已在另一端删除。保留这些关系，
+// 只校验本批次写入的成员关系及删除卡包或卡片后可能失效的关系。
+func validateMembershipReferences(ctx context.Context, tx *sql.Tx, changes []Change) error {
+	affected := make(map[EntityType][]string)
+	for _, change := range changes {
+		r := change.Revision
+		if r == nil {
+			continue
+		}
+		if (r.EntityType == EntityReviewSetMembership && !r.Deleted) ||
+			((r.EntityType == EntityReviewSet || r.EntityType == EntityCard) && r.Deleted) {
+			affected[r.EntityType] = append(affected[r.EntityType], r.EntityID)
+		}
+	}
+	if len(affected) == 0 {
+		return nil
+	}
+	ids, err := CanonicalJSON(affected)
+	if err != nil {
+		return err
+	}
+	var membershipID string
+	var missingSet bool
+	err = tx.QueryRowContext(ctx, `SELECT m.id, s.id IS NULL FROM review_set_memberships m
+		LEFT JOIN review_sets s ON s.id = m.review_set_id LEFT JOIN cards c ON c.id = m.card_id
+		WHERE (m.id IN (SELECT value FROM json_each(?1, '$.reviewSetMembership'))
+			OR m.review_set_id IN (SELECT value FROM json_each(?1, '$.reviewSet'))
+			OR m.card_id IN (SELECT value FROM json_each(?1, '$.card')))
+		AND (s.id IS NULL OR c.id IS NULL) LIMIT 1`, string(ids)).Scan(&membershipID, &missingSet)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return fmt.Errorf("validate review set membership: %w", err)
+	}
+	if missingSet {
+		return fmt.Errorf("%w: membership [%s]", ErrReviewSetNotFound, membershipID)
+	}
+	return fmt.Errorf("flashcard review set membership reference is invalid for entity [%s]", membershipID)
 }
 
 func validateBusinessReferences(ctx context.Context, tx *sql.Tx) error {

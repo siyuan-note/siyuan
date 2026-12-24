@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     return Object.fromEntries([
         "layout/dock/agent/AgentStreamingMarkdown",
         "layout/dock/agent/AgentMarkdownBlocks",

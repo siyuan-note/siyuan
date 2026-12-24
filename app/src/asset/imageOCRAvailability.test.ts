@@ -3,7 +3,7 @@ import {createDeclaredMenu} from "../menus/declarations/menuDeclaration";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const source = transpileModule(readFileSync("src/asset/imageOCRAvailability.ts", "utf8")
     .replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""), {

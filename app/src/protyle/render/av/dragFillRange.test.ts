@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import * as selection from "./selectionState";
 
 const source = transpileModule(readFileSync("src/protyle/render/av/rangeSelect.ts", "utf8"), {

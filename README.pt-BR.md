@@ -18,7 +18,8 @@
 <a title="Commits no GitHub" target="_blank" href="https://github.com/siyuan-note/siyuan/commits/master"><img src="https://img.shields.io/github/commit-activity/m/siyuan-note/siyuan.svg?style=flat-square"></a>
 <a title="Último commit" target="_blank" href="https://github.com/siyuan-note/siyuan/commits/master"><img src="https://img.shields.io/github/last-commit/siyuan-note/siyuan.svg?style=flat-square&color=FF9900"></a>
 <br><br>
-<a title="X" target="_blank" href="https://x.com/b3logos"><img alt="Seguir no X" src="https://img.shields.io/twitter/follow/b3logos?label=Follow&style=social"></a>
+<a title="X" target="_blank" href="https://x.com/siyuan_note"><img alt="Seguir no X" src="https://img.shields.io/badge/%40siyuan__note-000000?logo=x&style=flat-square"></a>
+<a title="YouTube" target="_blank" href="https://www.youtube.com/channel/UCAWYVSVjuRFdebBjAUrfnkw"><img alt="SiYuan YouTube" src="https://img.shields.io/badge/YouTube-FF0000?logo=youtube&logoColor=white&style=flat-square"></a>
 <br><br>
 <a href="https://trendshift.io/repositories/3949" target="_blank"><img src="https://trendshift.io/api/badge/repositories/3949" alt="siyuan-note%2Fsiyuan | Trendshift" style="width: 250px; height: 55px;" width="250" height="55"/></a>
 </p>
@@ -30,6 +31,7 @@
 | <a href="README.tr.md">Türkçe</a>
 | <b>Português</b>
 | <a href="README.vi.md">Tiếng Việt</a>
+| <a href="README.ar.md">العربية</a>
 </p>
 
 ---
@@ -69,9 +71,9 @@
 
 O SiYuan é um sistema de gerenciamento de conhecimento pessoal que prioriza a privacidade, com suporte a referências em nível de bloco e edição Markdown WYSIWYG.
 
-![feature0.png](screenshots/feature0.png)
+![Plano de leitura da semana no SiYuan no computador e no celular](https://b3log.org/siyuan/static/feature0.png)
 
-![feature5-1.png](screenshots/feature5-1.png)
+![Banco de dados que relaciona autores e livros, com as capas em uma visualização de cartões](https://b3log.org/siyuan/static/feature2-5.png)
 
 Para saber mais, leia o [guia do usuário online](https://siyuan-en.b3log.org/) ou participe do [fórum de discussão do SiYuan em inglês](https://liuyun.io).
 

@@ -107,17 +107,21 @@
             color: rgba(0, 0, 0, .6);
             background-color: transparent;
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .25);
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 120ms ease;
         }
 
-        .ws-item:hover .ws-open {
-            opacity: 1;
-            pointer-events: auto;
+        @media (hover: hover) {
+            .ws-item:not(:hover) .ws-open:not(:focus-visible) {
+                opacity: 0;
+                pointer-events: none;
+            }
+
+            .ws-open:not(:focus-visible) {
+                transition-property: opacity, box-shadow;
+            }
         }
 
-        .ws-open:hover, .ws-open:focus {
+        .ws-open:hover,
+        .ws-open:focus-visible {
             color: #222;
             background-color: rgba(0, 0, 0, .06);
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .4);
@@ -185,15 +189,6 @@
             opacity: .5;
         }
 
-        .b3-button--safe {
-            color: #fff;
-            background-color: #3575f0;
-        }
-
-        .b3-button--safe:hover {
-            background-color: #2c66e0;
-        }
-
         /* 次操作按钮：透明背景 + 描边，与主操作（安全模式）形成对比 */
         .b3-button--outline {
             color: rgba(0, 0, 0, .75);
@@ -201,7 +196,8 @@
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .25);
         }
 
-        .b3-button--outline:hover, .b3-button--outline:focus {
+        .b3-button--outline:where(:enabled):hover,
+        .b3-button--outline:focus-visible {
             color: #222;
             background-color: rgba(0, 0, 0, .06);
             box-shadow: inset 0 0 0 0.6px rgba(0, 0, 0, .4);
@@ -235,7 +231,8 @@
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .25);
             }
 
-            .ws-open:hover, .ws-open:focus {
+            .ws-open:hover,
+            .ws-open:focus-visible {
                 color: #dadada;
                 background-color: rgba(255, 255, 255, .075);
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .4);
@@ -268,7 +265,8 @@
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .25);
             }
 
-            .b3-button--outline:hover, .b3-button--outline:focus {
+            .b3-button--outline:where(:enabled):hover,
+            .b3-button--outline:focus-visible {
                 color: #dadada;
                 background-color: rgba(255, 255, 255, .075);
                 box-shadow: inset 0 0 0 0.6px rgba(255, 255, 255, .4);
@@ -288,7 +286,7 @@
         <h2 data-i18n="title"></h2>
         <div class="slogan" data-i18n="slogan"></div>
         <div class="fn__flex-1"></div>
-        <div class="missing-tip">
+        <div class="missing-tip fn__none">
             <div data-i18n="missingTip"></div>
             <div class="missing-path"><code class="missing"></code></div>
         </div>
@@ -343,6 +341,7 @@
                 <option value="ru">Русский</option>
                 <option value="sk">Slovenčina</option>
                 <option value="sr">Srpski</option>
+                <option value="sv">Svenska</option>
                 <option value="th">ไทย</option>
                 <option value="tr">Türkçe</option>
                 <option value="uk">Українська</option>
@@ -373,8 +372,10 @@
     const {ipcRenderer} = require("electron")
 
     // 渲染可用工作空间列表
-    const wsRaw = decodeURIComponent(getSearch("workspaces"))
-    const wsList = wsRaw.split("\n").filter(item => "" !== item.trim())
+    const wsList = JSON.parse(decodeURIComponent(getSearch("workspaces")) || "[]");
+    const missing = decodeURIComponent(getSearch("missing"));
+    // 沿用所选工作空间的界面语言（含跟随系统），仅在用户主动切换语言时覆盖。
+    let workspaceLang = "";
     let langData = applyLang(currentLang)
     const renderWsList = () => {
         const root = document.querySelector(".wsList")
@@ -399,7 +400,7 @@
             btn.addEventListener("click", () => {
                 ipcRenderer.send("siyuan-select-workspace", {
                     workspace: p,
-                    lang: currentLang,
+                    lang: workspaceLang,
                 })
             })
             div.appendChild(text)
@@ -412,10 +413,12 @@
     langSelect.value = currentLang
     document.querySelector(".version").textContent = `v${getSearch("v")}`
     document.querySelector(".icon").src = decodeURIComponent(`${getSearch("icon")}`)
-    document.querySelector(".missing").textContent = decodeURIComponent(getSearch("missing"))
+    document.querySelector(".missing").textContent = missing;
+    document.querySelector(".missing-tip").classList.toggle("fn__none", !missing);
 
     langSelect.addEventListener("change", (event) => {
-        langData = applyLang(event.target.value)
+        langData = applyLang(event.target.value);
+        workspaceLang = currentLang;
         // 重新渲染列表项按钮文案
         renderWsList()
     })
@@ -449,14 +452,14 @@
         safeModeButton.addEventListener("click", () => {
             ipcRenderer.send("siyuan-select-workspace", {
                 workspace: crashWorkspace,
-                lang: currentLang,
+                lang: workspaceLang,
                 safeMode: true,
             });
         });
         normalButton.addEventListener("click", () => {
             ipcRenderer.send("siyuan-select-workspace", {
                 workspace: crashWorkspace,
-                lang: currentLang,
+                lang: workspaceLang,
                 safeMode: false,
             });
         });
@@ -483,7 +486,7 @@
         }
         ipcRenderer.send("siyuan-select-workspace", {
             workspace: initPath,
-            lang: currentLang,
+            lang: workspaceLang,
         });
     });
 </script>

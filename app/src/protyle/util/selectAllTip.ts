@@ -1,4 +1,5 @@
 import {hideMessage, showMessage} from "../../dialog/message";
+import {renderMessageAction} from "../../dialog/messageAction";
 import {countBlockWord} from "../../layout/status";
 import {activeBlur} from "../../mobile/util/keyboardToolbar";
 import {updateMultiSelectToolbar} from "../../mobile/util/multiSelectToolbar";
@@ -16,11 +17,7 @@ export const showSelectAllIncompleteTip = (protyle: IProtyle) => {
         return;
     }
     const messageID = "selectAllIncompleteTip";
-    showMessage(`<div class="fn__flex fn__flex-wrap">
-<span class="fn__flex-center">${window.siyuan.languages.selectAllIncompleteTip}</span>
-<span class="fn__space"></span>
-<button type="button" class="b3-button b3-button--white">${window.siyuan.languages.loadAllAndSelectAll}</button>
-</div>`, 6000, "info", messageID);
+    showMessage(renderMessageAction(window.siyuan.languages.selectAllIncompleteTip, window.siyuan.languages.loadAllAndSelectAll), 6000, "info", messageID);
     const button = document.querySelector<HTMLButtonElement>(`#message [data-id="${messageID}"] button`);
     const rootID = protyle.block.rootID;
     const parentID = protyle.block.parentID;

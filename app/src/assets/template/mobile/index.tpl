@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>SiYuan</title>
+    <link rel="preload" as="script" href="/stage/protyle/js/lute/lute.min.js?v=SIYUAN_VERSION">
     <meta name="viewport" content="width=device-width, height=device-height, interactive-widget=overlays-content, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover">
     <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials">
 </head>

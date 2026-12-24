@@ -152,8 +152,12 @@ func TestTreeSnapshotAndConditionalWrite(t *testing.T) {
 			filename := filepath.Join(util.DataDir, box, tree.Path)
 			current, _ := os.ReadFile(filename)
 			stale.Root.SetIALAttr("title", "Stale replacement")
+			version, _ := cache.DocTreeSourceVersion(box, false)
 			if _, err = WriteTreeIfUnchanged(stale, original); !errors.Is(err, util.ErrFileChanged) {
 				t.Fatal("stale snapshot overwrote a user edit", err)
+			}
+			if currentVersion, stable := cache.DocTreeSourceVersion(box, false); !stable || currentVersion != version {
+				t.Fatal("rejected conditional write invalidated document order")
 			}
 			after, _ := os.ReadFile(filename)
 			if !bytes.Equal(current, after) {

@@ -7,10 +7,36 @@ package flashcard
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"slices"
 	"sort"
 	"testing"
 )
+
+func TestLargeCardIDFilterBeforePagination(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	ids := make([]string, 40000)
+	for i := range ids {
+		ids[i] = "card-query-1"
+	}
+	ids[len(ids)-1] = "card-query-3"
+	data, err := json.Marshal(ids)
+	if err != nil {
+		t.Fatal(err)
+	}
+	query := predicateQuery("cardID", QueryIn, data)
+	rows, err := store.Projection().SearchCards(ctx, &query, CardSearchOptions{
+		Now: now, IncludeBuried: true, IncludeSuspended: true, Limit: 1, Offset: 1,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	assertSearchCardIDs(t, rows, []string{"card-query-3"})
+}
 
 func TestPrimaryBlockQueryFiltersBeforePagination(t *testing.T) {
 	ctx := t.Context()
@@ -392,6 +418,54 @@ func TestReviewSetCombinesDynamicMembersIncludesAndExclusions(t *testing.T) {
 	}
 }
 
+func TestManagementCardReviewSetIDs(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	set := ReviewSet{ID: "manual", Name: "Another deck", DefaultReviewMode: "normal", ReviewLimit: 20}
+	revision, err := NewOperationEntityRevision("add-manual", EntityReviewSet, set.ID, nil, now, false, set)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "add-manual", []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.SetReviewSetMemberships(ctx, SetReviewSetMembershipsRequest{
+		OperationID: "include-manual", ReviewSetID: set.ID, CardIDs: []string{"card-query-4"}, Mode: MembershipInclude, ChangedAt: now + 1,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, ReturnCards: true}
+	projection := store.Projection()
+	page, err := projection.ReviewSetCardPage(ctx, set.ID, options)
+	if err != nil || len(page.Cards) != 1 || page.Cards[0].ReviewSetIDs != nil {
+		t.Fatalf("unexpected default page: %+v %v", page, err)
+	}
+	options.IncludeReviewSetIDs = true
+	cards, err := projection.SearchCards(ctx, nil, options)
+	if err != nil {
+		t.Fatal(err)
+	}
+	expected := map[string][]string{"card-query-1": nil, "card-query-2": nil, "card-query-3": {"review-set-query"}, "card-query-4": {"manual", "review-set-query"}}
+	for _, card := range cards {
+		if want, ok := expected[card.Card.ID]; !ok || !slices.Equal(card.ReviewSetIDs, want) {
+			t.Fatalf("%s: got %v, want %v", card.Card.ID, card.ReviewSetIDs, want)
+		}
+		delete(expected, card.Card.ID)
+	}
+	if len(expected) > 0 {
+		t.Fatalf("missing cards %v", expected)
+	}
+	options.GroupBySource = true
+	options.Limit = 1
+	page, err = projection.ReviewSetCardPage(ctx, set.ID, options)
+	if err != nil || len(page.Cards) != 1 || !slices.Equal(page.Cards[0].ReviewSetIDs, []string{"manual", "review-set-query"}) {
+		t.Fatalf("incorrect grouped memberships: %+v %v", page, err)
+	}
+}
+
 func TestReviewSetSummariesCountMembersAndCurrentlyDueCards(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)
@@ -430,6 +504,61 @@ func TestReviewSetSummariesCountMembersAndCurrentlyDueCards(t *testing.T) {
 	if _, err = store.Projection().ReviewSetSummaries(ctx,
 		[]string{"review-set-query", "review-set-query"}, now); err == nil {
 		t.Fatal("expected duplicate review set summary request to fail")
+	}
+}
+
+func TestReviewSetSummariesSkipConflictedSetsUntilResolved(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786431600000)
+	setupQueryFixtures(t, ctx, store, now)
+	projection := store.Projection()
+	healthyID := "review-set-query"
+	set := ReviewSet{ID: "conflicted-set", Name: "Original", DefaultReviewMode: "normal", ReviewLimit: 20,
+		QueryAST: mustRawJSON(t, QueryAST{Version: QueryVersion, Root: QueryExpression{Operator: QueryMatchAll}})}
+	apply := func(op string, parents []string, at int64) EntityRevision {
+		t.Helper()
+		revision, err := NewOperationEntityRevision(op, EntityReviewSet, set.ID, parents, at, false, set)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err = store.Apply(ctx, op, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+			t.Fatal(err)
+		}
+		return revision
+	}
+	root := apply("add-review-set", nil, now)
+	set.Name = "First branch"
+	first := apply("first-review-set-branch", []string{root.RevisionID}, now+1)
+	set.Name = "Second branch"
+	apply("second-review-set-branch", []string{root.RevisionID}, now+2)
+	ids := []string{set.ID, healthyID}
+	summaries, err := projection.ReviewSetSummaries(ctx, ids, now)
+	if err != nil || len(summaries) != 1 || summaries[healthyID].Cards != 2 {
+		t.Fatalf("expected the healthy set summary: summaries=%+v err=%v", summaries, err)
+	}
+	if summaries, err = projection.ReviewSetSummaries(ctx, ids[:1], now); err != nil || summaries == nil || len(summaries) != 0 {
+		t.Fatalf("expected an empty map for a conflicted set: summaries=%+v err=%v", summaries, err)
+	}
+	if _, err = projection.ReviewSetSummaries(ctx, []string{"missing-set", healthyID}, now); !errors.Is(err, ErrReviewSetNotFound) {
+		t.Fatalf("expected the missing review set error: %v", err)
+	}
+	if _, err = store.StartStudySession(ctx, StudyQueueRequest{OperationID: "blocked-study", SessionID: "blocked",
+		ReviewSetID: set.ID, Now: now}); !errors.Is(err, errReviewSetConflict) {
+		t.Fatalf("expected conflicted study to be blocked: %v", err)
+	}
+	groups, err := projection.ListEntityConflicts(ctx, 1, set.ID)
+	if err != nil || len(groups) != 1 || groups[0].EntityID != set.ID || len(groups[0].Revisions) != 2 {
+		t.Fatalf("expected both branches of the requested set: groups=%+v err=%v", groups, err)
+	}
+	if _, err = store.ResolveEntityConflict(ctx, ConflictResolutionRequest{OperationID: "merge-review-set",
+		EntityType: EntityReviewSet, EntityID: set.ID, SelectedRevision: first.RevisionID, ResolvedAt: now + 3}); err != nil {
+		t.Fatal(err)
+	}
+	summaries, err = projection.ReviewSetSummaries(ctx, ids, now)
+	if err != nil || len(summaries) != 2 || summaries[set.ID].Cards != 4 || summaries[healthyID].Cards != 2 {
+		t.Fatalf("expected summaries for both sets after resolution: summaries=%+v err=%v", summaries, err)
 	}
 }
 

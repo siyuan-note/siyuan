@@ -4,7 +4,7 @@ import {mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getFrequentSlashButtons, prependFrequentSlashButtons} from "./liteSlashMenu";
 import {rankFrequentSlashItems} from "../../protyle/hint/frequentSlash";
 
@@ -88,12 +88,13 @@ test("mobile frequent group clones supported buttons and preserves the original 
 for (const iosPhotos of [false, true]) {
     test(`full mobile slash panel preserves body and title candidates with iOS photos ${iosPhotos}`, () => {
         const filename = path.join(__dirname, "keyboardToolbar.ts");
-        const file = createSourceFile(filename, readFileSync(filename, "utf8"), ScriptTarget.Latest, true);
+        const file = createSourceFile(filename, readFileSync(filename, "utf8"));
         const source = file.statements.filter(statement => isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration =>
                 ["getSlashItem", "renderSlashMenu"].includes(declaration.name.getText(file))))
             .map(statement => statement.getText(file)).join("\n");
         let inTitle = false;
+        let multiLineVisible = true;
         let mounted = 0;
         let boundUploads = 0;
         let eligibilityCalls = 0;
@@ -106,8 +107,12 @@ for (const iosPhotos of [false, true]) {
         const root = {querySelector: () => util};
         const protyle = {
             lite: false,
+            toolbar: {range: {collapsed: true}},
             app: {plugins: [] as unknown[]},
-            hint: {splitChar: "", lastIndex: 0, bindUploadEvent: () => boundUploads++},
+            hint: {splitChar: "", lastIndex: 0, bindUploadEvent: (_editor: unknown, _host: unknown, onUpload: unknown) => {
+                assert.equal(onUpload, environment.closeMobileKeyboardPanel);
+                boundUploads++;
+            }},
             options: {upload: {}},
         };
         const environment = {
@@ -118,8 +123,10 @@ for (const iosPhotos of [false, true]) {
             getHostCapabilities: () => ({widgets: false, remoteKernel: true}),
             isDisabledFeature: () => true,
             isTitleSlashContext: () => inTitle,
+            hasClosestBlock: () => ({dataset: {type: "NodeParagraph"}}),
             getLiteSlashMenuHTML: (items: {entryKey: string}[]) => items.map(item =>
                 `<button data-slash-entry-key="${item.entryKey}"></button>`).join(""),
+            closeMobileKeyboardPanel: () => {},
             isInAndroid: () => false,
             canPickIOSPhotos: () => iosPhotos,
             isBuiltinInlineStyleVisible: () => false,
@@ -137,7 +144,8 @@ for (const iosPhotos of [false, true]) {
                 if (inTitle) {
                     return [{entryKey: "ref", html: "Reference"}, {entryKey: "bold", html: "Bold"}];
                 }
-                return [{entryKey: "code", html: "Code"}, {entryKey: "insertHTMLFile", html: "HTML upload"},
+                return [...(multiLineVisible ? [{entryKey: "flashcardMultiLine", value: "flashcard:multiLineSteps"}] : []),
+                    {entryKey: "code", html: "Code"}, {entryKey: "insertHTMLFile", html: "HTML upload"},
                     {entryKey: "separator_1", html: "separator"}];
             },
             prependFrequentSlashButtons: (_container: unknown, buttons: HTMLButtonElement[]) => frequentButtons = buttons,
@@ -154,6 +162,7 @@ for (const iosPhotos of [false, true]) {
         assert.equal((util.innerHTML.match(/data-slash-entry-key="code"/g) || []).length, 1);
         assert.equal((util.innerHTML.match(/data-slash-entry-key="insertAsset"/g) || []).length, iosPhotos ? 2 : 1);
         assert.equal(util.innerHTML.includes('data-native-photos="true"'), iosPhotos);
+        assert.ok(util.innerHTML.includes('data-slash-entry-key="flashcardMultiLine" data-focus="true" data-value="flashcard%3AmultiLineSteps"'));
         assert.equal((util.innerHTML.match(/data-slash-entry-key="insertHTMLFile"/g) || []).length, 0);
         assert.equal(boundUploads, 1);
         assert.equal(protyle.hint.splitChar, "/");
@@ -170,6 +179,14 @@ for (const iosPhotos of [false, true]) {
         assert.deepEqual(util.querySelectorAll().map(button => button.dataset.slashEntryKey), ["ref", "bold"]);
         assert.deepEqual(frequentButtons.map(button => button.dataset.slashEntryKey), ["bold"]);
         assert.equal(boundUploads, 2);
+        inTitle = false;
+        protyle.toolbar.range.collapsed = false;
+        render(protyle, root);
+        assert.ok(!util.innerHTML.includes("flashcardMultiLine"));
+        protyle.toolbar.range.collapsed = true;
+        multiLineVisible = false;
+        render(protyle, root);
+        assert.ok(!util.innerHTML.includes("flashcardMultiLine"));
     });
 }
 

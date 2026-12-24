@@ -4,11 +4,12 @@ import {test} from "node:test";
 import {compile, Logger} from "sass";
 import {canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
 import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
 import {removeHiddenFlashcardAnswers} from "./flashcardMode";
-import {getFlashcardV2ReviewShortcutAction} from "./flashcardV2State";
+import {matchShortcut} from "../util/shortcut";
+import {flashcardV2CurrentCardShortcuts, getFlashcardV2ReviewShortcutAction} from "./flashcardV2State";
 
 const breadcrumbGlobals = {
     breadcrumbArrow: '<svg class="protyle-breadcrumb__arrow"></svg>',
@@ -22,7 +23,7 @@ const breadcrumbGlobals = {
 
 const loadSurface = (globals: Record<string, unknown>, name = "createSessionSurface") => {
     const path = "src/card/flashcardV2Session.ts";
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === name));
     assert.ok(declaration);
@@ -322,7 +323,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
         ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {...breadcrumbGlobals, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
-        window: {siyuan: {languages: {breadcrumb: "Breadcrumb"}}}});
+        window: {siyuan: {languages: {breadcrumb: "Breadcrumb", riffCard: "Flashcards"}}}});
     assert.match(render.desktop, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
     assert.match(render.desktop, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
     for (const markup of [render.mobile, render.desktop]) {
@@ -333,6 +334,8 @@ test("mobile and desktop review group marks, management and scheduling controls"
         const header = markup.slice(0, markup.indexOf("card__v2-session-breadcrumb"));
         assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
         assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
+        assert.equal(markup.match(/data-type="card-decks"/g)?.length, 1);
+        assert.match(markup, /data-type="card-decks"[^>]*aria-haspopup="dialog" disabled/);
         const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
         assert.match(footer, /data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
         assert.equal(footer.indexOf('data-type="undo-review"') < footer.indexOf('data-flashcard-action="ratings"'), markup === render.desktop);
@@ -342,6 +345,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
     assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
     assert.match(render.desktop, /data-type="edit-later"[^>]*data-tooltip-shortcut="T"[^>]*>[\s\S]*?#iconClock/);
     assert.match(render.desktop, /data-type="schedule"[^>]*>[\s\S]*?#iconCalendar/);
+    assert.match(source, /id: "flashcardV2Skip",\s*icon: "iconForward",\s*label: lang\.skip/);
     assert.match(render.desktop, /data-type="read-aloud"[^>]*aria-keyshortcuts="R"/);
     for (const html of [render.desktop, render.mobile]) {
         assert.match(html, /data-type="study-later"[^>]*aria-keyshortcuts="Z"/);
@@ -349,10 +353,12 @@ test("mobile and desktop review group marks, management and scheduling controls"
     assert.match(render.desktop, /data-type="undo-review"[^>]*data-tooltip-shortcut="P \/ Q"/);
     assert.match(render.desktop, /data-type="resume-review"[^>]*data-tooltip-shortcut="Ctrl\+Enter"/);
     assert.doesNotMatch(render.desktop, /<details/);
-    assert.match(render.mobile, /data-type="review-info"[^>]*aria-expanded="false"[\s\S]*data-flashcard-marks/);
-    assert.match(render.mobile, /data-flashcard-info[^>]*hidden>[\s\S]*data-flashcard-count[\s\S]*data-flashcard-path/);
-    assert.doesNotMatch(render.mobile, /#iconRiffCard/);
-    assert.match(render.mobile, /data-type="flag"[^>]*block__icon--touch block__icon--large/);
+    assert.match(render.mobile, /card__v2-session-header toolbar toolbar--border[\s\S]*#iconRiffCard[\s\S]*Flashcards/);
+    assert.match(render.mobile, /card__v2-session-meta[^>]*>\s*<button[^>]*data-type="review-info"[^>]*aria-expanded="false"><span class="protyle-breadcrumb__icon">Breadcrumb<\/span><\/button>[\s\S]*?data-flashcard-count[\s\S]*?<\/div>\s*<div data-flashcard-info[^>]*hidden>/);
+    assert.match(render.mobile, /data-type="flag"[^>]*toolbar__button/);
+    for (const markup of [render.mobile, render.desktop]) {
+        assert.match(markup, /data-type="show"[^>]*b3-button--text[^>]*>\s*<div class="card__icon" aria-hidden="true">👀<\/div>/u);
+    }
 
     const sheet = {initiallyExpanded: true};
     const create = loadSurface({AdaptiveDialog: class {
@@ -372,7 +378,9 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
     }).outputText;
     const counter = runInNewContext(counterSource + "\nexports;", {exports: {}, require: () => ({escapeAttr}),
         window: {siyuan: {languages: {flashcardSessionProgress: "Review progress"}}}});
-    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle: () => "", flashcardV2ReviewCounterHTML: counter.flashcardV2ReviewCounterHTML,
+    const flashcardSessionTitle = loadSurface(breadcrumbGlobals, "flashcardSessionTitle");
+    const render = loadSurface({...breadcrumbGlobals, flashcardSessionTitle,
+        flashcardV2ReviewCounterHTML: counter.flashcardV2ReviewCounterHTML,
         window: {speechSynthesis: {}, siyuan: {languages: JSON.parse(readFileSync("appearance/langs/zh-CN.json", "utf8"))}}}, "sessionContent");
     const css = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (data, desktopStyles) => {
@@ -389,21 +397,89 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
             if (mobile) {
                 const exports = {} as typeof import("./flashcardV2ReviewCounter");
-                new Function("exports", "require", data.counterSource)(exports, () => ({escapeHtml: String}));
-                Object.assign(window, {siyuan: {languages: {flashcardNewCard: "New", flashcardReviewCard: "Review"}}});
+                class AdaptiveDialog {
+                    element = document.body.appendChild(document.createElement("div"));
+                    destroy: () => void;
+                    constructor({content, destroyCallback}: {content: string; destroyCallback: () => void}) {
+                        this.element.innerHTML = content;
+                        this.destroy = () => {
+                            this.element.remove();
+                            destroyCallback();
+                        };
+                    }
+                }
+                new Function("exports", "require", data.counterSource)(exports, () =>
+                    ({escapeHtml: String, reviewStateLabel: String, AdaptiveDialog}));
+                Object.assign(window, {siyuan: {languages: {flashcardNewCard: "New", flashcardReviewCard: "Review",
+                    flashcardSessionProgress: "Review progress", flashcardSessionCompleted: "Completed", close: "Close"}}});
                 const bound = exports.bindFlashcardV2ReviewCounter(surface, true, () => undefined);
                 const panel = surface.querySelector<HTMLElement>("[data-flashcard-info]");
-                const toggle = header.querySelector<HTMLButtonElement>('[data-type="review-info"]');
-                if (!panel.hidden) { throw Error("Progress should start collapsed"); }
+                const meta = surface.querySelector(".card__v2-session-meta");
+                const toggle = meta.querySelector<HTMLButtonElement>('[data-type="review-info"]');
+                const counterButton = meta.querySelector<HTMLButtonElement>("[data-flashcard-counter]");
+                const count = counterButton.querySelector<HTMLElement>("[data-flashcard-count]");
+                const progress = {newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4},
+                    completed: 2, remaining: 5, total: 7, new: 3, learning: 0, review: 4, relearning: 0, skipped: 0};
+                bound.update(progress);
+                const position = counterButton.getBoundingClientRect();
+                const pill = toggle.querySelector<HTMLElement>(".protyle-breadcrumb__icon");
+                if (!panel.hidden || !position.width || position.left <= toggle.getBoundingClientRect().right ||
+                    [counterButton, toggle].some(button => button.offsetWidth < 44 || button.offsetHeight < 44) ||
+                    pill.offsetHeight !== 24 ||
+                    count.textContent !== "1 / 3 + 2 / 4" ||
+                    meta.querySelectorAll("button").length !== 3 ||
+                    meta.querySelector('[data-type="card-decks"]').getBoundingClientRect().width < 44 ||
+                    counterButton.querySelector("use").getAttribute("xlink:href") !== "#iconInfo" ||
+                    counterButton.getAttribute("aria-haspopup") !== "dialog" || counterButton.hasAttribute("aria-pressed")) {
+                    throw Error("Progress is visible and tappable beside the collapsed breadcrumb");
+                }
+                const hitArea = toggle.getBoundingClientRect();
+                for (const y of [hitArea.top + 2, hitArea.bottom - 2]) {
+                    if (document.elementFromPoint(hitArea.left + 5, y) !== toggle) { throw Error("Breadcrumb hit area"); }
+                }
+                toggle.focus();
+                const transparent = "rgba(0, 0, 0, 0)";
+                if (!toggle.matches(":focus-visible") || getComputedStyle(pill).outlineStyle === "none" ||
+                    getComputedStyle(pill).backgroundColor === transparent || getComputedStyle(toggle).backgroundColor !== transparent ||
+                    getComputedStyle(toggle).getPropertyValue("-webkit-tap-highlight-color") !== transparent) {
+                    throw Error("Only the breadcrumb label should show feedback inside the transparent touch target");
+                }
+                toggle.blur();
                 toggle.click();
-                bound.update({newCards: {position: 1, total: 3}, oldCards: {position: 2, total: 4}} as Parameters<typeof bound.update>[0]);
-                const count = panel.querySelector("[data-flashcard-count]");
-                if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" || count.textContent !== "1 / 3 + 2 / 4" ||
-                    count.nextElementSibling?.querySelector("use")?.getAttribute("xlink:href") !== "#iconInfo") {
-                    throw Error("Expanded progress");
+                if (panel.hidden || toggle.getAttribute("aria-expanded") !== "true" ||
+                    counterButton.getBoundingClientRect().top !== position.top) {
+                    throw Error("Opening the breadcrumb moves or hides the progress");
                 }
                 toggle.click();
-                if (!panel.hidden || toggle.getAttribute("aria-expanded") !== "false") { throw Error("Collapse progress"); }
+                if (!panel.hidden || toggle.getAttribute("aria-expanded") !== "false") { throw Error("Collapse breadcrumb"); }
+                counterButton.click();
+                const details = document.querySelector("[data-flashcard-queue-details]");
+                if (!details?.textContent.includes("Completed2") || !count.offsetWidth) {
+                    throw Error("Opening details must keep the counts visible");
+                }
+                bound.update({...progress, completed: 3, newCards: {position: 2, total: 3}});
+                if (!details.textContent.includes("Completed3") || !count.offsetWidth ||
+                    String(count.textContent) !== "2 / 3 + 2 / 4") {
+                    throw Error("A progress update must refresh both the counts and details");
+                }
+                document.querySelector<HTMLButtonElement>(".b3-dialog__action button").click();
+                if (!count.offsetWidth || String(count.textContent) !== "2 / 3 + 2 / 4" ||
+                    document.querySelector("[data-flashcard-queue-details]")) {
+                    throw Error("Closing details must keep the latest counts visible");
+                }
+                const reference = document.createElement("div");
+                reference.className = "toolbar toolbar--border mobile-topbar";
+                document.body.appendChild(reference);
+                const documentToolbarHeight = reference.getBoundingClientRect().height;
+                reference.remove();
+                if (header.getBoundingClientRect().height !== documentToolbarHeight) {
+                    throw Error("Review toolbar differs in height from document toolbar");
+                }
+                const title = header.querySelector<HTMLElement>(".toolbar__title .fn__ellipsis");
+                const logo = header.querySelector<SVGElement>(".toolbar__title .block__logoicon");
+                if (title.scrollWidth > title.clientWidth || logo.getBoundingClientRect().width < parseFloat(getComputedStyle(title).fontSize)) {
+                    throw Error("Flashcard title is clipped at " + width + " px");
+                }
                 bound.destroy();
             } else {
                 header.querySelector("[data-flashcard-title]").classList.add("fn__none");
@@ -413,8 +489,8 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 const heading = count.closest(".card__v2-session-heading").getBoundingClientRect();
                 if (Math.abs(heading.width - counter.width) > 1) { throw Error("Mounted review reserves space for a hidden title"); }
             }
-            if (mobile && (header.scrollWidth > width || ![...header.querySelectorAll("button")].every(button =>
-                Math.abs(button.getBoundingClientRect().top - header.querySelector("button").getBoundingClientRect().top) <= 1))) {
+            if (mobile && (header.clientWidth !== width || header.scrollWidth > width || ![...header.querySelectorAll("button")].every(button =>
+                button.offsetWidth >= 44 && Math.abs(button.getBoundingClientRect().top - header.querySelector("button").getBoundingClientRect().top) <= 1))) {
                 throw Error("Toolbar overflow at " + width);
             }
             surface.querySelectorAll("[data-rating-interval]").forEach(item => { item.textContent = "10 分钟"; });
@@ -456,6 +532,17 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 }
                 const left = undo.getBoundingClientRect();
                 const right = later.getBoundingClientRect();
+                const bounds = surface.getBoundingClientRect();
+                const end = schedule.getBoundingClientRect();
+                const actions = surface.querySelector(revealed ? '[data-flashcard-action="ratings"]' :
+                    '[data-flashcard-action="reveal"]').getBoundingClientRect();
+                if (Math.abs(actions.left - bounds.left - (bounds.right - actions.right)) > 1) {
+                    throw Error("Review actions should be centered at " + width);
+                }
+                if (end.width < 44 || bounds.right - end.right < 7 ||
+                    Math.abs(bounds.right - end.right - (left.left - bounds.left)) > 1) {
+                    throw Error("Queue controls need matching side margins at " + width);
+                }
                 undo.disabled = !undo.disabled;
                 if (undo.getBoundingClientRect().left !== left.left || later.getBoundingClientRect().left !== right.left ||
                     left.right >= right.left) { throw Error("Undo and queue controls moved"); }
@@ -470,7 +557,30 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
     }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
         longIntervals: JSON.stringify(["3 个月 30 天", "1年 2个月 23天 18小时", "12 Jahre 11 Monate 24 Tage", "12 месяцев 24 дня 22 часа"]),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
-        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640});
+        light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640, interact: async win => {
+        const debug = win.webContents.debugger;
+        await debug.sendCommand("DOM.enable");
+        await debug.sendCommand("CSS.enable");
+        const {root} = await debug.sendCommand("DOM.getDocument");
+        const selector = '[data-type="review-info"]';
+        const {nodeId} = await debug.sendCommand("DOM.querySelector", {nodeId: root.nodeId, selector});
+        const feedback = async (forcedPseudoClasses: string[]) => {
+            await debug.sendCommand("CSS.forcePseudoState", {nodeId, forcedPseudoClasses});
+            return win.webContents.executeJavaScript(`(() => {
+                const toggle = document.querySelector('${selector}');
+                const outer = getComputedStyle(toggle);
+                if (outer.backgroundColor !== "rgba(0, 0, 0, 0)" || outer.boxShadow !== "none") {
+                    throw Error("Breadcrumb feedback filled the touch target");
+                }
+                return getComputedStyle(toggle.firstElementChild).backgroundColor;
+            })()`);
+        };
+        const idle = await feedback([]);
+        if (await feedback(["hover", "active"]) === idle || await feedback(["hover"]) !== idle) {
+            throw Error("The breadcrumb label must respond to a press and reset on release");
+        }
+        return "Layout verified";
+    }});
     assert.match(result, /Layout verified/);
 });
 
@@ -647,7 +757,7 @@ test("review shows toolbar controls without hover and puts undo to the left of t
     }
 });
 
-test("speech and queue shortcuts use enabled controls and leave answer inputs alone", () => {
+test("review shortcuts respect the current card, enabled controls and answer inputs", () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const shortcutsStart = source.indexOf("const handleReviewShortcut =");
     const listenerStart = source.indexOf('dialog.element.addEventListener("keydown"', shortcutsStart);
@@ -669,12 +779,15 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
         inlineSource: undefined as HTMLElement | undefined,
         revealedSources: new Map(),
         startInlineEdit: () => false,
+        flashcardV2CurrentCardShortcuts,
         getFlashcardV2ReviewShortcutAction,
         inlineEditing: () => false,
         canUseReviewActions: () => enabled,
-        matchHotKey: () => false,
+        matchHotKey: (key: string, event: KeyboardEvent) => matchShortcut(key, event, {mac: false, keyCodes: {66: "B"}}),
+        sourcePanel: false, outlineSourceOpen: false, queue: ["current"], index: 0,
+        runCurrentCardAction: (card: string, action: string) => actions.push(card + ":" + action),
         requestPending: false,
-        window: {siyuan: {config: {keymap: {general: {}}}}},
+        window: {siyuan: {config: {keymap: {general: {} as Record<string, {custom: string}>}}}},
         dialog: {element: {
             addEventListener: (_type: string, listener: typeof keydown) => { keydown = listener; },
             querySelector: (selector: string) => {
@@ -688,10 +801,10 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
         }},
     };
     runInNewContext(compiled, context);
-    const send = (key: string, input = false, button = false) => {
+    const send = (key: string, input = false, button = false, options: Partial<KeyboardEvent> = {}) => {
         let prevented = false;
         keydown({
-            key,
+            key, ...options,
             target: {closest: (selector: string) => input && selector.startsWith("input") ||
                 button && selector.startsWith("button"), matches: () => input},
             preventDefault: () => { prevented = true; },
@@ -699,6 +812,24 @@ test("speech and queue shortcuts use enabled controls and leave answer inputs al
         });
         return prevented;
     };
+    const general = context.window.siyuan.config.keymap.general;
+    const shortcut = {keyCode: 66, altKey: true};
+    assert.equal(send("b", false, false, shortcut), false);
+    for (const action of flashcardV2CurrentCardShortcuts) {
+        general[action] = {custom: "⌥B"};
+        assert.equal(send("b", true, false, shortcut), false);
+        assert.equal(send("b", false, false, {...shortcut, repeat: true}), false);
+        assert.equal(send("b", false, false, {...shortcut, isComposing: true}), false);
+        enabled = false;
+        assert.equal(send("b", false, false, shortcut), false);
+        enabled = true;
+        context.sourcePanel = true;
+        assert.equal(send("b", false, false, shortcut), false);
+        context.sourcePanel = false;
+        assert.equal(send("b", false, false, shortcut), true);
+        assert.deepEqual(actions.splice(0), ["current:" + action]);
+        delete general[action];
+    }
     assert.equal(send("r", true), false);
     assert.equal(send("z", true), false);
     assert.equal(send("u", true), false);
@@ -1008,7 +1139,18 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
             assert.equal(html.includes("Practice tip"), weakCount > 0);
         }
     }
-    assert.match(source, /sessionCompletionContent\(options.reviewMode, 0, initiallyLimited\)/);
+    const blocked = runInNewContext(transpileModule(`${source.slice(start, end)}
+        sessionCompletionContent("normal", 0, false, true);`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText, {escapeHtml, window: {siyuan: {languages: {
+        flashcardManageCards: "Manage <cards>", conflict: "Conflict", flashcardReviewConflictBlocked: "Blocked. See ${path}",
+        flashcardNoEligibleCards: "Empty", flashcardNoEligibleCardsTip: "Rules",
+    }}}}) as string;
+    assert.ok(blocked.includes(escapeHtml("Blocked. See Manage <cards> - Conflict")));
+    assert.doesNotMatch(blocked, /Empty|Rules/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, 0, initiallyLimited, conflictBlocked\)/);
+    assert.match(source, /response\?\.data\?\.migrationLimitConflict && !mount\?\.signal.aborted/);
+    assert.match(source, /showMessage\(sessionConflictMessage\(window.siyuan.languages.flashcardMigrationLimitConflict\)/);
     assert.match(source, /sessionCompletionContent\(options.reviewMode, weakCount, queueHasDailyLimit\(\)\)/);
 });
 

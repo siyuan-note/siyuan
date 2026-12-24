@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {createSourceFile, forEachChild, isCallExpression, isVariableStatement, ModuleKind, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, isVariableStatement, ModuleKind, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, toolbarSource: string, dropdown: string, css: string, themes: string[]) => {
     const check: typeof assert = require("node:assert/strict");
@@ -287,14 +287,14 @@ test("font menus show loading for list requests and previews while retaining mob
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText]));
     const toolbarText = readFileSync(path.join(__dirname, "../../mobile/util/keyboardToolbar.ts"), "utf8");
-    const file = createSourceFile("keyboardToolbar.ts", toolbarText, ScriptTarget.Latest);
+    const file = createSourceFile("keyboardToolbar.ts", toolbarText);
     const declarations = file.statements.filter(node => isVariableStatement(node) && node.declarationList.declarations.some(item =>
         ["openMobileFontFamilyMenu", "hideKeyboardToolbarUtilOnEditorClick", "showKeyboardToolbarElement"].includes(item.name.getText(file))));
     let handler: string;
     const visit = (node: Node) => {
         if (isCallExpression(node) && node.expression.getText(file) === "toolbarElement.addEventListener" &&
             node.arguments[0].getText(file).includes('"touchend"')) handler = node.arguments[1].getText(file);
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(file);
     assert.equal(declarations.length, 3);

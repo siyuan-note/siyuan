@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {buildFlashcardV2OcclusionPlan, type IFlashcardV2RenderModel} from "./flashcardV2Render";
 
 test("block and inline cloze cards reveal exactly the marks selected by their variant", () => {

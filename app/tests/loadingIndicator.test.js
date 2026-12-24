@@ -2,14 +2,14 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const read = name => fs.readFileSync(path.join(__dirname, "..", name), "utf8");
 const compile = source => ts.transpileModule(source, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
 }).outputText;
 const declarations = (file, names) => {
-    const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, read(file));
     return source.statements.filter(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => names.includes(item.name.getText(source))))
         .map(statement => statement.getText(source)).join("\n");
@@ -79,6 +79,16 @@ const browserCases = async (sources, entries, themes) => {
     for (const entry of ["base", "mobile", "export"]) {
         for (const theme of ["light", "dark"]) {
             styles.textContent = entries[entry] + themes[theme];
+            if (entry === "base") {
+                host.innerHTML = '<div class="toolbar__item"></div>' +
+                    '<div id="barSync" data-topbar-entry="barSync" class="toolbar__item toolbar__item--active" aria-busy="true">' +
+                    '<span class="b3-loading b3-loading--small" aria-hidden="true"></span></div>' +
+                    '<div class="toolbar__item toolbar__item--active"></div>';
+                const [idle, sync, selected] = host.children;
+                check.equal(getComputedStyle(sync.firstElementChild).color, getComputedStyle(idle).color);
+                check.equal(getComputedStyle(sync).backgroundColor, getComputedStyle(idle).backgroundColor);
+                check.notEqual(getComputedStyle(selected).backgroundColor, getComputedStyle(idle).backgroundColor);
+            }
             for (const fontSize of [14, 24]) {
                 for (const variant of ["", "b3-button--outline"]) {
                     host.innerHTML = '<div class="memory-manager__actions"><button class="b3-button ' + variant +
@@ -251,7 +261,7 @@ if (process.versions.electron && process.type === "browser") {
                     {logger: require("sass").Logger.silent}).css]));
             const themes = {light: read("appearance/themes/daylight/theme.css"), dark: read("appearance/themes/midnight/theme.css")};
             const bazaarText = read("src/config/bazaar.ts");
-            const bazaarAST = ts.createSourceFile("bazaar.ts", bazaarText, ts.ScriptTarget.Latest, true);
+            const bazaarAST = ts.createSourceFile("bazaar.ts", bazaarText);
             const bazaarObject = bazaarAST.statements.find(statement => ts.isVariableStatement(statement) &&
                 statement.declarationList.declarations.some(item => item.name.getText(bazaarAST) === "bazaar"))
                 .declarationList.declarations[0].initializer;

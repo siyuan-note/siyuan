@@ -123,6 +123,29 @@ func TestDocumentStructuredAddressing(t *testing.T) {
 	if target, err := resolveDocumentTarget(box.ID, map[string]any{"path": "/"}, false, false); err != nil || target.path != "/" {
 		t.Fatal(target, err)
 	}
+	for _, action := range []string{"delete", "move"} {
+		result, err := documentHandler(map[string]any{"action": action, "id": source.ID, "notebook": box.ID, "parentID": literal.ID, "dryRun": true})
+		if err != nil || result.IsError || result.StructuredContent.(map[string]any)["dryRun"] != true {
+			t.Fatalf("preview %s: %+v %v", action, result, err)
+		}
+	}
+	md := filepath.Join(t.TempDir(), "sample.md")
+	if err := os.WriteFile(md, []byte("sample"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	for key, value := range map[string]string{"hPath": "/Move me", "parentID": source.ID, "targetPath": source.Path} {
+		result, err := importHandler(map[string]any{"action": "md", "path": md, "notebook": box.ID, key: value, "dryRun": true})
+		if err != nil || result.IsError || result.StructuredContent.(map[string]any)["targetPath"] != source.Path {
+			t.Fatalf("preview import %s: %+v %v", key, result, err)
+		}
+	}
+	if _, err := importTargetPath(box.ID, map[string]any{"hPath": "/A/B"}); err == nil {
+		t.Fatal("ambiguous import path was accepted")
+	}
+	if _, count, err := model.ListDocTree(box.ID, source.Path, 0, false, true, 1); err != nil || count != 0 {
+		t.Fatalf("preview created documents: %d %v", count, err)
+	}
+
 	after, _ := os.ReadFile(filepath.Join(util.DataDir, box.ID, source.Path))
 	if !bytes.Equal(before, after) {
 		t.Fatal("rejected move changed the source")
@@ -148,6 +171,9 @@ func TestDocumentStructuredAddressing(t *testing.T) {
 		t.Fatalf("structured creation failed: %+v, %v", result, err)
 	}
 	created := strings.Fields(result.Content[0].Text)[2]
+	if result.StructuredContent.(map[string]any)["id"] != created {
+		t.Fatal("missing created ID")
+	}
 	docs, missing, err := model.GetDocPaths(box.ID, []string{created})
 	if err != nil || len(missing) != 0 || len(docs) != 1 || docs[0].ParentID == nil || *docs[0].ParentID != literal.ID || docs[0].Title.Text != "Literal/child" {
 		t.Fatalf("created in the wrong location: %+v, %v", docs, err)
@@ -329,6 +355,22 @@ func TestDocumentStructuredAddressing(t *testing.T) {
 			if truncated := strings.Contains(text, "Truncated:"); truncated != (count > 128) {
 				t.Fatalf("list %d reported truncation incorrectly: %s", count, text)
 			}
+			data := result.StructuredContent.(map[string]any)
+			if data["total"] != count || data["hasMore"] != (count > 128) {
+				t.Fatalf("incorrect pagination: %+v", data)
+			}
+			if count > 128 {
+				next, err := documentList(map[string]any{"notebook": box.ID, "parentID": listParent.ID, "page": float64(2)})
+				if err != nil || next.IsError {
+					t.Fatalf("second page: %+v %v", next, err)
+				}
+				last := next.StructuredContent.(map[string]any)
+				files := last["files"].([]map[string]any)
+				if last["hasMore"] != false || last["pageCount"] != 2 || len(files) != 1 || strings.Contains(text, files[0]["id"].(string)) || files[0]["name"] == "Hidden child" {
+					t.Fatalf("second page: %+v", last)
+				}
+			}
+
 			if count > 128 && !strings.Contains(text, "showing 128 of 129 visible direct child documents (limit: 128)") {
 				t.Fatalf("missing exact truncation information: %s", text)
 			}

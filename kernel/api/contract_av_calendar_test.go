@@ -15,6 +15,7 @@ import (
 
 	"github.com/88250/lute/ast"
 	"github.com/siyuan-note/siyuan/kernel/av"
+	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
@@ -157,6 +158,65 @@ func TestAVContractCalendarFieldNames(t *testing.T) {
 			result.Data.View.Calendar.DisplayFieldName != enabled {
 			t.Fatalf("calendar field name setting lost: %s", response.Body.String())
 		}
+	}
+}
+
+func TestAVContractCalendarEndDateField(t *testing.T) {
+	fixture := setupAttributeViewContextFilterAPITest(t)
+	database := fixture.attrView
+	view := database.Views[0]
+	start := av.NewKey(ast.NewNodeID(), "Start", "", av.KeyTypeDate)
+	end := av.NewKey(ast.NewNodeID(), "End", "", av.KeyTypeDate)
+	database.KeyValues = append(database.KeyValues, &av.KeyValues{Key: start}, &av.KeyValues{Key: end})
+	view.LayoutType = av.LayoutTypeCalendar
+	view.Calendar = &av.LayoutCalendar{LayoutTable: view.Table, Settings: av.CalendarSettings{DateKeyID: start.ID, WeekStart: 1}}
+	view.Table = nil
+	for _, key := range []*av.Key{start, end} {
+		view.Calendar.Columns = append(view.Calendar.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: key.ID}})
+	}
+	for _, test := range []struct {
+		name     string
+		endKeyID string
+	}{
+		{name: "separate field", endKeyID: end.ID},
+		{name: "restore default"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			view.Calendar.Settings.EndDateKeyID = test.endKeyID
+			if err := av.SaveAttributeView(database); err != nil {
+				t.Fatal(err)
+			}
+			cache.ClearAVCache()
+
+			const path = "/api/av/renderAttributeView"
+			response := callAttributeViewContextFilterAPI(t, path, map[string]any{
+				"id": database.ID, "viewID": view.ID,
+			}, renderAttributeView)
+			requireAPIContract(t, http.MethodPost, path, response)
+			var result struct {
+				Code int
+				Data struct {
+					View struct {
+						Calendar *struct {
+							DateKeyID    string
+							EndDateKeyID *string
+						}
+					}
+				}
+			}
+			decodeAttributeViewContextFilterAPIResponse(t, response, &result)
+			calendar := result.Data.View.Calendar
+			if result.Code != 0 || calendar == nil || calendar.DateKeyID != start.ID {
+				t.Fatalf("unexpected calendar response: %s", response.Body.String())
+			}
+			if test.endKeyID == "" {
+				if calendar.EndDateKeyID != nil {
+					t.Fatalf("default end date field must be omitted: %s", response.Body.String())
+				}
+			} else if calendar.EndDateKeyID == nil || *calendar.EndDateKeyID != test.endKeyID {
+				t.Fatalf("saved end date field %q did not round-trip: %s", test.endKeyID, response.Body.String())
+			}
+		})
 	}
 }
 

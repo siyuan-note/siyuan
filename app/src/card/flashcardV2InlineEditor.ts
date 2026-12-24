@@ -86,6 +86,7 @@ export const openFlashcardV2InlineEditor = (options: {
     const resumeButton = actions.querySelector<HTMLButtonElement>('[data-type="resume-review"]');
     const cover = surface.querySelector<HTMLElement>("[data-flashcard-face]");
     const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
+    const meta = surface.querySelector<HTMLElement>(".card__v2-session-meta");
     const info = surface.querySelector<HTMLElement>("[data-flashcard-info]");
     const front = cover.querySelector<HTMLElement>("[data-flashcard-front]");
     host.style.setProperty("--card-inline-padding-top", getComputedStyle(front).paddingTop);
@@ -97,6 +98,7 @@ export const openFlashcardV2InlineEditor = (options: {
         host.classList.toggle("fn__none", !editing);
         actions.classList.toggle("fn__none", !editing);
         header.inert = editing;
+        if (meta) { meta.inert = editing; }
         if (info) { info.inert = editing; }
     };
     setEditing(true);

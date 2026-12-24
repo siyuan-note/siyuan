@@ -3,16 +3,17 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 import {getEmojiFontStyle} from "./emojiFont";
+import {BACKLINK_EDITOR_SELECTOR} from "../protyle/util/backlinkFontSize";
 
 const source = ts.transpileModule(readFileSync(join(__dirname, "assets.ts"), "utf8"), {
     compilerOptions: {module: ts.ModuleKind.CommonJS},
 }).outputText;
 
-test("database field layout preference updates existing global styles and defaults to row-first two columns", async () => {
+const inlineStyles = () => {
     const api = {} as typeof import("./assets");
-    const editor: {fontSize: number, databaseAttrLayout?: number} = {fontSize: 16};
+    const editor: {fontSize: number, databaseAttrLayout?: number, backlinkFontSize?: number} = {fontSize: 16};
     const style = {innerHTML: ""};
     runInNewContext(source, {
         exports: api,
@@ -24,15 +25,37 @@ test("database field layout preference updates existing global styles and defaul
                 isWin11: async () => false, resolvePlatformClass: () => "body--windows",
             };
             if (id === "./hostCapabilities") return {getHostCapabilities: () => ({customAppearance: false})};
+            if (id === "../protyle/util/backlinkFontSize") return {BACKLINK_EDITOR_SELECTOR};
             return new Proxy({}, {get: () => () => ""});
         },
     });
+    return {api, editor, style};
+};
+
+test("database field layout preference updates existing global styles and defaults to row-first two columns", async () => {
+    const {api, editor, style} = inlineStyles();
     for (const value of [undefined, 0, 1, 2]) {
         editor.databaseAttrLayout = value;
         await api.setInlineStyle();
         assert.match(style.innerHTML, new RegExp(`--b3-database-attr-columns: ${value === 0 ? 1 : 2}`));
         assert.match(style.innerHTML, new RegExp(`--b3-database-attr-column-flow: ${value === 2 ? 1 : 0}`));
     }
+});
+
+test("a custom backlink font size updates live styles for expanded content only", async () => {
+    const {api, editor, style} = inlineStyles();
+    await api.setInlineStyle();
+    assert.ok(!style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR));
+    editor.backlinkFontSize = 28;
+    await api.setInlineStyle();
+    assert.ok(style.innerHTML.includes(":root { --b3-font-size-editor: 16px"));
+    assert.ok(style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR + " { --b3-font-size-editor: 28px }"));
+    assert.ok(style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR + " > .protyle-content > .protyle-wysiwyg"));
+    const exportedStyles = await api.setInlineStyle(false);
+    assert.ok(!exportedStyles.includes(BACKLINK_EDITOR_SELECTOR));
+    editor.backlinkFontSize = 0;
+    await api.setInlineStyle();
+    assert.ok(!style.innerHTML.includes(BACKLINK_EDITOR_SELECTOR));
 });
 
 for (const [name, platformClass, win11, apple] of [
@@ -75,7 +98,7 @@ const runNativeAppearance = ({
     platform,
     frontend = "desktop",
     userAgent,
-    colors = {"--b3-theme-background": "rgb(30, 30, 30)", "--b3-body-background": "rgb(46, 50, 54)"},
+    colors = {"--b3-theme-background": "rgb(30, 30, 30)", "--b3-body-background": "rgb(43, 46, 51)"},
     mode = 1,
     canvasColor,
 }: {
@@ -149,15 +172,21 @@ for (const [platform, userAgent] of [
 ] as const) {
     test(`${platform} phones match native bars to the desktop chrome without repainting the loading screen`, () => {
         const {calls, attributes, styles, loadingColor, bodyColor} = runNativeAppearance({platform, userAgent});
-        assert.deepEqual(calls, platform === "ios" ? [["#2e3236ff 1"]] : [["#2e3236ff", 1]]);
+        assert.deepEqual(calls, platform === "ios" ? [["#2b2e33ff 1"]] : [["#2b2e33ff", 1]]);
         assert.ok(attributes.has("data-native-phone-desktop"));
-        assert.equal(styles.get("--b3-phone-window-edge-color"), "#2e3236ff");
+        assert.equal(styles.get("--b3-phone-window-edge-color"), "#2b2e33ff");
         assert.equal(loadingColor, "#1e1e1eff");
         assert.equal(bodyColor, "#1e1e1eff");
 
         const mobile = runNativeAppearance({platform, userAgent, frontend: "mobile"});
         assert.deepEqual(mobile.calls, platform === "ios" ? [["#1e1e1eff 1"]] : [["#1e1e1eff", 1]]);
         assert.equal(mobile.attributes.size, 0);
+
+        const colors = {"--b3-theme-background": "rgb(255, 255, 255)", "--b3-body-background": "rgb(236, 238, 242)"};
+        const light = runNativeAppearance({platform, userAgent, colors, mode: 0});
+        assert.deepEqual(light.calls, platform === "ios" ? [["#eceef2ff 0"]] : [["#eceef2ff", 0]]);
+        assert.equal(light.loadingColor, "#ffffffff");
+        assert.equal(light.styles.get("--b3-phone-window-edge-color"), "#eceef2ff");
     });
 }
 
@@ -176,11 +205,9 @@ test("tablet, Harmony PC and browser desktop do not use the phone edge treatment
     }
 });
 
-test("desktop phone edge sends opaque light and custom colors with the existing mode", () => {
+test("desktop phone edge sends opaque custom colors with the existing mode", () => {
     const args = {platform: "ios", userAgent: "iPhone", mode: 0} as const;
-    const colors = {"--b3-theme-background": "rgb(255, 255, 255)", "--b3-body-background": "rgb(235, 236, 240)"};
-    assert.deepEqual(runNativeAppearance({...args, colors}).calls, [["#ebecf0ff 0"]]);
-    colors["--b3-body-background"] = "rgba(40, 50, 60, 0.25)";
+    const colors = {"--b3-theme-background": "rgb(255, 255, 255)", "--b3-body-background": "rgba(40, 50, 60, 0.25)"};
     assert.deepEqual(runNativeAppearance({...args, colors}).calls, [["#ffffffff 0"]]);
     colors["--b3-body-background"] = "oklch(0.7 0.05 160)";
     assert.deepEqual(runNativeAppearance({...args, colors, canvasColor: [41, 92, 63, 255]}).calls, [["#295c3fff 0"]]);

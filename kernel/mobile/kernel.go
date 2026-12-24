@@ -264,6 +264,18 @@ func VerifyAppStoreTransaction(accountToken, transactionID string) (retCode int)
 	return
 }
 
+func WorkspaceChoices(container, base string) string {
+	return util.MobileWorkspaceChoices(container, base)
+}
+
+func ChooseWorkspace(container, base, name string) bool {
+	return util.ChooseMobileWorkspace(container, base, name)
+}
+
+func ChooseDefaultWorkspace(container, base string) bool {
+	return util.ChooseDefaultMobileWorkspace(container, base)
+}
+
 func StartKernelFast(container, appDir, workspaceBaseDir, localIPs string) {
 	model.InitJwtKey()
 	go server.Serve(true, model.Conf.CookieKey)

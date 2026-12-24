@@ -62,7 +62,7 @@ const runCases = async sources => {
 
 const runElectron = async () => {
     const {app, BrowserWindow} = require("electron");
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const appRoot = path.join(__dirname, "..");
     const ids = ["config/setting/mount", "config/render/render", "util/escape"];
     const sources = Object.fromEntries(ids.map(id => [id, ts.transpileModule(

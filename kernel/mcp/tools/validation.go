@@ -26,6 +26,7 @@ const (
 )
 
 type ToolValidator struct {
+	nativeName      string
 	input           *jsonschema.Resolved
 	output          *jsonschema.Resolved
 	validationSlots chan struct{}
@@ -47,7 +48,11 @@ func CompileToolValidator(tool *Tool) (*ToolValidator, error) {
 			return nil, fmt.Errorf("invalid output schema: %w", err)
 		}
 	}
-	return &ToolValidator{
+	nativeName := ""
+	if tool.Source == "native" {
+		nativeName = tool.Name
+	}
+	return &ToolValidator{nativeName: nativeName,
 		input:           input,
 		output:          output,
 		validationSlots: make(chan struct{}, toolValidationConcurrency),
@@ -89,6 +94,15 @@ func resolveToolSchema(schema ToolSchema, requireObject bool) (*jsonschema.Resol
 	return parsed.Resolve(nil)
 }
 
+// SupportsDryRun 仅列出在写入前返回预演结果的内置操作，供输入校验和智能体快照判断共用。
+func SupportsDryRun(name, action string) bool {
+	switch name + "." + action {
+	case "file.edit", "block.delete", "block.move", "document.delete", "document.move", "import.md", "import.sy", "import.data", "asset.clean", "database.clean":
+		return true
+	}
+	return false
+}
+
 func (validator *ToolValidator) ValidateInput(arguments map[string]any) error {
 	return validator.ValidateInputContext(context.Background(), arguments)
 }
@@ -96,6 +110,12 @@ func (validator *ToolValidator) ValidateInput(arguments map[string]any) error {
 func (validator *ToolValidator) ValidateInputContext(ctx context.Context, arguments map[string]any) error {
 	if validator == nil || validator.input == nil {
 		return nil
+	}
+	if validator.nativeName != "" && arguments["dryRun"] == true {
+		action, _ := arguments["action"].(string)
+		if !SupportsDryRun(validator.nativeName, action) {
+			return fmt.Errorf("dryRun is not supported for %s.%s", validator.nativeName, action)
+		}
 	}
 	value, err := prepareValidationValue(arguments)
 	if err != nil {

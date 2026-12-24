@@ -28,7 +28,7 @@ import {Constants} from "../../../constants";
 import dayjs from "dayjs";
 import {setPosition} from "../../../util/setPosition";
 import {duplicateNameAddOne, isMobile} from "../../../util/functions";
-import {escapeAriaLabel, escapeAttr, escapeHtml} from "../../../util/escape";
+import {escapeAriaLabel, escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {getFieldsByData} from "./view";
 import {hasClosestByClassName} from "../../util/hasClosest";
 import {openFieldVisibility} from "./fieldVisibility";
@@ -127,7 +127,7 @@ export const getEditHTML = (options: {
     });
     const protectedSubItem = options.data.subItems?.enabled &&
         [options.data.subItems.parentKeyID, options.data.subItems.childrenKeyID].includes(options.colId);
-    let html = `<button class="b3-menu__item" data-type="nobg" data-col-id="${options.colId}">
+    let html = `<button class="b3-menu__item" data-type="nobg" data-col-id="${escapeHtmlTextAndAttr(options.colId)}">
     <span class="block__icon block__icon--menu-back${options.isCustomAttr ? " fn__none" : ""}" data-type="go-properties">
         <svg><use xlink:href="#iconLeft"></use></svg>
     </span>
@@ -184,7 +184,7 @@ export const getEditHTML = (options: {
     } else if (colData.type === "relation") {
         const isSelf = colData.relation?.avID === options.data.id;
         html += `<button class="b3-menu__separator" data-id="separator_2"></button>
-<button class="b3-menu__item" data-type="goSearchAV" ${protectedSubItem ? "disabled" : ""} data-av-id="${colData.relation?.avID || ""}" data-old-value='${JSON.stringify(colData.relation || {})}'>
+<button class="b3-menu__item" data-type="goSearchAV" ${protectedSubItem ? "disabled" : ""} data-av-id="${escapeHtmlTextAndAttr(colData.relation?.avID || "")}" data-old-value="${escapeHtmlTextAndAttr(JSON.stringify(colData.relation || {}))}">
     <span class="b3-menu__label">${window.siyuan.languages.relatedTo}</span>
     <span class="b3-menu__accelerator">${isSelf ? window.siyuan.languages.thisDatabase : ""}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
@@ -282,7 +282,7 @@ export const getEditHTML = (options: {
     ${html}
 </div>
 <div class="b3-menu__items fn__none">
-    <button class="b3-menu__item" data-type="nobg" data-col-id="${colData.id}">
+    <button class="b3-menu__item" data-type="nobg" data-col-id="${escapeHtmlTextAndAttr(colData.id)}">
         <span class="block__icon block__icon--menu-back" data-type="goEditCol">
             <svg><use xlink:href="#iconLeft"></use></svg>
         </span>
@@ -811,6 +811,8 @@ export const addAttrViewColAnimation = (options: {
                 value: createEmptyAVValue(options.id, options.type, rowID),
             }));
         }
+        blockElement.querySelector(":scope > .av__container > .av__group-width > .block__icons")?.insertAdjacentHTML(
+            "beforebegin", `<span data-col-id="${escapeAttr(options.id)}" style="width: 200px"></span>`);
         blockElement.querySelectorAll(".av__row").forEach((item) => {
             let previousElement;
             if (options.previousID) {
@@ -1527,6 +1529,7 @@ export const showColMenu = (protyle: IProtyle, blockElement: Element, cellElemen
                             return;
                         }
                         const dialog = new AdaptiveDialog({
+                            titleIcon: "iconTrashcan",
                             title: window.siyuan.languages.removeColConfirm,
                             content: `<div class="b3-dialog__content">
     ${window.siyuan.languages.confirmRemoveRelationField

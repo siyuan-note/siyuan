@@ -19,6 +19,7 @@ import (
 	"time"
 
 	"github.com/gin-gonic/gin"
+	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/sql"
@@ -110,6 +111,7 @@ func TestAPIContractNotebookSystemLock(t *testing.T) {
 	engine := gin.New()
 	engine.Use(boxLeaseMiddleware)
 	engine.POST("/api/notebook/setEncryptedNotebookFollowSystemLock", model.CheckAuth, model.CheckAdminRole, model.CheckReadonly, setEncryptedNotebookFollowSystemLock)
+	engine.POST("/api/notebook/lockAllEncryptedNotebooks", contractRouteHandlers(apicontract.LockAllEncryptedNotebooks, lockAllEncryptedNotebooks)...)
 	engine.POST("/api/notebook/lockEncryptedNotebooksOnSystemLock", model.CheckAuth, model.CheckAdminRole, model.CheckReadonly, lockEncryptedNotebooksOnSystemLock)
 	post := func(endpoint, body string) {
 		t.Helper()
@@ -202,7 +204,17 @@ func TestAPIContractNotebookSystemLock(t *testing.T) {
 	if !model.IsBoxUnlocked(boxIDs[0]) {
 		t.Fatal("disabled system lock still locked notebook")
 	}
-	model.Unmount(boxIDs[0])
+	boxConf = (&model.Box{ID: boxIDs[1]}).GetConf()
+	if err = model.UnlockBox(boxIDs[1], password, boxConf.BoxCrypt); err != nil {
+		t.Fatal(err)
+	}
+	post("lockAllEncryptedNotebooks", "{}")
+	for _, id := range boxIDs {
+		if model.IsBoxUnlocked(id) {
+			t.Fatal("manual lock retained an unlocked notebook with system lock disabled")
+		}
+	}
+	post("lockAllEncryptedNotebooks", "{}")
 }
 
 func TestAPIContractNotebookSystemLockNotifications(t *testing.T) {

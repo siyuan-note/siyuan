@@ -1,0 +1,12 @@
+{
+  "spec": 18, "id": "20261201000000-chart18", "name": "Chart in a backup",
+  "keyValues": [
+    {"key":{"id":"20261201000001-primary","name":"Name","type":"block"},"values":[{"id":"20261201000002-value00","keyID":"20261201000001-primary","blockID":"20261201000003-example","type":"block","isDetached":true,"block":{"content":"Example"}}]},
+    {"key":{"id":"20261201000004-subject","name":"Subject","type":"text"},"values":[{"id":"20261201000005-value01","keyID":"20261201000004-subject","blockID":"20261201000003-example","type":"text","text":{"content":"Reading"}}]}
+  ],
+  "views": [{
+    "id":"20261201000006-chart00","name":"Subjects","type":"chart","pageSize":50,"itemIds":["20261201000003-example"],
+    "chart":{"type":"pie","groupKeyID":"20261201000004-subject","dateUnit":"month","aggregate":"count","numberKeyID":""},
+    "table":{"spec":0,"id":"20261201000007-table01","columns":[{"id":"20261201000001-primary"},{"id":"20261201000004-subject"}]}
+  }]
+}

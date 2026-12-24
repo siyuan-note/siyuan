@@ -360,7 +360,7 @@ const insertEditorResult = (task: EditorTarget, content: string, aiSource: "agen
     }
     task.protyle.toolbar.range = range;
     const insertion = getInsertHTML(task, range, content, aiSource);
-    insertHTML(insertion.html, task.protyle, insertion.isBlock, true, false, undefined, undefined, undefined, aiSource);
+    insertHTML(insertion.html, task.protyle, insertion.isBlock, true, false, undefined, undefined, undefined, {aiSource});
     renderInsertedContent(task.protyle);
     return true;
 };
@@ -921,7 +921,7 @@ const beginTask = (protyle: IProtyle, source: IAIEditorSource) => {
         start();
         return;
     }
-    confirmDialog({title: window.siyuan.languages.aiEdit, text: window.siyuan.languages.aiReplaceCurrentTask, confirm: start});
+    confirmDialog({titleIcon: "iconSparkles", title: window.siyuan.languages.aiEdit, text: window.siyuan.languages.aiReplaceCurrentTask, confirm: start});
 };
 
 export const startAIEditorAction = (protyle: IProtyle, elements: HTMLElement[], range: Range | undefined,

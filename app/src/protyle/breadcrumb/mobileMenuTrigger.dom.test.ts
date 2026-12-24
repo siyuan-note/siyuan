@@ -10,8 +10,7 @@ test("touch dismissal clears breadcrumb menu button highlights while mouse hover
     const moduleNames = ["protyle/breadcrumb/index", "menus/Menu", "menus/menuGroup", "menus/sheetActions", "menus/sheetOpen",
         "mobile/util/mobileSheetGesture", "mobile/util/keyboardSheetState", "protyle/util/hasClosest"];
     const sources = browserSources(Object.fromEntries(moduleNames.map(name => [name, "src/" + name + ".ts"])));
-    const css = ["business/_block.scss", "component/_menu.scss", "main/_mobile.scss"].map(path =>
-        compile("src/assets/scss/" + path, {logger: Logger.silent}).css).join("\n");
+    const css = compile("src/assets/scss/mobile.scss", {logger: Logger.silent}).css;
     for (const name of ["daylight", "midnight"]) {
         sources[name] = readFileSync("appearance/themes/" + name + "/theme.css", "utf8");
     }
@@ -21,7 +20,7 @@ test("touch dismissal clears breadcrumb menu button highlights while mouse hover
         document.body.innerHTML = '<div id="commonMenuScrim" class="b3-menu__scrim fn__none"></div>' +
             '<div id="commonMenu" class="b3-menu fn__none"><div class="b3-menu__title fn__none">' +
             '<span class="b3-menu__label"></span></div><div class="b3-menu__items"></div></div>';
-        Object.assign(window, {siyuan: {languages: {gutterTip2: "Document menu", more: "More", back: "Back"},
+        Object.assign(window, {siyuan: {languages: {breadcrumb: "Breadcrumb", gutterTip2: "Document menu", more: "More", back: "Back"},
             config: {keymap: {editor: {general: {exitFocus: {custom: ""}}}}}, zIndex: 0,
             mobile: {size: {portrait: {height1: innerHeight}}}, menus: {}}});
         const menuElement = document.getElementById("commonMenu");
@@ -43,6 +42,7 @@ test("touch dismissal clears breadcrumb menu button highlights while mouse hover
             "mobile/util/keyboardToolbar": {activeBlur: noop, bindMobileMenuKeyboard: () => noop},
             "protyle/util/editorFocus": {getEditorFocusRange: noop},
             "protyle/breadcrumb/history": {DocumentHistory: class {}},
+            "menus/menuToggle": {toggleMenu: openSheet},
             "protyle/header/openTitleMenu": {openTitleMenu: openSheet},
             "boot/globalEvent/command/panel": {commandPanel: openSheet},
             "plugin/breadcrumbButton": {mountBreadcrumbButtons: noop},
@@ -72,9 +72,16 @@ test("touch dismissal clears breadcrumb menu button highlights while mouse hover
         };
         Object.assign(window, {
             useTheme: (theme: string) => {
-                style.textContent = sources[theme] + css + `:root {--b3-transition:none; --mobile-top-safe-area:0px;}
-                    .fn__none {display:none!important} .protyle-breadcrumb__actions {display:flex;gap:8px}
-                    .protyle-breadcrumb .block__icon {opacity:1}`;
+                style.textContent = sources[theme] + css + ":root {--b3-transition:none; --mobile-top-safe-area:0px;}";
+                const toggle = breadcrumb.element;
+                const label = toggle.querySelector(".protyle-breadcrumb__icon");
+                const transparent = "rgba(0, 0, 0, 0)";
+                if (toggle.offsetHeight !== 36 || label.getBoundingClientRect().height !== 24 ||
+                    getComputedStyle(toggle).backgroundColor !== transparent ||
+                    getComputedStyle(toggle).getPropertyValue("-webkit-tap-highlight-color") !== transparent ||
+                    getComputedStyle(label).backgroundColor === transparent) {
+                    throw Error("Only the 24px breadcrumb label should be painted within the 36px touch target");
+                }
             },
             buttonPoint: (type: string) => point(getButton(type)),
             sheetGrip: () => point(menuElement.firstElementChild),
@@ -98,8 +105,11 @@ test("touch dismissal clears breadcrumb menu button highlights while mouse hover
         const result = [];
         for (const theme of ["daylight", "midnight"]) {
             await run(`useTheme("${theme}")`);
-            for (const type of ["doc", "more", "command-panel"]) {
+            // 分别点按标签和标签上下的透明区域。
+            for (const [type, offset] of [["mobile-menu", 0], ["mobile-menu", -15], ["mobile-menu", 15],
+                ["doc", 0], ["more", 0], ["command-panel", 0]] as const) {
                 const trigger = await run(`buttonPoint("${type}")`);
+                trigger.y += offset;
                 await debugger_.sendCommand("Input.dispatchTouchEvent", {type: "touchStart", touchPoints: [trigger]});
                 await debugger_.sendCommand("Input.dispatchTouchEvent", {type: "touchEnd", touchPoints: []});
                 await run(`waitForSheet(true, "${type}")`);

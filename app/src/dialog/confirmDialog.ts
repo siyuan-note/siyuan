@@ -12,6 +12,7 @@ export type TConfirmDialogHandler = (dialog?: Dialog) => boolean | void | Promis
 
 export interface IConfirmDialogOptions {
     title: string;
+    titleIcon?: string;
     text: string;
     /** 桌面端与移动端都会等待其完成，失败时保留对话框 */
     confirm?: TConfirmDialogHandler;
@@ -69,6 +70,7 @@ export const createDesktopConfirmDialog = (options: IConfirmDialogOptions) => {
     };
     const dialog = new Dialog({
         title,
+        titleIcon: options.titleIcon || (isDelete ? "iconTrashcan" : "iconHelp"),
         content: `<div class="b3-dialog__content">
     <div class="ft__breakword">${text}</div>
 </div>
@@ -156,6 +158,7 @@ const createSheetConfirmDialog = (options: IConfirmDialogOptions) => {
     };
     const dialog = new AdaptiveDialog({
         title,
+        titleIcon: options.titleIcon || (isDelete ? "iconTrashcan" : "iconHelp"),
         mobileSheet: options.mobileSheet,
         content: `<div class="b3-dialog__content">
     <div class="ft__breakword">${text}</div>

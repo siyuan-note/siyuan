@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {matchShortcut} from "../../util/shortcut";
 
 test("Enter waits for forward deletion and preserves modifiers when replayed after caret restoration", async () => {

@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {createSourceFile, forEachChild, isCallExpression, ModuleKind, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, handler: string, css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -124,14 +124,14 @@ test("font size picker retains its selection toolbar while toggling units and re
     const sources = Object.fromEntries(names.map(name => [name, transpileModule(readFileSync(join(__dirname, "../..", `${name}.ts`), "utf8"), {
         compilerOptions: {target: ScriptTarget.ES2021, module: ModuleKind.CommonJS},
     }).outputText]));
-    const eventFile = createSourceFile("event.ts", readFileSync(join(__dirname, "../../boot/globalEvent/event.ts"), "utf8"), ScriptTarget.Latest);
+    const eventFile = createSourceFile("event.ts", readFileSync(join(__dirname, "../../boot/globalEvent/event.ts"), "utf8"));
     let handler: string;
     const visit = (node: Node) => {
         if (isCallExpression(node) && node.expression.getText(eventFile) === "window.addEventListener" &&
             node.arguments[0].getText(eventFile) === '"mousedown"' && node.arguments[1].getText(eventFile).includes("hideAllElements")) {
             handler = node.arguments[1].getText(eventFile);
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(eventFile);
     assert.ok(handler);

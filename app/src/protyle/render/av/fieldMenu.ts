@@ -5,7 +5,7 @@ import {formatDateDisplay, getLabelByDateFormat} from "./dateFormat";
 import {setDateFieldFormat} from "./dateFormatMenu";
 import {getLabelByNumberFormat, setNumberFieldFormat} from "./number";
 
-const bindFieldSubmenu = (placeholder: Element, menuElement: HTMLElement, options: IMenu) => {
+export const bindFieldSubmenu = (placeholder: Element, menuElement: HTMLElement, options: IMenu) => {
     const item = new MenuItem(options);
     item.element.dataset.type = placeholder.getAttribute("data-type");
     item.element.classList.toggle("fn__none", placeholder.classList.contains("fn__none"));

@@ -38,10 +38,19 @@ test("remote extension trust requires the exact startup flag and a valid remote 
     assert.throws(() => createRemoteKernelTarget(undefined, args));
     assert.deepEqual(getKernelConnection(target), {
         kernelMode: "remote", ownsKernel: false, kernelOrigin: target.origin,
-        trustRemoteExtensions: true, extensionScriptNonce: target.extensionScriptNonce,
+        trustRemoteExtensions: true, trustRemoteJSEmbeds: false, trustRemoteAppLinks: false, extensionScriptNonce: target.extensionScriptNonce,
     });
     assert.equal(getKernelConnection({...target, mode: "local"}).trustRemoteExtensions, false);
     assert.equal(getKernelConnection({...target, mode: "local"}).extensionScriptNonce, undefined);
+    const embeds = createRemoteKernelTarget("https://example.com", ["--trust-remote-js-embeds"]);
+    assert.equal(getKernelConnection(embeds).trustRemoteJSEmbeds, true);
+    assert.equal(getKernelConnection({...embeds, mode: "local"}).trustRemoteJSEmbeds, false);
+    const links = createRemoteKernelTarget("https://example.com", ["--trust-remote-app-links"]);
+    assert.equal(getKernelConnection(links).trustRemoteAppLinks, true);
+    assert.equal(getKernelConnection(links).trustRemoteExtensions, false);
+    assert.equal(getKernelConnection(links).trustRemoteJSEmbeds, false);
+    assert.equal(getKernelConnection({...links, mode: "local"}).trustRemoteAppLinks, false);
+    assert.equal(createRemoteKernelTarget(links.origin, ["--trust-remote-app-links=false"]).trustRemoteAppLinks, false);
     assert.equal(getKernelConnection(undefined), undefined);
 });
 
@@ -313,6 +322,7 @@ test("remote mode recognizes isolation features with field trial suffixes", () =
 test("remote mode only opens web URLs through the operating system", () => {
     assert.equal(isAllowedRemoteExternalURL("https://example.com/path"), true);
     assert.equal(isAllowedRemoteExternalURL("http://example.com/path"), true);
+    assert.equal(isAllowedRemoteExternalURL("zotero://select/library/items/ABCD2345"), false);
     assert.equal(isAllowedRemoteExternalURL("file:///tmp/document"), false);
     assert.equal(isAllowedRemoteExternalURL("javascript:alert(1)"), false);
     assert.equal(isAllowedRemoteExternalURL("siyuan://blocks/20200101000000-abcdefg"), false);

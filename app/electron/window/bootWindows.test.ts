@@ -129,6 +129,14 @@ test("ordinary startup creates synchronously and loads once with the allocated p
     assert.deepEqual(events.slice(-2), ["show", ["opacity", 1]]);
 });
 
+test("development safe mode prepares the boot window on a new kernel port", async (t) => {
+    const events: unknown[] = [];
+    const {boot} = setup(t, {isDevEnv: true, workspaces: [], args: {"--safe-mode": "true"},
+        BrowserWindow: creatingWindows(events, fakeWindow(events))});
+    assert.equal(await boot.prepareLocalKernelBoot().ready, 7421);
+    assert.deepEqual(events, ["create", ["opacity", 0], ["load", 7421]]);
+});
+
 test("explicit ports and workspace-free development skip allocation", async (t) => {
     const cases: [SetupOptions, string | number][] =
         [[{}, "9000"], [{isDevEnv: true, workspaces: []}, 6806]];
@@ -156,14 +164,14 @@ test("port allocation failure does not load or show the boot window", async (t) 
     assert.deepEqual(events, ["create"]);
 });
 
-test("hidden startup stays minimized and destroyed windows are not shown", async (t) => {
+test("hidden startup keeps the boot window off the taskbar and destroyed windows are not shown", async (t) => {
     const hiddenEvents: unknown[] = [];
     const hiddenWindow = fakeWindow(hiddenEvents);
     const hidden = setup(t, {
         openAsHidden: true, BrowserWindow: creatingWindows(hiddenEvents, hiddenWindow),
     });
     await hidden.boot.prepareLocalKernelBoot().ready;
-    assert.deepEqual(hiddenEvents, ["create", ["load", 7421], "minimize"]);
+    assert.deepEqual(hiddenEvents, ["create", ["load", 7421]]);
 
     const destroyedEvents: unknown[] = [];
     const destroyedWindow = fakeWindow(destroyedEvents);

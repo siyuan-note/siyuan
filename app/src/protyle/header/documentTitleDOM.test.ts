@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 const browserCases = async (sources: string[], lutePath: string, styles: string[]) => {
@@ -357,7 +357,7 @@ padding-left: ${horizontalPadding}px; padding-right: ${horizontalPadding}px;}`;
         check.equal(richEditor.saved, saved);
         check.notEqual(fingerprint(draft), saved);
     }
-    const {hideElements, hideAllElements} = new Function(sources[6] + "\nreturn {hideElements, hideAllElements};")();
+    const {hideElements, hideAllElements} = new Function(sources[11] + "\n" + sources[6] + "\nreturn {hideElements, hideAllElements};")();
     for (const mobile of [false, true]) {
         for (const draft of [false, true]) {
             const host = document.createElement("div");
@@ -367,8 +367,10 @@ padding-left: ${horizontalPadding}px; padding-right: ${horizontalPadding}px;}`;
             const titleWysiwyg = host.querySelector<HTMLElement>(".protyle-wysiwyg");
             const toolbar = host.querySelector<HTMLElement>(".protyle-toolbar");
             const subElement = host.querySelector<HTMLElement>(".protyle-util");
-            const protyle = {block: {}, undo: {}, lite: true, wysiwyg: {element: titleWysiwyg},
-                toolbar: {element: toolbar, subElement}};
+            const createHint = () => ({element: document.createElement("div"), deactivateEmojiPanel() {}});
+            const bodyHint = createHint();
+            const protyle = {block: {}, undo: {}, lite: true, hint: createHint(), wysiwyg: {element: titleWysiwyg},
+                toolbar: {element: toolbar, subElement, isMultiSelectMode: () => false}};
             const fragment = {protyle, wysiwyg: titleWysiwyg, getBlockHTML: () => titleWysiwyg.innerHTML,
                 instance: {enable() {}, disable() {}}, destroy() {}};
             const dependencies = {
@@ -391,7 +393,12 @@ padding-left: ${horizontalPadding}px; padding-right: ${horizontalPadding}px;}`;
                 ...Object.values(dependencies));
             const ownerElement = document.createElement("div");
             ownerElement.classList.toggle("document-title-dialog", draft);
-            const mounted = new MountedEditor({element: ownerElement, block: {rootID: "document"}}, host,
+            if (mobile && !draft) {
+                host.classList.add("mobile-document-title-editor");
+                root.append(ownerElement);
+                ownerElement.append(host);
+            }
+            const mounted = new MountedEditor({element: ownerElement, hint: bodyHint, block: {rootID: "document"}}, host,
                 {blockDOM: titleWysiwyg.innerHTML, revision: "revision"}, () => {}, () => {});
             const editable = mounted.editable as HTMLElement;
             const range = document.createRange();
@@ -471,7 +478,28 @@ padding-left: ${horizontalPadding}px; padding-right: ${horizontalPadding}px;}`;
             editable.dispatchEvent(new CompositionEvent("compositionstart", {bubbles: true}));
             check.equal(toolbar.classList.contains("fn__none"), true, "IME composition dismisses the title toolbar before committing");
             root.removeEventListener("mousedown", onMouseDown);
+            const body = document.createElement("div");
+            ownerElement.append(body);
+            const press = (target: HTMLElement) => target.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true, pointerType: "touch"}));
+            press(editable);
+            check.equal(bodyHint.element.classList.contains("fn__none"), !draft);
+            check.equal(protyle.hint.element.classList.contains("fn__none"), false);
+            if (mobile && !draft) {
+                check.equal(subElement.parentElement, document.body);
+                press(field);
+                check.equal(subElement.classList.contains("fn__none"), false, "title and menu presses keep actions available");
+            }
+            body.addEventListener("pointerdown", event => event.stopPropagation());
+            press(body);
+            check.equal(protyle.hint.element.classList.contains("fn__none"), !draft);
+            if (mobile && !draft) {
+                check.equal(subElement.classList.contains("fn__none"), true, "pressing the body dismisses the floating title menu");
+            }
             mounted.destroy();
+            subElement.classList.remove("fn__none");
+            press(body);
+            check.equal(subElement.classList.contains("fn__none"), false, "destroy removes the owner listener");
+            ownerElement.remove();
             host.remove();
         }
     }
@@ -495,13 +523,15 @@ test("native document title DOM preserves content, layout, readonly handoff and 
         {file: "../util/hasClosest.ts", name: "hasClosestByClassName"},
     ].map(({file, name}) => {
         const text = readFileSync(path.join(__dirname, file), "utf8");
-        const ast = createSourceFile(file, text, ScriptTarget.ES2021, true);
+        const ast = createSourceFile(file, text);
         const statement = ast.statements.find(node => isVariableStatement(node) &&
             node.declarationList.declarations.some(item => item.name.getText(ast) === name));
         assert.ok(statement, name);
         return statement.getText(ast).replace(/^export /, "");
     }).join("\n");
     sources.push(transpileModule(toolbarSources, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText);
+    sources.push(transpileModule(readFileSync(path.join(__dirname, "../toolbar/subElementLifecycle.ts"), "utf8")
+        .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText);
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-title-dom-test-"));
     const script = path.join(temporary, "run.cjs");
     const styles = ["base", "mobile"].map(entry => compile(path.resolve(__dirname,

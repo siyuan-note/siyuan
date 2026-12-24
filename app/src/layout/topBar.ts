@@ -17,6 +17,7 @@ import {openSearch} from "../search/spread";
 import type {App} from "../index";
 /// #if !BROWSER
 import {ipcRenderer, webFrame} from "electron";
+import {updateMacWindowButtonPosition} from "../boot/macWindowButtons";
 /// #endif
 import {Constants} from "../constants";
 import {isBrowser, isWindow, setToolbarLeftMac} from "../util/functions";
@@ -32,6 +33,7 @@ import {openCard} from "../card/openCard";
 import {openFlashcardV2ToolbarMenu} from "../card/flashcardV2";
 import {getWorkspaceName, setTitle} from "../util/processTitle";
 import {bindTopBarDrag} from "./topBarDrag";
+import {bindHarmonyTopBarTouch} from "./harmonyTopBarTouch";
 import {
     applyTopBarEntryVisibility,
     setEntryOrderValue,
@@ -39,27 +41,12 @@ import {
 import {TOP_BAR_ROOT_PATH} from "../config/entryVisibility/catalog";
 import {escapeAttr} from "../util/escape";
 
-const sendTrafficLightPosition = (zoom: number) => {
-    /// #if !BROWSER
-    const position = Constants.SIZE_ZOOM.find((item) => item.zoom === zoom).position;
-    ipcRenderer.send(Constants.SIYUAN_CMD, {
-        cmd: "setTrafficLightPosition",
-        zoom,
-        position: {
-            x: position.x,
-            y: ((window.siyuan.config.appearance.hideToolbar && !isWindow()) ? 5 * zoom : 0) + position.y,
-        },
-    });
-    /// #endif
-};
-
 /** 同步顶栏隐藏后的布局（运行时切换 hideToolbar 时调用） */
 export const syncHideToolbarLayout = () => {
     document.body.classList.toggle("body--toolbar-hide", window.siyuan.config.appearance.hideToolbar);
     resizeTopBar();
     /// #if !BROWSER
     if (!isWindow()) {
-        sendTrafficLightPosition(window.siyuan.storage[Constants.LOCAL_ZOOM]);
         if (!window.siyuan.config.appearance.hideToolbar) {
             const tabHeader = document.querySelector('.layout__wnd--active .layout-tab-bar .item--focus[data-type="tab-header"]') ||
                 document.querySelector('.layout-tab-bar .item--focus[data-type="tab-header"]');
@@ -86,7 +73,7 @@ export const initBar = (app: App) => {
     const flashcardLabel = `${window.siyuan.languages.riffCard} ${flashcardHotkey}`.trim();
     const flashcardTip = window.siyuan.languages.flashcardToolbarTip.replace("${hotkey}", flashcardHotkey ? " " + flashcardHotkey : "");
     toolbarElement.innerHTML = `
-<div id="${Constants.MENU_BAR_MAIN_MENU}" class="ariaLabel toolbar__item" aria-label="${window.siyuan.languages.mainMenu} ${updateHotkeyTip(window.siyuan.config.keymap.general.mainMenu.custom)}">
+<div id="${Constants.MENU_BAR_MAIN_MENU}" class="ariaLabel toolbar__item toolbar__item--primary" aria-label="${window.siyuan.languages.mainMenu} ${updateHotkeyTip(window.siyuan.config.keymap.general.mainMenu.custom)}">
     <span class="toolbar__text">${getWorkspaceName()}</span>
     <svg class="toolbar__svg"><use xlink:href="#iconDown"></use></svg>
 </div>
@@ -114,7 +101,7 @@ export const initBar = (app: App) => {
 <div id="barCommand" data-topbar-entry="barCommand" class="toolbar__item ariaLabel" aria-label="${window.siyuan.languages.commandPanel} ${updateHotkeyTip(window.siyuan.config.keymap.general.commandPanel.custom)}">
     <svg><use xlink:href="#iconTerminal"></use></svg>
 </div>
-<div id="barSearch" data-topbar-entry="barSearch" class="toolbar__item ariaLabel" aria-label="${window.siyuan.languages.globalSearch} ${updateHotkeyTip(window.siyuan.config.keymap.general.globalSearch.custom)}">
+<div id="barSearch" data-topbar-entry="barSearch" class="toolbar__item toolbar__item--primary ariaLabel" aria-label="${window.siyuan.languages.globalSearch} ${updateHotkeyTip(window.siyuan.config.keymap.general.globalSearch.custom)}">
     <svg><use xlink:href="#iconSearch"></use></svg>
 </div>
 <div id="barZoom" data-topbar-entry="barZoom" class="toolbar__item ariaLabel${(window.siyuan.storage[Constants.LOCAL_ZOOM] === 1 || isBrowser()) ? " fn__none" : ""}" aria-label="${window.siyuan.languages.zoom}">
@@ -133,6 +120,7 @@ ${isInMobileApp() ? `<div id="barExit" data-topbar-entry="barExit" class="ft__er
 <div class="fn__flex" id="windowControls"></div>`;
     applyTopBarEntryVisibility();
     bindTopBarDrag(toolbarElement, (order) => setEntryOrderValue(TOP_BAR_ROOT_PATH, order));
+    bindHarmonyTopBarTouch(toolbarElement);
     const updateTopBarLayout = () => {
         applyTopBarEntryVisibility();
         resizeTopBar();
@@ -396,7 +384,7 @@ export const setZoom = (type: "zoomIn" | "zoomOut" | "restore") => {
 
     webFrame.setZoomFactor(zoom);
     setToolbarLeftMac(zoom);
-    sendTrafficLightPosition(zoom);
+    updateMacWindowButtonPosition(zoom);
     window.siyuan.storage[Constants.LOCAL_ZOOM] = zoom;
     setStorageVal(Constants.LOCAL_ZOOM, zoom);
     if (!isWindow()) {

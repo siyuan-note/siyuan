@@ -17,6 +17,9 @@ type Flashcard struct {
 	AnkiConnectNotebook        string `json:"ankiConnectNotebook"`        // 第三方卡片正文的普通笔记本
 	ShowOtherImageMasks        bool   `json:"showOtherImageMasks"`        // 新建图片卡复习时显示其他遮挡区域
 	PreferredReviewSetID       string `json:"preferredReviewSetID"`       // 顶栏左键直接复习的卡包 ID
+	DocumentReviewMode         string `json:"documentReviewMode"`         // 文档树自定义复习上次确认的模式
+	DocumentNormalOrder        string `json:"documentNormalOrder"`        // 文档树自定义复习的间隔复习排序
+	DocumentReinforcementOrder string `json:"documentReinforcementOrder"` // 文档树自定义复习的强化练习排序
 	OpenMode                   int    `json:"openMode"`                   // 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口
 	NewCardLimit               int    `json:"newCardLimit"`               // 新卡上限 https://github.com/siyuan-note/siyuan/issues/7695
 	ReviewCardLimit            int    `json:"reviewCardLimit"`            // 复习卡上限 https://github.com/siyuan-note/siyuan/issues/7703
@@ -38,19 +41,22 @@ type Flashcard struct {
 func NewFlashcard() *Flashcard {
 	param := fsrs.DefaultParam()
 	return &Flashcard{
-		NewCardLimit:     20,
-		ReviewCardLimit:  200,
-		Mark:             true,
-		List:             true,
-		Blockquote:       true,
-		Callout:          true,
-		SuperBlock:       true,
-		Heading:          true,
-		Deck:             false,
-		ReviewMode:       0,
-		RequestRetention: param.RequestRetention,
-		MaximumInterval:  int(param.MaximumInterval),
-		Weights:          DefaultFSRSWeights(),
+		DocumentReviewMode:         "normal",
+		DocumentNormalOrder:        "default",
+		DocumentReinforcementOrder: "default",
+		NewCardLimit:               20,
+		ReviewCardLimit:            200,
+		Mark:                       true,
+		List:                       true,
+		Blockquote:                 true,
+		Callout:                    true,
+		SuperBlock:                 true,
+		Heading:                    true,
+		Deck:                       false,
+		ReviewMode:                 0,
+		RequestRetention:           param.RequestRetention,
+		MaximumInterval:            int(param.MaximumInterval),
+		Weights:                    DefaultFSRSWeights(),
 	}
 }
 

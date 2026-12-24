@@ -51,7 +51,7 @@ func (t *chatGPTTransport) Do(request *http.Request) (*http.Response, error) {
 	if err != nil || len(data) > 32*1024*1024 {
 		return nil, errors.New("invalid ChatGPT inference request")
 	}
-	data, err = chatGPTRequestBody(data)
+	data, err = ChatGPTRequestBody(data)
 	if err != nil {
 		return nil, err
 	}
@@ -62,7 +62,8 @@ func (t *chatGPTTransport) Do(request *http.Request) (*http.Response, error) {
 	return t.service.Do(clone, t.accountID)
 }
 
-func chatGPTRequestBody(data []byte) ([]byte, error) {
+// ChatGPTRequestBody 将 Responses 请求转换为 ChatGPT 订阅通道使用的请求体。
+func ChatGPTRequestBody(data []byte) ([]byte, error) {
 	var body map[string]json.RawMessage
 	if err := json.Unmarshal(data, &body); err != nil {
 		return nil, err

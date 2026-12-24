@@ -6,7 +6,7 @@ import {test} from "node:test";
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mjs");
 
 const root = __dirname;
 
@@ -30,12 +30,12 @@ const sourceFiles = () => {
 
 // 类型位置的 Electron.Session 被解析为 QualifiedName，只有值位置才是 PropertyAccessExpression。
 const globalValueUsages = (file) => {
-    const source = ts.createSourceFile(file, fs.readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, fs.readFileSync(file, "utf8"));
     const found = [];
     const visit = (node) => {
         if (ts.isPropertyAccessExpression(node) && node.parent && ts.isPropertyAccessExpression(node.parent) &&
             node.parent.expression === node) {
-            ts.forEachChild(node, visit); // 链上只报告最外层，避免同一处重复计数
+            node.forEachChild(visit); // 链上只报告最外层，避免同一处重复计数
             return;
         }
         if (ts.isPropertyAccessExpression(node)) {
@@ -48,7 +48,7 @@ const globalValueUsages = (file) => {
                 found.push(path.relative(root, file) + ":" + (line + 1) + " " + node.getText(source));
             }
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     return found;

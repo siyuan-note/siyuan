@@ -5,11 +5,125 @@
 package flashcard
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
+	"slices"
 	"testing"
 )
+
+func TestResolveCardSourceReferenceConflictPreservesIdenticalBranches(t *testing.T) {
+	for _, tc := range []struct {
+		name              string
+		changesBranch     bool
+		deletesBranch     bool
+		changesDescendant bool
+	}{
+		{name: "identical branches and current descendant"},
+		{name: "changed branch", changesBranch: true},
+		{name: "deleted branch", deletesBranch: true},
+		{name: "changed current descendant", changesDescendant: true},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := t.Context()
+			store := newGenerationTestStore(t, ctx)
+			defer store.Close()
+			const now = int64(1786431600000)
+			setupQueryFixtures(t, ctx, store, now)
+			const refID, sourceID, cardID = "ref-query-2", "source-query-2", "card-query-4"
+			projection := store.Projection()
+			base, found, err := projection.CurrentEntity(ctx, EntityCardSourceRef, refID)
+			if err != nil || !found {
+				t.Fatalf("reference revision missing: %v", err)
+			}
+			state, found, err := projection.CurrentEntity(ctx, EntityReviewState, cardID)
+			if err != nil || !found {
+				t.Fatalf("review state missing: %v", err)
+			}
+			var ref CardSourceRef
+			if err = decodeStrictJSON(base.Payload, &ref); err != nil {
+				t.Fatal(err)
+			}
+			apply := func(operationID, parent string, at int64, deleted bool, ref CardSourceRef) string {
+				t.Helper()
+				payload := mustRawJSON(t, ref)
+				if deleted {
+					payload = json.RawMessage(`{}`)
+				}
+				revision, err := NewOperationEntityRevision(operationID, EntityCardSourceRef, refID, []string{parent}, at, deleted, payload)
+				if err != nil {
+					t.Fatal(err)
+				}
+				if _, err = store.Apply(ctx, operationID, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+					t.Fatal(err)
+				}
+				return revision.RevisionID
+			}
+			first := apply("first-reference", base.RevisionID, now+1, false, ref)
+			other := ref
+			if tc.changesBranch {
+				other.EntityID = "other-block"
+			}
+			second := apply("second-reference", base.RevisionID, now+2, tc.deletesBranch, other)
+			third := apply("third-reference", base.RevisionID, now+3, false, ref)
+			current := third
+			if !tc.deletesBranch {
+				latest := ref
+				if tc.changesDescendant {
+					latest.EntityID = "newer-block"
+				}
+				current = apply("descendant-reference", third, now+4, false, latest)
+			}
+			if err = projection.ReplaceBlockMetadataAndSourceAvailability(ctx, nil, map[string]bool{sourceID: false}); err != nil {
+				t.Fatal(err)
+			}
+			missing := errors.New("source block does not exist")
+			request := ConflictResolutionRequest{OperationID: "merge-reference", EntityType: EntityCardSourceRef,
+				EntityID: refID, SelectedRevision: first, ResolvedAt: now + 5,
+				ValidateSelected: func(_ EntityRevision, preservesSourceRef bool) error {
+					if !preservesSourceRef {
+						return missing
+					}
+					return nil
+				},
+			}
+			merged, err := store.ResolveEntityConflict(ctx, request)
+			if tc.changesBranch || tc.deletesBranch || tc.changesDescendant {
+				if !errors.Is(err, missing) {
+					t.Fatalf("changed reference bypassed availability checks: %v", err)
+				}
+				conflicted, err := projection.entityHasUnresolvedConflict(ctx, EntityCardSourceRef, refID)
+				if err != nil || !conflicted {
+					t.Fatalf("rejected conflict was cleared: conflicted=%v err=%v", conflicted, err)
+				}
+				return
+			}
+			wantParents := []string{first, second, third, current}
+			slices.Sort(wantParents)
+			if err != nil || !slices.Equal(merged.ParentRevisionIDs, wantParents) || !bytes.Equal(merged.Payload, base.Payload) {
+				t.Fatalf("identical references did not merge with all parents: merged=%+v err=%v", merged, err)
+			}
+			retried, err := store.ResolveEntityConflict(ctx, request)
+			if err != nil || retried.RevisionID != merged.RevisionID {
+				t.Fatalf("retry produced a different merge: %v", err)
+			}
+			query := predicateQuery("cardID", QueryEqual, json.RawMessage(`"card-query-4"`))
+			results, err := projection.SearchCards(ctx, &query, CardSearchOptions{Now: now + 5, IncludeInactive: true})
+			if err != nil || len(results) != 1 || results[0].SourceAvailable || results[0].Card.GenerationStatus != GenerationOrphaned {
+				t.Fatalf("source availability changed: results=%+v err=%v", results, err)
+			}
+			after, found, err := projection.CurrentEntity(ctx, EntityReviewState, cardID)
+			if err != nil || !found || state.RevisionID != after.RevisionID {
+				t.Fatalf("review state changed during reference merge: before=%s after=%s err=%v", state.RevisionID, after.RevisionID, err)
+			}
+			batch, found, err := store.findAppliedOperation(ctx, request.OperationID)
+			if err != nil || !found || len(batch.Changes) != 1 || batch.Changes[0].Kind != RecordEntityRevision {
+				t.Fatalf("merge wrote more than one reference revision: changes=%+v err=%v", batch.Changes, err)
+			}
+		})
+	}
+}
 
 func TestEntityConflictCanBeListedAndResolvedBySelectedBranch(t *testing.T) {
 	ctx := context.Background()
@@ -49,9 +163,12 @@ func TestEntityConflictCanBeListedAndResolvedBySelectedBranch(t *testing.T) {
 		[]Change{{Kind: RecordEntityRevision, Revision: &second}}); err != nil {
 		t.Fatal(err)
 	}
-	groups, err := store.Projection().ListEntityConflicts(ctx, 10)
+	groups, err := store.Projection().ListEntityConflicts(ctx, 10, "")
 	if err != nil || len(groups) != 1 || len(groups[0].Revisions) != 2 {
 		t.Fatalf("unexpected conflict groups: groups=%+v err=%v", groups, err)
+	}
+	if groups, err = store.Projection().ListEntityConflicts(ctx, 1, sourceID); err != nil || len(groups) != 0 {
+		t.Fatalf("review set filter returned a card source: groups=%+v err=%v", groups, err)
 	}
 	request := ConflictResolutionRequest{OperationID: "conflict-resolution-merge", EntityType: EntityCardSource,
 		EntityID: sourceID, SelectedRevision: first.RevisionID, ResolvedAt: 300}
@@ -77,6 +194,63 @@ func TestEntityConflictCanBeListedAndResolvedBySelectedBranch(t *testing.T) {
 	}
 	if conflicts, countErr := store.Projection().ConflictCount(ctx); countErr != nil || conflicts != 0 {
 		t.Fatalf("resolved conflict remained open: count=%d err=%v", conflicts, countErr)
+	}
+}
+
+func TestListEntityConflictsPrioritizesReviewSetsBeforeLimit(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	projection := store.Projection()
+	for _, fixture := range []struct {
+		entityType EntityType
+		entityID   string
+		payload    any
+		detectedAt int64
+	}{
+		{EntityTag, "tag-newer", Tag{ID: "tag-newer", Name: "tag-newer", NormalizedName: "tag-newer"}, 20},
+		{EntityTag, "tag-older", Tag{ID: "tag-older", Name: "tag-older", NormalizedName: "tag-older"}, 10},
+		{EntityReviewSet, "set-newer", ReviewSet{ID: "set-newer", Name: "Newer", DefaultReviewMode: "normal"}, 40},
+		{EntityReviewSet, "set-older", ReviewSet{ID: "set-older", Name: "Older", DefaultReviewMode: "normal"}, 30},
+	} {
+		for index, branch := range []string{"-first", "-second"} {
+			operationID := fixture.entityID + branch
+			revision, err := NewOperationEntityRevision(operationID, fixture.entityType, fixture.entityID,
+				nil, int64(index+1), false, fixture.payload)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err = store.Apply(ctx, operationID, []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if _, err := projection.db.ExecContext(ctx, `UPDATE entity_conflicts SET detected_at = ?
+			WHERE entity_type = ? AND entity_id = ?`, fixture.detectedAt, fixture.entityType, fixture.entityID); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, tc := range []struct {
+		name, reviewSetID string
+		limit             int
+		want              []string
+	}{
+		{name: "review sets survive truncation", limit: 1, want: []string{"set-older"}},
+		{name: "each group keeps discovery order", limit: 4, want: []string{"set-older", "set-newer", "tag-older", "tag-newer"}},
+		{name: "single deck filter", reviewSetID: "set-newer", limit: 1, want: []string{"set-newer"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			groups, err := projection.ListEntityConflicts(ctx, tc.limit, tc.reviewSetID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			var got []string
+			for _, group := range groups {
+				got = append(got, group.EntityID)
+			}
+			if !slices.Equal(got, tc.want) {
+				t.Fatalf("conflict groups: got %v, want %v", got, tc.want)
+			}
+		})
 	}
 }
 

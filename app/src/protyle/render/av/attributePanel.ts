@@ -197,6 +197,15 @@ export class AVAttributePanel {
         this.render(true, automaticRefresh);
     }
 
+    public onTabShow() {
+        // 后台页签的属性请求可能因模板请求的可见性检查而被丢弃，重新请求后再同步关联视图。
+        if (this.renderingTargetID) {
+            this.refresh(true);
+        } else {
+            syncRelatedAVViews(this.bodyElement);
+        }
+    }
+
     public updateDisplayConfig() {
         if (!window.siyuan.config.editor.databaseAttrShow) {
             this.hideByDisplayConfig();

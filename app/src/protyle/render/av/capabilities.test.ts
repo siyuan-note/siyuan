@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync, readdirSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import {AV_KEY_CAPABILITIES, AV_KEY_TYPES} from "./capabilities.generated";
 import {
     AV_DATE_TYPES, getAVDefaultFilterOperator, getAVKeyCapability, hasAVAttributePlaceholder, hasAVCapability,
@@ -60,7 +60,7 @@ test("field membership decisions use declared capabilities", () => {
             if (!file.endsWith(".ts") || file.endsWith(".test.ts") || file.endsWith(".generated.ts")) {
                 continue;
             }
-            const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+            const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
             const visit = (node: ts.Node) => {
                 if (ts.isArrayLiteralExpression(node) && node.elements.length &&
                     node.elements.every(item => ts.isStringLiteral(item) && fields.has(item.text))) {
@@ -70,7 +70,7 @@ test("field membership decisions use declared capabilities", () => {
                         violations.push(`${path.relative(root, file)}:${source.getLineAndCharacterOfPosition(node.getStart(source)).line + 1}`);
                     }
                 }
-                ts.forEachChild(node, visit);
+                node.forEachChild(visit);
             };
             visit(source);
         }
@@ -84,7 +84,7 @@ test("field type predicates read the precomputed index", () => {
     // 这里锁定这五个常用谓词的实现，避免为了「集中来源」退回逐次属性链。
     const predicates = ["isAVDateType", "isAVTimestampType", "isAVSelectType", "isAVTextType", "isAVReadonlyType"];
     const file = path.join(__dirname, "capabilities.ts");
-    const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
     const found: string[] = [];
     const visit = (node: ts.Node) => {
         if (ts.isVariableDeclaration(node) && ts.isIdentifier(node.name) && predicates.includes(node.name.text)) {
@@ -94,7 +94,7 @@ test("field type predicates read the precomputed index", () => {
                 `${node.name.text} 不应逐次读取能力表`);
             assert.ok(body.includes(".has("), `${node.name.text} 应查询预计算索引`);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.deepEqual(found.sort(), [...predicates].sort());

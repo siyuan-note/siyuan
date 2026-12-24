@@ -7,7 +7,7 @@
 		"id": "20261122113000-p3wz95s",
 		"title": "Разработка расширений",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152720"
 	},
 	"Children": [
 		{
@@ -289,7 +289,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-iesntwx",
-				"updated": "20261126150544"
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
@@ -301,7 +301,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-jxf2w1c",
-						"updated": "20261126150544"
+						"updated": "20261217152720"
 					},
 					"Children": [
 						{
@@ -309,17 +309,44 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-085m3y7",
-								"updated": "20261126150544"
+								"updated": "20261217152720"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Если плагину или внешнему расширению требуется напрямую читать или записывать файлы в каталоге `data`, делайте это через вызов API ядра; "
+									"Data": "Для чтения и записи файлов в "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " используйте API ядра "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/*"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", например "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/getFile"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "не вызывайте напрямую"
+									"TextMarkTextContent": "Не вызывайте напрямую"
 								},
 								{
 									"Type": "NodeText",
@@ -332,38 +359,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": " или другие API Electron и Node.js"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", иначе при синхронизации данных могут потеряться фрагменты, что приведёт к повреждению данных в облаке. Соответствующие API см. в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ (например, "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/getFile"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ и др.)"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Файлы зашифрованных блокнотов нельзя читать или изменять через эти низкоуровневые файловые API. После разблокировки используйте соответствующие API документов, блоков или ресурсов, подробнее см. раздел "
+									"Data": " или другие файловые API Electron и Node.js. Из-за этого при синхронизации можно потерять данные и повредить облачную копию. Файловые API не работают с зашифрованными блокнотами. Разблокируйте блокнот и используйте API документов, блоков или ресурсов. Подробнее см. раздел "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -398,7 +394,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При создании ежедневной заметки SiYuan автоматически добавляет документу атрибут `custom-dailynote-yyyymmdd`, чтобы отличать ежедневные заметки от обычных документов"
+									"Data": "SiYuan распознаёт ежедневные заметки по атрибуту документа "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-yyyymmdd"
 								}
 							]
 						},
@@ -413,20 +414,6 @@
 								{
 									"Type": "NodeBlockquoteMarker",
 									"Data": ">"
-								},
-								{
-									"ID": "20261122113000-b5f11w9",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20261122113000-b5f11w9",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Подробнее см. GitHub Issue #9807"
-										}
-									]
 								}
 							]
 						},
@@ -440,7 +427,21 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При создании ежедневной заметки из кода учитывайте следующее:"
+									"Data": "Например, для заметки за 4 мая 2026 года задайте атрибут "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-20260504"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " со значением "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "20260504"
 								}
 							]
 						},
@@ -475,7 +476,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Если вызывается "
+													"Data": "При создании заметки через "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -484,7 +485,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ для создания ежедневной заметки, этот атрибут добавляется документу автоматически и не требует дополнительной обработки"
+													"Data": " атрибут добавляется автоматически"
 												}
 											]
 										}
@@ -512,7 +513,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "Если документ создаётся напрямую через API (например, через API "
+													"Data": "При использовании общего API создания документов, например "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -521,7 +522,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​), добавьте этот атрибут документу вручную"
+													"Data": ", добавьте атрибут самостоятельно"
 												}
 											]
 										}
@@ -558,7 +559,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы открыть нижнюю панель с собственным содержимым, импортируйте "
+					"Data": "Для вывода своего содержимого на нижней панели импортируйте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -576,7 +577,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Для диалога подтверждения или ввода передайте "
+					"Data": ". Для подтверждения или ввода передайте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -603,7 +604,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". В настольном интерфейсе откроется обычный диалог. Вызовы "
+					"Data": ". На компьютере и при прямом вызове "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -612,7 +613,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и вызовы без явного включения панели сохраняют прежний вид."
+					"Data": " откроется обычный диалог."
 				}
 			]
 		},

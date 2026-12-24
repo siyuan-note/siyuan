@@ -1566,7 +1566,7 @@ func changeAttrViewLayout(attrView *av.AttributeView, view *av.View, newLayout a
 	}
 
 	switch newLayout {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeGallery, av.LayoutTypeKanban:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart, av.LayoutTypeGallery, av.LayoutTypeKanban:
 	default:
 		return av.ErrWrongLayoutType
 	}
@@ -1578,6 +1578,7 @@ func changeAttrViewLayout(attrView *av.AttributeView, view *av.View, newLayout a
 	targetExists := newLayout == av.LayoutTypeTable && view.Table != nil ||
 		newLayout == av.LayoutTypeList && view.List != nil ||
 		newLayout == av.LayoutTypeCalendar && view.Calendar != nil ||
+		newLayout == av.LayoutTypeChart && view.Chart != nil ||
 		newLayout == av.LayoutTypeGallery && view.Gallery != nil ||
 		newLayout == av.LayoutTypeKanban && view.Kanban != nil
 	defer func() {
@@ -1588,11 +1589,24 @@ func changeAttrViewLayout(attrView *av.AttributeView, view *av.View, newLayout a
 			}
 		}
 	}()
-	if oldLayout == av.LayoutTypeCalendar && view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
+	if (oldLayout == av.LayoutTypeCalendar || oldLayout == av.LayoutTypeChart) && view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
 		view.Name = av.GetAttributeViewI18n(string(newLayout))
 	}
 
 	switch newLayout {
+	case av.LayoutTypeChart:
+		if view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
+			view.Name = av.GetAttributeViewI18n("chart")
+		}
+		if view.Chart == nil {
+			view.Chart = newAttributeViewChartSettings(attrView)
+		}
+		if view.Table == nil {
+			view.Table = av.NewLayoutTable()
+			for _, id := range oldFields {
+				view.Table.Columns = append(view.Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: id}})
+			}
+		}
 	case av.LayoutTypeCalendar:
 		if view.Name == av.GetAttributeViewI18n(string(oldLayout)) {
 			view.Name = av.GetAttributeViewI18n("calendar")
@@ -1677,7 +1691,7 @@ func setAttrViewWrapField(operation *Operation) (err error) {
 
 	allFieldWrap := operation.Data.(bool)
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		view.GetTableLayout().WrapField = allFieldWrap
 		for _, col := range view.GetTableLayout().Columns {
 			col.Wrap = allFieldWrap
@@ -2689,7 +2703,7 @@ func GetAttributeViewPrimaryKeyValues(avID, keyword string, blockIDs []string, p
 	var values []*av.Value
 	valuesByBlockID := map[string]*av.Value{}
 	for _, kv := range keyValues.Values {
-		if !kv.IsDetached && !treenode.ExistBlockTree(kv.Block.ID) {
+		if !kv.HasItemIdentity() {
 			continue
 		}
 
@@ -2744,18 +2758,18 @@ func GetAttributeViewRelationCandidatesWithExcludes(srcAvID, relationKeyID, keyw
 	columns []*av.TableColumn, selectedRows, rows []*av.TableRow,
 	total int, err error,
 ) {
-	return getAttributeViewRelationCandidatesWithContext(srcAvID, relationKeyID, keyword, selectedBlockIDs, page, pageSize, candidateSort, excludeItemIDs, nil, nil, blockIDs...)
+	return getAttributeViewRelationCandidatesWithContext(srcAvID, relationKeyID, keyword, selectedBlockIDs, page, pageSize, candidateSort, excludeItemIDs, nil, nil, false, blockIDs...)
 }
 
-func GetAttributeViewRelationDetailCandidates(srcAvID, relationKeyID, keyword string, selectedBlockIDs []string, page, pageSize int, candidateSort *av.ViewSort, excludeItemIDs []string, context *AttributeViewRelationContext, blockIDs ...string) (
+func GetAttributeViewRelationDetailCandidates(srcAvID, relationKeyID, keyword string, selectedBlockIDs []string, page, pageSize int, candidateSort *av.ViewSort, excludeItemIDs []string, context *AttributeViewRelationContext, excludeLinked bool, blockIDs ...string) (
 	attributeViewName string, databaseBlockIDs []string, customColors []*av.AttributeViewCustomColor,
 	columns []*av.TableColumn, selectedRows, rows []*av.TableRow,
 	total int, err error,
 ) {
-	return getAttributeViewRelationCandidatesWithContext(srcAvID, relationKeyID, keyword, selectedBlockIDs, page, pageSize, candidateSort, excludeItemIDs, context, nil, blockIDs...)
+	return getAttributeViewRelationCandidatesWithContext(srcAvID, relationKeyID, keyword, selectedBlockIDs, page, pageSize, candidateSort, excludeItemIDs, context, nil, excludeLinked, blockIDs...)
 }
 
-func getAttributeViewRelationCandidatesWithContext(srcAvID, relationKeyID, keyword string, selectedBlockIDs []string, page, pageSize int, candidateSort *av.ViewSort, excludeItemIDs []string, context *AttributeViewRelationContext, cellContext *AttributeViewRelationCellContext, blockIDs ...string) (
+func getAttributeViewRelationCandidatesWithContext(srcAvID, relationKeyID, keyword string, selectedBlockIDs []string, page, pageSize int, candidateSort *av.ViewSort, excludeItemIDs []string, context *AttributeViewRelationContext, cellContext *AttributeViewRelationCellContext, excludeLinked bool, blockIDs ...string) (
 	attributeViewName string, databaseBlockIDs []string, customColors []*av.AttributeViewCustomColor,
 	columns []*av.TableColumn, selectedRows, rows []*av.TableRow,
 	total int, err error,
@@ -2904,6 +2918,13 @@ func getAttributeViewRelationCandidatesWithContext(srcAvID, relationKeyID, keywo
 		av.Filter(table, attrView, sql.GetFurtherCollections(attrView, cachedAttrViews), cachedAttrViews)
 	}
 
+	if context != nil && excludeLinked && len(selectedRows) > 0 {
+		// 关联只作用于条目本身，不能像 excludeItemIDs 一样连带排除后代。
+		for _, row := range selectedRows {
+			delete(rowsByID, row.ID)
+		}
+		table.Rows = slices.DeleteFunc(table.Rows, func(row *av.TableRow) bool { return rowsByID[row.ID] == nil })
+	}
 	rows, total = filterSortPageRelationCandidates(table, attrView, keyword, page, pageSize, candidateSort)
 	return
 }
@@ -3227,11 +3248,12 @@ type AvSearchTempResult struct {
 }
 
 type SearchAttributeViewOptions struct {
-	Keyword            string
-	ExcludeAvIDs       []string
-	CurrentAvID        string
-	CurrentBlockID     string
-	IncludeViewMatches bool
+	Keyword              string
+	ExcludeAvIDs         []string
+	ExcludeBoundBlockIDs []string
+	CurrentAvID          string
+	CurrentBlockID       string
+	IncludeViewMatches   bool
 }
 
 type attributeViewSearchCacheWarmup struct {
@@ -3379,6 +3401,54 @@ func SearchAttributeView(keyword string, excludeAvIDs []string, currentAvID, cur
 	})
 }
 
+func boundAttributeViewExclusions(blockIDs []string, boxID string) map[string]bool {
+	if len(blockIDs) == 0 {
+		return nil
+	}
+	// 同时包含全部选中块的数据库必定绑定了第一个块。只读取它指向的数据库，避免逐库解析。
+	tree, err := LoadTreeByBlockIDInExactBox(blockIDs[0], boxID)
+	if err != nil {
+		return nil
+	}
+	node := treenode.GetNodeInTree(tree, blockIDs[0])
+	if node == nil {
+		return nil
+	}
+	selected := make(map[string]bool, len(blockIDs))
+	for _, id := range blockIDs {
+		if !ast.IsNodeIDPattern(id) {
+			return nil
+		}
+		selected[id] = true
+	}
+	excluded := map[string]bool{}
+	for id := range strings.SplitSeq(node.IALAttr(av.NodeAttrNameAvs), ",") {
+		if !ast.IsNodeIDPattern(id) {
+			continue
+		}
+		// 复制块可能保留原块的属性，按主键实际绑定的块 ID 复核。
+		database, err := av.ParseAttributeViewWithStorageContext(id, boxID)
+		if err != nil {
+			continue
+		}
+		primary := database.GetBlockKeyValues()
+		if primary == nil {
+			continue
+		}
+		missing := maps.Clone(selected)
+		for _, value := range primary.Values {
+			if value != nil && !value.IsDetached && value.Block != nil {
+				delete(missing, value.Block.ID)
+				if len(missing) == 0 {
+					excluded[id] = true
+					break
+				}
+			}
+		}
+	}
+	return excluded
+}
+
 func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*AvSearchResult) {
 	searchStart := time.Now()
 	var waitSyncElapsed, readDirElapsed, getBlockRelsElapsed, scanElapsed, readNameElapsed time.Duration
@@ -3446,6 +3516,7 @@ func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*
 		return
 	}
 
+	boundExclusions := boundAttributeViewExclusions(options.ExcludeBoundBlockIDs, boxID)
 	scanStart := time.Now()
 	for _, entry := range entries {
 		if entry.IsDir() {
@@ -3467,7 +3538,7 @@ func SearchAttributeViewWithOptions(options SearchAttributeViewOptions) (ret []*
 		warmupAvIDs = append(warmupAvIDs, id)
 		warmupSignature = updateAttributeViewSearchCacheWarmupSignature(warmupSignature, id, info)
 
-		if gulu.Str.Contains(id, options.ExcludeAvIDs) {
+		if boundExclusions[id] || gulu.Str.Contains(id, options.ExcludeAvIDs) {
 			continue
 		}
 		eligibleFileCount++
@@ -5335,6 +5406,8 @@ func (tx *Transaction) doDuplicateAttrViewView(operation *Operation) (ret *TxErr
 
 	var view *av.View
 	switch masterView.LayoutType {
+	case av.LayoutTypeChart:
+		view = av.NewChartView()
 	case av.LayoutTypeCalendar:
 		view = av.NewCalendarView()
 	case av.LayoutTypeList:
@@ -5444,7 +5517,7 @@ func addAttrViewViewNamed(avID, viewID, blockID, name string, layout av.LayoutTy
 	// 表格类布局之间复制字段时保留列宽和对齐，其他来源只带字段顺序。
 	var tableColumns []*av.ViewTableColumn
 	switch firstView.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if table := firstView.GetTableLayout(); nil != table {
 			tableColumns = table.Columns
 		}
@@ -5452,6 +5525,12 @@ func addAttrViewViewNamed(avID, viewID, blockID, name string, layout av.LayoutTy
 
 	var view *av.View
 	switch layout {
+	case av.LayoutTypeChart:
+		view = av.NewChartView()
+		view.Chart = newAttributeViewChartSettings(attrView)
+		for _, id := range fieldIDs {
+			view.Table.Columns = append(view.Table.Columns, &av.ViewTableColumn{BaseField: &av.BaseField{ID: id}})
+		}
 	case av.LayoutTypeCalendar:
 		view = av.NewCalendarView()
 		view.Calendar = newAttributeViewCalendarLayout(attrView, fieldIDs)
@@ -5487,6 +5566,13 @@ func addAttrViewViewNamed(avID, viewID, blockID, name string, layout av.LayoutTy
 	if nil == node {
 		logging.LogErrorf("get node by block ID [%s] failed", blockID)
 		return
+	}
+	if layout == av.LayoutTypeChart {
+		source := attrView.GetView(node.IALAttr(av.NodeAttrView))
+		if source == nil {
+			source = firstView
+		}
+		view.Filters = av.CloneFilters(source.Filters)
 	}
 	visibleViewIDs := attrView.GetVisibleViewIDs(node.IALAttr(av.NodeAttrVisibleViewIDs))
 	visibleViewIDs = append(visibleViewIDs, viewID)
@@ -6324,7 +6410,7 @@ func setAttributeViewColumnCalc(operation *Operation) (err error) {
 
 	calc := &av.FieldCalc{}
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if err = gulu.JSON.UnmarshalJSON(data, calc); err != nil {
 			return
 		}
@@ -6359,12 +6445,12 @@ func (tx *Transaction) doInsertAttrViewBlock(operation *Operation) (ret *TxErr) 
 		}
 		return
 	}
-	if operation.ParentID != "" {
+	if operation.ParentID != "" || operation.NextID != "" {
 		parentView, err := avParseView(operation.AvID, operation.BlockID)
 		if err != nil {
 			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
 		}
-		if !parentView.HasSubItems() || parentView.GetBlockValue(operation.ParentID) == nil {
+		if operation.ParentID != "" && (!parentView.HasSubItems() || parentView.GetBlockValue(operation.ParentID) == nil) {
 			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: "database parent entry does not exist"}
 		}
 		if _, err = tx.readAttributeViewForMutation(operation.AvID, operation.BlockID, av.GetAVBoxID(operation.AvID)); err != nil {
@@ -6372,33 +6458,16 @@ func (tx *Transaction) doInsertAttrViewBlock(operation *Operation) (ret *TxErr) 
 		}
 	}
 	result, err := addAttributeViewBlocks(tx, operation.Srcs, operation.AvID, operation.BlockID, operation.ViewID,
-		operation.GroupID, operation.PreviousID, operation.IgnoreDefaultFill, operation.attributeViewAutomation, operation.attributeViewCollectionRuleID)
+		operation.GroupID, operation.PreviousID, operation.IgnoreDefaultFill, operation.attributeViewAutomation, operation, operation.attributeViewCollectionRuleID)
 	if err != nil {
 		return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
-	}
-	if operation.ParentID != "" && len(result.InsertedItemIDs) > 0 {
-		current, parseErr := avParseView(operation.AvID, operation.BlockID)
-		if parseErr != nil {
-			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: parseErr.Error()}
-		}
-		parents := map[string]string{}
-		for _, id := range result.InsertedItemIDs {
-			parents[id] = operation.ParentID
-		}
-		if err = current.SetSubItemsParents(parents); err == nil {
-			regenAttrViewGroups(current)
-			err = avSaveView(current, operation.BlockID)
-		}
-		if err != nil {
-			return &TxErr{code: TxErrHandleAttributeView, id: operation.AvID, msg: err.Error()}
-		}
 	}
 	operation.RetData = result
 	return
 }
 
 func AddAttributeViewBlock(tx *Transaction, srcs []map[string]any, avID, dbBlockID, viewID, groupID, previousItemID string, ignoreDefaultFill bool) (err error) {
-	_, err = addAttributeViewBlocks(tx, srcs, avID, dbBlockID, viewID, groupID, previousItemID, ignoreDefaultFill, false)
+	_, err = addAttributeViewBlocks(tx, srcs, avID, dbBlockID, viewID, groupID, previousItemID, ignoreDefaultFill, false, nil)
 	return
 }
 
@@ -6408,18 +6477,25 @@ type insertAttrViewBlockResult struct {
 }
 
 func addAttributeViewBlocks(tx *Transaction, srcs []map[string]any, avID, dbBlockID, viewID, groupID, previousItemID string,
-	ignoreDefaultFill, databaseScope bool, collectionRuleIDs ...string) (result *insertAttrViewBlockResult, err error) {
+	ignoreDefaultFill, databaseScope bool, placement *Operation, collectionRuleIDs ...string) (result *insertAttrViewBlockResult, err error) {
 	result = &insertAttrViewBlockResult{}
 	if 0 == len(srcs) {
 		return
 	}
-	slices.Reverse(srcs) // https://github.com/siyuan-note/siyuan/issues/11286
+	// 批量添加按逆序写入同一锚点，保留原始来源顺序供事务重做。
+	srcs = slices.Clone(srcs)
+	slices.Reverse(srcs)
 	attrView, err := tx.parseAttributeViewForOperation(avID, dbBlockID)
 	if err != nil {
 		return
 	}
 	if err = tx.rememberAutomationView(attrView, dbBlockID); err != nil {
 		return
+	}
+	if placement != nil && placement.NextID != "" {
+		if err = validateAttributeViewInsertNextSibling(attrView, placement); err != nil {
+			return
+		}
 	}
 
 	// 整批校验完成后再写入，避免后续条目越界时已修改前面的绑定。
@@ -6488,7 +6564,21 @@ func addAttributeViewBlocks(tx *Transaction, srcs []map[string]any, avID, dbBloc
 			return
 		}
 	}
+	if placement != nil && placement.ParentID != "" && len(result.InsertedItemIDs) > 0 {
+		parents := map[string]string{}
+		for _, id := range result.InsertedItemIDs {
+			parents[id] = placement.ParentID
+		}
+		if err = attrView.SetSubItemsParents(parents); err != nil {
+			return
+		}
+	}
 	regenAttrViewGroups(attrView)
+	if placement != nil && len(result.InsertedItemIDs) > 0 {
+		if err = orderInsertedAttributeViewSubItems(attrView, placement, result.InsertedItemIDs); err != nil {
+			return
+		}
+	}
 	err = av.SaveAttributeView(attrView)
 	return
 }
@@ -7307,7 +7397,7 @@ func setAttributeViewColWrap(operation *Operation) (err error) {
 	newWrap := operation.Data.(bool)
 	allFieldWrap := true
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		for _, column := range view.GetTableLayout().Columns {
 			if column.ID == operation.ID {
 				column.Wrap = newWrap
@@ -7413,7 +7503,7 @@ func setAttributeViewFieldsHidden(attrView *av.AttributeView, keyID string, view
 
 func getAttributeViewField(view *av.View, keyID string) (ret *av.BaseField) {
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if nil == view.GetTableLayout() {
 			return
 		}
@@ -7711,7 +7801,7 @@ func sortAttributeViewViewKey(view *av.View, keyID, previousKeyID string) (err e
 	}
 	var curIndex, previousIndex int
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		var col *av.ViewTableColumn
 		for i, column := range view.GetTableLayout().Columns {
 			if column.ID == keyID {
@@ -9214,11 +9304,10 @@ func bindBlockAv0(tx *Transaction, avID string, node *ast.Node, tree *parse.Tree
 	if err := tx.validateAttributeViewBinding(avID, tree); err != nil {
 		return
 	}
-	attrs := parse.IAL2Map(node.KramdownIAL)
-	if "" == attrs[av.NodeAttrNameAvs] {
-		attrs[av.NodeAttrNameAvs] = avID
-	} else {
-		avIDs := strings.Split(attrs[av.NodeAttrNameAvs], ",")
+	// 只更新绑定属性，避免把文档的占位标题写成普通标题。
+	attrs := map[string]string{av.NodeAttrNameAvs: avID}
+	if existing := node.IALAttr(av.NodeAttrNameAvs); existing != "" {
+		avIDs := strings.Split(existing, ",")
 		avIDs = append(avIDs, avID)
 		avIDs = gulu.Str.RemoveDuplicatedElem(avIDs)
 		attrs[av.NodeAttrNameAvs] = strings.Join(avIDs, ",")

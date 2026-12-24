@@ -220,15 +220,19 @@ const runCases = async (sources, appDirectory) => {
         await settle();
         const compact = panel.getBoundingClientRect();
         const cell = state.anchorElement.getBoundingClientRect();
+        assert.equal(getComputedStyle(panel).resize, "horizontal");
         assert.equal(compact.width, 240, JSON.stringify({viewport: innerWidth, cell, panel: compact, style: panel.style.cssText}));
         assert.ok(compact.height < 90 && compact.height > 20, JSON.stringify(compact));
         assert.ok(compact.top <= cell.top && compact.bottom > cell.top);
         assert.ok(compact.right <= innerWidth - 8);
 
+        panel.style.width = "420px";
         fragment.input.innerHTML = Array.from({length: 40}, (_, index) => `<div>Line ${index + 1}</div>`).join("");
         await settle();
         const expanded = panel.getBoundingClientRect();
         const scroller = panel.querySelector(".protyle-content");
+        assert.equal(expanded.width, 420);
+        assert.equal(expanded.right, innerWidth - 8);
         assert.ok(expanded.height > compact.height);
         assert.equal(expanded.bottom, innerHeight - 8);
         assert.ok(scroller.scrollHeight > scroller.clientHeight);
@@ -526,6 +530,7 @@ const checkMobileSafeArea = async (safeTop, width, height) => {
             containerClassName: "mobile-av-richtext-sheet"});
         await new Promise(resolve => setTimeout(resolve, 180));
         const panel = dialog.element.querySelector(".mobile-sheet-panel");
+        assert.equal(getComputedStyle(panel.querySelector(".av__richtext-editor")).resize, "none");
         const grip = panel.querySelector(".b3-menu__title--root");
         assert.equal(panel.getBoundingClientRect().height, height / 2);
         for (const [type, y] of [["touchstart", 100], ["touchmove", 40], ["touchend", 40]]) {
@@ -563,7 +568,7 @@ const runElectron = async () => {
         webPreferences: {nodeIntegration: true, contextIsolation: false, backgroundThrottling: false, offscreen: true}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const sources = Object.fromEntries(["richTextEditor", "continuousInput", "keydown", "rangeSelect", "viewType", "editorSession", "selectionState", "capabilities", "capabilities.generated"].map(name => ["./" + name,
             ts.transpileModule(readFileSync(path.join(__dirname, `../src/protyle/render/av/${name}.ts`), "utf8"),
                 {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText]));
@@ -572,7 +577,7 @@ const runElectron = async () => {
                 {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020}}).outputText;
         }
         const hintSource = ts.createSourceFile("extend.ts", readFileSync(path.join(__dirname,
-            "../src/protyle/hint/extend.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+            "../src/protyle/hint/extend.ts"), "utf8"));
         const searchRefSource = readFileSync(path.join(__dirname, "../src/protyle/hint/searchRef.ts"), "utf8")
             .replace(/^import .*;\r?\n/gm, "");
         sources.hintRef = ts.transpileModule(searchRefSource + "\n" + hintSource.statements.filter(ts.isVariableStatement).find(statement =>

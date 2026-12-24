@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ModuleKind, ScriptTarget} from "typescript";
+import {transpileModule, ModuleKind, ScriptTarget} from "../../testSupport/typescript.mjs";
 import {isAbove} from "../../util/zIndex";
 
 test("mobile back saves floating image titles before navigating or closing their owner", () => {

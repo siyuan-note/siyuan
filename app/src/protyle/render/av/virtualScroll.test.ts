@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {AVTableRowHeights} from "./tableRowHeights";
 import * as groupTableVirtual from "./groupTableVirtual";
 
@@ -40,11 +40,37 @@ test("continuous input restores a target virtual window by row and group identit
     assert.equal(restore(), undefined);
 });
 
+test("sub-item actions contribute to virtual height and are skipped by row navigation and removed with their row", () => {
+    const source = readFileSync("src/protyle/render/av/virtualScroll.ts", "utf8");
+    const code = source.slice(source.indexOf("const getSubItemsEnd ="), source.indexOf("const measureTableRows =")) +
+        source.match(/export const ensureAVTableAdjacentRow =[\s\S]*?\n};/)[0] + "\nexport {getVirtualRowRect, removeVirtualRow};";
+    const exports = {} as typeof import("./virtualScroll") & {
+        getVirtualRowRect: (row: HTMLElement) => {height: number, bottom: number};
+        removeVirtualRow: (row: HTMLElement) => void;
+    };
+    runInNewContext(transpileModule(code, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022}}).outputText, {exports});
+    const removed: string[] = [];
+    const end = {classList: {contains: (name: string) => name === "av__sub-items-end"},
+        getBoundingClientRect: () => ({height: 72}), remove: () => removed.push("end")};
+    const row = {closest: () => ({}), matches: (selector: string) => selector === ".av__row[data-id]"};
+    const before = {...row, nextElementSibling: end, remove: () => removed.push("row"),
+        getBoundingClientRect: () => ({top: 10, bottom: 44, height: 34})} as unknown as HTMLElement;
+    const after = {...row, previousElementSibling: end} as unknown as HTMLElement;
+    Object.assign(end, {previousElementSibling: before, nextElementSibling: after});
+    assert.equal(exports.ensureAVTableAdjacentRow(before, "next"), after);
+    assert.equal(exports.ensureAVTableAdjacentRow(after, "previous"), before);
+    assert.equal(exports.getVirtualRowRect(before).height, 106);
+    assert.equal(exports.getVirtualRowRect(before).bottom, 116);
+    exports.removeVirtualRow(before);
+    assert.deepEqual(removed, ["end", "row"]);
+});
+
 for (const viewType of ["table", "list"] as const) {
     test(`${viewType} nested virtual windows reserve every unmounted row at the measured height`, () => {
         const bottom = {dataset: {rowCount: "401"}, style: {height: "14436px"}};
         const rows = Array.from({length: 100}, (_, index) => ({
             dataset: {id: `row-${index}`, index: String(index)}, offsetHeight: 40,
+            getBoundingClientRect: () => ({height: 40, top: index * 40, bottom: (index + 1) * 40}),
         }));
         const body = {
             dataset: {groupId: ""}, closest: () => block,

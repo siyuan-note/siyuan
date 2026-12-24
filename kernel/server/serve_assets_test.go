@@ -358,8 +358,21 @@ func TestSecureAssetContentHeadersIgnoresHostMIME(t *testing.T) {
 
 func TestSecureAssetContentHeadersAllowsInlineSafeAssets(t *testing.T) {
 	// 图片、音视频、PDF 等安全类型保持内联渲染，但仍需 nosniff
-	cases := []string{"test.png", "test.jpg", "test.webp", "test.mp4", "test.mp3", "test.pdf", "test.txt"}
-	for _, name := range cases {
+	cases := map[string]string{
+
+		"test.png":  "image/png",
+		"test.jpg":  "image/jpeg",
+		"test.webp": "image/webp",
+		"test.JXL":  "image/jxl",
+
+		"test.mp4": "video/mp4",
+
+		"test.mp3": "audio/mpeg",
+
+		"test.pdf": "application/pdf",
+		"test.txt": "text/plain; charset=utf-8",
+	}
+	for name, wantType := range cases {
 		recorder := httptest.NewRecorder()
 		context, _ := gin.CreateTestContext(recorder)
 		context.Request = httptest.NewRequest(http.MethodGet, "/assets/"+name, nil)
@@ -368,6 +381,9 @@ func TestSecureAssetContentHeadersAllowsInlineSafeAssets(t *testing.T) {
 			t.Fatalf("write test asset failed: %v", err)
 		}
 		secureAssetContentHeaders(context, assetPath, assetPath)
+		if got := recorder.Header().Get("Content-Type"); got != wantType {
+			t.Fatalf("safe asset [%s] has Content-Type %q, want %q", name, got, wantType)
+		}
 		if cd := recorder.Header().Get("Content-Disposition"); strings.HasPrefix(cd, "attachment") {
 			t.Fatalf("safe asset [%s] must stay inline, got Content-Disposition %q", name, cd)
 		}

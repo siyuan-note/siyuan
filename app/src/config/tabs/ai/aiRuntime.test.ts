@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../../testSupport/typescript.mjs";
 import {createNamespacePatchQueue} from "../../util/namespacePatchQueue";
 
 test("decision connection testing waits for queued AI saves and detects save failure", async () => {

@@ -244,7 +244,7 @@
   overflow: hidden;
   border-radius: var(--b3-border-radius);
   background: var(--b3-theme-primary-lightest);
-  color: var(--b3-theme-primary);
+  color: var(--b3-theme-primary-text, var(--b3-theme-primary));
   vertical-align: bottom;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -474,23 +474,15 @@
   align-items: stretch;
 }
 
-.agent-chat__thinking-card {
-  border: none;
-  border-radius: var(--b3-border-radius);
-}
-
-.agent-chat__msg--thinking-done {
-  opacity: 0.6;
-}
-
 .agent-chat__thinking-header {
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 0;
+  padding: 4px 8px;
+  border-radius: var(--b3-border-radius);
   font-size: 13px;
   cursor: pointer;
-  color: var(--b3-theme-on-surface-light);
+  color: var(--b3-theme-on-background);
   user-select: none;
   // 展开的长思考会随对话一起滚走，标题粘在自己这张卡片内吸顶，随时可以点它折叠；
   // 粘性元素的包含块就是卡片本身，不会越过卡片浮到相邻消息上。
@@ -502,24 +494,27 @@
   // 仍低于消息区的浮动按钮（回到底部按钮 5、导航轨 6）。
   z-index: 2;
   // 标题浮在正文之上，必须有不透明底色，否则会和滚过去的文字叠在一起。
-  background-color: var(--b3-theme-background);
+  background-color: var(--b3-theme-surface);
 }
 
 .agent-chat__thinking-text {
   flex-shrink: 0;
 }
 
+.agent-chat__msg--thinking-done .agent-chat__thinking-header,
+.agent-chat__thinking-latest {
+  color: var(--b3-theme-on-surface);
+}
+
 .agent-chat__thinking-latest {
   flex: 1;
   min-width: 0;
   overflow: hidden;
-  color: var(--b3-theme-on-surface);
   white-space: nowrap;
 }
 
 .agent-chat__thinking-arrow {
   flex-shrink: 0;
-  color: var(--b3-theme-on-surface-light);
 
   svg {
     display: block;
@@ -533,9 +528,8 @@
   max-height: 0;
   overflow: hidden;
   contain: layout paint;
-  border-top: 1px solid transparent;
-  padding: 0;
-  transition: max-height .2s cubic-bezier(0, 0, .2, 1), padding .2s cubic-bezier(0, 0, .2, 1), border-color .2s cubic-bezier(0, 0, .2, 1);
+  padding: 0 8px;
+  transition: max-height .2s cubic-bezier(0, 0, .2, 1), padding .2s cubic-bezier(0, 0, .2, 1);
 
   & > *:last-child {
     margin-bottom: 0;
@@ -559,8 +553,7 @@
   // 展开内容随对话统一滚动，避免长篇思考产生独立的滚动区域。
   max-height: none;
   overflow-y: auto;
-  padding: 8px 0;
-  border-top-color: var(--b3-border-color);
+  padding: 8px;
 }
 
 .agent-chat__thinking-reasoning-text {
@@ -691,7 +684,7 @@
   border-top: 1px solid var(--b3-border-color);
 
   a {
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     text-decoration: underline;
   }
 }
@@ -999,8 +992,22 @@
   flex-direction: column;
 }
 
-.agent-session-popup__search {
+.agent-session-popup__tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
   margin: 0 8px 4px;
+}
+
+.agent-session-popup__search {
+  min-width: 0;
+}
+
+.agent-session-popup input[type="checkbox"] {
+  flex-shrink: 0;
+  margin-inline-end: 8px;
+  accent-color: var(--b3-theme-primary);
 }
 
 @keyframes agent-session-status-pulse {
@@ -1076,7 +1083,7 @@
 }
 
 .agent-chat__todo-item--in-progress {
-  color: var(--b3-theme-primary);
+  color: var(--b3-theme-primary-text, var(--b3-theme-primary));
 }
 
 .agent-chat__todo-item--pending {
@@ -1318,7 +1325,7 @@
     border: 1px solid var(--b3-theme-primary-lighter);
     border-radius: var(--b3-border-radius-b);
     background-color: var(--b3-theme-primary-lightest);
-    color: var(--b3-theme-primary);
+    color: var(--b3-theme-primary-text, var(--b3-theme-primary));
 
     &::before {
       content: "✦ ";
@@ -1412,9 +1419,19 @@
     z-index: 20;
     background: var(--b3-theme-background);
 
-    .agent-session-popup__search {
+    .agent-session-popup__tools {
       margin: 8px;
+    }
+
+    .agent-session-popup__search,
+    .agent-session-popup__tools .b3-button,
+    .agent-session-popup__tools label {
       min-height: 36px;
+    }
+
+    .agent-session-popup__tools label {
+      display: flex;
+      align-items: center;
     }
 
     .b3-list-item {

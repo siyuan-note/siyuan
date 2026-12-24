@@ -27,7 +27,7 @@ func toContractAVCalendarSettings(value *av.CalendarSettings) *apicontract.AVCal
 	if nil == value {
 		return nil
 	}
-	return &apicontract.AVCalendarSettings{DateKeyID: value.DateKeyID, ColorKeyID: value.ColorKeyID,
+	return &apicontract.AVCalendarSettings{DateKeyID: value.DateKeyID, EndDateKeyID: value.EndDateKeyID, ColorKeyID: value.ColorKeyID,
 		WeekStart: value.WeekStart, RowLimit: value.RowLimit, DisplayFieldName: value.DisplayFieldName}
 }
 

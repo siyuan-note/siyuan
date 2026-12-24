@@ -199,3 +199,63 @@ func BenchmarkDecimalSum(b *testing.B) {
 		}
 	}
 }
+
+func TestRollupCalcSkipsEmptyNumbers(t *testing.T) {
+	makeContents := func() []*Value {
+		return []*Value{
+			calculationValue(10, KeyTypeNumber),
+			calculationValue(20, KeyTypeNumber),
+			{Type: KeyTypeNumber, Number: &ValueNumber{}}, // 清空过的数字单元格
+		}
+	}
+	for _, check := range []struct {
+		operator CalcOperator
+		want     float64
+	}{
+		{CalcOperatorSum, 30},
+		{CalcOperatorAverage, 15},
+		{CalcOperatorMedian, 15},
+		{CalcOperatorMin, 10},
+		{CalcOperatorMax, 20},
+		{CalcOperatorRange, 10},
+	} {
+		t.Run("cell/"+string(check.operator), func(t *testing.T) {
+			rollup := &ValueRollup{Contents: makeContents()}
+			rollup.calcContents(&RollupCalc{Operator: check.operator}, &Key{Type: KeyTypeNumber})
+			if 1 != len(rollup.Contents) {
+				t.Fatalf("result count = %d, want 1", len(rollup.Contents))
+			}
+			checkCalculationNumber(t, rollup.Contents[0], check.want)
+		})
+		t.Run("column/"+string(check.operator), func(t *testing.T) {
+			column := &TableColumn{BaseInstanceField: &BaseInstanceField{Type: KeyTypeRollup, Calc: &FieldCalc{Operator: check.operator}}}
+			table := &Table{BaseInstance: &BaseInstance{}, Columns: []*TableColumn{column}, Rows: []*TableRow{{Cells: []*TableCell{{BaseValue: &BaseValue{
+				Value: &Value{Type: KeyTypeRollup, Rollup: &ValueRollup{Contents: makeContents()}}, ValueType: KeyTypeRollup,
+			}}}}}}
+			Calc(table, &AttributeView{})
+			checkCalculationNumber(t, column.Calc.Result, check.want)
+		})
+	}
+	t.Run("negative max", func(t *testing.T) {
+		rollup := &ValueRollup{Contents: append(makeContents()[2:], calculationValue(-5, KeyTypeNumber))}
+		rollup.calcContents(&RollupCalc{Operator: CalcOperatorMax}, &Key{Type: KeyTypeNumber})
+		checkCalculationNumber(t, rollup.Contents[0], -5)
+	})
+	t.Run("range of a single number", func(t *testing.T) {
+		// 清空过的单元格与从未编辑过的单元格结果一致，仅有一个数字时保留该数字。
+		rollup := &ValueRollup{Contents: makeContents()[1:]}
+		rollup.calcContents(&RollupCalc{Operator: CalcOperatorRange}, &Key{Type: KeyTypeNumber})
+		if 1 != len(rollup.Contents) || 20 != rollup.Contents[0].Number.Content {
+			t.Fatalf("contents = %+v, want only 20", rollup.Contents)
+		}
+	})
+	for _, operator := range []CalcOperator{CalcOperatorAverage, CalcOperatorMedian, CalcOperatorMin, CalcOperatorMax, CalcOperatorRange} {
+		t.Run("all empty/"+string(operator), func(t *testing.T) {
+			rollup := &ValueRollup{Contents: []*Value{{Type: KeyTypeNumber, Number: &ValueNumber{}}, {Type: KeyTypeNumber, Number: &ValueNumber{}}}}
+			rollup.calcContents(&RollupCalc{Operator: operator}, &Key{Type: KeyTypeNumber})
+			if 0 != len(rollup.Contents) {
+				t.Fatalf("result count = %d, want 0", len(rollup.Contents))
+			}
+		})
+	}
+}

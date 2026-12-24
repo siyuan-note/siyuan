@@ -3,14 +3,14 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getBlockTypeOptions, isSameTextRange} from "./blockTypeCore";
 const {loadMenuToggle} = require("../../../tests/menu-toggle-fixture.cjs");
 
 const source = transpileModule(readFileSync(resolve(process.cwd(), "src/protyle/toolbar/BlockType.ts"), "utf8"),
     {compilerOptions: {module: ModuleKind.CommonJS}}).outputText;
 
-const menuSource = createSourceFile("Menu.ts", readFileSync("src/menus/Menu.ts", "utf8"), ScriptTarget.ES2021, true);
+const menuSource = createSourceFile("Menu.ts", readFileSync("src/menus/Menu.ts", "utf8"));
 const menuClass = menuSource.statements.find(statement => isClassDeclaration(statement) && statement.name?.text === "Menu");
 const closeSheet = isClassDeclaration(menuClass) && menuClass.members.find(member =>
     isMethodDeclaration(member) && member.name.getText(menuSource) === "closeSheet").getText(menuSource);

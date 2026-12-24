@@ -2,11 +2,11 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {DATABASE_ROW_COMMANDS} from "../../command/databaseRowNavigation";
 
 const loadFunction = (path: string, name: string, globals: Record<string, unknown>) => {
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === name));
     assert.ok(declaration);
@@ -111,7 +111,7 @@ test("mindmap shortcuts bypass hidden source editing in editable and readonly do
     }
 });
 
-const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false) => {
+const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false, host = "") => {
     const calls: string[] = [];
     const contexts: Array<{protyle: unknown, previousRange?: unknown}> = [];
     const body = {localName: "div", closest: (): null => null};
@@ -122,7 +122,10 @@ const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false)
         block: {id: "doc", rootID: "doc"},
         preview: {element: {classList: {contains: () => true}}},
         getInstance: () => ({isFullscreen: () => false, setFullscreen: () => calls.push("fullscreen")}),
-        element: {contains: (node: unknown) => node === body || (node as any)?.localName === "div"},
+        element: {
+            contains: (node: unknown) => node === body || (node as any)?.localName === "div",
+            closest: (selector: string) => selector.split(", ").includes(host) ? {} : null,
+        },
         wysiwyg: {element: {contains: (node: unknown) => node === body || (node as any)?.localName === "div"}},
         undo: {undo: () => calls.push("undo"), redo: () => calls.push("redo")},
     };
@@ -178,6 +181,41 @@ const globalFixture = (disabled: boolean, hasRange = true, foreignRange = false)
     const edit = loadFunction("src/boot/globalEvent/keydown.ts", "editKeydown", {...globals, documentKeydown});
     return {edit: (event: any) => edit({}, event), calls, contexts, protyle, range, body, globals};
 };
+
+test("flashcard shortcuts anchor to visible selected blocks or the text caret", () => {
+    const {globals, protyle, range} = globalFixture(false);
+    const block = (id: string, top: number) => ({
+        getAttribute: (name: string) => name === "data-node-id" ? id : "NodeParagraph",
+        getBoundingClientRect: () => ({left: 420, top, bottom: top + 30, height: 30}),
+    });
+    const selected = [block("above", 0), block("visible", 250), block("next", 280)];
+    const current = selected[1];
+    const caret = {left: 500, bottom: 270, height: 18};
+    let rangeRect = {left: 0, bottom: 0, height: 0};
+    Object.assign(range, {startContainer: current, getBoundingClientRect: () => rangeRect});
+    Object.assign(protyle.element, {getBoundingClientRect: () => ({top: 60, bottom: 600})});
+    Object.assign(protyle.wysiwyg.element, {querySelectorAll: () => selected});
+    const calls: unknown[] = [];
+    const edit = loadFunction("src/boot/globalEvent/keydown.ts", "editKeydown", {
+        ...globals, documentKeydown: () => false, hasClosestBlock: (element: Element) => element,
+        openFlashcardCreationMenu: (ids: string[], rect: DOMRect) => calls.push([[...ids], rect]),
+    });
+    const press = () => edit({}, keyboardEvent("quickMakeCard"));
+    press();
+    rangeRect = caret;
+    press();
+    selected.length = 0;
+    press();
+    rangeRect = {left: 0, bottom: 0, height: 0};
+    press();
+    const bounds = current.getBoundingClientRect();
+    assert.deepEqual(calls, [
+        [["above", "visible", "next"], bounds],
+        [["above", "visible", "next"], bounds],
+        [["visible"], caret],
+        [["visible"], bounds],
+    ]);
+});
 
 test("readonly plugin shortcuts receive the editor with a valid selection or no selection", () => {
     for (const bodyTarget of [false, true]) {
@@ -266,6 +304,21 @@ test("document readonly shortcut works without a body selection", () => {
             assert.equal(fixture.edit(keyboardEvent("switchReadonly")), true);
             assert.deepEqual(fixture.calls, ["switchReadonly"]);
         }
+    }
+});
+
+test("flashcard editors consume the mode shortcut without entering export preview", () => {
+    for (const host of [".card__block", "[data-flashcard-source-editor]"]) {
+        const fixture = globalFixture(false, true, false, host);
+        for (const control of [false, true]) {
+            const event = keyboardEvent("editMode", control);
+            assert.equal(fixture.edit(event), true);
+            assert.equal(event.defaultPrevented, true);
+            assert.deepEqual(fixture.calls, []);
+        }
+        fixture.protyle.preview.element.classList.contains = () => false;
+        assert.equal(fixture.edit(keyboardEvent("editMode")), true);
+        assert.deepEqual(fixture.calls, ["editMode"]);
     }
 });
 

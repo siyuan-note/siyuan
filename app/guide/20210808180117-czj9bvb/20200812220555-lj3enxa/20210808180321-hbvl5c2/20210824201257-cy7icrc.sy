@@ -6,7 +6,7 @@
 		"id": "20210824201257-cy7icrc",
 		"title": "挂件",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261217152626"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824201352-apdkqps",
-				"updated": "20261128154408"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824201352-z3731rx",
-				"updated": "20261128154110"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件是插入文档的小工具，以内容块的形式显示和使用。挂件可以通过 API 读写数据。"
+					"Data": "挂件是可以插入笔记的小工具，插入后以内容块的形式显示。挂件可通过 API 读取或修改数据。"
 				}
 			]
 		},
@@ -90,7 +90,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 安装所需挂件。回到文档，在空段落输入 /，搜索并选择该挂件；文档中出现挂件块后，即可按挂件自身说明使用。"
+					"Data": " 中安装挂件，然后在空段落输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，搜索并选择挂件。"
 				}
 			]
 		},
@@ -104,7 +113,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "拖动挂件右侧、底部或右下角的手柄，分别调整宽度、高度或两者；鼠标悬停后显示手柄，触屏可直接拖动。只调整一项时，另一项尺寸不变。"
+					"Data": "拖动挂件边缘或右下角可调整大小。"
 				}
 			]
 		},
@@ -113,7 +122,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-5h86j2d",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
@@ -133,7 +142,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件文件安装在 工作空间/data/widgets/ 中，由思源内核提供，并通过 iframe 显示。"
+					"Data": "挂件安装在工作空间的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/widgets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目录下。思源内核提供挂件文件，编辑器通过 iframe 显示挂件。"
 				}
 			]
 		},
@@ -142,12 +160,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230512170809-69w37zm",
-				"updated": "20261201155052"
+				"updated": "20261217152626"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "挂件随所在文档显示，适合在笔记里放一个交互工具。要给思源添加菜单命令或侧栏面板，请参阅"
+					"Data": "如果想给思源添加菜单命令或侧栏面板，请参阅"
 				},
 				{
 					"Type": "NodeTextMark",

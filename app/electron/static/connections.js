@@ -15,7 +15,11 @@ const selectedOrigin = () => {
     }
 };
 const restoreTrust = () => {
-    element("trust").checked = history.some(entry => entry.origin === selectedOrigin() && entry.trustRemoteExtensions);
+    const origin = selectedOrigin();
+    const entry = history.find(item => item.origin === origin);
+    element("trust").checked = entry?.trustRemoteExtensions === true;
+    element("embeds").checked = entry?.trustRemoteJSEmbeds === true;
+    element("appLinks").checked = entry?.trustRemoteAppLinks === true;
 };
 const message = (value) => { element("message").textContent = value || ""; };
 const reset = () => {
@@ -75,34 +79,42 @@ const renderHistory = (entries) => {
             });
             row.append(remove);
         }
-        const trustLabel = document.createElement("label");
-        trustLabel.title = languages.trustRemoteExtensionsTip;
-        const trust = document.createElement("input");
-        trust.type = "checkbox";
-        trust.checked = entry.trustRemoteExtensions;
-        trustLabel.append(trust, document.createTextNode(languages.trustRemoteExtensions));
-        trust.addEventListener("change", async () => {
-            trust.disabled = true;
-            try {
-                const result = await invoke("trust", {origin: entry.origin, trustRemoteExtensions: trust.checked});
-                if (result.entries) {
-                    renderHistory(result.entries);
-                    if (selectedOrigin() === entry.origin) {
-                        reset();
-                        restoreTrust();
+        const trustLabels = [
+            ["trustRemoteExtensions", "trustRemoteExtensionsTip"],
+            ["trustRemoteJSEmbeds", "trustRemoteJSEmbedsTip"],
+            ["trustRemoteAppLinks", "trustRemoteAppLinksTip"],
+        ];
+        const labels = trustLabels.map(([key, tip]) => {
+            const trustLabel = document.createElement("label");
+            trustLabel.title = languages[tip];
+            const trust = document.createElement("input");
+            trust.type = "checkbox";
+            trust.checked = entry[key];
+            trustLabel.append(trust, document.createTextNode(languages[key]));
+            trust.addEventListener("change", async () => {
+                trust.disabled = true;
+                try {
+                    const result = await invoke("trust", {origin: entry.origin, [key]: trust.checked});
+                    if (result.entries) {
+                        renderHistory(result.entries);
+                        if (selectedOrigin() === entry.origin) {
+                            reset();
+                            restoreTrust();
+                        }
+                    } else {
+                        trust.checked = entry[key];
                     }
-                } else {
-                    trust.checked = entry.trustRemoteExtensions;
+                    message(result.error);
+                } catch (error) {
+                    trust.checked = entry[key];
+                    message(String(error.message));
+                } finally {
+                    trust.disabled = false;
                 }
-                message(result.error);
-            } catch (error) {
-                trust.checked = entry.trustRemoteExtensions;
-                message(String(error.message));
-            } finally {
-                trust.disabled = false;
-            }
+            });
+            return trustLabel;
         });
-        element("history").append(row, trustLabel);
+        element("history").append(row, ...labels);
     });
 };
 element("origin").addEventListener("input", () => {
@@ -110,6 +122,8 @@ element("origin").addEventListener("input", () => {
     restoreTrust();
 });
 element("trust").addEventListener("change", reset);
+element("embeds").addEventListener("change", reset);
+element("appLinks").addEventListener("change", reset);
 ipcRenderer.on("siyuan-connection-target", (event, data) => {
     reset();
     if (data.origin) {
@@ -126,6 +140,8 @@ element("connectionForm").addEventListener("submit", async (event) => {
     const requestSequence = ++sequence;
     const origin = element("origin").value.trim();
     const trustRemoteExtensions = element("trust").checked;
+    const trustRemoteJSEmbeds = element("embeds").checked;
+    const trustRemoteAppLinks = element("appLinks").checked;
     element("connect").disabled = true;
     message(languages.checkingRemoteKernel);
     try {
@@ -147,7 +163,7 @@ element("connectionForm").addEventListener("submit", async (event) => {
             authenticated = result.authenticated;
         }
         if (authenticated) {
-            message((await invoke("open", {origin, trustRemoteExtensions})).error || languages.switchConnectionRestartTip);
+            message((await invoke("open", {origin, trustRemoteExtensions, trustRemoteJSEmbeds, trustRemoteAppLinks})).error || languages.switchConnectionRestartTip);
         } else {
             message(result.error);
             element("auth").hidden = !checked;
@@ -186,6 +202,10 @@ void invoke("init").then(result => {
     element("restartTip").textContent = languages.switchConnectionRestartTip;
     element("connect").textContent = languages.connect;
     element("cancel").textContent = languages.cancel;
+    element("embedsLabel").textContent = languages.trustRemoteJSEmbeds;
+    element("embedsTip").textContent = languages.trustRemoteJSEmbedsTip;
+    element("appLinksLabel").textContent = languages.trustRemoteAppLinks;
+    element("appLinksTip").textContent = languages.trustRemoteAppLinksTip;
     element("historyTitle").textContent = languages.remoteConnectionHistory;
     element("authCode").placeholder = languages._kernel["173"];
     element("authCode").ariaLabel = languages._kernel["173"];

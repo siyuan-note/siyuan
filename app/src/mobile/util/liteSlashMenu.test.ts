@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, hintSource: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -185,8 +185,7 @@ test("mobile slash panel retains synchronous and asynchronous candidates and rel
         readFileSync(path.join(__dirname, "../../protyle/lite/mobileToolbar.ts"), "utf8"))
         .replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""),
     {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const hintFile = createSourceFile("hint.ts", readFileSync(path.join(__dirname, "../../protyle/hint/index.ts"), "utf8"),
-        ScriptTarget.Latest, true);
+    const hintFile = createSourceFile("hint.ts", readFileSync(path.join(__dirname, "../../protyle/hint/index.ts"), "utf8"));
     const hintClass = hintFile.statements.find(isClassDeclaration);
     const render = hintClass.members.find(member => isMethodDeclaration(member) && member.name.getText(hintFile) === "getHTMLByData");
     const hintSource = transpileModule("class Hint {" + render.getText(hintFile) + "}", {

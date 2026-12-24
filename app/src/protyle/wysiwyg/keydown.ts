@@ -49,6 +49,7 @@ import {
     removeBlock,
     removeBlockPreservingSelectionMode,
     removeCrossBlockRange,
+    removeEmptyCallout,
     removeImage
 } from "./remove";
 import {
@@ -83,6 +84,7 @@ import {isEmptyParagraph} from "./emptyTextBlock";
 import {isListHeadingContainer} from "./headingConversion";
 import {turnParagraphIntoCode} from "./turnIntoCode";
 import {getBlockquoteContext, shouldCancelBlockquote} from "./blockquote";
+import {enterCalloutBody} from "./callout";
 import {CALLOUT_PRESETS} from "./calloutType";
 import {handleCalloutShortcut} from "./calloutShortcut";
 import {fontEvent} from "../toolbar/Font";
@@ -142,9 +144,10 @@ import {getTopBarHeight} from "../../layout/getTopBarHeight";
 import {getAVTemplateInteractiveElement} from "../render/av/attributeValue";
 import {focusAVByArrow, getAVVerticalGoalX} from "../render/av/focus";
 import {hideMessage, showMessage} from "../../dialog/message";
+import {renderMessageAction} from "../../dialog/messageAction";
 import {isMobile} from "../../util/functions";
 import {confirmBlockRef} from "../../util/checkBlockRef";
-import {scheduleCaretScroll, scheduleOffscreenCaretScroll} from "./caretScroll";
+import {scheduleCaretScroll, scheduleOffscreenCaretScroll, scrollBlockSelectionIntoView} from "./caretScroll";
 import {scrollPage} from "../scroll/page";
 import {isCaretAtVerticalBoundary} from "./verticalCaret";
 import {
@@ -205,11 +208,7 @@ const showSelectAllTip = () => {
     if (selectAllTipShown || window.siyuan.config.appearance.notifications?.selectAllTip === false) {
         return;
     }
-    const messageId = showMessage(`<div class="fn__flex fn__flex-wrap">
-<span class="fn__flex-center">${window.siyuan.languages.selectAllTip.replace("${hotkey}", updateHotkeyTip("⌘A"))}</span>
-<span class="fn__space"></span>
-<button type="button" class="b3-button b3-button--white">${window.siyuan.languages.doNotRemindAgain}</button>
-</div>`, 0, "info", "selectAllTip");
+    const messageId = showMessage(renderMessageAction(window.siyuan.languages.selectAllTip.replace("${hotkey}", updateHotkeyTip("⌘A")), window.siyuan.languages.doNotRemindAgain), 0, "info", "selectAllTip");
     if (!messageId) {
         return;
     }
@@ -333,6 +332,15 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
         // 组合输入期间保留浏览器的原生选区，避免读取选区时修复光标而打断输入法。
         if (event.isComposing) {
             event.stopPropagation();
+            return;
+        }
+        // 子项按钮获得焦点时，正文选区可能仍在其他块中，必须先按实际焦点处理。
+        if (event.target.localName === "button" && event.target.dataset.type?.startsWith("av-sub-items-")) {
+            event.stopPropagation();
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                if (!event.repeat) event.target.click();
+            }
             return;
         }
         const mindmap = event.target.closest(".mindmap-view");
@@ -527,12 +535,22 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
             }
             if (event.key === "Enter" || event.key === "Tab" ||
                 (event.key === "Escape" && calloutTitleElement.classList.contains("tab-item-title"))) {
-                focusBlock(calloutTitleElement.closest(".tab-item") || nodeElement);
+                if (event.key === "Enter" && nodeElement.dataset.type === "NodeCallout") {
+                    enterCalloutBody(protyle, nodeElement);
+                } else {
+                    focusBlock(calloutTitleElement.closest(".tab-item") || nodeElement);
+                }
                 event.preventDefault();
                 event.stopPropagation();
                 return;
             }
             if (event.key === "Backspace" || event.key === "Delete") {
+                if (event.key === "Backspace" && !event.altKey && !event.shiftKey && isNotCtrl(event) &&
+                    removeEmptyCallout(protyle, calloutTitleElement, range)) {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    return;
+                }
                 const offset = getTitleOffset(range);
                 if (range.collapsed && ((event.key === "Backspace" && offset.start === 0) ||
                     (event.key === "Delete" && offset.end === getTitleLength()))) {
@@ -607,11 +625,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                         nextElement.classList.add(BLOCK_SELECTION_CLASS);
                         countBlockWord([nextElement.getAttribute("data-node-id")], protyle);
                     }
-                    const bottom = nextElement.getBoundingClientRect().bottom - protyle.contentElement.getBoundingClientRect().bottom;
-                    if (bottom > 0) {
-                        protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + bottom;
-                        protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop - 1;
-                    }
+                    scrollBlockSelectionIntoView(protyle, nextElement, "down");
                     focusVerticalBlockSelection(protyle.wysiwyg.element, nextElement, "down");
                 } else if (event.key === "ArrowUp") {
                     const currentSelectElement = blockSelectionModeElement || selectElements[0] as HTMLElement;
@@ -644,11 +658,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             previousElement.classList.add(BLOCK_SELECTION_CLASS);
                             countBlockWord([previousElement.getAttribute("data-node-id")], protyle);
                         }
-                        const top = previousElement.getBoundingClientRect().top - protyle.contentElement.getBoundingClientRect().top;
-                        if (top < 0) {
-                            protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + top;
-                            protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop + 1;
-                        }
+                        scrollBlockSelectionIntoView(protyle, previousElement, "up");
                         focusVerticalBlockSelection(protyle.wysiwyg.element, previousElement, "up");
                     }
                 }
@@ -784,11 +794,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             item.removeAttribute("select-end");
                         });
                         previousElement.setAttribute("select-end", "true");
-                        const top = previousElement.getBoundingClientRect().top - protyle.contentElement.getBoundingClientRect().top;
-                        if (top < 0) {
-                            protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + top;
-                            protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop + 1;
-                        }
+                        scrollBlockSelectionIntoView(protyle, previousElement, "up");
                     } else if (!getParentBlock(selectElements[0]).classList.contains("protyle-wysiwyg")) {
                         hideElements(["select"], protyle);
                         getParentBlock(selectElements[0]).classList.add("protyle-wysiwyg--select");
@@ -813,11 +819,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             item.removeAttribute("select-end");
                         });
                         nextElement.setAttribute("select-end", "true");
-                        const bottom = nextElement.getBoundingClientRect().bottom - protyle.contentElement.getBoundingClientRect().bottom;
-                        if (bottom > 0) {
-                            protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + bottom;
-                            protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop - 1;
-                        }
+                        scrollBlockSelectionIntoView(protyle, nextElement, "down");
                     } else if (!getParentBlock(selectLastElement).classList.contains("protyle-wysiwyg")) {
                         hideElements(["select"], protyle);
                         getParentBlock(selectLastElement).classList.add("protyle-wysiwyg--select");
@@ -841,11 +843,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                             previousElement.classList.add("protyle-wysiwyg--select");
                             previousElement.setAttribute("select-end", "true");
                             startEndElement.endElement.removeAttribute("select-end");
-                            const top = previousElement.getBoundingClientRect().top - protyle.contentElement.getBoundingClientRect().top;
-                            if (top < 0) {
-                                protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + top;
-                                protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop + 1;
-                            }
+                            scrollBlockSelectionIntoView(protyle, previousElement, "up");
                         } else if (!getParentBlock(startEndElement.endElement).classList.contains("protyle-wysiwyg")) {
                             hideElements(["select"], protyle);
                             getParentBlock(startEndElement.endElement).classList.add("protyle-wysiwyg--select");
@@ -856,7 +854,9 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                         const previousElement = getPreviousBlock(startEndElement.endElement);
                         if (previousElement) {
                             previousElement.setAttribute("select-end", "true");
-                            if (previousElement.getBoundingClientRect().top <= protyle.contentElement.getBoundingClientRect().top) {
+                            if (window.siyuan.config.editor.cursorSurroundingLines > 0) {
+                                scrollBlockSelectionIntoView(protyle, previousElement, "up");
+                            } else if (previousElement.getBoundingClientRect().top <= protyle.contentElement.getBoundingClientRect().top) {
                                 preventScroll(protyle);
                                 previousElement.scrollIntoView(true);
                             }
@@ -890,11 +890,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                                 nextElement.classList.add("protyle-wysiwyg--select");
                                 nextElement.setAttribute("select-end", "true");
                                 startEndElement.endElement.removeAttribute("select-end");
-                                const bottom = nextElement.getBoundingClientRect().bottom - protyle.contentElement.getBoundingClientRect().bottom;
-                                if (bottom > 0) {
-                                    protyle.contentElement.scrollTop = protyle.contentElement.scrollTop + bottom;
-                                    protyle.scroll.lastScrollTop = protyle.contentElement.scrollTop - 1;
-                                }
+                                scrollBlockSelectionIntoView(protyle, nextElement, "down");
                             }
                         } else if (!getParentBlock(startEndElement.endElement).classList.contains("protyle-wysiwyg")) {
                             hideElements(["select"], protyle);
@@ -906,7 +902,9 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                         const nextElement = getNextBlock(startEndElement.endElement);
                         if (nextElement) {
                             nextElement.setAttribute("select-end", "true");
-                            if (nextElement.getBoundingClientRect().bottom >= protyle.contentElement.getBoundingClientRect().bottom) {
+                            if (window.siyuan.config.editor.cursorSurroundingLines > 0) {
+                                scrollBlockSelectionIntoView(protyle, nextElement, "down");
+                            } else if (nextElement.getBoundingClientRect().bottom >= protyle.contentElement.getBoundingClientRect().bottom) {
                                 preventScroll(protyle);
                                 nextElement.scrollIntoView(false);
                             }
@@ -2888,7 +2886,7 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
         if (matchHotKey(window.siyuan.config.keymap.editor.general.openBy, event)) {
             const aElement = hasClosestByAttribute(range.startContainer, "data-type", "a");
             if (aElement) {
-                openLink(protyle.app, aElement.getAttribute("data-href"), undefined, false);
+                openLink(protyle.app, aElement.getAttribute("data-href"), event);
                 event.preventDefault();
                 event.stopPropagation();
                 return;

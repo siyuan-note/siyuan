@@ -110,6 +110,7 @@ export const confirmResetSettings = () => {
     exit = getHostCapabilities().ownsKernel;
     /// #endif
     confirmDialog({
+        titleIcon: "iconTriangleAlert",
         title: window.siyuan.languages.resetSettings,
         text: window.siyuan.languages.resetSettingsConfirm + "<br><br>" +
         window.siyuan.languages[exit ? "resetSettingsExit" : "resetSettingsReload"],

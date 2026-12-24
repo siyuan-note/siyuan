@@ -74,7 +74,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manually create or edit the "
+					"Data": "Create or edit the text file "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -83,7 +83,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ text file on the file system, where each line serves as an ignore path and supports gitignore syntax. For example:"
+					"Data": ". Enter one path per line using gitignore syntax. Replace the notebook and document IDs in the examples with your own."
 				}
 			]
 		},
@@ -143,17 +143,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: Ignore indexing the 20200923234011-ieuun1p.sy document under the data/20210808180117-6v0mkxr notebook"
+									"Data": " excludes one document"
 								}
 							]
 						}
@@ -180,17 +176,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: Ignore indexing all documents under the data/20210808180117-6v0mkxr notebook"
+									"Data": " excludes every document in the notebook"
 								}
 							]
 						}

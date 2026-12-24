@@ -23,6 +23,7 @@ type SavedLayout = ISaveLayout & {windowGeometry?: IWindowGeometry};
 const editLayout = (layoutName?: string) => {
     const dialog = openInputDialog({
         positionId: Constants.DIALOG_SAVEWORKSPACE,
+        titleIcon: "iconLayout",
         title: layoutName ? window.siyuan.languages.mainWindowLayouts :
             window.siyuan.languages.save,
         value: layoutName || "",
@@ -50,6 +51,7 @@ const editLayout = (layoutName?: string) => {
             const hadName = window.siyuan.storage[Constants.LOCAL_LAYOUTS].find((item: SavedLayout) => {
                 if (item.name === value) {
                     confirmDialog({
+                        titleIcon: "iconSave",
                         title: window.siyuan.languages.save,
                         text: window.siyuan.languages.exportTplTip,
                         confirm: async () => {

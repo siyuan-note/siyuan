@@ -44,7 +44,7 @@ var writeFilePath = contractHandler(apicontract.WriteClipboardFilePath, func(c *
 		return apicontract.FailureWithTimeout[apicontract.Null](-1, err.Error(), 5000)
 	}
 	if model.IsEncryptedAssetPath(absPath) {
-		return apicontract.FailureWithTimeout[apicontract.Null](-1, model.Conf.Language(314), 5000)
+		return apicontract.FailureWithTimeout[apicontract.Null](-1, model.Conf.Language(484), 5000)
 	}
 
 	if err = model.EnsureAssetPrefixLocal(absPath); err != nil {

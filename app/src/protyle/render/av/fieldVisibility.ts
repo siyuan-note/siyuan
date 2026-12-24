@@ -8,6 +8,8 @@ import {isAVCardView} from "./viewType";
 
 const getViewIcon = (type: TAVView) => {
     switch (type) {
+        case "chart":
+            return "iconChartColumnIncreasing";
         case "calendar":
             return "iconCalendar";
         case "list":

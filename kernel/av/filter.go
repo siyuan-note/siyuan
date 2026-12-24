@@ -5,6 +5,8 @@
 package av
 
 import (
+	"cmp"
+	"math"
 	"reflect"
 	"slices"
 	"strconv"
@@ -108,34 +110,36 @@ func Filter(viewable Viewable, attrView *AttributeView, rollupFurtherCollections
 func FilterWithContext(viewable Viewable, attrView *AttributeView, rollupFurtherCollections map[string]*RollupRenderContext,
 	cachedAttrViews map[string]*AttributeView, context *FilterContext) {
 	collection := viewable.(Collection)
-	filters := collection.GetFilters()
-	if 0 < len(filters) {
-		// 归一化为单一根组：spec 5 起顶层应为一个根组；旧数据/异常数据为扁平叶子数组时，
-		// 在内存里包成隐式 AND 根组参与求值，不修改原数据、不崩溃。
-		root := normalizeFiltersAsRoot(filters)
-		if nil != root {
-			// 递归收集所有叶子引用的列 ID 在 values 中的下标，避免每行重复查找。
-			fields := collection.GetFields()
-			colIndexByColumn := map[string]int{}
-			collectLeafColumnIndexes([]*ViewFilter{root}, fields, colIndexByColumn)
-
-			var items []Item
-			for _, item := range collection.GetItems() {
-				values := item.GetValues()
-				if evalNode(root, values, colIndexByColumn, attrView, item.GetID(), rollupFurtherCollections,
-					cachedAttrViews) {
-					items = append(items, item)
-				}
+	if matches := NewViewFilterMatcher(collection, attrView, rollupFurtherCollections, cachedAttrViews); matches != nil {
+		var items []Item
+		for _, item := range collection.GetItems() {
+			if matches(item) {
+				items = append(items, item)
 			}
-			collection.SetItems(items)
 		}
+		collection.SetItems(items)
 	}
 
-	filterByContext(collection, attrView, rollupFurtherCollections, cachedAttrViews, context)
+	FilterByContext(collection, attrView, rollupFurtherCollections, cachedAttrViews, context)
 }
 
-// filterByContext 将物理数据库块的上下文筛选与当前视图筛选按 AND 组合。
-func filterByContext(collection Collection, attrView *AttributeView,
+// NewViewFilterMatcher 为同一渲染计划的条目复用列索引和视图筛选规则，无规则时返回 nil。
+// 当前文档筛选独立执行，不参与子项自身是否符合视图筛选的判断。
+func NewViewFilterMatcher(collection Collection, attrView *AttributeView, rollupFurtherCollections map[string]*RollupRenderContext,
+	cachedAttrViews map[string]*AttributeView) func(Item) bool {
+	root := normalizeFiltersAsRoot(collection.GetFilters())
+	if root == nil {
+		return nil
+	}
+	colIndexByColumn := map[string]int{}
+	collectLeafColumnIndexes([]*ViewFilter{root}, collection.GetFields(), colIndexByColumn)
+	return func(item Item) bool {
+		return evalNode(root, item.GetValues(), colIndexByColumn, attrView, item.GetID(), rollupFurtherCollections, cachedAttrViews)
+	}
+}
+
+// FilterByContext 将物理数据库块的上下文筛选与当前视图筛选按 AND 组合。
+func FilterByContext(collection Collection, attrView *AttributeView,
 	rollupFurtherCollections map[string]*RollupRenderContext, cachedAttrViews map[string]*AttributeView,
 	context *FilterContext) {
 	if nil == context || "" == context.KeyID {
@@ -1098,13 +1102,13 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 			case FilterOperatorIsNotEqual:
 				return value.Number.Content != other.Number.Content || value.Number.IsNotEmpty != other.Number.IsNotEmpty
 			case FilterOperatorIsGreater:
-				return value.Number.Content > other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content > other.Number.Content
 			case FilterOperatorIsGreaterOrEqual:
-				return value.Number.Content >= other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content >= other.Number.Content
 			case FilterOperatorIsLess:
-				return value.Number.Content < other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content < other.Number.Content
 			case FilterOperatorIsLessOrEqual:
-				return value.Number.Content <= other.Number.Content
+				return value.Number.IsNotEmpty && value.Number.Content <= other.Number.Content
 			}
 		}
 	case KeyTypeDate:
@@ -1264,26 +1268,21 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 					return true
 				}
 				return value.Template.Content != other.Template.Content
-			case FilterOperatorIsGreater:
+			case FilterOperatorIsGreater, FilterOperatorIsGreaterOrEqual, FilterOperatorIsLess, FilterOperatorIsLessOrEqual:
 				if "" == strings.TrimSpace(other.Template.Content) {
 					return true
 				}
-				return value.Template.Content > other.Template.Content
-			case FilterOperatorIsGreaterOrEqual:
-				if "" == strings.TrimSpace(other.Template.Content) {
-					return true
+				order := compareTemplateFilterValues(value.Template.Content, other.Template.Content)
+				switch operator {
+				case FilterOperatorIsGreater:
+					return order > 0
+				case FilterOperatorIsGreaterOrEqual:
+					return order >= 0
+				case FilterOperatorIsLess:
+					return order < 0
+				case FilterOperatorIsLessOrEqual:
+					return order <= 0
 				}
-				return value.Template.Content >= other.Template.Content
-			case FilterOperatorIsLess:
-				if "" == strings.TrimSpace(other.Template.Content) {
-					return true
-				}
-				return value.Template.Content < other.Template.Content
-			case FilterOperatorIsLessOrEqual:
-				if "" == strings.TrimSpace(other.Template.Content) {
-					return true
-				}
-				return value.Template.Content <= other.Template.Content
 			case FilterOperatorContains:
 				if "" == strings.TrimSpace(other.Template.Content) {
 					return true
@@ -1330,6 +1329,16 @@ func (value *Value) filter(other *Value, relativeDate, relativeDate2 *RelativeDa
 		}
 	}
 	return false
+}
+
+func compareTemplateFilterValues(left, right string) int {
+	// 仅完整的数值按大小比较，避免把标签、版本号等文本中的数字提取出来参与比较。
+	a, errA := strconv.ParseFloat(strings.TrimSpace(left), 64)
+	b, errB := strconv.ParseFloat(strings.TrimSpace(right), 64)
+	if errA == nil && errB == nil && !math.IsNaN(a) && !math.IsNaN(b) && !math.IsInf(a, 0) && !math.IsInf(b, 0) {
+		return cmp.Compare(a, b)
+	}
+	return strings.Compare(left, right)
 }
 
 func filterTextContent(operator FilterOperator, valueContent, otherValueContent string) bool {

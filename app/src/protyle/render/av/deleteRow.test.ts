@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const source = readFileSync("src/protyle/render/av/row.ts", "utf8");
 const compiled = transpileModule(source.slice(source.indexOf("export const deleteRow ="),

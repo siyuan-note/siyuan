@@ -93,11 +93,11 @@ const runElectron = async () => {
     win.webContents.on("console-message", event => console.error(event.message));
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const root = path.join(__dirname, "../src/protyle");
         const read = name => readFileSync(path.join(root, name + ".ts"), "utf8");
         const extract = (name, names) => {
-            const source = ts.createSourceFile(name, read(name), ts.ScriptTarget.Latest, true);
+            const source = ts.createSourceFile(name, read(name));
             const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
                 statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
             assert.equal(statements.length, names.length);

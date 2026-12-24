@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -488,7 +488,7 @@ test("large tables retain complete source, editing, selection, search and layout
     const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const extract = (file: string, name: string) => {
-        const source = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, read(file));
         return compile(source.statements.filter(isVariableStatement).find(statement =>
             statement.declarationList.declarations.some(declaration => declaration.name.getText(source) === name)).getText(source));
     };
@@ -497,9 +497,9 @@ test("large tables retain complete source, editing, selection, search and layout
         "\nconst cleanListMindmapHTML = value => value; const cleanTableCellRichHTML = value => value; " +
         "const cleanBlockSelectionModeHTML = value => value;\n" +
         extract("../util/table.ts", "buildTableGrid") + extract("transaction.ts", "cleanBlockSelectionModeOperations");
-    const wysiwyg = createSourceFile("index.ts", read("index.ts"), ScriptTarget.Latest, true);
+    const wysiwyg = createSourceFile("index.ts", read("index.ts"));
     const prepare = wysiwyg.statements.find(isClassDeclaration).members.find(member =>
-        member.name?.getText(wysiwyg) === "prepareBlockVirtualization");
+        getNameOfDeclaration(member)?.getText(wysiwyg) === "prepareBlockVirtualization");
     const integration = compile(`class VirtualizedEditor {
         tableControl = {getSelectedCells: () => [], hasVirtualCellSelection: () => false};
         pendingInputTimeouts = new Map();

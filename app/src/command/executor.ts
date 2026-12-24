@@ -1,3 +1,4 @@
+import {availableFlashcardV2ReviewResume} from "../card/flashcardV2Resume";
 import type {App} from "../index";
 import {captureCommandContext} from "./context";
 import {ensureNativeCommands, getNativeCommandId} from "./nativeCommands";
@@ -17,7 +18,8 @@ interface IExecByCommandOptions {
 }
 
 export const ensureCommandSystem = (app: App) => {
-    ensureNativeCommands(app, executeLegacyNativeCommand);
+    ensureNativeCommands(app, executeLegacyNativeCommand, command =>
+        command !== "flashcardResumePreviousReview" || Boolean(availableFlashcardV2ReviewResume()));
     ensureContextCommands(app);
     return getCommandRegistry(app);
 };

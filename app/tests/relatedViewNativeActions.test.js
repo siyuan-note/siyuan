@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = mobile => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const {parse} = require("ifdef-loader/preprocessor");
     const root = path.join(__dirname, "../src/protyle/render/av");
     return Object.fromEntries(["relatedView", "host", "action", "cell", "cellValue", "cellEditor", "asset", "blockAttr", "openMenuPanel", "panels/asset", "../../preview/image"].map(name => [name,

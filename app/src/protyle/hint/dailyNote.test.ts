@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import {canReferenceDailyNoteNotebook, getLastDailyNoteNotebookId} from "../../util/dailyNote";
 import {parseDailyNoteDate} from "../../util/dailyNoteDate";
 import {escapeAttr, escapeHtml} from "../../util/escape";

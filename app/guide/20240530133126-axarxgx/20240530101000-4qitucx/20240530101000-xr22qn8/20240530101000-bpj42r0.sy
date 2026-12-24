@@ -7,7 +7,7 @@
 		"id": "20240530101000-bpj42r0",
 		"title": "テーマ",
 		"type": "doc",
-		"updated": "20261128154408"
+		"updated": "20261222090908"
 	},
 	"Children": [
 		{
@@ -37,7 +37,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外観を変えるには、まずテーマパックをインストールして選択します。スタイルを少し調整する場合は CSS スニペットを使います。JS スニペットはアプリの動作を変えるため、無効化と復元についての説明も確認してください。"
+					"Data": "全体の配色やデザインを変えるにはテーマをインストールします。見た目を少し変えるには CSS スニペットを、動作を変えるには JS スニペットを使います。"
 				}
 			]
 		},
@@ -279,7 +279,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "インストール後、 "
+					"Data": "インストール後、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -306,7 +306,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でテーマを選び、画面の色やスタイルを確認します。手動インストールや開発の手順は必要な場合だけ参照してください。"
+					"Data": " でテーマを選びます。"
 				}
 			]
 		},
@@ -374,7 +374,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "テーマを入手して解凍します"
+									"Data": "ダウンロードしたテーマを展開します"
 								}
 							]
 						}
@@ -482,7 +482,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "このフォルダにテーマをコピーします"
+									"Data": "展開したテーマのフォルダをここにコピーします"
 								}
 							]
 						}
@@ -558,7 +558,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-gg0kaqr",
-				"updated": "20261128154408"
+				"updated": "20261222090908"
 			},
 			"Children": [
 				{
@@ -629,6 +629,43 @@
 			]
 		},
 		{
+			"ID": "20261222004314-gaps1fv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-gaps1fv",
+				"updated": "20261222090908"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ダウンロード済み"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "プラグイン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で検索欄を空にして "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カスタムソート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。プラグインカードにマウスポインターを合わせると、左側に 6 点のハンドルが表示されます。タッチ端末では常に表示されます。ハンドルをドラッグするか、Tab キーでハンドルにフォーカスを合わせ、上下の矢印キーで並べ替えます。順序は端末に保存され、プラグインを有効化、無効化、更新しても変わりません。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-jscq707",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -694,7 +731,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：テーマスタイルを上書きするために使用します。例えば、色変数の変更、レイアウト間隔の調整など。テーマおよびtheme.cssのCSS変数を参照して作成します"
+									"Data": " で配色や余白などを調整できます。利用できる変数はテーマの "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "theme.css"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " で確認できます"
 								}
 							]
 						}
@@ -745,11 +791,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "CSS スニペットを無効にするとスタイルが取り除かれます。JS スニペットが実行済みの操作は、無効にしても自動では元に戻りません。実行中の効果を解除するには、無効にして画面を再読み込みしてください。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " スニペットが書き込んだデータは、別途復元する必要があります。"
+					"Data": "CSS スニペットを無効にすると、そのスタイルは解除されます。実行済みの JS スニペットを停止するには、無効にしてから画面を再読み込みします。書き換えられたデータは別途復元してください。"
 				}
 			]
 		},
@@ -869,7 +911,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "スニペットのタイトルを入力します"
+									"Data": "スニペットを追加し、名前を付けます"
 								}
 							]
 						}
@@ -899,16 +941,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "テーマと "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "theme.css"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ の変数を参照し、以下の形式で記述したコードをコードスニペットに入力します"
+									"Data": "CSS を入力します。次の例では、daylight テーマのメインカラーを赤、midnight テーマのメインカラーを青に変更します"
 								}
 							]
 						},
@@ -995,7 +1028,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "確認ボタンをクリックします"
+									"Data": "確定して保存します"
 								}
 							]
 						}
@@ -1300,7 +1333,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "テーマにわかりやすい名前を付けます (例: "
+									"Data": "テーマに名前を付けます（例："
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1309,7 +1342,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​)"
+									"Data": "）"
 								}
 							]
 						}
@@ -1416,17 +1449,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "開いたフォルダに "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "alice"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ という新しいフォルダを作成し、その中に "
+									"Data": " フォルダを作成し、その中に "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1435,7 +1464,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ と "
+									"Data": " と "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1444,7 +1473,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ の 2 つのファイルを作成します。具体的な例は、"
+									"Data": " を作成します。例は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1454,7 +1483,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を参考にしてください"
+									"Data": " を参照してください"
 								}
 							]
 						}
@@ -1490,7 +1519,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デベロッパーツールを使用してスタイルを特定・調整します。デベロッパーツールを開き、要素選択ツールを有効にして変更する UI 要素をクリックし、"
+									"Data": "開発者ツールの要素選択ツールで対象を選び、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1499,7 +1528,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " パネルで対応する "
+									"Data": " で "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1508,7 +1537,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を確認してから、"
+									"Data": " を確認します。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1517,7 +1546,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " パネルでスタイルを調整します。調整内容を theme.css に反映して保存します"
+									"Data": " でスタイルを調整し、変更内容を "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "theme.css"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " に保存します"
 								}
 							]
 						}

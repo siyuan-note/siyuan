@@ -229,6 +229,8 @@ export const getContenteditableElement = (element: Element, target?: Node): Elem
         return blockElement.querySelector(".av__title");
     } else if (["NodeBlockQueryEmbed", "NodeMathBlock", "NodeHTMLBlock", "NodeCustomBlock"].includes(type)) {
         return undefined;
+    } else if (type === "NodeCallout" && !blockElement.querySelector(":scope > .callout-content > [data-node-id]")) {
+        return blockElement.querySelector(":scope > .callout-info > .callout-title");
     } else if (blockElement.getAttribute("data-node-id")) {
         return getContenteditableElement(blockElement.querySelector("[data-node-id]"));
     }
@@ -240,6 +242,9 @@ export const isContainerBlock = (element: Element) => {
 };
 
 export const isNotEditBlock = (element: Element) => {
+    if (element.classList.contains("callout")) {
+        return false;
+    }
     if (isContainerBlock(element)) {
         let hasEditable = false;
         Array.from(element.querySelectorAll("[data-node-id]")).find(item => {
@@ -281,7 +286,8 @@ export const getTopEmptyElement = (element: Element, boundaryElement?: Element) 
     return topElement;
 };
 
-export const getTopAloneElement = (topSourceElement: Element) => {
+// 删除或移走最后一个正文块时保留提示块及其标题，选择和转换仍可上溯到整个提示块。
+export const getTopAloneElement = (topSourceElement: Element, preserveCallout = false) => {
     if ("NodeBlockquote" === topSourceElement.parentElement.getAttribute("data-type") &&
         topSourceElement.parentElement.childElementCount === 2) {
         while (topSourceElement.parentElement && !topSourceElement.parentElement.classList.contains("protyle-wysiwyg")) {
@@ -289,18 +295,18 @@ export const getTopAloneElement = (topSourceElement: Element) => {
                 topSourceElement.parentElement.childElementCount === 2) {
                 topSourceElement = topSourceElement.parentElement;
             } else {
-                topSourceElement = getTopAloneElement(topSourceElement);
+                topSourceElement = getTopAloneElement(topSourceElement, preserveCallout);
                 break;
             }
         }
-    } else if (topSourceElement.parentElement.classList.contains("callout-content") &&
+    } else if (!preserveCallout && topSourceElement.parentElement.classList.contains("callout-content") &&
         topSourceElement.parentElement.childElementCount === 1) {
         while (topSourceElement.parentElement && !topSourceElement.parentElement.classList.contains("protyle-wysiwyg")) {
             if (topSourceElement.parentElement.classList.contains("callout-content") &&
                 topSourceElement.parentElement.childElementCount === 1) {
                 topSourceElement = topSourceElement.parentElement.parentElement;
             } else {
-                topSourceElement = getTopAloneElement(topSourceElement);
+                topSourceElement = getTopAloneElement(topSourceElement, preserveCallout);
                 break;
             }
         }
@@ -309,7 +315,7 @@ export const getTopAloneElement = (topSourceElement: Element) => {
             if (topSourceElement.parentElement.getAttribute("data-type") === "NodeSuperBlock" && getSbChildBlockCount(topSourceElement.parentElement) === 1) {
                 topSourceElement = topSourceElement.parentElement;
             } else {
-                topSourceElement = getTopAloneElement(topSourceElement);
+                topSourceElement = getTopAloneElement(topSourceElement, preserveCallout);
                 break;
             }
         }
@@ -320,7 +326,7 @@ export const getTopAloneElement = (topSourceElement: Element) => {
             } else if (topSourceElement.parentElement.getAttribute("data-type") === "NodeList" && topSourceElement.parentElement.childElementCount === 2) {
                 topSourceElement = topSourceElement.parentElement;
             } else {
-                topSourceElement = getTopAloneElement(topSourceElement);
+                topSourceElement = getTopAloneElement(topSourceElement, preserveCallout);
                 break;
             }
         }
@@ -331,7 +337,7 @@ export const getTopAloneElement = (topSourceElement: Element) => {
             } else if (topSourceElement.parentElement.getAttribute("data-type") === "NodeListItem" && topSourceElement.parentElement.childElementCount === 3) {
                 topSourceElement = topSourceElement.parentElement;
             } else {
-                topSourceElement = getTopAloneElement(topSourceElement);
+                topSourceElement = getTopAloneElement(topSourceElement, preserveCallout);
                 break;
             }
         }

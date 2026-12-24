@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import {clampGroupTableVirtualData, getGroupTableRenderPlan, getTableRowBudget, GROUP_TABLE_INITIAL_ROW_BUDGET} from "./groupTableVirtual";
 
 const setup = (mobile = false) => {
@@ -51,7 +51,7 @@ const setup = (mobile = false) => {
     const state = load<typeof import("./subItemsState")>("subItemsState");
     const api = load<typeof import("./subItemsRefresh")>("subItemsRefresh");
     const extract = <T>(name: string, context: Record<string, unknown>, file = "render.ts"): T => {
-        const source = ts.createSourceFile(file, readFileSync("src/protyle/render/av/" + file, "utf8"), ts.ScriptTarget.ES2022, true);
+        const source = ts.createSourceFile(file, readFileSync("src/protyle/render/av/" + file, "utf8"));
         const statement = source.statements.find(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(declaration => declaration.name.getText(source) === name));
         return runInNewContext(ts.transpileModule(statement.getText(source).replace(/^export /, ""), {

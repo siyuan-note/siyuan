@@ -774,7 +774,7 @@ const openProfileEditor = (root: HTMLElement, profileID?: string) => {
     };
     const closeEditor = () => {
         if (JSON.stringify(draft) !== initialJSON) {
-            confirmDialog({title: window.siyuan.languages.confirm, text: window.siyuan.languages.discardUnsavedChanges, confirm: leaveEditor});
+            confirmDialog({titleIcon: "iconTriangleAlert", title: window.siyuan.languages.confirm, text: window.siyuan.languages.discardUnsavedChanges, confirm: leaveEditor});
             return;
         }
         leaveEditor();
@@ -1067,7 +1067,7 @@ const importProfiles = async (root: HTMLElement, file: File) => {
 
 export const genEntryVisibilityHtml = () => `<div class="b3-label config-item" data-type="entry-visibility">
     <div class="fn__flex">
-        <div><div class="config-name">${window.siyuan.languages.entryVisibility}</div><div class="b3-label__text">${isMobile() ? window.siyuan.languages.mobileToolbarEntryTip : window.siyuan.languages.entryVisibilityTip}</div></div>
+        <div><div class="config-name">${window.siyuan.languages.entryVisibility}</div>${isMobile() ? `<div class="b3-label__text">${window.siyuan.languages.mobileToolbarEntryTip}</div>` : ""}</div>
         <span class="fn__space fn__flex-1"></span>
         ${getHostCapabilities().importExport ? `<button class="b3-button b3-button--outline" data-action="import"><svg class="b3-button__icon"><use xlink:href="#iconUpload"></use></svg>${window.siyuan.languages.import}</button>
         <span class="fn__space"></span>

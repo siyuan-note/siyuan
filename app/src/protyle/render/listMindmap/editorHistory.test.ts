@@ -1,14 +1,13 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
-import {createSourceFile, isArrowFunction, isCallExpression, isVariableDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isArrowFunction, isCallExpression, isVariableDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
-const source = createSourceFile("editor.ts", readFileSync("src/protyle/render/listMindmap/editor.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const source = createSourceFile("editor.ts", readFileSync("src/protyle/render/listMindmap/editor.ts", "utf8"));
 const declarations = new Map<string, string>();
 let pointerHandler: string;
 let keyboardCapture = false;
-const visit = (item: import("typescript").Node) => {
+const visit = (item: import("../../../testSupport/typescript.mjs").Node) => {
     if (isVariableDeclaration(item) && ["save", "captureBeforeChange"].includes(item.name.getText(source))) {
         declarations.set(item.name.getText(source), item.getText(source));
     }

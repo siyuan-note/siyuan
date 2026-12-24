@@ -23,6 +23,29 @@ let statePoll: number;
 let kernelID: string;
 let sheetLayout: ReturnType<typeof bindMobileSheetLayout> | undefined;
 
+type ManualProgress = {
+    element: HTMLElement;
+    update: (task?: SyncCheckoutState) => void;
+    taskID?: string;
+    release?: () => void;
+};
+let manualProgress: ManualProgress;
+
+// 只在发起请求的窗口接管对应任务的展示；其他窗口和后台同步沿用独立进度层。
+export const withManualSyncProgress = async <T>(element: HTMLElement, update: ManualProgress["update"], request: () => Promise<T>) => {
+    const progress: ManualProgress = {element, update};
+    manualProgress = progress;
+    try {
+        return await request();
+    } finally {
+        // HTTP 可能早于结束帧返回，等待本窗口完成文档刷新再恢复方向选择或关闭。
+        if (state?.blocking && state.taskID === progress.taskID) {
+            await new Promise<void>(resolve => { progress.release = resolve; });
+        }
+        if (manualProgress === progress) manualProgress = undefined;
+    }
+};
+
 const removeProgress = () => {
     sheetLayout?.dispose();
     sheetLayout = undefined;
@@ -30,8 +53,10 @@ const removeProgress = () => {
 };
 
 const blockEditing = (event: Event) => {
-    const root = document.getElementById("sync-checkout-progress");
-    if (!root || !state?.blocking) return;
+    if (!state?.blocking) return;
+    const inline = manualProgress?.taskID === state.taskID;
+    const root = inline ? manualProgress.element : document.getElementById("sync-checkout-progress");
+    if (!root || (inline && root.contains(event.target as Node))) return;
     if (event.type === "keydown" && (event as KeyboardEvent).key === "Tab") {
         const controls = Array.from(root.querySelectorAll<HTMLButtonElement>("button:not(:disabled):not(.fn__none)"));
         const index = controls.indexOf(document.activeElement as HTMLButtonElement);
@@ -54,6 +79,10 @@ const setEditingGuard = (enabled: boolean) => {
 };
 
 const clear = () => {
+    if (manualProgress && manualProgress.taskID === state?.taskID) {
+        manualProgress.update();
+        manualProgress.release?.();
+    }
     state = undefined;
     preparation = undefined;
     unsavedPreparation = false;
@@ -66,11 +95,48 @@ const clear = () => {
     previousFocus = undefined;
 };
 
+const cancelCheckout = () => {
+    if (!state || state.canceling) return;
+    const taskID = state.taskID;
+    state.canceling = true;
+    render();
+    void fetchSyncPost("/api/sync/cancelSyncCheckout", {taskID}).then(response => {
+        if (state?.taskID !== taskID) return;
+        if (response.code !== 0) {
+            state.canceling = false;
+            render();
+        } else if (!response.data.requested) {
+            void reconcileSyncCheckout();
+        }
+    }).catch(() => {
+        if (state?.taskID === taskID) {
+            state.canceling = false;
+            render();
+        }
+    });
+};
+
+export const cancelManualSync = () => {
+    if (state && manualProgress?.taskID === state.taskID) cancelCheckout();
+};
+
 const render = () => {
     if (!state) return;
+    setEditingGuard(state.blocking);
+    if (state.blocking && !statePoll) {
+        statePoll = window.setInterval((): void => { void reconcileSyncCheckout(); }, 1500);
+    }
+    if (manualProgress) {
+        manualProgress.taskID ||= state.taskID;
+        if (manualProgress.taskID === state.taskID) {
+            manualProgress.update(state);
+            if (!state.blocking) manualProgress.release?.();
+            return;
+        }
+        manualProgress.release?.();
+    }
     if (!state.blocking && !state.expanded) {
         removeProgress();
-        setEditingGuard(false);
         return;
     }
     const noticeMessage = window.siyuan.languages._kernel[436];
@@ -98,30 +164,7 @@ const render = () => {
             else state.compact = !state.compact;
             render();
         });
-        root.querySelector('[data-action="cancel"]').addEventListener("click", () => {
-            if (state.canceling) return;
-            const taskID = state.taskID;
-            state.canceling = true;
-            render();
-            void fetchSyncPost("/api/sync/cancelSyncCheckout", {taskID}).then(response => {
-                if (state?.taskID !== taskID) return;
-                if (response.code !== 0) {
-                    state.canceling = false;
-                    render();
-                } else if (!response.data.requested) {
-                    void reconcileSyncCheckout();
-                }
-            }).catch(() => {
-                if (state?.taskID === taskID) {
-                    state.canceling = false;
-                    render();
-                }
-            });
-        });
-    }
-    setEditingGuard(state.blocking);
-    if (state.blocking && !statePoll) {
-        statePoll = window.setInterval((): void => { void reconcileSyncCheckout(); }, 1500);
+        root.querySelector('[data-action="cancel"]').addEventListener("click", cancelCheckout);
     }
     const panel = root.querySelector<HTMLElement>(".sync-checkout__panel");
     const toggle = root.querySelector<HTMLButtonElement>('[data-action="toggle"]');
@@ -224,6 +267,7 @@ const finish = (task: CheckoutState, resume?: CheckoutState) => {
 };
 
 export const openSyncCheckoutProgress = () => {
+    if (manualProgress) return true;
     if (!state) return false;
     state.expanded = true;
     state.compact = false;

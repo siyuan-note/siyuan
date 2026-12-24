@@ -40,7 +40,8 @@ import {
 import {isAbnormalItem, upDownHint} from "../../util/upDownHint";
 import {setPosition} from "../../util/setPosition";
 import {getContenteditableElement, hasNextSibling, hasPreviousSibling} from "../wysiwyg/getBlock";
-import {transaction, updateTransaction} from "../wysiwyg/transaction";
+import {CALLOUT_PRESETS} from "../wysiwyg/calloutType";
+import {selectNewCalloutTitle, transaction, updateTransaction} from "../wysiwyg/transaction";
 import {insertHTML} from "../util/insertHTML";
 import {highlightRender} from "../render/highlightRender";
 import {renderMediaResize} from "../render/mediaResize";
@@ -786,8 +787,14 @@ export class Hint {
             !this.element.classList.contains("fn__none") && this.element.contains(loadingElement);
     }
 
-    public bindUploadEvent(protyle: IProtyle, element: HTMLElement) {
+    public bindUploadEvent(protyle: IProtyle, element: HTMLElement, onUpload?: (protyle: IProtyle) => void) {
         element.querySelectorAll('input[type="file"]').forEach(item => {
+            const notifyUpload = () => {
+                // 系统选择器返回时，原来的插入面板可能已被替换。
+                if (onUpload && element.contains(item)) {
+                    onUpload(protyle);
+                }
+            };
             const captureInsertPosition = () => {
                 let range = protyle.toolbar.range;
                 if (!range || !protyle.wysiwyg.element.contains(range.startContainer) ||
@@ -823,6 +830,7 @@ export class Hint {
                         }
                         range.deleteContents();
                         range.collapse(true);
+                        notifyUpload();
                         uploadFiles(protyle, files, undefined, undefined, undefined, {
                             document: target,
                             insertPosition: createUploadInsertPosition(range,
@@ -850,6 +858,7 @@ export class Hint {
                 range.deleteContents();
                 range.collapse(true);
                 recordSlashExecution(item.closest<HTMLElement>("[data-slash-entry-key]")?.dataset.slashEntryKey);
+                notifyUpload();
                 uploadFiles(protyle, event.target.files, event.target, undefined, undefined, {
                     document: uploadDocument,
                     htmlAsIframe: event.target.dataset.uploadMode === "html-iframe",
@@ -1625,7 +1634,11 @@ ${genHintItemHTML(item)}
                 }
                 const isMindmap = value === `- ${Lute.Caret}\n{: ${Constants.CUSTOM_SY_LIST_MINDMAP}="1"}`;
                 const superBlockLayout = getSuperBlockCommandLayout(value);
+                const callout = value.startsWith("> [!") && CALLOUT_PRESETS.find(item => value === `> [!${item.type}] ${Lute.Caret}`);
                 let textContent = isMindmap ? `- ${Lute.Caret}` : value;
+                if (callout) {
+                    textContent = `> [!${callout.type}] ${callout.title}${Lute.Caret}`;
+                }
                 if (value === "```") {
                     textContent = value + (Constants.SIYUAN_RENDER_CODE_LANGUAGES.includes(window.siyuan.storage[Constants.LOCAL_CODELANG]) ? "" : window.siyuan.storage[Constants.LOCAL_CODELANG]) + Lute.Caret + "\n```";
                 }
@@ -1692,7 +1705,9 @@ ${genHintItemHTML(item)}
                                 item.style.minWidth = "60px";
                             });
                         }
-                        updateTransaction(protyle, nodeElement, html, undoContext);
+                        const context = callout && selectNewCalloutTitle(protyle, nodeElement, range);
+                        updateTransaction(protyle, nodeElement, html, undoContext,
+                            context ? {context, doOperations: [], undoOperations: []} : undefined);
                     } else {
                         // 保留空段落：原段落清空内容，新列表用 insert 操作
                         editableElement.textContent = "";
@@ -1782,6 +1797,7 @@ ${genHintItemHTML(item)}
                         data: nodeElement.outerHTML,
                         id: newId,
                         previousID: id,
+                        context: callout ? selectNewCalloutTitle(protyle, nodeElement, range) : undefined,
                         action: "insert"
                     }];
                     const undoOperations: IOperation[] = [{
@@ -1834,7 +1850,7 @@ ${genHintItemHTML(item)}
                         range.collapse(true);
                         focusByRange(range);
                     });
-                } else {
+                } else if (!callout) {
                     focusByWbr(nodeElement, range);
                     if (superBlockLayout) {
                         // 新建超级块后临时高亮各子块，提示刚插入的布局范围

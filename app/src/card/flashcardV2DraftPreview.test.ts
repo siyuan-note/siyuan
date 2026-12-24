@@ -2,8 +2,9 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {hasFlashcardAnswer, hideFlashcardAnswer} from "./flashcardMode";
+import {renderFlashcardV2AnkiTemplate} from "./flashcardV2Render";
 
 const createPreview = () => {
     const exports: {FlashcardV2DraftPreview?: new () => {
@@ -226,4 +227,57 @@ test("draft renderer consumes its snapshot without model, block, context, or ses
     assert.deepEqual(requests, []);
     assert.equal(rendered.length, 1);
     assert.equal(JSON.stringify(model), before);
+});
+
+test("only draft previews offer a back button that closes the preview without submitting", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const preview = source.slice(source.indexOf("export const openFlashcardV2Preview ="), source.indexOf("export const openFlashcardV2SourceEditor ="));
+    const script = transpileModule(preview, {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
+    for (const draft of [undefined, {models: [{}], doms: {}}]) {
+        let html = "";
+        let closed = 0;
+        let click: (event: unknown) => void;
+        const element = {
+            addEventListener: (_type: string, handler: typeof click) => {click = handler;},
+            querySelector: () => ({classList: {add() {}, remove() {}}}),
+        };
+        const exports = {} as {openFlashcardV2Preview: (ids: string[], index: number, data: unknown) => void};
+        runInNewContext(script, {
+            exports, window: {siyuan: {languages: {back: "Back"}, ws: {}}},
+            createSessionSurface: ({content}: {content: string}) => {
+                html = content;
+                return {element, destroy: () => {closed++;}};
+            },
+            bindFlashcardSourcePath() {}, renderFlashcardV2Card() {},
+        });
+        exports.openFlashcardV2Preview(["card"], 0, draft);
+        assert.equal(html.includes('data-type="back"'), Boolean(draft));
+        click({target: {closest: () => ({dataset: {type: "back"}})}});
+        assert.equal(closed, draft ? 1 : 0);
+    }
+});
+
+test("revealing an Anki answer keeps the visible front and its audio only once", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf("const ankiFront =");
+    const end = source.indexOf("const specialFront =", start);
+    assert.ok(start > 0 && end > start);
+    const previous = globalThis.window;
+    globalThis.window = {DOMPurify: {sanitize: (html: string) => html}} as Window & typeof globalThis;
+    try {
+        const front = '<audio controls src="assets/question.mp3"></audio>';
+        const model = {source: {sourceType: "anki"}, references: [] as unknown[], template: {
+            frontSpec: {type: "anki", markup: front},
+            backSpec: {type: "anki", markup: "  {{ FrontSide }}<hr>Answer"},
+        }};
+        const render = () => runInNewContext(source.slice(start, end) + "\nankiFront + ankiBack;",
+            {model, doms: {}, renderFlashcardV2AnkiTemplate});
+        assert.equal(render(), front + "  <hr>Answer");
+        model.template.backSpec.markup = "Answer";
+        assert.equal(render(), front + "Answer");
+        model.template.backSpec.markup = "Replay: {{FrontSide}}";
+        assert.equal(render(), front + "Replay: " + front);
+    } finally {
+        globalThis.window = previous;
+    }
 });

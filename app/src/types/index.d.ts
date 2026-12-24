@@ -29,7 +29,7 @@ type TEventBus = "ws-main" | "sync-start" | "sync-end" | "sync-fail" |
     "kernel-plugin-state-change" |
     "before-show-tooltip" | "before-hide-tooltip" |
     "common-menu-open" | "common-menu-closed"
-type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar";
+type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar" | "chart";
 type TAVAlign = "" | "left" | "center" | "right"
 type TAVDateFormat = "" | "full" | "month-day-year" | "day-month-year" | "year-month-day" | "lunar"
 type TAVCol = import("./av").AVKeyType;
@@ -523,6 +523,8 @@ interface IPdfAnno {
 }
 
 interface IBackStack {
+    /** 插件记录的 id 是当前窗口中的页签 ID，状态仅保存在导航模块内。 */
+    type?: "plugin",
     id: string,
     // 仅移动端
     data?: {
@@ -1184,6 +1186,8 @@ interface IAVItemHierarchy {
     depth: number;
     childCount: number;
     context: boolean;
+    /** 仅筛选顶层条目时，随顶层条目保留但自身不符合视图筛选的子项。仍计入统计，省略时不淡化。 */
+    filterMismatch?: boolean;
     expanded: boolean;
 }
 
@@ -1279,6 +1283,8 @@ interface IAVItemConditionalColors {
 
 interface IAVView {
     subItemsDisplay?: "flat" | "nested";
+    /** 树形表格、列表中仅对顶层条目应用视图筛选。默认为 false，搜索和当前文档筛选仍逐条匹配。 */
+    subItemsFilterRootsOnly?: boolean;
     nested?: IAVNestedResult;
     conditionalColors?: IAVConditionalColorRule[];
     name?: string;
@@ -1327,6 +1333,12 @@ interface IAVCalendarSettings {
      * 系统时间源或带显示模板的日期字段拒绝指定 calendarDate；省略或传 null 时沿用常规创建流程。
      */
     dateKeyID: string;
+    /**
+     * 可选结束字段。省略、空字符串或同一个字段时沿用开始字段单元格中的区间。
+     * 选择不同字段后分别取两列的主日期。只填写一列时在该日期显示条目。
+     * 结束字段失效时保留绑定，按开始字段的主日期显示。
+     */
+    endDateKeyID?: string;
     /** 可选单选字段，使用已有选项颜色；空字符串表示不使用字段颜色。 */
     colorKeyID: string;
     /** 一周起始日，0 为星期日，1 为星期一，依次至 6 为星期六。 */
@@ -1357,7 +1369,19 @@ interface IAVCalendarRange {
 }
 
 // 表格、列表和日历共用行列结构，布局由 viewType 区分。
+interface IAVChartSettings {
+    type: "bar" | "line" | "pie";
+    groupKeyID: string;
+    dateUnit: "day" | "month" | "year";
+    aggregate: "count" | "sum" | "average";
+    numberKeyID: string;
+}
+
 interface IAVTable extends IAVView {
+    /** 图表视图持久化字段 ID，缺失或类型变化时保留绑定以支持撤销。 */
+    chart?: IAVChartSettings;
+    /** 按视图筛选及访问范围聚合全部记录，独立于分页。图表视图不返回源行。 */
+    chartPoints?: Array<{name: string; value: number; samples?: number}>;
     /** 仅日历布局返回的持久化字段设置。 */
     calendar?: IAVCalendarSettings;
     /** 回显本次请求的日期范围，省略范围的请求不返回此字段。 */

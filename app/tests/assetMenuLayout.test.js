@@ -7,7 +7,7 @@ const {execFile} = require("node:child_process");
 const {promisify} = require("node:util");
 const root = path.resolve(__dirname, "..");
 const fromApp = createRequire(path.join(root, "package.json"));
-const ts = fromApp("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const sass = fromApp("sass");
 const compile = value => ts.transpileModule(value, {compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021}}).outputText;
 test("asset menu previews preserve list geometry and pointer selection during image loading", {
@@ -19,7 +19,7 @@ test("asset menu previews preserve list geometry and pointer selection during im
         "protyle/util/hasClosest", "plugin/Menu", "menus/overlayOwnership", "asset/renderAssets", "asset/previewPath", "util/escape",
         "util/searchHighlight"];
     const sources = Object.fromEntries(names.map(name => [name, compile(fs.readFileSync(path.join(root, "src", name + ".ts"), "utf8"))]));
-    const menuSource = ts.createSourceFile("protyle.ts", fs.readFileSync(path.join(root, "src/menus/protyle.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+    const menuSource = ts.createSourceFile("protyle.ts", fs.readFileSync(path.join(root, "src/menus/protyle.ts"), "utf8"));
     const declarations = ["renderAssetPreview", "renderAssetList", "buildAssetMenu"].map(name => menuSource.statements.find(node => ts.isVariableStatement(node) && node.declarationList.declarations.some(item => item.name.getText(menuSource) === name)).getText(menuSource)).join("\n");
     const css = sass.compile(path.join(root, "src/assets/scss/base.scss"), {logger: sass.Logger.silent}).css + "\n" + fs.readFileSync(path.join(root, "appearance/themes/daylight/theme.css"), "utf8");
 

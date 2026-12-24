@@ -7,7 +7,7 @@ import {AdaptiveDialog} from "../../../dialog/adaptiveDialog";
 import {showMessage} from "../../../dialog/message";
 import {Menu} from "../../../plugin/Menu";
 import {MenuItem} from "../../../menus/Menu";
-import {escapeAttr, escapeHtml} from "../../../util/escape";
+import {escapeAttr, escapeHtml, escapeHtmlTextAndAttr} from "../../../util/escape";
 import {fetchPost, fetchSyncPost} from "../../../util/fetch";
 import {fetchWithDocumentSelection} from "../../../util/documentSelectionRequest";
 import {transaction} from "../../wysiwyg/transaction";
@@ -46,7 +46,7 @@ const getFieldsHTML = (fields: IAVColumn[], itemTemplate: IAVNewItemTemplate) =>
     const selected = fieldValue?.value?.mSelect?.map(item => item.content) || [];
     const selectAttrs = isAVSelectType(column.type) ?
         ` data-role="field-value" data-value-type="${column.type}" data-selected="${escapeAttr(JSON.stringify(selected))}"` : "";
-    return `<div class="block__icons av__row" data-field-id="${column.id}">
+    return `<div class="block__icons av__row" data-field-id="${escapeHtmlTextAndAttr(column.id)}">
     <div class="block__logo block__logo--icon" title="${escapeAttr(column.name)}">${icon}<span>${escapeHtml(column.name)}</span></div>
     <div class="fn__flex-1 fn__flex custom-attr__avvalue" data-type="${column.type}"${selectAttrs} style="align-items:center">
         ${column.type === "date" ? `<select class="b3-select" data-role="field-mode"><option value="static"${fieldValue?.mode !== "currentTime" ? " selected" : ""}>${window.siyuan.languages.specificTime}</option><option value="currentTime"${fieldValue?.mode === "currentTime" ? " selected" : ""}>${window.siyuan.languages.current}</option></select><span class="fn__space"></span>` : ""}
@@ -341,6 +341,7 @@ export const openNewItemTemplateDialog = (options: {
     }
     let defaultTemplateID = options.data.defaultTemplateID || "";
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconFileText",
         title: isMobile() ? undefined : window.siyuan.languages.itemTemplate,
         width: isMobile() ? "100vw" : "820px",
         height: isMobile() ? "60vh" : "70vh",
@@ -684,7 +685,7 @@ export const createAttributeViewItem = (options: {
                 boundBlockID: response.data.blockID, isDetached: response.data.isDetached,
                 focusPrimary: true,
                 focusTitle: response.data.openAfterCreate === true && !response.data.isDetached,
-            }, response.data.openInCurrentTab ? {currentPane: true} : undefined);
+            }, {currentPane: !!response.data.openInCurrentTab});
         }
     }).finally(() => { delete options.blockElement.dataset.creatingItem; });
 };

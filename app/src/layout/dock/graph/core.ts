@@ -144,10 +144,16 @@ export const normalizeGraphData = (
     const references = new Uint8Array(links.length);
     const degrees = new Uint32Array(nodes.length);
     const sizes = new Float32Array(nodes.length);
+    const renderLinks: IGraphLink[] = [];
     links.forEach((link, index) => {
         sources[index] = link.source;
         targets[index] = link.target;
         references[index] = link.ref ? 1 : 0;
+        // 布局保留全部连线的作用力。排序后相同方向和类型的连线相邻，只绘制一次以免重复叠色。
+        const previous = links[index - 1];
+        if (!previous || previous.source !== link.source || previous.target !== link.target || previous.ref !== link.ref) {
+            renderLinks.push(link);
+        }
     });
     nodes.forEach((node, index) => {
         degrees[index] = node.degree;
@@ -156,7 +162,7 @@ export const normalizeGraphData = (
 
     return {
         nodes,
-        links,
+        renderLinks,
         components,
         indexById,
         sources,

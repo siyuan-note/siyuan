@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import type {WorkspaceStorageData} from "../../types/api";
 
 const browserCases = async (source: string, sharedSource: string, echartsPath: string, locales: Record<string, Record<string, string>>) => {
@@ -301,7 +301,7 @@ test("workspace storage rendering, refresh, theme, mobile layout and lifecycle",
     }).outputText;
     const locales = Object.fromEntries(["en", "zh-CN", "de", "ar"].map(lang =>
         [lang, JSON.parse(readFileSync(path.resolve(`appearance/langs/${lang}.json`), "utf8"))]));
-    const render = createSourceFile("render.ts", readFileSync(path.join(__dirname, "../render/render.ts"), "utf8"), ScriptTarget.Latest, true);
+    const render = createSourceFile("render.ts", readFileSync(path.join(__dirname, "../render/render.ts"), "utf8"));
     const sharedSource = transpileModule(readFileSync(path.join(__dirname, "../render/fragments.ts"), "utf8") +
         render.statements.filter(statement => isVariableStatement(statement) && statement.declarationList.declarations.some(declaration =>
             ["genButtonHtml", "genButtonRowHtml", "genConfigGroup"].includes(declaration.name.getText(render))))

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {extendFlashcardV2ImageRegion, flashcardImageOCRRegions, flashcardV2ImageRegionContains} from "./flashcardV2ImageRegion";
 
 class Control {
@@ -101,7 +101,7 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
         querySelector: (selector: string) => orderControls.get(selector),
     }));
     const window = Object.assign(new Control(), {devicePixelRatio: 2, innerHeight: 900,
-        siyuan: {languages: {flashcardImageRegionMustContainMasks: "Include every mask", flashcardSelectImageMask: "Select mask ${index}"},
+        siyuan: {languages: {new: "New", flashcardImageRegionMustContainMasks: "Include every mask", flashcardSelectImageMask: "Select mask ${index}"},
             config: {flashcard: {showOtherImageMasks: front.showOther}}}});
     const document = Object.assign(new Control(), {createElement: () => {
         const node = Object.assign(new Control(), {style: {left: "", top: ""}, remove: () => { markers.delete(node); }});
@@ -128,7 +128,7 @@ const setup = (initialShapeType = "rectangle", origin = {x: .1, y: .2} as {x?: n
             querySelectorAll: () => tools, closest: (selector: string) => selector === ".card__v2-advanced-dialog" ? imageDialog : undefined,
             contains: () => true}),
         bindFlashcardV2Pinch: () => {}, escapeAttr: (value: string) => value, genUUID: () => `generated-${++id}`,
-        openFlashcardImageExplanationSearch: (_source: string, select: (id: string, summary: string) => void) =>
+        openFlashcardBlockSearch: (_source: string, select: (id: string, summary: string) => void) =>
             select("20261128123000-abcdefg", "Explanation"),
         extendFlashcardV2ImageRegion, flashcardImageOCRRegions, flashcardV2ImageRegionContains,
         fetchPost: (url: string, request: {localOnly: boolean}, callback: (value: object) => void) => {
@@ -392,6 +392,7 @@ test("canvas tools support immediate adjustment, marquee selection from a mask, 
     state.control("mergeImageShapes").emit("click");
     const [group] = state.editor.getConfig().groups;
     assert.equal(group.shapeIDs.length, 2);
+    assert.match(state.control("imageGroup").innerHTML, /^<option value="">New<\/option><option [^>]+>1<\/option>$/);
     state.groupLocations.emit("click", {target: {closest: () => ({dataset: {imageGroupLocation: group.id}})}});
     assert.equal(state.selectionTools.classList.contains("fn__none"), false);
     assert.notEqual(state.viewport.scrollLeft, 0);

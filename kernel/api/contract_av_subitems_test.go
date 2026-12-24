@@ -5,6 +5,7 @@
 package api
 
 import (
+	"bytes"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -18,7 +19,7 @@ import (
 
 func TestAVSubItemsGroupOrderContractRoundTrip(t *testing.T) {
 	for _, order := range [][]string{nil, {"child-b", "child-a"}} {
-		original := &av.View{ID: "main", Groups: []*av.View{{ID: "group", GroupItemIDs: []string{"parent"}, SubItemsItemIDs: order}}}
+		original := &av.View{ID: "main", SubItemsFilterRootsOnly: order != nil, Groups: []*av.View{{ID: "group", GroupItemIDs: []string{"parent"}, SubItemsItemIDs: order}}}
 		encoded, err := json.Marshal(toContractAVView(original))
 		if err != nil {
 			t.Fatal(err)
@@ -26,6 +27,9 @@ func TestAVSubItemsGroupOrderContractRoundTrip(t *testing.T) {
 		var restored av.View
 		if err = json.Unmarshal(encoded, &restored); err != nil {
 			t.Fatal(err)
+		}
+		if restored.SubItemsFilterRootsOnly != original.SubItemsFilterRootsOnly {
+			t.Fatal("lost root filter setting")
 		}
 		if !slices.Equal(restored.Groups[0].SubItemsItemIDs, order) || !slices.Equal(restored.Groups[0].GroupItemIDs, original.Groups[0].GroupItemIDs) {
 			t.Fatal("full database view contract dropped or mixed group orders")
@@ -48,6 +52,7 @@ func TestAVSubItemsRenderAndCandidateContract(t *testing.T) {
 		&av.KeyValues{Key: &av.Key{ID: database.SubItems.ChildrenKeyID, Type: av.KeyTypeRelation, Relation: &av.Relation{AvID: database.ID, IsTwoWay: true, BackKeyID: database.SubItems.ParentKeyID}}})
 	view := database.Views[0]
 	view.SubItemsDisplay, view.ItemIDs = "nested", ids
+	view.SubItemsFilterRootsOnly = true
 	if err := database.SetSubItemsParents(map[string]string{ids[1]: ids[0]}); err != nil {
 		t.Fatal(err)
 	}
@@ -61,16 +66,23 @@ func TestAVSubItemsRenderAndCandidateContract(t *testing.T) {
 		Code int
 		Data struct {
 			View     *av.Table
+			Views    []*av.View
 			SubItems *av.SubItemsConfig
 			Target   *model.AttributeViewRenderTarget
 		}
 	}
 	decodeAttributeViewContextFilterAPIResponse(t, response, &result)
+	if len(result.Data.Views) == 0 || !result.Data.Views[0].SubItemsFilterRootsOnly {
+		t.Fatal("render omitted filter scope")
+	}
 	if result.Code == 0 && (result.Data.View.Sorts == nil || result.Data.View.Filters == nil) {
 		t.Fatal("nested render returned null rules; desktop controls require arrays")
 	}
 	if result.Code != 0 || result.Data.SubItems == nil || len(result.Data.View.Rows) != 3 || result.Data.View.Rows[1].Hierarchy.ParentID != ids[0] {
 		t.Fatalf("nested response: %s", response.Body.String())
+	}
+	if result.Data.View.Rows[1].Hierarchy.FilterMismatch || bytes.Contains(response.Body.Bytes(), []byte(`"filterMismatch"`)) {
+		t.Fatal("unfiltered hierarchy should omit filterMismatch")
 	}
 	path = "/api/av/getAttributeViewRelationCandidates"
 	response = callAttributeViewContextFilterAPI(t, path, map[string]any{"avID": database.ID, "excludeItemIDs": []string{ids[0]}}, getAttributeViewRelationCandidates)
@@ -135,5 +147,29 @@ func TestAVSubItemsRenderAndCandidateContract(t *testing.T) {
 		if targetID == ids[0] && result.Data.Target.Status != "itemNotFound" {
 			t.Fatal("hidden target existence leaked")
 		}
+	}
+
+	view.Filters = []*av.ViewFilter{{Column: primary.Key.ID, Operator: av.FilterOperatorContains, Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: ids[0]}}}}
+	if err := av.SaveAttributeView(database); err != nil {
+		t.Fatal(err)
+	}
+	path = "/api/av/renderAttributeView"
+	response = callAttributeViewContextFilterAPI(t, path, map[string]any{"id": database.ID, "nested": map[string]any{"expandedIDs": []string{ids[0]}}}, renderAttributeView)
+	requireAPIContract(t, http.MethodPost, path, response)
+	decodeAttributeViewContextFilterAPIResponse(t, response, &result)
+	if result.Code != 0 || len(result.Data.View.Rows) != 2 || result.Data.View.Rows[1].ID != ids[1] || result.Data.View.Nested.MatchedCount != 2 {
+		t.Fatalf("root filter lost a retained child: %s", response.Body.String())
+	}
+	child := result.Data.View.Rows[1].Hierarchy
+	if result.Data.View.Rows[0].Hierarchy.FilterMismatch || child == nil || child.Context || !child.FilterMismatch {
+		t.Fatalf("expected only the retained child to carry filterMismatch: %s", response.Body.String())
+	}
+	path = "/api/av/getAttributeViewItemStatuses"
+	response = callAttributeViewContextFilterAPI(t, path, map[string]any{"id": database.ID, "nested": map[string]any{}, "itemIDs": ids}, getAttributeViewItemStatuses)
+	requireAPIContract(t, http.MethodPost, path, response)
+	statuses.Data = nil
+	decodeAttributeViewContextFilterAPIResponse(t, response, &statuses)
+	if statuses.Code != 0 || statuses.Data[ids[1]] != "visible" || statuses.Data[ids[2]] != "filtered" {
+		t.Fatalf("item statuses differ from root filter: %s", response.Body.String())
 	}
 }

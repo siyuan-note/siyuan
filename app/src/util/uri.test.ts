@@ -2,16 +2,17 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {normalizeSiYuanUri} from "./normalizeSiYuanUri";
 import {resolveCustomModelFactory} from "../plugin/customTabOwner";
 import {isNodeID} from "./nodeID";
+import {canOpenRemoteAppLink, isExternalURLAllowed, resolveHostCapabilities} from "./hostCapabilities";
 
 const preprocess: (source: string, options: {MOBILE: boolean, BROWSER: boolean}) => string =
     require("ifdef-loader/preprocessor").parse;
-const compile = (file: string, mobile?: boolean) => {
+const compile = (file: string, mobile?: boolean, browser = true) => {
     const source = readFileSync(file, "utf8");
-    return transpileModule(mobile === undefined ? source : preprocess(source, {MOBILE: mobile, BROWSER: true}), {
+    return transpileModule(mobile === undefined ? source : preprocess(source, {MOBILE: mobile, BROWSER: browser}), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
 };
@@ -170,6 +171,54 @@ test("reported agent block links reach document navigation in both desktop and m
             }
         }
     }
+});
+
+test("desktop note links dispatch only authorized user actions to the local app", () => {
+    const context = createDispatcher(URL, false);
+    const opened: string[] = [];
+    const origin = "https://example.com";
+    const exports = {} as typeof import("../editor/openLink");
+    let allowed = false;
+    let canceled = false;
+    runInNewContext(compile("src/editor/openLink.ts", false, false), {
+        exports, URL,
+        Lute: {UnEscapeHTMLStr: (value: string) => value},
+        window: {siyuan: {config: {fileTree: {}, editor: {}}}},
+        require: () => ({
+            processSiYuanUri: context.exports.processSiYuanUri,
+            isLocalPath: () => false,
+            getAssetExtension: () => "",
+            Constants: {SIYUAN_ASSETS_EXTS: [] as string[]},
+            resolveAssetOpenAction: () => "app",
+            resolveExecutableAssetOpenAction: () => "app",
+            resolveAvailableAssetOpenAction: () => "app",
+            getHostCapabilities: () => resolveHostCapabilities(true, {
+                kernelMode: "remote", ownsKernel: false, kernelOrigin: origin, trustRemoteAppLinks: allowed,
+            }, origin),
+            canOpenExternalURL: (url: string) => isExternalURLAllowed(url, true),
+            canOpenRemoteAppLink,
+            resolveOpenLinkEvent: (event: {href: string}) => event,
+            emitOpenLink: () => !canceled,
+            shell: {openExternal: async (url: string) => opened.push(url)},
+        }),
+    });
+    const click = {type: "click", isTrusted: true} as MouseEvent;
+    const shortcut = {type: "keydown", key: ",", isTrusted: true, repeat: false} as KeyboardEvent;
+    const pdf = "zotero://open-pdf/library/items/ABCD2345?page=7";
+    const code = "vscode://file/C:/notes/a.ts:12:3";
+    exports.openLink(context.app, pdf, click);
+    allowed = true;
+    exports.openLink(context.app, pdf);
+    exports.openLink(context.app, pdf, {...click, isTrusted: false});
+    exports.openLink(context.app, "file:///tmp/a", click);
+    canceled = true;
+    exports.openLink(context.app, pdf, click);
+    assert.deepEqual(opened, []);
+    canceled = false;
+    exports.openLink(context.app, pdf, click);
+    exports.openLink(context.app, code, shortcut);
+    exports.openLink(context.app, origin);
+    assert.deepEqual(opened, [pdf, code, origin]);
 });
 
 test("mind map block links carry split and background modifiers through the shared link opener", () => {

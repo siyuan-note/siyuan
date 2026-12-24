@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import test from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -98,7 +98,20 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     };
     const lifecycle: typeof import("../util/foldedRender") = new Function(...Object.keys(observerDependencies),
         sources.observer + "\nreturn {initFoldedRender, destroyFoldedRender};")(...Object.values(observerDependencies));
-    const owner = {wysiwyg: {element: root}, contentElement: root} as unknown as IProtyle;
+    const gutter = document.createElement("div");
+    const toolbar = document.createElement("div");
+    toolbar.classList.add("fn__none");
+    const owner = {element: root, wysiwyg: {element: root}, contentElement: root, gutter: {element: gutter},
+        toolbar: {element: toolbar}, block: {}} as unknown as IProtyle;
+    let refreshes = 0;
+    const scrollDependencies = {
+        window: {siyuan: {}}, isMobile: () => false,
+        scheduleAVHorizontalScrollbar: () => refreshes++,
+        hideElements: () => gutter.replaceChildren(),
+    };
+    const scrollEvent: typeof import("../scroll/event").scrollEvent = new Function(...Object.keys(scrollDependencies),
+        sources.gutter + "\n" + sources.scroll + "\nreturn scrollEvent;")(...Object.values(scrollDependencies));
+    scrollEvent(owner, root);
     const frame = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     lifecycle.initFoldedRender(owner);
     tabs.removeAttribute("fold");
@@ -117,6 +130,28 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
     outer.removeAttribute("fold");
     await frame();
     check.deepEqual(renders, ["outer", "outer"], "nested expansions share one render pass");
+    for (const type of ["NodeCallout", "NodeListItem", "NodeHeading"]) {
+        const block = document.createElement("div");
+        block.dataset.type = type;
+        block.dataset.nodeId = "target";
+        block.setAttribute("fold", "1");
+        root.appendChild(block);
+        gutter.innerHTML = '<button data-type="fold" data-fold-id="target"></button>';
+        const arrow = gutter.firstElementChild;
+        const before = refreshes;
+        block.removeAttribute("fold");
+        await frame();
+        check.equal(refreshes, before + 1, "unfolding still refreshes scroll-dependent layout");
+        check.equal(gutter.firstElementChild, arrow, type + " keeps the same fold button without moving the pointer");
+        root.dispatchEvent(new Event("scroll"));
+        check.equal(gutter.childElementCount, 0, "ordinary scrolls still clear the gutter");
+        gutter.innerHTML = '<button data-type="fold" data-fold-id="other"></button>';
+        block.setAttribute("fold", "1");
+        block.removeAttribute("fold");
+        await frame();
+        check.equal(gutter.childElementCount, 0, "an unrelated gutter is not pinned after the layout changes");
+        block.remove();
+    }
     lifecycle.destroyFoldedRender(owner);
     const count = renders.length;
     outer.setAttribute("fold", "1");
@@ -190,12 +225,13 @@ test("folded containers defer components and resume without changing source cont
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 30000,
 }, async () => {
-    const files = {visibility: "foldedContent.ts", observer: "../util/foldedRender.ts", math: "mathRender.ts",
+    const files = {visibility: "foldedContent.ts", observer: "../util/foldedRender.ts", scroll: "../scroll/event.ts",
+        gutter: "../ui/gutterVisibility.ts", math: "mathRender.ts",
         abc: "abcRender.ts", chart: "chartRender.ts", graphviz: "graphvizRender.ts", flowchart: "flowchartRender.ts",
         plantuml: "plantumlRender.ts", mermaid: "mermaidRender.ts", av: "av/render.ts", block: "blockRender.ts"};
     const sources = Object.fromEntries(Object.entries(files).map(([key, file]) => {
         const text = readFileSync(path.resolve(__dirname, file), "utf8");
-        const source = createSourceFile(file, text, ScriptTarget.Latest, true).statements
+        const source = createSourceFile(file, text).statements
             .filter(statement => !isImportDeclaration(statement)).map(statement => statement.getText()).join("\n");
         return [key, transpileModule(source.replace(/^export /gm, ""), {
             compilerOptions: {target: ScriptTarget.ES2021},

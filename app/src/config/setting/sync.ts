@@ -126,6 +126,12 @@ const applySettingConfig = async (next: Config.IConf, namespaces: Set<string>) =
     }
     /// #endif
     const simple = ["fileTree", "search", "flashcard", "secrets", "variables", "repo", "system", "bazaar", "publish", "ocr", "snippet", "tag", "graph", "uiLayout", "stat"] as const;
+    let pinKey: "fixedPinnedDocs" | "mobileFixedPinnedDocs" = "fixedPinnedDocs";
+    /// #if MOBILE
+    pinKey = "mobileFixedPinnedDocs";
+    /// #endif
+    const pinLayoutChanged = includes("fileTree") &&
+        (window.siyuan.config.fileTree?.[pinKey] !== false) !== (next.fileTree?.[pinKey] !== false);
     const lockedNotebookVisibilityChanged = includes("fileTree") &&
         Boolean(window.siyuan.config.fileTree?.showLockedNotebooks) !== Boolean(next.fileTree?.showLockedNotebooks);
     for (const key of simple) {
@@ -133,13 +139,18 @@ const applySettingConfig = async (next: Config.IConf, namespaces: Set<string>) =
             Object.assign(window.siyuan.config, {[key]: next[key]});
         }
     }
-    if (lockedNotebookVisibilityChanged) {
-        accessChanged = true;
+    if (lockedNotebookVisibilityChanged || pinLayoutChanged) {
+        accessChanged ||= lockedNotebookVisibilityChanged;
         /// #if !MOBILE
-        const files = window.siyuan.layout && getDockByType("file")?.data.file as Files | boolean;
-        if (files && typeof files !== "boolean") files.init(false);
+        const dock = window.siyuan.layout && getDockByType("file")?.data.file as Files | boolean;
+        if (dock && typeof dock !== "boolean") {
+            if (pinLayoutChanged) dock.pinnedDocs.updateLayout();
+            if (lockedNotebookVisibilityChanged) dock.init(false);
+        }
         /// #else
-        window.siyuan.mobile?.docks?.file?.init(false);
+        const files = window.siyuan.mobile?.docks?.file;
+        if (pinLayoutChanged) files?.pinnedDocs.updateLayout();
+        if (lockedNotebookVisibilityChanged) files?.init(false);
         /// #endif
     }
     if (includes("ocr") && next.ocr) {

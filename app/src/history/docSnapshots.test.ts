@@ -2,7 +2,7 @@ import {it} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const setup = (notebook = "") => {

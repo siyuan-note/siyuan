@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const compile = (name: string) => transpileModule(readFileSync(`src/card/${name}.ts`, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
@@ -89,7 +89,7 @@ const browserCases = async (workspaceModule: string, outlineModule: string, css:
     check.notEqual(getComputedStyle(ordinary).display, "none");
     check.notEqual(getComputedStyle(host.querySelector("input")).display, "none");
 
-    surface.innerHTML = '<div class="b3-dialog"><div data-moved-session><div class="card__block"></div></div></div>';
+    surface.innerHTML = '<div class="b3-dialog"><div data-moved-session tabindex="-1"><div class="card__block"></div></div></div>';
     siyuan.dialogs = [{element: surface}] as typeof siyuan.dialogs;
     const layout = document.querySelector<HTMLElement>(".layout__dockl");
     controller = bindWorkspaceReviewOutline({} as never, surface.querySelector("[data-moved-session]"), false, id => opened.push(id));
@@ -102,11 +102,12 @@ const browserCases = async (workspaceModule: string, outlineModule: string, css:
     check.ok(controller.toggle());
     check.equal(layout.style.zIndex, "");
     check.equal(host.querySelector(listSelector), null);
+    check.equal(document.activeElement, surface.querySelector("[data-moved-session]"));
     controller.destroy();
 
     document.body.innerHTML = '<div class="side-panel" style="z-index:7"><svg data-type="sidebar-outline-tab"></svg>' +
         '<section data-type="sidebar-outline" data-workspace-review-outline><p data-ordinary>Original tree</p></section></div>' +
-        '<div data-review><div class="b3-dialog"><div class="card__block"></div></div></div>';
+        '<div data-review tabindex="-1"><div class="b3-dialog"><div class="card__block"></div></div></div>';
     const modal = document.querySelector<HTMLElement>("[data-review]");
     const sidebar = document.querySelector<HTMLElement>(".side-panel");
     siyuan.dialogs = [{element: modal}] as typeof siyuan.dialogs;
@@ -115,6 +116,20 @@ const browserCases = async (workspaceModule: string, outlineModule: string, css:
     check.equal(sidebar.style.transform, "translateX(0px)");
     check.equal(sidebar.style.zIndex, "11");
     check.equal(sidebar.querySelectorAll(listSelector).length, 1);
+    sidebar.style.transform = "";
+    await waitFrame();
+    check.equal(document.activeElement, modal);
+    check.ok(controller.toggle());
+    const nextDialog = document.createElement("div");
+    nextDialog.tabIndex = -1;
+    document.body.append(nextDialog);
+    siyuan.dialogs = [{element: modal}, {element: nextDialog}] as typeof siyuan.dialogs;
+    nextDialog.focus();
+    sidebar.style.transform = "";
+    await waitFrame();
+    check.equal(document.activeElement, nextDialog);
+    siyuan.dialogs.pop();
+    check.ok(controller.toggle());
     controller.destroy();
     check.equal(sidebar.style.transform, "");
     check.equal(sidebar.style.zIndex, "7");

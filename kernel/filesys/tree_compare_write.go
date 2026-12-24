@@ -62,8 +62,17 @@ func WriteTreeIfUnchangedWithPreflight(tree *parse.Tree, original []byte, prefli
 	if err != nil {
 		return 0, err
 	}
+	var finishDocTreeChange func()
+	defer func() {
+		if finishDocTreeChange != nil {
+			finishDocTreeChange()
+		}
+	}()
 	defer finishDocumentMetadataWrite(tree, pending, &err)
-	if err = util.WriteFileIfUnchanged(filePath, original, diskData); err != nil {
+	err = util.WriteFileIfUnchangedWithPreflight(filePath, original, diskData, func() {
+		finishDocTreeChange = beginDocumentTreeWrite(tree.Box, tree.Path, plain, data, len(original) != len(diskData))
+	})
+	if err != nil {
 		return 0, err
 	}
 	cache.SetTreeDataInBox(tree.ID, tree.Box, data)

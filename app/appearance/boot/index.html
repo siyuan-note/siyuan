@@ -51,6 +51,13 @@
             overflow: visible;
         }
 
+        #bg canvas {
+            position: absolute;
+            width: 48vh;
+            height: 48vh;
+            align-self: center;
+        }
+
         /* 斜向发光光带：从屏幕四周汇聚飞向 logo 区域，到位后淡出 */
         #bg svg .streak {
             opacity: 0;
@@ -198,143 +205,9 @@
     <div id="progress"></div>
     <div id="details"></div>
 </div>
+<script src="animation.js"></script>
 <script>
-
-    // 每次启动选取一种动画；初始化后不会随进度消息改变。
-    const bootVariant = ["original", "left", "inward", "right"][Math.floor(Math.random() * 4)];
-    const bootAnimationDuration = bootVariant === "original" ? 2000 : 2500;
-    const setupBootVariant = (svg) => {
-        svg.dataset.bootVariant = bootVariant;
-        if (bootVariant === "original") return;
-        const ns = "http://www.w3.org/2000/svg";
-        const streaks = svg.querySelector(".streaks");
-        const lines = Array.from(streaks.querySelectorAll(".streak"));
-        const paths = Array.from(svg.querySelectorAll(".logo path"));
-        const defs = document.createElementNS(ns, "defs");
-        const gradient = document.createElementNS(ns, "radialGradient");
-        gradient.id = "boot-fragment-gradient";
-        [["0%", "1"], ["65%", "1"], ["100%", "0"]].forEach(([offset, opacity]) => {
-            const stop = document.createElementNS(ns, "stop");
-            stop.setAttribute("offset", offset);
-            stop.setAttribute("stop-color", "white");
-            stop.setAttribute("stop-opacity", opacity);
-            gradient.appendChild(stop);
-        });
-        defs.appendChild(gradient);
-        const redClip = document.createElementNS(ns, "clipPath");
-        const grayClip = document.createElementNS(ns, "clipPath");
-        redClip.id = "boot-logo-red";
-        grayClip.id = "boot-logo-gray";
-        paths.forEach((path, index) => (index % 2 ? grayClip : redClip).appendChild(path.cloneNode()));
-        defs.append(redClip, grayClip);
-        const mask = document.createElementNS(ns, "mask");
-        mask.id = "boot-fragment-mask";
-        mask.setAttribute("maskUnits", "userSpaceOnUse");
-        mask.setAttribute("x", "0"); mask.setAttribute("y", "0");
-        mask.setAttribute("width", "1024"); mask.setAttribute("height", "1024");
-        const base = document.createElementNS(ns, "rect");
-        base.setAttribute("width", "1024"); base.setAttribute("height", "1024");
-        base.setAttribute("fill", "white"); base.setAttribute("class", "boot-reveal-base");
-        mask.appendChild(base);
-        const redGroup = document.createElementNS(ns, "g");
-        const grayGroup = document.createElementNS(ns, "g");
-        redGroup.style.filter = "drop-shadow(0 0 4px rgba(210,63,49,.5))";
-        grayGroup.style.filter = "drop-shadow(0 0 4px rgba(130,135,143,.35))";
-        streaks.append(redGroup, grayGroup);
-        const edges = [
-            [37, 372, 307, 102], [37, 922, 307, 652], [307, 102, 512, 307], [307, 652, 512, 857],
-            [512, 307, 717, 102], [512, 857, 717, 652], [717, 102, 987, 372], [717, 652, 987, 922],
-        ];
-        lines.forEach((line, index) => {
-            const edgeIndex = Math.floor(index / 16);
-            const i = index % 16;
-            const edge = edges[edgeIndex];
-            const t = (Math.floor(i / 4) + .5) / 4;
-            const x = edge[0] + (edge[2] - edge[0]) * t;
-            const y = edge[1] + (edge[3] - edge[1]) * t + (edgeIndex % 2 ? -1 : 1) * 550 * ((i % 4 + .5) / 8);
-            const position = bootVariant === "inward" ? Math.min(x, 1024 - x) / 512 : bootVariant === "right" ? (1024 - x) / 1024 : x / 1024;
-            const angle = bootVariant === "inward" ? (x < 512 ? 1 : -1) : bootVariant === "right" ? -1 : 1;
-            const delay = 1.65 + position * .45;
-            line.setAttribute("x1", String(x)); line.setAttribute("x2", String(x));
-            line.setAttribute("y1", String(y - 52)); line.setAttribute("y2", String(y));
-            line.style.filter = "";
-            line.style.setProperty("--delay", (Math.random() * .3) + "s");
-            line.style.setProperty("--fall-delay", delay + "s");
-            line.style.setProperty("--fall-mid", angle * 70 + "deg");
-            line.style.setProperty("--fall-end", angle * 90 + "deg");
-            (edgeIndex < 2 || edgeIndex >= 4 && edgeIndex < 6 ? redGroup : grayGroup).appendChild(line);
-            const spot = document.createElementNS(ns, "circle");
-            spot.setAttribute("cx", String(x)); spot.setAttribute("cy", String(y));
-            spot.setAttribute("r", "95"); spot.setAttribute("fill", "url(#boot-fragment-gradient)");
-            spot.setAttribute("class", "boot-reveal");
-            spot.style.setProperty("--reveal-delay", (delay + .1) + "s");
-            mask.appendChild(spot);
-        });
-        defs.appendChild(mask);
-        svg.prepend(defs);
-        paths.forEach(path => path.setAttribute("mask", "url(#boot-fragment-mask)"));
-        svg.appendChild(streaks);
-    };
-    // 生成斜向发光光带，沿 logo 折页的斜边排布，汇聚到位时勾勒出 logo 形状
-    (() => {
-        const streaksG = document.querySelector("#bg svg .streaks");
-        if (!streaksG) {
-            return;
-        }
-        const svgNS = "http://www.w3.org/2000/svg";
-        // logo 4 块碎片的斜边：每条 [x1,y1,x2,y2] + 主色，方向沿该块折页的倾斜
-        const edges = [
-            // 块1（红）：右上倾斜，顶/底两条斜边
-            {x1: 37, y1: 372, x2: 307, y2: 102, color: "#d23f31"},
-            {x1: 37, y1: 922, x2: 307, y2: 652, color: "#d23f31"},
-            // 块2（灰）：右下倾斜
-            {x1: 307, y1: 102, x2: 512, y2: 307, color: "#3b3e43"},
-            {x1: 307, y1: 652, x2: 512, y2: 857, color: "#3b3e43"},
-            // 块3（红）：右上倾斜
-            {x1: 512, y1: 307, x2: 717, y2: 102, color: "#d23f31"},
-            {x1: 512, y1: 857, x2: 717, y2: 652, color: "#d23f31"},
-            // 块4（灰）：右下倾斜
-            {x1: 717, y1: 102, x2: 987, y2: 372, color: "#3b3e43"},
-            {x1: 717, y1: 652, x2: 987, y2: 922, color: "#3b3e43"},
-        ];
-        const perEdge = 16; // 每条斜边上的光带数
-        edges.forEach((e) => {
-            for (let i = 0; i < perEdge; i++) {
-                // 沿斜边均匀采样终点（带轻微抖动，避免过于规整）
-                const t = (i + 0.5) / perEdge + (Math.random() - 0.5) * 0.08;
-                const ex = e.x1 + (e.x2 - e.x1) * t;
-                const ey = e.y1 + (e.y2 - e.y1) * t;
-                // 光带沿斜边方向延伸（长度为该斜边方向上的一小段）
-                const len = 60 + Math.random() * 80;
-                const ux = (e.x2 - e.x1);
-                const uy = (e.y2 - e.y1);
-                const ul = Math.sqrt(ux * ux + uy * uy);
-                // 起点沿斜边反方向延伸 len
-                const sx = ex - ux / ul * len;
-                const sy = ey - uy / ul * len;
-                const line = document.createElementNS(svgNS, "line");
-                line.setAttribute("x1", sx);
-                line.setAttribute("y1", sy);
-                line.setAttribute("x2", ex);
-                line.setAttribute("y2", ey);
-                line.setAttribute("stroke", e.color);
-                line.setAttribute("stroke-width", 3 + Math.random() * 3);
-                line.setAttribute("stroke-linecap", "round");
-                line.setAttribute("class", "streak");
-                line.style.filter = "drop-shadow(0 0 4px rgba(210,63,49,.5))";
-                // 光带初始从该斜边的法向外侧远处出发，汇聚时平移回斜边
-                const angle = Math.random() * Math.PI * 2;
-                const dist = 600 + Math.random() * 800;
-                line.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-                line.style.setProperty("--dy", Math.sin(angle) * dist + "px");
-                line.style.setProperty("--delay", (Math.random() * 0.4) + "s");
-                streaksG.appendChild(line);
-            }
-        });
-    })();
-
-    setupBootVariant(document.querySelector("#bg svg"));
-    document.querySelector("#bg svg").classList.add("started");
+    window.bootLogo?.start();
 
     const getSearch = (key) => {
         if (window.location.search.indexOf('?') === -1) {
@@ -474,7 +347,7 @@
     };
 
     const applyBootAppearanceOfficialUI = (officialUI) => {
-        const logoEl = document.querySelector("#bg svg");
+        const logoEl = document.getElementById("bg");
         const detailsEl = document.getElementById("details");
         const progressEl = document.getElementById("progress");
         const progressTrackEl = document.getElementById("progressTrack");
@@ -630,7 +503,6 @@
         const detailsEl = document.getElementById('details')
         detailsEl.textContent = "v" + v + ' Booting kernel...'
         loadBootAppearance(location.port, "mobile");
-        const bootShowStart = Date.now()
 
         // 随机起始基数（15~25），等待内核进度时先平滑填充到此值
         const baseProgress = 15 + Math.random() * 10
@@ -658,15 +530,9 @@
                     progressing = true
                     es.close()
                     if (navigator.userAgent.indexOf('Electron') === -1) {
-                        // 内核完成后尽快结束动画，把剩余动画快进到终态（200ms 收尾）
-                        const animTotalMs = bootAnimationDuration
-                        const elapsed = Date.now() - bootShowStart
-                        const remaining = animTotalMs - elapsed
-                        const bootSvg = document.querySelector("#bg svg")
-                        if (remaining > 0 && bootSvg) {
-                            const rate = remaining / 200
-                            bootSvg.getAnimations({subtree: true}).forEach((a) => { a.playbackRate = rate })
-                            setTimeout(redirect, 200)
+                        const delay = window.bootLogo?.finish();
+                        if (delay) {
+                            setTimeout(redirect, delay);
                         } else {
                             redirect()
                         }

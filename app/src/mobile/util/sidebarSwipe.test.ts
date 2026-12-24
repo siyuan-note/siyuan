@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import * as gestures from "./touchPanelGesture";
 import {getTouchAxis} from "./touchGesture";
 const {createMockRequire} = require("../../../tests/fixtures/mockModules.cjs");
@@ -74,6 +74,7 @@ const createTouchHarness = (side: "left" | "right", options: {
     scrollable?: boolean, disabled?: boolean, closed?: boolean, iosDevice?: boolean,
     editorSelection?: "editor" | "outside",
     mobileTitle?: boolean,
+    treeTitle?: {scrollWidth: number, clientWidth: number, scrollLeft: number},
 } = {}) => {
     const actions: string[] = [];
     const panel = {
@@ -86,8 +87,10 @@ const createTouchHarness = (side: "left" | "right", options: {
         id: options.closed ? "editor" : side === "left" ? "sidebar" : "sidebarRight",
         tagName: "DIV", dataset: {}, parentElement: null as HTMLElement | null,
         preventSwipe: false,
-        closest: (selector: string): object | null =>
-            options.mobileTitle && selector === ".mobile-document-title-editor" ? {} : null,
+        closest: (selector: string): object | null => {
+            if (options.treeTitle && selector === ".file-tree__row") return {};
+            return options.mobileTitle && selector === ".mobile-document-title-editor" ? {} : null;
+        },
         scrollWidth: options.scrollable ? 600 : 300, clientWidth: 300, scrollLeft: 100,
     };
     let now = 1000;
@@ -145,12 +148,14 @@ const createTouchHarness = (side: "left" | "right", options: {
         require: createMockRequire(modules),
         document: {
             activeElement,
+            elementFromPoint: () => ({closest: (selector: string) =>
+                selector === ".file-tree__row > .b3-list-item__text" ? options.treeTitle : null}),
             querySelector: (selector: string) => selector === ".side-mask" ? mask : {classList: classList("fn__none")},
             getElementById: (): null => null,
         },
         window: {innerWidth: 360, innerHeight: 800, siyuan: {mobile, zIndex: 0}, getSelection: () => selection},
         getSelection: () => selection,
-        getComputedStyle: () => ({overflowX: options.scrollable ? "auto" : "visible"}),
+        getComputedStyle: (element: unknown) => ({overflowX: options.scrollable || element === options.treeTitle ? "auto" : "visible"}),
         Date: {now: () => now},
     });
     const event = (x: number, y = 200, count = 1) => ({
@@ -310,6 +315,21 @@ for (const side of ["left", "right"] as const) {
             }
             assert.equal(harness.actions.some(action => action.startsWith("next:") || action === "close"), false, kind);
         }
+    });
+
+    test(`${side} sidebar respects native title scrolling when the browser targets the adjacent icon`, () => {
+        const treeTitle = {scrollWidth: 480, clientWidth: 120, scrollLeft: 180};
+        const harness = createTouchHarness(side, {treeTitle});
+        harness.start();
+        harness.move(nextX);
+        treeTitle.scrollLeft = side === "left" ? 0 : 360;
+        harness.move(nextX);
+        harness.end(nextX);
+        assert.deepEqual(harness.actions, ["restore"]);
+        harness.start();
+        harness.move(nextX);
+        harness.end(nextX);
+        assert.deepEqual(harness.actions, ["restore", "restore", `next:${side}`]);
     });
 
     test(`${side} sidebar leaves horizontal scrolling to content until the next gesture`, () => {

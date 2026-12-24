@@ -1,14 +1,14 @@
 const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const load = (file, name, dependencies) => {
-    const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
     let declaration;
     const visit = node => {
         if (ts.isVariableDeclaration(node) && node.name.getText(source) === name) declaration = node;
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(declaration);
@@ -46,7 +46,16 @@ test("cell updates restore cached columns in every mirror before updating their 
 });
 
 test("column removal restores all database mirrors before deleting mounted or cached cells", () => {
-    const blocks = [0, 1].map(() => ({prepared: false, querySelectorAll: () => []}));
+    const width = {removed: false, remove() { this.removed = true; }};
+    const blocks = [width, null].map(groupWidth => ({
+        prepared: false,
+        querySelectorAll: () => [],
+        querySelector(selector) {
+            assert.equal(selector, ':scope > .av__container > .av__group-width > [data-col-id="column"]');
+            assert.ok(this.prepared);
+            return groupWidth;
+        },
+    }));
     const cells = [0, 1].map(() => ({removed: false, remove() { this.removed = true; }}));
     const remove = load("src/protyle/render/av/action.ts", "removeAttrViewColAnimation", {
         getAVData: () => undefined,
@@ -55,10 +64,12 @@ test("column removal restores all database mirrors before deleting mounted or ca
             if (selector === '.av[data-av-id="database"]') return blocks;
             if (selector.includes(".custom-attr")) return [];
             assert.ok(blocks.every(block => block.prepared));
+            assert.ok(width.removed);
             return cells;
         }},
     });
     remove({getAttribute: () => "database"}, "column");
+    assert.ok(width.removed);
     assert.ok(cells.every(cell => cell.removed));
 });
 

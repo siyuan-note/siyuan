@@ -253,7 +253,7 @@ var getAttributeViewRelationCandidates = contractHandler(apicontract.GetAttribut
 	if cellContext != nil {
 		name, blockIDs, colors, columns, selectedRows, rows, total, err = model.GetAttributeViewRelationCellCandidates(avID, request.KeyID, request.BlockID, request.Keyword, avNonemptyStrings(request.SelectedBlockIDs), avPage(request.Page, 1), avPage(request.PageSize, -1), candidateSort, avNonemptyStrings(request.ExcludeItemIDs), cellContext)
 	} else {
-		name, blockIDs, colors, columns, selectedRows, rows, total, err = model.GetAttributeViewRelationDetailCandidates(avID, request.KeyID, request.Keyword, avNonemptyStrings(request.SelectedBlockIDs), avPage(request.Page, 1), avPage(request.PageSize, -1), candidateSort, avNonemptyStrings(request.ExcludeItemIDs), relationContext, request.BlockID)
+		name, blockIDs, colors, columns, selectedRows, rows, total, err = model.GetAttributeViewRelationDetailCandidates(avID, request.KeyID, request.Keyword, avNonemptyStrings(request.SelectedBlockIDs), avPage(request.Page, 1), avPage(request.PageSize, -1), candidateSort, avNonemptyStrings(request.ExcludeItemIDs), relationContext, request.ExcludeLinked, request.BlockID)
 	}
 	if err != nil {
 		return apicontract.Failure[apicontract.AVRelationCandidatesData](-1, err.Error())
@@ -563,7 +563,15 @@ var createAttributeViewItemDocs = contractHandler(apicontract.CreateAttributeVie
 })
 
 var searchAttributeView = contractHandler(apicontract.SearchAttributeView, func(c *gin.Context, request apicontract.SearchAttributeViewRequest) apicontract.Response[apicontract.AVSearchData] {
-	values := model.SearchAttributeViewWithOptions(model.SearchAttributeViewOptions{Keyword: request.Keyword, ExcludeAvIDs: append([]string(nil), request.Excludes...), CurrentAvID: request.AvID, CurrentBlockID: request.BlockID, IncludeViewMatches: request.IncludeViewMatches})
+	if len(request.ExcludeBoundBlockIDs) > 0 {
+		if err := holdAttributeViewRequest(c, request.BlockID, request.AvID); err != nil {
+			return apicontract.Failure[apicontract.AVSearchData](-1, model.Conf.Language(314))
+		}
+	}
+	values := model.SearchAttributeViewWithOptions(model.SearchAttributeViewOptions{
+		Keyword: request.Keyword, ExcludeAvIDs: request.Excludes, ExcludeBoundBlockIDs: request.ExcludeBoundBlockIDs,
+		CurrentAvID: request.AvID, CurrentBlockID: request.BlockID, IncludeViewMatches: request.IncludeViewMatches,
+	})
 	return apicontract.Success(apicontract.AVSearchData{Results: avContractSlice(values, toContractAVAvSearchResult)})
 })
 

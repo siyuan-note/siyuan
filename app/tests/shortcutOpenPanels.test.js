@@ -3,19 +3,18 @@ const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 const {loadMenuToggle} = require("./menu-toggle-fixture.cjs");
 
-const sourceFile = file => ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-    ts.ScriptTarget.Latest, true);
+const sourceFile = file => ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
 const find = (source, predicate) => {
     let result;
     const visit = node => {
         if (!result && predicate(node)) {
             result = node;
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(result);
@@ -123,7 +122,7 @@ test("native shortcut sources open panels without toggling while menu commands r
         assert.equal(calls.at(-1)[3], !["menu", "api", "commandPanel"].includes(commandSource));
     }
     const dispatches = [];
-    const handlers = Object.fromEntries(["mainMenu", "openRecentDocs", "openHistory", "openCard"]
+    const handlers = Object.fromEntries(["mainMenu", "openRecentDocs", "openHistory", "openCard", "resumePreviousFlashcardReview"]
         .map(name => [name, (...args) => dispatches.push({name, args})]));
     const compiled = parse(sourceFile("boot/globalEvent/command/global.ts").text,
         {MOBILE: false, BROWSER: true}, false, true);
@@ -133,6 +132,9 @@ test("native shortcut sources open panels without toggling while menu commands r
         assert.equal(id, "barMainMenu");
         return {getBoundingClientRect: () => ({})};
     }}});
+    const app = {};
+    assert.equal(globalCommand("flashcardResumePreviousReview", app), true);
+    assert.deepEqual(dispatches.pop(), {name: "resumePreviousFlashcardReview", args: [app]});
     for (const command of ["mainMenu", "recentDocs", "dataHistory", "riffCard"]) {
         assert.equal(globalCommand(command, {}, undefined, true), true);
         const call = dispatches.at(-1);
@@ -151,6 +153,21 @@ test("Global recent and flashcard shortcuts keep their existing dialogs open", a
         },
     });
     const source = sourceFile("boot/globalEvent/keydown.ts");
+    const resumeBranch = find(source, node => ts.isIfStatement(node) &&
+        node.expression.getText(source).includes("keymap.general.flashcardResumePreviousReview, event"));
+    const resume = {custom: "⌥⇧0"};
+    let resumed = 0;
+    const press = evaluate(`exports.subject = function(event, isTabWindow) {${resumeBranch.getText(source)}};`, {
+        app: {}, window: {siyuan: {config: {keymap: {general: {flashcardResumePreviousReview: resume}}}}},
+        matchHotKey, resumePreviousFlashcardReview: () => resumed++,
+    }).subject;
+    for (const [repeat, detached] of [[false, false], [true, false], [false, true]]) {
+        const event = {key: "0", keyCode: 48, ctrlKey: false, metaKey: false, altKey: true, shiftKey: true,
+            repeat, defaultPrevented: false, preventDefault() {this.defaultPrevented = true;}};
+        press(event, detached);
+        assert.equal(event.defaultPrevented, !detached);
+        assert.equal(resumed, 1);
+    }
     const spacedRepetition = find(source, node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(decl => decl.name.getText(source) === "spacedRepetition"));
     const findShortcutBranch = command => find(source, node => ts.isIfStatement(node) &&

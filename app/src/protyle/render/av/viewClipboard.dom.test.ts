@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const compile = (file: string) => transpileModule(readFileSync(file, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022},
@@ -28,31 +28,32 @@ test("mobile view mirror copy reaches the editor from an external menu focus", a
             new Function('exports','require',${JSON.stringify(viewSource + "\nexports.copyViewMirror = copyViewMirror;")})(exports,()=>({
                 Constants:constants,copyBlockSelection:helper.copyBlockSelection,isNotEditBlock:()=>true,focusBlock:()=>false,
             }));
-            let copied=0;
+            const copied=[];
             editor.addEventListener('copy',event=>{
                 if(getSelection().isCollapsed || !block.querySelector('.av__cursor').contains(getSelection().anchorNode)){
                     throw new Error('copy did not select the database cursor');
                 }
-                copied++;
                 event.clipboardData.setData('text/plain',JSON.stringify({view:block.getAttribute(constants.CUSTOM_SY_AV_VIEW),visible:block.getAttribute(constants.CUSTOM_SY_AV_VISIBLE_VIEWS)}));
                 event.preventDefault();
             });
-            for(let index=0;index<2;index++){
+            // 在每次复制事件内读取内容，避免从系统剪贴板读到其他用例的数据。
+            editor.addEventListener('copy',event=>copied.push(event.clipboardData.getData('text/plain')));
+            for(const view of ['selected','other']){
                 outside.focus();outside.select();
-                exports.copyViewMirror(block,'selected');
+                exports.copyViewMirror(block,view);
             }
             return {copied,view:block.getAttribute(constants.CUSTOM_SY_AV_VIEW),visible:block.getAttribute(constants.CUSTOM_SY_AV_VISIBLE_VIEWS)};
         })()`;
         const script = path.join(temporary, "main.cjs");
         writeFileSync(script, `
-            const {app,BrowserWindow,clipboard}=require('electron');
+            const {app,BrowserWindow}=require('electron');
             app.setPath('userData',${JSON.stringify(path.join(temporary, "profile"))});
             app.disableHardwareAcceleration();
             app.whenReady().then(async()=>{
-                const window=new BrowserWindow({show:false,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false}});
+                const window=new BrowserWindow({show:false,webPreferences:{sandbox:true,contextIsolation:true,nodeIntegration:false,backgroundThrottling:false}});
                 await window.loadURL('about:blank');
+                window.webContents.focus();
                 const result=await window.webContents.executeJavaScript(${JSON.stringify(browserCase)},true);
-                result.clipboard=await clipboard.readText();
                 process.stdout.write(JSON.stringify(result)+'\\n');app.exit(0);
             }).catch(error=>{process.stderr.write(error.stack);app.exit(1);});
         `);
@@ -60,8 +61,8 @@ test("mobile view mirror copy reaches the editor from an external menu focus", a
         delete env.ELECTRON_RUN_AS_NODE;
         const result = await promisify(execFile)(require("electron"), [script], {env, timeout: 20000, windowsHide: true});
         assert.deepEqual(JSON.parse(result.stdout.trim().split("\n").at(-1)), {
-            copied: 2, view: "original", visible: "original,other",
-            clipboard: JSON.stringify({view: "selected", visible: "selected"}),
+            copied: ["selected", "other"].map(view => JSON.stringify({view, visible: view})),
+            view: "original", visible: "original,other",
         });
     } finally {
         rmSync(temporary, {recursive: true, force: true});

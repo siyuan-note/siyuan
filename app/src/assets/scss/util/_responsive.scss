@@ -79,6 +79,11 @@
         display: none;
       }
 
+      // 开关仍和说明并排，保留文字与开关之间的留白。
+      & > .fn__space + .b3-switch {
+        margin-inline-start: 12px;
+      }
+
       & > .b3-text-field,
       & > .b3-select,
       & > .b3-button,

@@ -2,7 +2,7 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../testSupport/typescript.mjs";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const source = readFileSync("src/card/flashcardV2.ts", "utf8");
@@ -12,13 +12,13 @@ assert.ok(start > 0 && end > start);
 const compiled = transpileModule(source.slice(start, end), {
     compilerOptions: {target: ScriptTarget.ES2021},
 }).outputText;
-const render = (retention: number, mobile = false, newLimit = 5, reviewLimit = 10, defaultPresetID?: string) => {
-    const payload = {name: "QA <preset>", requestRetention: retention, maximumInterval: 36500, newLimit, reviewLimit};
+const render = (retention: number, mobile = false, newLimit = 5, reviewLimit = 10, defaultPresetID?: string, includeNewInReviewLimit = false) => {
+    const payload = {name: "QA <preset>", requestRetention: retention, maximumInterval: 36500, newLimit, reviewLimit, includeNewInReviewLimit};
     const original = JSON.stringify(payload);
     const html = runInNewContext(`${compiled}\nrenderFlashcardV2Preset(revision, defaultPresetID);`, {
         revision: {entityID: "preset", revisionID: "revision", payload}, defaultPresetID, escapeAttr, escapeHtml,
         isMobile: () => mobile, window: {siyuan: {languages: {
-            flashcardDailyNewLimit: "New <limit>", flashcardDailyReviewLimit: "Review limit", default: "Default",
+            flashcardDailyTotalLimit: "Daily total", flashcardDailyNewLimit: "New <limit>", flashcardDailyReviewLimit: "Review limit", default: "Default",
             flashcardTargetRetention: "Target retention", copy: "Copy", edit: "Edit", delete: "Delete",
         }}},
     }) as string;
@@ -48,6 +48,9 @@ test("preset summary preserves zero limits and formats percentages without float
 test("preset summary retains row identity and copy edit delete actions on desktop and mobile", () => {
     for (const mobile of [false, true]) {
         const html = render(0.9, mobile);
+        const shared = render(0.9, mobile, 5, 10, undefined, true);
+        assert.match(shared, /<dt>Daily total<\/dt><dd>10<\/dd>/);
+        assert.doesNotMatch(shared, /Review limit/);
         assert.match(html, /data-id="preset" data-revision="revision"/);
         assert.match(html, /class="b3-list-item__graphic b3-list-item__graphic--first-line"/);
         for (const action of ["copy", "edit", "delete"]) {
@@ -131,6 +134,37 @@ test("the source chooser shows document inheritance without selecting a stale Al
     assert.equal(explicit.selected, "fixed");
     assert.equal(explicit.mutation.presetOverrideID, undefined);
     assert.equal(explicit.mutation.defaultPresetID, "old");
+});
+
+test("new presets disable sibling burying while copies and edits keep both switches", () => {
+    const start = source.indexOf("let openingFlashcardV2Presets");
+    const end = source.indexOf("\nconst openFlashcardV2ReviewSetSession", start);
+    const script = transpileModule(source.slice(start, end).replace("export const", "const") +
+        "\nopenFlashcardV2Presets();", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const payload = {name: "Preset", newLimit: 17, includeNewInReviewLimit: true, buryNewSiblings: true, buryReviewSiblings: true};
+    const revision = {entityID: "preset", payload};
+    let click: (event: object) => void;
+    const values: typeof payload[] = [];
+    runInNewContext(script, {
+        window: {siyuan: {config: {}, languages: {}}},
+        ensureFlashcardV2: (ready: () => void) => ready(),
+        fetchPost: async (_url: string, _body: unknown, done: (data: unknown) => void) =>
+            done({data: {defaultPresetID: "preset", entities: [revision]}}),
+        readFlashcardV2Revision: () => revision, isFlashcardPreset: () => true,
+        renderFlashcardV2Preset: () => "", isMobile: () => false,
+        openFlashcardV2PresetEditor: (current: typeof revision, _save: unknown, _weights: number[], initial: typeof payload) =>
+            values.push(current?.payload ?? initial),
+        Dialog: class {
+            element = {addEventListener: (_type: string, handler: typeof click) => { click = handler; }};
+        },
+    });
+    for (const type of ["create", "copy", "edit"]) {
+        const target = {dataset: {type}, closest: () => ({dataset: {id: "preset"}})};
+        click({target: {closest: () => target}});
+    }
+    assert.deepEqual(structuredClone(values), [
+        {...payload, name: "", includeNewInReviewLimit: false, buryNewSiblings: false, buryReviewSiblings: false}, {...payload, name: ""}, payload,
+    ]);
 });
 
 test("settings preset entry ignores repeated, read-only and closed sources", async () => {

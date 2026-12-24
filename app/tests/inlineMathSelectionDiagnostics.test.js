@@ -3,11 +3,11 @@ const {execFileSync} = require("node:child_process");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const test = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const selectionFailure = (diagnosticFailure = false) => {
     const file = path.join(__dirname, "inlineMathSelection.test.js");
-    const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
     let drag;
     let validateDragPoints;
     const visit = node => {
@@ -17,7 +17,7 @@ const selectionFailure = (diagnosticFailure = false) => {
         if (ts.isVariableDeclaration(node) && node.name.getText(source) === "validateDragPoints") {
             validateDragPoints = node.initializer.getText(source);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(drag);

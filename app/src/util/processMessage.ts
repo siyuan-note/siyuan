@@ -12,7 +12,7 @@ import {notifyOCRChanged} from "../config/ocrRuntime";
 
 const shownSyncNotices = new Set<string>();
 
-export const processMessage = (response: IWebSocketData) => {
+export const processMessage = (response: IWebSocketData, repoNotice?: string) => {
     if (response.cmd === "notebookIconChanged") {
         const {updateNotebookBreadcrumbIcon}: typeof import("../protyle/breadcrumb/iconRefresh") = require("../protyle/breadcrumb/iconRefresh");
         updateNotebookBreadcrumbIcon(response.data.boxID, response.data.icon);
@@ -59,7 +59,10 @@ export const processMessage = (response: IWebSocketData) => {
         if (syncNotice && shownSyncNotices.has(noticeId)) {
             return false;
         }
-        const id = showMessage(response.msg, response.data.closeTimeout, response.code === 0 ? "info" : "error", noticeId);
+        const metadata = repoNotice || (syncNotice ? response.data.repoNotice : undefined);
+        const id = metadata && response.code === -1 ?
+            showMessage(response.msg, response.data.closeTimeout, "error", noticeId, metadata) :
+            showMessage(response.msg, response.data.closeTimeout, response.code === 0 ? "info" : "error", noticeId);
         if (syncNotice) {
             shownSyncNotices.add(noticeId);
             if (shownSyncNotices.size > 256) {
@@ -123,7 +126,11 @@ export const processMessage = (response: IWebSocketData) => {
 
     // 小于 0 为提示：-2 提示；-1 报错，大于 0 的错误需处理，等于 0 的为正常操作
     if (response.code < 0) {
-        showMessage(response.msg, response.data ? (response.data.closeTimeout || 0) : 0, response.code === -1 ? "error" : "info");
+        if (repoNotice && response.code === -1) {
+            showMessage(response.msg, 0, "error", undefined, repoNotice);
+        } else {
+            showMessage(response.msg, response.data ? (response.data.closeTimeout || 0) : 0, response.code === -1 ? "error" : "info");
+        }
         return false;
     }
 

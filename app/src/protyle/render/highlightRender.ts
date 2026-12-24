@@ -1,3 +1,4 @@
+import {getEditorContextFontSize} from "../util/backlinkFontSize";
 import {addScript} from "../util/addScript";
 import {Constants} from "../../constants";
 import {createRangeByOffsets, focusByRange, getSelectionOffset} from "../util/selectionOffsets";
@@ -5,6 +6,7 @@ import {getContenteditableElement} from "../wysiwyg/getBlock";
 import {setCodeTheme} from "./util";
 import {escapeHtml} from "../../util/escape";
 import {isFoldedRenderContent} from "./foldedContent";
+import {isHiddenTabContent} from "./tabsVisibility";
 
 const focusCodeByOffset = (element: Element, start: number, end: number) => {
     const range = createRangeByOffsets(getContenteditableElement(element) || element, start, end);
@@ -139,6 +141,10 @@ export const highlightRender = (element: Element, cdn = Constants.PROTYLE_CDN, z
 };
 
 export const lineNumberRender = (hljsElement: HTMLElement, zoom = 1) => {
+    // 隐藏页签没有布局尺寸，显示时由页签的 shown 回调测量行号。
+    if (isHiddenTabContent(hljsElement)) {
+        return;
+    }
     const lineNumber = hljsElement.parentElement.getAttribute("lineNumber");
     if (lineNumber === "false") {
         return;
@@ -147,11 +153,14 @@ export const lineNumberRender = (hljsElement: HTMLElement, zoom = 1) => {
         return;
     }
     const codeElement = hljsElement.lastElementChild as HTMLElement;
-    if (hljsElement.firstElementChild.clientHeight === codeElement.clientHeight && codeElement.style.wordBreak !== "break-word") {
+    const block = hljsElement.parentElement;
+    const lineHeight = `${((parseInt(block.style.fontSize) || getEditorContextFontSize(hljsElement)) * 1.625 * 0.85).toFixed(0)}px`;
+    if (block.style.lineHeight === lineHeight && hljsElement.firstElementChild.clientHeight === codeElement.clientHeight &&
+        codeElement.style.wordBreak !== "break-word") {
         return;
     }
     // clientHeight 总是取的整数
-    hljsElement.parentElement.style.lineHeight = `${((parseInt(hljsElement.parentElement.style.fontSize) || window.siyuan.config.editor.fontSize) * 1.625 * 0.85).toFixed(0)}px`;
+    block.style.lineHeight = lineHeight;
     const lineList = codeElement.textContent.split(/\r\n|\r|\n|\u2028|\u2029/g);
     if (lineList[lineList.length - 1] === "" && lineList.length > 1) {
         lineList.pop();

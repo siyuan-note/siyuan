@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import test from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source
     .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""), {
@@ -13,7 +13,7 @@ const compile = (source: string) => transpileModule(source
 }).outputText;
 
 const extract = (file: string, names: string[]) => {
-    const source = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"), ScriptTarget.Latest, true);
+    const source = createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
     const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
     assert.equal(declarations.length, names.length);
@@ -277,10 +277,10 @@ test("undo replay restores recorded carets across paragraphs, table cells and em
     timeout: 30000,
 }, async () => {
     const tableSource = createSourceFile("tableControl.ts", readFileSync(path.join(__dirname,
-        "tableControl.ts"), "utf8"), ScriptTarget.Latest, true);
+        "tableControl.ts"), "utf8"));
     const tableClass = tableSource.statements.find(isClassDeclaration);
     const methodNames = ["bindEvents", "deleteSelection", "clearCells", "canMutateSelection", "getSelectedCells"];
-    const methods = tableClass.members.filter(member => methodNames.includes(member.name?.getText(tableSource)));
+    const methods = tableClass.members.filter(member => methodNames.includes(getNameOfDeclaration(member)?.getText(tableSource)));
     assert.equal(methods.length, methodNames.length);
     const source = compile(`class TableCutControl {${methods.map(method => method.getText(tableSource)).join("\n")}}`) +
         extract("tableCellRich.ts", ["clearTableCellContent"]) +

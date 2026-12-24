@@ -7,7 +7,8 @@ const runRendererCase = async (sources, expected) => {
     const assert = require("node:assert/strict");
     const load = (source, modules = {}) => {
         const exports = {};
-        new Function("require", "exports", source)(name => modules[name] || {}, exports);
+        new Function("require", "exports", "process", source)(name => modules[name] || {}, exports,
+            source === sources.controls && expected.kde ? {platform: "linux"} : process);
         return exports;
     };
     window.siyuan = {
@@ -31,21 +32,26 @@ const runRendererCase = async (sources, expected) => {
     const windowState = deferred();
     const snippets = deferred();
     const workspace = deferred();
+    const layoutRequested = deferred();
     const calls = [];
     const constants = {LOCAL_ZOOM: "zoom", SIZE_ZOOM: [{zoom: 1, position: {x: 0, y: 0}}],
         SIYUAN_CMD: "cmd", SIYUAN_GET: "get", TIMEOUT_SNIPPET_LOAD: 5000};
     const electron = {ipcRenderer: {send: (_channel, command) => calls.push(command), on() {},
-        invoke: async (_channel, data) => data.cmd === "isFullScreen" ? windowState.promise : false},
+        invoke: async (_channel, data) => {
+            if (data.cmd === "getWindowButtonLayout") return expected.kde;
+            return data.cmd === "isFullScreen" ? windowState.promise : false;
+        }},
         webFrame: {setZoomFactor() {}}};
     const functions = {isWindow: () => true, setToolbarLeftMac() {}};
     const compatibility = {isMac: () => false, applyPlatformClasses() {}};
+    const macWindowButtons = load(sources.macWindowButtons, {electron, "../constants": {Constants: constants}});
     const overlay = load(sources.overlay, {electron, "../constants": {Constants: constants},
         "../util/color": load(sources.color)});
     const controls = load(sources.controls, {electron, "../constants": {Constants: constants}, "../util/functions": functions,
         "./windowControlsOverlay": overlay});
     const {initWindow} = load(sources.host, {
         electron, "../constants": {Constants: constants}, "../util/functions": functions,
-        "../protyle/util/compatibility": compatibility, "./windowControls": controls,
+        "../protyle/util/compatibility": compatibility, "./windowControls": controls, "./macWindowButtons": macWindowButtons,
         "./globalEvent/commonHotkey": {syncAppMenuShortcuts() {}},
         "../markdown/keymapSync": {syncMarkdownKeymap() {}},
         "../window/closeWin": {closeWindow: () => calls.push("close")},
@@ -59,11 +65,13 @@ const runRendererCase = async (sources, expected) => {
     });
     let wnd;
     const getAllWnds = (_layout, wnds) => { if (wnd) wnds.push(wnd); };
-    const tabUtil = load(sources.tabs, {"../util/functions": functions, "./getAll": {getAllWnds}});
+    const tabUtil = load(sources.tabs, {"../util/functions": functions, "./getAll": {getAllWnds},
+        "./androidTabletInsets": load(sources.tabletInsets), "./androidTabletTabStrip": load(sources.tabletTabStrip)});
     const app = {layout: {layout: {element: document.getElementById("layouts"), addWnd() {}}}};
     window.siyuan.layout = app.layout;
     const {init} = load(sources.init, {
         electron, "../constants": {Constants: constants},
+        "../boot/macWindowButtons": macWindowButtons,
         "../boot/onGetConfig": {initDesktopHost: async () => {}, initWindow},
         "../boot/globalEvent/event": {initWindowEvent() {}},
         "../layout/status": {initStatus() {}},
@@ -94,8 +102,9 @@ const runRendererCase = async (sources, expected) => {
             assert.equal(timeout, 5000);
             return snippets.promise;
         }},
-        "../util/fetch": {fetchPost: (_url, _data, callback) => {
-            window.releaseLayout = () => callback({data: []});
+        "../util/fetch": {fetchPost: (url, _data, callback) => {
+            assert.equal(url, "/api/system/getEmojiConf");
+            layoutRequested.resolve(() => callback({data: []}));
         }},
         "../plugin/loader": {afterLayoutReady() {}},
         "./workspace": {getWindowWorkspaceLayout() {}, activateWindowWorkspace() {}},
@@ -124,8 +133,12 @@ const runRendererCase = async (sources, expected) => {
     }), tabUtil.setTabPosition)
         .then(() => { done = true; });
     assert.equal(loader.getAttribute("aria-label"), "Loading...");
+    const releaseLayout = await Promise.race([
+        layoutRequested.promise,
+        initialized.then(() => assert.fail("window initialized without requesting its layout data")),
+    ]);
     window.releaseInitialization = async () => {
-        window.releaseLayout();
+        releaseLayout();
         const gates = {workspace, state: windowState, snippets};
         Object.entries(gates).forEach(([name, gate]) => {
             if (name !== expected.gate) gate.resolve(false);
@@ -147,6 +160,15 @@ const runRendererCase = async (sources, expected) => {
         const close = document.getElementById("closeWindow");
         const bounds = close.getBoundingClientRect();
         assert.ok(close.contains(document.elementFromPoint(bounds.x + bounds.width / 2, bounds.y + bounds.height / 2)));
+        if (expected.kde) {
+            const left = document.getElementById("windowControlsLeft");
+            assert.equal(close.parentElement, left);
+            assert.ok(wnd.headersElement.getBoundingClientRect().left >= left.getBoundingClientRect().right);
+            document.getElementById("pinWindow").classList.add("fn__none");
+            document.getElementById("windowWorkspace").classList.add("fn__none");
+            assert.equal(document.getElementById("minWindow").getBoundingClientRect().height, bounds.height);
+            assert.ok(bounds.height >= 32);
+        }
         close.click();
         assert.equal(calls.at(-1), "close");
         assert.ok(wnd.element.classList.contains("layout__wnd--center"), "tab position finalized before reveal");
@@ -178,11 +200,12 @@ if (process.versions.electron && process.type === "browser") {
     app.whenReady().then(async () => {
         const watchdog = setTimeout(() => app.exit(1), 45000);
         const sources = {};
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         for (const [key, file] of Object.entries({assets: "util/assets.ts", appearance: "window/appearance.ts",
             paint: "util/windowPaint.ts", loading: "boot/loading.ts", init: "window/init.ts",
             host: "boot/onGetConfig.ts", controls: "boot/windowControls.ts", overlay: "boot/windowControlsOverlay.ts",
-            tabs: "layout/tabUtil.ts", color: "util/color.ts"})) {
+            tabs: "layout/tabUtil.ts", tabletInsets: "layout/androidTabletInsets.ts", tabletTabStrip: "layout/androidTabletTabStrip.ts",
+            macWindowButtons: "boot/macWindowButtons.ts", color: "util/color.ts"})) {
             const source = require("ifdef-loader/preprocessor").parse(
                 fs.readFileSync(path.join(__dirname, "../src", file), "utf8"), {MOBILE: false, BROWSER: false}, false, true);
             sources[key] = ts.transpileModule(source, {
@@ -220,7 +243,8 @@ if (process.versions.electron && process.type === "browser") {
         try {
             for (const expected of [
                 {mode: "light", hex: "#ffffff", background: "rgb(255, 255, 255)", gate: "workspace", document: "finished"},
-                {mode: "dark", hex: "#1e1e1e", background: "rgb(30, 30, 30)", gate: "state", document: "hidden"},
+                {mode: "dark", hex: "#1e1e1e", background: "rgb(30, 30, 30)", gate: "state", document: "hidden",
+                    kde: {left: ["close"], right: ["maximize", "minimize"]}},
                 {mode: "dark", hex: "#234567", background: "rgb(35, 69, 103)", gate: "snippets", document: "removed"},
                 {mode: "dark", hex: "#1e1e1e", background: "rgb(30, 30, 30)", gate: "state", document: "timeout"},
             ]) {

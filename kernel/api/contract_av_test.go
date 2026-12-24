@@ -377,6 +377,47 @@ func TestAVContractListLayout(t *testing.T) {
 	assertAVContractJSONEqual(t, model.NewAttributeViewData(stored), toContractAVAttributeViewData(model.NewAttributeViewData(stored)))
 }
 
+func TestAVContractRenderUnavailableBinding(t *testing.T) {
+	fixture := setupAttributeViewContextFilterAPITest(t)
+	database := fixture.attrView
+	primary := database.GetBlockKeyValues()
+	itemID, blockID := ast.NewNodeID(), ast.NewNodeID()
+	primary.Values = []*av.Value{{
+		ID: ast.NewNodeID(), KeyID: primary.Key.ID, BlockID: itemID, Type: av.KeyTypeBlock,
+		Block: &av.ValueBlock{ID: blockID, Content: "Saved title"},
+	}}
+	database.Views[0].ItemIDs = []string{itemID}
+	if err := av.SaveAttributeView(database); err != nil {
+		t.Fatal(err)
+	}
+	av.UpsertBlockRel(database.ID, fixture.databaseID)
+	const path = "/api/av/renderAttributeView"
+	for _, role := range []model.Role{model.RoleAdministrator, model.RoleAdministrator, model.RoleReader} {
+		response := callAttributeViewContextFilterAPIWithRole(t, path, map[string]any{"id": database.ID}, renderAttributeView, role)
+		requireAPIContract(t, http.MethodPost, path, response)
+		var result struct {
+			Code int
+			Msg  string
+			Data struct{ View *av.Table }
+		}
+		decodeAttributeViewContextFilterAPIResponse(t, response, &result)
+		if result.Code != 0 || result.Msg != "" || result.Data.View == nil {
+			t.Fatalf("render failed: %s", response.Body.String())
+		}
+		rows := result.Data.View.Rows
+		if role == model.RoleReader {
+			if len(rows) != 0 || strings.Contains(response.Body.String(), "Saved title") {
+				t.Fatal("unavailable binding exposed to a published reader")
+			}
+			continue
+		}
+		if len(rows) != 1 || rows[0].ID != itemID || rows[0].GetBlockValue().Block.ID != blockID ||
+			rows[0].GetBlockValue().Block.Content != "Saved title" {
+			t.Fatalf("render lost stored binding: %s", response.Body.String())
+		}
+	}
+}
+
 func TestAVContractRenderWire(t *testing.T) {
 	fixture := setupAttributeViewContextFilterAPITest(t)
 	bundle, err := apicontract.BuildBundle()

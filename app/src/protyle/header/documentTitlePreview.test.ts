@@ -6,9 +6,10 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const browserCases = async (source: string, tabSource: string, styles: Record<string, string>, themes: Record<string, string>) => {
+const browserCases = async (source: string, tabSource: string, layoutSource: string,
+                            styles: Record<string, string>, themes: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
     const requests: Array<{data: {id: string, notebook: string}, reply: (value: unknown) => void}> = [];
     let renders = 0;
@@ -115,8 +116,37 @@ const browserCases = async (source: string, tabSource: string, styles: Record<st
     header.innerHTML = '<span class="item__text"></span>';
     document.body.append(header);
     const label = header.querySelector<HTMLElement>(".item__text");
+    const tab = Object.assign(Object.create(tabExports.Tab.prototype), {headElement: header});
+    const layout = {} as Pick<typeof import("../../layout/util"), "JSONToCenter">;
+    new Function("exports", "require", "window", layoutSource)(layout, (name: string) => {
+        if (name === "../protyle/header/documentTitlePreview") return exports;
+        if (name === "../protyle/util/compatibility") return {isSensitiveLayoutData: () => false};
+        return {};
+    }, {siyuan: {config: {fileTree: {}}}});
+    const restore = () => layout.JSONToCenter({} as Parameters<typeof layout.JSONToCenter>[0], {
+        instance: "Editor", rootId: "document", blockId: "child", notebookId: "box",
+    }, tab);
+    restore();
+    await Promise.resolve();
+    const restored = requests.shift();
+    check.ok(restored, "inactive tabs request the document title before activation");
+    check.deepEqual(restored.data, {id: "document", notebook: "box"});
+    restored.reply(result('<span data-type="strong">Restored</span>', {notebook: "box"}));
+    check.equal(label.querySelector('[data-type="strong"]').textContent, "Restored");
+    check.ok(header.dataset.initdata, "rendering a restored tab leaves the editor lazy");
+    restore();
+    await Promise.resolve();
+    const late = requests.shift();
+    delete header.dataset.initdata;
+    label.textContent = "Active";
+    late.reply(result("Stale", {notebook: "box"}));
+    check.equal(label.textContent, "Active");
+    restore();
+    delete header.dataset.initdata;
+    await Promise.resolve();
+    check.equal(requests.length, 0, "tabs activated during layout restoration use the editor's title request");
     const protyle = {block: {rootID: "document"}, notebookId: "encrypted-box"};
-    const tab = Object.assign(Object.create(tabExports.Tab.prototype), {headElement: header, model: {editor: {protyle}}});
+    tab.model = {editor: {protyle}};
     render(label, "document", "encrypted-box", () => true, result('<span data-type="strong">Styled tab</span>').data);
     check.equal(requests.length, 0, "already loaded title sources do not cause a second request");
     tab.updateTitle("New summary");
@@ -321,10 +351,7 @@ test("document title previews preserve custom font sizes, vertical alignment, in
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 30000,
 }, async () => {
-    const source = transpileModule(readFileSync(path.join(__dirname, "documentTitlePreview.ts"), "utf8"), {
-        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
-    }).outputText;
-    const tabSource = transpileModule(readFileSync(path.join(__dirname, "../../layout/Tab.ts"), "utf8"), {
+    const transpile = (file: string) => transpileModule(readFileSync(path.join(__dirname, file), "utf8"), {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
     const css = (file: string) => compile(path.join(__dirname, file), {logger: {warn() {}, debug() {}}}).css;
@@ -335,7 +362,9 @@ test("document title previews preserve custom font sizes, vertical alignment, in
     };
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-outline-title-test-"));
     const script = path.join(temporary, "run.cjs");
-    const code = "const __name = value => value; (" + browserCases.toString() + ")(" + JSON.stringify(source) + "," + JSON.stringify(tabSource) + "," + JSON.stringify(styles) + "," + JSON.stringify(themes) + ")";
+    const args = [transpile("documentTitlePreview.ts"), transpile("../../layout/Tab.ts"), transpile("../../layout/util.ts"),
+        styles, themes].map(value => JSON.stringify(value)).join(",");
+    const code = "const __name = value => value; (" + browserCases.toString() + ")(" + args + ")";
     writeFileSync(script, `const {app, BrowserWindow, ipcMain} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");

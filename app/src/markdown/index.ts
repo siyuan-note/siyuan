@@ -98,7 +98,10 @@ export const mountMarkdownApplication = async (bridge: MarkdownBridge, root = do
             <button type="button" class="b3-menu__item" id="markdownRecovery" aria-expanded="false" aria-controls="markdownRecoveryPanel"><svg class="b3-menu__icon" aria-hidden="true"><use href="#iconHistory"></use></svg><span class="b3-menu__label" data-label="markdownRecovery"></span></button>
             <hr class="b3-menu__separator">
             <div id="markdownMode"></div>
-            <div id="markdownPreferences"><div id="markdownTheme"></div><div id="markdownFont"></div><div id="markdownFonts" hidden></div></div>
+            <div id="markdownPreferences">
+                <div id="markdownTheme"></div><div id="markdownFont"></div><div id="markdownFonts" hidden></div>
+                <button type="button" class="b3-menu__item" id="markdownFullWidth" role="menuitemcheckbox"><svg class="b3-menu__icon" aria-hidden="true"><use href="#iconWidth"></use></svg><span class="b3-menu__label" data-label="fullWidth"></span><svg class="b3-menu__icon b3-menu__icon--small" aria-hidden="true"><use href="#iconSelect"></use></svg></button>
+            </div>
             <div class="markdown-policy"><p id="markdownNotice" role="status"></p></div>
         </div>
     </details>
@@ -380,6 +383,15 @@ export const mountMarkdownApplication = async (bridge: MarkdownBridge, root = do
                     scheduleResourcePrompt();
                 },
                 onLink: url => {if (current()) void bridge.openLink(url).catch(() => {if (current()) reportError();});},
+                onBlockLink: bridge.openBlockLink && (blockID => {
+                    if (!current()) return;
+                    const unavailable = () => {
+                        if (!current()) return;
+                        actionMessage = text("markdownLinkUnavailable");
+                        render(documentSession.getState());
+                    };
+                    void bridge.openBlockLink(blockID).then(opened => {if (!opened) unavailable();}, unavailable);
+                }),
                 onDocumentLink: prepareDocumentLink && (reference => {
                     if (current()) runAction(() => {
                         if (current()) return openDocumentTarget(() => prepareDocumentLink(reference), "markdownLinkUnavailable");
@@ -425,6 +437,7 @@ export const mountMarkdownApplication = async (bridge: MarkdownBridge, root = do
                 throw new Error("Markdown document initialization was superseded");
             }
             editor = nextEditor;
+            if (preferences.fullWidth) editor.setFullWidth(true);
             modeChoice?.setValue(preferences.mode);
         } catch (error) {
             if (current()) {
@@ -501,7 +514,7 @@ export const mountMarkdownApplication = async (bridge: MarkdownBridge, root = do
             if (frozen) return;
             closeMore();
             runAction(run, ["markdownSave", "markdownSaveAs", "markdownInsertImage", "markdownRetry", "markdownReload", "markdownOverwrite", "markdownResources"].includes(id),
-                ["markdownNew", "markdownOpen", "markdownOpenFolder"].includes(id));
+                ["markdownNew", "markdownOpen", "markdownOpenFolder", "markdownFullWidth"].includes(id));
         });
     };
     action("markdownNew", () => bridge.newDocument());
@@ -652,6 +665,20 @@ export const mountMarkdownApplication = async (bridge: MarkdownBridge, root = do
         icon: {markdownTheme: "iconMode", markdownFont: "iconFont"}[id],
         onChange(value) {if (!frozen) {closeMore(); runAction(() => updatePreferences(patch(value)), false, true);}},
     });
+    const fullWidthButton = control<HTMLButtonElement>("markdownFullWidth");
+    if (["android", "ios", "harmony"].includes(bootstrap.platform)) {
+        fullWidthButton.remove();
+    } else {
+        fullWidthButton.setAttribute("aria-checked", String(Boolean(preferences.fullWidth)));
+        action("markdownFullWidth", async () => {
+            const fullWidth = !preferences.fullWidth;
+            await bridge.preferences({fullWidth});
+            if (disposed) return;
+            preferences = {...preferences, fullWidth};
+            editor?.setFullWidth(fullWidth);
+            fullWidthButton.setAttribute("aria-checked", String(fullWidth));
+        });
+    }
     appearanceMenu = createMarkdownSubmenu({
         element: control("markdownPreferences"), label: text("appearance"), icon: "iconTheme",
         onClose() {themeChoice?.close(); fontChoice?.close(); fontsChoice?.close();},

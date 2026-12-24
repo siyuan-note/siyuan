@@ -811,6 +811,7 @@ export const updateTableTitle = (protyle: IProtyle, nodeElement: Element) => {
     window.siyuan.menus.menu.remove();
     const html = nodeElement.outerHTML;
     openInputDialog({
+        titleIcon: "iconTable",
         title: window.siyuan.languages.table,
         label: window.siyuan.languages.title,
         value: captionElement?.textContent || "",

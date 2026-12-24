@@ -9,7 +9,7 @@ const run = async () => {
     app.commandLine.appendSwitch("disable-gpu");
     await app.whenReady();
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false, offscreen: true}});
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const compile = file => ts.transpileModule(readFileSync(path.join(__dirname, "../src", file), "utf8"), {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
     }).outputText;

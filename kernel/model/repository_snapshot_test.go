@@ -14,6 +14,7 @@ import (
 	"time"
 
 	"github.com/siyuan-note/dejavu"
+	"github.com/siyuan-note/dejavu/entity"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -72,6 +73,50 @@ func TestSnapshotFullCheckPreservedAttributes(t *testing.T) {
 	}
 	if _, err = os.Stat(filepath.Join(util.DataDir, "assets", "file.bin")); !os.IsNotExist(err) {
 		t.Fatalf("full check downloaded deferred resource: %v", err)
+	}
+}
+
+func TestSnapshotAssetPreviewPreservesRepoPath(t *testing.T) {
+	const boxID = "20240101000000-abcdefg"
+	for _, tc := range []struct{ name, source, preview string }{
+		{"workspace", "/assets/image.png", "repo/diff/assets/image.png"},
+		{"document", "/" + boxID + "/20240102000000-abcdefg/assets/image.png", "repo/diff/" + boxID + "/assets/image.png"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			_, repo, _ := prepareAssetDownloadRepoTest(t)
+			source := filepath.Join(util.DataDir, tc.source)
+			if err := os.MkdirAll(filepath.Dir(source), 0755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(source, []byte("image"), 0644); err != nil {
+				t.Fatal(err)
+			}
+			id, _, err := CreateRepoSnapshot("before preview")
+			if err != nil {
+				t.Fatal(err)
+			}
+			file := repoSnapshotTestFile(t, repo, id, tc.source)
+			title, preview, _, _, err := OpenRepoSnapshotFile(file.ID)
+			if err != nil || title != tc.source || preview != tc.preview {
+				t.Fatalf("preview: title=%q path=%q err=%v", title, preview, err)
+			}
+			if changed, err := CheckRepoSnapshot(); err != nil || changed {
+				t.Errorf("check after preview: changed=%v err=%v", changed, err)
+			}
+			if err = os.WriteFile(source, []byte("updated image"), 0644); err != nil {
+				t.Fatal(err)
+			}
+			after, created, err := CreateRepoSnapshot("after preview")
+			if err != nil || !created || after == id {
+				t.Fatalf("snapshot after preview: created=%v err=%v", created, err)
+			}
+			if got := repoSnapshotTestContent(t, repo, id, tc.source); got != "image" {
+				t.Fatalf("original snapshot content: %q", got)
+			}
+			if got := repoSnapshotTestContent(t, repo, after, tc.source); got != "updated image" {
+				t.Fatalf("new snapshot content: %q", got)
+			}
+		})
 	}
 }
 
@@ -142,6 +187,15 @@ func TestSnapshotKnownAssetChangesPreservedAttributes(t *testing.T) {
 
 func repoSnapshotTestContent(t *testing.T, repo *dejavu.Repo, id, path string) string {
 	t.Helper()
+	data, err := repo.OpenFile(repoSnapshotTestFile(t, repo, id, path))
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
+func repoSnapshotTestFile(t *testing.T, repo *dejavu.Repo, id, path string) *entity.File {
+	t.Helper()
 	index, err := repo.GetIndex(id)
 	if err != nil {
 		t.Fatal(err)
@@ -152,15 +206,11 @@ func repoSnapshotTestContent(t *testing.T, repo *dejavu.Repo, id, path string) s
 	}
 	for _, file := range files {
 		if file.Path == path {
-			data, readErr := repo.OpenFile(file)
-			if readErr != nil {
-				t.Fatal(readErr)
-			}
-			return string(data)
+			return file
 		}
 	}
 	t.Fatalf("file missing from snapshot: %s", path)
-	return ""
+	return nil
 }
 
 func TestSearchRepoSnapshot(t *testing.T) {

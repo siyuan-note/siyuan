@@ -6,7 +6,7 @@
 		"id": "20211226123154-fd5e001",
 		"title": "日記",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613181022-74zgp84",
-				"updated": "20261201183337"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613181022-88c91z2",
-				"updated": "20260613181022"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "日記是一種按日期快速創建和定位文件的方式。可用於記錄每日生活、工作日誌、每日待辦等。"
+					"Data": "用日記依日期記錄生活、工作或待辦。想回顧某一天時，可以依日期找到當天的筆記。"
 				}
 			]
 		},
@@ -49,7 +49,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "創建和打開"
+					"Data": "建立和開啟"
 				}
 			]
 		},
@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 開啟今天的日記，寫下一項待辦。再從同一入口開啟一次，看看是否回到剛寫下的那一項。要調整日記的存放位置或初始內容，可在下方設定筆記本的存放路徑和範本。"
+					"Data": " 開啟今天的日記。當天的日記還不存在時，思源會自動建立。"
 				}
 			]
 		},
@@ -115,49 +115,26 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入口"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：頂部主選單中點擊「日記」按鈕，或使用快捷鍵 "
+									"Data": "快速鍵為 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
+									"TextMarkTextContent": "Alt+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "+"
+									"Data": "（macOS 為 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
+									"TextMarkTextContent": "⌃+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​（macOS 上 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​）"
+									"Data": "）"
 								}
 							]
 						}
@@ -184,13 +161,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "快捷行爲"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：使用快捷鍵打開日記時，沿用上次選擇的筆記本"
+									"Data": "用快速鍵開啟日記時，思源會沿用上次選擇的筆記本"
 								}
 							]
 						}
@@ -223,7 +195,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源會依所選筆記本當天的存放路徑與文件名稱開啟日記，找不到時就會新建。請檢查上次使用的筆記本，以及原日記是否已移動或改名。即使日記的日期屬性沒變，原路徑也可能已經沒有這份文件。"
+					"Data": "從選單或用快捷鍵開啟日記時，思源會在所選筆記本裡依路徑和文件名稱尋找，找不到就會新增。請先確認是否選對了筆記本，再看看原本的日記是否已改名或移動。"
 				}
 			]
 		},
@@ -252,7 +224,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在筆記本右鍵選單中打開 "
+					"Data": "右鍵點選筆記本，開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -261,7 +233,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，在新建日記設定中設定："
+					"Data": "，找到新增日記的選項。"
 				}
 			]
 		},
@@ -301,7 +273,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "：設定日記文件在筆記本下的存放路徑，支援"
+									"Data": " 決定日記放在哪裡、叫什麼名字。可以用"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -312,7 +284,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ""
+									"Data": "自動填入日期"
 								}
 							]
 						},
@@ -455,17 +427,13 @@
 															},
 															"Children": [
 																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
 																	"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "​ — 根目錄下按日分組"
+																	"Data": " — 從筆記本根目錄開始，按年、月分組，以當天的日期（如 25）命名文件"
 																}
 															]
 														}
@@ -506,7 +474,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "（可選）：選擇一個已有的文件作爲日記範本，創建新日記時自動以範本內容作爲初始內容。常用於預設每日待辦結構、日報範本等場景"
+									"Data": "（可選）可以選用已有文件。新增日記時，思源會自動填入其中的內容，比如每天的待辦清單"
 								}
 							]
 						}
@@ -598,7 +566,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "未填寫年份時使用目前年份。候選項會顯示實際文件名稱或範本解析的建立名稱、完整路徑和目標日期，已有日記的圖示支援浮窗預覽。對於 "
+					"Data": "省略年份時，思源按今年查詢。每個選項都會顯示日記的標題、完整路徑和日期。已有的日記可透過圖示預覽。日期無效或有多種讀法時（如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -607,7 +575,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 等有歧義的表達或無效日期，不顯示日記候選。可改用 "
+					"Data": "），只會搜尋普通文件。可以改用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -616,7 +584,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 格式，一般文件搜尋仍可使用。"
+					"Data": " 指明年月日。"
 				}
 			]
 		},
@@ -630,7 +598,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "已選取日記筆記本時，候選項使用上次選取的筆記本；尚未選取或原筆記本無法使用時，候選項會顯示各可用筆記本的完整路徑，選取時儲存日記筆記本。未選取候選不會建立文件。加密筆記本內只能引用本筆記本的日記，一般筆記本不能引用加密筆記本的日記。"
+					"Data": "思源會先在上次選擇的筆記本中尋找日記。第一次使用或原筆記本無法使用時，可以依完整路徑選擇。只有選取候選項目才可能新增日記。加密筆記本只能引用該筆記本的日記，一般筆記本不能引用加密筆記本的日記。"
 				}
 			]
 		},
@@ -770,7 +738,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "輸入和查看候選不會建立文件。尚未建立的日記顯示「新建日記」和日曆加號圖示。建立請求送出後移動游標，區塊引用仍插入原輸入位置；原內容被修改或刪除時不覆蓋新的內容。選取後優先依日記日期屬性查找目標筆記本中的日記，包括已移動或重新命名但保留該屬性的文件。多篇符合時優先選擇範本名稱和位置對應的文件，否則依 ID 升序選擇。若一般按鈕另建了範本位置的日記，日期候選會改為優先選擇它。沒有日期屬性符合時，再沿用或建立範本位置的文件並插入區塊引用。兩個入口沿用既有文件時均不會重新套用內容範本。路徑範本、內容範本中的 now 和日記日期屬性使用目標日期，實際建立和更新時間保持真實操作時間。"
+					"Data": "按日期引用時，思源先依日期屬性找日記，所以改名或移動過的日記也能找到。找不到時，再按路徑範本開啟或新增。已有日記不會重新套用正文範本。範本中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 使用所選日期，建立和更新時間按實際操作記錄。"
 				}
 			]
 		}

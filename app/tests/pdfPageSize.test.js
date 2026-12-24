@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const browserCases = async (renderSource, persistSource) => {
     const check = require("node:assert/strict");
@@ -27,10 +27,10 @@ const browserCases = async (renderSource, persistSource) => {
         },
         send: (_channel, options) => exported = options,
     };
-    const renderPDF = new Function("Constants", "ipcRenderer", "getAvailableExportPath", "getHostCapabilities",
+    const renderPDF = new Function("Constants", "ipcRenderer", "getAvailableExportPath", "getHostCapabilities", "getJSEmbedRestriction",
         "getIconScript", "getSnippetCSS", "getSnippetJS", "getExportLanguages", "setInlineStyle", "getCustomFontStyle",
         "getPluginStyle", "fetchPost", "headingPageBreakControls", "replaceLocalPath", renderSource + ";return renderPDF;")(
-        Constants, ipcRenderer, async () => "", () => ({}), () => "", () => "", () => "", () => "{}",
+        Constants, ipcRenderer, async () => "", () => ({}), () => undefined, () => "", () => "", () => "", () => "{}",
         async () => "", async () => "", async () => "", (_url, data) => html = data.content, () => "", name => name);
     const tick = () => new Promise(resolve => setTimeout(resolve, 30));
     const open = async (pageSize = "A4") => {

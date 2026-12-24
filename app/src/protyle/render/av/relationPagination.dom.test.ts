@@ -7,7 +7,7 @@ for (const [name, excludeSelected, attributePanel, rememberSort] of [
     ["relation selection preserves pages and position with stable offsets", false, false],
     ["relation selection preserves pages and position with shifting offsets", true, false],
     ["attribute relation search and edits survive panel replacement", false, true],
-    ["relation candidate sort persists per source field and recovers from a deleted sort column", false, false, true],
+    ["relation candidate sort persists per field and resets on demand or after column deletion", false, false, true],
 ] as const) {
     test(name, {
         timeout: 45000, skip: !canRunBrowser,
@@ -170,6 +170,7 @@ for (const [name, excludeSelected, attributePanel, rememberSort] of [
                 const storageKey = storagePrefix + "source:relation";
                 const header = () => menu.querySelector<HTMLElement>('[role="columnheader"]');
                 header().click();
+                equal(requests.at(-1).data.sort, {column: "primary", order: "ASC"}, "The first click sorts ascending");
                 await respond();
                 header().click();
                 await respond();
@@ -198,6 +199,22 @@ for (const [name, excludeSelected, attributePanel, rememberSort] of [
                     equal(requests.at(-1).data.sort, undefined, "A different source field or target starts with the default order");
                     other.close();
                 }
+                const reset = openMenu();
+                await respond();
+                const resetHeader = () => reset.reopened.querySelector<HTMLElement>('[role="columnheader"]');
+                resetHeader().dispatchEvent(new KeyboardEvent("keydown", {key: " ", bubbles: true}));
+                equal(requests.at(-1).data.sort, undefined, "Activating a descending header restores the default order");
+                equal(requests.at(-1).data.page, 1, "Reset starts on the first page");
+                equal(requests.at(-1).data.selectedBlockIDs, initialIDs, "Reset keeps the selected order");
+                await respond();
+                equal(resetHeader().getAttribute("aria-sort"), "none", "Reset clears the sort indicator");
+                equal(window.siyuan.storage[storageKey], undefined, "Reset clears the in-memory sort");
+                equal(persisted[storageKey], undefined, "Reset clears the saved sort");
+                reset.close();
+                const afterReset = openMenu();
+                equal(requests.at(-1).data.sort, undefined, "Reopening keeps the default order");
+                afterReset.close();
+
                 window.siyuan.storage[storageKey] = persisted[storageKey] = {targetAVID: "target", column: "removed", order: "ASC"};
                 const stale = openMenu();
                 await respond(requests.at(-1), -1);

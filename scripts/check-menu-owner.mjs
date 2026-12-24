@@ -1,11 +1,9 @@
 import {readFileSync, readdirSync} from "node:fs";
 import {dirname, join, relative} from "node:path";
 import {fileURLToPath} from "node:url";
-import {createRequire} from "node:module";
+import * as ts from "../app/src/testSupport/typescript.mts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const require = createRequire(join(root, "app/package.json"));
-const ts = require("typescript");
 const calls = new Map();
 const violations = [];
 
@@ -39,14 +37,14 @@ const scan = directory => {
         const file = join(directory, entry.name);
         if (entry.isDirectory()) { scan(file); continue; }
         if (!file.endsWith(".ts") || file.endsWith(".d.ts") || file.endsWith(".test.ts")) { continue; }
-        const source = ts.createSourceFile(file, readFileSync(file, "utf8"), ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(file, "utf8"));
         const menuVariables = new Set();
         const findMenus = node => {
             if (ts.isVariableDeclaration(node) && node.initializer && ts.isNewExpression(node.initializer) &&
                 /Menu$/.test(node.initializer.expression.getText())) {
                 menuVariables.add(node.name.getText());
             }
-            ts.forEachChild(node, findMenus);
+            node.forEachChild(findMenus);
         };
         findMenus(source);
         const path = relative(root, file).replaceAll("\\", "/");
@@ -69,7 +67,7 @@ const scan = directory => {
                     }
                 }
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
     }

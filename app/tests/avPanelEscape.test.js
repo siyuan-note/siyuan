@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const path = require("node:path");
 const os = require("node:os");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 
 const sources = mobile => {
@@ -11,7 +11,7 @@ const sources = mobile => {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
     }).outputText;
     const declaration = (file, name) => {
-        const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, read(file));
         return source.statements.find(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(item => item.name.getText(source) === name)).getText(source);
     };
@@ -53,9 +53,15 @@ const runCases = async (compiled, mobile) => {
         return selection.focusBlock(element);
     };
     let submissions = 0;
+    let respond;
     const panel = load(compiled.panel, {
+        "../../../util/fetch": {fetchPost: (_url, _payload, callback) => {respond = callback;}},
+        "./renderData": {isAVRenderData: () => true},
         "./panels/registry": {getAVPanelDescriptor: () => ({
-            render: context => {context.html = "<input>"; return true;},
+            render: context => {
+                context.html = context.options.type === "date" ? '<input type="checkbox"><input data-date-endpoint>' : "<input>";
+                return true;
+            },
             bind: context => {context.closeCB = () => submissions++;},
         })},
         "./groups": {getPageSize: () => ({unGroupPageSize: 50, groupPageSize: {}})},
@@ -97,11 +103,15 @@ const runCases = async (compiled, mobile) => {
             cellElements: cells, data: {viewType: "table"}});
         const element = document.querySelector(".av__panel");
         check.ok(element);
-        element.querySelector("input").focus();
+        if (type === "date") {
+            check.equal(document.activeElement, element.querySelector("[data-date-endpoint]"), "Opening a date focuses the field after the switches");
+        } else {
+            element.querySelector("input").focus();
+        }
         return element;
     };
     const escape = () => {
-        const input = document.querySelector(".av__panel input");
+        const input = document.querySelector(".av__panel input:not([type=checkbox])");
         const event = new KeyboardEvent("keydown", {key: "Escape", bubbles: true, cancelable: true});
         let failure;
         input.addEventListener("keydown", event => {
@@ -139,6 +149,18 @@ const runCases = async (compiled, mobile) => {
             }
         }
     }
+    const pending = setup();
+    pending.cell.dataset.dtype = "date";
+    panel.openMenuPanel({protyle: pending.protyle, blockElement: pending.block, type: "date", cellElements: [pending.cell]});
+    const settings = document.createElement("div");
+    settings.tabIndex = -1;
+    document.body.append(settings);
+    window.siyuan.dialogs.push({element: settings});
+    settings.focus();
+    respond({code: 0, data: {viewType: "table"}});
+    check.equal(document.querySelector(".av__panel"), null, "A late date response cannot cover settings");
+    check.equal(document.activeElement, settings);
+    window.siyuan.dialogs.pop();
     // 虚拟渲染移除选中标记后，面板仍使用记录的显示实例恢复焦点。
     const refreshed = setup();
     const refreshedPanel = open(refreshed);

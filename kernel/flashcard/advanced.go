@@ -53,6 +53,7 @@ type AdvancedSourceRequest struct {
 	BlockMetadata        []BlockMetadata           `json:"-"`
 	Mode                 string                    `json:"mode"`
 	BlockIDs             []string                  `json:"blockIDs"`
+	ContextBlockIDs      []string                  `json:"contextBlockIDs,omitempty"`
 	ClozeGroups          []AdvancedClozeGroup      `json:"clozeGroups,omitempty"`
 	InlineOcclusions     []AdvancedInlineOcclusion `json:"inlineOcclusions,omitempty"`
 	ReviewSetIDs         []string                  `json:"reviewSetIDs,omitempty"`
@@ -72,6 +73,7 @@ type AdvancedSourceUpdateRequest struct {
 	ExpectedRevision     string                    `json:"expectedRevisionID"`
 	Mode                 string                    `json:"mode"`
 	BlockIDs             []string                  `json:"blockIDs"`
+	ContextBlockIDs      []string                  `json:"contextBlockIDs,omitempty"`
 	ClozeGroups          []AdvancedClozeGroup      `json:"clozeGroups,omitempty"`
 	InlineOcclusions     []AdvancedInlineOcclusion `json:"inlineOcclusions,omitempty"`
 	UpdatedAt            int64                     `json:"updatedAt"`
@@ -297,7 +299,8 @@ func (store *Store) UpdateAdvancedSource(ctx context.Context,
 func (request AdvancedSourceUpdateRequest) createRequest() AdvancedSourceRequest {
 	return AdvancedSourceRequest{
 		OperationID: request.OperationID, SourceID: request.SourceID, Mode: request.Mode,
-		BlockIDs: request.BlockIDs, ClozeGroups: request.ClozeGroups, InlineOcclusions: request.InlineOcclusions,
+		BlockIDs: request.BlockIDs, ContextBlockIDs: request.ContextBlockIDs,
+		ClozeGroups: request.ClozeGroups, InlineOcclusions: request.InlineOcclusions,
 		CreatedAt: request.UpdatedAt, ImageConfig: request.ImageConfig,
 		CorrectOptionIndexes: request.CorrectOptionIndexes, RandomizeOptions: request.RandomizeOptions,
 		DistractorQuery: request.DistractorQuery, DynamicDistractors: request.DynamicDistractors,
@@ -633,13 +636,17 @@ func (request *AdvancedSourceRequest) validateDraft() error {
 	if request.Mode != AdvancedModeTypedAnswer && request.TypedConfig != nil {
 		return errors.New("non-typed flashcard mode must not contain typed answer configuration")
 	}
+	if len(request.ContextBlockIDs) != 0 && (request.Mode != AdvancedModeCloze ||
+		len(request.InlineOcclusions) != 0 || len(request.ClozeGroups) == 0) {
+		return errors.New("context blocks require explicit whole-block cloze groups")
+	}
 	switch request.Mode {
 	case AdvancedModeCloze:
 		if request.ImageConfig != nil || len(request.CorrectOptionIndexes) != 0 || request.DistractorQuery != nil ||
 			request.DynamicDistractors != 0 || request.RandomizeOptions {
 			return errors.New("text flashcard mode must not contain image or choice configuration")
 		}
-		if err := validateAdvancedClozeGroups(request.BlockIDs, request.ClozeGroups); err != nil {
+		if err := validateAdvancedClozeGroups(request.BlockIDs, request.ContextBlockIDs, request.ClozeGroups); err != nil {
 			return err
 		}
 		if err := validateAdvancedInlineOcclusions(request.BlockIDs, request.InlineOcclusions,
@@ -721,13 +728,19 @@ func (request *AdvancedSourceRequest) validateDraft() error {
 	return validateUniqueStrings("advanced flashcard review set IDs", request.ReviewSetIDs, false)
 }
 
-func validateAdvancedClozeGroups(blockIDs []string, groups []AdvancedClozeGroup) error {
+func validateAdvancedClozeGroups(blockIDs, contextBlockIDs []string, groups []AdvancedClozeGroup) error {
 	if len(groups) == 0 {
 		return nil
 	}
-	available := make(map[string]struct{}, len(blockIDs))
-	for _, blockID := range blockIDs {
-		available[blockID] = struct{}{}
+	available := stringSet(blockIDs)
+	for _, blockID := range contextBlockIDs {
+		if _, found := available[blockID]; !found {
+			return fmt.Errorf("unknown or duplicate advanced cloze context block [%s]", blockID)
+		}
+		delete(available, blockID)
+	}
+	if len(available) == 0 {
+		return errors.New("advanced cloze requires at least one block to hide")
 	}
 	assigned := make(map[string]struct{}, len(blockIDs))
 	groupIDs := map[string]struct{}{}
@@ -768,7 +781,7 @@ func validateAdvancedClozeGroups(blockIDs []string, groups []AdvancedClozeGroup)
 	if hasOcclusionGroups {
 		return nil
 	}
-	for _, blockID := range blockIDs {
+	for blockID := range available {
 		if _, found := assigned[blockID]; !found {
 			return fmt.Errorf("advanced cloze block [%s] has no group", blockID)
 		}
@@ -855,11 +868,12 @@ func buildAdvancedSource(request AdvancedSourceRequest) (CardSource, []CardSourc
 	}
 	references := make([]CardSourceRef, 0, len(request.BlockIDs))
 	occlusionIDs := make([]string, len(request.BlockIDs))
+	contextBlocks := stringSet(request.ContextBlockIDs)
 	for index, blockID := range request.BlockIDs {
 		occlusionID := DeterministicID("advanced-occlusion", request.SourceID, blockID)
 		occlusionIDs[index] = occlusionID
 		role := "occlusion:" + occlusionID
-		if len(request.InlineOcclusions) != 0 {
+		if _, contextOnly := contextBlocks[blockID]; contextOnly || len(request.InlineOcclusions) != 0 {
 			role = "content"
 		}
 		references = append(references, CardSourceRef{
@@ -940,8 +954,9 @@ func advancedClozeConfig(request AdvancedSourceRequest, occlusionIDs []string) C
 		}
 		return ret
 	}
-	ret := ClozeGenerationConfig{Occlusions: make([]ClozeOcclusion, len(request.BlockIDs))}
+	ret := ClozeGenerationConfig{}
 	if len(request.ClozeGroups) == 0 {
+		ret.Occlusions = make([]ClozeOcclusion, len(request.BlockIDs))
 		ret.Groups = make([]ClozeGroup, len(request.BlockIDs))
 		for index, blockID := range request.BlockIDs {
 			groupID := DeterministicID("advanced-cloze-group", request.SourceID, blockID)
@@ -960,8 +975,10 @@ func advancedClozeConfig(request AdvancedSourceRequest, occlusionIDs []string) C
 		}
 	}
 	for index, blockID := range request.BlockIDs {
-		ret.Occlusions[index] = ClozeOcclusion{ID: occlusionIDs[index], GroupIDs: groupIDsByBlock[blockID],
-			DisplayOrder: index}
+		if groupIDs := groupIDsByBlock[blockID]; len(groupIDs) != 0 {
+			ret.Occlusions = append(ret.Occlusions, ClozeOcclusion{ID: occlusionIDs[index], GroupIDs: groupIDs,
+				DisplayOrder: index})
+		}
 	}
 	return ret
 }

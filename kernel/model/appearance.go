@@ -12,7 +12,6 @@ import (
 	"time"
 
 	"github.com/88250/gulu"
-	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/bazaar"
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -33,18 +32,26 @@ func InitAppearance() {
 	}
 
 	from := filepath.Join(util.WorkingDir, "appearance")
-	if err := filelock.CopyWritable(from, util.AppearancePath); err != nil {
+	start := time.Now()
+	stats, err := installAppearanceResources(from, util.AppearancePath, filepath.Join(util.TempDir, "appearance-verified.json"))
+	if err != nil {
 		logging.LogErrorf("copy appearance resources from [%s] to [%s] failed: %s", from, util.AppearancePath, err)
 		util.ReportFileSysFatalError(err)
 		return
 	}
 
+	logging.LogInfof("installed appearance resources [copied=%d, compared=%d, reused=%d, chmod=%d, elapsed=%s]",
+		stats.copied, stats.compared, stats.reused, stats.chmod, time.Since(start))
+
 	if err := util.CleanupLegacyFonts(util.AppearancePath); err != nil {
 		logging.LogWarnf("clean up legacy fonts failed: %s", err)
 	}
 
+	start = time.Now()
 	refreshAppearanceConfig()
+	refreshed := time.Now()
 	util.InitEmojiChars()
+	logging.LogInfof("loaded appearance [themes and icons=%s, emojis=%s]", refreshed.Sub(start), time.Since(refreshed))
 }
 
 // refreshAppearanceConfig 按完整可用的包刷新本机外观选择，缺失或不兼容时使用内置资源。

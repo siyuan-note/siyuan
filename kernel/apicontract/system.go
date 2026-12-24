@@ -23,6 +23,12 @@ type SystemFileTraversalData struct {
 type SystemPathRequest struct {
 	Path string `json:"path"`
 }
+
+// SystemMobileWorkspaceSelection 是本机所有工作空间共用的启动选项，默认关闭。
+type SystemMobileWorkspaceSelection struct {
+	Enabled bool `json:"enabled"`
+}
+
 type SystemWorkspaceCheckData struct {
 	IsWorkspace bool `json:"isWorkspace"`
 }

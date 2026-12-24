@@ -27,7 +27,7 @@ var ImageTool = &Tool{
 	Name:  "image",
 	Title: "Document images",
 	Description: "List and understand local images referenced by a SiYuan document, or generate an image asset. " +
-		"Use list before analyze. analyze only attaches the selected image to the current Agent model; it does not return a separate analysis. Answer the user's image question after inspecting the attachment. " +
+		"Use list before analyze. analyze returns the selected image as MCP image content or attaches it to the current Agent model. It does not return a separate analysis. Answer the user's image question after inspecting the attachment. " +
 		"generate creates a reusable image asset in the target document's notebook.",
 	InputSchema: ToolSchema{
 		Type: "object",
@@ -328,7 +328,7 @@ func imageJSON(value any) CallToolResult {
 	if err != nil {
 		return imageError(err.Error())
 	}
-	return CallToolResult{Content: []ContentItem{{Type: "text", Text: string(data)}}}
+	return CallToolResult{Content: []ContentItem{{Type: "text", Text: string(data)}}, StructuredContent: value, StructuredContentSet: true}
 }
 
 func imageError(message string) CallToolResult {

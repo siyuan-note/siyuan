@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "content" as *;
 @use "toolbar" as *;
 @use "wysiwyg" as *;
@@ -199,6 +200,13 @@
     > button {
       flex-shrink: 0;
     }
+
+    // 窄窗口中块标纵向排列，较窄的折叠三角形也要对齐列中心。
+    > button[data-type="NodeCallout"],
+    > button[data-type="fold"] {
+      display: flex;
+      justify-content: center;
+    }
   }
 
   &[data-scrollable="true"] span {
@@ -398,6 +406,10 @@
       display: none;
     }
 
+    > .block__icon:focus-visible {
+      outline-offset: -1px;
+    }
+
     > .protyle-breadcrumb__icon:not(:first-child) {
       margin-left: 8px;
     }
@@ -431,6 +443,22 @@
     .b3-tooltips {
       height: 22px;
       flex-shrink: 0;
+    }
+  }
+
+  &__toggle {
+    display: inline-flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    -webkit-tap-highlight-color: transparent;
+
+    &:enabled:active > .protyle-breadcrumb__icon {
+      background-color: var(--b3-list-icon-hover);
+    }
+
+    &:focus-visible > .protyle-breadcrumb__icon {
+      @include mixin.focus-ring(2px, 2px);
     }
   }
 
@@ -532,17 +560,17 @@
       height: 16px;
       width: 16px;
       flex-shrink: 0;
-      color: var(--b3-theme-on-surface);
-
-      &:hover {
-        color: var(--b3-theme-on-background);
-      }
+      color: inherit;
     }
 
-    &:hover,
-    &--active {
+    &:hover:not(.protyle-breadcrumb__item--active) {
       color: var(--b3-theme-on-background);
       background-color: var(--b3-list-hover);
+    }
+
+    &--active {
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
+      background-color: var(--b3-list-focus, var(--b3-list-hover));
     }
   }
 }
@@ -557,6 +585,11 @@
   overflow: auto;
   flex: 1;
   scrollbar-gutter: stable;
+
+  // 仅在滚动经过数据库时提示浏览器复用滚动图层，避免长期占用合成资源。
+  &--av-scrolling {
+    will-change: scroll-position;
+  }
 
   &:focus {
     outline: none;
@@ -690,8 +723,7 @@
     }
 
     &:focus-visible {
-      outline: 1px solid var(--b3-theme-primary);
-      outline-offset: -1px;
+      @include mixin.focus-ring(1px, -1px);
     }
   }
 
@@ -884,7 +916,8 @@
   }
 }
 
-.protyle-top:hover .protyle-background--enable {
+.protyle-top:hover .protyle-background--enable,
+.protyle-top:focus-within .protyle-background--enable {
   .protyle-background__action,
   .protyle-background__img .protyle-icons {
     opacity: .86;
@@ -923,6 +956,16 @@
   &__action {
     transition: opacity 150ms linear;
     opacity: 0;
+  }
+
+  // 标签和文档操作共享一行，窄栏或长译文仍能自然换行。
+  .b3-chips__doctag,
+  &__ia > .protyle-background__action {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    vertical-align: top;
+    max-width: 100%;
   }
 
   &--hide-actions &__action {
@@ -993,6 +1036,23 @@
 
   &:hover .protyle-title__icon {
     opacity: 1;
+  }
+
+  > .protyle-attr {
+    top: -14px;
+    max-width: 100%;
+    font-variant-numeric: tabular-nums;
+
+    > div:not(.protyle-attr--refcount) {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+      border-radius: var(--b3-border-radius);
+
+      &:hover {
+        background-color: var(--b3-list-hover);
+      }
+    }
   }
 
   &[custom-riff-decks]:not([data-flashcard-source]),
@@ -1090,7 +1150,7 @@
   min-height: 0;
   max-height: min(60vh, 640px);
   overflow: auto;
-  padding: 16px 24px;
+  padding: var(--b3-ui-dialog-content-padding, 16px);
   background-color: transparent;
 
   > .protyle-content,
@@ -1323,6 +1383,19 @@
 .table__cell-editor .protyle-wysiwyg > .h6 {
   // 单元格已提供侧边留白，多段落和标题与普通文本使用相同的对齐边界。
   padding-inline: 0;
+}
+
+// 单元格已有上下留白，仅去掉首尾段落靠近边框的间距，保留段落之间的间距。
+.table__cell-rich > .p:first-child,
+.table__cell-editor .protyle-wysiwyg > .p:first-child {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.table__cell-rich > .p:last-child,
+.table__cell-editor .protyle-wysiwyg > .p:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
 }
 
 .protyle-wysiwyg [data-type="NodeTable"] {

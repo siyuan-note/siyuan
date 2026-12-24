@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "公开查询表包括 "
+					"Data": "用 SQL 可以查询内容块（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,11 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（内容块）"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
+					"Data": "）、行级元素（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -41,11 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（行级元素）"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
+					"Data": "）、资源文件引用（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -54,11 +46,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（资源文件引用）"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
+					"Data": "）、块属性（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -67,11 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（块属性）"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
+					"Data": "）、块引用（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -80,11 +64,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（块引用）"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "和"
+					"Data": "）和文件注解引用（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -93,11 +73,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "（资源文件标注引用）"
+					"Data": "）。下表列出了最常用的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "blocks"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。下方列出了 blocks 表结构，其他表可通过同一 SQL 查询接口使用。"
+					"Data": " 表的字段。"
 				}
 			]
 		},
@@ -619,15 +604,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "内容块类型，参考"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210210103523-ombf290",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "这里"
+									"TextMarkTextContent": "内容块类型及取值"
 								}
 							]
 						}
@@ -653,15 +634,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "内容块子类型，参考"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210210103411-tcbcjja",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "这里"
+									"TextMarkTextContent": "内容块子类型及取值"
 								}
 							]
 						}
@@ -862,7 +839,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果不指定 "
+									"Data": "未指定 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -871,7 +848,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，则最多只返回前 64 条结果，可以在 "
+									"Data": " 时，默认最多返回 64 条结果。要调整上限，打开 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -895,10 +872,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "搜索结果显示数"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 进行调整"
 								}
 							]
 						}

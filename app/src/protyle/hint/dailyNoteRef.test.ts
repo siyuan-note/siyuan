@@ -4,9 +4,9 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {setImmediate} from "node:timers/promises";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const source = createSourceFile("extend.ts", readFileSync(join(__dirname, "extend.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("extend.ts", readFileSync(join(__dirname, "extend.ts"), "utf8"));
 const declaration = source.statements.find(node => isVariableStatement(node) &&
     node.declarationList.declarations.some(item => item.name.getText(source) === "hintRef"));
 assert.ok(declaration);

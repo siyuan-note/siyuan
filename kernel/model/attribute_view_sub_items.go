@@ -136,6 +136,19 @@ func (tx *Transaction) changeAttributeViewSubItems(op *Operation) error {
 			return errors.New("database sub-items are disabled")
 		}
 		view.SubItemsDisplay = display
+	case "setAttrViewSubItemsFilterRootsOnly":
+		rootsOnly, ok := op.Data.(bool)
+		if !ok {
+			return errors.New("database sub-item filter scope requires a boolean")
+		}
+		view, e := resolveAttributeViewView(current, op.ViewID, "", op.BlockID)
+		if e != nil {
+			return e
+		}
+		if !current.HasSubItems() || view.SubItemsDisplay != "nested" || (view.LayoutType != av.LayoutTypeTable && view.LayoutType != av.LayoutTypeList) {
+			return errors.New("database sub-item filter scope requires a nested table or list")
+		}
+		view.SubItemsFilterRootsOnly = rootsOnly
 	case "reparentAttrViewItems", "promoteAttrViewItems", "duplicateAttrViewSubtree":
 		if !current.HasSubItems() {
 			return errors.New("database sub-items are disabled")
@@ -307,6 +320,46 @@ func pruneSubItemGroupOrders(view *av.View, rootByID map[string]string) {
 			return false
 		})
 	}
+}
+
+func validateAttributeViewInsertNextSibling(attrView *av.AttributeView, op *Operation) error {
+	view := attrView.GetView(op.ViewID)
+	if !attrView.HasSubItems() || view == nil || view.SubItemsDisplay != "nested" {
+		return errors.New("database sibling insertion requires a nested view")
+	}
+	index, err := attrView.BuildSubItemsIndex()
+	if err != nil {
+		return err
+	}
+	if parent, exists := index.Parents[op.NextID]; !exists || parent != op.ParentID {
+		return errors.New("database insertion requires a sibling anchor")
+	}
+	return nil
+}
+
+func orderInsertedAttributeViewSubItems(attrView *av.AttributeView, op *Operation, insertedIDs []string) error {
+	if op.NextID == "" && (op.GroupID == "" || op.PreviousID == "") {
+		return nil
+	}
+	view := attrView.GetView(op.ViewID)
+	if !attrView.HasSubItems() || view == nil || view.SubItemsDisplay != "nested" || len(view.Sorts) > 0 {
+		return nil
+	}
+	index, err := attrView.BuildSubItemsIndex()
+	if err != nil {
+		return err
+	}
+	previousID := op.PreviousID
+	if op.NextID != "" {
+		previousID = ""
+	} else if parent, exists := index.Parents[previousID]; !exists || parent != op.ParentID {
+		return nil
+	}
+	// 批量新增逆序处理来源，让条目依次插入同一个前置锚点后仍保持拖拽时的顺序。
+	ids := slices.Clone(insertedIDs)
+	slices.Reverse(ids)
+	moveSubItemOrder(view, index, ids, previousID, op.NextID, op.GroupID)
+	return nil
 }
 
 func moveSubItemOrder(view *av.View, index *av.SubItemsIndex, ids []string, previousID, nextID string, groupIDs ...string) {

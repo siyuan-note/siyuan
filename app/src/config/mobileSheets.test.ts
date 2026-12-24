@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync, readdirSync} from "node:fs";
 import {join, relative} from "node:path";
 import {test} from "node:test";
-import {createSourceFile, forEachChild, isCallExpression, isNewExpression, ScriptTarget, type Node} from "typescript";
+import {createSourceFile, isCallExpression, isNewExpression, type Node} from "../testSupport/typescript.mjs";
 
 const sourceFiles = (directory: string): string[] => readdirSync(directory, {withFileTypes: true}).flatMap(entry => {
     const file = join(directory, entry.name);
@@ -13,7 +13,7 @@ test("settings and sync route every confirmation through the shared adapter", ()
     const original: string[] = [];
     let adapters = 0;
     for (const file of [...sourceFiles("src/config"), ...sourceFiles("src/sync"), "src/mobile/menu/workspaceManager.ts"]) {
-        const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(file, "utf8"));
         const visit = (node: Node) => {
             if (isCallExpression(node) || isNewExpression(node)) {
                 const name = node.expression.getText(source);
@@ -23,12 +23,12 @@ test("settings and sync route every confirmation through the shared adapter", ()
                 }
                 if (["AdaptiveDialog", "openInputDialog", "confirmDialog"].includes(name)) adapters++;
             }
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
     }
     assert.deepEqual(original.sort(), ["config/index.ts:Dialog"]);
-    assert.equal(adapters, 75);
+    assert.equal(adapters, 76);
 });
 
 test("settings reuse shared viewport, delayed focus and pending save contracts", () => {

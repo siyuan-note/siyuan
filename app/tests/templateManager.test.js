@@ -372,7 +372,7 @@ if (process.versions.electron && process.type === "browser") {
                     fs.writeFileSync(path.join(process.env.SIYUAN_TEMPLATE_CAPTURE_DIR, name + ".png"), (await win.webContents.capturePage()).toPNG());
                 }
             });
-            const ts = require("typescript");
+            const ts = require("../src/testSupport/typescript.mts");
             const preprocess = require("ifdef-loader/preprocessor").parse;
             const sass = require("sass");
             const theme = fs.readFileSync(path.join(__dirname, "../appearance/themes/daylight/theme.css"), "utf8");

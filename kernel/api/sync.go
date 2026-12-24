@@ -251,7 +251,7 @@ var getSyncSourceState = contractHandler(apicontract.GetSyncSourceState, getSync
 func getSyncSourceStateContract(c *gin.Context, _ apicontract.EmptyRequest) apicontract.Response[apicontract.SyncSourceState] {
 	data, err := model.GetSyncSourceState()
 	if err != nil {
-		return apicontract.Failure[apicontract.SyncSourceState](-1, err.Error())
+		return apicontract.Failure[apicontract.SyncSourceState](-1, syncFailureMessage(c, err))
 	}
 	return apicontract.Success(data)
 }
@@ -259,6 +259,7 @@ func getSyncSourceStateContract(c *gin.Context, _ apicontract.EmptyRequest) apic
 var performSync = contractHandler(apicontract.PerformSync, performSyncContract)
 
 const syncNoticeHeader = "X-Siyuan-Sync-Notice"
+const repoNoticeHeader = "X-Siyuan-Repo-Notice"
 
 func performSyncContract(c *gin.Context, request apicontract.PerformSyncRequest) (ret apicontract.Response[apicontract.Null]) {
 	confSyncSnapshot := model.Conf.LoadSync()
@@ -323,18 +324,37 @@ func syncSourceDecisionFailure(c *gin.Context, err error) apicontract.Response[a
 }
 
 func performSyncFailure(c *gin.Context, err error) apicontract.Response[apicontract.Null] {
+	if model.IsSyncCloudPending(err) {
+		if c.GetHeader(syncNoticeHeader) == "2" {
+			// 同步状态由 WebSocket 更新，HTTP 调用保留未完成结果；客户端据此跳过错误通知。
+			c.Header(syncNoticeHeader, "pending")
+		}
+		return apicontract.Failure[apicontract.Null](-1, model.Conf.Language(482))
+	}
+	return apicontract.Failure[apicontract.Null](-1, syncFailureMessage(c, err))
+}
+
+// 预览和执行同步都可能被取消，两者通过同一通知 ID 合并 HTTP 和 WebSocket 提示。
+func syncFailureMessage(c *gin.Context, err error) string {
+	repoMessage, repoNotice := model.RepoFailureNotice(err, false)
+	if repoNotice != "" {
+		c.Header(repoNoticeHeader, repoNotice)
+	}
 	if version := c.GetHeader(syncNoticeHeader); version == "1" || version == "2" {
 		notice, pushed := model.SyncErrorNoticeFor(err)
 		if version == "2" && notice.ID != "" {
 			// 同步向导通过私有响应头读取通知元数据，提示文案由 msg 承载。
 			c.Header(syncNoticeHeader, fmt.Sprintf("%s;%d;%d", notice.ID, notice.Code, notice.CloseTimeout))
-			return apicontract.Failure[apicontract.Null](-1, notice.Message)
+			return notice.Message
 		}
 		if version == "1" && pushed {
 			c.Header(syncNoticeHeader, "pushed")
 		}
 	}
-	return apicontract.Failure[apicontract.Null](-1, err.Error())
+	if repoNotice != "" {
+		return repoMessage
+	}
+	return err.Error()
 }
 
 var performBootSync = contractHandler(apicontract.PerformBootSync, performBootSyncContract)

@@ -6,7 +6,7 @@
 		"id": "20210824202056-udkf7wg",
 		"title": "Widgets",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210824202107-oi62h64",
-				"updated": "20261128154408"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824202107-faidvkw",
-				"updated": "20261128154110"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Widgets are small tools inserted into documents as content blocks. They can read or write data through APIs."
+					"Data": "Widgets are small tools you can insert into notes as blocks. A widget can read or change data through the API."
 				}
 			]
 		},
@@ -90,7 +90,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". In an empty paragraph, type /, find and select the widget. Once its block appears in the document, follow the widget's own instructions to use it."
+					"Data": ". In an empty paragraph, type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and search for the widget by name."
 				}
 			]
 		},
@@ -104,7 +113,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag the right, bottom or bottom-right handle to change width, height or both. Hover to reveal the handles, or drag them directly on a touch screen. Changing one dimension preserves the other."
+					"Data": "Drag the widget’s edge or lower right corner to resize it."
 				}
 			]
 		},

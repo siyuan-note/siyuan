@@ -6,6 +6,14 @@ declare const fetchGet: FetchGet;
 declare const fetchSyncPost: FetchSyncPost;
 declare const dynamicURL: string;
 
+fetchSyncPost("/api/flashcard/startSession", {reviewMode: "normal", normalOrder: "difficulty"});
+fetchSyncPost("/api/flashcard/startSession", {reviewMode: "normal"});
+fetchSyncPost("/api/setting/setFlashcard", {documentNormalOrder: "default", documentReinforcementOrder: null});
+// @ts-expect-error 默认排序应省略请求中的 normalOrder。
+fetchSyncPost("/api/flashcard/startSession", {normalOrder: "default"});
+// @ts-expect-error 闪卡排序偏好只能是字符串或 null。
+fetchSyncPost("/api/setting/setFlashcard", {documentNormalOrder: 1});
+
 fetchSyncPost("/api/tag/previewTagRemoval", {label: "todo"});
 fetchSyncPost("/api/tag/previewTagRemoval", {labels: ["todo", "done"]});
 fetchSyncPost("/api/tag/removeTagWithCollections", {label: "todo", collections: []});

@@ -6,15 +6,15 @@ import {join, resolve} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isIfStatement, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, isVariableStatement, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {getEntryCatalogChildren} from "../config/entryVisibility/catalog";
 
-const source = createSourceFile("protyle.ts", readFileSync(join(__dirname, "protyle.ts"), "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("protyle.ts", readFileSync(join(__dirname, "protyle.ts"), "utf8"));
 const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>
     Array.from(statement.declarationList.declarations)).find(item => item.name.getText(source) === "videoMenu");
 const menuCode = transpileModule("const videoMenu = " + declaration.initializer.getText(source) + "; videoMenu;",
     {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
-const utilSource = createSourceFile("util.ts", readFileSync(join(__dirname, "util.ts"), "utf8"), ScriptTarget.Latest, true);
+const utilSource = createSourceFile("util.ts", readFileSync(join(__dirname, "util.ts"), "utf8"));
 const utilDeclarations = utilSource.statements.filter(isVariableStatement).flatMap(statement =>
     Array.from(statement.declarationList.declarations));
 const assetFunctions = ["getAssetShareItem", "getAssetExportItems", "getMediaAssetExportItems"] as const;
@@ -23,17 +23,16 @@ const assetMenuCode = transpileModule(assetFunctions.map(name =>
 ).join("\n") + `\n({${assetFunctions.join(", ")}});`,
     {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
 
-const gutterSource = createSourceFile("gutter.ts", readFileSync(join(__dirname, "../protyle/gutter/index.ts"), "utf8"),
-    ScriptTarget.Latest, true);
+const gutterSource = createSourceFile("gutter.ts", readFileSync(join(__dirname, "../protyle/gutter/index.ts"), "utf8"));
 let gutterCode: string;
-const findMediaBranch = (node: import("typescript").Node) => {
+const findMediaBranch = (node: import("../testSupport/typescript.mjs").Node) => {
     if (isIfStatement(node) && node.expression.getText(gutterSource).includes('type === "NodeVideo"') &&
         node.expression.getText(gutterSource).includes('type === "NodeAudio"')) {
         gutterCode = transpileModule(`if (${node.expression.getText(gutterSource)}) ${node.thenStatement.getText(gutterSource)}`,
             {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
         return;
     }
-    forEachChild(node, findMediaBranch);
+    node.forEachChild(findMediaBranch);
 };
 findMediaBranch(gutterSource);
 assert.ok(gutterCode);

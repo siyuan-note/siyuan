@@ -4,13 +4,12 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const compile = source => ts.transpileModule(source, {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
     }).outputText;
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, "../src", file), "utf8"));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length);
@@ -60,7 +59,9 @@ const cases = async source => {
     const fadedBlocks = new Set();
     const transaction = (_protyle, forward, backward) => submitted.push({forward, backward});
     const getEditorRange = () => protyle.toolbar.range;
+    const closeMobileKeyboardPanel = () => {};
     const deps = {
+        closeMobileKeyboardPanel,
         SLASH_MENU_ROOT_PATH: "mobile.slash",
         hintSlash: () => [],
         getFrequentSlashButtons: () => [],
@@ -351,11 +352,18 @@ const cases = async source => {
         }
     }
     protyle.lite = false;
-    hint.bindUploadEvent = () => {};
+    let uploadBindings = 0;
+    hint.bindUploadEvent = (editor, host, onUpload) => {
+        check.equal(editor, protyle);
+        check.equal(host, toolbar.querySelector(".keyboard__util"));
+        check.equal(onUpload, closeMobileKeyboardPanel);
+        uploadBindings++;
+    };
     protyle.hint = hint;
     const toolbar = document.createElement("div");
     toolbar.innerHTML = '<div class="keyboard__util"></div>';
     api.renderSlashMenu(protyle, toolbar);
+    check.equal(uploadBindings, 1);
     for (const layout of ["col", "row"]) {
         const button = Array.from(toolbar.querySelectorAll("button")).find(item =>
             decodeURIComponent(item.dataset.value) === api.getSuperBlockCommand(layout));

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 const browserCases = async (languages: Record<string, string>) => {
@@ -72,26 +72,32 @@ const browserCases = async (languages: Record<string, string>) => {
         recover: async () => {}, discardRecovery: async () => {}, state: async () => {},
         onCommand: listener => {onCommand = listener; return () => {if (onCommand === listener) onCommand = undefined;};}, respond: async (_id, accepted) => {responses.push(accepted);},
     };
-    const luminance = (color: string) => {
-        const channels = color.match(/[\d.]+/g).slice(0, 3).map(value => {
-            const channel = Number(value) / 255;
+    const rgba = (color: string) => color.match(/[\d.]+/g).map(Number);
+    const luminance = (color: number[]) => {
+        const channels = color.slice(0, 3).map(value => {
+            const channel = value / 255;
             return channel <= 0.04045 ? channel / 12.92 : Math.pow((channel + 0.055) / 1.055, 2.4);
         });
         return channels[0] * 0.2126 + channels[1] * 0.7152 + channels[2] * 0.0722;
     };
-    const background = (element: Element): string => {
-        const color = getComputedStyle(element).backgroundColor;
-        return color === "rgba(0, 0, 0, 0)" && element.parentElement ? background(element.parentElement) : color;
+    const background = (element: Element): number[] => {
+        const color = rgba(getComputedStyle(element).backgroundColor);
+        const alpha = color[3] ?? 1;
+        if (alpha === 1 || !element.parentElement) return color;
+        // 表头等半透明底色需要与下层背景合成后再检查对比度。
+        const parent = background(element.parentElement);
+        return color.slice(0, 3).map((value, index) => value * alpha + parent[index] * (1 - alpha));
     };
     const checkTheme = async (mode: import("./editor").MarkdownEditorMode, dark: boolean) => {
         const selector = mode === "sv" ? ".vditor-preview .vditor-reset" : `.vditor-${mode} .vditor-reset`;
+        const highlightPath = dark ? "/base16/dracula.min.css" : "/github.min.css";
         const deadline = Date.now() + 5000;
         while (Date.now() < deadline) {
             const contentStyle = document.getElementById("vditorContentTheme") as HTMLLinkElement;
             const codeStyle = document.getElementById("vditorHljsStyle") as HTMLLinkElement;
             if (document.querySelector(`${selector} table td`) && document.querySelector(`${selector} code.hljs`) &&
                 contentStyle?.sheet && codeStyle?.sheet && contentStyle.href.endsWith(`/${dark ? "dark" : "light"}.css`) &&
-                codeStyle.href.endsWith(`/${dark ? "github-dark" : "github"}.min.css`)) break;
+                codeStyle.href.endsWith(highlightPath)) break;
             await tick();
         }
         const surface = document.querySelector(selector);
@@ -99,7 +105,7 @@ const browserCases = async (languages: Record<string, string>) => {
         for (const selector of ["h1", "p", "th", "td", "code.hljs"]) {
             const element = surface.querySelector(selector);
             check.ok(element, `${selector} rendered in ${mode}`);
-            const foreground = luminance(getComputedStyle(element).color);
+            const foreground = luminance(rgba(getComputedStyle(element).color));
             const backdrop = luminance(background(element));
             const contrast = (Math.max(foreground, backdrop) + 0.05) / (Math.min(foreground, backdrop) + 0.05);
             check.ok(contrast >= 4.5, `${dark ? "dark" : "light"} ${mode} ${selector} contrast: ${contrast}`);
@@ -107,7 +113,26 @@ const browserCases = async (languages: Record<string, string>) => {
         const tableBackground = luminance(background(surface.querySelector("td")));
         check.ok(dark ? tableBackground < 0.1 : tableBackground > 0.7, `table follows ${dark ? "dark" : "light"} ${mode}`);
         check.ok((document.getElementById("vditorContentTheme") as HTMLLinkElement).href.endsWith(`/${dark ? "dark" : "light"}.css`));
-        check.ok((document.getElementById("vditorHljsStyle") as HTMLLinkElement).href.endsWith(`/${dark ? "github-dark" : "github"}.min.css`));
+        check.ok((document.getElementById("vditorHljsStyle") as HTMLLinkElement).href.endsWith(highlightPath));
+        const sample = document.createElement("span");
+        document.body.append(sample);
+        const themeColor = (variable: string) => {
+            sample.style.color = `var(--b3-${variable})`;
+            return getComputedStyle(sample).color;
+        };
+        check.equal(getComputedStyle(surface).color, themeColor("theme-on-background"));
+        check.equal(getComputedStyle(surface.querySelector("blockquote")).color, themeColor("theme-on-surface"));
+        check.equal(getComputedStyle(surface.querySelector("a, .vditor-ir__link")).color, themeColor("protyle-inline-link-color"));
+        check.equal(getComputedStyle(surface.querySelector("p code")).backgroundColor, themeColor("protyle-code-background"));
+        check.equal(getComputedStyle(surface.querySelector("thead tr")).backgroundColor, themeColor("table-even-background"));
+        check.equal(getComputedStyle(surface.querySelector("td")).borderTopColor, themeColor("theme-surface-lighter"));
+        if (mode === "ir") {
+            const heading = surface.querySelector("h2");
+            check.equal(getComputedStyle(heading, "::before").color, themeColor("theme-on-surface-light"));
+            check.equal(getComputedStyle(heading).getPropertyValue("--ir-heading-color").trim(),
+                getComputedStyle(sample).getPropertyValue("--b3-theme-on-surface-light").trim());
+        }
+        sample.remove();
         if (mode !== "sv") {
             for (const heading of surface.querySelectorAll("h1, h2")) {
                 check.equal(getComputedStyle(heading, "::before").lineHeight, getComputedStyle(heading).lineHeight,
@@ -154,7 +179,7 @@ const browserCases = async (languages: Record<string, string>) => {
         const dark = startup.theme !== "light";
         for (const mode of ["ir", "wysiwyg", "sv"] as const) {
             bridge.bootstrap = async () => ({...await themeBootstrap(), content: (mode === "wysiwyg" ? "1. first\n2. second\n\n" : "") + original + '\nInline `code`\n\n```js\nconst answer = "readable";\n```\n' + wrappingTable + attribution,
-                preferences: {...storedPreferences, mode, theme: startup.theme}, dark: startup.systemDark});
+                preferences: {...storedPreferences, mode, theme: startup.theme, fullWidth: startup.theme === "dark"}, dark: startup.systemDark});
             const initial = await api.mountMarkdownApplication(bridge);
             await checkTheme(mode, dark);
             checkTableWidths(mode);
@@ -176,10 +201,41 @@ const browserCases = async (languages: Record<string, string>) => {
             };
             if (mode === "wysiwyg") await checkWysiwygPopover();
             if (startup.theme === "dark") {
+                await ipcRenderer.invoke("markdown-resize", 1600, 850); await tick();
+                check.equal(document.getElementById("markdownFullWidth").getAttribute("aria-checked"), "true");
+                if (mode === "sv") {
+                    check.equal(getComputedStyle(document.querySelector(".vditor-preview .vditor-reset")).maxWidth, "none");
+                } else {
+                    const surface = document.querySelector<HTMLElement>(`.vditor-${mode} .vditor-reset`);
+                    const checkGutter = () => {
+                        const style = getComputedStyle(surface);
+                        check.equal(style.paddingLeft, "44px");
+                        check.equal(style.paddingRight, style.paddingLeft);
+                        for (const heading of surface.querySelectorAll("h1, h2")) {
+                            const marker = getComputedStyle(heading, "::before");
+                            check.equal(marker.width, style.paddingLeft);
+                            check.equal(marker.marginLeft, "-" + style.paddingLeft);
+                            check.equal(marker.paddingRight, "0px");
+                            check.equal(marker.textAlign, "center");
+                            check.equal(marker.lineHeight, getComputedStyle(heading).lineHeight);
+                        }
+                    };
+                    checkGutter();
+                    const toggle = document.getElementById("markdownOutlineToggle");
+                    toggle.click(); await tick();
+                    document.querySelector(".vditor-outline__resize").dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowRight"}));
+                    await tick();
+                    checkGutter();
+                    toggle.click(); await tick();
+                    checkGutter();
+                }
                 await ipcRenderer.invoke("markdown-resize", 360, 800);
                 document.getElementById("markdownApp").style.setProperty("--markdown-font-size", "32px");
                 await tick();
                 checkTableWidths(mode);
+                if (mode !== "sv") {
+                    check.equal(getComputedStyle(document.querySelector(`.vditor-${mode} .vditor-reset`)).paddingLeft, "10px");
+                }
                 if (mode === "wysiwyg") await checkWysiwygPopover();
                 document.getElementById("markdownApp").style.removeProperty("--markdown-font-size");
                 await ipcRenderer.invoke("markdown-resize", 1100, 850);
@@ -258,9 +314,17 @@ const browserCases = async (languages: Record<string, string>) => {
     bridge.revealFile = revealFile;
     menuAction("markdownRevealFile"); await tick();
     check.equal(document.querySelector<HTMLElement>(".markdown-footer").hidden, true, "successful actions without session updates clear stale error DOM");
-    check.equal(document.querySelector(".markdown-tree__heading"), null);
+    const treeHeading = document.querySelector<HTMLElement>(".markdown-tree__heading");
+    check.equal(treeHeading.textContent, "Notes");
+    check.ok(treeHeading.checkVisibility());
+    check.equal(treeHeading.hasAttribute("data-tooltip"), false);
+    check.equal(treeHeading.querySelector("span").dataset.tooltip, "Notes");
     const initialTreeViewport = document.querySelector(".markdown-tree__viewport");
+    check.equal(initialTreeViewport.hasAttribute("data-tooltip"), false);
+    check.equal(initialTreeViewport.querySelector("[data-node-id]").getAttribute("data-tooltip"), "Projects");
     const treeBounds = initialTreeViewport.getBoundingClientRect();
+    await ipcRenderer.invoke("markdown-pointer-move", treeBounds.left + 20, treeBounds.bottom - 20);
+    check.equal(document.querySelector<HTMLElement>('[role="tooltip"]').hidden, true, "empty tree space has no tooltip");
     const firstTreeRow = initialTreeViewport.querySelector(".markdown-tree__row").getBoundingClientRect();
     check.equal(firstTreeRow.top - treeBounds.top, firstTreeRow.left - treeBounds.left,
         "the first file tree row has matching top and side insets");
@@ -299,6 +363,38 @@ const browserCases = async (languages: Record<string, string>) => {
     await new Promise(resolve => requestAnimationFrame(resolve));
     check.ok(parseFloat(getComputedStyle(surfaceWithOutline).paddingLeft) > oldPadding);
     paddingAnimation.finish(); panelClosing.finish(); await tick();
+    const fullWidth = document.querySelector<HTMLButtonElement>("#markdownFullWidth");
+    const toggleWidth = async () => {
+        openMore();
+        document.getElementById("markdownPreferences").click();
+        check.ok(fullWidth.checkVisibility());
+        const mark = fullWidth.querySelector(".b3-menu__icon--small");
+        check.equal(mark.getBoundingClientRect().width, 16, "the checkmark keeps its space in both states");
+        check.equal(getComputedStyle(mark).visibility, fullWidth.getAttribute("aria-checked") === "true" ? "visible" : "hidden");
+        const width = fullWidth.parentElement.getBoundingClientRect().width;
+        fullWidth.click();
+        await tick();
+        check.equal(more.open, false);
+        return width;
+    };
+    const checkWidth = (surface: HTMLElement, adaptive: boolean) => {
+        const style = getComputedStyle(surface);
+        check.equal(style.paddingLeft, style.paddingRight);
+        const expected = adaptive ? 44 : Math.max(35, (surface.parentElement.clientWidth - 800) / 2);
+        check.equal(parseFloat(style.paddingLeft), expected);
+    };
+    check.equal(fullWidth.getAttribute("aria-checked"), "false");
+    checkWidth(surfaceWithOutline, false);
+    const menuWidth = await toggleWidth();
+    check.equal(fullWidth.getAttribute("aria-checked"), "true");
+    check.deepEqual(preferenceUpdates.at(-1), {fullWidth: true});
+    checkWidth(surfaceWithOutline, true);
+    const preview = document.querySelector<HTMLElement>(".vditor-preview .vditor-reset");
+    check.equal(getComputedStyle(preview).maxWidth, "none");
+    check.equal(await toggleWidth(), menuWidth);
+    check.equal(getComputedStyle(preview).maxWidth, "800px");
+    checkWidth(surfaceWithOutline, false);
+    check.equal(application.editor.flush().edited, false, "width changes keep the document pristine");
     outlineToggle.click(); await tick();
     await ipcRenderer.invoke("markdown-resize", 701, 850); await tick();
     const contentBounds = document.querySelector(".vditor-content").getBoundingClientRect();
@@ -340,6 +436,7 @@ const browserCases = async (languages: Record<string, string>) => {
     check.ok(treePanel.getBoundingClientRect().width > 0 && treePanel.getBoundingClientRect().width < 200);
     check.equal(treePanel.inert, true);
     treeClosing.finish(); await tick();
+    checkWidth(surfaceWithOutline, false);
     check.equal((document.querySelector("#markdownTree") as HTMLElement).hidden, true, "dedicated panel button collapses the tree");
     check.equal(document.querySelector("#markdownFiles").getAttribute("aria-expanded"), null);
     check.equal(document.querySelector("#markdownFiles").getAttribute("aria-label"), null, "desktop filename retains its visible accessible name");
@@ -348,6 +445,7 @@ const browserCases = async (languages: Record<string, string>) => {
     (document.querySelector("#markdownFiles") as HTMLElement).click(); await tick();
     check.equal(panelToggle.getAttribute("aria-expanded"), "false", "desktop filename cannot toggle the tree");
     panelToggle.click(); await tick();
+    checkWidth(surfaceWithOutline, false);
     check.equal(panelToggle.dataset.tooltipShortcut, "Alt+1");
     check.equal(outlineToggle.dataset.tooltipShortcut, "Alt+2");
     const pressSidebar = async (digit: string) => {
@@ -498,7 +596,7 @@ const browserCases = async (languages: Record<string, string>) => {
     onCommand({id: "restore-icon-theme", type: "theme", dark: false});
     await ipcRenderer.invoke("markdown-resize", 1100, 850); await tick();
     openMore();
-    for (const item of document.querySelectorAll("#markdownActions > .b3-menu__item, #markdownTheme, #markdownFont")) {
+    for (const item of document.querySelectorAll("#markdownActions > .b3-menu__item, #markdownTheme, #markdownFont, #markdownFullWidth")) {
         const use = item.querySelector(":scope > svg.b3-menu__icon use");
         check.ok(use?.getAttribute("href")?.startsWith("#icon"), "menu entries have a leading function icon");
         check.ok(document.querySelector(use.getAttribute("href")), "menu icon exists in the bundled sprite");
@@ -941,7 +1039,19 @@ const browserCases = async (languages: Record<string, string>) => {
     check.ok(resourceCheckboxes().every(input => input.checked), "all directories default to selected");
     const resourceList = resourcePanel.querySelector<HTMLElement>(".markdown-resource-directories__list");
     const resourceActions = resourcePanel.querySelector<HTMLElement>(".b3-dialog__action");
+    check.ok(resourceActions.querySelector('button[type="submit"].b3-button--text'));
     check.ok(resourceList.scrollHeight > resourceList.clientHeight, "long directory lists scroll");
+    const checkSwitchFocus = (input: HTMLInputElement) => {
+        const list = resourceList.getBoundingClientRect();
+        const rect = input.getBoundingClientRect();
+        // 共享开关的焦点框宽 1px，向外偏移 2px。
+        check.ok(rect.left >= list.left + 3 && rect.right <= list.right - 3 &&
+            rect.top >= list.top + 3 && rect.bottom <= list.bottom - 3, "directory switch focus ring fits inside the scrollport");
+    };
+    checkSwitchFocus(resourceCheckboxes()[0]);
+    const middleSwitch = resourceCheckboxes()[20];
+    middleSwitch.scrollIntoView({block: "end"});
+    checkSwitchFocus(middleSwitch);
     const actionTop = resourceActions.getBoundingClientRect().top;
     resourceList.scrollTop = resourceList.scrollHeight;
     await tick();
@@ -1207,6 +1317,7 @@ const browserCases = async (languages: Record<string, string>) => {
     treeState = {kind: "permission-required", generation: 3, expanded: [], width: 240, visible: true};
     await testTree.refresh(); await tick();
     check.equal(treeViewport.hidden, true);
+    check.equal(document.querySelector<HTMLElement>(".markdown-tree__heading").hidden, true);
     check.ok(document.querySelector("#markdownTree").textContent.includes(languages.markdownFolderPermission));
     const listsBeforeCancel = treeLists;
     chosen = {kind: "cancelled"};
@@ -1232,7 +1343,7 @@ const browserCases = async (languages: Record<string, string>) => {
     finishChoose(treeState);
     await choosing; await tick();
     check.equal((document.querySelector("#markdownTree") as HTMLElement).hidden, false, "choosing a folder shows the tree even when its change notification arrives first");
-    check.equal(document.querySelector(".markdown-tree__viewport").getAttribute("data-tooltip"), "Chosen");
+    check.equal(document.querySelector(".markdown-tree__heading").textContent, "Chosen");
     check.equal(document.querySelectorAll("#markdownTree [data-row]").length, 0, "an empty root has no redundant collapsible row");
     const emptyNotice = document.querySelector<HTMLElement>(".markdown-tree__notice");
     check.equal(emptyNotice.hidden, false);
@@ -1335,6 +1446,7 @@ const browserCases = async (languages: Record<string, string>) => {
         storedPreferences = {...storedPreferences, mode: "wysiwyg"};
         bridge.bootstrap = async () => ({...bootstrap, platform, sessionId: `${platform}-large`, content: boundaryContent + "a", preferences: {...storedPreferences}});
         const mobileLarge = await api.mountMarkdownApplication(bridge);
+        check.equal(document.getElementById("markdownFullWidth"), null);
         check.equal(document.querySelector('#markdownMode [aria-checked="true"]').getAttribute("data-value"), "sv");
         check.equal(storedPreferences.mode, "wysiwyg", `${platform} preserves the preferred mode during automatic fallback`);
         check.equal(document.querySelector<HTMLButtonElement>("#markdownOutlineToggle").disabled, true);
@@ -1438,8 +1550,13 @@ const browserCases = async (languages: Record<string, string>) => {
     check.equal(find.hidden, false);
     const findInput = find.querySelector<HTMLInputElement>('input[type="search"]');
     check.equal(getComputedStyle(findInput).fontFamily, appFont, "the find input follows the global font");
-    for (const element of find.querySelectorAll(".b3-text-field, .b3-button, label")) {
-        check.equal(getComputedStyle(element).fontFamily, appFont);
+    const queryStyle = getComputedStyle(findInput);
+    for (const element of find.querySelectorAll(".b3-text-field, .b3-button, label, output")) {
+        const style = getComputedStyle(element);
+        check.equal(style.fontFamily, appFont);
+        check.equal(style.fontWeight, queryStyle.fontWeight);
+        check.equal(style.lineHeight, queryStyle.lineHeight);
+        if (!element.classList.contains("b3-button--touch")) check.equal(style.fontSize, queryStyle.fontSize);
     }
     findInput.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true, cancelable: true}));
     const tooltip = document.querySelector<HTMLElement>('[role="tooltip"]');
@@ -1469,6 +1586,7 @@ const browserCases = async (languages: Record<string, string>) => {
     check.equal((independentPanel as HTMLDialogElement).open, true);
     check.equal(independentPanel.closest(".markdown-workspace"), null);
     check.equal(getComputedStyle(independentPanel.querySelector(".b3-dialog__action")).justifyContent, "flex-end");
+    check.ok(independentPanel.querySelector('button[type="submit"].b3-button--text'));
     check.equal(appearancePatches.length, 2, "opening independent settings does not change the persisted source");
     check.equal(document.querySelector('#markdownFont [aria-checked="true"]').getAttribute("data-value"), "two");
     const sizeInput = independentPanel.querySelector<HTMLInputElement>('input[type="number"]');

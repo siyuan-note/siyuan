@@ -2,7 +2,7 @@ const {readFileSync} = require("node:fs");
 const path = require("node:path");
 
 exports.sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const files = {
         types: "../src/layout/dock/docTree/types.ts",
         rowData: "../src/layout/dock/docTree/rowData.ts",

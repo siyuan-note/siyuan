@@ -2,17 +2,16 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
-const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"),
-    ScriptTarget.Latest, true);
+const source = createSourceFile("AgentChat.ts", readFileSync("src/layout/dock/agent/AgentChat.ts", "utf8"));
 let handlerSource: string;
-const visit = (node: import("typescript").Node) => {
+const visit = (node: import("../../../testSupport/typescript.mjs").Node) => {
     if (isCallExpression(node) && node.expression.getText(source) === "this.panelElement.addEventListener" &&
         node.arguments[0].getText(source) === '"click"') {
         handlerSource = node.arguments[1].getText(source);
     }
-    forEachChild(node, visit);
+    node.forEachChild(visit);
 };
 visit(source);
 assert.ok(handlerSource);

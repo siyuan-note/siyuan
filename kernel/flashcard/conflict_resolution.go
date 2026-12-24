@@ -10,6 +10,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"reflect"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -25,23 +27,30 @@ type EntityConflictGroup struct {
 
 // ConflictResolutionRequest 描述用户选择一个分支并生成合并修订的操作。
 type ConflictResolutionRequest struct {
-	OperationID      string                     `json:"operationID"`
-	EntityType       EntityType                 `json:"entityType"`
-	EntityID         string                     `json:"entityID"`
-	SelectedRevision string                     `json:"selectedRevisionID"`
-	ResolvedAt       int64                      `json:"resolvedAt"`
-	ValidateSelected func(EntityRevision) error `json:"-"`
+	OperationID      string     `json:"operationID"`
+	EntityType       EntityType `json:"entityType"`
+	EntityID         string     `json:"entityID"`
+	SelectedRevision string     `json:"selectedRevisionID"`
+	ResolvedAt       int64      `json:"resolvedAt"`
+
+	ValidateSelected func(revision EntityRevision, preservesSourceRef bool) error `json:"-"`
 }
 
-// ListEntityConflicts 返回尚未被合并修订覆盖的版本化实体冲突。
-func (projection *Projection) ListEntityConflicts(ctx context.Context, limit int) ([]EntityConflictGroup, error) {
+// ListEntityConflicts 返回未解决的实体冲突，优先列出复习集，也可限定到指定复习集。
+func (projection *Projection) ListEntityConflicts(ctx context.Context, limit int, reviewSetID string) ([]EntityConflictGroup, error) {
 	if limit <= 0 || limit > 1000 {
 		return nil, errors.New("flashcard conflict limit is invalid")
 	}
-	rows, err := projection.db.QueryContext(ctx, `SELECT entity_type, entity_id, selected_revision_id,
-		MAX(detected_at) FROM entity_conflicts WHERE resolved = 0
-		GROUP BY entity_type, entity_id, selected_revision_id ORDER BY MAX(detected_at), entity_type, entity_id LIMIT ?`,
-		limit)
+	query := `SELECT entity_type, entity_id, selected_revision_id,
+		MAX(detected_at) FROM entity_conflicts WHERE resolved = 0`
+	var args []any
+	if reviewSetID != "" {
+		query += " AND entity_type = ? AND entity_id = ?"
+		args = append(args, EntityReviewSet, reviewSetID)
+	}
+	query += ` GROUP BY entity_type, entity_id, selected_revision_id
+		ORDER BY CASE WHEN entity_type = ? THEN 0 ELSE 1 END, MAX(detected_at), entity_type, entity_id LIMIT ?`
+	rows, err := projection.db.QueryContext(ctx, query, append(args, EntityReviewSet, limit)...)
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard entity conflicts: %w", err)
 	}
@@ -125,8 +134,15 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 		return EntityRevision{}, errDeleteDefaultPreset
 	}
 	if request.ValidateSelected != nil {
-		if err = request.ValidateSelected(selected); err != nil {
+		currentRef, refErr := store.projection.unchangedSourceRefRevision(ctx, selected, revisionIDs)
+		if refErr != nil {
+			return EntityRevision{}, refErr
+		}
+		if err = request.ValidateSelected(selected, currentRef != ""); err != nil {
 			return EntityRevision{}, err
+		}
+		if currentRef != "" && !slices.Contains(revisionIDs, currentRef) {
+			revisionIDs = append(revisionIDs, currentRef)
 		}
 	}
 	payload, err := conflictResolutionPayload(request.OperationID, selected)
@@ -139,6 +155,13 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 		return EntityRevision{}, err
 	}
 	changes := []Change{{Kind: RecordEntityRevision, Revision: &merge}}
+	if merge.EntityType == EntitySchedulerPreset && !merge.Deleted {
+		enabled, readErr := store.projection.includeNewInReviewLimit(ctx, selected)
+		if readErr != nil {
+			return EntityRevision{}, readErr
+		}
+		changes = append(changes, presetLimitChange(merge.RevisionID, merge.EntityID, merge.UpdatedAt, enabled))
+	}
 	if err = store.projection.ValidateBusinessChanges(ctx, changes); err != nil {
 		return EntityRevision{}, err
 	}
@@ -148,9 +171,30 @@ func (store *Store) ResolveEntityConflict(ctx context.Context,
 	return merge, nil
 }
 
+// unchangedSourceRefRevision 仅在当前引用与全部待合并分支完全一致时返回当前修订。
+func (projection *Projection) unchangedSourceRefRevision(ctx context.Context, selected EntityRevision, revisionIDs []string) (string, error) {
+	if selected.EntityType != EntityCardSourceRef || selected.Deleted {
+		return "", nil
+	}
+	current, found, err := projection.CurrentEntity(ctx, selected.EntityType, selected.EntityID)
+	if err != nil || !found || current.Deleted || !bytes.Equal(current.Payload, selected.Payload) {
+		return "", err
+	}
+	for _, revisionID := range revisionIDs {
+		if revisionID == current.RevisionID || revisionID == selected.RevisionID {
+			continue
+		}
+		revision, found, err := projection.entityRevisionByID(ctx, revisionID)
+		if err != nil || !found || revision.Deleted || !bytes.Equal(revision.Payload, selected.Payload) {
+			return "", err
+		}
+	}
+	return current.RevisionID, nil
+}
+
 func (store *Store) conflictResolutionFromBatch(ctx context.Context, batch OperationBatch,
 	request ConflictResolutionRequest) (EntityRevision, error) {
-	if len(batch.Changes) != 1 || batch.Changes[0].Kind != RecordEntityRevision ||
+	if len(batch.Changes) == 0 || len(batch.Changes) > 2 || batch.Changes[0].Kind != RecordEntityRevision ||
 		batch.Changes[0].Revision == nil {
 		return EntityRevision{}, ErrOperationConflict
 	}
@@ -177,6 +221,13 @@ func (store *Store) conflictResolutionFromBatch(ctx context.Context, batch Opera
 	expectedPayload, err := conflictResolutionPayload(request.OperationID, selectedRevision)
 	if err != nil || !bytes.Equal(expectedPayload, revision.Payload) {
 		return EntityRevision{}, ErrOperationConflict
+	}
+	if len(batch.Changes) == 2 {
+		enabled, readErr := store.projection.includeNewInReviewLimit(ctx, selectedRevision)
+		if readErr != nil || revision.EntityType != EntitySchedulerPreset ||
+			!reflect.DeepEqual(batch.Changes[1], presetLimitChange(revision.RevisionID, revision.EntityID, revision.UpdatedAt, enabled)) {
+			return EntityRevision{}, ErrOperationConflict
+		}
 	}
 	return revision, nil
 }

@@ -3,7 +3,7 @@ const {existsSync, readFileSync} = require("node:fs");
 const {createRequire} = require("node:module");
 const path = require("node:path");
 const test = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 const {transformSync} = createRequire(require.resolve("esbuild-loader"))("esbuild");
 
@@ -27,7 +27,7 @@ const getExportDependencies = (compileOptions = options) => {
         const code = file.endsWith(".ts") ? transformSync(parse(original, compileOptions, false), {
             loader: "ts", target: "es6", format: "esm",
         }).code : original;
-        const source = ts.createSourceFile(file, code, ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, code);
         const add = specifier => {
             if (!specifier.startsWith(".")) {
                 return;
@@ -48,7 +48,7 @@ const getExportDependencies = (compileOptions = options) => {
                     ts.isIdentifier(node.expression) && node.expression.text === "require")) {
                 add(node.arguments[0].text);
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
     }

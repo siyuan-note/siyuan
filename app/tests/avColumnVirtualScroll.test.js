@@ -317,7 +317,7 @@ const runElectron = async () => {
     app.setPath("userData", process.argv.at(-1));
     app.commandLine.appendSwitch("disable-gpu");
     await app.whenReady();
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const transpile = file => ts.transpileModule(readFileSync(path.join(__dirname, file), "utf8"), {
         compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
     }).outputText;

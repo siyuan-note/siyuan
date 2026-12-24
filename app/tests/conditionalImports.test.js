@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 
 test("shared editor sanitization remains bound after conditional preprocessing", () => {
@@ -10,7 +10,7 @@ test("shared editor sanitization remains bound after conditional preprocessing",
     for (const BROWSER of [false, true]) {
         for (const MOBILE of [false, true]) {
             const processed = parse(source, {BROWSER, MOBILE}, false, true);
-            const file = ts.createSourceFile("index.ts", processed, ts.ScriptTarget.Latest, true);
+            const file = ts.createSourceFile("index.ts", processed);
             const imports = file.statements.filter(ts.isImportDeclaration);
             assert.ok(imports.some(statement =>
                 statement.moduleSpecifier.text === "../util/hostCapabilities" &&

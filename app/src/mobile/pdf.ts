@@ -46,6 +46,7 @@ export const openMobilePDF = (path: string, pdfParams?: number | string) => {
     const title = escapeHtmlTextAndAttr(getDisplayName(getAssetPathWithoutQuery(path)));
 
     openModel({
+        icon: "iconPDF",
         title,
         html: getPdfViewerHTML({maximize: false}),
         bindEvent: (element) => {

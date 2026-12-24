@@ -1,3 +1,4 @@
+@use "util/mixin";
 @use "component/button";
 @use "component/loading";
 @use "component/dialog";
@@ -208,8 +209,7 @@ button:focus-visible,
 .markdown-outline-toggle:focus-visible,
 .markdown-menu button:focus-visible,
 .markdown-choice:focus-visible {
-  outline: 1px solid var(--b3-theme-primary);
-  outline-offset: -1px;
+  @include mixin.focus-ring(1px, -1px);
 }
 
 .markdown-menu {
@@ -258,6 +258,10 @@ button:focus-visible,
   overflow: auto;
   overscroll-behavior: contain;
   z-index: 4;
+
+  [role="menuitemcheckbox"][aria-checked="false"] .b3-menu__icon--small {
+    visibility: hidden;
+  }
 
   &--workspace .b3-menu__label {
     white-space: nowrap;
@@ -351,6 +355,16 @@ button:focus-visible,
   z-index: 1;
 }
 
+.markdown-tree__heading {
+  flex-shrink: 0;
+  margin: 8px 16px 0;
+  line-height: 1.6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
 .markdown-tree__notice {
   padding: 12px;
   color: var(--b3-theme-on-surface);
@@ -390,8 +404,7 @@ button:focus-visible,
 }
 
 .markdown-tree__row--focused {
-  outline: 1px solid var(--b3-theme-primary);
-  outline-offset: -1px;
+  @include mixin.focus-ring(1px, -1px);
 }
 
 .markdown-tree__resize {
@@ -437,11 +450,27 @@ button:focus-visible,
   --textarea-background-color: var(--b3-theme-background);
   --textarea-text-color: var(--b3-theme-on-background);
   --heading-border-color: var(--b3-border-color);
-  --blockquote-border-color: var(--b3-border-color);
-  --blockquote-text-color: var(--b3-theme-on-surface);
+  --blockquote-color: var(--b3-theme-on-surface);
+  --second-color: var(--b3-theme-on-surface-light);
+  --ir-heading-color: var(--second-color);
+  --ir-bi-color: var(--second-color);
+  --ir-title-color: var(--second-color);
+  --ir-bracket-color: var(--second-color);
+  --ir-paren-color: var(--second-color);
+  --ir-link-color: var(--b3-protyle-inline-link-color);
   --panel-shadow: var(--b3-dialog-shadow);
   --find-background-color: var(--b3-theme-primary);
   --find-text-color: var(--b3-theme-on-primary);
+}
+
+.markdown-editor .vditor-find__row {
+  line-height: 20px;
+}
+
+// 按钮跟随查找栏的文字大小，触屏按钮保留组件字号。
+:where(.vditor-find__row) > button {
+  font-size: inherit;
+  font-weight: inherit;
 }
 
 .markdown-editor .vditor-find__row > .b3-text-field {
@@ -459,9 +488,78 @@ button:focus-visible,
   margin-top: 24px;
 }
 
-.markdown-editor .vditor-reset table :is(th, td) {
-  white-space: normal;
-  overflow-wrap: anywhere;
+// Vditor 的内容主题在编辑器初始化和切换主题时加载，三种模式的正文在这里统一使用思源主题色。
+.markdown-editor .vditor-reset {
+  color: var(--b3-theme-on-background);
+  --blockquote-border-color: var(--b3-bq-border-color, var(--b3-theme-surface-lighter));
+  --blockquote-text-color: var(--b3-theme-on-surface);
+  --callout-note-color: var(--b3-callout-note);
+  --callout-tip-color: var(--b3-callout-tip);
+  --callout-important-color: var(--b3-callout-important);
+  --callout-warning-color: var(--b3-callout-warning);
+  --callout-caution-color: var(--b3-callout-caution);
+
+  h1,
+  h2 {
+    border-bottom-color: var(--heading-border-color);
+  }
+
+  hr {
+    background-color: var(--b3-theme-background-light);
+  }
+
+  li::marker {
+    color: var(--b3-theme-on-surface);
+  }
+
+  input[type="checkbox"] {
+    accent-color: var(--b3-theme-primary);
+  }
+
+  a,
+  .vditor-ir__link,
+  [data-type="link-ref"],
+  [data-type="footnotes-ref"],
+  [data-type="toc-h"] {
+    color: var(--b3-protyle-inline-link-color);
+  }
+
+  blockquote {
+    background-color: var(--b3-bq-background);
+  }
+
+  mark {
+    color: var(--b3-protyle-inline-mark-color);
+    background-color: var(--b3-protyle-inline-mark-background);
+  }
+
+  code:not(.hljs):not(.highlight-chroma) {
+    background-color: var(--b3-protyle-code-background);
+  }
+
+  kbd {
+    color: var(--b3-theme-on-surface);
+    background-color: var(--b3-theme-surface);
+    border-color: var(--b3-theme-surface-lighter);
+    box-shadow: 0 1px 0 var(--b3-theme-surface-lighter);
+  }
+
+  table tr,
+  table tbody tr:nth-child(2n) {
+    background-color: transparent;
+    border-color: var(--b3-theme-surface-lighter);
+  }
+
+  table thead tr {
+    background-color: var(--b3-table-even-background);
+  }
+
+  table th,
+  table td {
+    border-color: var(--b3-theme-surface-lighter);
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
 }
 
 .markdown-app[data-tooltips] .vditor-tooltipped::before,
@@ -488,6 +586,30 @@ button:focus-visible,
 .markdown-editor .vditor-wysiwyg > .vditor-reset > h5,
 .markdown-editor .vditor-wysiwyg > .vditor-reset > h6 {
   line-height: 1.25em;
+}
+
+@media (width > 520px) {
+  .markdown-editor--full-width {
+    --markdown-heading-gutter: 44px;
+
+    .vditor-ir .vditor-reset > h1::before,
+    .vditor-ir .vditor-reset > h2::before,
+    .vditor-ir .vditor-reset > h3::before,
+    .vditor-ir .vditor-reset > h4::before,
+    .vditor-ir .vditor-reset > h5::before,
+    .vditor-ir .vditor-reset > h6::before,
+    .vditor-wysiwyg > .vditor-reset > h1::before,
+    .vditor-wysiwyg > .vditor-reset > h2::before,
+    .vditor-wysiwyg > .vditor-reset > h3::before,
+    .vditor-wysiwyg > .vditor-reset > h4::before,
+    .vditor-wysiwyg > .vditor-reset > h5::before,
+    .vditor-wysiwyg > .vditor-reset > h6::before {
+      width: var(--markdown-heading-gutter);
+      margin-left: calc(-1 * var(--markdown-heading-gutter));
+      padding-right: 0;
+      text-align: center;
+    }
+  }
 }
 
 .markdown-footer {
@@ -672,6 +794,10 @@ button:focus-visible,
 .markdown-resource-directories__list {
   max-height: min(360px, 45vh);
   overflow-y: auto;
+  // 为开关的焦点框留出空间，键盘切换目录时也避免被滚动边缘裁剪。
+  padding: 4px;
+  margin: -4px;
+  scroll-padding-block: 4px;
 }
 
 .markdown-resource-directories__item {

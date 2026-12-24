@@ -2,14 +2,14 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
 const getFrontend = (mobile: boolean, native: boolean, toolbar: boolean, settings: boolean,
                      userAgent = native ? "SiYuan/3.8.7 Electron" : "Mozilla/5.0") => {
     const source = createSourceFile("functions.ts", parse(readFileSync("src/util/functions.ts", "utf8"),
-        {MOBILE: mobile, BROWSER: !native}, false, true), ScriptTarget.ES2021, true);
+        {MOBILE: mobile, BROWSER: !native}, false, true));
     const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => ["getFrontend", "isWindow"].includes(item.name.getText(source))));
     const exports = {} as {getFrontend: () => string};

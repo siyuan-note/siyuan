@@ -1,6 +1,7 @@
 import {isTableLikeView} from "./viewType";
 import {locateRequests} from "./locateState";
 import {Menu} from "../../../plugin/Menu";
+import {toggleMenu} from "../../../menus/menuToggle";
 import {unicode2Emoji} from "../../../emoji";
 import {transaction} from "../../wysiwyg/transaction";
 import {openMenuPanel} from "./openMenuPanel";
@@ -286,13 +287,13 @@ export const getViewHTML = (data: IAV) => {
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
 </button>
 <button class="b3-menu__separator"></button>
-<button class="b3-menu__item" data-type="go-properties">
+<button class="b3-menu__item${data.viewType === "chart" ? " fn__none" : ""}" data-type="go-properties">
     <svg class="b3-menu__icon"><use xlink:href="#iconList"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages.fields}</span>
     <span class="b3-menu__accelerator">${fields.filter((item: IAVColumn) => !item.hidden).length}/${fields.length}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
 </button>
-<button class="b3-menu__item" data-type="go-sub-items">
+<button class="b3-menu__item${data.viewType === "chart" ? " fn__none" : ""}" data-type="go-sub-items">
     <svg class="b3-menu__icon"><use xlink:href="#iconListTree"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages.avSubItems}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
@@ -303,7 +304,7 @@ export const getViewHTML = (data: IAV) => {
     <span class="b3-menu__accelerator">${countFilterLeaves(view.filters)}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
 </button>
-<button class="b3-menu__item" data-type="goConditionalColors">
+<button class="b3-menu__item${data.viewType === "chart" ? " fn__none" : ""}" data-type="goConditionalColors">
     <svg class="b3-menu__icon"><use xlink:href="#iconFont"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages.conditionalColors}</span>
     <span class="b3-menu__accelerator">${view.conditionalColors?.length || 0}</span>
@@ -314,13 +315,13 @@ export const getViewHTML = (data: IAV) => {
     <span class="b3-menu__label">${window.siyuan.languages.databaseAutomations}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
 </button>
-<button class="b3-menu__item" data-type="goSorts">
+<button class="b3-menu__item${data.viewType === "chart" ? " fn__none" : ""}" data-type="goSorts">
     <svg class="b3-menu__icon"><use xlink:href="#iconSort"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages.sort}</span>
     <span class="b3-menu__accelerator">${view.sorts.length}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
 </button>
-<button class="b3-menu__item${data.viewType === "calendar" ? " fn__none" : ""}" data-type="goGroups">
+<button class="b3-menu__item${data.viewType === "calendar" || data.viewType === "chart" ? " fn__none" : ""}" data-type="goGroups">
     <svg class="b3-menu__icon"><use xlink:href="#iconGroups"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages.group}</span>
     <span class="b3-menu__accelerator">${escapeHtml((data.view.group && data.view.group.field) ? fields.find((item: IAVColumn) => item.id === data.view.group.field)?.name || "" : "")}</span>
@@ -483,115 +484,40 @@ ${readonly ? "" : `<button class="b3-menu__separator fn__flex-shrink"></button>
 };
 
 export const addView = (protyle: IProtyle, blockElement: Element) => {
-    const id = Lute.NewNodeID();
-    const avID = blockElement.getAttribute("data-av-id");
-    const viewElement = blockElement.querySelector(".av__views");
-    const addVisibleView = () => {
-        const allViewIDs = (blockElement.querySelector(".av__header")?.getAttribute("data-view-ids") || "")
-            .split(",").filter(Boolean);
-        setAVVisibleViewIDs(blockElement, getAVVisibleViewIDs(blockElement, allViewIDs).concat(id));
-    };
-    const addMenu = new Menu(undefined, () => {
-        viewElement.classList.remove("av__views--show");
-    });
-    addMenu.addItem({
-        icon: "iconTable",
-        label: window.siyuan.languages.table,
-        click() {
-            addVisibleView();
-            transaction(protyle, [{
-                action: "addAttrViewView",
-                avID,
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }], [{
-                action: "removeAttrViewView",
-                avID,
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }]);
-        }
-    });
-    addMenu.addItem({
-        icon: "iconList",
-        label: window.siyuan.languages.listView,
-        click() {
-            addVisibleView();
-            transaction(protyle, [{
-                action: "addAttrViewView",
-                avID,
-                layout: "list",
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }], [{
-                action: "removeAttrViewView",
-                layout: "list",
-                avID,
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }]);
-        }
-    });
-    addMenu.addItem({
-        icon: "iconGallery",
-        label: window.siyuan.languages.gallery,
-        click() {
-            addVisibleView();
-            transaction(protyle, [{
-                action: "addAttrViewView",
-                avID,
-                layout: "gallery",
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }], [{
-                action: "removeAttrViewView",
-                layout: "gallery",
-                avID,
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }]);
-        }
-    });
-    addMenu.addItem({
-        icon: "iconBoard",
-        label: window.siyuan.languages.kanban,
-        click() {
-            addVisibleView();
-            transaction(protyle, [{
-                action: "addAttrViewView",
-                avID,
-                layout: "kanban",
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }], [{
-                action: "removeAttrViewView",
-                layout: "kanban",
-                avID,
-                id,
-                blockID: blockElement.getAttribute("data-node-id")
-            }]);
-        }
-    });
-    addMenu.addItem({
-        icon: "iconCalendar",
-        label: window.siyuan.languages.calendarView,
-        click() {
-            addVisibleView();
-            const context = {avID, id, blockID: blockElement.getAttribute("data-node-id"), layout: "calendar"};
-            transaction(protyle, [{...context, action: "addAttrViewView"}], [{...context, action: "removeAttrViewView"}]);
-        }
-    });
-    viewElement.classList.add("av__views--show");
-    const addRect = viewElement.querySelector('.block__icon[data-type="av-add"]')?.getBoundingClientRect();
-    addMenu.open({
-        x: addRect.left,
-        y: addRect.bottom + 8,
-        h: addRect.height + 8
-    });
+    const header = blockElement.querySelector(".av__views");
+    const mobile = isMobile();
+    const target = header.querySelector<HTMLElement>(mobile ? ".av__mobile-view" : '[data-type="av-add"]');
+    toggleMenu({target, build: (_menu, session) => {
+        const menu = new Menu(undefined, () => header.classList.remove("av__views--show"));
+        const lang = window.siyuan.languages;
+        const layouts: Array<[TAVView, string]> = [["table", lang.table], ["list", lang.listView], ["gallery", lang.gallery],
+            ["kanban", lang.kanban], ["calendar", lang.calendarView], ["chart", lang.chart]];
+        layouts.forEach(([layout, label]) => menu.addItem({
+            icon: getViewIcon(layout), label, click: () => {
+                const id = Lute.NewNodeID();
+                const allIDs = (blockElement.querySelector(".av__header")?.getAttribute("data-view-ids") || "").split(",").filter(Boolean);
+                setAVVisibleViewIDs(blockElement, getAVVisibleViewIDs(blockElement, allIDs).concat(id));
+                const data = {avID: blockElement.getAttribute("data-av-id"), blockID: blockElement.getAttribute("data-node-id"), id,
+                    ...(layout === "table" ? {} : {layout})};
+                transaction(protyle, [{action: "addAttrViewView", ...data}], [{action: "removeAttrViewView", ...data}]);
+            },
+        }));
+        header.classList.add("av__views--show");
+        session.show(() => {
+            if (mobile) {
+                menu.fullscreen("bottom");
+            } else {
+                const rect = target.getBoundingClientRect();
+                menu.open({x: rect.left, y: rect.bottom + 8, h: rect.height + 8, target});
+            }
+        });
+    }});
 };
 
 export const getViewIcon = (type: string) => {
     switch (type) {
+        case "chart":
+            return "iconChartColumnIncreasing";
         case "calendar":
             return "iconCalendar";
         case "table":
@@ -607,6 +533,8 @@ export const getViewIcon = (type: string) => {
 
 export const getViewName = (type: string) => {
     switch (type) {
+        case "chart":
+            return window.siyuan.languages.chart;
         case "calendar":
             return window.siyuan.languages.calendarView;
         case "table":
@@ -621,7 +549,7 @@ export const getViewName = (type: string) => {
 };
 
 export const getFieldsByData = (data: IAV) => {
-    return isTableLikeView(data.viewType) || data.viewType === "calendar" ? (data.view as IAVTable).columns : (data.view as IAVGallery).fields;
+    return isTableLikeView(data.viewType) || data.viewType === "calendar" || data.viewType === "chart" ? (data.view as IAVTable).columns : (data.view as IAVGallery).fields;
 };
 
 export const dragoverTab = (event: DragEvent) => {

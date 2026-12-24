@@ -600,7 +600,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "4MB を超えるテキストファイルはサポートされていません"
+									"Data": "テキストファイルは 4 MiB まで"
 								}
 							]
 						}
@@ -630,7 +630,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "1024 ページを超える PDF はサポートされていません"
+									"Data": "PDF は 1 ファイルにつき 1,024 ページまで"
 								}
 							]
 						}
@@ -660,7 +660,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デフォルトでは 128MB を超える PDF はサポートされていません。環境変数 "
+									"Data": "PDF の既定の上限は 128 MiB。環境変数 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -669,16 +669,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を設定することで、上限値を変更できます (バイト単位)。たとえば、"
+									"Data": " でバイト数を指定できる。たとえば "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "SIYUAN_PDF_ASSET_CONTENT_INDEX_MAX_SIZE=256000000"
+									"TextMarkTextContent": "SIYUAN_PDF_ASSET_CONTENT_INDEX_MAX_SIZE=268435456"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ に設定すると、上限値が256MB に変更されます"
+									"Data": " なら 256 MiB"
 								}
 							]
 						}
@@ -708,7 +708,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Android/iOS では PDF の内容検索はサポートされていません"
+									"Data": "Android、iOS、HarmonyOS のローカルカーネルでは PDF の本文を検索できない"
 								}
 							]
 						}

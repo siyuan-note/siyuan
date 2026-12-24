@@ -40,6 +40,7 @@ export const openFlashcardV2Ordered = (sourceID: string, reload: () => void, par
     let maybeChanged = false;
     const abort = new AbortController();
     const dialog = new Dialog({
+        titleIcon: "iconSort",
         title: language.flashcardReorderSteps,
         width: isMobile() ? "92vw" : "640px",
         content: "<div class=\"b3-dialog__content\"><p data-role=\"tip\" class=\"ft__on-surface\"></p><p data-role=\"status\" role=\"status\" aria-live=\"polite\"></p><ol data-role=\"steps\" class=\"fn__list card__v2-ordered-steps\"></ol></div><div class=\"b3-dialog__action\"><button type=\"button\" data-action=\"refresh\" class=\"b3-button b3-button--outline\"></button><div class=\"fn__space\"></div><button type=\"button\" data-action=\"cancel\" class=\"b3-button b3-button--cancel\"></button><div class=\"fn__space\"></div><button type=\"button\" data-action=\"save\" class=\"b3-button b3-button--text\"></button></div>",
@@ -121,6 +122,7 @@ export const openFlashcardV2Ordered = (sourceID: string, reload: () => void, par
         if (state.busy) { return; }
         if (state.dirty) {
             confirmDialog({
+                titleIcon: "iconTriangleAlert",
                 title: language.refresh,
                 text: language.flashcardReorderDiscard,
                 confirm: () => { if (connected()) { void load(); } },

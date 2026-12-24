@@ -93,6 +93,7 @@ import {
     getAVRichTextLute,
     getAVRichTextPreviewHTML,
     getAVRichTextSafeURL,
+    getAVTextCopyContent,
     getAVTextSource,
     renderAVRichTextElements
 } from "./richText";
@@ -404,6 +405,7 @@ const openReadonlyAVText = (protyle: IProtyle, blockElement: HTMLElement, cellEl
     const previewAttributes = source.kind === "rich" ?
         ' class="av__celltext--rich" data-protyle-lite-render="safe"' : ' class="av__cell-plain-preview"';
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconEdit",
         title: window.siyuan.languages.text,
         width: "640px",
         height: "min(560px, 75dvh)",
@@ -916,11 +918,12 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
                 return true;
             }
             const cellElement = hasClosestByClassName(target, "av__cell") as HTMLElement;
-            const source = getAVTextSource(genCellValueByElement("text", cellElement));
+            const value = genCellValueByElement("text", cellElement);
+            const source = getAVTextSource(value);
             if (source.kind === "rich") {
                 const blockDOM = getAVRichTextBlockDOM(source.content);
                 if (blockDOM) {
-                    void writeBlockDOMClipboard(getAVRichTextLute(), blockDOM).then((copied) => {
+                    void writeBlockDOMClipboard(getAVRichTextLute(), blockDOM, getAVTextCopyContent(value)).then((copied) => {
                         if (copied) {
                             showMessage(window.siyuan.languages.copied);
                         }
@@ -1355,6 +1358,7 @@ export const avContextmenu = (protyle: IProtyle, rowElement: HTMLElement | undef
                     avID: blockElement.getAttribute("data-av-id"),
                     target: anchorElement,
                     purpose: "addToDatabase",
+                    boundBlockIDs: primaryRows.some(item => item.isDetached) ? undefined : ids,
                     blockID: blockElement.getAttribute("data-node-id"),
                     callback: (listItemElement) => {
                         const srcs: IOperationSrcs[] = [];
@@ -1693,6 +1697,7 @@ export const removeAttrViewColAnimation = (blockElement: Element, id: string) =>
         if (data && isTableLikeView(data.viewType)) {
             removeAVTableColumn(data.view as IAVTable, id);
         }
+        block.querySelector(`:scope > .av__container > .av__group-width > [data-col-id="${id}"]`)?.remove();
     };
     if (avID) {
         document.querySelectorAll<HTMLElement>(`.av[data-av-id="${avID}"]`).forEach(prepare);

@@ -1,14 +1,10 @@
 import * as assert from "node:assert/strict";
-import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {navigationSource} from "../testSupport/navigationHistory";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
-const source = createSourceFile("backForward.ts", readFileSync("src/util/backForward.ts", "utf8"), ScriptTarget.ES2021, true);
-const names = ["pushBack", "goBack", "goForward", "hasBackHistory", "forwardStack", "previousIsBack"];
-const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
-    statement.declarationList.declarations.some(item => names.includes(item.name.getText(source))));
-const compiled = transpileModule(declarations.map(item => item.getText(source).replace(/^export /, "")).join("\n") +
+const compiled = transpileModule(navigationSource().replace(/^export /gm, "") +
     "\nglobalThis.history = {pushBack, goBack, goForward, hasBackHistory};", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
 
 const setup = () => {
@@ -24,8 +20,7 @@ const setup = () => {
                     buttons.set(id, new Set());
                 }
                 return {classList: {
-                    add: (value: string) => buttons.get(id).add(value),
-                    remove: (value: string) => buttons.get(id).delete(value),
+                    toggle: (value: string, disabled: boolean) => disabled ? buttons.get(id).add(value) : buttons.get(id).delete(value),
                 }};
             },
         },
@@ -120,5 +115,21 @@ test("a closed current tab remains a back destination and deleted records can ex
     push(b);
     context.focusStack = async () => false;
     await history.goBack({});
+    assert.equal(history.hasBackHistory(), false);
+});
+
+test("a deleted closed current document does not skip the prior open document", async () => {
+    const {stacks, context, tabs: [a, b], push, history} = setup();
+    push(a);
+    push(b);
+    context.document.contains = (element: object) => element === a.element;
+    const attempts: string[] = [];
+    context.focusStack = async (_app: unknown, entry: IBackStack) => {
+        attempts.push(entry.id);
+        return entry.id === "A";
+    };
+    await history.goBack({});
+    assert.deepEqual(attempts, ["B", "A"]);
+    assert.equal(stacks.length, 0);
     assert.equal(history.hasBackHistory(), false);
 });

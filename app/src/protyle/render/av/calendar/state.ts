@@ -12,8 +12,8 @@ export interface ICalendarState {
     undatedOpen: boolean;
     undatedSelectedID?: string;
     undatedSearch: string;
-    undatedCount?: {dateKeyID: string; query: string; total: number};
-    undatedCache?: {dateKeyID: string; query: string; search: string; rows: IAVRow[]; total: number; page: number};
+    undatedCount?: {dateKeyID: string; endDateKeyID?: string; query: string; total: number};
+    undatedCache?: {dateKeyID: string; endDateKeyID?: string; query: string; search: string; rows: IAVRow[]; total: number; page: number};
 }
 
 const states = new WeakMap<Element, Map<string, ICalendarState>>();

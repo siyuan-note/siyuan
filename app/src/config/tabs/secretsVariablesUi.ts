@@ -298,6 +298,7 @@ const openItemDialog = (options: OpenItemDialogOptions) => {
         : "";
 
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconKey",
         title: titleKey,
         width: mobile ? "92vw" : "520px",
         content: `<div class="b3-dialog__content">

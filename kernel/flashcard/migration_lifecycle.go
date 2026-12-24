@@ -7,12 +7,15 @@ package flashcard
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"io/fs"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
+	"strconv"
 	"strings"
 )
 
@@ -76,6 +79,11 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 	if err != nil {
 		return LegacyActivationResult{}, err
 	}
+	if status.State == MigrationStateActive && status.MigrationID == plan.MigrationID && status.Activated != nil {
+		if completed, found, retryErr := store.completedIncrementalLegacyMigration(ctx, plan, status); found || retryErr != nil {
+			return completed, retryErr
+		}
+	}
 	if err = validateLegacyMigrationContinuation(status, plan); err != nil {
 		return LegacyActivationResult{}, err
 	}
@@ -84,21 +92,15 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		if err != nil {
 			return LegacyActivationResult{}, err
 		}
-		if err = plan.Validate(); err != nil {
+		if err = plan.validate(true); err != nil {
 			return LegacyActivationResult{}, err
 		}
 	}
 	if err = store.projection.ValidateBusinessChanges(ctx, plan.Changes); err != nil {
 		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard references: %w", err)
 	}
-	preparedBatch, err := store.applyLocked(ctx, plan.OperationID, plan.Changes)
-	if err != nil {
-		return LegacyActivationResult{}, err
-	}
-	if err = store.projection.QuickCheck(ctx); err != nil {
-		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard projection: %w", err)
-	}
 	prepared := plan.Changes[len(plan.Changes)-1].Event
+	_, variant, _ := legacyIncrementalPreparationIDs(plan.OperationID, plan.MigrationID)
 	payload := MigrationActivatedPayload{
 		MigrationID: plan.MigrationID, PreparedEventID: prepared.EventID,
 		InputFiles: append([]LegacyFileFingerprint(nil), plan.InputFiles...), RecordDigest: plan.RecordDigest,
@@ -114,12 +116,39 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		EventID:   DeterministicID("migration-activated-event", plan.MigrationID, plan.RecordDigest),
 		EntityID:  plan.MigrationID, OccurredAt: prepared.OccurredAt, Payload: payloadJSON,
 	}
+	if variant != "" || len(plan.Changes) == 1 {
+		activation.EventID = DeterministicID("migration-activated-event", plan.MigrationID, plan.RecordDigest, prepared.EventID)
+	}
 	if err = activation.Validate(); err != nil {
 		return LegacyActivationResult{}, err
 	}
 	operationID := strings.TrimSuffix(plan.OperationID, ":prepare") + ":activate"
-	activationBatch, err := store.applyLocked(ctx, operationID, []Change{{Kind: RecordEvent, Event: &activation}})
-	if err != nil {
+	activationChange := Change{Kind: RecordEvent, Event: &activation}
+	var preparedBatch OperationBatch
+	_, alreadyPrepared := store.journal.FindOperation(plan.OperationID)
+	paired := !alreadyPrepared && len(plan.Changes) == 1
+	if !paired {
+		preparedBatch, err = store.applyLocked(ctx, plan.OperationID, plan.Changes)
+		paired = errors.Is(err, errSegmentTooLarge)
+		if err != nil && !paired {
+			return LegacyActivationResult{}, err
+		}
+	}
+	if err = store.projection.QuickCheck(ctx); err != nil {
+		return LegacyActivationResult{}, fmt.Errorf("validate migrated flashcard projection: %w", err)
+	}
+	var activationBatch OperationBatch
+	if paired {
+		preparedBatch, activationBatch, err = store.journal.appendMigration(plan, operationID, activationChange)
+		if err != nil {
+			return LegacyActivationResult{}, err
+		}
+		for _, batch := range []OperationBatch{preparedBatch, activationBatch} {
+			if err = store.projection.applyBatch(ctx, batch, true); err != nil {
+				return LegacyActivationResult{}, store.invalidateLocked(fmt.Errorf("apply flashcard migration projection: %w", err))
+			}
+		}
+	} else if activationBatch, err = store.applyLocked(ctx, operationID, []Change{activationChange}); err != nil {
 		return LegacyActivationResult{}, err
 	}
 	status, err = store.LegacyMigrationStatus(ctx)
@@ -127,6 +156,35 @@ func (store *Store) ActivateLegacyMigration(ctx context.Context, legacyRoot stri
 		return LegacyActivationResult{}, err
 	}
 	return LegacyActivationResult{PreparedBatch: preparedBatch, ActivationBatch: activationBatch, Status: status}, nil
+}
+
+func (store *Store) completedIncrementalLegacyMigration(ctx context.Context, plan LegacyMigrationPlan,
+	status LegacyMigrationStatus) (LegacyActivationResult, bool, error) {
+	var payload MigrationActivatedPayload
+	if err := decodeStrictJSON(status.Activated.Payload, &payload); err != nil {
+		return LegacyActivationResult{}, false, err
+	}
+	if payload.RecordDigest == plan.RecordDigest || !sameLegacyFingerprints(payload.InputFiles, plan.InputFiles) {
+		return LegacyActivationResult{}, false, nil
+	}
+	operationID, err := store.projection.eventOperationID(ctx, status.Activated.EventID)
+	if err != nil {
+		return LegacyActivationResult{}, false, fmt.Errorf("find completed incremental flashcard migration: %w", err)
+	}
+	preparedOperation := strings.TrimSuffix(operationID, ":activate") + ":prepare"
+	if _, _, ok := legacyIncrementalPreparationIDs(preparedOperation, plan.MigrationID); !ok {
+		return LegacyActivationResult{}, false, nil
+	}
+	preparedBatch, prepared := store.journal.FindOperation(preparedOperation)
+	activationBatch, activated := store.journal.FindOperation(operationID)
+	if !prepared || !activated {
+		return LegacyActivationResult{}, false, errors.New("completed incremental flashcard migration lacks its authority batches")
+	}
+	event := preparedBatch.Changes[len(preparedBatch.Changes)-1].Event
+	if event == nil || event.EventID != payload.PreparedEventID {
+		return LegacyActivationResult{}, false, errors.New("completed incremental flashcard migration lacks its authority batches")
+	}
+	return LegacyActivationResult{PreparedBatch: preparedBatch, ActivationBatch: activationBatch, Status: status}, true, nil
 }
 
 func validateLegacyMigrationContinuation(status LegacyMigrationStatus, plan LegacyMigrationPlan) error {
@@ -161,10 +219,25 @@ func validateLegacyMigrationContinuation(status LegacyMigrationStatus, plan Lega
 func (store *Store) rebaseDivergedLegacyMigration(ctx context.Context, plan LegacyMigrationPlan,
 	status LegacyMigrationStatus) (LegacyMigrationPlan, error) {
 	plan.OperationID = "legacy-migration:" + plan.MigrationID + ":incremental:" + status.Activated.EventID + ":prepare"
-	preparedID := DeterministicID("migration-prepared-event", plan.OperationID)
-	if batch, found := store.journal.FindOperation(plan.OperationID); found {
+	batch, found := store.journal.FindOperation(plan.OperationID)
+	if !found {
+		prefix := strings.TrimSuffix(plan.OperationID, ":prepare") + ":"
+		var operationID string
+		err := store.projection.db.QueryRowContext(ctx, `SELECT b.operation_id FROM events e
+			JOIN operation_batches b ON b.batch_id = e.batch_id
+			WHERE e.event_type = ? AND e.entity_id = ? AND substr(b.operation_id, 1, ?) = ?
+			ORDER BY e.occurred_at DESC, e.event_id DESC LIMIT 1`,
+			EventMigrationPrepared, plan.MigrationID, len(prefix), prefix).Scan(&operationID)
+		if err != nil && !errors.Is(err, sql.ErrNoRows) {
+			return LegacyMigrationPlan{}, err
+		}
+		if err == nil {
+			batch, found = store.journal.FindOperation(operationID)
+		}
+	}
+	if found {
 		prepared := batch.Changes[len(batch.Changes)-1].Event
-		if prepared == nil || prepared.EventID != preparedID {
+		if prepared == nil || !isIncrementalLegacyPreparation(batch.OperationID, plan.MigrationID, prepared) {
 			return LegacyMigrationPlan{}, errors.New("invalid incremental flashcard migration preparation")
 		}
 		var payload MigrationPreparedPayload
@@ -174,11 +247,13 @@ func (store *Store) rebaseDivergedLegacyMigration(ctx context.Context, plan Lega
 		if !sameLegacyFingerprints(plan.InputFiles, payload.InputFiles) {
 			return LegacyMigrationPlan{}, errors.New("incremental flashcard migration inputs changed")
 		}
-		plan.Changes, plan.RecordDigest = batch.Changes, payload.RecordDigest
+		plan.OperationID, plan.Changes, plan.RecordDigest = batch.OperationID, batch.Changes, payload.RecordDigest
 		return plan, nil
 	}
 	preparedIndex := len(plan.Changes) - 1
 	changes := make([]Change, 0, len(plan.Changes))
+	tombstones := map[*EntityRevision]bool{}
+	addedCards := map[string]bool{}
 	entityCount := 0
 	reviewEventCount := 0
 	for index := 0; index < preparedIndex; index++ {
@@ -190,7 +265,13 @@ func (store *Store) rebaseDivergedLegacyMigration(ctx context.Context, plan Lega
 			if err != nil {
 				return LegacyMigrationPlan{}, err
 			}
-			if found {
+			if found && current.Deleted && (revision.EntityType == EntityCard || revision.EntityType == EntityReviewSetMembership) {
+				if current.UpdatedAt >= revision.UpdatedAt {
+					continue
+				}
+				tombstones[&revision] = true
+				revision.ParentRevisionIDs = []string{current.RevisionID}
+			} else if found {
 				apply, mergeErr := mergeDivergedLegacyRevision(&revision, current)
 				if mergeErr != nil {
 					return LegacyMigrationPlan{}, mergeErr
@@ -200,14 +281,8 @@ func (store *Store) rebaseDivergedLegacyMigration(ctx context.Context, plan Lega
 				}
 				revision.ParentRevisionIDs = []string{current.RevisionID}
 			}
-			revision.RevisionID = OperationRevisionID(plan.OperationID, revision.EntityType, revision.EntityID)
-			if revision.EntityType == EntityReviewState {
-				var state ReviewState
-				if err = decodeStrictJSON(revision.Payload, &state); err != nil {
-					return LegacyMigrationPlan{}, err
-				}
-				state.StateRevisionID = revision.RevisionID
-				if revision.Payload, err = CanonicalJSON(state); err != nil {
+			if revision.EntityType == EntityLegacyCardAlias {
+				if err = recordLegacyCardAddition(revision, current, found, addedCards); err != nil {
 					return LegacyMigrationPlan{}, err
 				}
 			}
@@ -228,12 +303,43 @@ func (store *Store) rebaseDivergedLegacyMigration(ctx context.Context, plan Lega
 			return LegacyMigrationPlan{}, fmt.Errorf("unsupported incremental legacy migration record [%s]", change.Kind)
 		}
 	}
+	// 旧卡包时间也会随改名和其他卡片的操作更新，只有新增的旧卡映射才能恢复已移除的卡片。
+	changes = slices.DeleteFunc(changes, func(change Change) bool {
+		if tombstones[change.Revision] && !addedCards[change.Revision.EntityID] {
+			entityCount--
+			return true
+		}
+		return false
+	})
+	prepared := *plan.Changes[preparedIndex].Event
+	minimumOccurredAt := int64(0)
+	for _, event := range []*Event{status.Prepared, status.Activated, status.Diverged} {
+		if event != nil && event.OccurredAt >= minimumOccurredAt {
+			minimumOccurredAt = event.OccurredAt + 1
+		}
+	}
+	if prepared.OccurredAt < minimumOccurredAt {
+		prepared.OccurredAt = minimumOccurredAt
+	}
+	// 设备的当前父修订可以不同。仅当增量内容和事件时间相同时才复用操作身份。
+	candidateDigest, err := checksum(changes)
+	if err != nil {
+		return LegacyMigrationPlan{}, err
+	}
+	variant := DeterministicID("legacy-migration-variant", candidateDigest, strconv.FormatInt(prepared.OccurredAt, 10))
+	plan.OperationID = strings.TrimSuffix(plan.OperationID, ":prepare") + ":" + variant + ":prepare"
+	for _, change := range changes {
+		if revision := change.Revision; revision != nil {
+			if err = setLegacyMigrationRevisionID(revision, OperationRevisionID(plan.OperationID, revision.EntityType, revision.EntityID)); err != nil {
+				return LegacyMigrationPlan{}, err
+			}
+		}
+	}
 	digest, err := checksum(changes)
 	if err != nil {
 		return LegacyMigrationPlan{}, err
 	}
-	prepared := *plan.Changes[preparedIndex].Event
-	prepared.EventID = preparedID
+	prepared.EventID = DeterministicID("migration-prepared-event", plan.OperationID)
 	var payload MigrationPreparedPayload
 	if err = decodeStrictJSON(prepared.Payload, &payload); err != nil {
 		return LegacyMigrationPlan{}, err
@@ -245,19 +351,48 @@ func (store *Store) rebaseDivergedLegacyMigration(ctx context.Context, plan Lega
 	if err != nil {
 		return LegacyMigrationPlan{}, err
 	}
-	minimumOccurredAt := int64(0)
-	for _, event := range []*Event{status.Prepared, status.Activated, status.Diverged} {
-		if event != nil && event.OccurredAt >= minimumOccurredAt {
-			minimumOccurredAt = event.OccurredAt + 1
-		}
-	}
-	if prepared.OccurredAt < minimumOccurredAt {
-		prepared.OccurredAt = minimumOccurredAt
-	}
 	changes = append(changes, Change{Kind: RecordEvent, Event: &prepared})
 	plan.Changes = changes
 	plan.RecordDigest = digest
 	return plan, nil
+}
+
+func setLegacyMigrationRevisionID(revision *EntityRevision, revisionID string) error {
+	revision.RevisionID = revisionID
+	if revision.EntityType != EntityReviewState {
+		return nil
+	}
+	var state ReviewState
+	if err := decodeStrictJSON(revision.Payload, &state); err != nil {
+		return err
+	}
+	state.StateRevisionID = revisionID
+	payload, err := CanonicalJSON(state)
+	revision.Payload = payload
+	return err
+}
+
+func recordLegacyCardAddition(revision, current EntityRevision, found bool, added map[string]bool) error {
+	var alias LegacyCardAlias
+	if err := decodeStrictJSON(revision.Payload, &alias); err != nil {
+		return err
+	}
+	if alias.HistoryOnly || alias.LegacyDeckID == "" {
+		return nil
+	}
+	if found && !current.Deleted {
+		var previous LegacyCardAlias
+		if err := decodeStrictJSON(current.Payload, &previous); err != nil {
+			return err
+		}
+		if !previous.HistoryOnly && previous.CardID == alias.CardID && previous.LegacyDeckID == alias.LegacyDeckID {
+			return nil
+		}
+	}
+	reviewSetID := DeterministicID("legacy-review-set", alias.LegacyDeckID)
+	added[alias.CardID] = true
+	added[DeterministicID("legacy-review-set-membership", reviewSetID, alias.CardID)] = true
+	return nil
 }
 
 func mergeDivergedLegacyRevision(incoming *EntityRevision, current EntityRevision) (bool, error) {
@@ -414,19 +549,11 @@ func LegacyInputFingerprints(root string) ([]LegacyFileFingerprint, error) {
 	if info.Mode()&fs.ModeSymlink != 0 || !info.IsDir() {
 		return nil, errors.New("legacy flashcard root is not a regular directory")
 	}
-	paths := make([]string, 0)
 	entries, err := os.ReadDir(root)
 	if err != nil {
 		return nil, fmt.Errorf("read legacy flashcard root: %w", err)
 	}
-	for _, entry := range entries {
-		if entry.IsDir() {
-			continue
-		}
-		if strings.HasSuffix(entry.Name(), ".deck") || strings.HasSuffix(entry.Name(), ".cards") {
-			paths = append(paths, entry.Name())
-		}
-	}
+	paths := legacyDeckFilePaths(entries)
 	logsRoot := filepath.Join(root, "logs")
 	if entries, readErr := os.ReadDir(logsRoot); readErr == nil {
 		for _, entry := range entries {

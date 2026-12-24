@@ -2,11 +2,11 @@ const assert = require("node:assert/strict");
 const {readFileSync, mkdtempSync, rmSync} = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const bindings = () => {
     const source = ts.createSourceFile("event.ts", readFileSync(path.join(__dirname,
-        "../src/boot/globalEvent/event.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        "../src/boot/globalEvent/event.ts"), "utf8"));
     const listeners = [];
     const visit = node => {
         if (ts.isCallExpression(node) && node.expression.getText(source) === "window.addEventListener") {
@@ -16,7 +16,7 @@ const bindings = () => {
                 listeners.push(node.getText(source));
             }
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     return ts.transpileModule(listeners.join(";\n"), {

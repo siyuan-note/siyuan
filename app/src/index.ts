@@ -63,7 +63,10 @@ import {emitToPlugins} from "./plugin/EventBusCore";
 /// #if !BROWSER
 import {ipcRenderer} from "electron";
 /// #endif
-import {getDockByType, setTabPosition} from "./layout/tabUtil";
+import {getActiveTab, getDockByType, setTabPosition} from "./layout/tabUtil";
+import {exportLayout} from "./layout/util";
+import {Editor} from "./editor";
+import {watchAdaptiveWindowLayout} from "./util/adaptiveWindowLayout";
 import {Files} from "./layout/dock/Files";
 import {Tag} from "./layout/dock/Tag";
 import {appearanceConfigApi, refreshAppearance} from "./config/tabs/appearanceRuntime";
@@ -380,7 +383,7 @@ export class App {
                         await initWindowWithLoading(() => onGetConfig(response.data.start, this), setTabPosition);
                         /// #if !BROWSER
                         // 加载遮罩移除后再显示主窗口，避免原生窗口按钮出现在启动界面上。
-                        ipcRenderer.send(Constants.SIYUAN_READY_TO_SHOW);
+                        ipcRenderer.send(Constants.SIYUAN_READY_TO_SHOW, window.siyuan.config.appearance.closeButtonBehavior === 1);
                         /// #endif
                         onSetaccount();
                         setTitle("", true);
@@ -397,6 +400,14 @@ export class App {
                         bootSync();
                         exitAfterSettingsReset();
                         completeStartup();
+                        watchAdaptiveWindowLayout("desktop", () => {
+                            const editor = getActiveTab(false)?.model;
+                            return editor instanceof Editor ? editor.editor?.protyle.block.rootID : undefined;
+                        }, async () => {
+                            let saved = false;
+                            await exportLayout({errorExit: false, cb: () => { saved = true; }});
+                            return saved;
+                        });
                         fetchPost("/api/setting/getCloudUser", {});
                     }), undefined, startupRequestFailed);
                 }), reportStartupError);

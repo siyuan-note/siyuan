@@ -7,6 +7,19 @@ const vm = require("node:vm");
 const webpack = require("webpack");
 const HtmlWebpackPlugin = require("html-webpack-plugin");
 
+for (const filename of ["../webpack.config.js", "../webpack.desktop.js", "../webpack.mobile.js"]) {
+    test(`${filename} preloads the same Lute script requested by the editor`, () => {
+        const config = require(filename)({}, {mode: "production"});
+        const html = config.plugins.find(plugin => plugin instanceof HtmlWebpackPlugin);
+        const template = path.resolve(__dirname, "..", html.userOptions.template);
+        const rule = config.module.rules.find(rule => rule.include?.includes(template));
+        const page = rule.options.preprocessor(fs.readFileSync(template, "utf8"));
+        const url = "/stage/protyle/js/lute/lute.min.js?v=" + require("../package.json").version;
+        assert.ok(page.includes(`<link rel="preload" as="script" href="${url}">`));
+        assert.equal(page.split(url).length, 2);
+    });
+}
+
 for (const filename of ["../webpack.config.js", "../webpack.desktop.js"]) {
     test(`${filename} installs diagnostics before business chunks and shares startup state with main`, async () => {
         const config = require(filename)({}, {mode: "production"});

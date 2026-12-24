@@ -2,7 +2,7 @@ import {strict as assert} from "node:assert";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 test("dialog close guard covers direct close requests and permits cleanup after completion", () => {
     const compiled = transpileModule(readFileSync("src/dialog/index.ts", "utf8"), {

@@ -55,7 +55,8 @@ export const initMessage = () => {
     });
 
     document.querySelectorAll("#tempMessage > div").forEach((item) => {
-        showMessage(item.innerHTML, parseInt(item.getAttribute("data-timeout")), item.getAttribute("data-type"), item.getAttribute("data-message-id"));
+        showMessage(item.innerHTML, parseInt(item.getAttribute("data-timeout")), item.getAttribute("data-type"),
+            item.getAttribute("data-message-id"), item.getAttribute("data-repo-notice"));
         item.remove();
     });
     try {
@@ -72,7 +73,7 @@ export const initMessage = () => {
 };
 
 // type: info/error; timeout: 0 手动关闭；-1 永不关闭
-export const showMessage = (message: string, timeout = 6000, type = "info", messageId?: string) => {
+export const showMessage = (message: string, timeout = 6000, type = "info", messageId?: string, repoNotice?: string) => {
     if (!message) {
         return;
     }
@@ -107,18 +108,25 @@ export const showMessage = (message: string, timeout = 6000, type = "info", mess
 id="tempMessage"></div>`);
             tempMessages = document.getElementById("tempMessage");
         }
-        tempMessages.insertAdjacentHTML("beforeend", `<div style="background: white;padding: 8px 16px;border-radius: 6px;margin-bottom: 16px;"  
-data-timeout="${timeout}" 
-data-type="${type}" 
-data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
+        tempMessages.insertAdjacentHTML("beforeend", `<div class="b3-snackbar b3-snackbar__content"
+data-timeout="${timeout}" data-type="${type}" data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
+        if (typeof repoNotice === "string") {
+            tempMessages.lastElementChild.setAttribute("data-repo-notice", repoNotice);
+        }
         return;
     }
     const id = safeMessageId || genUUID();
     const existElement = messagesElement.querySelector(`.b3-snackbar[data-id="${id}"]`);
     const messageVersion = safeMessage + (type === "error" ? " v" + Constants.SIYUAN_VERSION : "");
+    const errorIcon = type === "error" ? '<svg class="b3-snackbar__error" aria-hidden="true"><use xlink:href="#iconTriangleAlert"></use></svg>' : "";
+    const closeButton = timeout === 0 ? `<button type="button" class="b3-snackbar__close" aria-label="${window.siyuan.languages.close}"><svg><use xlink:href="#iconClose"></use></svg></button>` : "";
+    const content = `<div data-type="textMenu" class="b3-snackbar__content${timeout === 0 ? " b3-snackbar__content--close" : ""}">${messageVersion}</div>${errorIcon}${closeButton}`;
     if (existElement) {
         window.clearTimeout(parseInt(existElement.getAttribute("data-timeoutid")));
-        existElement.innerHTML = `<div data-type="textMenu" class="b3-snackbar__content${timeout === 0 ? " b3-snackbar__content--close" : ""}">${messageVersion}</div>${timeout === 0 ? '<svg class="b3-snackbar__close"><use xlink:href="#iconCloseRound"></use></svg>' : ""}`;
+        existElement.innerHTML = content;
+        if (repoNotice && type === "error") {
+            mountRepoNotice(existElement, repoNotice);
+        }
         if (type === "error") {
             existElement.classList.add("b3-snackbar--error");
         } else {
@@ -133,10 +141,8 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
         // 复用已有通知时同样返回 id，调用方才能按 id 关闭它
         return id;
     }
-    let messageHTML = `<div data-id="${id}" class="b3-snackbar--hide b3-snackbar${type === "error" ? " b3-snackbar--error" : ""}"><div data-type="textMenu" class="b3-snackbar__content${timeout === 0 ? " b3-snackbar__content--close" : ""}">${messageVersion}</div>`;
-    if (timeout === 0) {
-        messageHTML += '<svg class="b3-snackbar__close"><use xlink:href="#iconCloseRound"></use></svg>';
-    } else if (timeout !== -1) { // -1 时需等待请求完成后手动关闭
+    let messageHTML = `<div data-id="${id}" class="b3-snackbar--hide b3-snackbar${type === "error" ? " b3-snackbar--error" : ""}">${content}`;
+    if (timeout !== 0 && timeout !== -1) { // -1 时需等待请求完成后手动关闭
         const timeoutId = window.setTimeout(() => {
             hideMessage(id);
         }, timeout);
@@ -145,6 +151,9 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
     messagesElement.parentElement.classList.add("b3-snackbars--show");
     messagesElement.parentElement.style.zIndex = (++window.siyuan.zIndex).toString();
     messagesElement.insertAdjacentHTML("afterbegin", messageHTML + "</div>");
+    if (repoNotice && type === "error") {
+        mountRepoNotice(messagesElement.firstElementChild, repoNotice);
+    }
     setTimeout(() => {
         messagesElement.querySelectorAll(".b3-snackbar--hide").forEach(item => {
             item.classList.remove("b3-snackbar--hide");
@@ -159,6 +168,11 @@ data-message-id="${safeMessageId || ""}">${safeMessage}</div>`);
         behavior: "smooth"
     });
     return id;
+};
+
+const mountRepoNotice = (element: Element, metadata: string) => {
+    const {renderRepoNotice}: typeof import("./repoNotice") = require("./repoNotice");
+    renderRepoNotice(element.querySelector(".b3-snackbar__content"), metadata);
 };
 
 export const hideMessage = (id?: string) => {

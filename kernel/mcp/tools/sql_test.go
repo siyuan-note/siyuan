@@ -7,6 +7,8 @@ package tools
 import (
 	"strings"
 	"testing"
+
+	"github.com/siyuan-note/siyuan/kernel/sql"
 )
 
 func TestFormatSQLRowsKeepsValuesAlignedWithColumns(t *testing.T) {
@@ -58,7 +60,7 @@ func TestSQLSchemaActionAndEmptyStructuredResult(t *testing.T) {
 			t.Fatalf("schema missing %q", text)
 		}
 	}
-	empty := sqlQueryResult(nil, false, "")
+	empty := sqlQueryResult(nil, sql.QueryLimitInfo{}, "")
 	output := empty.StructuredContent.(map[string]any)
 	if empty.Content[0].Text != "no results" || output["rows"] == nil || output["rowCount"] != 0 {
 		t.Fatalf("empty SQL result: %+v", empty)
@@ -67,7 +69,7 @@ func TestSQLSchemaActionAndEmptyStructuredResult(t *testing.T) {
 
 func TestSQLResultPreservesRawValuesAndEscapesTable(t *testing.T) {
 	rows := []map[string]any{{"text": "a|b\nc", "total": int64(4)}}
-	result := sqlQueryResult(rows, false, "")
+	result := sqlQueryResult(rows, sql.QueryLimitInfo{}, "")
 	output := result.StructuredContent.(map[string]any)
 	if output["rows"].([]map[string]any)[0]["text"] != "a|b\nc" ||
 		!strings.Contains(result.Content[0].Text, "a\\|b<br>c") {

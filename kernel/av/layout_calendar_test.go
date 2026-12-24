@@ -182,6 +182,50 @@ func TestCalendarInterval(t *testing.T) {
 	}
 }
 
+func TestCalendarSplitDateFields(t *testing.T) {
+	location, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+	day := func(day int) int64 { return time.Date(2026, 3, day, 0, 0, 0, 0, location).UnixMilli() }
+	row := func(id string, first, last int64) *TableRow {
+		ret := &TableRow{ID: id}
+		for _, field := range []struct {
+			key  string
+			date int64
+		}{{"start", first}, {"end", last}} {
+			ret.Cells = append(ret.Cells, &TableCell{BaseValue: &BaseValue{Value: &Value{
+				KeyID: field.key, Type: KeyTypeDate, Date: &ValueDate{Content: field.date, IsNotEmpty: field.date != 0,
+					IsNotTime: true, HasEndDate: true, IsNotEmpty2: true, Content2: day(20)},
+			}}})
+		}
+		return ret
+	}
+	settings := CalendarSettings{DateKeyID: "start", EndDateKeyID: "end"}
+	calendar := &Calendar{Table: &Table{Calendar: &settings,
+		Columns: []*TableColumn{
+			{BaseInstanceField: &BaseInstanceField{ID: "start", Type: KeyTypeDate}},
+			{BaseInstanceField: &BaseInstanceField{ID: "end", Type: KeyTypeDate}},
+		},
+		Rows: []*TableRow{row("span", day(8), day(10)), row("startOnly", day(8), 0),
+			row("endOnly", 0, day(10)), row("inverted", day(11), day(8)), row("undated", 0, 0)},
+	}}
+	window := &CalendarRange{Start: day(10), End: day(11), TimeZone: location.String()}
+	if err = FilterCalendarRows(calendar, window, "endOnly"); err != nil {
+		t.Fatal(err)
+	}
+	if len(calendar.Rows) != 2 || calendar.Rows[0].ID != "span" || calendar.Rows[1].ID != "endOnly" ||
+		len(calendar.UndatedRows) != 1 || calendar.UndatedRows[0].ID != "undated" ||
+		calendar.CalendarTargetDate == nil || *calendar.CalendarTargetDate != day(10) {
+		t.Fatalf("unexpected calendar rows, undated rows, or target date: %+v", calendar)
+	}
+	start, end, ok := calendarSplitInterval(row("span", day(8), day(9)).GetValue("start"),
+		row("span", day(8), day(9)).GetValue("end"), location)
+	if !ok || start != day(8) || end != day(10) || end-start != 47*3600000 {
+		t.Fatalf("calendar field span should include the last local day across DST: %d - %d (%v)", start, end, ok)
+	}
+}
+
 func TestCalendarRangeIntersection(t *testing.T) {
 	row := func(id string, start, end int64) *TableRow {
 		return &TableRow{ID: id, Cells: []*TableCell{{BaseValue: &BaseValue{Value: &Value{KeyID: "date", Type: KeyTypeDate,

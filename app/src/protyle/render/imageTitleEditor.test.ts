@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 const browserCases = async (source: string, luteSource: string, css: string, caseName: string) => {

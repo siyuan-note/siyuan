@@ -8,15 +8,16 @@ import {promisify} from "node:util";
 import {
     ArrowFunction, createSourceFile, isArrowFunction, isBlock, isCallExpression, isClassDeclaration,
     isIfStatement, isPropertyDeclaration, isStringLiteral, ScriptTarget, transpileModule,
-} from "typescript";
+} from "../../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 const text = readFileSync("src/protyle/wysiwyg/index.ts", "utf8");
-const source = createSourceFile("index.ts", text, ScriptTarget.Latest, true);
+const source = createSourceFile("index.ts", text);
 const handlers = new Map<string, ArrowFunction>();
-const visit = (node: import("typescript").Node) => {
+const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isCallExpression(node) && node.expression.getText(source) === "this.element.addEventListener" &&
-        isStringLiteral(node.arguments[0]) && isArrowFunction(node.arguments[1])) {
+        isStringLiteral(node.arguments[0]) && isArrowFunction(node.arguments[1]) &&
+        (node.arguments[0].text !== "mousedown" || node.arguments.length === 2)) {
         handlers.set(node.arguments[0].text, node.arguments[1]);
     }
     node.forEachChild(visit);

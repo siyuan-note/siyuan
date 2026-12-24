@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 test("窗口布局保存各页签独立阅读位置并沿用加密页签过滤", () => {
     const compiled = transpileModule(readFileSync("src/layout/util.ts", "utf8"), {

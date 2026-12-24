@@ -26,7 +26,7 @@ test("a request that outlives the timeout is reported as a local kernel timeout"
         scheduleTimer: clock.scheduleTimer,
         cancelTimer: clock.cancelTimer,
     });
-    const pending = fetchJSON("http://127.0.0.1:6806/api/system/version");
+    const pending = fetchJSON("http://127.0.0.1:6806/api/system/version", new AbortController().signal);
     assert.equal(clock.timers.length, 1);
     assert.equal(clock.timers[0].ms, 5000);
     clock.timers[0].callback();
@@ -46,7 +46,7 @@ test("transport failures keep their own message and always cancel the timer", as
             cancelled++;
         },
     });
-    await assert.rejects(fetchJSON("http://127.0.0.1:6806/api/system/bootProgress"), /ECONNREFUSED/);
+    await assert.rejects(fetchJSON("http://127.0.0.1:6806/api/system/bootProgress", new AbortController().signal), /ECONNREFUSED/);
     assert.equal(isLocalKernelRequestTimeout({name: "LocalKernelRequestTimeoutError"}), true);
     assert.equal(cancelled, 1);
 });

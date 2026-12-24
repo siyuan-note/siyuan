@@ -200,7 +200,7 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 	}
 	task.Unlock()
 	if deferForRecovery && sql.IndexRecoveryPending() {
-		return errSyncCheckoutBusy
+		return fmt.Errorf("%w: index recovery pending", errSyncCheckoutBusy)
 	}
 	var sessions []*melody.Session
 	for {
@@ -254,12 +254,12 @@ func (task *syncCheckoutTask) prepareWriteProtection(deferForRecovery bool) erro
 	}
 	for _, current := range util.SessionsByType("main") {
 		if task.clients[current] == nil {
-			return errSyncCheckoutBusy
+			return fmt.Errorf("%w: main session changed", errSyncCheckoutBusy)
 		}
 	}
 	// 等待同步锁的写请求会持有读租约，不能反向等待；此次应用稍后重试。
 	if !dataImportAccess.TryLock() {
-		return errSyncCheckoutBusy
+		return fmt.Errorf("%w: workspace write lock unavailable", errSyncCheckoutBusy)
 	}
 	task.Lock()
 	task.releaseWrites = dataImportAccess.Unlock

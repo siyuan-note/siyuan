@@ -2,31 +2,31 @@ const assert = require("node:assert/strict");
 const {mkdtempSync, readFileSync, rmSync} = require("node:fs");
 const os = require("node:os");
 const path = require("node:path");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const compile = () => {
     const root = path.join(__dirname, "../src/protyle");
     const read = file => readFileSync(path.join(root, file + ".ts"), "utf8");
     const extract = (file, names) => {
-        const source = ts.createSourceFile(file, read(file), ts.ScriptTarget.Latest, true);
+        const source = ts.createSourceFile(file, read(file));
         const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
         assert.equal(statements.length, names.length, file);
         return statements.map(statement => statement.getText(source).replace(/^export /, "")).join("\n");
     };
-    const hint = ts.createSourceFile("hint/index", read("hint/index"), ts.ScriptTarget.Latest, true);
+    const hint = ts.createSourceFile("hint/index", read("hint/index"));
     const declaration = hint.statements.find(node => ts.isClassDeclaration(node) && node.name.text === "Hint");
     assert.ok(declaration);
     const methods = declaration.members.filter(member => ["fillCommand", "fill", "consumeRefBracketClose",
         "fixImageCursor", "openNewTableCell"].includes(member.name?.getText(hint))).map(member => member.getText(hint));
-    const keyboard = ts.createSourceFile("keydown", read("wysiwyg/keydown"), ts.ScriptTarget.Latest, true);
+    const keyboard = ts.createSourceFile("keydown", read("wysiwyg/keydown"));
     const keyboardCases = [];
     const visit = node => {
         if (ts.isIfStatement(node) && [
             'matchHotKey("⇧↑", event)', 'matchHotKey("⇧↓", event)',
             "matchHotKey(window.siyuan.config.keymap.editor.insert.table, event) && !isInEmbedBlock(nodeElement)",
         ].includes(node.expression.getText(keyboard).replace(/\s+/g, " "))) keyboardCases.push(node.getText(keyboard));
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(keyboard);
     assert.equal(keyboardCases.length, 3);

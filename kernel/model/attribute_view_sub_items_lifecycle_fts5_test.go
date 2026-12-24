@@ -36,7 +36,7 @@ func TestSubItemsInsertSiblingTransaction(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for _, above := range []bool{true, false} {
+	for _, position := range []string{"above", "below", "append"} {
 		id := ast.NewNodeID()
 		insert := &Operation{Action: "insertAttrViewBlock", AvID: source.ID, BlockID: fixture.sourceID,
 			ViewID: view.ID, GroupID: group.ID, ParentID: ids[0], PreviousID: ids[2],
@@ -44,12 +44,16 @@ func TestSubItemsInsertSiblingTransaction(t *testing.T) {
 		order := &Operation{Action: "reparentAttrViewItems", AvID: source.ID, BlockID: fixture.sourceID,
 			ViewID: view.ID, GroupID: group.ID, ParentID: ids[0], SrcIDs: []string{id}}
 		expected := []string{ids[2], id, ids[1]}
-		if above {
+		switch position {
+		case "above":
 			insert.PreviousID = ""
 			order.NextID = ids[2]
 			expected = []string{id, ids[2], ids[1]}
-		} else {
+		case "below":
 			order.PreviousID = ids[2]
+		case "append":
+			insert.PreviousID = ""
+			expected = []string{ids[2], ids[1], id}
 		}
 		tx := &Transaction{fromAPI: true, DoOperations: []*Operation{insert, order}, UndoOperations: []*Operation{{
 			Action: "removeAttrViewBlock", AvID: source.ID, SrcIDs: []string{id},

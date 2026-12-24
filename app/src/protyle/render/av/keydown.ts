@@ -3,7 +3,6 @@ import {deleteRow, insertRows, insertSiblingRow} from "./row";
 import {addDragFill, cellScrollIntoView, popTextCell, updateCellsValue} from "./cell";
 import {avContextmenu} from "./action";
 import {hasClosestByClassName} from "../../util/hasClosest";
-import {Constants} from "../../../constants";
 import {upDownHint} from "../../../util/upDownHint";
 import {clearSelect} from "../../util/clear";
 import {ensureAVTableAdjacentRow, getAVSelectedItems} from "./virtualScroll";
@@ -31,14 +30,6 @@ export const avKeydown = (event: KeyboardEvent, nodeElement: HTMLElement, protyl
         return true;
     }
     prepareAVColumnWindow(nodeElement);
-    const treeControl = (event.target as Element)?.closest<HTMLElement>('[data-type="av-sub-items-toggle"], [data-type="av-sub-items-more"], [data-type="av-sub-items-root-page"]');
-    if (treeControl) {
-        if (event.key === "Enter" || event.key === " ") {
-            treeControl.click();
-            event.preventDefault();
-        }
-        return true;
-    }
     // 避免浏览器默认快捷键
     if (matchHotKey("⌘B", event) || matchHotKey("⌘I", event) || matchHotKey("⌘U", event)) {
         event.preventDefault();
@@ -99,11 +90,13 @@ export const avKeydown = (event: KeyboardEvent, nodeElement: HTMLElement, protyl
     }
     const unmodified = !event.ctrlKey && !event.metaKey && !event.altKey && !event.shiftKey;
     const activateCell = event.key === "Enter" || (unmodified && event.key === " ");
-    if (activateCell && unmodified && cellSelection?.cells.length > 1 &&
+    const typing = event.key?.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && event.key !== " ";
+    if ((activateCell && unmodified || typing) && cellSelection?.cells.length > 1 &&
         openAVRangeInput(protyle, nodeElement, cell => {
             if (!event.repeat) popTextCell(protyle, [cell]);
-        })) {
-        event.preventDefault();
+        }, typing)) {
+        // 直接键入时由新打开的输入框接收首字符，避免写入拖选终点或吞掉首键。
+        if (!typing || event.repeat || !cellSelection.input) event.preventDefault();
         event.stopPropagation();
         return true;
     }
@@ -286,10 +279,7 @@ export const avKeydown = (event: KeyboardEvent, nodeElement: HTMLElement, protyl
             return true;
         }
 
-        if (!Constants.KEYCODELIST[event.keyCode] ||
-            (Constants.KEYCODELIST[event.keyCode].length === 1 &&
-                !event.metaKey && !event.ctrlKey &&
-                !["⇧", "⌃", "⌥", "⌘"].includes(Constants.KEYCODELIST[event.keyCode]))) {
+        if (typing) {
             if (!selectCellElement.style.backgroundColor) {
                 popTextCell(protyle, [selectCellElement]);
             } else {

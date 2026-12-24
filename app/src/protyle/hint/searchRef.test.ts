@@ -4,17 +4,17 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {setImmediate} from "node:timers/promises";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getAVBindingCandidateSubtype} from "../render/av/cellValue";
 
-const extend = createSourceFile("extend.ts", readFileSync(join(__dirname, "extend.ts"), "utf8"), ScriptTarget.Latest);
+const extend = createSourceFile("extend.ts", readFileSync(join(__dirname, "extend.ts"), "utf8"));
 const functions = ["genHintItemHTML", "hintRef"].map(name => extend.statements.find(statement =>
     isVariableStatement(statement) && statement.declarationList.declarations.some(item => item.name.getText(extend) === name))
     .getText(extend).replace("export ", ""));
-const index = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest);
+const index = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"));
 const hintClass = index.statements.find(statement => isClassDeclaration(statement) && statement.name.text === "Hint");
 assert.ok(hintClass && isClassDeclaration(hintClass));
-const methods = hintClass.members.filter(member => ["genHTML", "genSearchHTML"].includes(member.name?.getText(index)))
+const methods = hintClass.members.filter(member => ["genHTML", "genSearchHTML"].includes(getNameOfDeclaration(member)?.getText(index)))
     .map(member => member.getText(index)).join("\n");
 const searchSource = readFileSync(join(__dirname, "searchRef.ts"), "utf8")
     .replace(/^import .*;\r?\n/gm, "").replace("export ", "");

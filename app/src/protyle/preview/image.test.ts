@@ -2,8 +2,14 @@ import * as assert from "node:assert/strict";
 import {readdirSync, readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
+
+const menuSource = readFileSync("src/menus/util.ts", "utf8");
+const clipboardCode = transpileModule(menuSource.slice(menuSource.indexOf("export const writeAssetToClipboard"),
+    menuSource.indexOf("export const openEditorTab")), {
+    compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+}).outputText;
 
 const createPreviewHarness = async (language = "en", zIndex = 10) => {
     const actions = ["zoom-in", "zoom-out", "one-to-one", "reset", "prev", "play", "next",
@@ -79,9 +85,16 @@ const createPreviewHarness = async (language = "en", zIndex = 10) => {
     const requests: Array<{id: string}> = [];
     const languages = JSON.parse(readFileSync(`appearance/langs/${language}.json`, "utf8"));
     const previewWindow = {
-        siyuan: {languages, zIndex, viewer: undefined as TestViewer},
+        siyuan: {languages, zIndex, config: {system: {os: "windows"}}, viewer: undefined as TestViewer},
         location: {href: "http://localhost:6806/stage/build/app/", origin: "http://localhost:6806"},
     };
+    const menu = {} as Pick<typeof import("../../menus/util"), "writeAssetToClipboard">;
+    runInNewContext(clipboardCode, {
+        exports: menu, window: previewWindow, URL,
+        getHostCapabilities: () => ({localFileSystem: supportsFiles}),
+        isEncryptedBox: (box: string) => box === "encrypted",
+        fetchPost: (_url: string, data: {path: string}) => copiedFiles.push(data.path),
+    });
     runInNewContext(compiled, {
         exports,
         require: () => ({
@@ -100,8 +113,7 @@ const createPreviewHarness = async (language = "en", zIndex = 10) => {
             },
             showMessage: (message: string, _timeout?: number, type?: string) => messages.push({message, type}),
             getZIndex: (element: {style: {zIndex: string}}) => Number(element.style.zIndex),
-            writeAssetToClipboard: (src: string) => ({ignore: !supportsFiles, click: () => copiedFiles.push(src)}),
-            isEncryptedBox: (box: string) => box === "encrypted",
+            writeAssetToClipboard: menu.writeAssetToClipboard,
         }),
         document: {createElement: (tag: string) => {
             if (tag === "ul") {
@@ -119,7 +131,7 @@ const createPreviewHarness = async (language = "en", zIndex = 10) => {
     const instance = previewWindow.siyuan.viewer;
     const copyURLButton = customButtons.find(button => button.className.includes("viewer-copy-url"));
     return {
-        instance, copyURLButton, copied, copiedURLs, copiedFiles, messages, languages, buttons, sourceElement, requests, api: exports,
+        instance, copyURLButton, copied, copiedURLs, copiedFiles, messages, languages, buttons, sourceElement, requests, api: exports, menu,
         setWriteResult: (callback: typeof writeResult) => {writeResult = callback;},
         setSupportsFiles: (value: boolean) => {supportsFiles = value;},
     };
@@ -212,6 +224,15 @@ test("image preview initializes its toolbar and reports successful address copie
     assert.ok(fileButton.classList.has("fn__none"));
     instance.options.toolbar.copyFile();
     assert.equal(copiedFiles.length, 1);
+});
+
+test("asset menus ignore encrypted files and keep the original path of ordinary files", async () => {
+    const {menu, copiedFiles} = await createPreviewHarness();
+    assert.equal(menu.writeAssetToClipboard("assets/movie.mp4?style=thumb&box=%65ncrypted#video").ignore, true);
+    for (const path of ["assets/file.pdf", "assets/test.mp3?box=plain"]) {
+        menu.writeAssetToClipboard(path).click();
+    }
+    assert.deepEqual(copiedFiles, ["assets/file.pdf", "assets/test.mp3?box=plain"]);
 });
 
 test("image address copy waits for clipboard completion before reporting success", async () => {

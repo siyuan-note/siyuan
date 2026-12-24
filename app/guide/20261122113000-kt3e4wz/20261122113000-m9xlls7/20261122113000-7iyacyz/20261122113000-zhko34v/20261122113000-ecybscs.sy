@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Когда содержимое поступит в облако, откройте панель "
+					"Data": "Откройте панель "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -72,16 +72,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в SiYuan и при необходимости нажмите "
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Обновить"
+					"TextMarkTextContent": "Alt"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". В меню выбранного элемента выберите "
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "). В меню записи выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -90,7 +99,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и укажите блокнот или документ назначения. После завершения проверьте новый документ в этом месте."
+					"Data": " и укажите блокнот или родительский документ. Каждая запись станет отдельным документом. Если новая запись ещё не появилась, нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обновить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -104,7 +122,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если открыт доступный для редактирования документ, команда "
+					"Data": "Чтобы добавить текст в конец открытого документа, доступного для редактирования, выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -113,7 +131,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " добавит содержимое в его конец. Успешно перенесённые элементы удаляются из облачных «Входящих». Проверяйте содержимое назначения после операции и не используйте входящие как единственный архив."
+					"Data": ". В обоих случаях после успешного переноса исходная запись удаляется из облачных «Входящих»."
 				}
 			]
 		},
@@ -128,7 +146,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
+					"Data": "Как отправить запись во «Входящие»"
 				}
 			]
 		},
@@ -142,7 +160,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В настоящее время доступны два способа подключения данных."
+					"Data": "С подпиской можно отправлять материалы через WeChat или API."
 				}
 			]
 		},
@@ -353,54 +371,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20261122113000-8ca5i2b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NS4=",
-						"Num": 5
-					},
-					"Properties": {
-						"id": "20261122113000-8ca5i2b",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ne9197f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ne9197f",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Откройте панель «Входящие» в SiYuan ("
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "6"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ")"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -581,7 +551,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Справка: ввод через API"
+					"Data": "Отправка через API"
 				}
 			]
 		},
@@ -662,7 +632,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Body"
+									"Data": "Пример тела запроса"
 								}
 							]
 						},
@@ -817,7 +787,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Ограничение частоты: не более 128 записей за 24 часа"
+									"Data": "За 24 часа можно отправить до 128 записей"
 								}
 							]
 						}

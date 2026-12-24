@@ -33,6 +33,7 @@ export const filterMenu = (config: Config.IUILayoutTabSearchConfig, cb: () => vo
     }
     config.types = normalizeSearchTypes(config.types);
     const filterDialog = new AdaptiveDialog({
+        titleIcon: "iconSearch",
         title: window.siyuan.languages.searchType,
         content: `<div class="b3-dialog__content">
     ${(["mindmap", "mindmapItem"] as const).map(type => `<label class="fn__flex b3-label"><svg class="ft__on-surface svg fn__flex-center"><use xlink:href="#${type === "mindmap" ? "iconMindmap" : "iconListItem"}"></use></svg><span class="fn__space"></span><div class="fn__flex-1 fn__flex-center">${window.siyuan.languages[type]} <sup>[1]</sup></div><input class="b3-switch fn__flex-center" data-type="${type}" type="checkbox"${config.types[type] ? " checked" : ""}></label>`).join("")}
@@ -287,6 +288,7 @@ export const replaceFilterMenu = (config: Config.IUILayoutTabSearchConfig) => {
 </label>`;
     });
     const filterDialog = new AdaptiveDialog({
+        titleIcon: "iconReplace",
         title: window.siyuan.languages.replaceType,
         content: `<div class="b3-dialog__content">${html}</div>
 <div class="b3-dialog__action">
@@ -431,6 +433,7 @@ export const saveCriterion = (config: Config.IUILayoutTabSearchConfig,
         return;
     }
     const saveDialog = openInputDialog({
+        titleIcon: "iconSave",
         title: window.siyuan.languages.saveCriterion,
         value: element.querySelector("#criteria .b3-chip--current")?.textContent || "",
         placeholder: window.siyuan.languages.memo,
@@ -462,6 +465,7 @@ export const saveCriterion = (config: Config.IUILayoutTabSearchConfig,
             inputElement.blur();
             if (hasSameName && !hasSameConfig) {
                 confirmDialog({
+                    titleIcon: "iconTriangleAlert",
                     title: window.siyuan.languages.confirm,
                     text: window.siyuan.languages.searchOverwrite,
                     confirm: () => {
@@ -484,6 +488,7 @@ export const saveCriterion = (config: Config.IUILayoutTabSearchConfig,
                 } else {
                     const removeName = hasSameName === value ? hasSameConfig : hasSameName;
                     confirmDialog({
+                        titleIcon: "iconTrashcan",
                         title: window.siyuan.languages.confirm,
                         text: window.siyuan.languages.searchRemoveName.replace("${x}", () => escapeHtml(removeName)).replace("${y}", () => escapeHtml(value)),
                         confirm: () => {
@@ -504,6 +509,7 @@ export const saveCriterion = (config: Config.IUILayoutTabSearchConfig,
                 }
             } else if (!hasSameName && hasSameConfig) {
                 confirmDialog({
+                    titleIcon: "iconSave",
                     title: window.siyuan.languages.confirm,
                     text: window.siyuan.languages.searchUpdateName.replace("${x}", () => escapeHtml(hasSameConfig)).replace("${y}", () => escapeHtml(value)),
                     confirm: () => {
@@ -827,9 +833,9 @@ export const initCriteriaMenu = (element: HTMLElement, data: Config.IUILayoutTab
     ${html}
 </div>
 <span class="fn__flex-1"></span>
-<button data-type="saveCriterion" class="b3-button b3-button--small b3-button--outline fn__flex-center">${window.siyuan.languages.saveCriterion}</button>
+<button data-type="saveCriterion" class="b3-button b3-button--small b3-button--text fn__flex-center">${window.siyuan.languages.saveCriterion}</button>
 <span class="fn__space"></span>
-<button data-type="removeCriterion" aria-label="${window.siyuan.languages.useCriterion}" class="ariaLabel b3-button b3-button--small b3-button--outline fn__flex-center fn__flex-shrink" data-position="9south">${window.siyuan.languages.removeCriterion}</button>
+<button data-type="removeCriterion" aria-label="${window.siyuan.languages.useCriterion}" class="ariaLabel b3-button b3-button--small b3-button--neutral fn__flex-center fn__flex-shrink" data-position="9south">${window.siyuan.languages.removeCriterion}</button>
 <span class="fn__space"></span>`;
         /// #endif
     });

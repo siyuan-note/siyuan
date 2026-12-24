@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {pathToFileURL} from "node:url";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {isExternalMarkdownLink, isMarkdownDisplayResource, isRelativeMarkdownResource} from "./resourcePolicy";
 
 test("Markdown resource policy accepts only relative inputs and same-session display resources", () => {
@@ -47,7 +47,7 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     const policy = api.createMarkdownResourcePolicy(document);
     for (const [destination, visible] of [["https://example.com/path?q=a&b=c#part", true], ["http://example.com/", true],
         ["mailto:test@example.com", true], ["javascript:alert(1)", false], ["data:text/html,test", false],
-        ["file:///private.md", false], ["https://example.com/a\nb", false]] as const) {
+        ["file:///private.md", false], ["siyuan://blocks/20201225220955-f8lsff2", false], ["https://example.com/a\nb", false]] as const) {
         const original = document.createElement("a");
         original.setAttribute("href", destination);
         original.setAttribute("ping", "https://invalid.example/track");
@@ -66,6 +66,58 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     resource.innerHTML = policy.sanitize('<link href="https://invalid.example/style.css" rel="stylesheet">');
     check.equal(resource.content.querySelector("link"), null, "the href exception applies only to anchors");
     policy.destroy();
+    {
+        const element = document.createElement("div");
+        document.body.append(element);
+        const editor = await api.createMarkdownEditor({element, initialValue: "", mode: "ir", cdn, lutePath, onEdit() {}});
+        editor.focus();
+        await require("electron").ipcRenderer.invoke("markdown-undo-input", " ");
+        check.equal(element.querySelector(".vditor-ir .vditor-reset").textContent, " ", "IR preserves the first space");
+        await require("electron").ipcRenderer.invoke("markdown-undo-input", "   ");
+        await require("electron").ipcRenderer.invoke("markdown-undo-input", "code");
+        await tick();
+        check.equal(editor.flush().content, "```\ncode\n```\n", "four spaces start an indented code block");
+        editor.setMode("wysiwyg");
+        editor.setValue("- `src/auth.ts`\n");
+        const code = element.querySelector(".vditor-wysiwyg li code");
+        check.ok(code);
+        const style = getComputedStyle(code);
+        check.ok(parseFloat(style.paddingLeft) > 0 && style.paddingLeft === style.paddingRight, "inline code has horizontal padding");
+        editor.destroy();
+        element.remove();
+    }
+    for (const mode of ["ir", "wysiwyg"] as const) {
+        const element = document.createElement("div");
+        document.body.append(element);
+        const initialValue = "$1.5\\times10^7$ 和 $10^5$，$x^2$\n";
+        const editor = await api.createMarkdownEditor({element, initialValue, mode, cdn, lutePath, onEdit() {}});
+        const surface = element.querySelector(".vditor-" + mode);
+        await waitFor(() => !!surface.querySelector("[data-math]"), "inline math renders in " + mode);
+        check.deepEqual(Array.from(surface.querySelectorAll("[data-math]"), item => item.getAttribute("data-math")),
+            ["1.5\\times10^7", "10^5", "x^2"], mode);
+        check.equal(surface.querySelector(".vditor-reset--error"), null);
+        check.equal(editor.flush().content, initialValue);
+        editor.destroy();
+        element.remove();
+    }
+    for (const mode of ["ir", "wysiwyg"] as const) {
+        const blockID = "20201225220955-f8lsff2";
+        const initialValue = "[SiYuan help](siyuan://blocks/" + blockID + ")\n";
+        const opened: string[] = [];
+        const external: string[] = [];
+        const element = document.createElement("div");
+        document.body.append(element);
+        const editor = await api.createMarkdownEditor({element, initialValue, mode, cdn, lutePath, onEdit() {},
+            onBlockLink: id => opened.push(id), onLink: url => external.push(url)});
+        const link = element.querySelector(mode === "ir" ? '.vditor-ir [data-type="a"]' : ".vditor-wysiwyg a");
+        check.ok(link, "renders the block link in " + mode);
+        editor.focus();
+        link.dispatchEvent(new MouseEvent("click", {bubbles: true, cancelable: true, ...primaryModifier}));
+        check.deepEqual(opened, [blockID], mode);
+        check.deepEqual(external, []);
+        check.equal(editor.flush().content, initialValue);
+        editor.destroy(); element.remove();
+    }
     for (const mode of ["ir", "wysiwyg"] as const) {
         const element = document.createElement("div");
         document.body.append(element);
@@ -829,7 +881,7 @@ const browserCases = async (cdn: string, lutePath: string, imagesOrigin: string)
     return "Markdown editor DOM cases passed";
 };
 
-test("Vditor 4.0.2-alpha.14 adapter preserves content and isolates programmatic, input, composition and preview events", {
+test("Vditor 4.0.2-alpha.17 adapter preserves content and isolates programmatic, input, composition and preview events", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -837,7 +889,7 @@ test("Vditor 4.0.2-alpha.14 adapter preserves content and isolates programmatic,
     const compile = (name: string) => transpileModule(readFileSync(path.join(__dirname, name), "utf8")
         .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, "")
         .replace('require("vditor")', "globalThis.Vditor"), {compilerOptions: {target: ScriptTarget.ES2022}}).outputText;
-    const bundle = compile("identity.ts") + "\n" + compile("limits.ts") + "\n" + compile("resourcePolicy.ts") + "\n" + compile("link.ts") + "\n" + compile("panelAnimation.ts") + "\n" + compile("../protyle/util/addScript.ts") + "\n" + compile("diagramPreview.ts") + "\n" + compile("editor.ts") +
+    const bundle = compile("identity.ts") + "\n" + compile("limits.ts") + "\n" + compile("resourcePolicy.ts") + "\n" + compile("link.ts") + "\n" + compile("../util/nodeID.ts") + "\n" + compile("panelAnimation.ts") + "\n" + compile("../protyle/util/addScript.ts") + "\n" + compile("diagramPreview.ts") + "\n" + compile("editor.ts") +
         "\nwindow.MarkdownEditorTest = {createMarkdownEditor, createMarkdownResourcePolicy};";
     const html = path.join(temporary, "index.html");
     writeFileSync(html, '<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" ' +

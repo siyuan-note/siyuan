@@ -229,7 +229,7 @@ const runElectron = async () => {
     let exitCode = 0;
     try {
         await win.loadURL("data:text/html,<!DOCTYPE html><html><body></body></html>");
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const source = ts.transpileModule(readFileSync(path.join(__dirname, "../src/protyle/render/tableCorners.ts"), "utf8"), {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
         }).outputText;

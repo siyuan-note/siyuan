@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile, Logger} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -147,6 +147,30 @@ const browserCases = async (sources: Record<string, string>, css: string) => {
             }
         }
     }
+    anchor.style.top = "auto";
+    anchor.style.bottom = "0";
+    const locations = create();
+    locations.element.dataset.name = "status-locations";
+    const items = locations.element.lastElementChild;
+    const options = {x: 700, y: innerHeight, h: 30, isLeft: true, target: anchor};
+    locations.popup(options);
+    await settle();
+    check.ok(locations.element.offsetHeight < innerHeight / 2);
+    items.innerHTML = '<div style="height:1200px"></div>';
+    await settle();
+    for (const height of [640, 480, 720]) {
+        await resize(854, height);
+        const rect = locations.element.getBoundingClientRect();
+        check.equal(rect.height, height / 2);
+        check.equal(rect.bottom, anchor.getBoundingClientRect().top);
+        check.ok(items.scrollHeight > items.clientHeight);
+    }
+    locations.remove();
+    items.innerHTML = '<div style="height:1200px"></div>';
+    locations.popup(options);
+    await settle();
+    check.ok(locations.element.offsetHeight > innerHeight / 2);
+    dispose(locations);
     anchor.remove();
     const failed = evidence.filter(row => row.widths.some(width => Math.abs(width - row.expected) > .5));
     check.equal(failed.length, 0, JSON.stringify(failed));

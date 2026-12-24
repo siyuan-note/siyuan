@@ -33,6 +33,10 @@
 
       #windowControls {
         margin-left: auto;
+      }
+
+      #windowControls,
+      #windowControlsLeft {
         -webkit-app-region: no-drag;
 
         .toolbar__item {
@@ -156,6 +160,25 @@
     font-size: 16px;
     font-weight: 500;
     border-bottom: 1px solid var(--b3-theme-surface-lighter);
+  }
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  &__title-text {
+    min-width: 0;
+    flex: 1;
+    overflow-wrap: anywhere;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
   }
 
   &__body {

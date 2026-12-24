@@ -3,7 +3,7 @@ import test from "node:test";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../testSupport/typescript.mjs";
 import {getPinnedDropPosition} from "../../util/pinnedDocsDrop";
 import {ParentDocClick} from "./parentDocClick";
 import {setTimeout as delay} from "node:timers/promises";
@@ -13,6 +13,7 @@ interface IPanelHarness {
     parentDocClick: ParentDocClick;
     element: unknown;
     heading: unknown;
+    expandButton: unknown;
     sourceTree: unknown;
     clearSelection(): void;
     updateDocActions(): void;
@@ -91,6 +92,7 @@ const loadPanel = (fetchCode = 0) => {
             remove() { calls.push({kind: "removeGhost", args: [this]}); },
         })},
         require: (name: string) => {
+            if (name.endsWith("/DocTreeController")) { return {getDocTreeController: () => ({scrollElement: {getBoundingClientRect: () => ({})}})}; }
             if (name.endsWith("/rowData")) { return {getDocTreeItem: (row: {item?: unknown}) => row?.item,
                 isEncryptedDocTreeItem: () => false}; }
             if (name.endsWith("/row")) { return {renderDocTreeRow: (item: {id: string, occurrenceKey: string, unavailable?: boolean}, options: {mobile: boolean}) => ({
@@ -228,8 +230,7 @@ test("pinned long press drags consume moves and releases without closing the sid
 });
 
 function loadMobileTreeGestures(pinned = false) {
-    const source = ts.createSourceFile("MobileFiles.ts", readFileSync(join(__dirname, "../../mobile/dock/MobileFiles.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile("MobileFiles.ts", readFileSync(join(__dirname, "../../mobile/dock/MobileFiles.ts"), "utf8"));
     const bodies: Record<string, string> = {};
     const visit = (node: ts.Node) => {
         if (ts.isCallExpression(node) && node.arguments.length >= 2 &&
@@ -247,7 +248,7 @@ function loadMobileTreeGestures(pinned = false) {
             node.initializer && ts.isArrowFunction(node.initializer)) {
             bodies.cancel = node.initializer.body.getText(source);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     const events = ["touchstart", "touchmove", "touchend", "scroll", "cancel"];
@@ -436,9 +437,9 @@ test("collapse clears controller expansion and persists the closed section", () 
     const states: unknown[] = [];
     panel.list = {classList: {toggle: (name: string, value: boolean) => states.push([name, value])}};
     let expanded = "true";
-    panel.heading = {getAttribute: () => expanded,
-        setAttribute: (_name: string, value: string) => { expanded = value; },
-        querySelector: () => ({classList: {toggle() {}}})};
+    panel.expandButton = {getAttribute: () => expanded,
+        setAttribute: (_name: string, value: string) => { expanded = value; }};
+    panel.heading = {querySelector: () => ({classList: {toggle() {}}})};
     panel.collapse();
     assert.equal(expansions.size, 0);
     assert.equal(JSON.stringify(runtime.storage["local-pinned-doc-tree-state"]), JSON.stringify({version: 2, collapsed: true, expanded: []}));
@@ -556,11 +557,11 @@ test("document action updates refresh existing pinned icons without reloading th
     panel.list = {querySelectorAll: () => rows};
     expansions.add("parent");
     const file = "Files.ts";
-    const source = ts.createSourceFile(file, readFileSync(join(__dirname, file), "utf8"), ts.ScriptTarget.Latest, true);
+    const source = ts.createSourceFile(file, readFileSync(join(__dirname, file), "utf8"));
     let method: ts.MethodDeclaration;
     const visit = (node: ts.Node) => {
         if (ts.isMethodDeclaration(node) && node.name.getText(source) === "updateDocActions") { method = node; }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(method?.body);

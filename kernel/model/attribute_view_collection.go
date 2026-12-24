@@ -314,7 +314,8 @@ func (tx *Transaction) validateBlockCollectionRule(view *av.AttributeView, rule 
 		}
 	}
 	action := rule.Actions[0]
-	if action == nil || action.Type != "collect" || action.Target != "current" || action.AvID != "" || action.RelationKeyID != "" || len(action.Filters) != 0 {
+	if action == nil || action.Type != "collect" || action.Target != "current" || action.AvID != "" ||
+		action.RelationKeyID != "" || len(action.Filters) != 0 || action.PrimaryKeyIcon != nil || action.UpdateBoundIcon {
 		return fmt.Errorf("invalid block collection action")
 	}
 	for keyID, value := range action.Fields {

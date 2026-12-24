@@ -2,7 +2,7 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync, readdirSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../../testSupport/typescript.mjs";
 import {getReasoningEffortOptions} from "../../../ai/reasoningEffort";
 import {genConfigItemMainHtml} from "../../render/fragments";
 

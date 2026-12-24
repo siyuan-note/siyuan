@@ -2,16 +2,15 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {buildListMindmapSummaryConnector, LIST_MINDMAP_CONNECTOR_STYLES} from "./connectors";
 import {addListMindmapSummaryRanges, getListMindmapSummarySelection, getListMindmapSummarySnapshot, layoutListMindmapSummaries, resolveListMindmapSummaryStyle} from "./summary";
 import type {ListMindmapModel, ListMindmapNode} from "./model";
 
-const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"),
-    ScriptTarget.ES2021, true);
+const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"));
 const declaration = source.statements.find(item => isClassDeclaration(item) && item.name?.text === "ListMindmapView");
 assert.ok(declaration && isClassDeclaration(declaration));
-const methods = declaration.members.filter(item => ["drawSummaries"].includes(item.name?.getText(source)));
+const methods = declaration.members.filter(item => ["drawSummaries"].includes(getNameOfDeclaration(item)?.getText(source)));
 assert.equal(methods.length, 1);
 const compiled = transpileModule(`class View { ${methods.map(item => item.getText(source)).join("\n")} }
 globalThis.View = View;`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -71,7 +70,7 @@ test("summary lines follow the covered branch while text uses its actual backgro
         {textColor: "purple", lineColor: "orange", backgroundColor: undefined});
 });
 
-const creation = declaration.members.find(item => item.name?.getText(source) === "createSummary");
+const creation = declaration.members.find(item => getNameOfDeclaration(item)?.getText(source) === "createSummary");
 assert.ok(creation);
 const creationCode = transpileModule(`class View { ${creation.getText(source)} } globalThis.View = View;`,
     {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;

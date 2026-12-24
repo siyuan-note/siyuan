@@ -342,6 +342,7 @@ export const bindFlashcardV2ImageViewport = (wrapper: HTMLElement, image: HTMLIm
         }
         const size = new ResizeObserver(() => zoom.layout());
         const dialog = new AdaptiveDialog({
+            titleIcon: "iconImage",
             title: lang.flashcardImageOcclusion,
             width: "100vw",
             height: "100dvh",

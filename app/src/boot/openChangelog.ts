@@ -76,7 +76,8 @@ export const openChangelog = async (force = false, button?: HTMLButtonElement) =
             (force && requestId !== manualRequestId)) return;
 
         const dialog = new Dialog({
-            title: `✨ ${window.siyuan.languages.siyuanNote} v${escapeHtml(data?.version || kernelVersion)} ${window.siyuan.languages.changelog}`,
+            titleIcon: "iconSparkles",
+            title: `${window.siyuan.languages.siyuanNote} v${escapeHtml(data?.version || kernelVersion)} ${window.siyuan.languages.changelog}`,
             width: isMobile() ? "92vw" : "768px",
             height: isMobile() ? "80vh" : "70vh",
             content: '<div style="overflow:auto;" class="b3-dialog__content b3-typography b3-typography--default"></div>',

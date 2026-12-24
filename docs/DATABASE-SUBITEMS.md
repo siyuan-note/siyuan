@@ -38,7 +38,7 @@ Disabling sub-items for the database restores flat display in all views and pres
 
 ### Creating and moving items
 
-Table views show indentation and expansion controls before the first visible field, following field order and visibility; list views show these controls before the primary field. Items without children show a non-interactive gray dot in place of the expansion button, keeping items at the same level aligned. Item icons stay in the primary field. The item menu provides `Add sub-item`, `Change parent`, and `Promote one level`. The parent selector excludes the current item and its descendants, and supports clearing the parent to move the item to the root level.
+Table views show indentation and expansion controls before the first visible field, following field order and visibility. List views show these controls before the primary field. Items without visible children reserve the same space for alignment. Hover over the row or focus the button with the keyboard to reveal a plus sign for adding a sub-item. Each expanded subtree ends with an `Add sub-item` button. With manual ordering, new items go after all direct children, including those on later pages. Automatic sorting follows the view’s sort rules. On touchscreens, use the item menu or the button at the end of the subtree. Item icons stay in the primary field. The item menu provides `Add sub-item`, `Change parent`, and `Promote one level`. The parent selector excludes the current item and its descendants, and supports clearing the parent to move the item to the root level.
 
 | Operation | Result |
 |---|---|
@@ -59,7 +59,7 @@ Multirow paste in a nested view follows the current page's visible item order, i
 
 ### Filtering and searching
 
-A nested view evaluates filters for each item before adding the ancestor paths of matching items. Ancestors included only for context use subdued styling and a context marker so that they are not mistaken for filter matches.
+By default, a nested view evaluates filters for each item before adding the ancestor paths of matching items. Ancestors included only for context use subdued styling and a context marker so that they are not mistaken for filter matches.
 
 | Condition | Display |
 |---|---|
@@ -67,6 +67,8 @@ A nested view evaluates filters for each item before adding the ancestor paths o
 | Other siblings do not match | Hide those siblings |
 | A parent matches but its children do not | Show the parent without adding nonmatching children |
 | No items match | Show an empty result without retaining context items that have no matching descendants |
+
+In nested tables and lists, **Sub-items - Filter scope - Top-level items only** applies view filters to the top-level items in the accessible hierarchy. Each matching item keeps its full subtree. Descendants that fail the view filters appear dimmed. They remain editable and included in counts and calculations. The setting is saved per view as `subItemsFilterRootsOnly` (default `false`) and ignored in flat display. Current-document filters and search still evaluate each item within the retained trees.
 
 Search uses the same ancestor rules and temporarily expands matching paths. Clearing the search restores the previous expansion state. Filter changes do not rewrite relations or promote filtered-out children to roots. Context items retain their existing editing permissions; ancestor inclusion, counts, and navigation must not broaden data visibility.
 

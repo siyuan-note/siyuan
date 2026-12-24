@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import test from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, styles: string[], library: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -82,7 +82,7 @@ test("bundled Graphviz renders through desktop, mobile and export paths", {
     timeout: 30000,
 }, async () => {
     const file = path.resolve(__dirname, "graphvizRender.ts");
-    const statements = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true).statements;
+    const statements = createSourceFile(file, readFileSync(file, "utf8")).statements;
     const source = transpileModule(statements.filter(statement => !isImportDeclaration(statement))
         .map(statement => statement.getText()).join("\n").replace(/^export /gm, ""), {
         compilerOptions: {target: ScriptTarget.ES2021},

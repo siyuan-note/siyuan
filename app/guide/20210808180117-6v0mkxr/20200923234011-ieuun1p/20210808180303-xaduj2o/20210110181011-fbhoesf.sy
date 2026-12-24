@@ -6,7 +6,7 @@
 		"id": "20210110181011-fbhoesf",
 		"title": "Daily notes",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261211132203"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613180619-15jwt8e",
-				"updated": "20261201183337"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613180619-3ykl8f4",
-				"updated": "20260613180619"
+				"updated": "20261211132203"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A diary is a way to quickly create and locate documents by date. It is useful for daily journaling, work logs, daily to-do lists, and more."
+					"Data": "Use daily notes to track what happened, what you worked on, or what you need to do. To revisit a day, find its note by date."
 				}
 			]
 		},
@@ -63,7 +63,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open today’s note from "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,7 +81,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and write one task. Use the same menu again and check that your task is still there. To change where new daily notes go or what they start with, see the notebook path and template settings below."
+					"Data": " to open today’s note. SiYuan creates it if it doesn’t exist."
 				}
 			]
 		},
@@ -115,49 +115,26 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Entry"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": Click the \"Diary\" button in the top main menu, or use the shortcut "
+									"Data": "Keyboard shortcut "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
+									"TextMarkTextContent": "Alt+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "+"
+									"Data": " ("
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
+									"TextMarkTextContent": "⌃+5"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ("
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ on macOS)"
+									"Data": " on macOS)"
 								}
 							]
 						}
@@ -184,13 +161,8 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Shortcut Behavior"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": When using the shortcut to open a diary, it uses the last selected notebook"
+									"Data": "The shortcut opens your daily note in the last notebook you chose"
 								}
 							]
 						}
@@ -252,7 +224,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Right-click a notebook and open "
+					"Data": "Right-click the notebook, open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -261,7 +233,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, then configure under the new diary settings:"
+					"Data": " and find the options for new daily notes."
 				}
 			]
 		},
@@ -301,7 +273,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": Set the save path for diary documents within the notebook. Supports "
+									"Data": " determines where the note goes and what it’s called. Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -312,7 +284,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ""
+									"Data": " to insert the date automatically"
 								}
 							]
 						},
@@ -455,17 +427,13 @@
 															},
 															"Children": [
 																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
 																	"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "​ — Group by day directly under root"
+																	"Data": " — Group notes by year and month under the notebook root and use the day as the note title"
 																}
 															]
 														}
@@ -500,13 +468,17 @@
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "For "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
 									"TextMarkTextContent": "Template Path"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " (optional): Select an existing document as a diary template. When a new diary is created, the template content is used as the initial content. Commonly used for preset daily to-do structures, daily report templates, etc"
+									"Data": " (optional), choose an existing document. Each new daily note starts with its contents, such as a daily checklist"
 								}
 							]
 						}
@@ -775,7 +747,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Typing and viewing candidates create no document. Missing daily notes display New daily note and a calendar-plus icon. Moving the caret after a creation request does not cancel insertion at the original input position; modified or deleted input is not overwritten."
+					"Data": "Browsing date suggestions does not create a note."
 				}
 			]
 		},
@@ -789,7 +761,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Selecting a candidate first searches the target notebook by the daily note date attribute, including moved or renamed documents that retain it. If several match, the document at the template name and location is preferred; otherwise, the one with the smallest ID is used. If the ordinary button creates another daily note at that location, date candidates will prefer it. Neither entry point reapplies the content template when reusing a document."
+					"Data": "When you select a date, SiYuan looks for a matching date attribute first, so it can find notes you moved or renamed. If there is no match, it opens or creates the note at the template path."
 				}
 			]
 		},
@@ -803,7 +775,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If no date attribute matches, the document at the template name and location is reused or created, and a reference is inserted. The path template, now in the content template, and the daily note date attribute use the target date; actual creation and update timestamps retain the real operation time."
+					"Data": "Existing notes keep their contents. The template variable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " uses the chosen date. Creation and modification times reflect when you actually made the changes."
 				}
 			]
 		}

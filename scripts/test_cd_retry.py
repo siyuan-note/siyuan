@@ -48,7 +48,8 @@ class Release:
 
 class RetryTests(unittest.TestCase):
     def test_android_observed_maven_limit_and_other_failures(self):
-        with patch.object(cd.time, 'sleep') as sleep, patch('builtins.print'):
+        with (patch.object(cd.time, 'sleep') as sleep, patch('builtins.print'),
+              patch.object(cd.random, 'randint', return_value=15)):
             for message, expected in [
                 ("> Could not GET 'https://repo.maven.apache.org/item'. Received status code 429 from server: Too Many Requests", 429),
                 ("> Could not HEAD 'https://repo.maven.apache.org/item'. Received status code 503 from server: Unavailable", 503),
@@ -58,11 +59,11 @@ class RetryTests(unittest.TestCase):
             ]:
                 f = lambda: cd.android([sys.executable, '-c', f'import sys; print({message!r}); sys.exit(17)'])
                 with self.subTest(message=message), self.assertRaises(cd.CommandFailure) as error:
-                    cd.retry(f, 'Android')
+                    cd.retry(f, 'Android', android_rate_limit=True)
                 self.assertEqual(error.exception.exit_code, 17)
                 self.assertEqual(error.exception.status, expected)
                 if expected:
-                    self.assertEqual([a.args[0] for a in sleep.call_args_list], [60, 120] if expected == 429 else [10, 20])
+                    self.assertEqual([a.args[0] for a in sleep.call_args_list], [135, 255, 495] if expected == 429 else [10, 20])
                 else:
                     sleep.assert_not_called()
                 sleep.reset_mock()
@@ -72,6 +73,18 @@ class RetryTests(unittest.TestCase):
             cd.retry(lambda: cd.android([sys.executable, '-c',
                                         "print('Could not GET a.pom. Received status code 429')"]), 'Android')
             sleep.assert_not_called()
+
+    def test_android_stops_retrying_on_permanent_failure_after_429(self):
+        failures = [cd.CommandFailure('rate limited', 429), cd.CommandFailure('compile failed', exit_code=17)]
+        def operation():
+            raise failures.pop(0)
+
+        with (patch.object(cd.time, 'sleep') as sleep, patch('builtins.print'),
+              patch.object(cd.random, 'randint', return_value=0)):
+            with self.assertRaises(cd.CommandFailure) as error:
+                cd.retry(operation, 'Android', android_rate_limit=True)
+        self.assertEqual(error.exception.exit_code, 17)
+        sleep.assert_called_once_with(120)
 
     def test_github_cli_uses_only_explicit_5xx_and_exact_not_found(self):
         api = cd.GitHub('owner/repo', Release.tag)
@@ -139,25 +152,35 @@ class RetryTests(unittest.TestCase):
         self.assertEqual(sleep.call_count, 11)
         self.assertEqual(api.calls, [])
 
-    def test_local_manifest_validates_all_eight_and_manifest(self):
+    def test_local_manifest_validates_packages_zsync_and_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             names = ['siyuan-3.9.0-alpha.6' + suffix for suffix in [
-                '-linux.AppImage', '-linux.tar.gz', '-linux.deb', '-linux.rpm', '-mac.dmg',
+                '-linux.AppImage', '-linux.AppImage.zsync', '-linux.tar.gz', '-linux.deb', '-linux.rpm', '-mac.dmg',
                 '-mac-arm64.dmg', '-win.exe', '.apk']]
             rows = []
             for name in names:
                 (root / name).write_text(name)
                 rows.append(f'{hashlib.sha256(name.encode()).hexdigest()}  {name}')
             (root / 'SHA256SUMS.txt').write_text('\n'.join(rows) + '\n')
-            self.assertEqual(len(cd.local_assets(root, Release.tag)), 9)
-            (root / names[0]).write_text('tampered')
+            self.assertEqual(len(cd.local_assets(root, Release.tag)), 10)
+            (root / names[1]).write_text('tampered')
             with self.assertRaisesRegex(ValueError, 'do not match'):
                 cd.local_assets(root, Release.tag)
 
+    def test_appimage_updates_are_packaged_and_published_with_the_image(self):
+        workflows = Path(__file__).resolve().parents[1] / ".github/workflows"
+        desktop = (workflows / "desktop-build.yml").read_text(encoding="utf-8")
+        cd_workflow = (workflows / "cd.yml").read_text(encoding="utf-8")
+        self.assertIn("binutils zsync", desktop)
+        for suffix in (".AppImage", ".AppImage.zsync"):
+            self.assertIn(f"/app/build/siyuan-*-linux{suffix}\n", desktop)
+            self.assertIn('cp "siyuan-linux/siyuan-${VERSION}-linux' + suffix + '" release-assets/', cd_workflow)
+
     def test_workflow_uses_retry_controller_without_mutating_previous_packages(self):
-        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/cd.yml').read_text()
-        for command in ['android ./gradlew --init-script', 'android ./gradlew assembleOfficialRelease',
+        workflow = (Path(__file__).resolve().parents[1] / '.github/workflows/cd.yml').read_text(encoding='utf-8')
+        for command in ['android ./gradlew --no-daemon --console=plain --init-script',
+                        'android ./gradlew --no-daemon --console=plain assembleOfficialRelease',
                         'python3 source/scripts/cd-retry.py release release-assets']:
             self.assertIn(command, workflow)
         self.assertNotIn('--clobber', workflow)

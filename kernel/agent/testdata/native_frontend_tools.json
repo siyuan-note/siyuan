@@ -1,0 +1,7 @@
+[
+    {"id":"native/frontend/focus_block","inputSchema":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"],"additionalProperties":false}},
+    {"id":"native/frontend/open_document","inputSchema":{"type":"object","properties":{"id":{"type":"string"}},"required":["id"],"additionalProperties":false}},
+    {"id":"native/frontend/open_search","inputSchema":{"type":"object","properties":{"query":{"type":"string"},"method":{"type":"integer","enum":[0,1,2,3,4],"description":"0 keyword, 1 query syntax, 2 SQL, 3 regex, 4 semantic (requires enabled embeddings)"}},"additionalProperties":false}},
+    {"id":"native/frontend/open_setting","inputSchema":{"type":"object","properties":{"query":{"type":"string"}},"additionalProperties":false}},
+    {"id":"native/frontend/web_page_fetch","inputSchema":{"type":"object","properties":{"url":{"type":"string"},"format":{"type":"string","enum":["markdown","text"]}},"required":["url"],"additionalProperties":false}}
+]

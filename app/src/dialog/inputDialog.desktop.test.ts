@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const setup = () => {
     const document = {activeElement: undefined as unknown};
@@ -78,6 +78,7 @@ const setup = () => {
     const transactions: unknown[] = [];
     let save: () => Promise<void> = () => Promise.resolve();
     const callout = load("src/protyle/wysiwyg/callout.ts", {
+        "../../block/util": {}, "../util/selection": {},
         "../../dialog/inputDialog": input, "../../constants": constants,
         "./transaction": {transaction: (...args: unknown[]) => { transactions.push(args); return save(); }},
         "../util/selectionOffsets": {focusByRange: () => restored++}, "./calloutType": {},

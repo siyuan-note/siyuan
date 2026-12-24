@@ -2,13 +2,13 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 const {loadMenuToggle, menuAnchor} = require("../../tests/menu-toggle-fixture.cjs");
 
 for (const path of ["src/layout/dock/Outline.ts", "src/mobile/dock/MobileOutline.ts"]) {
     test(`${path}: outline expand menu lists actions first without stale state`, () => {
-        const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
-        const method = source.statements.find(isClassDeclaration).members.find(member => member.name?.getText(source) === "showExpandLevelMenu");
+        const source = createSourceFile(path, readFileSync(path, "utf8"));
+        const method = source.statements.find(isClassDeclaration).members.find(member => getNameOfDeclaration(member)?.getText(source) === "showExpandLevelMenu");
         const compiled = transpileModule(`class Harness {${method.getText(source)}}; globalThis.Harness = Harness;`, {
             compilerOptions: {target: ScriptTarget.ES2021},
         }).outputText;

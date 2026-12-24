@@ -14,7 +14,7 @@ import {transaction, updateTransaction} from "./transaction";
 import {onGet} from "../util/onGet";
 import {Constants} from "../../constants";
 import dayjs from "dayjs";
-import {net2LocalAssets} from "../breadcrumb/action";
+import {net2LocalAssets, optimizeTypography} from "../breadcrumb/action";
 import {copyTextByType} from "../toolbar/util";
 import {hasClosestBlock, hasClosestByTag, hasTopClosestByClassName} from "../util/hasClosest";
 import {removeEmbed} from "./removeEmbed";
@@ -46,9 +46,7 @@ export const commonHotkey = (protyle: IProtyle, event: KeyboardEvent, nodeElemen
     }
 
     if (matchHotKey(window.siyuan.config.keymap.editor.general.optimizeTypography, event)) {
-        fetchPost("/api/format/autoSpace", {
-            id: protyle.block.rootID
-        });
+        void optimizeTypography(protyle);
         event.preventDefault();
         event.stopPropagation();
         return true;

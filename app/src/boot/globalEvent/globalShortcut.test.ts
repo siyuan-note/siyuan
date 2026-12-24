@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {clearDisallowedTextInputHotkey, normalizePluginHotkey} from "../../util/hotKeyPolicy";
 import {getKeymapBindings, setKeymapBindings} from "../../util/keymapBindings";
 import {dispatchPluginGlobalShortcut} from "../../plugin/globalShortcut";

@@ -691,7 +691,7 @@ export class Title {
         this.mobileInlineElement = undefined;
     }
 
-    public render(protyle: IProtyle, response: IWebSocketData) {
+    public render(protyle: IProtyle, response: IWebSocketData, suppressFocus = false) {
         if (this.element.dataset.nodeId && this.element.dataset.nodeId !== protyle.block.rootID) {
             this.sourceRequest++;
             this.sourceLoading = undefined;
@@ -764,7 +764,7 @@ export class Title {
         }
         renderFlashcardV2Badge(this.element);
         // 存在设置新建文档名模板，不能使用 Untitled 进行判断，https://ld246.com/article/1649301009888
-        if (this.editElement && (protyle.block.action?.includes(Constants.CB_GET_OPENNEW) ||
+        if (!suppressFocus && this.editElement && (protyle.block.action?.includes(Constants.CB_GET_OPENNEW) ||
             Date.now() - dayjs(response.data.id.split("-")[0]).toDate().getTime() < 2000)) {
             void this.selectNewTitle().catch(error => console.error(error));
         }

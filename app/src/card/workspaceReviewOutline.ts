@@ -79,6 +79,11 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
             (mobile || Boolean(document.querySelector('.dock__item--active[data-type="outline"]')));
         if (raised && (!visible || !surface.isConnected || raised.modal !== modalHost() ||
             raised.modal.dataset.dialogClosing === "true" || surface.dataset.dialogClosing === "true")) {
+            // 关闭停靠栏可能把光标送回底层文档。仅当复习框仍在最上层时接回快捷键。
+            if (!visible && raised.modal === modalHost() && raised.modal.dataset.dialogClosing !== "true" &&
+                isActive() && !surface.contains(document.activeElement)) {
+                surface.focus({preventScroll: true});
+            }
             restore();
         }
         attach(visible && isActive() ? host : undefined);
@@ -104,7 +109,6 @@ export const bindWorkspaceReviewOutline = (app: App, surface: HTMLElement, mobil
             } else {
                 dock.toggleModel("outline", false, true);
             }
-            restore();
             refresh();
             return true;
         }

@@ -3,10 +3,10 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {createMobileKeyboardChangeNotifier} from "./mobileKeyboardChange";
 
-const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"));
 const extract = (name: string) => {
     const declaration = source.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(source) === name));
@@ -79,5 +79,49 @@ test("video insertion hands the menu back to the keyboard and restores the parag
         assert.deepEqual(calls, platform === "ios" ? ["close-panel", "focus", "show-toolbar"] :
             ["close-panel", "native-show", "focus", "show-toolbar"]);
         assert.equal(context.pendingKeyboardFocus?.range, platform === "ios" ? undefined : range);
+    }
+});
+
+test("mobile file selection dismisses only the originating keyboard panel when an upload starts", async () => {
+    const hint = readFileSync(join(__dirname, "../../protyle/hint/index.ts"), "utf8");
+    const method = hint.slice(hint.indexOf("public bindUploadEvent("), hint.indexOf("private getHTMLByData("));
+    const code = transpileModule([extract("closeMobileKeyboardPanel"), "class Hint {" + method + "}",
+        "new Hint().bindUploadEvent(toolbarProtyle, panel, closeMobileKeyboardPanel);"].join("\n"),
+    {compilerOptions: {target: ScriptTarget.ES2020}}).outputText;
+    for (const ios of [false, true]) {
+        const calls: string[] = [];
+        const handlers: Record<string, (event: unknown) => void> = {};
+        const item = {dataset: {nativePhotos: "true"}, closest: (): null => null,
+            addEventListener: (name: string, handler: (event: unknown) => void) => { handlers[name] = handler; }};
+        const range = {cloneRange: () => range, deleteContents() {}, collapse() {}};
+        const files: object[] = [];
+        let current = true;
+        const context = {
+            panel: {querySelectorAll: () => [item], contains: () => current},
+            toolbarProtyle: {toolbar: {range}, wysiwyg: {element: {contains: () => true}}, options: {}},
+            keyboardPanelTop: 300, showUtil: false, keyboardPanelClosing: false,
+            hideKeyboardToolbarUtil: () => calls.push("panel"), hideKeyboardToolbar: (closed: boolean) => calls.push(String(closed)),
+            window: {siyuan: {}}, getUndoFocusContext() {}, createUploadInsertPosition() {}, captureUploadDocument() {},
+            isUploadDocumentAvailable: () => true, getUploadInsertRange: () => range, recordSlashExecution() {},
+            hideElements() {}, canPickIOSPhotos: () => ios, pickIOSPhotos: async () => ({files}),
+            uploadFiles: () => calls.push("upload"),
+        };
+        runInNewContext(code, context);
+        const pick = async () => {
+            handlers.click({preventDefault() {}});
+            if (!ios) {
+                handlers.change({target: {...item, files}});
+            }
+            await Promise.resolve();
+        };
+        await pick();
+        assert.deepEqual(calls, []);
+        files.push({});
+        current = false;
+        await pick();
+        assert.deepEqual(calls, ["upload"]);
+        current = true;
+        await pick();
+        assert.deepEqual(calls, ["upload", "panel", "false", "upload"]);
     }
 });

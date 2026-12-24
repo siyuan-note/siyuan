@@ -1,6 +1,6 @@
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../../testSupport/typescript.mjs";
 import {compileModule, evaluateModule} from "../../testSupport/loadModule";
 import {getFocusedHeadingChildren} from "./heading";
 import * as focusFold from "./focusFold";

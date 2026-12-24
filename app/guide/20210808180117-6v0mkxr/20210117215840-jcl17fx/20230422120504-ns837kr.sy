@@ -19,7 +19,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose what to protect or recover"
+					"Data": "Where can I recover my notes?"
 				}
 			],
 			"HeadingLevel": 2
@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For an accidental change to one document, start with file history. To restore a broader data state, check the scope of a snapshot. Automatic saving, history, and snapshots serve different purposes; none replaces an independent backup kept off the device."
+					"Data": "If you changed one document by mistake, start with its file history. To restore several files to the same point in time, look at data snapshots. Keep a copy of your current data and check which files will be replaced before restoring."
 				}
 			]
 		},
@@ -48,11 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Recovery steps and scope:"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
+					"Data": "See "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -63,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": " for local recovery and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -74,7 +70,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": " for retrieving a cloud backup. To recover a deleted notebook, check the master password and key backup requirements in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -82,6 +78,10 @@
 					"TextMarkBlockRefID": "20260907120000-cryen01",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Encrypted Notebook"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -97,20 +97,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Local device"
-				}
-			]
-		},
-		{
-			"ID": "20230422120505-fbpi1wh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230422120505-fbpi1wh",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automatic saving, file history, and data snapshots provide different levels of local recovery:"
 				}
 			]
 		},
@@ -145,7 +131,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The content changes in the editor will be automatically saved to the disk, and the actual writing time to the disk will vary according to the size of the document. Usually, the final save will be completed within 1 second"
+									"Data": "SiYuan saves changes automatically, usually within a second. Larger documents may take longer"
 								}
 							]
 						}
@@ -173,7 +159,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Support "
+									"Data": "Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -181,6 +167,10 @@
 									"TextMarkBlockRefID": "20220615120326-oxyzckb",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "File history"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to recover an earlier version of a document or attachment"
 								}
 							]
 						}
@@ -208,14 +198,18 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Support "
+									"Data": "Open a "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20220615120602-drz9hwc",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Data snapshot"
+									"TextMarkTextContent": "data snapshot"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to check its contents before rolling back"
 								}
 							]
 						}
@@ -243,7 +237,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Support export and import of a Data archive containing the data directory; this is not a backup of the entire workspace, including configuration, file history, and the local repository"
+									"Data": "A Data export contains the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " folder only. Workspace settings, file history, and the local repository are stored separately"
 								}
 							]
 						}
@@ -271,7 +274,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "It is forbidden to synchronize data through third-party sync disk software to avoid file damage"
+									"Data": "To avoid file corruption, keep the workspace out of folders synced by other apps"
 								}
 							]
 						}
@@ -318,7 +321,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If "
+					"Data": "If your notes look different after "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -329,7 +332,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " leaves your notes in an unexpected state, use the following options to inspect and recover an earlier version:"
+					"Data": ", check these places for earlier versions."
 				}
 			]
 		},
@@ -364,7 +367,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Generate a data snapshot before synchronization, if unexpected synchronization results occur, you can roll back through the snapshot"
+									"Data": "SiYuan creates a snapshot before syncing. You can roll back to that snapshot"
 								}
 							]
 						}
@@ -392,7 +395,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If a file conflict occurs during synchronization"
+									"Data": "If two edits to the same file conflict, check file history on the device that detected the conflict for the other version"
 								}
 							]
 						},
@@ -405,34 +408,6 @@
 								"updated": "20261024163013"
 							},
 							"Children": [
-								{
-									"ID": "20230422120505-dd3jdaq",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20230422120505-dd3jdaq",
-										"updated": "20230422120505"
-									},
-									"Children": [
-										{
-											"ID": "20230422120505-5ztp90u",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20230422120505-5ztp90u",
-												"updated": "20230422120505"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Automatically generate file history, you can roll back through file history"
-												}
-											]
-										}
-									]
-								},
 								{
 									"ID": "20230422120505-68rfrop",
 									"Type": "NodeListItem",
@@ -455,7 +430,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "You can also enable "
+													"Data": "For a separate document the next time edits conflict, turn on "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -478,11 +453,20 @@
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Sync"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " - "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
 													"TextMarkTextContent": "Generate conflict documentation when syncing conflicts"
 												},
 												{
 													"Type": "NodeText",
-													"Data": ""
+													"Data": " in advance"
 												}
 											]
 										}
@@ -560,7 +544,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Summarize"
+					"Data": "How can I check a backup?"
 				}
 			]
 		},
@@ -574,7 +558,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Regularly check that backups exist, cover the dates you need, and have the keys required for recovery. If something goes wrong, preserve your current data before following the appropriate recovery procedure."
+					"Data": "Check the backup date regularly and make sure you can find the keys needed to restore it."
 				}
 			]
 		},
@@ -588,7 +572,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Nevertheless, we still recommend that you refer to the 321 Backup Guidelines (Minimum 3 copies, 2 media, and 1 off-site copy)."
+					"Data": "Follow the 3-2-1 rule. Keep at least three copies on two kinds of storage, with one copy off-site."
 				}
 			]
 		},

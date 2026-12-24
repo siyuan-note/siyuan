@@ -56,13 +56,16 @@ func CreateBox(name string) (id string, err error) {
 }
 
 func createBox(name string, initializeBoxDoc bool) (id string, err error) {
+	return createBoxWithID(name, initializeBoxDoc, ast.NewNodeID())
+}
+
+func createBoxWithID(name string, initializeBoxDoc bool, id string) (string, error) {
 	confFileTreeSnapshot := Conf.LoadFileTree()
 
 	name = normalizeBoxName(name)
 	if 512 < utf8.RuneCountInString(name) {
 		// 限制笔记本名和文档名最大长度为 `512` https://github.com/siyuan-note/siyuan/issues/6299
-		err = errors.New(Conf.Language(106))
-		return
+		return "", errors.New(Conf.Language(106))
 	}
 	FlushTxQueue()
 
@@ -79,11 +82,9 @@ func createBox(name string, initializeBoxDoc bool) (id string, err error) {
 		}
 	}
 
-	id = ast.NewNodeID()
 	boxLocalPath := filepath.Join(util.DataDir, id)
-	err = os.MkdirAll(boxLocalPath, 0755)
-	if err != nil {
-		return
+	if err := os.Mkdir(boxLocalPath, 0755); err != nil {
+		return "", err
 	}
 
 	box := &Box{ID: id, Name: name}
@@ -94,7 +95,7 @@ func createBox(name string, initializeBoxDoc bool) (id string, err error) {
 		logging.LogErrorf("save box conf [%s] failed: %s", id, err)
 	}
 	if initializeBoxDoc {
-		_, err = ensureBoxDoc0(id)
+		_, err := ensureBoxDoc0(id)
 		if err == nil {
 			// 新笔记本的源摘要已补齐，后续挂载重建会在排队时撤销就绪状态。
 			err = treenode.SetDocumentMetadataState(id, "ready")
@@ -110,7 +111,7 @@ func createBox(name string, initializeBoxDoc bool) (id string, err error) {
 	}
 	IncSync()
 	logging.LogInfof("created box [%s]", id)
-	return
+	return id, nil
 }
 
 func newBoxSort(boxes []*Box, atTop bool) int {
@@ -533,6 +534,10 @@ func Mount(boxID string) (alreadyMount bool, err error) {
 }
 
 func mountBox(boxID string) (alreadyMount bool, err error) {
+	return mountBoxWithIndex(boxID, true)
+}
+
+func mountBoxWithIndex(boxID string, rebuildIndex bool) (alreadyMount bool, err error) {
 	if err = checkMountDocumentAddressing(boxID); err != nil {
 		return
 	}
@@ -641,7 +646,7 @@ func mountBox(boxID string) (alreadyMount bool, err error) {
 	ListDocTree(box.ID, "/", util.SortModeUnassigned, false, false, confFileTreeSnapshot.MaxListCount)
 	box = Conf.Box(boxID)
 	// 空笔记本也须完成索引初始化，否则结构化创建接口会一直等待元数据就绪。
-	if nil != box {
+	if box != nil && (rebuildIndex || treenode.DocumentMetadataState(boxID) != "ready") {
 		box.Index()
 	}
 	if Conf.Box(boxID) != nil {

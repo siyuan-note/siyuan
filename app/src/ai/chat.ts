@@ -8,7 +8,8 @@ export const AIChat = (protyle: IProtyle, element: HTMLElement) => {
         return;
     }
     openInputDialog({
-        title: "✨ " + window.siyuan.languages.aiWriting,
+        titleIcon: "iconSparkles",
+        title: window.siyuan.languages.aiWriting,
         value: "",
         multiline: true,
         resize: "vertical",

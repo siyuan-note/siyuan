@@ -18,29 +18,33 @@ import (
 const maxCardSearchLimit = 1000000
 
 var (
-	errReviewSetNotFound = errors.New("flashcard review set was not found")
+	// ErrReviewSetNotFound 表示指定的卡包不存在或已删除。
+	ErrReviewSetNotFound = errors.New("flashcard review set was not found")
 	errReviewSetConflict = errors.New("flashcard review set has an unresolved conflict")
 )
 
 // CardSearchOptions 控制管理查询是否包含不可复习状态。
 type CardSearchOptions struct {
 	// 学习入口排除待编辑卡片；管理查询仍能查看和修复这些卡片。
-	ForStudy         bool     `json:"-"`
-	Now              int64    `json:"now"`
-	IncludeInactive  bool     `json:"includeInactive"`
-	IncludeSuspended bool     `json:"includeSuspended"`
-	IncludeBuried    bool     `json:"includeBuried"`
-	IncludePaused    bool     `json:"includePaused"`
-	IncludeConflicts bool     `json:"includeConflicts"`
-	GroupBySource    bool     `json:"groupBySource"`
-	ReturnCards      bool     `json:"returnCards"`
-	SortBy           string   `json:"sortBy,omitempty"`
-	SortDescending   bool     `json:"sortDescending,omitempty"`
-	OrderedCardIDs   []string `json:"orderedCardIDs,omitempty"`
-	Limit            int      `json:"limit"`
-	Offset           int      `json:"offset"`
-	// 会话刷新只重新校验已进入该会话的卡片。
-	studyCardIDsJSON string
+	ForStudy            bool     `json:"-"`
+	Now                 int64    `json:"now"`
+	IncludeInactive     bool     `json:"includeInactive"`
+	IncludeSuspended    bool     `json:"includeSuspended"`
+	IncludeBuried       bool     `json:"includeBuried"`
+	IncludePaused       bool     `json:"includePaused"`
+	IncludeConflicts    bool     `json:"includeConflicts"`
+	IncludeReviewSetIDs bool     `json:"includeReviewSetIDs,omitempty"`
+	GroupBySource       bool     `json:"groupBySource"`
+	ReturnCards         bool     `json:"returnCards"`
+	SortBy              string   `json:"sortBy,omitempty"`
+	SortDescending      bool     `json:"sortDescending,omitempty"`
+	OrderedCardIDs      []string `json:"orderedCardIDs,omitempty"`
+	Limit               int      `json:"limit"`
+	Offset              int      `json:"offset"`
+	// 将内部查询限制在当前会话或管理页的卡片范围内。
+	scopedCardIDsJSON string
+	// 卡包摘要使用复习入口的冲突规则，同时保留待编辑卡的统计。
+	reviewSummary bool
 }
 
 // CardSearchResult 返回卡片、共享复习状态和当前卡源配置。
@@ -52,6 +56,7 @@ type CardSearchResult struct {
 	SourcePriority        string      `json:"sourcePriority"`
 	InheritedPriority     string      `json:"inheritedPriority"`
 	DefaultPresetID       string      `json:"defaultPresetID"`
+	ReviewSetIDs          []string    `json:"reviewSetIDs,omitempty"`
 	CardTagIDs            []string    `json:"cardTagIDs"`
 	SourceTagIDs          []string    `json:"sourceTagIDs"`
 	EffectiveTagIDs       []string    `json:"effectiveTagIDs"`
@@ -229,7 +234,11 @@ func (projection *Projection) SearchCards(ctx context.Context, query *QueryAST,
 		offset = 0
 		order = "c.source_id, c.id"
 	}
-	return projection.searchCardsWithFilter(ctx, where, args, order, limit, offset, options.IncludeConflicts, orderedCardIDs)
+	cards, err := projection.searchCardsWithFilter(ctx, where, args, order, limit, offset, options.IncludeConflicts, orderedCardIDs)
+	if err == nil && options.IncludeReviewSetIDs {
+		err = projection.fillReviewSetIDs(ctx, cards, options)
+	}
+	return cards, err
 }
 
 // CountMatchingCards 使用卡片查询的同一组条件统计分页前的卡片数。
@@ -276,9 +285,9 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 	}
 	where := []string{"(" + compiled.sql + ")"}
 	args := append([]any(nil), compiled.args...)
-	if options.studyCardIDsJSON != "" {
+	if options.scopedCardIDsJSON != "" {
 		where = append(where, "c.id IN (SELECT value FROM json_each(?))")
-		args = append(args, options.studyCardIDsJSON)
+		args = append(args, options.scopedCardIDsJSON)
 	}
 	if options.OrderedCardIDs != nil {
 		if len(options.OrderedCardIDs) > maxCardSearchLimit {
@@ -309,14 +318,18 @@ func compileCardSearchFilter(query *QueryAST, options CardSearchOptions) ([]stri
 		where = append(where, effectivePrioritySQL+" <> 'paused'")
 	}
 	if !options.IncludeConflicts {
-		conflict := unresolvedCardConflict()
+		conflict := unresolvedCardConflict(options.ForStudy || options.reviewSummary)
 		where = append(where, "NOT "+conflict.sql)
 		args = append(args, conflict.args...)
 	}
 	return where, args, nil
 }
 
-func unresolvedCardConflict() compiledQuery {
+func unresolvedCardConflict(forStudy bool) compiledQuery {
+	presetFilter := ""
+	if forStudy {
+		presetFilter = " AND ec.entity_id NOT IN (SELECT entity_id FROM legacy_limit_conflicts WHERE entity_type = 'schedulerPreset')"
+	}
 	return compiledQuery{sql: `EXISTS (SELECT 1 FROM entity_conflicts ec
 			WHERE ec.resolved = 0 AND (
 				(ec.entity_type IN (?, ?) AND ec.entity_id = c.id) OR
@@ -327,7 +340,7 @@ func unresolvedCardConflict() compiledQuery {
 					SELECT ref.id FROM card_source_refs ref WHERE ref.source_id = c.source_id
 				)) OR
 				(ec.entity_type = ? AND ec.entity_id =
-					` + effectivePresetSQL + `) OR
+					` + effectivePresetSQL + presetFilter + `) OR
 				(ec.entity_type = ? AND ec.entity_id IN (
 					SELECT policy.id FROM study_policies policy
 					JOIN card_source_refs primary_ref ON primary_ref.id = s.primary_ref_id
@@ -384,7 +397,7 @@ func (projection *Projection) searchCardsWithFilter(ctx context.Context, where [
 	limit, offset int, includeConflicts bool, orderedCardIDs []string) ([]CardSearchResult, error) {
 	conflict := compiledQuery{sql: "NULL"}
 	if includeConflicts {
-		conflict = unresolvedCardConflict()
+		conflict = unresolvedCardConflict(false)
 	}
 	from := cardSearchFromSQL
 	queryArgs := append(conflict.args, EntityCard, EntityReviewState)
@@ -485,7 +498,62 @@ func (result CardSearchResult) isStudyEligible(now int64) bool {
 		!result.ReviewState.Suspended && result.ReviewState.BuriedUntil <= now && result.EffectivePriority != "paused"
 }
 
-// ReviewSetSummaries 批量计算复习集列表摘要，避免前端为每个复习集分别发起请求。
+// 仅对当前页解析卡包归属，动态查询和手动排除沿用卡包预览规则。
+func (projection *Projection) fillReviewSetIDs(ctx context.Context, cards []CardSearchResult, options CardSearchOptions) error {
+	if len(cards) == 0 {
+		return nil
+	}
+	ids := make([]string, len(cards))
+	byID := make(map[string]*CardSearchResult, len(cards))
+	for i := range cards {
+		ids[i] = cards[i].Card.ID
+		byID[ids[i]] = &cards[i]
+	}
+	encoded, err := json.Marshal(ids)
+	if err != nil {
+		return err
+	}
+	options.scopedCardIDsJSON = string(encoded)
+	options.IncludeReviewSetIDs = false
+	options.GroupBySource, options.ReturnCards = false, false
+	options.Limit, options.Offset = 0, 0
+	options.SortBy, options.SortDescending, options.OrderedCardIDs = "", false, nil
+	rows, err := projection.db.QueryContext(ctx, `SELECT id FROM review_sets
+		WHERE length(query_ast) > 0 OR id IN (SELECT review_set_id FROM review_set_memberships
+			WHERE card_id IN (SELECT value FROM json_each(?)) AND mode = ?)
+		ORDER BY name, id`, options.scopedCardIDsJSON, MembershipInclude)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	var sets []string
+	for rows.Next() {
+		var id string
+		if err = rows.Scan(&id); err != nil {
+			return err
+		}
+		sets = append(sets, id)
+	}
+	if err = rows.Err(); err != nil {
+		return err
+	}
+	for _, id := range sets {
+		page, err := projection.reviewSetCardPageWithEligible(ctx, id, nil, options, cards, true)
+		if errors.Is(err, errReviewSetConflict) || errors.Is(err, ErrReviewSetNotFound) {
+			continue
+		}
+		if err != nil {
+			return err
+		}
+		for _, cardID := range page.CardIDs {
+			card := byID[cardID]
+			card.ReviewSetIDs = append(card.ReviewSetIDs, id)
+		}
+	}
+	return nil
+}
+
+// ReviewSetSummaries 批量计算复习集列表摘要，跳过因冲突无法复习的复习集。
 func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetIDs []string,
 	now int64) (map[string]ReviewSetSummary, error) {
 	if now <= 0 || len(reviewSetIDs) > 1000 {
@@ -501,7 +569,7 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 		}
 		seen[reviewSetID] = struct{}{}
 	}
-	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true}
+	options := CardSearchOptions{Now: now, IncludeSuspended: true, IncludeBuried: true, IncludePaused: true, reviewSummary: true}
 	eligibleResults, err := projection.SearchCards(ctx, nil, options)
 	if err != nil {
 		return nil, err
@@ -516,6 +584,9 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 	for _, reviewSetID := range reviewSetIDs {
 		page, pageErr := projection.reviewSetCardPageWithEligible(ctx, reviewSetID, nil, options,
 			eligibleResults, true)
+		if errors.Is(pageErr, errReviewSetConflict) {
+			continue
+		}
 		if pageErr != nil {
 			return nil, pageErr
 		}
@@ -528,7 +599,8 @@ func (projection *Projection) ReviewSetSummaries(ctx context.Context, reviewSetI
 		if err = projection.db.QueryRowContext(ctx, `SELECT
 			COALESCE(SUM(CASE WHEN membership.mode = ? THEN 1 ELSE 0 END), 0),
 			COALESCE(SUM(CASE WHEN membership.mode = ? THEN 1 ELSE 0 END), 0)
-			FROM review_set_memberships membership WHERE membership.review_set_id = ?
+			FROM review_set_memberships membership JOIN cards c ON c.id = membership.card_id
+			WHERE membership.review_set_id = ?
 			AND NOT EXISTS (SELECT 1 FROM entity_conflicts conflict WHERE conflict.entity_type = ?
 				AND conflict.entity_id = membership.id AND conflict.resolved = 0)`, MembershipInclude,
 			MembershipExclude, reviewSetID, EntityReviewSetMembership).Scan(&summary.Included, &summary.Excluded); err != nil {
@@ -548,7 +620,13 @@ func (projection *Projection) ReviewSetCardPage(ctx context.Context, reviewSetID
 // ReviewSetCardPageWithQuery 先计算复习集成员，再应用管理查询并分页。
 func (projection *Projection) ReviewSetCardPageWithQuery(ctx context.Context, reviewSetID string, query *QueryAST,
 	options CardSearchOptions) (ReviewSetCardPage, error) {
-	return projection.reviewSetCardPageWithEligible(ctx, reviewSetID, query, options, nil, false)
+	includeReviewSetIDs := options.IncludeReviewSetIDs
+	options.IncludeReviewSetIDs = false
+	page, err := projection.reviewSetCardPageWithEligible(ctx, reviewSetID, query, options, nil, false)
+	if err == nil && includeReviewSetIDs {
+		err = projection.fillReviewSetIDs(ctx, page.Cards, options)
+	}
+	return page, err
 }
 
 func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context, reviewSetID string, query *QueryAST,
@@ -561,12 +639,20 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 		return ReviewSetCardPage{}, err
 	}
 	if !found || revision.Deleted {
-		return ReviewSetCardPage{}, errReviewSetNotFound
+		return ReviewSetCardPage{}, ErrReviewSetNotFound
 	}
 	if !options.IncludeConflicts {
 		conflicted, conflictErr := projection.entityHasUnresolvedConflict(ctx, EntityReviewSet, reviewSetID)
 		if conflictErr != nil {
 			return ReviewSetCardPage{}, conflictErr
+		}
+		if conflicted && (options.ForStudy || options.reviewSummary) {
+			var limitsOnly bool
+			if err = projection.db.QueryRowContext(ctx, `SELECT EXISTS(SELECT 1 FROM legacy_limit_conflicts
+				WHERE entity_type = ? AND entity_id = ?)`, EntityReviewSet, reviewSetID).Scan(&limitsOnly); err != nil {
+				return ReviewSetCardPage{}, err
+			}
+			conflicted = !limitsOnly
 		}
 		if conflicted {
 			return ReviewSetCardPage{}, errReviewSetConflict
@@ -615,9 +701,9 @@ func (projection *Projection) reviewSetCardPageWithEligible(ctx context.Context,
 			AND conflict.entity_id = membership.id AND conflict.resolved = 0)
 		FROM review_set_memberships membership WHERE membership.review_set_id = ?`
 	membershipArgs := []any{EntityReviewSetMembership, reviewSetID}
-	if options.studyCardIDsJSON != "" {
+	if options.scopedCardIDsJSON != "" {
 		membershipSQL += " AND membership.card_id IN (SELECT value FROM json_each(?))"
-		membershipArgs = append(membershipArgs, options.studyCardIDsJSON)
+		membershipArgs = append(membershipArgs, options.scopedCardIDsJSON)
 	}
 	rows, err := projection.db.QueryContext(ctx, membershipSQL+" ORDER BY membership.card_id", membershipArgs...)
 	if err != nil {
@@ -837,6 +923,10 @@ func compileQueryPredicate(expression *QueryExpression, now int64) (compiledQuer
 			}
 			values[index] = text
 		}
+	}
+	// 多个卡包合并后的卡片 ID 可能超过 SQLite 的绑定参数上限，校验类型后将整个数组作为一个参数传入。
+	if expression.Field == "cardID" && expression.Comparator == QueryIn {
+		return compiledQuery{sql: "c.id IN (SELECT value FROM json_each(?))", args: []any{string(expression.Value)}}, nil
 	}
 	return compileColumnComparison(column, expression.Comparator, values)
 }

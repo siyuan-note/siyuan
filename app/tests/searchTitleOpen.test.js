@@ -4,18 +4,18 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     return Object.fromEntries(["search/util", "boot/globalEvent/searchKeydown",
         "protyle/util/onGet", "protyle/util/selection", "protyle/util/focusRestore", "protyle/util/hasClosest", "protyle/util/selectionOffsets", "protyle/wysiwyg/getBlock", "protyle/render/searchMarkRender"]
         .map(name => {
             let source = readFileSync(path.join(__dirname, "../src", name + ".ts"), "utf8");
             if (name === "search/util") {
-                const ast = ts.createSourceFile(name + ".ts", source, ts.ScriptTarget.Latest, true);
+                const ast = ts.createSourceFile(name + ".ts", source);
                 let clickHandler;
                 const visit = node => {
                     if (ts.isCallExpression(node) && node.expression.getText(ast) === "element.addEventListener" &&
                         node.arguments[0]?.getText(ast) === '"click"') clickHandler = node.getText(ast);
-                    ts.forEachChild(node, visit);
+                    node.forEachChild(visit);
                 };
                 visit(ast);
                 assert.ok(clickHandler);

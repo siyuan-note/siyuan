@@ -12,6 +12,8 @@ export type KernelTarget = {
     port: string;
     // 远端内核下用户是否信任该服务器下发的扩展；仅 remote 模式使用。
     trustRemoteExtensions?: boolean;
+    trustRemoteJSEmbeds?: boolean;
+    trustRemoteAppLinks?: boolean;
     // 信任远端扩展时为主进程生成的脚本授权随机数。
     extensionScriptNonce?: string;
 };

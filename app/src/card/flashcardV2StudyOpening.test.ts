@@ -2,7 +2,8 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
+import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/browser";
 import {createFlashcardReviewTabData, resolveFlashcardOpenMode} from "./flashcardOpenMode";
 import {flashcardV2DocumentTreeQuery, flashcardV2LocationQuery} from "./flashcardV2Query";
 
@@ -37,9 +38,120 @@ test("scoped review options and statistics use the selected notebook or document
     assert.deepEqual(structuredClone(calls), [
         [app, "", "Notebook", "normal", flashcardV2LocationQuery("notebookID", "box"), undefined, true],
         [app, "", "Document tree", "normal", treeQuery,
-            {name: "Current document", label: "Include children", query: flashcardV2LocationQuery("rootID", "doc")}],
+            {name: "Current document", label: "Include children", query: flashcardV2LocationQuery("rootID", "doc")}, true],
         ["", treeQuery],
     ]);
+});
+
+test("document tree custom review remembers the confirmed mode and its order and sends only the active order", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const result = await runBrowserCase(async sources => {
+        const settings: Record<string, string> = {documentReinforcementOrder: "random"};
+        const writes: string[][] = [];
+        const requests: unknown[] = [];
+        const views: string[][] = [];
+        Object.assign(window, {siyuan: {dialogs: [], languages: {}, config: {flashcard: settings}}});
+        class Dialog {
+            element = document.createElement("div");
+            constructor(private options: {content: string; destroyCallback: () => void}) {
+                this.element.innerHTML = options.content;
+                document.body.append(this.element);
+            }
+            destroy() {
+                this.element.remove();
+                this.options.destroyCallback();
+            }
+        }
+        const modules: Record<string, unknown> = {
+            "../dialog": {Dialog}, "../util/functions": {isMobile: () => false},
+            "../config/tabs/flashcardRuntime": {flashcardConfigApi: {patch: async (key: string, value: string) => {
+                writes.push([key, value]);
+                settings[key] = value;
+            }}},
+        };
+        const load = (program: string) => {
+            const exports = {};
+            new Function("exports", "require", program)(exports, (name: string) => modules[name]);
+            return exports;
+        };
+        modules["./flashcardV2ReviewOptions"] = load(sources.options);
+        const {openFlashcardV2ReviewConfig} = load(sources.config) as typeof import("./flashcardV2ReviewConfig");
+        const session = {} as typeof import("./flashcardV2Session");
+        new Function("exports", "fetchPost", sources.session)(session, async (path: string, body: {
+            reviewMode: string; normalOrder?: string; reinforcementOrder?: string; query?: object; reinforcementLimit?: number;
+        }) => {
+            requests.push([path, body.reviewMode, body.normalOrder, body.reinforcementOrder, body.query, body.reinforcementLimit]);
+        });
+        const open = (tree = true) => {
+            openFlashcardV2ReviewConfig("Review", "normal", options =>
+                session.openFlashcardV2ReviewSession(undefined, "", "Tree", options),
+            {label: "Children", query: {version: 1, root: {operator: "matchAll"}}}, tree ? "documentTree" : undefined);
+        };
+        const field = (type: string) => document.querySelector<HTMLSelectElement>(`[data-type="${type}"]`);
+        const change = (type: string, value: string) => {
+            field(type).value = value;
+            field(type).dispatchEvent(new Event("change"));
+        };
+        const snapshot = () => views.push([field("reviewMode").value, field("order").value,
+            field("orderField").classList.contains("fn__none") ? "hidden" : "shown"]);
+        const close = async (confirm: boolean) => {
+            document.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button")[confirm ? 1 : 0].click();
+            await Promise.resolve();
+        };
+        open();
+        snapshot();
+        change("order", "difficulty");
+        change("reviewMode", "reinforcement");
+        snapshot();
+        change("order", "due");
+        change("reviewMode", "normal");
+        snapshot();
+        field("include-descendants").click();
+        await close(true);
+        open();
+        snapshot();
+        change("reviewMode", "reinforcement");
+        snapshot();
+        change("order", "lapses");
+        await close(true);
+        open();
+        snapshot();
+        change("reviewMode", "normal");
+        change("order", "due");
+        await close(false);
+        open(false);
+        snapshot();
+        await close(false);
+        open();
+        snapshot();
+        change("reviewMode", "normal");
+        change("order", "selected");
+        await close(true);
+        open(false);
+        snapshot();
+        change("reviewMode", "reinforcement");
+        snapshot();
+        await close(false);
+        return JSON.stringify({views, writes, requests});
+    }, {
+        ...browserSources({options: "src/card/flashcardV2ReviewOptions.ts", config: "src/card/flashcardV2ReviewConfig.ts"}),
+        session: compile(`let flashcardV2ReviewOpening = false;
+            const openFlashcardReviewTab = () => false, isMobile = () => false, genUUID = () => "session", flashcardV2ReviewDay = () => ({});
+            ${source.slice(source.indexOf("export const openFlashcardV2ReviewSession ="))}`),
+    }, "", {show: false, width: 360});
+    const path = "/api/flashcard/startSession";
+    assert.deepEqual(JSON.parse(result), {
+        views: [["normal", "selected", "shown"], ["reinforcement", "random", "shown"], ["normal", "difficulty", "shown"],
+            ["normal", "difficulty", "shown"], ["reinforcement", "random", "shown"], ["reinforcement", "lapses", "shown"],
+            ["normal", "selected", "hidden"], ["reinforcement", "lapses", "shown"],
+            ["normal", "selected", "hidden"], ["reinforcement", "selected", "shown"]],
+        writes: [["documentNormalOrder", "difficulty"], ["documentReviewMode", "reinforcement"],
+            ["documentReinforcementOrder", "lapses"], ["documentReviewMode", "normal"], ["documentNormalOrder", "default"]],
+        requests: [[path, "normal", "difficulty", null, {version: 1, root: {operator: "matchAll"}}, null],
+            [path, "reinforcement", null, "lapses", null, 500], [path, "normal", null, null, null, null]],
+    });
 });
 
 test("block review shortcut starts normal review directly with the same scope as the menu", async () => {

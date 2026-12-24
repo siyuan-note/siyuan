@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 import {test} from "node:test";
-const {EventEmitter} = require("node:events");
+const {EventEmitter, once} = require("node:events");
 const fs = require("node:fs/promises");
 const path = require("node:path");
 const os = require("node:os");
@@ -8,8 +8,10 @@ const {createMarkdownWindows, registerMarkdownSchemes} = require("./windows");
 const {MarkdownDesktopHost} = require("./host");
 const {windowControls} = require("../fixtures/windowControlsStub.cjs");
 const {isDevToolsShortcut, toggleDevTools} = require("../window/devToolsDock");
+const {createWindowGeometryStore} = require("../window/windowGeometry");
 
-const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boolean; theme?: string; dark?: boolean; onAppearance?: () => void} = {}) => {
+const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boolean; theme?: string; dark?: boolean; onAppearance?: () => void;
+    openBlockLink?: (blockID: string, source?: string) => boolean} = {}) => {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), "siyuan-markdown-windows-"));
     const appDirectory = path.join(directory, "app");
     const build = path.join(appDirectory, "stage", "build", "markdown");
@@ -49,6 +51,11 @@ const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boole
         isMinimized() { return false; }
         isMaximized() { return this.maximized || false; }
         isFullScreen() { return this.fullscreen || false; }
+        setFullScreen(value) { this.fullscreen = value; }
+        getNormalBounds() {
+            const {x = 0, y = 0, width, height} = this.options;
+            return this.bounds ?? {x, y, width, height};
+        }
         minimize() { this.minimized = true; }
         maximize() { this.maximized = true; this.emit("maximize"); }
         unmaximize() { this.maximized = false; this.emit("unmaximize"); }
@@ -76,11 +83,16 @@ const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boole
     const dialog = {showMessageBox: async () => ({response: 0}), showOpenDialog: async () => ({canceled: true}), showSaveDialog: async () => ({canceled: true})};
     const host = new MarkdownDesktopHost({directory: path.join(directory, "config", "recovery")});
     let emptied = 0;
+    const display = {workArea: {x: 0, y: 0, width: 1920, height: 1040}};
+    const screen = {getAllDisplays: () => [display], getDisplayMatching: () => display};
+    const stateFile = path.join(directory, "config", "window-state.json");
     const manager = createMarkdownWindows({app: {getLocale: () => "en"}, BrowserWindow,
+        createWindowState: file => createWindowGeometryStore(file, screen, () => undefined),
         nativeTheme: Object.assign(new EventEmitter(), {shouldUseDarkColors: options.dark ?? false}),
         ipcMain: {handle: (_channel, callback) => { receive = callback; }}, dialog,
         shell: {openExternal: async url => opens.push(url), showItemInFolder: file => reveals.push(file)}, rootDirectory: appDirectory,
         configDirectory: path.join(directory, "config"), platform: options.platform, host, onEmpty: () => emptied++, onAppearance: options.onAppearance,
+        openBlockLink: options.openBlockLink,
         // 标题栏按钮区由主进程注入，Markdown 模块不直接依赖 window 目录。
         windowControls,
         devTools: {isShortcut: isDevToolsShortcut, toggle: toggleDevTools},
@@ -97,8 +109,65 @@ const fixture = async (t, options: {platform?: NodeJS.Platform; failLoad?: boole
         assert.equal(path.dirname(path.resolve(directory)), path.resolve(os.tmpdir()));
         await fs.rm(directory, {recursive: true, force: true, maxRetries: 3});
     });
-    return {directory, build, manager, host, windows, call, dialog, opens, reveals, emptied: () => emptied};
+    return {directory, build, manager, host, windows, call, dialog, opens, reveals, stateFile, emptied: () => emptied};
 };
+
+const approveClose = async (window, call) => {
+    const {sessionId} = await call(window, "bootstrap");
+    window.webContents.on("send", async (_channel, command) => {
+        if (command.type !== "close") return;
+        await call(window, "host:releaseSession", {sessionId, targetGeneration: 0});
+        await call(window, "response", {id: command.id, accepted: true});
+    });
+};
+
+test("Markdown windows remember their own bounds and maximization independently of the main window", async t => {
+    const {directory, manager, call, stateFile} = await fixture(t);
+    const mainFile = path.join(directory, "windowState.json");
+    const mainState = JSON.stringify({x: 50, y: 60, width: 1300, height: 900, isMaximized: false, fullscreen: false});
+    await fs.writeFile(mainFile, mainState);
+    const first = await manager.open();
+    assert.equal(first.options.x, undefined);
+    assert.equal(first.options.y, undefined);
+    assert.deepEqual(first.getNormalBounds(), {x: 0, y: 0, width: 1000, height: 760});
+    first.bounds = {x: 145, y: 90, width: 420, height: 320};
+    first.maximize();
+    await approveClose(first, call);
+    const closed = once(first, "closed");
+    first.close();
+    await closed;
+    assert.equal(await fs.readFile(mainFile, "utf8"), mainState);
+    assert.equal(JSON.parse(await fs.readFile(stateFile, "utf8")).x, first.bounds.x);
+    const next = await manager.open();
+    assert.deepEqual(next.getNormalBounds(), first.bounds);
+    assert.equal(next.isMaximized(), true);
+    assert.equal(next.isFullScreen(), false);
+});
+
+test("the last Markdown window at quit is restored on a reachable display", async t => {
+    const {manager, call} = await fixture(t);
+    const first = await manager.open();
+    const last = await manager.open();
+    last.setFullScreen(true);
+    last.bounds = {x: 3500, y: 100, width: 800, height: 600};
+    await approveClose(first, call);
+    await approveClose(last, call);
+    assert.equal(await manager.closeAll(), true);
+    manager.cancelQuit();
+    const restored = await manager.open();
+    assert.deepEqual(restored.getNormalBounds(), {x: 1120, y: 100, width: 800, height: 600});
+    assert.equal(restored.isMaximized(), false);
+    assert.equal(restored.isFullScreen(), true);
+});
+
+test("unreadable Markdown window state does not block opening or closing", async t => {
+    const {manager, call, stateFile} = await fixture(t);
+    await fs.mkdir(stateFile, {recursive: true});
+    const window = await manager.open();
+    assert.equal(window.options.width, 1000);
+    await approveClose(window, call);
+    assert.equal(await manager.closeAll(), true);
+});
 
 test("revealing a file uses only the current authorized target and ignores renderer paths", async t => {
     const {directory, manager, call, reveals} = await fixture(t);
@@ -557,7 +626,7 @@ test("duplicate opens focus their owner and picker reservations are cancelled ex
 });
 
 test("quit cancellation thaws windows and close requires completed host release", async t => {
-    const {manager, call, emptied} = await fixture(t);
+    const {manager, call, emptied, stateFile} = await fixture(t);
     const window = await manager.open();
     const bootstrap = await call(window, "bootstrap");
     const commands = [];
@@ -570,6 +639,7 @@ test("quit cancellation thaws windows and close requires completed host release"
     assert.ok(commands.includes("cancel-quit"));
     assert.equal(await manager.closeAll(), false);
     assert.equal(window.isDestroyed(), false);
+    await assert.rejects(fs.stat(stateFile), {code: "ENOENT"});
     window.webContents.removeAllListeners("send");
     window.webContents.on("send", async (_channel, command) => {
         if (command.type !== "close") return;
@@ -590,6 +660,27 @@ test("explicit links permit only web and email schemes", async t => {
         await assert.rejects(call(window, "link", url));
     }
     assert.deepEqual(opens, ["https://example.com/path", "mailto:test@example.com"]);
+});
+
+test("block links pass only a validated block ID to the source workspace", async t => {
+    const destinations: Array<[string, string | undefined]> = [];
+    const {manager, call, opens} = await fixture(t, {openBlockLink(blockID, source) {
+        destinations.push([blockID, source]);
+        return !!source;
+    }});
+    const window = await manager.open(undefined, undefined, "source-workspace");
+    const blockID = "20201225220955-f8lsff2";
+    assert.equal(await call(window, "block-link", blockID), true);
+    assert.deepEqual(destinations, [[blockID, "source-workspace"]]);
+    assert.equal(await call(window, "block-link", blockID + "?focus=1"), false);
+    assert.equal(await call(window, "block-link", "https://example.com"), false);
+    await assert.rejects(call(window, "block-link", blockID, {senderFrame: {url: window.url}}));
+    await assert.rejects(call(window, "link", "siyuan://blocks/" + blockID));
+    assert.deepEqual(destinations, [[blockID, "source-workspace"]]);
+    assert.deepEqual(opens, []);
+    const independent = await manager.open();
+    assert.equal(await call(independent, "block-link", blockID), false);
+    assert.deepEqual(destinations.at(-1), [blockID, undefined]);
 });
 
 test("relative document links switch within the file-tree root and reuse an occupied window", async t => {
@@ -1028,7 +1119,9 @@ test("workspace appearance capability persists independent source selections wit
     assert.equal(result.sources.fonts, id);
     await assert.rejects(call(window, "appearance", {sources: {theme: "../secret"}}));
     await assert.rejects(call(window, "preferences", {theme: "light"}));
+    await call(window, "preferences", {fullWidth: true});
     await call(window, "preferences", {mode: "sv"});
+    assert.equal((await call(window, "bootstrap")).preferences.fullWidth, true);
     const persisted = JSON.parse(await fs.readFile(path.join(directory, "config", "preferences.json"), "utf8"));
     assert.equal(persisted.mode, "sv");
     assert.deepEqual(persisted.sources, {theme: id, fonts: id});

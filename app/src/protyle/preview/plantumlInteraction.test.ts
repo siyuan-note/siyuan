@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 const {createMockRequire} = require("../../../tests/fixtures/mockModules.cjs");
 
 test("reading mode opens PlantUML only on double click and keeps ordinary image clicks", () => {
@@ -22,6 +22,7 @@ test("reading mode opens PlantUML only on double click and keeps ordinary image 
                 "../../util/fetch", "../util/processCode", "../render/tabsRender", "../render/highlightRender",
                 "../render/speechRender", "../render/av/render", "../ui/initUI", "./platformCopy", "./wechatMath",
                 "../../util/hostCapabilities", "../render/autoDirection"].map(name => [name, {}])),
+            "./mermaidLink": {handleMermaidLink: () => false},
             "./diagram": {
                 getDiagramBlock: (element: unknown) => element,
                 previewDiagram: (element: unknown) => { assert.equal(element, diagram); diagramPreviews++; },

@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The agent uses the selected decision service for repetitive classification, filtering and scoring with explicit criteria. Choose TypeSafe System One (Jev) or OpenAI Decisions API. For example, ask it to rate selected documents against a research question using a defined rubric."
+					"Data": "Ask the agent to use a decision model when you need to classify, filter or score many notes by the same criteria. For example, it can rate how relevant each paper is to a research question."
 				}
 			]
 		},
@@ -48,7 +48,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "It can pass block IDs for the kernel to read the full content, reducing repeated text generation by the main model. Embedding and reranking models are not required. This feature does not replace chat."
+					"Data": "Choose TypeSafe System One (Jev) or the OpenAI Decisions API. Neither requires an embedding or reranking model."
 				}
 			]
 		},
@@ -190,7 +190,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After configuring and selecting a provider, reference one or two ordinary notes in the agent. Explicitly request the decision model and define the criterion, for example: “Classify these by whether they contain an actionable next step, and explain each result.” Check each result, failed or unprocessed item against the source. A successful connection test does not establish rating quality."
+					"Data": "Reference a couple of regular notes in the agent and ask “Use the decision model to group these notes by whether they specify a next action. Explain each choice.” Check the groups and reasons against the notes."
 				}
 			]
 		},
@@ -262,7 +262,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each provider retains its own settings and key when you switch. The global switch is off by default. When it is off, only the switch is shown; provider cards and configuration details are hidden, and the decision model cannot be called. Both saved configurations, their keys and the active provider selection are retained."
+					"Data": "The decision model is off by default. Switching providers or turning it off keeps both configurations and keys. When you turn it back on, the same provider is selected."
 				}
 			]
 		},

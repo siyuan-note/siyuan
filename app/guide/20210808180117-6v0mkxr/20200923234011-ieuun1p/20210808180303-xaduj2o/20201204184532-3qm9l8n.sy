@@ -85,7 +85,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For your first template, write three sections in an ordinary document: Agenda, Discussion and Tasks. Export this meeting-note outline as a template using the steps below. No functions are needed for this example."
+					"Data": "Try making a meeting template. In an ordinary document, add the headings “Agenda”, “Discussion” and “Action items”, leaving space for notes under each."
 				}
 			]
 		},
@@ -150,7 +150,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "At the cursor caret position, select the template via "
+					"Data": "Type "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -159,16 +159,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ to trigger the template search, find the template that needs to be inserted and press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​."
+					"Data": " where you want to insert the template, choose Template and search by name."
 				}
 			]
 		},
@@ -182,7 +173,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In another editable document, place the cursor where you want the outline, find the saved template and insert it. When the three sections appear at the cursor, fill in this meeting’s notes. If a template contains a database, read the copy modes below first. Permissions for templates that access the network are explained in this chapter’s reference section."
+					"Data": "If a template contains a database, read the copy modes below first. Permissions for templates that access the network are explained in this chapter’s reference section."
 				}
 			]
 		},
@@ -282,7 +273,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When saving a document as a template, “Databases in the template” applies one mode to every database block in that document. “Create complete copy” is the default: each use creates independent databases that no longer synchronize with the sources, and block-level Context filters are removed. “Create mirror copy” preserves the existing database references and Context filters: inserted database blocks share data and view settings with the source databases. Reference mode requires the target document to be able to access the source databases within the same encryption boundary; otherwise template insertion fails. Combining a referenced shared task database with the database block’s Context filter set to the Project relation field (“Contains any item - Current document”) lets one reusable project template show only the tasks related to each project document."
+					"Data": "For a separate task list at each meeting, keep the default, “Create complete copy”. Each copy is independent and drops block-level context filters. To share one task list across projects, choose “Create mirror copy”. Mirrors share data and view settings and keep context filters. For example, set the Project relation filter to “Contains any item - Current document” to show only each project’s own tasks. Your choice applies to all databases in the template. A mirror requires access to the source database within the same encryption boundary."
 				}
 			]
 		},
@@ -442,13 +433,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "renderDocRef \"children\" <id>"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " returns the static child-document descriptors in the creation plan; "
+					"Data": " to list the planned child documents. To link to one of them, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -457,7 +452,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " returns a static block reference to a planned document by its ID, independent of its title or readable path; "
+					"Data": " with its ID to create a static block reference. You can still use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -466,7 +461,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " is the legacy query by readable path."
+					"Data": " to look it up by path."
 				}
 			]
 		},
@@ -511,13 +506,17 @@
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "Automatically applied templates for new documents, daily notes and database items skip "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "createDocTree"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " does not run in automatically applied content templates, such as those used when creating documents, daily notes, or database items. Database and asset packaging and exporting an entire document subtree as a template are outside the scope of this release."
+					"Data": ". The function can’t package databases or assets or export a whole document tree as a template."
 				}
 			]
 		},
@@ -593,26 +592,17 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The template is implemented using "
+					"Data": "SiYuan supports conditionals and loops through "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://golang.org/pkg/text/template/",
-					"TextMarkTextContent": "The Go Programming Language text template"
+					"TextMarkTextContent": "Go text templates"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". If you have an understanding of this, you can implement some program logic in it, such as comparison logic, Iterative logic, etc. In addition, to avoid syntax conflicts, template syntax uses "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{action}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (instead of "
+					"Data": ". To avoid syntax conflicts, write "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -621,7 +611,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ")."
+					"Data": " from Go examples as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{action}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in SiYuan."
 				}
 			]
 		},
@@ -635,7 +634,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "We have built-in variables and functions to enrich the template through the open source project Sprig (GitHub repo: Masterminds/sprig). For example, you can use "
+					"Data": "For example, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -644,7 +643,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ to render the current time. For more usage, please refer to "
+					"Data": " inserts the current date and time. See "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -654,7 +653,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " for more functions."
 				}
 			]
 		},
@@ -667,17 +666,13 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "There is a detail about the date and time formatting. "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "Note"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ": The formatting of the Go programming language is quite special: Instead of using "
+					"Data": " that Go uses a reference date to specify a format. For the layout "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -686,7 +681,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", use "
+					"Data": ", write "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -695,7 +690,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " This fixed time format ("
+					"Data": " in your template. See the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -705,7 +700,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ")."
+					"Data": " for details."
 				}
 			]
 		},
@@ -718,7 +713,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In addition to the built-in variables and functions of Sprig, the following variables and functions are also supported:"
+					"Data": "SiYuan also provides the following variables and functions."
 				}
 			]
 		},
@@ -752,17 +747,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "title"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: Use this variable to insert the current document name. For example, if the template content is "
+									"Data": " inserts the current document title. For example, "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -771,7 +762,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, it will be inserted into the current document content with the first-level heading syntax after invoking"
+									"Data": " inserts it as a level-one heading"
 								}
 							]
 						}
@@ -798,17 +789,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "id"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：Use this variable to insert the current document id"
+									"Data": " inserts the current document ID"
 								}
 							]
 						}
@@ -873,17 +860,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "alias"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​：Use this variable to insert the current document alias"
+									"Data": " inserts the current document’s alias"
 								}
 							]
 						}
@@ -910,17 +893,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getHPathByID"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to return the readable path of the block corresponding to the block ID"
+									"Data": " returns the readable path for a block ID"
 								}
 							]
 						}
@@ -947,17 +926,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "queryBlocks"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to query the database, and the return value is a list of blocks"
+									"Data": " returns matching blocks. This example lists up to three paragraphs containing foo that were updated today, most recent first"
 								}
 							]
 						},
@@ -981,7 +956,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": ".action{ $today := now | date \"20060102150405\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE content LIKE '?' AND updated > '?' LIMIT ?\" \"%foo%\" $today \"3\" }\n"
+									"Data": ".action{ $today := now | date \"20060102\" }\n.action{ $blocks := queryBlocks \"SELECT * FROM blocks WHERE type = 'p' AND content LIKE '?' AND substr(updated, 1, 8) = '?' ORDER BY updated DESC LIMIT ?\" \"%foo%\" $today \"3\" }\n.action{range $blocks}\n- .action{.Content}\n.action{end}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1012,17 +987,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "getBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to query the database based on the block ID, and the return value is block"
+									"Data": " finds a block by ID"
 								}
 							]
 						},
@@ -1076,17 +1047,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySpans"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to query the database, and the return value is a list of spans"
+									"Data": " returns a list of matching spans"
 								}
 							]
 						},
@@ -1141,17 +1108,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "querySQL"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to query the database and the return value is a result set"
+									"Data": " runs a read-only SQL query and returns the results"
 								}
 							]
 						},
@@ -1206,17 +1169,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "statBlock"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to count the block content"
+									"Data": " returns block statistics. Read an individual count using one of the fields below"
 								}
 							]
 						},
@@ -1278,8 +1237,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RuneCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RuneCount"
+													"Data": " counts characters"
 												}
 											]
 										}
@@ -1306,8 +1270,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "WordCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "WordCount"
+													"Data": " counts words"
 												}
 											]
 										}
@@ -1334,8 +1303,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "LinkCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "LinkCount"
+													"Data": " counts hyperlinks"
 												}
 											]
 										}
@@ -1362,8 +1336,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "ImageCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "ImageCount"
+													"Data": " counts images"
 												}
 											]
 										}
@@ -1390,8 +1369,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "RefCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "RefCount"
+													"Data": " counts block references"
 												}
 											]
 										}
@@ -1418,8 +1402,13 @@
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "BlockCount"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "BlockCount"
+													"Data": " counts blocks"
 												}
 											]
 										}
@@ -1450,17 +1439,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "runeCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to return the number of characters in a string"
+									"Data": " returns the number of characters in a string"
 								}
 							]
 						}
@@ -1487,17 +1472,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "wordCount"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to return the number of words in a string"
+									"Data": " returns the number of words in a string"
 								}
 							]
 						}
@@ -1524,17 +1505,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "parseTime"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to parse a string in time format into a "
+									"Data": " converts a date or time string to "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1543,7 +1520,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ type so that more formatting methods can be used to render the time"
+									"Data": " so you can format it"
 								}
 							]
 						}
@@ -1570,17 +1547,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "Weekday"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to return the day of the week "
+									"Data": " returns the day of the week as a number ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1589,7 +1562,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -1616,17 +1589,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to return the day of the week "
+									"Data": " returns the weekday in Chinese, using 日 for Sunday ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1635,7 +1604,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -1662,17 +1631,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "WeekdayCN2"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: This function is used to return the day of the week "
+									"Data": " returns the weekday in Chinese, using 天 for Sunday ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1681,7 +1646,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": ")"
 								}
 							]
 						}
@@ -2233,7 +2198,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "An example"
+					"Data": "Calculate days between dates"
 				}
 			]
 		},
@@ -2256,7 +2221,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\nToday is `.action{ now | date \"2006-01-02\" }`.\n\n* `.action{ $before }` days have passed since `2020-02-19`\n* There are `.action{ $after }` days left from `2048-02-19`\n"
+					"Data": ".action{ $before := (div (now.Sub (toDate \"2006-01-02\" \"2020-02-19\")).Hours 24) }\n.action{ $after := (div ((toDate \"2006-01-02\" \"2048-02-19\").Sub now).Hours 24) }\nToday is `.action{ now | date \"2006-01-02\" }`.\n\n* `.action{ $before }` days have passed since `2020-02-19`\n* There are `.action{ $after }` days left until `2048-02-19`\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -2279,7 +2244,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and "
+					"Data": " counts full days since February 19, 2020. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2288,7 +2253,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " define two variables to record the number of days from the current date to 2020 and 2048, respectively."
+					"Data": " counts full days remaining until February 19, 2048."
 				}
 			]
 		},

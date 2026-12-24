@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {createContext, runInContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("compatibility loader skips native runtimes and retries failures before dependent scripts load", async () => {
     const source = transpileModule(readFileSync("src/protyle/util/browserCompat.ts", "utf8"), {

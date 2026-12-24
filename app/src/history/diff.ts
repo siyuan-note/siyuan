@@ -440,6 +440,7 @@ export const showDiff = (app: App, data: { id: string, time: string }[]) => {
     };
 
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconSplitLR",
         title: window.siyuan.languages.compare,
         content: "",
         width: isMobile() ? "100vw" : "90vw",
@@ -524,7 +525,8 @@ export const showDiff = (app: App, data: { id: string, time: string }[]) => {
                 break;
             } else if (target.getAttribute("data-type") == "rollback") {
                 confirmDialog({
-                    title: "⚠️ " + window.siyuan.languages.rollback,
+                    titleIcon: "iconTriangleAlert",
+                    title: window.siyuan.languages.rollback,
                     text: window.siyuan.languages.rollbackConfirm.replace("${name}", () => escapeHtml(target.parentElement.dataset.title)).replace("${time}", dayjs(parseInt(target.parentElement.dataset.created)).format("YYYY-MM-DD HH:mm:ss")),
                     confirm: async () => {
                         const response = await fetchSyncPost("/api/repo/rollbackRepoSnapshotFile", {id: target.parentElement.dataset.id});

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {isUndoViewportPreserved, preserveUndoViewport} from "./viewport";
 
 test("canvas history suppresses caret scrolling only in its editor and releases nested scopes independently", () => {

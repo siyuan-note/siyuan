@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
     const check = require("node:assert/strict");
@@ -269,10 +269,10 @@ for (const scale of [1, 2]) {
         skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
         timeout: 30000,
     }, async () => {
-        const file = createSourceFile("view.ts", readFileSync(path.join(__dirname, "view.ts"), "utf8"), ScriptTarget.Latest, true);
+        const file = createSourceFile("view.ts", readFileSync(path.join(__dirname, "view.ts"), "utf8"));
         const view = file.statements.find(item => isClassDeclaration(item) && item.name?.text === "ListMindmapView");
         assert.ok(view && isClassDeclaration(view));
-        const method = view.members.find(item => item.name?.getText(file) === "makePaletteRow");
+        const method = view.members.find(item => getNameOfDeclaration(item)?.getText(file) === "makePaletteRow");
         assert.ok(method);
         const source = transpileModule(`class View { tooltip = {hidden: true}; ${method.getText(file)} }`, {
             compilerOptions: {target: ScriptTarget.ES2021},

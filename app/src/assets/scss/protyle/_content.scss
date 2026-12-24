@@ -11,6 +11,29 @@
     outline: none;
   }
 
+  &__formatting {
+    position: absolute;
+    top: 48px;
+    right: 16px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    box-sizing: border-box;
+    max-width: calc(100% - 32px);
+    padding: 6px 12px;
+    border: 1px solid var(--b3-border-color);
+    border-radius: var(--b3-border-radius);
+    background-color: var(--b3-theme-background);
+    box-shadow: var(--b3-point-shadow);
+    color: var(--b3-theme-on-background);
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    user-select: none;
+  }
+
   &.rtl {
     .protyle-title__input:not([dir]),
     .protyle-wysiwyg .p,
@@ -64,35 +87,40 @@
     box-sizing: border-box;
 
     &__action {
-      text-align: center;
-      padding: 10px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      padding: 6px 8px;
       background-color: var(--b3-theme-surface);
 
       button {
-        background-color: var(--b3-theme-surface);
-        color: var(--b3-theme-on-surface);
-        line-height: 20px;
-        border: 0;
-        margin: 0 10px;
-        cursor: pointer;
-        padding: 0 7px;
         font-size: 12px;
 
-        &.protyle-preview__action--current,
-        &:hover {
-          color: var(--b3-theme-primary);
+        // 自定义预览操作保留原有类名和样式。
+        &:where(:not(.b3-button)) {
           background-color: var(--b3-theme-surface);
+          color: var(--b3-theme-on-surface);
+          line-height: 20px;
+          border: 0;
+          cursor: pointer;
+          padding: 0 7px;
+
+          &:hover {
+            color: var(--b3-theme-primary-text, var(--b3-theme-primary));
+          }
+
+          svg {
+            fill: currentColor;
+            height: 15px;
+            width: 15px;
+            vertical-align: middle;
+          }
         }
 
-        &:focus {
-          outline: none;
-        }
-
-        svg {
-          fill: currentColor;
-          height: 15px;
-          width: 15px;
-          vertical-align: middle;
+        &.protyle-preview__action--current {
+          color: var(--b3-theme-primary-text, var(--b3-theme-primary));
+          background-color: var(--b3-list-focus);
         }
       }
     }

@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 import {getBodyGradientImage, normalizeBodyGradient} from "./bodyGradient";
 
 test("未配置的工作空间保留自动渐变", () => {

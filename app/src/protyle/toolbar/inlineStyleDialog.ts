@@ -68,6 +68,7 @@ export const openInlineStyleDialog = (initialType: TInlineStyleType = "backgroun
     let editingKey: string | undefined;
     let editingKind: "builtin" | "custom" | "new" | undefined;
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconPaintBucket",
         title: window.siyuan.languages.color,
         width: isMobile() ? "92vw" : "600px",
         content: `<div class="b3-dialog__content" style="max-height:70vh">

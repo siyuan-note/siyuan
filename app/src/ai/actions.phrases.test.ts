@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {formatShortcut} from "../util/shortcut";
 
 test("agent phrases show one shortcut hint on desktop and send only with the desktop modifier", () => {
     const compatibility = createSourceFile("compatibility.ts",
-        readFileSync("src/protyle/util/compatibility.ts", "utf8"), ScriptTarget.Latest, true);
+        readFileSync("src/protyle/util/compatibility.ts", "utf8"));
     const isOnlyMeta = compatibility.statements.filter(isVariableStatement)
         .flatMap(statement => [...statement.declarationList.declarations])
         .find(declaration => declaration.name.getText(compatibility) === "isOnlyMeta");

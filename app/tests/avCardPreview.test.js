@@ -103,7 +103,7 @@ const runElectron = async () => {
         webPreferences: {nodeIntegration: true, contextIsolation: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const {parse} = require("ifdef-loader/preprocessor");
         for (const mobile of [false, true]) {
             const files = {"./row": "render/av/row", "./action": "render/av/action",

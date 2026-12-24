@@ -122,6 +122,7 @@ const showProgress = async (taskID: string, importing: boolean) => {
     let taskState = "";
     let cancelled = false;
     const dialog = new Dialog({
+        titleIcon: "iconObsidian",
         title: window.siyuan.languages.obsidianVaultImport,
         content: `<div class="b3-dialog__content">
     <div style="display: flex;align-items: center;gap: 8px">
@@ -164,6 +165,7 @@ const showFailure = (task: IObsidianTask) => {
         return;
     }
     new Dialog({
+        titleIcon: "iconTriangleAlert",
         title: task.error || window.siyuan.languages.obsidianImportFailed,
         content: `<div class="b3-dialog__content">
     ${task.detail ? `<div class="ft__breakword">${escapeHtml(task.detail)}</div>` : ""}
@@ -184,6 +186,7 @@ const showConfirmation = (taskID: string, analysis: IObsidianAnalysis, onComplet
         analysis.unsupportedCount > 0 ? window.siyuan.languages.obsidianUnsupportedTargets.replace("${count}", analysis.unsupportedCount.toString()) : "",
     ].filter(Boolean);
     const dialog = new Dialog({
+        titleIcon: "iconObsidian",
         title: window.siyuan.languages.obsidianVaultImport,
         content: `<div class="b3-dialog__content">
     <div class="b3-label">${window.siyuan.languages.obsidianCompatibilityTip}</div>

@@ -1,6 +1,6 @@
 const {readFileSync} = require("node:fs");
 const path = require("node:path");
-const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+const {ModuleKind, ScriptTarget, transpileModule} = require("../../src/testSupport/typescript.mts");
 
 const createRuntime = (sources, Dialog, mobile) => {
     const cache = {};

@@ -5,6 +5,7 @@
 package mcp
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -13,6 +14,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 
@@ -119,8 +121,12 @@ func TestModernProtocolClient(t *testing.T) {
 		session.Close()
 	})
 
-	if result := session.InitializeResult(); result == nil || result.ProtocolVersion != protocolVersion20260728 {
+	result := session.InitializeResult()
+	if result == nil || result.ProtocolVersion != protocolVersion20260728 {
 		t.Fatalf("unexpected protocol version: %#v", result)
+	}
+	if !strings.Contains(result.Instructions, "[Block title](siyuan://blocks/20261211000000-abcdefg)") {
+		t.Fatalf("modern client did not receive block link instructions: %q", result.Instructions)
 	}
 	if session.ID() != "" {
 		t.Fatalf("modern protocol must not create a session ID: %q", session.ID())
@@ -186,6 +192,83 @@ func TestModernProtocolClient(t *testing.T) {
 	}
 }
 
+func TestDatabaseEnumCompatibilityOverMCP(t *testing.T) {
+	server, httpServer := newTestHTTPServer(t)
+	database := *tools.DatabaseTool
+	before, err := json.Marshal(database.InputSchema)
+	if err != nil {
+		t.Fatal(err)
+	}
+	// 仅替换写入逻辑，使用实际的数据库工具声明和服务端参数校验。
+	database.BoxLeaseResolver = nil
+	database.OutputSchema = nil
+	database.Handler = func(map[string]any) (tools.CallToolResult, error) {
+		return tools.CallToolResult{Content: []tools.ContentItem{{Type: "text", Text: "accepted"}}}, nil
+	}
+	syncTool(server, database.Name, &database)
+	plugin := database
+	plugin.Name, plugin.Source = "plugin_database", "plugin"
+	syncTool(server, plugin.Name, &plugin)
+
+	client := mcpsdk.NewClient(&mcpsdk.Implementation{Name: "database-test", Version: "1.0.0"}, nil)
+	session, err := client.Connect(t.Context(), &mcpsdk.StreamableClientTransport{Endpoint: httpServer.URL}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { session.Close() })
+	result, err := session.ListTools(t.Context(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	schemas := map[string]tools.ToolSchema{}
+	for _, tool := range result.Tools {
+		data, err := json.Marshal(tool.InputSchema)
+		if err != nil {
+			t.Fatal(err)
+		}
+		var schema tools.ToolSchema
+		if err = json.Unmarshal(data, &schema); err != nil {
+			t.Fatal(err)
+		}
+		schemas[tool.Name] = schema
+	}
+
+	properties := schemas[database.Name].Properties
+	config := properties["config"].Properties
+	source := database.InputSchema.Properties["config"].Properties
+	checkEnum := func(name string, got, original tools.Property) {
+		t.Helper()
+		values, _ := json.Marshal(original.Enum)
+		if got.Type != "string" || got.Enum != nil || !strings.Contains(got.Description, string(values)) || !strings.Contains(got.Description, original.Description) {
+			t.Errorf("unexpected %s declaration: %+v", name, got)
+		}
+	}
+	checkEnum("numberFormat", config["numberFormat"], source["numberFormat"])
+	checkEnum("dateFormat", config["dateFormat"], source["dateFormat"])
+	checkEnum("rollup.operator", config["rollup"].Properties["operator"], source["rollup"].Properties["operator"])
+	if !slices.Equal(properties["action"].Enum, database.InputSchema.Properties["action"].Enum) {
+		t.Error("ordinary action enum changed")
+	}
+	if !slices.Equal(schemas[plugin.Name].Properties["config"].Properties["dateFormat"].Enum, source["dateFormat"].Enum) {
+		t.Error("plugin enum changed")
+	}
+	if after, err := json.Marshal(database.InputSchema); err != nil || !bytes.Equal(before, after) {
+		t.Fatal("MCP registration mutated the execution schema")
+	}
+	for _, value := range []string{"", "percent", "invented"} {
+		call, err := session.CallTool(t.Context(), &mcpsdk.CallToolParams{
+			Name:      database.Name,
+			Arguments: map[string]any{"action": "key_update", "config": map[string]any{"numberFormat": value}},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		if call.IsError != (value == "invented") {
+			t.Errorf("unexpected validation result for %q: %+v", value, call)
+		}
+	}
+}
+
 func TestContentToolDescriptionsReachMCPClients(t *testing.T) {
 	server, httpServer := newTestHTTPServer(t)
 	contentTools := map[string]struct {
@@ -231,6 +314,49 @@ func TestContentToolDescriptionsReachMCPClients(t *testing.T) {
 	}
 	if len(contentTools) != 0 {
 		t.Fatalf("content tools were not listed: %v", contentTools)
+	}
+}
+
+func TestFlashcardMCPToolsAdvertiseReadAndWriteEffects(t *testing.T) {
+	server, httpServer := newTestHTTPServer(t)
+	want := map[string]bool{
+		"flashcard_list_review_sets": true, "flashcard_get_review_set": true,
+		"flashcard_query_cards": true, "flashcard_get_stats": true,
+		"flashcard_add_cards": false, "flashcard_update_card": false, "flashcard_remove_cards": false,
+	}
+	for name := range want {
+		tool := tools.GetTool(name)
+		if tool == nil || tool.AgentOnly || tool.Source != "native" {
+			t.Fatalf("flashcard tool is missing from the shared registry: %s", name)
+		}
+		effects, found := tool.EffectsFor("")
+		if readOnly := want[name]; !found || !effects.LocalRead || effects.LocalWrite == readOnly {
+			t.Fatalf("unexpected effects for %s: %+v", name, effects)
+		}
+		syncTool(server, name, tool)
+	}
+	client := mcpsdk.NewClient(&mcpsdk.Implementation{Name: "flashcard-mcp-test", Version: "1.0.0"}, nil)
+	session, err := client.Connect(t.Context(), &mcpsdk.StreamableClientTransport{Endpoint: httpServer.URL}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { session.Close() })
+	result, err := session.ListTools(t.Context(), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tool := range result.Tools {
+		expected, found := want[tool.Name]
+		if !found {
+			continue
+		}
+		if readOnly := tool.Annotations != nil && tool.Annotations.ReadOnlyHint; readOnly != expected {
+			t.Fatalf("MCP client received the wrong read-only hint for %s", tool.Name)
+		}
+		delete(want, tool.Name)
+	}
+	if len(want) != 0 {
+		t.Fatalf("MCP client did not receive all flashcard tools: %v", want)
 	}
 }
 
@@ -546,7 +672,8 @@ func TestNonTextToolContentIsPreserved(t *testing.T) {
 		InputSchema: tools.ToolSchema{Type: "object"},
 		Handler: func(map[string]any) (tools.CallToolResult, error) {
 			return tools.CallToolResult{
-				Content: []tools.ContentItem{imageContent},
+				Content:          []tools.ContentItem{imageContent},
+				ModelAttachments: []tools.ModelAttachment{{Type: "image", MIMEType: "image/jpeg", Data: []byte("preview")}},
 			}, nil
 		},
 	})
@@ -564,8 +691,12 @@ func TestNonTextToolContentIsPreserved(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(result.Content) != 1 {
+	if len(result.Content) != 2 {
 		t.Fatalf("unexpected content: %#v", result.Content)
+	}
+	preview, ok := result.Content[1].(*mcpsdk.ImageContent)
+	if !ok || string(preview.Data) != "preview" || preview.MIMEType != "image/jpeg" {
+		t.Fatalf("unexpected preview: %#v", result.Content[1])
 	}
 	image, ok := result.Content[0].(*mcpsdk.ImageContent)
 	if !ok || string(image.Data) != "image-data" || image.MIMEType != "image/png" {
@@ -742,11 +873,15 @@ func TestLegacyProtocolSession(t *testing.T) {
 			var initializeResponse struct {
 				Result struct {
 					ProtocolVersion string `json:"protocolVersion"`
+					Instructions    string `json:"instructions"`
 				} `json:"result"`
 			}
 			decodeResponse(t, response, &initializeResponse)
 			if initializeResponse.Result.ProtocolVersion != protocolVersion {
 				t.Fatalf("unexpected legacy protocol version: %q", initializeResponse.Result.ProtocolVersion)
+			}
+			if !strings.Contains(initializeResponse.Result.Instructions, "[Block title](siyuan://blocks/20261211000000-abcdefg)") {
+				t.Fatalf("legacy client did not receive block link instructions: %q", initializeResponse.Result.Instructions)
 			}
 
 			response = postMCP(t, httpServer.URL,

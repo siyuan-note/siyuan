@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .config-chatgpt__actions,
 .config-chatgpt__account {
   gap: 8px;
@@ -195,7 +197,8 @@
   min-height: 0;
 }
 
-.config-sync-dialog {
+.config-sync-dialog,
+.remote-connection-dialog {
   max-height: 90vh;
   max-height: 90dvh;
 }
@@ -335,8 +338,8 @@
   &-title {
     display: block;
     margin: var(--b3-ui-config-title-margin, 24px 16px 16px 16px);
-    font-size: 15px;
-    font-weight: bold;
+    font-size: 16px;
+    font-weight: 600;
 
     &--action {
       display: flex;
@@ -348,11 +351,16 @@
     background-color: var(--b3-theme-surface);
     border-radius: var(--b3-border-radius-b);
 
+    > .config-item {
+      border-bottom-color: var(--b3-config-divider, var(--b3-border-color));
+    }
+
     .config-item.config-item--last-visible {
       border-bottom: 0;
     }
 
     .b3-label__text {
+      color: var(--b3-config-description, var(--b3-theme-on-surface));
       font-size: 13px !important;
     }
   }
@@ -372,6 +380,10 @@
     font-size: 14px;
     min-height: auto;
     overflow: visible;
+
+    & + .b3-switch {
+      margin-inline-start: 12px;
+    }
   }
 
   &-font-family {
@@ -426,6 +438,7 @@
 
   &-name {
     font-size: 15px;
+    font-weight: 500;
   }
 
   &-side-panel {
@@ -443,6 +456,7 @@
 
     & > .config__side {
       user-select: none;
+      background-color: var(--b3-sidebar-background, transparent);
       width: 280px;
       display: flex;
       flex-direction: column;
@@ -754,7 +768,7 @@
       }
 
       &--active {
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       }
 
       &:disabled {
@@ -818,8 +832,7 @@
 
   &-bazaar {
     &__skip-update:focus-visible {
-      outline: 2px solid var(--b3-theme-primary);
-      outline-offset: 2px;
+      @include mixin.focus-ring(2px, 2px);
     }
 
     &__main {
@@ -832,7 +845,7 @@
       backdrop-filter: blur(8px);
       background-color: var(--b3-theme-background);
       background-color: color-mix(in srgb, var(--b3-theme-background) 88%, transparent);
-      color: var(--b3-theme-primary);
+      color: var(--b3-theme-primary-text, var(--b3-theme-primary));
       display: flex;
       flex-direction: column;
       font-size: 18px;
@@ -979,6 +992,61 @@
     &__content {
       margin: 1px 16px;
 
+      &[data-custom-order="false"] .config-bazaar__drag,
+      &[data-filtered="true"] .config-bazaar__drag {
+        display: none;
+      }
+
+      &[data-custom-order="true"] > [data-package-source="downloaded"][data-package-type="plugins"] {
+        --bazaar-drag-width: var(--bazaar-plugin-drag-width, 32px);
+      }
+
+      .b3-card:hover > .config-bazaar__drag,
+      .config-bazaar__drag:focus-visible {
+        opacity: 1;
+      }
+
+      .config-bazaar__drag {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: var(--bazaar-drag-width);
+        padding: 0;
+        justify-content: center;
+        outline-offset: -2px;
+        cursor: grab;
+        touch-action: none;
+
+        > svg {
+          flex-shrink: 0;
+          pointer-events: none;
+        }
+
+        &:active {
+          cursor: grabbing;
+        }
+
+        @media (hover: none), (pointer: coarse) {
+          opacity: 1;
+
+          // 仅扩大手柄中部的触摸区域，保留卡片上下两端的滚动手势。
+          &::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            width: 44px;
+            height: 44px;
+          }
+        }
+      }
+
+      .b3-card.dragover__top {
+        box-shadow: inset 0 2px var(--b3-theme-primary);
+      }
+
+      .b3-card.dragover__bottom {
+        box-shadow: inset 0 -2px var(--b3-theme-primary);
+      }
+
       > .b3-list > .b3-list--empty {
         padding-inline: 0;
       }
@@ -1008,7 +1076,7 @@
         align-self: center;
         grid-column: 1;
         grid-row: 1 / span 2;
-        margin: 0 0 0 16px;
+        margin: 0 0 0 var(--bazaar-drag-width, 16px);
       }
 
       > .fn__flex-1 {
@@ -1719,7 +1787,7 @@
 
       &--current {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         font-weight: 600;
       }
     }
@@ -1738,7 +1806,7 @@
 
       &--current {
         background-color: var(--b3-theme-primary-lightest);
-        color: var(--b3-theme-primary);
+        color: var(--b3-theme-primary-text, var(--b3-theme-primary));
         font-weight: 600;
       }
 

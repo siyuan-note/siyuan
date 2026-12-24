@@ -29,7 +29,7 @@ func (view *AttributeView) validateRecoveryStructure(id string) error {
 			return errors.New("database recovery contains an invalid view")
 		}
 		switch layout.LayoutType {
-		case LayoutTypeTable:
+		case LayoutTypeTable, LayoutTypeChart:
 			if layout.Table == nil || layout.Table.BaseLayout == nil {
 				return errors.New("database recovery contains an invalid table")
 			}

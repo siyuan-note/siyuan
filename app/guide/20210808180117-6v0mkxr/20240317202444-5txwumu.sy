@@ -314,7 +314,25 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If plugins or external extensions require direct reading or writing of files under the "
+									"Data": "Use the kernel’s "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/*"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " APIs, such as "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/getFile"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ", for files under "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -323,12 +341,12 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ directory, please use the kernel API to achieve this. "
+									"Data": ". "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "Do not call"
+									"TextMarkTextContent": "Do not use"
 								},
 								{
 									"Type": "NodeText",
@@ -341,38 +359,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "or other electron or nodejs APIs directly"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", as it may result in data loss during synchronization and cause damage to cloud data. Related APIs can be found at: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ (e.g., "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/getFile"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​)"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". These raw file APIs cannot read or modify persistent files inside encrypted notebooks. Unlock the notebook and use the corresponding document, block, or asset APIs instead. See "
+									"Data": " or other Electron or Node.js file APIs directly. Doing so can lose data during sync and corrupt the cloud copy. Raw file APIs cannot access encrypted notebooks. Unlock the notebook and use the document, block or asset APIs. See "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -407,7 +394,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When creating a daily note in SiYuan, a custom-dailynote-yyyymmdd attribute will be automatically added to the document to distinguish it from regular documents"
+									"Data": "SiYuan identifies daily notes by the document attribute "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-yyyymmdd"
 								}
 							]
 						},
@@ -422,20 +414,6 @@
 								{
 									"Type": "NodeBlockquoteMarker",
 									"Data": ">"
-								},
-								{
-									"ID": "20240317202837-83ygog5",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"id": "20240317202837-83ygog5",
-										"updated": "20261016202856"
-									},
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "For more details, please refer to GitHub Issue #9807"
-										}
-									]
 								}
 							]
 						},
@@ -449,7 +427,21 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Developers should pay attention to the following when developing the functionality to manually create Daily Notes:"
+									"Data": "For example, a daily note for May 4, 2026 uses "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-20260504"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " with the value "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "20260504"
 								}
 							]
 						},
@@ -483,17 +475,13 @@
 											},
 											"Children": [
 												{
-													"Type": "NodeText",
-													"Data": "If "
-												},
-												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "/api/filetree/createDailyNote"
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ is called to create a daily note, the attribute will be automatically added to the document, and developers do not need to handle it separately"
+													"Data": " adds this attribute automatically"
 												}
 											]
 										}
@@ -521,7 +509,7 @@
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "If a document is created manually by developer's code (e.g., using the "
+													"Data": "If you use a general document API such as "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -530,7 +518,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ API to create a daily note), please manually add this attribute to the document"
+													"Data": ", set the attribute yourself"
 												}
 											]
 										}
@@ -585,7 +573,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open a bottom sheet with custom content. For a confirmation or input dialog, pass "
+					"Data": " to display custom content in a mobile bottom sheet. For confirmation and input dialogs, pass "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -594,7 +582,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the options for "
+					"Data": " to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -612,7 +600,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Desktop frontends use the regular dialog. Calls to "
+					"Data": ". Desktop apps still show a regular dialog. Calling "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -621,7 +609,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and calls without the opt-in keep their existing presentation."
+					"Data": " alone does not open a sheet."
 				}
 			]
 		},
@@ -650,7 +638,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mobile themes can use #keyboardToolbar.keyboard--sheet-open to style the keyboard toolbar while the app shows the keyboard toolbar together with a bottom menu or dialog sheet. This state follows application visibility, not styles derived from this class. The class is removed when the toolbar is hidden or all sheets are closed."
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "#keyboardToolbar.keyboard--sheet-open"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to style the keyboard toolbar when it is visible alongside a bottom menu or dialog sheet. SiYuan removes the class when it hides the toolbar or closes the last sheet. Theme rules using this class do not change how SiYuan determines toolbar visibility."
 				}
 			]
 		}

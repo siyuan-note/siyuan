@@ -60,7 +60,7 @@ if (process.versions.electron && process.type === "browser") {
     app.setPath("userData", process.argv[2]);
     app.on("window-all-closed", () => {});
     app.whenReady().then(async () => {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const sources = {};
         for (const [key, file] of Object.entries({paint: "util/windowPaint.ts", startup: "mobile/util/startup.ts",
             view: "mobile/util/setEmpty.ts"})) {

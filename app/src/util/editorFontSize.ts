@@ -1,5 +1,6 @@
 import {Constants} from "../constants";
 import {hideMessage, showMessage} from "../dialog/message";
+import {renderMessageAction} from "../dialog/messageAction";
 import {getAllEditor} from "../layout/getAll";
 import {lineNumberRender} from "../protyle/render/highlightRender";
 import {editorConfigApi} from "../config/tabs/editorRuntime";
@@ -47,9 +48,8 @@ const refreshEditorFontSize = async () => {
 };
 
 const showEditorFontSizeMessage = (fontSize: number) => {
-    showMessage(window.siyuan.languages.editorFontSize + " " + fontSize + "px<span class=\"fn__space\"></span>" +
-        "<button class=\"b3-button b3-button--white b3-button--wrap b3-snackbar__action\">" + window.siyuan.languages.resetEditorFontSize + "</button>",
-    undefined, undefined, MESSAGE_ID);
+    showMessage(renderMessageAction(window.siyuan.languages.editorFontSize + " " + fontSize + "px",
+        window.siyuan.languages.resetEditorFontSize), undefined, undefined, MESSAGE_ID);
     document.querySelector<HTMLButtonElement>("#message [data-id=\"" + MESSAGE_ID + "\"] button")
         ?.addEventListener("click", () => {
             setEditorFontSize(Constants.EDITOR_FONT_SIZE_DEFAULT);

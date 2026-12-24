@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const config = require("../src/config/bazaar/packageConfig.ts");
 
 const compile = source => ts.transpileModule(source, {
@@ -84,7 +84,7 @@ test("a settings remount during notification delivery does not lose the refresh"
     assert.deepEqual(calls, [["themes"]]);
 });
 
-const source = ts.createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"), ts.ScriptTarget.ES2021, true);
+const source = ts.createSourceFile("bazaar.ts", readFileSync("src/config/bazaar.ts", "utf8"));
 const declaration = source.statements.find(statement => ts.isVariableStatement(statement) &&
     statement.declarationList.declarations.some(item => item.name.getText(source) === "bazaar"));
 const object = declaration.declarationList.declarations[0].initializer;
@@ -345,7 +345,7 @@ for (const available of [undefined, {name: "sample"}]) {
 }
 
 test("shared WebSocket dispatcher refreshes marketplace state before forwarding the notification", () => {
-    const model = ts.createSourceFile("Model.ts", readFileSync("src/layout/Model.ts", "utf8"), ts.ScriptTarget.ES2021, true);
+    const model = ts.createSourceFile("Model.ts", readFileSync("src/layout/Model.ts", "utf8"));
     const declaration = model.statements.find(ts.isClassDeclaration);
     const method = declaration.members.find(member => member.name?.getText(model) === "processWebSocketMessage");
     const calls = [];

@@ -1,4 +1,5 @@
 import {adjustLayout, exportLayout, JSONToLayout, resetLayout, resizeTopBar} from "../layout/util";
+import {initAndroidTabletInsets} from "../layout/androidTabletInsets";
 import {resizeTabs, setTabPosition} from "../layout/tabUtil";
 /// #if BROWSER
 import {initHarmonyWindowControls} from "./harmonyWindowControls";
@@ -13,7 +14,14 @@ import * as path from "path";
 import {afterExport} from "../protyle/export/util";
 import {savePDF} from "../protyle/export/savePDF";
 import {onWindowsMsg} from "../window/onWindowsMsg";
-import {applyWindowState, initWindowControls} from "./windowControls";
+import {
+    applyWindowState,
+    initWindowControls,
+    loadWindowButtonLayout,
+    observeLeftWindowControls,
+    observeRightWindowControls
+} from "./windowControls";
+import {observeMacWindowButtonPosition} from "./macWindowButtons";
 import {dispatchEditorHistory} from "../protyle/undo/menuHistory";
 /// #endif
 import {Constants} from "../constants";
@@ -79,15 +87,6 @@ export const onGetConfig = async (isStart: boolean, app: App) => {
     /// #if !BROWSER
     await initDesktopHost();
     webFrame.setZoomFactor(window.siyuan.storage[Constants.LOCAL_ZOOM]);
-    const position = Constants.SIZE_ZOOM.find((item) => item.zoom === window.siyuan.storage[Constants.LOCAL_ZOOM]).position;
-    ipcRenderer.send(Constants.SIYUAN_CMD, {
-        cmd: "setTrafficLightPosition",
-        zoom: window.siyuan.storage[Constants.LOCAL_ZOOM],
-        position: {
-            x: position.x,
-            y: (window.siyuan.config.appearance.hideToolbar ? 5 * window.siyuan.storage[Constants.LOCAL_ZOOM] : 0) + position.y
-        },
-    });
     /// #endif
     ensureUILayout();
     initWindowEvent(app);
@@ -112,6 +111,12 @@ export const onGetConfig = async (isStart: boolean, app: App) => {
     });
     initBar(app);
     initStatus();
+    /// #if BROWSER
+    initAndroidTabletInsets(() => {
+        resizeTopBar();
+        setTabPosition(true);
+    });
+    /// #endif
     const windowReady = initWindow(app);
     initWindowOpenOverride(app);
     /// #if !BROWSER
@@ -161,6 +166,9 @@ export const onGetConfig = async (isStart: boolean, app: App) => {
     /// #endif
     await Promise.all([layoutReady, windowReady, inlineStyleReady]);
     adjustLayout();
+    /// #if !BROWSER
+    observeMacWindowButtonPosition(document.getElementById("toolbar"));
+    /// #endif
 };
 
 export const initWindow = async (app: App) => {
@@ -374,13 +382,40 @@ ${response.data.replace("%pages", "<span class=totalPages></span>").replace("%pa
     if (!isMac()) {
         const controls = isWindow() ? document.querySelector<HTMLElement>(".toolbar__window") : document.getElementById("windowControls");
         if (!isWindow()) controls.replaceChildren();
+        // 先取得桌面环境的按钮布局，避免按钮以默认位置渲染后再跳动。
+        const buttonLayout = await loadWindowButtonLayout();
         initWindowControls(controls, () => {
             if (isWindow()) {
                 closeWindow(app);
             } else {
                 winOnClose();
             }
+        }, () => {
+            let left = document.getElementById("windowControlsLeft");
+            if (!left) {
+                left = document.createElement("div");
+                left.id = "windowControlsLeft";
+                if (isWindow()) {
+                    // 独立窗口的右侧按钮栏固定在右上角，左侧按钮栏对称固定在左上角，并保留拖拽区域。
+                    left.className = "toolbar__window toolbar__window--left";
+                    left.innerHTML = '<div class="toolbar__window-drag"></div>';
+                    document.body.append(left);
+                } else {
+                    left.className = "fn__flex";
+                    document.getElementById("toolbar").prepend(left);
+                }
+                observeLeftWindowControls(left);
+            }
+            return left;
         });
+        if (buttonLayout) {
+            if (isWindow()) {
+                // 隐藏置顶和工作空间入口后，右侧按钮仍需撑满标题栏。
+                controls.classList.add("toolbar__window--kde");
+            } else {
+                observeRightWindowControls(controls);
+            }
+        }
     }
     /// #else
     if (!isWindow()) {

@@ -24,6 +24,17 @@ export const switchWorkspace = (path: string, onApplied = () => { void exitSiYua
         onApplied();
     });
 
+// 启动时尚未选定工作空间，移动端在本机所有工作空间之间共享此选项。
+export const requestMobileWorkspaceSelection = async (enabled?: boolean) => {
+    const result = enabled === undefined ?
+        await fetchSyncPost("/api/system/getMobileWorkspaceSelection") :
+        await fetchSyncPost("/api/system/setMobileWorkspaceSelection", {enabled});
+    if (result.code !== 0) {
+        throw new Error(result.msg);
+    }
+    return result.data;
+};
+
 export const saveUILayout = (layout: LayoutRequest["layout"], errorExit?: boolean,
                              onApplied?: (response: LayoutResponse) => void) => {
     // errorExit 仅供前端处理退出失败，不属于内核配置字段。
@@ -70,6 +81,7 @@ export const importConfiguration = (file: File, prepareMaintenance = false) => {
         }
     };
     confirmDialog({
+        titleIcon: "iconDownload",
         title: window.siyuan.languages.importConf,
         text: window.siyuan.languages.importConfTip,
         confirmLabel: window.siyuan.languages.import,

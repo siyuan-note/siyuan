@@ -4,7 +4,7 @@ import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import * as escape from "../util/escape";
 import * as mergePathSegments from "../util/mergePathSegments";
 import * as imageURL from "../util/imageURL";
@@ -14,7 +14,7 @@ const compile = (file: string) => transpileModule(require("ifdef-loader/preproce
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-const openAssetWindow = (assetPath: string, page?: number) => {
+const setup = () => {
     const sent: Array<{url: string}> = [];
     const window = {location: {origin: "http://127.0.0.1:6806"}};
     const recorder = new Proxy({}, {get: (_target, name) => name === "__esModule" ? undefined : (): undefined => undefined});
@@ -28,12 +28,50 @@ const openAssetWindow = (assetPath: string, page?: number) => {
     const pathName = load("src/util/pathName.ts", {"./mergePathSegments": mergePathSegments, "./escape": escape});
     const constants = load("src/constants.ts", {"./util/dockKeymap": dockKeymap});
     const newWindow = load("src/window/openNewWindow.ts", {
+        "../util/fetch": {fetchSyncPost: async (url: string) => {
+            assert.equal(url, "/api/block/getBlockInfo");
+            return {code: 0, data: {rootID: "doc", box: "notebook"}};
+        }},
         "../util/pathName": pathName,
         "../constants": constants,
         "../util/imageURL": imageURL,
         "../util/hostCapabilities": {appendRemoteQuery: (url: URL) => url},
         "electron": {ipcRenderer: {send: (_channel: string, data: {url: string}) => sent.push(data)}},
     });
+    return {sent, newWindow, load, constants};
+};
+
+test("window layouts restore reference context, hidden blocks and default navigation", async () => {
+    const {sent, newWindow, load, constants} = setup();
+    const {CB_GET_CONTEXT, CB_GET_ALL, CB_GET_SCROLL, CB_GET_FOCUS} = constants.Constants;
+    const layout = load("src/layout/util.ts", {
+        "../constants": constants,
+        "../editor": {Editor: class {
+            constructor(public options: unknown) {}
+        }},
+        "../protyle/util/compatibility": {isPhablet: () => false},
+    });
+    await newWindow.openNewWindowById("visible", {zoomIn: false});
+    await newWindow.openNewWindowById("hidden", {zoomIn: true});
+    await newWindow.openNewWindowById("doc", {zoomIn: false});
+    await newWindow.openNewWindowById("plugin");
+    await newWindow.openNewWindowById(["block", "doc"]);
+    const editors = sent.flatMap(({url}) => JSON.parse(new URL(url).searchParams.get("json")))
+        .map(tab => layout.newModelByInitData({}, {}, tab.children).options);
+    assert.deepEqual(editors.map(editor => [editor.blockId, ...editor.action]), [
+        ["visible", CB_GET_CONTEXT, CB_GET_FOCUS],
+        ["hidden", CB_GET_ALL, CB_GET_FOCUS],
+        ["doc", CB_GET_SCROLL, CB_GET_FOCUS],
+        ["plugin", CB_GET_ALL, CB_GET_FOCUS],
+        ["block", CB_GET_ALL, CB_GET_FOCUS],
+        ["doc", CB_GET_SCROLL, CB_GET_FOCUS],
+    ]);
+    assert.equal(editors[0].scrollPosition, "start");
+    assert.equal(editors[2].scrollPosition, undefined);
+});
+
+const openAssetWindow = (assetPath: string, page?: number) => {
+    const {newWindow, sent} = setup();
     newWindow.openAssetNewWindow(assetPath, {}, page);
     assert.equal(sent.length, 1, assetPath);
     return JSON.parse(new URL(sent[0].url).searchParams.get("json"))[0];

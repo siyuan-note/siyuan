@@ -32,6 +32,7 @@ import {
 
 const SAFE_SLASH_IDS = new Set([
     "ref",
+    "emoji",
     "heading1",
     "heading2",
     "heading3",
@@ -117,6 +118,7 @@ export const openAVRichTextEditor = (options: AVRichTextEditorOptions) => {
         <button type="button" class="b3-button b3-button--text" data-type="confirm">${escapeHtml(window.siyuan.languages.confirm)}</button>
     </div>` : ""}`;
     const dialog = mobile ? new AdaptiveDialog({
+        titleIcon: "iconEdit",
         title: primary ? window.siyuan.languages._attrView.key : window.siyuan.languages.text,
         content,
         containerClassName: "mobile-av-richtext-sheet",
@@ -146,7 +148,7 @@ export const openAVRichTextEditor = (options: AVRichTextEditorOptions) => {
     const hint: IProtyleOptions["hint"] = {
         extend: [{key: "((", hint: hintAVRef}, {key: "【【", hint: hintAVRef},
             {key: "（（", hint: hintAVRef}, {key: "[[", hint: hintAVRef},
-            {key: "/", hint: hintAVSlash}, {key: "、", hint: hintAVSlash}],
+            {key: "/", hint: hintAVSlash}, {key: "、", hint: hintAVSlash}, {key: ":"}],
     };
     const fragment = mountProtyleLiteFragment(hostElement, {
         initialBlockHTML: primary ? getAVPrimaryInitialDOM(options.value) : source.kind === "rich" ? getAVRichTextBlockDOM(source.content) : undefined,
@@ -177,6 +179,8 @@ export const openAVRichTextEditor = (options: AVRichTextEditorOptions) => {
             protyle.undo.clear();
         },
     });
+    // 冒号提示直接显示表情面板，不会经过斜杠和块引提示的回调。
+    prepareHint(fragment.protyle);
     // 临时块不在块树中，块引搜索和新建文档使用所属文档及真实载体块的上下文。
     fragment.protyle.block.rootID = options.protyle.block.rootID;
     fragment.protyle.block.parentID = getAVHostBlockID(options.nodeElement);

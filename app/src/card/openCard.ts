@@ -453,6 +453,7 @@ export const bindCardEvent = async (options: {
                             label: window.siyuan.languages.setDueTime,
                             click() {
                                 openInputDialog({
+                                    titleIcon: "iconCalendar",
                                     title: window.siyuan.languages.setDueTime,
                                     label: window.siyuan.languages.showCardDay,
                                     value: "1",

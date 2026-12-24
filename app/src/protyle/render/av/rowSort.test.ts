@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../../../testSupport/typescript.mjs";
 import {compileModule, evaluateModule} from "../../../testSupport/loadModule";
 
 const compiled = compileModule("src/protyle/render/av/rowSort.ts", ScriptTarget.ES2021);

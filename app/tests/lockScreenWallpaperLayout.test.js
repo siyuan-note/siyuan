@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const sass = require("sass");
 
 const settingsHTML = () => {
@@ -100,13 +100,16 @@ const checkLayout = async (wallpaperPresent, dark, remote, glass = true) => {
     ctx.fillRect(600, 0, 600, 800);
     const wallpaper = document.getElementById("lockScreenWallpaper");
     const loaded = new Promise(resolve => wallpaper.addEventListener(wallpaperPresent ? "load" : "error", resolve, {once: true}));
+    const panel = document.querySelector(remote ? "main" : "#authPanel");
+    check.equal(getComputedStyle(panel).visibility, "hidden");
+    if (!remote) check.equal(getComputedStyle(document.getElementById("authDefaultBackground")).visibility, "hidden");
     window.loadLockScreenWallpaper();
     wallpaper.src = wallpaperPresent ? canvas.toDataURL() : "data:image/jpeg;base64,Y29ycnVwdA==";
     await loaded;
     await new Promise(resolve => requestAnimationFrame(resolve));
     check.equal(document.body.classList.contains("has-wallpaper"), wallpaperPresent);
     check.equal(wallpaper.hidden, !wallpaperPresent);
-    const panel = document.querySelector(remote ? "main" : "#authPanel");
+    check.equal(document.body.classList.contains("wallpaper-pending"), false);
     if (!remote) {
         check.equal(panel.querySelector(".ft__on-surface"), null, "the credits row is removed from authentication pages");
         check.equal(panel.lastElementChild.id, "authForm", "the login card ends with its sign-in form");

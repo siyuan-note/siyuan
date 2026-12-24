@@ -52,6 +52,7 @@
             <option value="ru">Русский</option>
             <option value="sk">Slovenčina</option>
             <option value="sr">Srpski</option>
+            <option value="sv">Svenska</option>
             <option value="th">ไทย</option>
             <option value="tr">Türkçe</option>
             <option value="uk">Українська</option>
@@ -84,12 +85,15 @@
     const langSelect = document.querySelector(".lang")
     langSelect.value = currentLang
     let langData = applyLang(currentLang)
+    // 未主动切换语言时不传语言，内核为新工作空间启用跟随系统语言
+    let selectedLang = ""
 
     document.querySelector(".version").textContent = `v${getSearch("v")}`
     document.querySelector(".icon").src = decodeURIComponent(`${getSearch("icon")}`)
 
     langSelect.addEventListener("change", (event) => {
         langData = applyLang(event.target.value)
+        selectedLang = event.target.value
     })
 
     initWindowChrome()
@@ -102,7 +106,7 @@
         }
         ipcRenderer.send("siyuan-first-init", {
             workspace: initPath,
-            lang: langSelect.value,
+            lang: selectedLang,
         })
     })
 </script>

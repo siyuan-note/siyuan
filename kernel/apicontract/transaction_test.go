@@ -69,6 +69,7 @@ func TestTransactionFiniteActionSchemas(t *testing.T) {
 		{"setAttrViewShowIcon", `true`},
 		{"setAttrViewSubItems", `{"enabled":true,"parentName":"Parent","childrenName":"Children"}`},
 		{"setAttrViewSubItemsDisplay", `"nested"`},
+		{"setAttrViewSubItemsFilterRootsOnly", `false`},
 		{"reparentAttrViewItems", `null`},
 		{"promoteAttrViewItems", `null`},
 		{"duplicateAttrViewSubtree", `null`},

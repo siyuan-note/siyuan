@@ -162,6 +162,7 @@ export const openBuiltinAIAppStoreRecharge = (productId: string, units: string) 
     let waitingForToken: string;
     const completedWhilePreparing = new Map<string, AppStoreAIEvent>();
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconSparkles",
         title: escape(lang.aiBuiltinProvider),
         content: `<div class="b3-dialog__content config-ai-wallet">
 <p>${escape(user.userName)} · ${escape(user.userId.slice(-4))}</p>

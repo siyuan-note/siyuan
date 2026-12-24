@@ -34,7 +34,7 @@ export interface IGraphComponent {
 
 export interface IGraphData {
     nodes: IGraphNode[];
-    links: IGraphLink[];
+    renderLinks: IGraphLink[];
     components: IGraphComponent[];
     indexById: Map<string, number>;
     sources: Uint32Array;

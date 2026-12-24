@@ -43,9 +43,35 @@ const runCases = async (source) => {
     child.destroy();
     await tick();
     assert.equal(document.activeElement, parentInput);
+
+    const menu = window.siyuan.menus.menu;
+    const anchor = document.createElement("button");
+    anchor.dataset.menu = "true";
+    parentInput.after(anchor);
+    const item = document.createElement("button");
+    menu.data = anchor;
+    menu.element.append(item);
+    document.body.append(menu.element);
+    item.focus();
+    const fromMenu = open();
+    menu.element.replaceChildren();
+    menu.data = undefined;
+    fromMenu.destroy();
+    await tick();
+    assert.equal(document.activeElement, anchor, "a removed menu item returns focus to its trigger in the parent dialog");
     parent.destroy();
     await tick();
     assert.equal(document.activeElement, trigger);
+
+    menu.data = trigger;
+    menu.element.append(item);
+    item.focus();
+    dialog = open();
+    dialog.destroy();
+    await tick();
+    assert.equal(document.activeElement, item, "a menu that stays open keeps its own focus");
+    menu.element.remove();
+    menu.data = undefined;
 
     const other = document.createElement("button");
     document.body.append(other);
@@ -251,7 +277,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         menus: {menu: {element: document.createElement("div"), remove() {}}},
         languages: {flashcardNewCard: "New cards", flashcardReviewCard: "Review cards", flashcardSessionProgress: "Progress",
             flashcardHideSessionCount: "Hide count", flashcardShowSessionCount: "Show count", breadcrumb: "Breadcrumb",
-            cardShowAnswer: "Show answer", flashcardStudyLater: "Study later", ...sources.completionLanguages}};
+            cardShowAnswer: "Show answer", flashcardStudyLater: "Study later", cardRatingAgain: "Again",
+            cardRatingHard: "Hard to remember", cardRatingGood: "Good", cardRatingEasy: "Easy", ...sources.completionLanguages}};
     const load = (source, modules) => {
         const exports = {};
         new Function("require", "exports", source)(name => modules[name], exports);
@@ -295,7 +322,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const breadcrumb = path.parentElement;
         const card = modal.querySelector(".card__v2-session-content");
         const header = modal.querySelector(".card__v2-session-header");
-        const infoToggle = header.querySelector('[data-type="review-info"]');
+        const meta = modal.querySelector(".card__v2-session-meta");
+        const infoToggle = meta?.querySelector('[data-type="review-info"]');
         const info = modal.querySelector("[data-flashcard-info]");
         const button = modal.querySelector("[data-flashcard-counter]");
         const count = button.querySelector("[data-flashcard-count]");
@@ -311,10 +339,13 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         await tick();
         if (mobile) {
             const deadline = performance.now() + 2000;
-            while (modal.getBoundingClientRect().bottom > innerHeight + 1 && performance.now() < deadline) {
+            // 抽屉滑入的最后一帧仍可能有小数位移，等过渡结束后再测量 44px 触控区。
+            const settled = () => modal.getBoundingClientRect().bottom <= innerHeight + 1 &&
+                !modal.getAnimations().some(animation => animation.transitionProperty === "transform");
+            while (!settled() && performance.now() < deadline) {
                 await tick();
             }
-            assert.ok(modal.getBoundingClientRect().bottom <= innerHeight + 1,
+            assert.ok(settled(),
                 JSON.stringify({rect: modal.getBoundingClientRect(), viewport: innerHeight,
                     transform: getComputedStyle(modal).transform, parent: modal.parentElement.getBoundingClientRect()}));
         }
@@ -322,12 +353,16 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         modal.style.width = mobile ? "360px" : "min(800px, 96vw)";
         for (const [theme, css] of sources.themes) {
             style.textContent = css + "\n" + layoutCSS;
-            const title = mobile ? infoToggle : visibleTitle;
+            const title = mobile ? header.querySelector(".toolbar__title") : visibleTitle;
+            assert.ok(title && flag, "the title and flag are in the review header");
             assert.ok(Math.abs(center(title) - center(flag)) <= 2,
                 JSON.stringify({mobile, theme, title: center(title), flag: center(flag)}));
             const contentTop = card.getBoundingClientRect().top;
             path.innerHTML = '<button class="protyle-breadcrumb__item"><span class="protyle-breadcrumb__text">Topic</span></button>'.repeat(30);
             if (mobile) {
+                assert.ok(infoToggle && meta.contains(button), "the disclosure and progress are in the metadata row");
+                assert.ok(meta.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1);
+                assert.ok(Math.abs(center(infoToggle) - center(button)) <= 2);
                 assert.ok(!toolbar.contains(flag));
                 assert.equal(getComputedStyle(flag.querySelector("svg")).width, "20px");
                 assert.ok(flag.getBoundingClientRect().bottom <= contentTop + 1);
@@ -338,7 +373,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
                 assert.equal(info.hidden, false);
                 assert.equal(infoToggle.getAttribute("aria-expanded"), "true");
                 assert.equal(path.checkVisibility(), true);
-                assert.ok(info.getBoundingClientRect().top >= header.getBoundingClientRect().bottom - 1);
+                assert.ok(info.getBoundingClientRect().top >= meta.getBoundingClientRect().bottom - 1);
                 assert.ok(card.getBoundingClientRect().top > contentTop);
                 infoToggle.click();
                 assert.equal(path.checkVisibility(), false);
@@ -374,14 +409,14 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         const reveal = modal.querySelector('[data-flashcard-action="reveal"]');
         const ratings = modal.querySelector('[data-flashcard-action="ratings"]');
         const later = footer.querySelector('[data-type="study-later"]');
-        const checkUndoArea = actions => {
+        const checkUndoArea = (actions, stacked = mobile) => {
             const row = actions.getBoundingClientRect();
             const rect = undo.getBoundingClientRect();
             const laterRect = later.getBoundingClientRect();
             assert.ok(rect.width >= 44);
             assert.ok(rect.right <= laterRect.left);
             assert.ok(Math.abs(rect.top - laterRect.top) <= 1);
-            if (mobile) {
+            if (stacked) {
                 assert.ok(rect.top >= row.bottom - 1);
                 assert.ok(rect.height >= 44);
             } else {
@@ -389,7 +424,7 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
                 assert.ok(Math.abs(rect.top - row.top) <= 1);
                 assert.ok(Math.abs(rect.bottom - row.bottom) <= 1);
             }
-            for (const y of [rect.top + 1, Math.min(innerHeight - 2, rect.bottom - (mobile ? 1 : 8))]) {
+            for (const y of [rect.top + 1, Math.min(innerHeight - 2, rect.bottom - (stacked ? 1 : 8))]) {
                 const hit = document.elementFromPoint(rect.left + rect.width / 2, y);
                 assert.ok(undo.contains(hit), JSON.stringify({mobile, y, rect, viewport: [innerWidth, innerHeight],
                     hit: hit?.className}));
@@ -405,7 +440,14 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         modal.style.width = "300px";
         modal.style.fontSize = "24px";
         assert.ok(toolbar.scrollWidth <= toolbar.clientWidth + 1);
-        checkUndoArea(ratings);
+        checkUndoArea(ratings, true);
+        assert.equal(getComputedStyle(footer).paddingBlockEnd, mobile ? "0px" : "8px");
+        for (const action of [later, footer.querySelector('[data-type="schedule"]')]) {
+            const rect = action.getBoundingClientRect();
+            assert.ok(rect.width >= 44 && rect.height >= 44);
+            assert.ok(action.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.bottom - 1)));
+        }
+        assert.ok(undo.getBoundingClientRect().bottom <= modal.getBoundingClientRect().bottom + 1);
         if (mobile) {
             infoToggle.click();
             assert.equal(button.getAttribute("aria-haspopup"), "dialog");
@@ -432,7 +474,8 @@ const runFlashcardReviewHeaderCases = async (sources, mobile, mobileRuntimeSourc
         marks.classList.add("fn__none");
         header.parentElement.classList.add("card__v2-session--complete");
         if (mobile) {
-            assert.equal(getComputedStyle(infoToggle).display, "none");
+            assert.equal(meta.checkVisibility(), false);
+            assert.equal(infoToggle.checkVisibility(), false);
         } else {
             assert.notEqual(getComputedStyle(visibleTitle).display, "none");
         }
@@ -808,7 +851,7 @@ if (process.versions.electron && process.type === "browser") {
                     });
                 }
             });
-            const ts = require("typescript");
+            const ts = require("../src/testSupport/typescript.mts");
             const {withAnchoredInputRuntime} = require("./fixtures/anchoredInputRuntime.cjs");
             const source = withAnchoredInputRuntime(ts.transpileModule(fs.readFileSync(path.join(__dirname, "../src/dialog/index.ts"), "utf8"), {
                 compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020},

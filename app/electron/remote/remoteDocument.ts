@@ -152,7 +152,7 @@ const getRemoteDocumentInlineScriptSources = (html: string): RemoteDocumentInlin
 };
 
 const createRemoteDocumentContentSecurityPolicy = (html: string, origin: string,
-    extensionScriptNonce?: string): string => {
+    extensionScriptNonce?: string, trustRemoteJSEmbeds = false): string => {
     const {inlineScripts} = getRemoteDocumentInlineScriptSources(html);
     const hashes = [...new Set(inlineScripts.map((source) =>
         "'sha256-" + crypto.createHash("sha256").update(source, "utf8").digest("base64") + "'"))];
@@ -162,9 +162,12 @@ const createRemoteDocumentContentSecurityPolicy = (html: string, origin: string,
     const scriptSources = [stageSource, defaultIconSource, "blob:", "'wasm-unsafe-eval'", ...hashes];
     const extensionSources = ["/plugins/", "/appearance/themes/", "/appearance/icons/"]
         .map((pathname) => new URL(pathname, origin).href);
+    // 查询嵌入块和插件加载器需要动态求值，只有信任扩展时才授权扩展资源和代码片段。
+    if (extensionScriptNonce || trustRemoteJSEmbeds) {
+        scriptSources.push("'unsafe-eval'");
+    }
     if (extensionScriptNonce) {
-        // 插件加载器需要动态求值，代码片段通过本地主进程提供的随机数授权。
-        scriptSources.push(...extensionSources, "'unsafe-eval'", "'nonce-" + extensionScriptNonce + "'");
+        scriptSources.push(...extensionSources, "'nonce-" + extensionScriptNonce + "'");
     }
     return [
         "base-uri " + new URL("/", origin).href,

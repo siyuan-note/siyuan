@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const loadSource = (source: string, globals: Record<string, unknown>) => {
     const compiled = transpileModule(source, {
@@ -15,12 +15,12 @@ const loadSource = (source: string, globals: Record<string, unknown>) => {
 
 const loadDialogMethods = (globals: Record<string, unknown>) => {
     const path = "src/dialog/index.ts";
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = source.statements.find(statement => isClassDeclaration(statement) &&
         statement.name?.text === "Dialog");
     assert.ok(declaration && isClassDeclaration(declaration));
     const names = ["destroying", "trapFocus", "destroy"];
-    const members = declaration.members.filter(member => names.includes(member.name?.getText(source)));
+    const members = declaration.members.filter(member => names.includes(getNameOfDeclaration(member)?.getText(source)));
     assert.equal(members.length, names.length);
     return loadSource(`export class Dialog {${members.map(member => member.getText(source)).join("\n")}}`, globals).Dialog;
 };

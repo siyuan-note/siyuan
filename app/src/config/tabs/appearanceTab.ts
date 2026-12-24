@@ -26,8 +26,14 @@ import {escapeAttr, escapeHtml} from "../../util/escape";
 import {genListSwitchItemHtml} from "../render/fragments";
 import {genStackHtml} from "../render/render";
 import {controlBoolean} from "../setting/control";
-import {editorConfigApi} from "./editorRuntime";
-import {appearanceConfigApi, appearanceThemeModeValue, saveThemeMode} from "./appearanceRuntime";
+import {editorConfigApi, editorDirectionValue, saveEditorDirection} from "./editorRuntime";
+import {
+    appearanceConfigApi,
+    appearanceLangValue,
+    appearanceThemeModeValue,
+    saveLang,
+    saveThemeMode
+} from "./appearanceRuntime";
 import {bindAppearanceFontInput, type FontFamiliesConfigKey, syncAppearanceFontInputs} from "./appearanceFontSettings";
 import {upDownHint} from "../../util/upDownHint";
 import {isThemeFrontendSupported} from "../../util/themeCompatibility";
@@ -175,10 +181,16 @@ const registerAppearanceContentGroup = (tab: SettingTabBuilder) => {
         desc: window.siyuan.languages.justifyTip,
         save: (value) => editorConfigApi.patch("editor.justify", value),
     });
-    group.switch("editor.rtl", {
-        title: window.siyuan.languages.rtl,
-        desc: window.siyuan.languages.rtlTip,
-        save: (value) => editorConfigApi.patch("editor.rtl", value),
+    group.select("editor.rtl", {
+        title: window.siyuan.languages.textDirection,
+        desc: window.siyuan.languages.textDirectionTip,
+        options: [
+            {value: "", label: window.siyuan.languages.textDirectionFollowLang},
+            {value: "ltr", label: window.siyuan.languages.ltr},
+            {value: "rtl", label: window.siyuan.languages.rtl},
+        ],
+        readConfig: editorDirectionValue,
+        save: (value) => saveEditorDirection(String(value)),
     });
     group.switch("editor.autoDirection", {
         title: window.siyuan.languages.autoDirection,
@@ -775,10 +787,12 @@ const registerAppearanceInterfaceGroup = (tab: SettingTabBuilder) => {
     group.select("appearance.lang", {
         title: window.siyuan.languages.language,
         desc: window.siyuan.languages.language1,
-        options: window.siyuan.config.langs.map((lang) => ({
+        options: [{value: "", label: window.siyuan.languages.languageOS}, ...window.siyuan.config.langs.map((lang) => ({
             value: lang.name,
             label: `${lang.label} (${lang.name})`,
-        })),
+        }))],
+        readConfig: appearanceLangValue,
+        save: (value) => saveLang(String(value)),
     });
     group.select("appearance.__themeMode", {
         title: window.siyuan.languages.appearance4,
@@ -1117,7 +1131,8 @@ const registerAppearanceControlsGroup = (tab: SettingTabBuilder) => {
         afterMount: (root) => {
             root.querySelector("#resetLayout")?.addEventListener("click", () => {
                 confirmDialog({
-                    title: "⚠️ " + window.siyuan.languages.reset,
+                    titleIcon: "iconTriangleAlert",
+                    title: window.siyuan.languages.reset,
                     text: window.siyuan.languages.appearance6,
                     confirm: resetLayout,
                 });
@@ -1194,7 +1209,8 @@ const mountAppearanceSetStatusBar = (root: HTMLElement) => {
             mobileSheet: {beforeClose: save},
             height: "80vh",
             width: isMobile() ? "92vw" : "360px",
-            title: "🔇 " + window.siyuan.languages.appearance18,
+            titleIcon: "iconSettings",
+            title: window.siyuan.languages.appearance18,
             content: genStatusBarMsgDialogHtml(),
             destroyCallback() {
                 if (!isMobile()) void save();
@@ -1256,7 +1272,8 @@ const mountAppearanceSetNotifications = (root: HTMLElement) => {
             mobileSheet: {beforeClose: save},
             height: "80vh",
             width: isMobile() ? "92vw" : "360px",
-            title: "🔔 " + window.siyuan.languages.notifications,
+            titleIcon: "iconBell",
+            title: window.siyuan.languages.notifications,
             content: genNotificationsDialogHtml(),
             destroyCallback() {
                 if (!isMobile()) void save();

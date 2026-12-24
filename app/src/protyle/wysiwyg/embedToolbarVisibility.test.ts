@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compileString} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: Record<string, string>, css: string, luteSource: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -22,7 +22,7 @@ const browserCases = async (sources: Record<string, string>, css: string, luteSo
         isEntryVisible: (key: string) => { check.equal(key, "editor.blockEmbed.toolbar"); return visible; },
         Constants: {ZWSP: "\u200b"},
         isInEmbedBlock: (element: Element) => element.parentElement.closest('[data-type="NodeBlockQueryEmbed"]'),
-        getHostCapabilities: () => ({}), isFoldedRenderContent: () => false,
+        getHostCapabilities: () => ({}), getJSEmbedRestriction: (): undefined => undefined, isFoldedRenderContent: () => false,
         isEncryptedBox: () => false, normalizeHTMLAssetIFrameBlockDOM: (html: string) => html,
         resolveEmbedBreadcrumbPreference: () => false, isDirectHeadingEmbed: () => false,
         improveBreadcrumbAppearance: noop, processRender: noop, highlightRender: noop, avRender: noop,

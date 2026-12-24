@@ -101,6 +101,7 @@ interface ISlashMenuEntry {
     label?: string;           // 显示名称，默认为 filter[0]
     hotkey?: string;
     marker?: string;          // 未设置快捷键时显示的标记符
+    description?: string;
     keepHotkeySlot?: boolean; // 未设置快捷键时仍保留快捷键位
     suffix?: string;          // 显示名称后追加的 HTML，例如文件选择框
 }
@@ -114,7 +115,8 @@ const genSlashMenuEntryHTML = (entry: ISlashMenuEntry) => {
         (entry.graphic || "");
     return `<div class="b3-list-item__first">${graphic}` +
         `<span class="b3-list-item__text">${entry.label ?? entry.filter[0]}</span>` +
-        `${accelerator}${entry.suffix || ""}</div>`;
+        `${accelerator}${entry.suffix || ""}</div>` +
+        (entry.description ? `<div class="b3-list-item__meta">${escapeHtml(entry.description)}</div>` : "");
 };
 
 export const getBuiltinSlashMenuItems = (protyle: IProtyle): IHintData[] => {
@@ -270,35 +272,35 @@ export const getBuiltinSlashMenuItems = (protyle: IProtyle): IHintData[] => {
     }, {
         filter: [window.siyuan.languages.callout, "callout", "ts", "提示", "tishi", "note"],
         id: "calloutNote",
-        value: `> [!NOTE]\n> ${Lute.Caret}`,
+        value: `> [!NOTE] ${Lute.Caret}`,
         graphic: '<span class="b3-list-item__graphic">✏️</span>',
         label: `${window.siyuan.languages.callout} - <span style="color: var(--b3-callout-note)">Note</span>`,
         hotkey: window.siyuan.config.keymap.editor.insert.calloutNote?.custom,
     }, {
         filter: [window.siyuan.languages.callout, "callout", "ts", "提示", "tishi", "tip"],
         id: "calloutTip",
-        value: `> [!TIP]\n> ${Lute.Caret}`,
+        value: `> [!TIP] ${Lute.Caret}`,
         graphic: '<span class="b3-list-item__graphic">💡</span>',
         label: `${window.siyuan.languages.callout} - <span style="color: var(--b3-callout-tip)">Tip</span>`,
         hotkey: window.siyuan.config.keymap.editor.insert.calloutTip?.custom,
     }, {
         filter: [window.siyuan.languages.callout, "callout", "ts", "提示", "tishi", "important"],
         id: "calloutImportant",
-        value: `> [!IMPORTANT]\n> ${Lute.Caret}`,
+        value: `> [!IMPORTANT] ${Lute.Caret}`,
         graphic: '<span class="b3-list-item__graphic">❗</span>',
         label: `${window.siyuan.languages.callout} - <span style="color: var(--b3-callout-important)">Important</span>`,
         hotkey: window.siyuan.config.keymap.editor.insert.calloutImportant?.custom,
     }, {
         filter: [window.siyuan.languages.callout, "callout", "ts", "提示", "tishi", "warning"],
         id: "calloutWarning",
-        value: `> [!WARNING]\n> ${Lute.Caret}`,
+        value: `> [!WARNING] ${Lute.Caret}`,
         graphic: '<span class="b3-list-item__graphic">⚠️</span>',
         label: `${window.siyuan.languages.callout} - <span style="color: var(--b3-callout-warning)">Warning</span>`,
         hotkey: window.siyuan.config.keymap.editor.insert.calloutWarning?.custom,
     }, {
         filter: [window.siyuan.languages.callout, "callout", "ts", "提示", "tishi", "caution"],
         id: "calloutCaution",
-        value: `> [!CAUTION]\n> ${Lute.Caret}`,
+        value: `> [!CAUTION] ${Lute.Caret}`,
         graphic: '<span class="b3-list-item__graphic">🚨</span>',
         label: `${window.siyuan.languages.callout} - <span style="color: var(--b3-callout-caution)">Caution</span>`,
         hotkey: window.siyuan.config.keymap.editor.insert.calloutCaution?.custom,
@@ -933,6 +935,7 @@ export const hintRenderTemplate = (value: string, protyle: IProtyle, nodeElement
         if (docTreePlan?.id) {
             hideElements(["util"], protyle);
             confirmDialog({
+                titleIcon: "iconFileText",
                 title: window.siyuan.languages.template,
                 text: genTemplateDocTreePlanHTML(docTreePlan, window.siyuan.languages.newSubDoc),
                 confirm: () => {

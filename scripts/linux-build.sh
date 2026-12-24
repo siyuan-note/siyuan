@@ -78,6 +78,13 @@ export GOPROXY=https://mirrors.aliyun.com/goproxy/,https://goproxy.cn,direct
 echo 'Checking Go toolchain'
 (cd "$PROJECT_ROOT/kernel"; go version)
 
+for tool in readelf zsyncmake; do
+    if ! command -v "$tool" >/dev/null; then
+        echo "Missing $tool for AppImage updates. Install binutils and zsync." >&2
+        exit 1
+    fi
+done
+
 echo 'Checking OCR worker toolchains (glibc)'
 # Each compiler runs in its own process group so failures and interrupts also
 # stop its compiler/linker children before packaging can start.

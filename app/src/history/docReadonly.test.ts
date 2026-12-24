@@ -5,7 +5,7 @@ import {test} from "node:test";
 import {setImmediate as nextTurn} from "node:timers/promises";
 import {findPreviousHistoryTime, type IDocVersionRef} from "./docDiffCore";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 const noop = () => {};

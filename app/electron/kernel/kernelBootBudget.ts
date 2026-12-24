@@ -1,14 +1,16 @@
 // 内核启动期间的等待与重试上限。这些判定不含 I/O，调用方只按结果决定是否继续。
-// 版本查询最多重试该次数，实际请求次数为该值加一。
+// 自行拉起的内核可能还在初始化，监听前的连接拒绝只受版本查询总时限约束。
+const VERSION_READY_TIMEOUT_MS = 30000;
+// 其他错误和外部开发内核保留原来的重试次数上限。
 const VERSION_QUERY_ATTEMPTS = 14;
 // 进度查询连续失败累计到该值即放弃，实际请求次数等于该值。
 const PROGRESS_FAILURE_LIMIT = 15;
 const BOOT_PROGRESS_TIMEOUT_MS = 300000;
 const LOCK_RETRY_DEADLINE_MS = 90000;
-const VERSION_RETRY_INTERVAL_MS = 500;
+// 前四次尽早探测，慢启动时保持固定间隔。
+const versionRetryDelay = (failures: number): number => failures <= 4 ? failures * 100 : 600;
 const PROGRESS_POLL_INTERVAL_MS = 100;
 const PROGRESS_RETRY_INTERVAL_MS = 500;
-const BOOT_ANIMATION_SETTLE_MS = 200;
 
 // 证书与网络配置变化属于可恢复的瞬时错误，与本机请求超时一并有限重试。
 const RETRYABLE_PROGRESS_ERRORS = new Set([
@@ -23,7 +25,10 @@ const LOCAL_KERNEL_TIMEOUT_ERROR = "LocalKernelRequestTimeoutError";
 const isLocalKernelRequestTimeout = (error: {name?: unknown} | null | undefined): boolean =>
     LOCAL_KERNEL_TIMEOUT_ERROR === error?.name;
 
-const exhaustedVersionAttempts = (attempts: number): boolean => VERSION_QUERY_ATTEMPTS < attempts;
+const isConnectionRefused = (error: Error): boolean => error.message === "net::ERR_CONNECTION_REFUSED";
+
+const canRetryVersion = (error: Error, attempts: number, ownsKernel: boolean): boolean =>
+    attempts <= VERSION_QUERY_ATTEMPTS || (ownsKernel && isConnectionRefused(error));
 
 // 连续失败达到上限后放弃；成功的响应会重置计数。
 const canRetryProgress = (error: unknown, consecutiveFailures: number): boolean => {
@@ -40,17 +45,18 @@ const bootProgressTimedOut = (now: number, lastProgressAt: number): boolean =>
 const lockRetryExpired = (now: number, deadline?: number): boolean => deadline !== undefined && now >= deadline;
 
 export {
+    VERSION_READY_TIMEOUT_MS,
     VERSION_QUERY_ATTEMPTS,
     PROGRESS_FAILURE_LIMIT,
     BOOT_PROGRESS_TIMEOUT_MS,
     LOCK_RETRY_DEADLINE_MS,
-    VERSION_RETRY_INTERVAL_MS,
+    versionRetryDelay,
     PROGRESS_POLL_INTERVAL_MS,
     PROGRESS_RETRY_INTERVAL_MS,
-    BOOT_ANIMATION_SETTLE_MS,
     LOCAL_KERNEL_TIMEOUT_ERROR,
     isLocalKernelRequestTimeout,
-    exhaustedVersionAttempts,
+    isConnectionRefused,
+    canRetryVersion,
     canRetryProgress,
     bootProgressTimedOut,
     lockRetryExpired,

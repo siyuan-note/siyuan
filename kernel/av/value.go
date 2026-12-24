@@ -402,6 +402,11 @@ type ValueBlock struct {
 	Updated          int64             `json:"updated,omitempty"`
 }
 
+// HasItemIdentity 判断数据库是否仍保留主键。关闭笔记本会移除源块索引，正常删除绑定块则会移除主键。
+func (value *Value) HasItemIdentity() bool {
+	return value != nil && value.Block != nil && (value.IsDetached || ast.IsNodeIDPattern(value.Block.ID))
+}
+
 func (value *Value) NormalizeBlockRefSubtype(avID string, attrs map[string]string) (changed bool) {
 	if nil == value || KeyTypeBlock != value.Type || nil == value.Block {
 		return
@@ -2700,6 +2705,12 @@ func (r *ValueRollup) BuildContents(attrView *AttributeView, destKey *Key, relat
 func (r *ValueRollup) calcContents(calc *RollupCalc, destKey *Key) {
 	if nil == calc {
 		return
+	}
+
+	switch calc.Operator {
+	case CalcOperatorAverage, CalcOperatorMedian, CalcOperatorMin, CalcOperatorMax, CalcOperatorRange:
+		// 只筛选本次汇总构建的数值输入，日期跨度沿用日期字段的规则。
+		r.Contents = slices.DeleteFunc(r.Contents, isEmptyRollupNumberInput)
 	}
 
 	switch calc.Operator {

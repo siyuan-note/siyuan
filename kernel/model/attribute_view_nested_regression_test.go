@@ -101,13 +101,13 @@ func TestNestedArchivesRetainDeletedBoundAncestors(t *testing.T) {
 					}
 				}
 			}
-			// 历史上下文不能泄漏到普通实时读取，实时视图仍排除已删除绑定块。
-			live := nestedRender(t, database, "", 1, 50, nil, AttributeViewRenderOptions{})
-			if len(live.Rows) != 1 || live.Rows[0].ID != ids[1] || live.Rows[0].Hierarchy.ParentID != "" {
-				t.Fatal("archive context changed live block existence semantics")
+			// 实时读取同样保留数据库中仍有主键的父项和层级。
+			live := nestedRender(t, database, "", 1, 50, nil, AttributeViewRenderOptions{Nested: &av.NestedRequest{ExpandedIDs: []string{ids[0]}}})
+			if len(live.Rows) != 2 || live.Rows[0].ID != ids[0] || live.Rows[1].Hierarchy.ParentID != ids[0] {
+				t.Fatal("live view lost unavailable parent")
 			}
 			flat, err := renderAttributeViewWithOptions(database, "", database.Views[0].ID, "", "", 1, 50, nil, false, false, nil, "", AttributeViewRenderOptions{})
-			if err != nil || len(av.TableFromViewable(flat).Rows) != 1 || av.TableFromViewable(flat).Rows[0].ID != ids[1] {
+			if err != nil || len(av.TableFromViewable(flat).Rows) != 2 || av.TableFromViewable(flat).Rows[0].ID != ids[0] {
 				t.Fatalf("archive context changed flat live reading: %v", err)
 			}
 		})

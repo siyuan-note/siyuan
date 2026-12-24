@@ -11,6 +11,13 @@ import {trackSettingRequest} from "../config/setting/pending";
 import {trackEditorSaveRequest} from "../protyle/util/editorSave";
 import {showMessage} from "../dialog/message";
 
+// 仓库提示通过私有响应头传递，与 WebSocket 共用操作建议，不改动 API 的响应体。
+const readRepoNotice = (url: string, response: Response) => {
+    if (url === "/api/sync/performSync" || url === "/api/sync/getSyncSourceState" || url === "/api/repo/uploadCloudSnapshot") {
+        return response.headers.get("X-Siyuan-Repo-Notice");
+    }
+};
+
 const beginTemplateHTTPRequest = (url: string, data: {id?: string; blockID?: string},
                                   headers?: Record<string, string>, signal?: AbortSignal) => {
     if (url === "/api/transactions" && window.siyuan.ws?.ws) {
@@ -87,6 +94,7 @@ export const fetchPost = ((
     }
     let isGetFile202 = false;
     let syncNotice: string;
+    let repoNotice: string;
     return trackEditorSaveRequest(url, data, trackSettingRequest(url, withFetchTimeout((requestSignal) => fetchWithAppId(url, {...init, signal: requestSignal}).then((response): Promise<IWebSocketData | string> | IWebSocketData => {
         switch (response.status) {
             case 403:
@@ -112,7 +120,9 @@ export const fetchPost = ((
                     isGetFile202 = true;
                 }
                 if (response.headers.get("content-type")?.indexOf("application/json") > -1) {
-                    if (url === "/api/sync/performSync" && headers?.[Constants.SIYUAN_SYNC_NOTICE_HEADER] === "2") {
+                    repoNotice = readRepoNotice(url, response);
+                    if ((url === "/api/sync/performSync" || url === "/api/sync/getSyncSourceState") &&
+                        headers?.[Constants.SIYUAN_SYNC_NOTICE_HEADER] === "2") {
                         syncNotice = response.headers.get(Constants.SIYUAN_SYNC_NOTICE_HEADER);
                     }
                     return response.json();
@@ -144,14 +154,18 @@ export const fetchPost = ((
         }
         if (typeof response === "object" && typeof response.msg === "string" && typeof response.code === "number") {
             if (response.code === -1) {
+                if (syncNotice === "pending" && url === "/api/sync/performSync") {
+                    cb?.({...response, code: Constants.SYNC_RESULT_CLOUD_PENDING});
+                    return;
+                }
                 const notice = syncNotice?.match(/^(sync-notice-[a-z0-9]{16});(0|-1);(\d+)$/);
                 if (notice) {
                     processMessage({cmd: "msg", msg: response.msg, code: Number(notice[2]),
-                        data: {id: notice[1], closeTimeout: Number(notice[3])}});
+                        data: {id: notice[1], closeTimeout: Number(notice[3])}}, repoNotice);
                     return;
                 }
             }
-            if (processMessage(response) && cb) {
+            if (processMessage(response, repoNotice) && cb) {
                 cb(response);
             }
         } else if (cb) {
@@ -200,8 +214,12 @@ export const fetchSyncPost = (async (url: string, data?: any, headers?: Record<s
             init.body = JSON.stringify(data);
         }
     }
+    let repoNotice: string;
     return trackSettingRequest(url, trackEditorSaveRequest(url, data,
-        fetchWithAppId(url, init).then(res => res.json() as Promise<IWebSocketData>)).catch(error => {
+        fetchWithAppId(url, init).then(res => {
+            repoNotice = readRepoNotice(url, res);
+            return res.json() as Promise<IWebSocketData>;
+        })).catch(error => {
         if (templateRequest && (signal?.aborted || !templateRequest.isCurrent())) {
             const cancelled: IWebSocketData = {code: -1, msg: "", data: null};
             return cancelled;
@@ -214,7 +232,7 @@ export const fetchSyncPost = (async (url: string, data?: any, headers?: Record<s
             return cancelled;
         }
         if (process) {
-            processMessage(res2);
+            processMessage(res2, repoNotice);
         }
         scheduleAutomaticHTTP(url, res2);
         return res2;

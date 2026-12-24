@@ -2,7 +2,7 @@ const assert = require("node:assert/strict");
 const {readFileSync} = require("node:fs");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 const preprocess = require("ifdef-loader/preprocessor").parse;
 
 const setup = ({mobile = false, browser = false, settingsWindow = false, native = false} = {}) => {

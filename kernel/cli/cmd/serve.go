@@ -5,6 +5,8 @@
 package cmd
 
 import (
+	"time"
+
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/cache"
 	"github.com/siyuan-note/siyuan/kernel/flashcard"
@@ -53,18 +55,23 @@ var serveCmd = &cobra.Command{
 	Run: func(cmd *cobra.Command, args []string) {
 		// --workspace 使用 rootCmd 的 persistent flag，环境变量回退与默认值由 util.BootWithFlags 处理。
 		ws := workspacePath
-
+		start := time.Now()
 		util.BootWithFlags(ws, serveWdPath, servePort, serveReadOnly, serveAccessAuthCode, serveLang, serveMode, serveSSL, serveAttachUI, serveSafeMode, serveEnablePprof, serveFixedPort)
 
+		workspaceReady := time.Now()
 		model.InitJwtKey()
 		model.InitConf()
+		confReady := time.Now()
 		model.InitAppearance()
+		appearanceReady := time.Now()
 		go server.Serve(false, model.Conf.CookieKey)
 		sql.InitDatabase(false)
 		sql.InitHistoryDatabase(false)
 		sql.InitAssetContentDatabase(false)
 		// 数据库打开后重新应用搜索配置，使 PRAGMA case_sensitive_like 对新连接生效
 		model.ApplySearchRuntime()
+		logging.LogInfof("kernel startup phases [workspace=%s, config=%s, appearance=%s, databases=%s]",
+			workspaceReady.Sub(start), confReady.Sub(workspaceReady), appearanceReady.Sub(confReady), time.Since(appearanceReady))
 
 		model.BootSyncData()
 		model.CleanupEmptyPluginStorageDirs()
@@ -102,7 +109,7 @@ func init() {
 	serveCmd.Flags().BoolVar(&serveFixedPort, "fixed-port", true, "enable the extra port 6806 proxy for browser extensions (does not change --port)")
 	serveCmd.Flags().StringVar(&serveReadOnly, "readonly", "false", "read-only mode")
 	serveCmd.Flags().StringVar(&serveAccessAuthCode, "accessAuthCode", "", "access auth code")
-	serveCmd.Flags().StringVar(&serveLang, "lang", "", "ar/de/en/es/fr/he/hi/id/it/ja/ko/nl/pl/pt-BR/ru/sk/sr/th/tr/uk/zh-CN/zh-TW")
+	serveCmd.Flags().StringVar(&serveLang, "lang", "", "ar/de/en/es/fr/he/hi/id/it/ja/ko/nl/pl/pt-BR/ru/sk/sr/sv/th/tr/uk/zh-CN/zh-TW")
 	serveCmd.Flags().StringVar(&serveMode, "mode", "prod", "dev/prod (non-prod values must not be used on network-exposed instances)")
 	serveCmd.Flags().BoolVar(&serveSSL, "ssl", false, "for https and wss")
 	serveCmd.Flags().BoolVar(&serveAttachUI, "attach-ui", false, "attach kernel lifecycle to desktop UI process (used by Electron)")

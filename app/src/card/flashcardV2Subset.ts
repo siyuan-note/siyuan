@@ -17,6 +17,7 @@ export const openFlashcardV2SubsetSession = (app: App, name: string, reviewSetID
                                            onTabOpened?: () => void) => {
     const languages = window.siyuan.languages;
     const dialog = new Dialog({
+        titleIcon: "iconRiffCard",
         title: languages.flashcardStudy,
         width: isMobile() ? "92vw" : "480px",
         content: `<div class="b3-dialog__content card__v2-form">

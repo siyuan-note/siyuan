@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("input reserves cursor context after line breaks, not ordinary typing or composition", async () => {
     const source = readFileSync(join(__dirname, "input.ts"), "utf8");

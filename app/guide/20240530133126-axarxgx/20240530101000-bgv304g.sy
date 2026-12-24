@@ -318,17 +318,31 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "プラグインや外部拡張機能が "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "data"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ ディレクトリ内のファイルの直接的な読み書きを必要とする場合はカーネル API を使用し、"
+									"Data": " 内のファイルは "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/getFile"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " などカーネルの "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/api/file/*"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " API で読み書きします。同期時のデータ消失やクラウドの破損を防ぐため、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -342,33 +356,11 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "strong",
-									"TextMarkTextContent": "やその他の electron や nodejs の API を直接呼び出さないでください"
+									"TextMarkTextContent": "などの Electron や Node.js のファイル API を直接使わないでください"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "。そうすると同期中のデータ損失やクラウドデータの破損につながる可能性があります。関連 API は "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ (例: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/api/file/getFile"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​) にあります。"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "暗号化ノートブック内の永続ファイルは、これらの raw ファイル API では読み書きできません。ロックを解除してから、対応するドキュメント、ブロック、アセットの API を使用してください。詳しくは"
+									"Data": "。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -376,6 +368,10 @@
 									"TextMarkBlockRefID": "20260907120000-cryja01",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "暗号化ノートブック"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "ではファイルを直接操作できません。ロックを解除し、ドキュメント、ブロック、リソース用の API を使います"
 								}
 							]
 						}
@@ -405,7 +401,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "SiYuan でデイリーノートを作成すると、通常のドキュメントと区別するために custom-dailynote-yyyymmdd 属性が自動的にドキュメントに追加されます"
+									"Data": "SiYuan はドキュメント属性 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-yyyymmdd"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " でデイリーノートを識別します"
 								}
 							]
 						},
@@ -421,21 +426,6 @@
 								{
 									"Type": "NodeBlockquoteMarker",
 									"Data": ">"
-								},
-								{
-									"ID": "20240530101000-8vs5yaq",
-									"Type": "NodeParagraph",
-									"Properties": {
-										"ID": "20240530101000-v3xpnln",
-										"id": "20240530101000-8vs5yaq",
-										"updated": "20260804235500"
-									},
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "詳細は GitHub Issue #9807 を参照してください"
-										}
-									]
 								}
 							]
 						},
@@ -450,7 +440,25 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デイリーノートを作成する機能を開発する場合は以下の点に注意してください:"
+									"Data": "例えば 2026 年 5 月 4 日のデイリーノートなら、属性名は "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "custom-dailynote-20260504"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "、値は "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "20260504"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " です"
 								}
 							]
 						},
@@ -487,17 +495,13 @@
 											},
 											"Children": [
 												{
-													"Type": "NodeText",
-													"Data": "デイリーノートを作成するために "
-												},
-												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "/api/filetree/createDailyNote"
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ を呼び出した場合、この属性は自動的にドキュメントに追加されます"
+													"Data": " で作成すると属性が自動的に追加されます"
 												}
 											]
 										}
@@ -526,17 +530,13 @@
 											},
 											"Children": [
 												{
-													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "code",
 													"TextMarkTextContent": "createDocWithMd"
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ API を使用してデイリーノートを作成する場合などは、この属性が自動的に追加されません。そのため、この属性を追加するコードも実装してください"
+													"Data": " など通常のドキュメント作成 API を使う場合は、属性を自分で追加してください"
 												}
 											]
 										}
@@ -573,7 +573,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カスタムコンテンツをモバイル版のボトムシートに表示するには、"
+					"Data": "独自の内容をモバイル版のボトムシートに表示するには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -591,7 +591,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をインポートします。確認ダイアログや入力ダイアログでは、"
+					"Data": " をインポートします。確認や入力には、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -618,7 +618,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を指定します。デスクトップ版では通常のダイアログを表示します。"
+					"Data": " を指定します。デスクトップ版や "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -627,7 +627,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " と、ボトムシートを明示的に有効にしない呼び出しでは、従来の表示を使用します。"
+					"Data": " を直接使った場合は通常のダイアログになります。"
 				}
 			]
 		},
@@ -656,7 +656,16 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルテーマでは #keyboardToolbar.keyboard--sheet-open を使用して、アプリがキーボードツールバーと下部メニューまたはダイアログシートを同時に表示する状態のスタイルを設定できます。この状態はアプリの表示設定に従い、このクラスから派生したテーマスタイルには影響されません。ツールバーが非表示になるか、すべてのシートが閉じると、このクラスは削除されます。"
+					"Data": "キーボードツールバーと下部メニューやダイアログシートが同時に表示されるときは、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "#keyboardToolbar.keyboard--sheet-open"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でツールバーのスタイルを指定できます。アプリがツールバーを隠すか最後のシートを閉じると、クラスは削除されます。このクラスを使ったテーマのスタイルは、アプリの表示判定に影響しません。"
 				}
 			]
 		},

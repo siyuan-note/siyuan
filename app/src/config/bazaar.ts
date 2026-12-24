@@ -5,6 +5,7 @@ import {fetchPost} from "../util/fetch";
 import {ContractFormData} from "../util/contractFormData";
 import type {APIPOSTRoutes} from "../types/api";
 import {highlightRender} from "../protyle/render/highlightRender";
+import {isInIOS} from "../protyle/util/compatibility";
 import {Constants} from "../constants";
 import {getFrontend, isBrowser, isMobile} from "../util/functions";
 import {getHostCapabilities} from "../util/hostCapabilities";
@@ -341,6 +342,7 @@ export const bazaar = {
                         <option ${localSort.downloadedPlugin === "4" ? "selected" : ""} value="4">${window.siyuan.languages.sortByUpdateTimeAsc}</option>
                         <option ${localSort.downloadedPlugin === "5" ? "selected" : ""} data-plugin-only="true" value="5">${window.siyuan.languages.sortByEnabledFirst}</option>
                         <option ${localSort.downloadedPlugin === "6" ? "selected" : ""} data-plugin-only="true" value="6">${window.siyuan.languages.sortByDisabledFirst}</option>
+                        <option ${localSort.downloadedPlugin === "7" ? "selected" : ""} data-plugin-only="true" value="7">${window.siyuan.languages.customSort}</option>
                     </select>
                 </div>
                 <input spellcheck="false" data-type="downloaded-filter" class="b3-text-field config-bazaar__filter" placeholder="${escapeAttr(window.siyuan.languages.searchPlaceholder)}">
@@ -370,7 +372,7 @@ export const bazaar = {
 </div>`;
     },
     _genFundingHTML(funding: string, reserveSpace = true): string {
-        if (!funding) {
+        if (!funding || isInIOS()) {
             return "";
         }
         const space = reserveSpace ? '<span class="fn__space--small"></span>' : "";
@@ -383,6 +385,17 @@ export const bazaar = {
         } catch (e) {
             return `${space}<span data-type="copy-funding" data-funding="${escapeAttr(funding)}" class="block__icon block__icon--show ariaLabel" data-position="north" aria-label="${window.siyuan.languages.sponsor} ${escapeAttr(funding)}"><svg class="ft__pink"><use xlink:href="#iconHeart"></use></svg></span>`;
         }
+    },
+    _genReadmeFundingRow(resourceData: IBazaarItem): string {
+        if (isInIOS()) {
+            return "";
+        }
+        const fundingItems = getBazaarFundingItems(resourceData.funding);
+        if (fundingItems.length === 0 && resourceData.preferredFunding) {
+            fundingItems.push({url: resourceData.preferredFunding});
+        }
+        return bazaar._genReadmeMetaRow(window.siyuan.languages.bazaarFunding,
+            fundingItems.map((item) => bazaar._genReadmeFundingHTML(item)).join("<br>"), true);
     },
     _genReadmeFundingHTML(funding: {url: string, label?: string}): string {
         try {
@@ -462,9 +475,14 @@ aria-label="${escapeAttr(window.siyuan.languages[item.enabled ? "disable" : "ena
     </div>` : ""}
 </section>`;
     },
+    _genPluginDragHTML(bazaarType: TBazaarType) {
+        if (bazaarType !== "plugins") return "";
+        return `<button type="button" draggable="true" class="block__icon block__icon--tap config-bazaar__drag ariaLabel" data-position="north" aria-label="${window.siyuan.languages.customSort}" aria-keyshortcuts="ArrowUp ArrowDown"><svg><use xlink:href="#iconDrag"></use></svg></button>`;
+    },
     _genInvalidDownloadedCardHTML(item: IBazaarItem, bazaarType: TBazaarType) {
         const tip = window.siyuan.languages[getBazaarPackageInvalidLanguageKey(item.invalidReason)];
         return `<div data-name="${escapeAttr(item.name)}" data-package-type="${bazaarType}" data-package-source="downloaded" class="b3-card">
+    ${bazaar._genPluginDragHTML(bazaarType)}
     <div class="b3-card__img">${bazaar._genPackageIconHTML("")}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">${escapeHtml(item.name)}</div>
@@ -937,9 +955,10 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         bazaar._updateDownloadedSortSelect(bazaarType);
         const initialSortValue = bazaar._getDownloadedSortValue(bazaarType);
         const mount = bazaar._captureMount();
+        const keyword = (contentElement.previousElementSibling.querySelector(".b3-text-field") as HTMLInputElement)?.value || "";
         const request = fetchPost(config.api.installed, {
             frontend: getFrontend(),
-            keyword: (contentElement.previousElementSibling.querySelector(".b3-text-field") as HTMLInputElement)?.value || "",
+            keyword,
         }, response => {
             if (!bazaar._isMountCurrent(mount)) {
                 return;
@@ -985,6 +1004,7 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
                     const ratingKey = getRatingKey(bazaarType, bazaarItem.name);
                     const pluginVersionTip = bazaar._genInstalledPluginVersionTip(bazaarItem, bazaarType);
                     return `<div data-name="${escapeAttr(bazaarItem.name)}" data-package-type="${bazaarType}" data-package-source="downloaded" class="b3-card${bazaarItem.current ? " b3-card--current" : ""}">
+    ${bazaar._genPluginDragHTML(bazaarType)}
     <div class="b3-card__img">${bazaar._genPackageIconHTML(bazaarItem.iconURL)}</div>
     <div class="fn__flex-1 fn__flex-column">
         <div class="b3-card__info b3-card__info--left fn__flex-1">
@@ -1021,6 +1041,9 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
 </div>`;
                 }).join("");
             }
+            // 搜索结果只包含部分插件，不能用它覆盖完整顺序。
+            contentElement.setAttribute("data-filtered", String(!!keyword));
+            contentElement.setAttribute("data-custom-order", String(currentSortValue === "7"));
             bazaar._data.downloadedDefault = packageItems;
             bazaar._data.downloaded = packages;
             bazaar._data.downloadedType = bazaarType;
@@ -1193,15 +1216,11 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
     <svg class="svg ft__on-surface" aria-hidden="true"><use xlink:href="#iconStar"></use></svg>
     <span>${formatCount(resourceData.stars)}</span>
 </span>` : "";
-        const fundingItems = getBazaarFundingItems(resourceData.funding);
-        if (fundingItems.length === 0 && resourceData.preferredFunding) {
-            fundingItems.push({url: resourceData.preferredFunding});
-        }
         const packageSection = `<section class="item__meta-section">
     <div class="item__meta-title">${window.siyuan.languages.bazaarPackageInfo}</div>
     ${bazaar._genReadmeMetaRow(window.siyuan.languages.bazaarPackageName, `<a href="${escapeAttr(resourceData.repoURL)}" target="_blank" title="${escapeAttr(resourceData.repoURL)}">${escapeHtml(displayData.name)}</a>`, true)}
     ${displayData.author ? bazaar._genReadmeMetaRow(window.siyuan.languages.author, `<a href="${escapeAttr(urls.join("/"))}" target="_blank" title="${escapeAttr(urls.join("/"))}">${escapeHtml(displayData.author)}</a>`, true) : ""}
-    ${fundingItems.length ? bazaar._genReadmeMetaRow(window.siyuan.languages.bazaarFunding, fundingItems.map((item) => bazaar._genReadmeFundingHTML(item)).join("<br>"), true) : ""}
+    ${bazaar._genReadmeFundingRow(resourceData)}
 </section>`;
         const backHeaderHTML = `<div class="item__header fn__pointer" data-type="goBack">
         <svg class="b3-list-item__graphic"><use xlink:href="#iconLeft"></use></svg>
@@ -1334,7 +1353,7 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
     },
     _getDownloadedSortValue(type: TBazaarType) {
         const value = window.siyuan.storage[Constants.LOCAL_BAZAAR][BAZAAR_PACKAGE_CONFIG[type].downloadedSortKey] || "0";
-        if (type !== "plugins" && ["5", "6"].includes(value)) {
+        if (type !== "plugins" && ["5", "6", "7"].includes(value)) {
             return "0";
         }
         return value;
@@ -1369,8 +1388,8 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         const names = new Set(bazaar._data.downloaded.map((item) => item.name));
         return packages.every((item) => names.has(item.name));
     },
-    _preserveDownloadedOrder(packages: IBazaarItem[]) {
-        const positions = new Map(bazaar._data.downloaded.map((item, index) => [item.name, index]));
+    _preserveDownloadedOrder(packages: IBazaarItem[], order: string[] = bazaar._data.downloaded.map(item => item.name)): IBazaarItem[] {
+        const positions = new Map(order.map((name, index) => [name, index]));
         return packages.map((item, index) => ({item, index})).sort((a, b) => {
             const aPosition = positions.get(a.item.name);
             const bPosition = positions.get(b.item.name);
@@ -1387,6 +1406,10 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
         }).map((entry) => entry.item);
     },
     _sortDownloadedPackages(packages: IBazaarItem[], sortValue: string) {
+        if (sortValue === "7") {
+            const order = window.siyuan.storage[Constants.LOCAL_BAZAAR].pluginOrder;
+            return bazaar._preserveDownloadedOrder(packages, Array.isArray(order) ? order : []);
+        }
         const indexed = packages.map((item, index) => ({item, index}));
         const sortByTime = (field: "installTime" | "updateTime", descending: boolean) => {
             return indexed.sort((a, b) => {
@@ -1708,7 +1731,8 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
             if (response.code !== 0) {
                 if (data && "reason" in data && data.reason === "package-exists" && data.packageName) {
                     confirmDialog({
-                        title: "⚠️ " + window.siyuan.languages.update,
+                        titleIcon: "iconTriangleAlert",
+                        title: window.siyuan.languages.update,
                         text: window.siyuan.languages.confirmOverwriteLocalBazaarPackage.replace("${name}", escapeHtml(data.packageName)),
                         confirm: () => {
                             bazaar._installLocalPackage(file, app, mount, true);
@@ -1737,10 +1761,11 @@ ${primaryAction ? '<div class="fn__hr"></div>' : ""}
             }
             if (data.packageType === "plugins" && !data.updated) {
                 if (window.siyuan.config.bazaar.petalDisabled) {
-                    confirmDialog({title: window.siyuan.languages.confirm, text: window.siyuan.languages.enablePluginTip2});
+                    confirmDialog({titleIcon: "iconPlugin", title: window.siyuan.languages.confirm, text: window.siyuan.languages.enablePluginTip2});
                 } else {
                     confirmDialog({
-                        title: "💡 " + window.siyuan.languages.enablePlugin,
+                        titleIcon: "iconPlugin",
+                        title: window.siyuan.languages.enablePlugin,
                         text: window.siyuan.languages.enablePluginTip,
                         confirm: () => {
                             bazaar._setPluginEnabled(app, {name: data.packageName, enabled: false}, true, () => {

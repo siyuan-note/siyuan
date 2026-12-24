@@ -34,7 +34,14 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+// 退避期间若其他同步已经发布结果，启动任务不再重试或覆盖该结果。
+var syncResultRevision atomic.Uint64
+
 func publishSyncResult(code int, syncErr error) {
+	syncResultRevision.Add(1)
+	if IsSyncCloudPending(syncErr) {
+		code = conf.SyncResultCloudPending
+	}
 	snapshot := UpdateSyncConf(func(s *conf.Sync) {
 		s.LastResult = code
 		if syncErr != nil {
@@ -222,16 +229,48 @@ func bootSyncData() {
 	finishBootSync(revision, cloudPublished, err)
 }
 
+// 启动同步应用云端变更时持有同步锁，只有写保护暂时无法获取时才释放锁并重试。
 func finishBootSync(revision uint64, cloudPublished bool, err error) {
+	if isSyncCheckoutBusy(err) {
+		result := syncResultRevision.Load()
+		scope := bootSyncScope()
+		for _, delay := range []time.Duration{2 * time.Second, 5 * time.Second, 10 * time.Second} {
+			logging.LogInfof("retry boot sync in [%s]: %s", delay, err)
+			// 写请求可能正在等待同步锁，退避期间必须允许它和手动同步完成。
+			unlockSync()
+			time.Sleep(delay)
+			lockSync()
+			if syncResultRevision.Load() != result {
+				return
+			}
+			if !checkSync(true, false, false) || scope == "" || scope != bootSyncScope() {
+				err = errSyncRemoteRequestSkipped
+				break
+			}
+			revision = pendingSync.begin()
+			cloudPublished, err = syncRepoWithDNSRetry(false, false)
+			if !isSyncCheckoutBusy(err) {
+				break
+			}
+		}
+		if isSyncCheckoutBusy(err) {
+			logging.LogErrorf("boot sync retries exhausted: %s", err)
+		}
+	}
 	code := 1
 	if err != nil {
 		code = 2
-		BootSyncSucc.Store(1)
-		if util.IsBooted() && !errors.Is(err, context.Canceled) && !errors.Is(err, errSyncRemoteRequestSkipped) {
+		cloudPending := IsSyncCloudPending(err)
+		if cloudPending {
+			BootSyncSucc.Store(-1)
+		} else {
+			BootSyncSucc.Store(1)
+		}
+		if util.IsBooted() && !cloudPending && !errors.Is(err, context.Canceled) && !errors.Is(err, errSyncRemoteRequestSkipped) {
 			msg := formatSyncRepoErrorMsg(err)
 			UpdateSyncConf(func(s *conf.Sync) { s.Stat = msg })
 			pushSyncStatusBar(msg)
-			util.PushErrMsg(msg, 0)
+			pushBootSyncError(msg, err)
 		}
 	} else {
 		BootSyncSucc.Store(0)
@@ -384,6 +423,9 @@ func syncDataLockedContext(ctx context.Context, exit, byHand bool) (err error) {
 	}
 
 	cloudPublished, err := syncRepoWithDNSRetryContext(ctx, exit, byHand)
+	if !exit && !byHand && isSyncCheckoutBusy(err) {
+		err = reportSyncRepoFailure(err, false)
+	}
 	code := 1
 	if err != nil {
 		code = 2
@@ -1037,10 +1079,13 @@ func formatRepoErrorMsg(err error) string {
 		}
 	} else if errors.Is(err, dejavu.ErrCloudLocked) {
 		msg = Conf.Language(189)
+	} else if errors.Is(err, dejavu.ErrSiYuanSyncPublishPending) {
+		msg = Conf.Language(482)
 	} else if errors.Is(err, dejavu.ErrCloudSyncChanged) {
 		msg = Conf.Language(478)
 	} else if errors.Is(err, dejavu.ErrRepoFatal) {
-		msg = Conf.Language(23)
+		key, _ := repoFailureReason(err, Conf.Sync.Load().Provider)
+		msg = Conf.Language(key)
 	} else if errors.Is(err, errSyncCheckoutBusy) {
 		msg = Conf.Language(239)
 	} else if errors.Is(err, errSyncCheckoutTimeout) {

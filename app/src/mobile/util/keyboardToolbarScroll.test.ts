@@ -3,12 +3,11 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {createKeyboardSelectionScroll} from "./keyboardSelectionScroll";
 import {getCaretOverflowDirection, getCaretScrollDelta} from "../../protyle/wysiwyg/caretScrollCore";
 
-const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"),
-    ScriptTarget.Latest, true);
+const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"));
 const declarations = source.statements.filter(node => isVariableStatement(node) &&
     node.declarationList.declarations.some(item =>
         ["scrollKeyboardSelectionIntoView", "scrollKeyboardSelection"].includes(item.name.getText(source))));
@@ -34,13 +33,16 @@ class Content extends EventTarget {
     }
 }
 
-const setup = () => {
+const setup = (selectionTop?: number) => {
     const content = new Content();
-    const cursor = {nodeType: 1};
-    const range = {startContainer: cursor, endContainer: cursor, cloneRange: () => range};
+    const editable = {};
+    const cursor = {nodeType: 3, parentElement: {closest: (selector: string) =>
+        selector === '[contenteditable="true"]' ? editable : null}};
+    const range = {startContainer: cursor, endContainer: cursor, collapsed: true, cloneRange: () => range};
     const selection = {rangeCount: 1, anchorNode: cursor, anchorOffset: 0, focusNode: cursor, focusOffset: 0,
         getRangeAt: () => range};
-    const state = {cursorTop: 350, viewportBottom: 600, hidden: false, showUtil: false, focused: true, multi: false};
+    const state = {cursorTop: 350, measurable: true, viewportBottom: 600, hidden: false,
+        showUtil: false, focused: true, multi: false};
     const toolbar = {classList: {contains: () => state.hidden}, getBoundingClientRect: () => ({top: 400})};
     const protyle = {toolbar: {isMultiSelectMode: () => state.multi}, wysiwyg: {element: {
         contains: (node: unknown) => node === cursor && state.focused,
@@ -61,7 +63,12 @@ const setup = () => {
         getCurrentEditor: () => current, getSelection: () => selection,
         hasClosestByClassName: (node: unknown) => node === cursor ? content : undefined,
         getVisibleViewportBounds: () => ({top: 0, bottom: state.viewportBottom}),
-        getSelectionPosition: () => ({top: state.cursorTop}), getComputedStyle: () => ({lineHeight: "22px"}),
+        getSelectionPosition: () => ({top: selectionTop ?? state.cursorTop}), getComputedStyle: () => ({lineHeight: "22px"}),
+        getVerticalCaretRect: (element: unknown, current: unknown) => {
+            assert.equal(element, editable);
+            assert.equal(current, range);
+            return state.measurable ? {top: state.cursorTop} : undefined;
+        },
         getCaretOverflowDirection, getCaretScrollDelta,
         Node: {ELEMENT_NODE: 1}, showUtil: false, clearRenderGutterAfterScroll: undefined as (() => void) | undefined,
         restoreGutterBySelection() {}, pauseMobileBarsScroll() {},
@@ -82,6 +89,26 @@ const setup = () => {
     };
     return {api, content, state, selection, context, flush, leaveEditor: () => { current = undefined; }};
 };
+
+test("a soft break in a long block never scrolls to the paragraph top", () => {
+    for (const measurable of [true, false]) {
+        const s = setup(-1000);
+        s.state.cursorTop = 250;
+        s.state.measurable = measurable;
+        s.api.scrollKeyboardSelectionIntoView();
+        s.flush();
+        assert.equal(s.content.calls.length, 0);
+        assert.equal(s.content.scrollTop, 180);
+    }
+});
+
+test("a text selection still uses its first line for keyboard positioning", () => {
+    const s = setup(180);
+    s.selection.getRangeAt().collapsed = false;
+    s.api.scrollKeyboardSelectionIntoView();
+    s.flush();
+    assert.equal(s.content.calls[0].top, 138);
+});
 
 test("mobile toolbar positioning yields to a swipe even after repeated selection refreshes", () => {
     const s = setup();

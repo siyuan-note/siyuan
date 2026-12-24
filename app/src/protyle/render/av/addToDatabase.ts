@@ -16,6 +16,7 @@ export const addBlocksToDatabase = (ids: string[], target: HTMLElement, position
         openSearchAV({
             avID: "",
             target,
+            boundBlockIDs: ids,
             position,
             purpose: "addToDatabase",
             callback: (listItemElement) => {
@@ -44,6 +45,7 @@ export const addEditorToDatabase = (protyle: IProtyle, range: Range, type?: stri
         openSearchAV({
             avID: "",
             target: protyle.breadcrumb.element,
+            boundBlockIDs: [protyle.block.rootID],
             purpose: "addToDatabase",
             callback: (listItemElement) => {
                 const avID = listItemElement.dataset.avId;
@@ -99,6 +101,7 @@ export const addEditorToDatabase = (protyle: IProtyle, range: Range, type?: stri
         openSearchAV({
             avID: "",
             target: targetElement,
+            boundBlockIDs: ids,
             purpose: "addToDatabase",
             callback: (listItemElement) => {
                 const srcIDs: string[] = [];

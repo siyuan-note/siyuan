@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isCallExpression, ModuleKind, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, Node, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCase = (bridgeCode: string, coreCode: string, touchEnd: string) => {
     const check = require("node:assert/strict");
@@ -68,7 +68,7 @@ test("global long-press touchend cannot leak a file drag into menu scrolling", {
     const bridge = compile(parse(readFileSync("src/util/touchDragBridge.ts", "utf8"),
         {BROWSER: true, MOBILE: false}, false, true));
     const core = compile(readFileSync("src/util/touchDragBridgeCore.ts", "utf8"));
-    const ast = createSourceFile("event.ts", readFileSync("src/boot/globalEvent/event.ts", "utf8"), ScriptTarget.ES2021, true);
+    const ast = createSourceFile("event.ts", readFileSync("src/boot/globalEvent/event.ts", "utf8"));
     let handler: string;
     const visit = (node: Node) => {
         if (isCallExpression(node) && node.expression.getText(ast) === "document.addEventListener" &&

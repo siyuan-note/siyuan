@@ -1,7 +1,8 @@
 import {test, afterEach} from "node:test";
 import {EventEmitter} from "node:events";
 import type {createKernelBoot} from "./kernelBoot";
-import {BOOT_PROGRESS_TIMEOUT_MS} from "./kernelBootBudget";
+import {BOOT_PROGRESS_TIMEOUT_MS, VERSION_READY_TIMEOUT_MS} from "./kernelBootBudget";
+import type {KernelExitRequest} from "../shared/types";
 import type {App} from "electron";
 import {queueSecondInstance, startSecondInstance} from "../startup/secondInstance";
 import {paths as runtimePaths, state as runtimeState, resetRuntimeState, configureRuntime} from "../shared/runtime";
@@ -37,7 +38,7 @@ type PreviousExitOptions = {
 };
 
 // 启动页窗口假对象：用例通过 previousExitWaiting 观察待退出提示的写入与清空。
-type BootWindowStub = {
+type BootWindowStub = EventEmitter & {
     destroyed: boolean;
     previousExitWaiting?: string;
     isDestroyed(): boolean;
@@ -82,7 +83,7 @@ type KernelBootContext = {
     dialog: {showMessageBox: (window: unknown, message: string) => Promise<{response: number}>};
     getAvailablePort: () => Promise<string | number>;
     writeLog: (message: string) => void;
-    requestKernelExit: (port: string | number) => void;
+    requestKernelExit: KernelExitRequest;
     showErrorWindow: (...args: unknown[]) => number;
     exitApp: () => void;
     childProcess: {
@@ -128,6 +129,8 @@ const setup = (t: any, progress, options: {
     recoveryResponse?: number;
     onSleep?: (ms: number, fixture: KernelBootFixture) => unknown;
     appleSiliconWarning?: () => Promise<boolean>;
+    hasKernelPort?: KernelBootSeams["hasKernelPort"];
+    requestKernelExit?: KernelExitRequest;
 } = {}) => {
     const events: unknown[] = [];
     const waits: number[] = [];
@@ -138,10 +141,10 @@ const setup = (t: any, progress, options: {
     let versionRequests = 0;
     const closeKernels = new Map<string, (code: number, signal: unknown) => void>();
     let spawns = 0;
-    const makeWindow = (): BootWindowStub => ({
+    const makeWindow = (): BootWindowStub => Object.assign(new EventEmitter(), {
         destroyed: false,
         isDestroyed() { return this.destroyed; },
-        destroy() { this.destroyed = true; events.push("destroy"); },
+        destroy() { this.destroyed = true; events.push("destroy"); this.emit("closed"); },
         // 复用已开工作空间时窗口会被前置，夹具需要满足 showWindow 的最小接口。
         isMinimized() { return false; },
         show() { events.push("show"); },
@@ -205,15 +208,18 @@ const setup = (t: any, progress, options: {
         }},
         getAvailablePort: options.allocatePort || (async () => 6806),
         writeLog: message => events.push(message),
-        requestKernelExit: port => events.push(["exit-kernel", port]),
+        requestKernelExit: async (port, options_, signal) => {
+            events.push(["exit-kernel", port]);
+            if (options.requestKernelExit) return options.requestKernelExit(port, options_, signal);
+            return {json: async () => ({code: 0})};
+        },
         showErrorWindow: (...args) => { events.push(["error-window", args[1]]); return 1; },
         exitApp: () => events.push("exit-app"),
         childProcess: {spawn: (_file, args) => {
             events.push(["spawn-args", Array.from(args)]);
-            return {pid: 123 + spawns++, on: (event, callback) => {
-                assert.equal(event, "close");
-                closeKernels.set(String(args[args.indexOf("--port") + 1]), callback);
-            }};
+            const child = Object.assign(new EventEmitter(), {pid: 123 + spawns++});
+            closeKernels.set(args[args.indexOf("--port") + 1], (code, signal) => child.emit("close", code, signal));
+            return child;
         }, execFile: (file, args, options, callback) => {
             events.push(["exec-file", file, args.join(" "), options.timeout]);
             callback(null, "");
@@ -303,6 +309,7 @@ const setup = (t: any, progress, options: {
         cancelTimer: id => timers.delete(id as number),
         sleep: context.sleep,
         requestKernelExit: context.requestKernelExit,
+        hasKernelPort: options.hasKernelPort || (() => true),
         waitForPreviousWorkspaceExit: context.waitForPreviousWorkspaceExit as unknown as
             KernelBootSeams["waitForPreviousWorkspaceExit"],
         watchWorkspaceExitProcess: context.watchWorkspaceExitProcess as unknown as
@@ -468,6 +475,117 @@ test("canceling while allocating a port never spawns a kernel", async (t) => {
     assert.equal(state.window.destroyed, true);
 });
 
+test("canceling before listen waits for the owned port and retries a failed exit transport", async (t) => {
+    let registered = false;
+    let calls = 0;
+    const state = setup(t, () => 100, {
+        version: () => ({hang: true}),
+        hasKernelPort: (_file, pid, port) => registered && pid === 123 && port === "6806",
+        requestKernelExit: async (_port, options) => {
+            assert.deepEqual(options, {setCurrentWorkspace: false});
+            if (++calls === 1) return undefined;
+            return {json: async () => ({code: 0})};
+        },
+    });
+    const run = state.run();
+    await state.settleMicrotasks();
+    state.window.destroy();
+    assert.equal(await run, undefined);
+    assert.equal(state.versionRequests(), 1);
+    assert.equal(exits(state).length, 0);
+    registered = true;
+    for (let i = 1; i <= 3; i++) {
+        state.advance(1000);
+        await state.settleMicrotasks();
+        assert.equal(exits(state).length, Math.min(i, 2));
+    }
+    state.closeKernel(0);
+    assert.equal(state.timerCount(), 0);
+    assert.equal(state.context.kernelProcesses.size, 0);
+    assert.equal(state.events.some(event => Array.isArray(event) && event[0] === "error-window"), false);
+});
+
+test("a replacement waits for child close even after an exit response, without blocking another workspace", async (t) => {
+    let port = 6805;
+    let checks = 0;
+    const state = setup(t, () => 100, {
+        allocatePort: async () => ++port,
+        version: (_request, _fixture, target) => target === "6806" ? {code: -1} : null,
+        onSleep: (_ms, fixture) => {
+            assert.equal(fixture.spawns(), 2);
+            if (++checks === 2) fixture.closeKernel(0);
+        },
+    });
+    assert.equal(await state.run("workspace-a"), undefined);
+    assert.equal(await state.run("workspace-b"), 6807);
+    assert.equal(await state.run("WORKSPACE-A"), 6808);
+    assert.equal(checks, 2);
+    assert.equal(state.spawns(), 3);
+    assert.deepEqual(exits(state), [["exit-kernel", 6806]]);
+    assert.equal(state.context.kernelProcesses.has("6807"), true);
+    assert.equal(state.context.kernelProcesses.has("6808"), true);
+});
+
+test("an unconfirmed exit prevents a duplicate spawn and never stops a different port owner", async (t) => {
+    const state = setup(t, () => 100, {
+        version: request => request === 1 ? {code: -1} : null,
+        hasKernelPort: () => false,
+    });
+    assert.equal(await state.run(), undefined);
+    assert.equal(await state.run(), undefined);
+    assert.equal(state.spawns(), 1);
+    assert.equal(state.timerCount(), 0);
+    assert.equal(exits(state).length, 0);
+    state.closeKernel(0);
+    assert.equal(await state.run(), 6806);
+});
+
+test("early child exit aborts the request without waiting for its timeout or a second error", async (t) => {
+    for (const code of [0, 21]) {
+        const state = setup(t, () => 100, {version: () => ({bodyHang: true})});
+        const run = state.run();
+        await state.settleMicrotasks();
+        state.closeKernel(code);
+        assert.equal(await run, undefined);
+        await state.settleMicrotasks();
+        assert.equal(state.timerCount(), 0);
+        assert.equal(exits(state).length, 0);
+        const errors = state.events.filter(event => Array.isArray(event) && event[0] === "error-window");
+        assert.deepEqual(errors, code ? [["error-window", "Failed to listen to port 6806"]] : []);
+    }
+});
+
+test("reusing a port cannot replace a live child or direct cleanup to another workspace", async (t) => {
+    const state = setup(t, () => 100);
+    assert.equal(await state.run("workspace-a"), 6806);
+    const child = state.context.kernelProcesses.get("6806");
+    assert.equal(await state.run("workspace-b"), undefined);
+    assert.equal(state.context.kernelProcesses.get("6806"), child);
+    assert.equal(state.spawns(), 1);
+    assert.equal(exits(state).length, 0);
+});
+
+test("reopening after cleanup expires can stop a late listener before starting its replacement", async (t) => {
+    let registered = false;
+    const state = setup(t, () => 100, {
+        hasKernelPort: () => registered,
+        version: request => request === 1 ? {code: -1} : null,
+        onSleep: (_ms, fixture) => {
+            assert.equal(exits(fixture).length, 1);
+            assert.equal(fixture.spawns(), 1);
+            fixture.closeKernel(0);
+        },
+    });
+    assert.equal(await state.run(), undefined);
+    state.advance(31000);
+    assert.equal(state.timerCount(), 0);
+    assert.equal(exits(state).length, 0);
+    registered = true;
+    assert.equal(await state.run(), 6806);
+    assert.equal(state.spawns(), 2);
+    assert.equal(state.timerCount(), 0);
+});
+
 test("second-instance reuses the default workspace startup and independently opens a different workspace", async (t) => {
     let port = 6805;
     const versions = new Map();
@@ -497,6 +615,17 @@ test("second-instance reuses the default workspace startup and independently ope
     versions.get("6806")();
     assert.equal(await run, 6806);
     assert.equal(exits(state).length, 0);
+});
+
+test("development safe mode starts a managed kernel instead of querying the stopped external kernel", async (t) => {
+    const fixture = setup(t, () => 100, {allocatePort: async () => 6807});
+    runtimePaths.isDevEnv = true;
+    assert.equal(await fixture.kernelBoot.initKernel({workspace: "workspace-a", safeMode: true}), 6807);
+    assert.equal(fixture.spawns(), 1);
+    const args = fixture.events.find(event => Array.isArray(event) && event[0] === "spawn-args")[1];
+    assert.equal(args[args.indexOf("--workspace") + 1], "workspace-a");
+    assert.equal(args[args.indexOf("--safe-mode") + 1], "true");
+    assert.equal(args[args.indexOf("--mode") + 1], "dev");
 });
 
 test("concurrent development startup keeps the external kernel and spawns only the additional workspace", async (t) => {
@@ -778,7 +907,7 @@ test("boot progress recovers from certificate and network changes without exitin
         const fixture = setup(t, request => request === 1 ? new Error("net::ERR_" + error) : 100);
         assert.equal(await fixture.run(), 6806);
         assert.equal(fixture.requests(), 2);
-        assert.deepEqual(fixture.waits, [500, 200]);
+        assert.deepEqual(fixture.waits, [500]);
         assert.equal(exits(fixture).length, 0);
         assert.equal(fixture.window.destroyed, false);
     }
@@ -841,10 +970,67 @@ test("boot times out after progress stops even when the kernel keeps responding"
     assert.ok(fixture.events.some(event => Array.isArray(event) && event[1] === "Boot timeout"));
 });
 
+test("owned kernels keep the fast probes and have thirty seconds to start listening", async (t) => {
+    const fixture = setup(t, () => 100, {version: () => new Error("net::ERR_CONNECTION_REFUSED")});
+    assert.equal(await fixture.run(), undefined);
+    assert.deepEqual(fixture.waits.slice(0, 4), [100, 200, 300, 400]);
+    assert.equal(fixture.waits.reduce((sum, delay) => sum + delay, 0), 30000);
+    assert.equal(fixture.requests(), 0);
+    assert.ok(fixture.events.some(event => Array.isArray(event) && event[1] === "Boot timeout"));
+});
+
+test("slow local kernels can start listening after the previous seven-second budget", async (t) => {
+    for (const readyAt of [9000, 13000, 29000]) {
+        let elapsed = 0;
+        const fixture = setup(t, () => 100, {
+            onSleep: ms => { elapsed += ms; },
+            version: () => elapsed < readyAt ? new Error("net::ERR_CONNECTION_REFUSED") : null,
+        });
+        assert.equal(await fixture.run(), 6806);
+        assert.ok(elapsed >= readyAt && elapsed < readyAt + 600);
+        assert.equal(fixture.spawns(), 1);
+        assert.equal(exits(fixture).length, 0);
+    }
+});
+
+test("an external development kernel keeps its original retry count and is never stopped", async (t) => {
+    const fixture = setup(t, () => 100, {version: () => new Error("net::ERR_CONNECTION_REFUSED")});
+    runtimePaths.isDevEnv = true;
+    assert.equal(await fixture.run(), undefined);
+    assert.equal(fixture.versionRequests(), 15);
+    assert.equal(fixture.waits.reduce((sum, delay) => sum + delay, 0), 7000);
+    assert.equal(fixture.spawns(), 0);
+    assert.equal(exits(fixture).length, 0);
+});
+
+test("port allocation, certificate and invalid version failures have distinct diagnostics", async (t) => {
+    const allocation = setup(t, () => 100, {allocatePort: async () => ""});
+    assert.equal(await allocation.run(), undefined);
+    assert.equal(allocation.spawns(), 0);
+    assert.ok(allocation.events.some(e => Array.isArray(e) && e[1] === "Failed to Obtain Kernel Service Port"));
+    for (const [failure, title] of [
+        [new Error("net::ERR_CERT_AUTHORITY_INVALID"), "Kernel certificate verification failed"],
+        [new SyntaxError("Invalid JSON"), "Failed to query the kernel version"],
+        [{code: 0, data: 123}, "Failed to query the kernel version"],
+        [{code: -1}, "Failed to query the kernel version"],
+    ]) {
+        const fixture = setup(t, () => 100, {version: () => failure});
+        assert.equal(await fixture.run(), undefined);
+        assert.ok(fixture.events.some(e => Array.isArray(e) && e[1] === title));
+        assert.equal(fixture.requests(), 0);
+    }
+});
+
+test("a ready kernel hands off to the main window without waiting for the splash animation", async (t) => {
+    const fixture = setup(t, () => 100);
+    assert.equal(await fixture.run(), 6806);
+    assert.deepEqual(fixture.waits, []);
+});
+
 test("ordinary progress polling still waits for completion", async (t) => {
     const fixture = setup(t, request => request === 1 ? 50 : 100);
     assert.equal(await fixture.run(), 6806);
-    assert.deepEqual(fixture.waits, [100, 200]);
+    assert.deepEqual(fixture.waits, [100]);
     assert.equal(exits(fixture).length, 0);
 });
 
@@ -895,8 +1081,11 @@ test("a late successful response cannot complete a canceled startup", async (t) 
     assert.equal(exits(fixture).length, 1);
 });
 
-test("kernel exit while finishing the startup animation does not open the main window", async (t) => {
-    const fixture = setup(t, () => 100, {onSleep: (ms, state) => state.closeKernel(0)});
+test("kernel exit during the final progress response does not open the main window", async (t) => {
+    const fixture = setup(t, (_request, state) => {
+        state.closeKernel(0);
+        return 100;
+    });
     assert.equal(await fixture.run(), undefined);
     assert.equal(exits(fixture).length, 0);
 });
@@ -906,12 +1095,16 @@ test("a hanging kernel version request fails boot after the retry budget instead
     const run = fixture.run();
     await fixture.settleMicrotasks();
     assert.deepEqual(fixture.timerDelays(), [5000]);
-    for (let attempt = 0; attempt < 15; attempt++) {
-        fixture.advance(5000);
+    let elapsed = 0;
+    for (let attempt = 0; attempt < 6; attempt++) {
+        const [delay] = fixture.timerDelays();
+        elapsed += delay;
+        fixture.advance(delay);
         await fixture.settleMicrotasks();
     }
     assert.equal(await run, undefined);
-    assert.equal(fixture.versionRequests(), 15);
+    assert.equal(fixture.versionRequests(), 6);
+    assert.equal(elapsed + fixture.waits.reduce((sum, ms) => sum + ms, 0), VERSION_READY_TIMEOUT_MS);
     assert.equal(fixture.requests(), 0);
     assert.equal(exits(fixture).length, 1);
     assert.equal(fixture.window.destroyed, true);
@@ -922,7 +1115,7 @@ test("a hanging kernel version request logs the local TCP configuration for diag
     const fixture = setup(t, certificateChange, {version: () => ({hang: true})});
     const run = fixture.run();
     await fixture.settleMicrotasks();
-    for (let attempt = 0; attempt < 15; attempt++) {
+    for (let attempt = 0; attempt < 6; attempt++) {
         fixture.advance(5000);
         await fixture.settleMicrotasks();
     }
@@ -963,12 +1156,13 @@ test("body reads retain the timeout for both startup queries", async (t) => {
         const run = fixture.run();
         await fixture.settleMicrotasks();
         assert.deepEqual(fixture.timerDelays(), [5000]);
-        for (let attempt = 0; attempt < 15; attempt++) {
+        const attempts = version ? 6 : 15;
+        for (let attempt = 0; attempt < attempts; attempt++) {
             fixture.advance(5000);
             await fixture.settleMicrotasks();
         }
         assert.equal(await run, undefined);
-        assert.equal(version ? fixture.versionRequests() : fixture.requests(), 15);
+        assert.equal(version ? fixture.versionRequests() : fixture.requests(), attempts);
         assert.equal(exits(fixture).length, 1);
         assert.equal(fixture.timerCount(), 0);
     }

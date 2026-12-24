@@ -34,7 +34,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Virtual references mark potentially related text in the editor using existing reference anchor text, block names, and similar information. They support floating previews but do not automatically create actual block references."
+					"Data": "Suppose you name a block “Project plan”. When you type “Project plan” elsewhere, SiYuan can point you to that block without inserting a reference."
 				}
 			]
 		},
@@ -153,7 +153,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Search based on the anchor text/definition block text of the existing block ref, the name and alias of the block as keywords. If these keywords are searched on the plain text element of the current content block, it will be used as a virtual reference."
+					"Data": "SiYuan looks for matches in plain text. Keywords can come from existing reference text, the contents of referenced blocks, or block names and aliases."
 				}
 			]
 		},

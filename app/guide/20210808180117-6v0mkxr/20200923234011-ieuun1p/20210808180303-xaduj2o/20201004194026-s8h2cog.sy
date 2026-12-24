@@ -49,7 +49,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On this computer, open "
+					"Data": "In SiYuan, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -94,7 +94,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the running app. Keep the kernel running and use the address it opens, including its port."
+					"Data": ". Use the full address that opens in your browser, including the port."
 				}
 			]
 		},
@@ -108,7 +108,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After signing in, you should see the notebooks and documents in that kernel’s workspace. The browser uses the same server data. Closing the web page does not stop the kernel; keep it running for continued access."
+					"Data": "The browser and the app share a workspace. Keep the kernel running while using the browser. Closing the page leaves the kernel running."
 				}
 			]
 		},
@@ -359,7 +359,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Publish local kernel services on the public network through the \"intranet penetration\" technology (more troublesome and unstable, not recommended)"
+									"Data": "A network tunnel can expose your local instance. The connection may be unreliable for long-term use"
 								}
 							]
 						}
@@ -409,7 +409,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before embarking on these two solutions, please start with understanding SiYuan Technical Architecture (GitHub repo: siyuan-note/siyuan)."
+					"Data": "Before deploying, review SiYuan’s architecture in the siyuan-note/siyuan repository on GitHub."
 				}
 			]
 		},
@@ -553,7 +553,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", upload one JPEG, PNG or WebP image (up to 10 MiB and 16 megapixels) to customize the authentication page shown at startup and after locking. Click Built-in to choose a picture from the categorized document cover gallery. Built-in pictures are wide and are centered and cropped to fill the screen; portrait screens crop more of the picture."
+					"Data": ", upload one JPEG, PNG or WebP image (up to 10 MiB and 16 megapixels) to customize the authentication page shown at startup and after locking. Click Built-in to choose a picture from the categorized document cover gallery."
 				}
 			]
 		},
@@ -567,7 +567,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Selecting or uploading another image replaces it; click Reset to restore the default background. The wallpaper setting is shown when a password is configured or OIDC sign-in is enabled. With a custom wallpaper, the authentication page first shows the wallpaper and local time. Click, tap, or press a key to reveal the login panel; typing your password also keeps the first character."
+					"Data": "The wallpaper setting is shown when a password is configured or OIDC sign-in is enabled."
 				}
 			]
 		},
@@ -581,11 +581,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Without a wallpaper, or if the image fails to load, the usual login page appears directly."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Press "
+					"Data": "Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -594,7 +590,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to return from the login panel to the wallpaper and clock. Your password and captcha input are kept. Both directions use a short transition; the system preference to reduce motion is respected."
+					"Data": " to return from the login panel to the wallpaper and clock. Your password and captcha input are kept."
 				}
 			]
 		}

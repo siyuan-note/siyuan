@@ -34,10 +34,10 @@ import {ipcRenderer} from "electron";
 import type {App} from "../../../index";
 import {Constants} from "../../../constants";
 import {editorConfigApi} from "../../../config/tabs/editorRuntime";
-import {lockScreen} from "../../../dialog/processSystem";
+import {lockAllEncryptedNotebooks, lockScreen} from "../../../dialog/processSystem";
 import {newFile} from "../../../util/newFile";
 import {openAllFlashcards, openCard} from "../../../card/openCard";
-import {openFlashcardV2Management} from "../../../card/flashcardV2";
+import {openFlashcardV2Management, resumePreviousFlashcardReview} from "../../../card/flashcardV2";
 import {syncGuide} from "../../../sync/syncGuide";
 import {unsplitCurrentWnd, unsplitWnd} from "../../../menus/tab";
 import {openFile} from "../../../editor/util";
@@ -466,6 +466,9 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
         case "editReadonly":
             editorConfigApi.patch("editor.readOnly", !window.siyuan.config.editor.readOnly);
             return true;
+        case "lockAllEncryptedNotebooks":
+            void lockAllEncryptedNotebooks();
+            return true;
         case "lockScreen":
             lockScreen();
             return true;
@@ -477,6 +480,9 @@ export const globalCommand = (command: string, app: App, range?: Range, openOnly
             return true;
         case "flashcardReviewAll":
             openAllFlashcards(app, openOnly);
+            return true;
+        case "flashcardResumePreviousReview":
+            resumePreviousFlashcardReview(app);
             return true;
         case "flashcardManageCards":
             openFlashcardV2Management();

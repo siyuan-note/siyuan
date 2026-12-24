@@ -2,16 +2,16 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import test from "node:test";
-import {createSourceFile, forEachChild, isIfStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const preprocess = require("ifdef-loader/preprocessor").parse;
-const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("index.ts", readFileSync(join(__dirname, "index.ts"), "utf8"));
 let menuSource: string;
-const collect = (node: import("typescript").Node) => {
+const collect = (node: import("../../testSupport/typescript.mjs").Node) => {
     if (isIfStatement(node) && node.expression.getText(source) === "!protyle.options.backlinkData && !isEmbedMenu") {
         menuSource = node.getText(source);
     }
-    forEachChild(node, collect);
+    node.forEachChild(collect);
 };
 collect(source);
 assert.ok(menuSource);

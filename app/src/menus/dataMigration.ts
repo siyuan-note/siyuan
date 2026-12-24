@@ -34,7 +34,8 @@ const getImportButton = (type: string, accept: string) => `<button class="b3-but
 
 const openRepoKeyImport = (onComplete?: () => void) => {
     const dialog = openInputDialog({
-        title: `🔑 ${window.siyuan.languages.key}`,
+        titleIcon: "iconKey",
+        title: window.siyuan.languages.key,
         value: "",
         placeholder: window.siyuan.languages.keyPlaceholder,
         width: "520px",
@@ -104,6 +105,7 @@ export const openDataMigration = (options: IDataMigrationOptions = {}) => {
 </button>` : "";
     /// #endif
     const dialog = new Dialog({
+        titleIcon: "iconDatabaseBackup",
         title: window.siyuan.languages.dataMigration,
         content: `<div class="b3-dialog__content">
     <div class="b3-label__text">SiYuan</div>
@@ -186,6 +188,7 @@ export const openDataMigration = (options: IDataMigrationOptions = {}) => {
             return;
         }
         const targetDialog = new Dialog({
+            titleIcon: "iconNotebook",
             title: window.siyuan.languages.targetNotebook,
             content: `<div class="b3-dialog__content">
     <select class="b3-select fn__block">${notebookOptions}</select>

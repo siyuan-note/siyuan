@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {it} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 class Control {
     value = "";
@@ -167,11 +167,11 @@ it("places caller controls before the primary input", () => {
 
 for (const file of ["src/history/doc.ts", "src/history/history.ts"]) {
     it(`${file} keeps all page jump dialogs open for empty input and clamps valid pages`, () => {
-        const source = createSourceFile(file, readFileSync(file, "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(file, "utf8"));
         const dialogs: {onConfirm: (value: string, dialog: {destroy: () => void}) => void}[] = [];
         const pages: number[] = [];
         let messages = 0;
-        const visit = (node: import("typescript").Node) => {
+        const visit = (node: import("../testSupport/typescript.mjs").Node) => {
             if (isCallExpression(node) && node.expression.getText(source) === "openInputDialog" &&
                 node.arguments[0].getText(source).includes("jumpToPage")) {
                 runInNewContext(transpileModule(node.getText(source), {
@@ -186,7 +186,7 @@ for (const file of ["src/history/doc.ts", "src/history/history.ts"]) {
                     renderRepo: (element: unknown, page: number) => pages.push(page),
                 });
             }
-            forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(source);
         assert.equal(dialogs.length, 2);

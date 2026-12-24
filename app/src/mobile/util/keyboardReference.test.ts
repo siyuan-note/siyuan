@@ -3,10 +3,10 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, isVariableDeclaration, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCallExpression, isVariableDeclaration, Node, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getMobileToolbarContextPath} from "../../config/entryVisibility/mobileToolbarContext";
 
-const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"), ScriptTarget.Latest);
+const source = createSourceFile("keyboardToolbar.ts", readFileSync(join(__dirname, "keyboardToolbar.ts"), "utf8"));
 let handlerSource: string;
 let keyboardSource: string;
 let entriesSource: string;
@@ -21,7 +21,7 @@ const visit = (node: Node) => {
     if (isVariableDeclaration(node) && node.name.getText(source) === "applyKeyboardToolbarEntries") {
         entriesSource = node.initializer.getText(source);
     }
-    forEachChild(node, visit);
+    node.forEachChild(visit);
 };
 visit(source);
 assert.ok(handlerSource && keyboardSource && entriesSource);

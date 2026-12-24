@@ -3,7 +3,6 @@ import {addScript} from "../util/addScript";
 import {fetchPost} from "../../util/fetch";
 import {isBrowserRenderableImagePath} from "../../util/imageURL";
 import {copyPNGByLink, writeAssetToClipboard} from "../../menus/util";
-import {isEncryptedBox} from "../../util/pathName";
 import {createLivePhotoPlayer} from "./livePhoto";
 import {writeClipboardData} from "../util/compatibility";
 import {showMessage} from "../../dialog/message";
@@ -19,8 +18,7 @@ const getCopyFileMenu = (src: string) => {
         const path = decodeURIComponent(url.pathname);
         const box = url.searchParams.get("box");
         if (url.origin !== window.location.origin || !["http:", "https:"].includes(url.protocol) ||
-            !path.startsWith("/assets/") || path.includes("\\") || path.split("/").includes("..") ||
-            isEncryptedBox(box)) {
+            !path.startsWith("/assets/") || path.includes("\\") || path.split("/").includes("..")) {
             return;
         }
         const menu = writeAssetToClipboard(path.substring(1) + (box ? `?box=${encodeURIComponent(box)}` : ""));

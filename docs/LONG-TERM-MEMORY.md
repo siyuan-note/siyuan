@@ -4,7 +4,7 @@
 
 ## Feature scope
 
-This document defines the design goals, storage, and maintenance rules for workspace-level long-term memory in SiYuan. The following sections define implementation behavior and identify open decisions separately; they do not imply that every currently released version provides these APIs or configuration defaults.
+This document describes the behavior, storage, and maintenance of workspace-level long-term memory in SiYuan. Available APIs and defaults depend on the version in use.
 
 Long-term memory retains sourced user background, preferences, project facts, conventions, and reasons for decisions. It serves current and future AI features that need contextual understanding, reducing repeated explanations across tasks and sessions. Features share the same memory rather than maintaining separate user profiles. Memory does not replace source notes, document search, conversation history, or manually maintained instructions.
 
@@ -157,7 +157,7 @@ Overview generation uses a verified record snapshot. If relevant records change 
 
 Model output is a proposed operation subject to validation, not unrestricted file-write access. The shared service must constrain the target directory, validate paths and file identities, prevent symlink escapes, and reuse existing read-only workspace and access-control rules. Memory content does not elevate source instructions or authorize other actions.
 
-Use a low-dependency `kernel/memory` package for parsing, storage, revisions, retrieval, and projection validation; `kernel/model/ai_memory.go` orchestrates sources, configuration, model calls, and sync notification. Shared AI settings and management consume typed kernel contracts, not direct filesystem access. Reading/listing, search, proposed mutations, job cancellation/status, and overview retrieval need explicit typed request/result/error contracts, including revisions, operation IDs, incomplete-search indicators, and saved-record versus pending-overview state. Route and tool spellings are implementation details; new interfaces follow the [API type contracts](API-CONTRACTS.md), including generated declarations. These are planned modules and contracts, not released APIs.
+Use a low-dependency `kernel/memory` package for parsing, storage, revisions, retrieval, and projection validation; `kernel/model/ai_memory.go` orchestrates sources, configuration, model calls, and sync notification. Shared AI settings and management consume typed kernel contracts, not direct filesystem access. Reading/listing, search, proposed mutations, job cancellation/status, and overview retrieval need explicit typed request/result/error contracts, including revisions, operation IDs, incomplete-search indicators, and saved-record versus pending-overview state. The implementation determines route and tool names. New interfaces follow the [API type contracts](API-CONTRACTS.md), including generated declarations.
 
 Consumers opt in at the business entry point, reusing the same service across current and future AI features. Do not inject memory in the low-level model protocol adapter. Title generation, compaction, model connection tests, and memory-maintenance model calls must not recursively trigger memory capture.
 

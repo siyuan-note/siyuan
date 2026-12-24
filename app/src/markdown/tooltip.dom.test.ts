@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string, themes: string[]) => {
     const check: typeof assert = require("node:assert/strict");
@@ -50,6 +50,12 @@ const browserCases = async (source: string, css: string, themes: string[]) => {
                 document.body.append(expected);
                 check.equal(style.color, getComputedStyle(expected).color);
                 check.equal(style.backgroundColor, getComputedStyle(expected).backgroundColor);
+                if (index === 0) {
+                    expected.style.color = "var(--b3-theme-on-background)";
+                    expected.style.backgroundColor = "var(--b3-theme-background)";
+                    check.equal(style.color, getComputedStyle(expected).color);
+                    check.equal(style.backgroundColor, getComputedStyle(expected).backgroundColor);
+                }
                 expected.remove();
                 check.equal(tooltip.textContent, edge.dataset.tooltip);
                 check.equal(tooltip.querySelector("tag"), null);
@@ -63,7 +69,28 @@ const browserCases = async (source: string, css: string, themes: string[]) => {
         }
     }
     await ipcRenderer.invoke("tooltip-zoom", 1);
-    edge.style.left = "50px"; edge.style.top = "60px"; edge.disabled = true;
+    edge.style.left = "50px";
+    edge.style.top = "60px";
+    edge.dataset.position = "4south";
+    edge.dataset.tooltip = "Short label";
+    await tick();
+    const assertGap = (expected: number) => check.equal(parseFloat(tooltip.style.top) - edge.getBoundingClientRect().bottom, expected);
+    hover(edge);
+    assertGap(4);
+    edge.dataset.tooltip = "Updated hover label";
+    await tick();
+    assertGap(4);
+    edge.dispatchEvent(new FocusEvent("focusin", {bubbles: true}));
+    assertGap(4);
+    edge.dispatchEvent(new FocusEvent("focusout", {bubbles: true}));
+
+    edge.style.top = "2px";
+    edge.dataset.position = "north";
+    await tick();
+    hover(edge);
+    assertGap(0.5);
+
+    edge.style.top = "60px"; edge.disabled = true;
     edge.dataset.tooltip = "Unavailable in source mode";
     await tick();
     await ipcRenderer.invoke("tooltip-hover", 10, 10);

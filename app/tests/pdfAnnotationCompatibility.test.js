@@ -61,7 +61,7 @@ async function runElectron() {
             {ids: [], label: null, reads: 1},
             {ids: null, label: null, reads: 1},
         ]);
-        const {transpileModule, ModuleKind, ScriptTarget} = require("typescript");
+        const {transpileModule, ModuleKind, ScriptTarget} = require("../src/testSupport/typescript.mts");
         const transpile = source => transpileModule(source, {
             compilerOptions: {module: ModuleKind.ESNext, target: ScriptTarget.ES2022},
         }).outputText;

@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (sources: string[]) => {
     const check: typeof assert = require("node:assert/strict");
@@ -74,6 +74,19 @@ const browserCases = async (sources: string[]) => {
     disposeAgain();
     check.equal(active(), false);
     document.body.style.cssText = "--b3-font-size:16px;--mobile-top-safe-area:20px;--mobile-bottom-bar-safe-area:30px";
+    document.body.innerHTML = `<div class="b3-menu b3-menu--fullscreen b3-menu--sheet" data-name="breadcrumb-mobile-path" style="height:360px;transition:none">
+<div class="b3-menu__title b3-menu__title--root"></div><div class="b3-menu__items b3-menu__items--menu">
+<button class="b3-menu__item">Notebook</button><button class="b3-menu__item">Document</button></div></div>`;
+    const pathMenu = document.querySelector<HTMLElement>(".b3-menu--sheet");
+    const items = pathMenu.querySelector<HTMLElement>(".b3-menu__items");
+    check.equal(items.clientHeight, items.scrollHeight, "short paths show every entry");
+    check.ok(pathMenu.clientHeight < 300, "short paths do not reserve a half-empty sheet");
+    pathMenu.classList.add("b3-menu--expanded");
+    check.equal(pathMenu.clientHeight, 360, "explicitly expanding a short path preserves the selected height");
+    pathMenu.classList.remove("b3-menu--expanded");
+    items.innerHTML = items.innerHTML.repeat(8);
+    check.equal(pathMenu.clientHeight, 360, "long paths respect the available height");
+    check.ok(items.scrollHeight > items.clientHeight);
     document.body.innerHTML = `<div class="mobile-bottom-sheet-dialog b3-dialog--open"><div class="b3-dialog">
 <div class="b3-dialog__scrim"></div><div class="b3-dialog__container mobile-bottom-sheet" style="width:100vw">
 <div class="b3-menu__title b3-menu__title--root"></div><div class="b3-dialog__header">Title</div>
@@ -137,6 +150,7 @@ const browserCases = async (sources: string[]) => {
     document.body.innerHTML = markup;
     const flashcard = document.querySelector<HTMLElement>(".mobile-bottom-sheet-dialog");
     flashcard.dataset.key = "dialog-opencard";
+    flashcard.dataset.flashcardV2Review = "";
     const flashcardPanel = flashcard.querySelector<HTMLElement>(".mobile-bottom-sheet");
     flashcardPanel.querySelector(".b3-dialog__body").innerHTML = `<div class="card__main" style="height:100%">
 <div class="card__block protyle fn__flex-1"><div class="protyle-content">Card</div></div>
@@ -155,8 +169,9 @@ const browserCases = async (sources: string[]) => {
     dependencies.getMobileToolbarPaddingElement({element: editor})?.style.setProperty("padding-bottom", "48px");
     check.equal(gap(), normalGap, "the flashcard drawer already positions its ratings above the keyboard toolbar");
     flashcardPanel.querySelector(".b3-dialog__body").innerHTML = `<div class="b3-dialog__content fn__flex-column card__v2-session">
-<div class="card__v2-session-header"><button data-type="review-info">Review</button></div>
-<div data-flashcard-info class="card__v2-session-info" hidden><button data-flashcard-counter>Progress</button>
+<div class="card__v2-session-header toolbar toolbar--border"><span class="toolbar__title">Flashcards</span></div>
+<div class="protyle-breadcrumb card__v2-session-meta"><button data-type="review-info">Breadcrumb</button><button data-flashcard-counter>Progress</button></div>
+<div data-flashcard-info class="card__v2-session-info" hidden>
 <div class="card__v2-session-breadcrumb card__v2-session-path"><div data-flashcard-path>Document</div></div></div>
 <div class="fn__flex fn__flex-1 card__v2-session-body"><div class="card__block fn__flex-1 card__v2-session-content">Prompt</div></div>
 <div class="card__v2-session-footer"><div class="fn__flex card__action card__v2-session-actions"><button class="b3-button">Show answer</button></div>
@@ -166,7 +181,7 @@ const browserCases = async (sources: string[]) => {
         info.hidden = !open;
         const face = flashcardPanel.querySelector(".card__v2-session-body").getBoundingClientRect();
         const footer = flashcardPanel.querySelector(".card__v2-session-footer").getBoundingClientRect();
-        check.ok(face.height >= 40, `review info open=${open} must leave room for the card face (height ${face.height})`);
+        check.ok(face.height >= 40, `breadcrumb open=${open} must leave room for the card face (height ${face.height})`);
         check.ok(footer.bottom <= flashcardPanel.getBoundingClientRect().bottom + 1, "review controls fit in the sheet");
     }
     flashcardLayout.dispose();
@@ -176,7 +191,6 @@ const browserCases = async (sources: string[]) => {
     document.body.classList.remove("mobile-keyboard--open");
     check.equal(getComputedStyle(flashcardPanel).paddingBottom, "48px",
         "flashcard ratings regain the Android navigation inset after input ends");
-    flashcard.dataset.flashcardV2Review = "";
     flashcardPanel.style.width = "320px";
     flashcardPanel.querySelector(".b3-dialog__body").innerHTML = `<div class="b3-dialog__content fn__flex-column card__v2-session">
 <div class="card__v2-session-content fn__flex-1">Question</div>

@@ -3,15 +3,14 @@ const {readFileSync} = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 
 const directory = path.join(__dirname, "../src/protyle/render/av");
 const compile = text => ts.transpileModule(text, {
     compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
 }).outputText;
 const extract = (file, names) => {
-    const source = ts.createSourceFile(file, readFileSync(path.join(directory, file), "utf8"),
-        ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(path.join(directory, file), "utf8"));
     const statements = source.statements.filter(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
     assert.equal(statements.length, names.length, file);
@@ -21,10 +20,11 @@ const functions = [
     extract("cell.ts", ["genCellValueByElement", "genCellValue",
         "createCellInputTarget", "captureAVCellInput", "updateCellsValue"]),
     extract("openMenuPanel.ts", ["openMenuPanel"]),
-    extract("date.ts", ["normalizeDateDraft", "bindDateEvent", "getFullYearTime"]),
+    extract("date.ts", ["bindDateEvent", "getFullYearTime"]),
     extract("lunarDate.ts", ["bindLunarDateEvent"]),
     extract("panels/date.ts", ["datePanel"]),
-    extract("select.ts", ["bindSelectEvent", "removeCellOption", "addColOptionOrCell", "setColOption"]),
+    extract("select.ts", ["selectPanels", "selectionKey", "getSelectCellValue", "filterSelectHTML", "getSelectHTML",
+        "bindSelectEvent", "removeCellOption", "addColOptionOrCell", "setColOption"]),
     extract("relation.ts", ["getRelationCellScope", "getRelationValue", "setRelationCell"]),
     extract("asset.ts", ["getVisibleAssetValues", "isAssetCellMenuCurrent", "getAssetHTML", "resolveAssetCellElement", "updateAssetCell", "editAssetItem",
         "captureAssetCellUpload", "captureAVAssetUploadHandler", "getUploadedAssetValues"]),
@@ -155,9 +155,9 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         ...load("capabilities"), ...load("cellValue"), ...load("batchValue"), ...load("dragFillValue"),
         ...load("viewType"), ...load("dateSubmit"), ...load("selectionState"), ...load("panelTarget"),
         ...load("assetUploadTarget"), ...load("relationPosition"),
+        normalizeDateDraft: load("../../../datePicker/model").normalizeDateDraft,
         escapeHtmlTextAndAttr: load("../../../util/escape").escapeHtmlTextAndAttr,
         document, window, CustomEvent, setTimeout,
-        cellValues: plain(values),
         getAVData: () => state.data,
         getAVHostIdentity: target => target.dataset.avHost || target.dataset.nodeId,
         getAVCellEditorOwner: () => owner, getAVRelationHost: () => state.relationHost,
@@ -199,7 +199,7 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
             open() {}
             fullscreen() {}
         },
-        getSelectHTML: () => "", setSelectMenuPosition() {},
+        getAVColorStyle: () => "", setSelectMenuPosition() {},
         getInlineDateType, getInlineDateValue, setInlineDateValue, validateInlineDateInput,
         // 几何/ResizeObserver 在 datePosition.dom.test.ts 验证；这里保留宿主绑定与释放契约。
         bindDatePanelPosition: (menuElement, getAnchor) => {
@@ -243,7 +243,7 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         showMessage: message => assert.fail(`unexpected message: ${message}`),
     };
     const api = runInNewContext(compiledFunctions + "\n({openMenuPanel, bindDateEvent, datePanel, updateCellsValue," +
-        "bindSelectEvent, addColOptionOrCell, removeCellOption, setColOption, setRelationCell, updateAssetCell, captureAssetCellUpload," +
+        "getSelectHTML, bindSelectEvent, addColOptionOrCell, removeCellOption, setColOption, setRelationCell, updateAssetCell, captureAssetCellUpload," +
         "getAssetHTML, editAssetItem, captureAVCellInput, captureAVAssetUploadHandler});", context);
     api.openMenuPanel({type: type === "mAsset" ? "asset" : type === "mSelect" ? "select" : type,
         protyle, blockElement: block, cellElements: cells});
@@ -251,6 +251,7 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
     const panel = element();
     menu.closest = selector => selector === ".av__panel" ? panel : null;
     context.setAVCellPanelTarget(panel, block, cells);
+    if (type === "select" || type === "mSelect") menu.innerHTML = api.getSelectHTML(columns, cells, true, block);
     if (type === "mAsset") api.getAssetHTML(cells);
     const unmount = () => cells.forEach(cell => {cell.isConnected = false;});
     const select = () => api.addColOptionOrCell(protyle, state.data, cells,
@@ -274,8 +275,12 @@ const fixture = (type, {count = 1, batch = "", groups = false, cached = true, re
         inputs[2].checked = false;
         inputs[3].checked = false;
         const host = element();
-        const menuElement = {querySelectorAll: () => inputs,
-            querySelector: selector => selector === "[data-date-inline]" ? host : null};
+        const confirm = element();
+        const menuElement = {
+            querySelectorAll: selector => selector === "[data-date-endpoint]" ? inputs.slice(0, 2) : [],
+            querySelector: selector => ({"[data-date-end]": inputs[2], "[data-date-include-time]": inputs[3],
+                "[data-date-inline]": host, "[data-date-confirm]": confirm})[selector],
+        };
         const panelContext = {options: {protyle, blockElement: block, cellElements: cells, requireExplicitChange: true},
             data: state.data, fields: columns, menuElement, cellRect: cells.at(-1).getBoundingClientRect()};
         api.datePanel.bind(panelContext);
@@ -418,6 +423,51 @@ test("date clear action keeps its stable target after unmount", () => {
     {event: {preventDefault() {}, stopPropagation() {}}});
     assert.equal(f.transactions[0].operations[0].data.date.isNotEmpty, false);
     assert.equal(f.transactions[0].undo[0].data.date.content, 123);
+});
+
+for (const mobile of [false, true]) {
+    test(`multi-select keeps consecutive choices across delayed refreshes (${mobile ? "mobile" : "desktop"})`, () => {
+        const f = fixture("mSelect");
+        f.context.isMobile = () => mobile;
+        const cell = f.rows[0].cells[0];
+        const names = ["bilibili", "小红书", "视频号", "知乎"];
+        f.columns[0].options = [...names, "YouTube"].map(name => ({name, color: "1"}));
+        cell.value.mSelect = [];
+        f.cells[0].dataset.cellValue = encodeURIComponent(JSON.stringify(cell.value));
+        f.api.getSelectHTML(f.columns, f.cells, true, f.block);
+        const add = name => f.api.addColOptionOrCell(f.protyle, f.state.data, f.cells,
+            element({name, color: "1"}), f.menu, f.block);
+        names.slice(0, 3).forEach(add);
+        // 第一次选择触发的刷新在第三次点击后才返回。
+        cell.value = plain(f.transactions[0].operations[0].data);
+        cell.value.id = "refreshed-id";
+        add(names[3]);
+        assert.equal(f.transactions[3].operations[0].id, "refreshed-id");
+        assert.deepEqual(plain(f.transactions[3].operations[0].data.mSelect), names.map(option));
+        assert.deepEqual(plain(f.transactions[3].undo[0].data.mSelect), names.slice(0, 3).map(option));
+        assert.deepEqual(Array.from(f.menu.innerHTML.matchAll(/data-content="([^"]+)"/g), match => match[1]), names);
+        assert.equal(f.menu.innerHTML.match(/b3-menu__checked/g).length, 4);
+
+        cell.value = plain(f.transactions[1].operations[0].data);
+        f.api.removeCellOption(f.protyle, f.cells, element({content: names[1]}), f.block);
+        assert.deepEqual(plain(f.transactions[4].undo[0].data.mSelect), names.map(option));
+        const remaining = [names[0], names[2], names[3]];
+        assert.deepEqual(plain(cell.value.mSelect), remaining.map(option));
+        cell.value = plain(f.transactions[3].operations[0].data);
+        add("YouTube");
+        assert.deepEqual(plain(cell.value.mSelect), [...remaining, "YouTube"].map(option));
+        assert.deepEqual(plain(f.transactions[0].operations[0].data.mSelect), [option(names[0])]);
+    });
+}
+
+test("multi-select starts from the refreshed selection when the panel reopens", () => {
+    const f = fixture("mSelect");
+    f.save();
+    const cell = f.rows[0].cells[0];
+    cell.value = plain(f.transactions[0].undo[0].data);
+    f.api.getSelectHTML(f.columns, f.cells, true, f.block);
+    f.api.addColOptionOrCell(f.protyle, f.state.data, f.cells, element({name: "next", color: "1"}), f.menu, f.block);
+    assert.deepEqual(plain(cell.value.mSelect), [option("old-0"), option("next")]);
 });
 
 test("multi-select chip removal and repeated saves read current values while offscreen", () => {

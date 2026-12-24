@@ -22,7 +22,8 @@ import (
 	"strings"
 
 	"github.com/klauspost/compress/zstd"
-	_ "github.com/mattn/go-sqlite3"
+	"github.com/mattn/go-sqlite3"
+	"golang.org/x/text/cases"
 	"google.golang.org/protobuf/encoding/protowire"
 )
 
@@ -36,7 +37,23 @@ const (
 	maxAnkiCardCount      = 1_000_000
 	maxAnkiReviewCount    = 2_000_000
 	maxAnkiRecordCount    = 2_000_000
+	ankiSQLiteDriver      = "siyuan_anki_sqlite3"
 )
+
+func init() {
+	sql.Register(ankiSQLiteDriver, &sqlite3.SQLiteDriver{ConnectHook: func(conn *sqlite3.SQLiteConn) error {
+		// Anki 的集合索引使用完整 Unicode 大小写折叠进行比较。
+		fold := cases.Fold()
+		return conn.RegisterCollation("unicase", func(a, b string) int {
+			return strings.Compare(fold.String(a), fold.String(b))
+		})
+	}})
+}
+
+func openAnkiCollection(collectionPath string) (*sql.DB, error) {
+	dsn := "file:" + filepath.ToSlash(collectionPath) + "?mode=ro&immutable=1&_query_only=1"
+	return sql.Open(ankiSQLiteDriver, dsn)
+}
 
 // AnkiPackagePreview 保存导入确认前不含笔记正文的集合结构与兼容性报告。
 type AnkiPackagePreview struct {
@@ -143,15 +160,11 @@ func PreviewAnkiPackage(ctx context.Context, packagePath string) (AnkiPackagePre
 	preview.PackageDigest = digest
 	preview.CollectionEntry = collection.Name
 	if media != nil {
-		mapping, readErr := readLimitedZipEntry(media, maxAnkiMediaMapSize)
+		mapping, _, readErr := readAnkiMediaMap(media, collection.Name == "collection.anki21b")
 		if readErr != nil {
 			return AnkiPackagePreview{}, readErr
 		}
-		var files map[string]string
-		if len(mapping) != 0 && json.Unmarshal(mapping, &files) != nil {
-			return AnkiPackagePreview{}, errors.New("Anki media map is invalid")
-		}
-		preview.MediaCount = len(files)
+		preview.MediaCount = len(mapping)
 	}
 	return preview, nil
 }
@@ -187,9 +200,8 @@ func inspectAnkiArchive(files []*zip.File) (collection, media *zip.File, err err
 	return nil, nil, errors.New("Anki package has no supported collection database")
 }
 
-func previewAnkiCollection(ctx context.Context, path string) (AnkiPackagePreview, error) {
-	dsn := "file:" + filepath.ToSlash(path) + "?mode=ro&immutable=1&_query_only=1"
-	db, err := sql.Open("sqlite3", dsn)
+func previewAnkiCollection(ctx context.Context, collectionPath string) (AnkiPackagePreview, error) {
+	db, err := openAnkiCollection(collectionPath)
 	if err != nil {
 		return AnkiPackagePreview{}, err
 	}
@@ -323,6 +335,7 @@ func parseModernAnkiModels(ctx context.Context, db *sql.DB) ([]ankiModel, error)
 	if err = rows.Err(); err != nil {
 		return nil, err
 	}
+	// Anki 按牌组导出时可能保留未导出笔记类型的字段和模板，只读取卡包中定义的笔记类型。
 	fieldRows, err := db.QueryContext(ctx, "SELECT ntid, ord, name FROM fields ORDER BY ntid, ord")
 	if err != nil {
 		return nil, fmt.Errorf("read modern Anki fields: %w", err)
@@ -337,12 +350,9 @@ func parseModernAnkiModels(ctx context.Context, db *sql.DB) ([]ankiModel, error)
 			_ = fieldRows.Close()
 			return nil, err
 		}
-		model := models[noteTypeID]
-		if model == nil {
-			_ = fieldRows.Close()
-			return nil, fmt.Errorf("modern Anki field references missing note type [%d]", noteTypeID)
+		if model := models[noteTypeID]; model != nil {
+			model.Flds = append(model.Flds, field)
 		}
-		model.Flds = append(model.Flds, field)
 	}
 	if err = fieldRows.Err(); err != nil {
 		_ = fieldRows.Close()
@@ -371,6 +381,10 @@ func parseModernAnkiModels(ctx context.Context, db *sql.DB) ([]ankiModel, error)
 			_ = templateRows.Close()
 			return nil, err
 		}
+		model := models[noteTypeID]
+		if model == nil {
+			continue
+		}
 		var parseErr error
 		if template.QFmt, _, parseErr = ankiProtoString(config, 1); parseErr == nil {
 			template.AFmt, _, parseErr = ankiProtoString(config, 2)
@@ -385,11 +399,6 @@ func parseModernAnkiModels(ctx context.Context, db *sql.DB) ([]ankiModel, error)
 			_ = templateRows.Close()
 			return nil, fmt.Errorf("decode modern Anki template [%d:%d]: %w", noteTypeID, template.Ord,
 				parseErr)
-		}
-		model := models[noteTypeID]
-		if model == nil {
-			_ = templateRows.Close()
-			return nil, fmt.Errorf("modern Anki template references missing note type [%d]", noteTypeID)
 		}
 		model.Tmpls = append(model.Tmpls, template)
 	}
@@ -602,25 +611,6 @@ func extractAnkiCollection(entry *zip.File, target string, limit uint64) error {
 		return errors.New("Anki collection database exceeds its size limit")
 	}
 	return nil
-}
-
-func readLimitedZipEntry(entry *zip.File, limit uint64) ([]byte, error) {
-	if entry.UncompressedSize64 > limit {
-		return nil, errors.New("Anki media map is too large")
-	}
-	reader, err := entry.Open()
-	if err != nil {
-		return nil, err
-	}
-	defer reader.Close()
-	data, err := io.ReadAll(io.LimitReader(reader, int64(limit)+1))
-	if err != nil {
-		return nil, err
-	}
-	if len(data) > int(limit) {
-		return nil, errors.New("Anki media map exceeds its size limit")
-	}
-	return data, nil
 }
 
 func digestFile(path string) (string, error) {

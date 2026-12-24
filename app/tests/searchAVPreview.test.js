@@ -4,7 +4,7 @@ const path = require("node:path");
 const os = require("node:os");
 
 const sources = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     return Object.fromEntries(["search/util", "search/avPreview", "boot/globalEvent/searchKeydown",
         "protyle/util/onGet", "protyle/util/renderContent", "protyle/render/searchMarkRender"]
         .map(name => [name, ts.transpileModule(readFileSync(path.join(__dirname, "../src", name + ".ts"), "utf8"), {

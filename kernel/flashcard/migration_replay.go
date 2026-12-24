@@ -100,7 +100,7 @@ func replayLegacyPreparation(batch *OperationBatch) (legacyMigrationVariant, leg
 		return variant, replay, nil
 	}
 
-	if err := validateLegacyReplayPreparation(original, &payload); err != nil {
+	if err := validateLegacyReplayPreparation(original, &payload, false); err != nil {
 		return variant, replay, err
 	}
 	variant = legacyMigrationVariant{payload.MigrationID, payload.RecordDigest}
@@ -122,11 +122,11 @@ func replayLegacyPreparation(batch *OperationBatch) (legacyMigrationVariant, leg
 }
 
 // 分段已经校验结构和规范载荷，迁移候选的每条修订至多有一个父修订，记录可直接编码。
-func validateLegacyReplayPreparation(records []Change, payload *MigrationPreparedPayload) error {
+func validateLegacyReplayPreparation(records []Change, payload *MigrationPreparedPayload, allowEmpty bool) error {
 	if strings.TrimSpace(payload.MigrationID) == "" {
 		return errors.New("legacy migration plan identity is incomplete")
 	}
-	if len(records) == 0 {
+	if len(records) == 0 && !allowEmpty {
 		return errors.New("operation must contain at least one change")
 	}
 	digest, err := legacyReplayRecordDigest(records)
@@ -136,7 +136,7 @@ func validateLegacyReplayPreparation(records []Change, payload *MigrationPrepare
 	if digest != payload.RecordDigest {
 		return errors.New("legacy migration plan record digest changed")
 	}
-	if payload.EntityCount+payload.ReviewEventCount != len(records) {
+	if payload.EntityCount < 0 || payload.ReviewEventCount < 0 || payload.EntityCount+payload.ReviewEventCount != len(records) {
 		return errors.New("legacy migration prepared event does not match its records")
 	}
 	return nil
@@ -154,6 +154,25 @@ type legacyMigrationCollision struct {
 	full, incremental []int
 }
 
+// 旧全量迁移包含内置模板和预设，旧增量迁移至少有一个带父修订的实体。
+func legacyPreparationShape(batch *OperationBatch) (incremental, valid bool) {
+	var hasParents, hasTemplate, hasPreset bool
+	for _, change := range batch.Changes[:len(batch.Changes)-1] {
+		if revision := change.Revision; revision != nil {
+			if revision.Deleted || len(revision.ParentRevisionIDs) > 1 ||
+				revision.RevisionID != OperationRevisionID(batch.OperationID, revision.EntityType, revision.EntityID) {
+				return false, false
+			}
+			hasParents = hasParents || len(revision.ParentRevisionIDs) == 1
+			hasTemplate = hasTemplate || revision.EntityType == EntityCardTemplate && revision.EntityID == legacyQuickTemplateID
+			hasPreset = hasPreset || revision.EntityType == EntitySchedulerPreset && revision.EntityID == legacyPresetID
+		} else if change.Event == nil || change.Event.EventType != EventReview {
+			return false, false
+		}
+	}
+	return hasParents, hasParents || hasTemplate && hasPreset
+}
+
 func findLegacyMigrationCollision(batches []OperationBatch, indexes []int) (legacyMigrationCollision, error) {
 	var pair legacyMigrationCollision
 	var inputs []LegacyFileFingerprint
@@ -168,31 +187,19 @@ func findLegacyMigrationCollision(batches []OperationBatch, indexes []int) (lega
 		} else if !sameLegacyFingerprints(inputs, payload.InputFiles) {
 			return legacyMigrationCollision{}, nil
 		}
-		var hasParents, hasTemplate, hasPreset bool
-		for _, change := range batch.Changes[:len(batch.Changes)-1] {
-			if revision := change.Revision; revision != nil {
-				if revision.Deleted || len(revision.ParentRevisionIDs) > 1 ||
-					revision.RevisionID != OperationRevisionID(batch.OperationID, revision.EntityType, revision.EntityID) {
-					return legacyMigrationCollision{}, nil
-				}
-				hasParents = hasParents || len(revision.ParentRevisionIDs) == 1
-				hasTemplate = hasTemplate || revision.EntityType == EntityCardTemplate && revision.EntityID == legacyQuickTemplateID
-				hasPreset = hasPreset || revision.EntityType == EntitySchedulerPreset && revision.EntityID == legacyPresetID
-			} else if change.Event == nil || change.Event.EventType != EventReview {
-				return legacyMigrationCollision{}, nil
-			}
+		incremental, valid := legacyPreparationShape(batch)
+		if !valid {
+			return legacyMigrationCollision{}, nil
 		}
 		group := &pair.full
-		if hasParents {
+		if incremental {
 			group = &pair.incremental
-		} else if !hasTemplate || !hasPreset {
-			return legacyMigrationCollision{}, nil
 		}
 		if len(*group) > 0 && batches[(*group)[0]].OperationDigest != batch.OperationDigest {
 			return legacyMigrationCollision{}, nil
 		}
 		if len(*group) == 0 {
-			if err = validateLegacyReplayPreparation(batch.Changes[:len(batch.Changes)-1], &payload); err != nil {
+			if err = validateLegacyReplayPreparation(batch.Changes[:len(batch.Changes)-1], &payload, false); err != nil {
 				return legacyMigrationCollision{}, err
 			}
 		}

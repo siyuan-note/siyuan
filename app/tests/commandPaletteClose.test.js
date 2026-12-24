@@ -3,7 +3,7 @@ const { readFileSync } = require("node:fs");
 const path = require("node:path");
 const { test } = require("node:test");
 const { runInNewContext } = require("node:vm");
-const ts = require("typescript");
+const ts = require("../src/testSupport/typescript.mts");
 function fixture(delay, mobile = false) {
     const log = [];
     let now = 0;
@@ -114,6 +114,7 @@ function fixture(delay, mobile = false) {
     const command = { id: "core.insert.assets", label: () => "Assets" };
     const context = {};
     const { commandPanel } = load("boot/globalEvent/command/panel.ts", {
+        "../../../search/tip": load("search/tip.ts", {"../util/escape": load("util/escape.ts")}),
         "../../../dialog": { Dialog }, "../../../util/functions": { isMobile: () => mobile },
         "../../../constants": { Constants }, "../../../util/upDownHint": { upDownHint() { } },
         "../../../util/keymapBindings": {},

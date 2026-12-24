@@ -2,7 +2,44 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {compile, Logger} from "sass";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
+import {browserSources, canRunBrowser, runBrowserCase} from "../../datePicker/test/browser";
+
+test("preview keeps keyboard focus separate from device selection on a narrow toolbar", {
+    timeout: 45000, skip: !canRunBrowser,
+}, async () => {
+    const css = readFileSync("appearance/themes/midnight/theme.css", "utf8") +
+        compile("src/assets/scss/base.scss", {logger: Logger.silent}).css;
+    const result = await runBrowserCase(async (sources, style) => {
+        document.head.innerHTML = "<style>" + style + "</style>";
+        Object.assign(window, {siyuan: {languages: {desktop: "Desktop", tablet: "Tablet", mobile: "Mobile"}}});
+        const api = {} as {Preview: new (options: unknown) => {element: HTMLElement}};
+        new Function("exports", "require", sources.preview)(api, () => ({hasTopClosestByAttribute: (): null => null}));
+        let customClicked = false;
+        const actions = ["desktop", "tablet", "mobile", "mp-wechat", "zhihu", "yuque",
+            {key: "custom", className: "custom", text: "Custom", click: () => { customClicked = true; }}];
+        const {element} = new api.Preview({options: {classes: {}, preview: {actions}}});
+        element.classList.remove("fn__none");
+        document.body.append(element);
+        const toolbar = element.querySelector<HTMLElement>(".protyle-preview__action");
+        const [desktop, tablet, mobile, copy, , , custom] = toolbar.querySelectorAll("button");
+        tablet.focus();
+        if (desktop.getAttribute("aria-pressed") !== "true" || tablet.getAttribute("aria-pressed") !== "false" ||
+            getComputedStyle(tablet).outlineStyle !== "solid" || getComputedStyle(desktop).color === getComputedStyle(tablet).color) {
+            throw Error("Focusing the next device should not hide or change the selected device");
+        }
+        mobile.click();
+        if (element.dataset.device !== "mobile" || desktop.getAttribute("aria-pressed") !== "false" ||
+            mobile.getAttribute("aria-pressed") !== "true" || !mobile.classList.contains("protyle-preview__action--current") ||
+            copy.hasAttribute("aria-pressed") || copy.offsetHeight < 24 || toolbar.scrollWidth > toolbar.clientWidth) {
+            throw Error("Device selection, copy buttons or wrapping regressed");
+        }
+        custom.click();
+        return String(customClicked && custom.classList.contains("custom") && !custom.hasAttribute("aria-pressed"));
+    }, browserSources({preview: "src/protyle/preview/index.ts"}), css, {width: 320, show: false});
+    assert.match(result, /true/);
+});
 
 test("preview completion waits for its delayed request and database rendering and reports request failures", async () => {
     for (const failure of [false, true]) {

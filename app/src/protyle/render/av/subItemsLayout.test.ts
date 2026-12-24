@@ -6,14 +6,14 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import * as sass from "sass";
 import {isAVDateType, isAVTextType} from "./capabilities";
 
 const getRowsHTML = () => {
     const languages = new Proxy({}, {get: (_target, key) => String(key)});
     const escape = (value: string) => value;
-    const source = ts.createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile("cell.ts", readFileSync("src/protyle/render/av/cell.ts", "utf8"));
     const statement = source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === "renderCell"));
     const renderCell = runInNewContext(ts.transpileModule(statement.getText(source).replace(/^export /, ""), {
@@ -39,14 +39,21 @@ const getRowsHTML = () => {
         return exports;
     };
     load<typeof import("./entryIcon")>("entryIcon");
-    load<typeof import("./subItemsState")>("subItemsState");
+    const state = load<typeof import("./subItemsState")>("subItemsState");
     const {getRowHTML} = load<typeof import("./row")>("row");
     const result = ["table", "list"].map(type => {
         const data = {columns: [{id: "title", type: "block", width: "340px", wrap: true, align: "left"}], showIcon: false} as IAVTable;
-        const rows = [0, 2].flatMap(depth => [false, true].map(leaf => getRowHTML({type: type as TAVView, data, rowIndex: depth, row: {
-            id: `${type}-${leaf ? "leaf-" : ""}${depth}`, hierarchy: {depth, expanded: false, childCount: leaf ? 0 : 2, context: false},
-            cells: [{id: "value", valueType: "block", value: {type: "block", isDetached: true, block: {content: "Title"}}}],
-        } as IAVRow}))).join("");
+        data.nested = {} as IAVTable["nested"];
+        data.rows = [0, 1, 2, 2, 0].map((depth, index) => {
+            const leaf = index >= 3;
+            return {
+                id: `${type}-${leaf ? "leaf-" : ""}${depth}`, hierarchy: {depth, filterMismatch: index === 2, expanded: index < 2, childCount: leaf ? 0 : 2, context: false},
+                cells: [{id: "value", valueType: "block", value: {type: "block", isDetached: true, block: {content: "Title"}}}],
+            } as IAVRow;
+        });
+        state.reconcileSubItems({toggleAttribute() {}, hasAttribute: () => false} as unknown as HTMLElement,
+            {options: {}} as IProtyle, {view: data} as IAV, "query");
+        const rows = data.rows.map((row, rowIndex) => getRowHTML({type: type as TAVView, data, rowIndex, row})).join("");
         const footer = "<div class=\"av__row--util\"><div class=\"av__colsticky\"><button class=\"b3-button av__button\" data-type=\"av-add-bottom\"><span>Add entry</span></button><span class=\"fn__space\"></span><span class=\"ft__on-surface av__sub-items-count\">2 roots, 5 matches</span></div></div>";
         return `<div class="av" data-av-type="${type}" data-sub-items-nested><div class="av__container"><div class="av__scroll"><div class="av__body" data-group-id="">${rows}${footer}</div></div></div></div>`;
     }).join("");
@@ -58,7 +65,7 @@ const getRowsHTML = () => {
         const value = {type, mSelect: [{content: "Status"}], checkbox: {checked: false},
             number: {content: 123, isNotEmpty: true}, url: {content: "https://example.com"}, text: {content: "Wrapped text"}} as IAVCellValue;
         const rows = [0, 2].map(depth => getRowHTML({type: "table", data, pinIndex: 1, rowIndex: depth, row: {
-            id: `first-${type}-${depth}`, hierarchy: {depth, childCount: 60, context: false, expanded: type === "select"},
+            id: `first-${type}-${depth}`, hierarchy: {depth, filterMismatch: depth === 2, childCount: 60, context: false, expanded: type === "select"},
             cells: [{valueType: "text", value: {type: "text", text: {content: "Hidden"}}},
                 {valueType: type, value}, {valueType: "block", value: {type: "block", block: {content: "Title", id: "bound"}}}],
         } as IAVRow})).join("");
@@ -92,20 +99,45 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
             for (const depth of [0, 2]) {
                 const parent = block.querySelector(`[data-id="${type}-${depth}"]`);
                 const leaf = block.querySelector(`[data-id="${type}-leaf-${depth}"]`);
-                const slot = leaf.querySelector<HTMLElement>(".av__sub-items-space");
+                const slot = leaf.querySelector<HTMLElement>(".av__sub-items--leaf");
                 const marker = slot.querySelector("svg").getBoundingClientRect();
                 const arrow = parent.querySelector(".av__sub-items button svg").getBoundingClientRect();
-                const bounds = slot.getBoundingClientRect();
+                const add = slot.querySelector("button");
+                const bounds = add.getBoundingClientRect();
                 check.equal(bounds.width, 24);
                 check.equal(bounds.height, 24);
                 check.equal((marker.left + marker.right) / 2, (arrow.left + arrow.right) / 2);
                 check.equal((marker.top + marker.bottom) / 2, (bounds.top + bounds.bottom) / 2);
                 check.equal(leaf.querySelector(".av__celltext").getBoundingClientRect().left,
                     parent.querySelector(".av__celltext").getBoundingClientRect().left);
-                check.equal(slot.getAttribute("aria-hidden"), "true");
-                check.equal(slot.querySelector("button, [tabindex], [data-type]"), null);
+                const title = leaf.querySelector(".av__celltext").getBoundingClientRect();
+                check.ok(Math.abs((marker.top + marker.bottom - title.top - title.bottom) / 2) < 1,
+                    `${type} add button must align with the title at ${fontSize}px`);
+                check.equal(add.dataset.type, "av-sub-items-add");
                 check.equal(getComputedStyle(slot).pointerEvents, "none");
-                check.equal(getComputedStyle(slot).color, getComputedStyle(count).color);
+                add.focus();
+                check.equal(getComputedStyle(slot).opacity, "1");
+                check.equal(getComputedStyle(slot).pointerEvents, "auto");
+                add.blur();
+                if (depth === 0) {
+                    const ends = block.querySelectorAll<HTMLElement>(".av__sub-items-end button");
+                    check.deepEqual(Array.from(ends, end => end.dataset.parentId), [type + "-1", type + "-0"]);
+                    const end = ends[1];
+                    const plus = end.querySelector("svg").getBoundingClientRect();
+                    const label = end.querySelector("span").getBoundingClientRect();
+                    check.ok(Math.abs((plus.left + plus.right - arrow.left - arrow.right) / 2 - 20) < 1);
+                    check.ok(Math.abs((plus.top + plus.bottom - label.top - label.bottom) / 2) < 1);
+                    const inner = ends[0].querySelector("svg").getBoundingClientRect();
+                    check.equal(inner.left - plus.left, 20);
+                    check.ok(end.getBoundingClientRect().height >= 36);
+                    check.equal(end.closest(".av__row"), null);
+                    const editor = block.closest<HTMLElement>(".protyle-wysiwyg");
+                    editor.dataset.readonly = "true";
+                    check.equal(end.getClientRects().length, 0);
+                    check.equal(add.getClientRects().length, 0);
+                    check.ok(parent.querySelector("button").getClientRects().length);
+                    editor.dataset.readonly = "false";
+                }
             }
         }
         document.body.style.fontSize = "16px";
@@ -116,6 +148,18 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
         const primary = cell.querySelector<HTMLElement>(".av__cellprimary");
         const title = cell.querySelector<HTMLElement>(".av__celltext");
         const actions = cell.querySelector<HTMLElement>(".av__row-actions");
+        check.equal(getComputedStyle(cell).opacity, "0.7");
+        check.equal(getComputedStyle(root.querySelector(".av__cell")).opacity, "1");
+        check.equal(row.hasAttribute("aria-label"), false);
+        for (const state of ["av__row--select", "av__row--hl"]) {
+            row.classList.add(state);
+            check.equal(getComputedStyle(cell).opacity, "1");
+            row.classList.remove(state);
+        }
+        controls.querySelector("button").focus();
+        check.equal(getComputedStyle(cell).opacity, "1");
+        controls.querySelector("button").blur();
+        check.equal(getComputedStyle(cell).opacity, "0.7");
         check.equal(cell.dataset.subItemsCell, "true");
         check.ok(controls.getBoundingClientRect().right <= primary.getBoundingClientRect().left + 1);
         check.ok(primary.getBoundingClientRect().top < controls.getBoundingClientRect().bottom,
@@ -157,6 +201,16 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
             const content = cell.querySelector<HTMLElement>(".b3-chip, .fn__flex, .av__celltext");
             check.equal(cell.dataset.colId, "first");
             check.ok(controls.closest(".av__colsticky--freeze"));
+            check.equal(getComputedStyle(controls.closest(".av__colsticky--freeze")).opacity, "1");
+            for (const field of row.querySelectorAll(".av__cell")) {
+                const opacity = row.dataset.index === "2" ? "0.7" : "1";
+                check.equal(getComputedStyle(field).opacity, opacity);
+                for (const state of ["av__cell--select", "av__cell--active"]) {
+                    field.classList.add(state);
+                    check.equal(getComputedStyle(field).opacity, "1");
+                    field.classList.remove(state);
+                }
+            }
             check.equal(row.querySelector('[data-dtype="block"] .av__sub-items'), null);
             check.ok(controls.getBoundingClientRect().right <= content.getBoundingClientRect().left + 1,
                 `${block.dataset.firstType} controls overlap content`);
@@ -185,11 +239,11 @@ const checkLayout = (mobile: boolean, clickCode: string) => {
     return "sub-items-layout-ok";
 };
 
-const testLayout = (stylesheet: string) => test(`${stylesheet} table/list tree titles align leaf markers and retain controls, indentation, drop feedback and footer counts`, {timeout: 30000}, async () => {
+const testLayout = (stylesheet: string) => test(`${stylesheet} table/list tree titles align sub-item actions and retain controls, indentation, drop feedback and footer counts`, {timeout: 30000}, async () => {
     const directory = mkdtempSync(path.join(tmpdir(), "siyuan-sub-items-layout-"));
     const css = sass.compile(`src/assets/scss/${stylesheet}.scss`, {style: "compressed", silenceDeprecations: ["legacy-js-api"]}).css;
     const html = `<style>:root{--b3-theme-primary:blue;--b3-theme-primary-lightest:#eef;--b3-border-color:#ccc}body{width:390px}.av{width:390px}</style><style>${css}</style><div contenteditable="true" class="protyle-wysiwyg">${getRowsHTML()}</div>`;
-    const actionSource = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"), ts.ScriptTarget.ES2022, true);
+    const actionSource = ts.createSourceFile("action.ts", readFileSync("src/protyle/render/av/action.ts", "utf8"));
     const clickStatements = actionSource.statements.filter(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration =>
             ["followAVRichTextLink", "openReadonlyAVRichText", "avClick"].includes(declaration.name.getText(actionSource))));
@@ -200,7 +254,7 @@ const testLayout = (stylesheet: string) => test(`${stylesheet} table/list tree t
         compilerOptions: {target: ts.ScriptTarget.ES2022},
     }).outputText;
     const script = path.join(directory, "main.cjs");
-    writeFileSync(script, `const {app,BrowserWindow}=require("electron");app.whenReady().then(async()=>{
+    writeFileSync(script, `const {app,BrowserWindow}=require("electron");app.setPath("userData",${JSON.stringify(path.join(directory, "profile"))});app.whenReady().then(async()=>{
 const win=new BrowserWindow({show:false,width:420,height:900,webPreferences:{nodeIntegration:true,contextIsolation:false,offscreen:true}});
 try{await win.loadURL("about:blank");console.log(await win.webContents.executeJavaScript(${JSON.stringify(execute)}));app.exit(0)}catch(error){console.error(error);app.exit(1)}});`);
     try {

@@ -2,7 +2,7 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {checkFlashcardV2Answer, snapshotFlashcardV2AnswerResult} from "./flashcardV2Plugin";
 
 test("answer checking preserves synchronous results and snapshots", () => {

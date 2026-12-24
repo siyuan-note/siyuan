@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {posix} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getEntryCatalogChildren} from "../../config/entryVisibility/catalog";
 const {loadMenuToggle} = require("../../../tests/menu-toggle-fixture.cjs");
 
@@ -210,6 +210,7 @@ test("graph flashcards use the selected document for review, management, and car
     await cardItems.find(item => item.id === "flashcardScopeSettings").click(null, null);
     assert.deepEqual(menu.calls.find(call => call.name === "settings").args, ["document", menu.options.id]);
     assert.ok(!cardItems.some(item => item.id === "quickMakeCard"));
+    assert.deepEqual(Array.from(cardItems.slice(-2), item => item.id), ["addToDeck", "removeCard"]);
     const creation = cardItems.find(item => item.id === "addToDeck").submenu as IMenu[];
     await creation.find(item => item.id === "quickMakeCard").click(null, null);
     assert.equal(menu.calls.find(call => call.name === "blockCard").args[0], "/api/flashcard/getMigrationStatus");

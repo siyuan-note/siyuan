@@ -4,7 +4,7 @@ const os = require("node:os");
 const path = require("node:path");
 
 const fixtures = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     return Object.fromEntries(["confirmDialog", "inputDialog"].map(name => [name,
         ts.transpileModule(fs.readFileSync(path.join(__dirname, "../src/dialog", name + ".ts"), "utf8"), {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},

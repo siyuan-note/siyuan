@@ -772,18 +772,25 @@ func preserveNotebookCryptoBeforeDisable() error {
 	if err != nil {
 		return err
 	}
-	directory, _ := notebookArchiveDirectory(ast.NewNodeID())
-	if err = os.MkdirAll(filepath.Join(directory, "keys"), 0700); err != nil {
+	if err = preserveNotebookArchiveKeys(keys); err != nil {
 		return err
-	}
-	for name, data := range keys {
-		if err = atomicWriteFile(filepath.Join(directory, filepath.FromSlash(name)), data); err != nil {
-			return err
-		}
 	}
 	// 全部现存笔记本和历史已经移出；中断改密的原始恢复记录保存在上面的版本化密钥目录中。
 	if _, exists := keys["keys/migration.json"]; exists {
 		if err = os.Remove(masterPasswordMigrationPath()); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func preserveNotebookArchiveKeys(keys map[string][]byte) error {
+	directory, _ := notebookArchiveDirectory(ast.NewNodeID())
+	if err := os.MkdirAll(filepath.Join(directory, "keys"), 0700); err != nil {
+		return err
+	}
+	for name, data := range keys {
+		if err := atomicWriteFile(filepath.Join(directory, filepath.FromSlash(name)), data); err != nil {
 			return err
 		}
 	}

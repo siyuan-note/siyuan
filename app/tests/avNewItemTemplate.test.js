@@ -67,7 +67,7 @@ const runCases = async (sources, mobile) => {
             }
         }},
         "../../../util/functions": {isMobile: () => mobile},
-        "../../../util/escape": {escapeHtml: String, escapeAttr: String},
+        "../../../util/escape": loadDate("util/escape"),
         "./blockIcon": {getAVBlockIconHTML: () => ""},
         "./view": {getFieldsByData: data => data.fields || []},
         "./capabilities": loadDate("protyle/render/av/capabilities"),
@@ -220,7 +220,7 @@ const runCases = async (sources, mobile) => {
                 assert.equal(calls.length - before, Number(preference ?? view === "calendar"));
                 if (calls.length > before) {
                     const opened = calls.at(-1);
-                    assert.equal(opened.options, undefined, "use the existing split-opening behavior");
+                    assert.deepEqual(opened.options, {currentPane: false}, "the template keeps its right split");
                     assert.equal(opened.data.focusPrimary, true);
                     assert.equal(opened.data.focusTitle, preference === true && targetType === "document");
                     assert.equal(opened.data.itemID, "created");
@@ -446,7 +446,7 @@ const runElectron = async () => {
     const win = new BrowserWindow({show: false, webPreferences: {nodeIntegration: true, contextIsolation: false}});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const ifdef = require("ifdef-loader");
         for (const mobile of [false, true]) {
             const sources = Object.fromEntries(Object.entries({template: "render/av/newItemTemplate", primary: "render/av/primaryFocus",

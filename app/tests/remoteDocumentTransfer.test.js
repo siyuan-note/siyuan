@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const {test} = require("node:test");
 const {runInNewContext} = require("node:vm");
-const {transpileModule, ModuleKind, ScriptTarget} = require("typescript");
+const {transpileModule, ModuleKind, ScriptTarget} = require("../src/testSupport/typescript.mts");
 const {parse} = require("ifdef-loader/preprocessor");
 
 const createEnvironment = ({browser = false, mobile = false, remote = true} = {}) => {

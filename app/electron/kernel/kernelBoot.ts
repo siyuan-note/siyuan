@@ -2,13 +2,15 @@
 // 本机请求（localKernelRequest）、启动预算（kernelBootBudget）与启动诊断（kernelDiagnostics）各自独立，
 // 本文件只保留编排；内建依赖与协作者按组注入，入口只传会变化的部分。
 import {
-    BOOT_ANIMATION_SETTLE_MS, BOOT_PROGRESS_TIMEOUT_MS, LOCK_RETRY_DEADLINE_MS, PROGRESS_FAILURE_LIMIT,
-    PROGRESS_POLL_INTERVAL_MS, PROGRESS_RETRY_INTERVAL_MS, VERSION_RETRY_INTERVAL_MS,
-    bootProgressTimedOut, canRetryProgress, exhaustedVersionAttempts, isLocalKernelRequestTimeout, lockRetryExpired,
+    BOOT_PROGRESS_TIMEOUT_MS, LOCK_RETRY_DEADLINE_MS, PROGRESS_FAILURE_LIMIT,
+    PROGRESS_POLL_INTERVAL_MS, PROGRESS_RETRY_INTERVAL_MS, versionRetryDelay,
+    bootProgressTimedOut, canRetryProgress, canRetryVersion, isConnectionRefused, isLocalKernelRequestTimeout,
+    lockRetryExpired, VERSION_READY_TIMEOUT_MS,
 } from "./kernelBootBudget";
 import {describeKernelExit} from "./kernelExitCodes";
 import {collectWindowsTCPConfig} from "./kernelDiagnostics";
 import {createLocalKernelRequest} from "./localKernelRequest";
+import {createStartupKernelExit, STARTUP_EXIT_TIMEOUT_MS} from "./startupKernelExit";
 import * as nodePath from "node:path";
 import * as nodeFs from "node:fs";
 import * as nodeChildProcess from "node:child_process";
@@ -22,13 +24,13 @@ import * as previousKernelExit from "./previousKernelExit";
 import * as appleSiliconWarning from "./appleSiliconWarning";
 import {errorMessage, toError} from "../shared/errors";
 import {
-    bootTimeoutMessage, escapeHTML, kernelPortUnavailableMessage, kernelProgramMissingMessage,
-    workspaceLockedMessage,
+    bootTimeoutMessage, escapeHTML, kernelCertificateMessage, kernelPortUnavailableMessage, kernelProgramMissingMessage,
+    kernelVersionQueryMessage, workspaceLockedMessage,
 } from "../shared/staticMessages";
 import type {StaticMessage} from "../shared/staticMessages";
 import type {BrowserWindow} from "electron";
 import type {
-    BootWindowsApi, InitKernel, KernelExitOptions, KernelStartRequest, KernelStartup, Workspace,
+    BootWindowsApi, InitKernel, KernelExitRequest, KernelStartRequest, KernelStartup, Workspace,
 } from "../shared/types";
 
 /** 锁冲突重试的轮询节奏。 */
@@ -85,6 +87,7 @@ type KernelAttempt = {
     settle: (result: string | number | false) => void;
     kernelPort: string | number;
     kernelPath: string;
+    controller: AbortController;
     /** 启动页已关闭或本次启动被取消。 */
     canceled: () => boolean;
     /** 内核进程的退出标记与版本就绪标记。 */
@@ -156,7 +159,8 @@ type KernelBootSeams = {
     sleep?: (ms: number) => Promise<unknown>;
     scheduleTimer?: (callback: () => void, ms: number) => unknown;
     cancelTimer?: (timer: unknown) => void;
-    requestKernelExit?: (port: string | number, options: KernelExitOptions) => unknown;
+    requestKernelExit?: KernelExitRequest;
+    hasKernelPort?: (file: string, pid: number, port: string) => boolean;
     waitForPreviousWorkspaceExit?: typeof previousKernelExit.waitForPreviousWorkspaceExit;
     watchWorkspaceExitProcess?: typeof previousKernelExit.watchWorkspaceExitProcess;
     requestWorkspaceExitRecovery?: typeof previousKernelExit.requestWorkspaceExitRecovery;
@@ -169,9 +173,9 @@ const createKernelBoot = ({
 }: KernelBootDeps, {
     path = nodePath, process = globalThis.process, fs = nodeFs,
     childProcess = nodeChildProcess,
-    now = () => Date.now(), sleep = timing.sleep, scheduleTimer = setTimeout,
+    now = () => performance.now(), sleep = timing.sleep, scheduleTimer = setTimeout,
     cancelTimer = (timer: unknown) => clearTimeout(timer as NodeJS.Timeout | undefined),
-    requestKernelExit = kernelEndpoint.requestKernelExit,
+    requestKernelExit = kernelEndpoint.requestKernelExit, hasKernelPort,
     waitForPreviousWorkspaceExit = previousKernelExit.waitForPreviousWorkspaceExit,
     watchWorkspaceExitProcess = previousKernelExit.watchWorkspaceExitProcess,
     requestWorkspaceExitRecovery = previousKernelExit.requestWorkspaceExitRecovery,
@@ -179,9 +183,15 @@ const createKernelBoot = ({
 }: KernelBootSeams = {}) => {
     const {state, paths, writeLog} = runtime;
     const {app, net, dialog} = electron;
+    const startupExit = createStartupKernelExit({
+        portFile: path.join(paths.confDir, "port.json"), registered: hasKernelPort,
+        requestKernelExit, writeLog, now, scheduleTimer, cancelTimer,
+    });
     // 静态文案自带中英双语，组装成错误窗口的三段参数。
     const showStaticMessage = (message: StaticMessage, options?: errorWindow.ErrorWindowOptions) =>
         showErrorWindow(message.titleZh, message.titleEn, message.content, options);
+    const showAppLogMessage = (message: StaticMessage) =>
+        showStaticMessage(message, {logPath: path.join(paths.confDir, "app.log")});
     const showWorkspaceLocked = () => {
         if (state.workspaces && 0 < state.workspaces.length) {
             showWindow(state.workspaces[0].browserWindow);
@@ -225,7 +235,11 @@ const createKernelBoot = ({
             startup.ownsKernel ? await getAvailablePort(port, false) : startup.devPort);
         startup.port = kernelPort;
         writeLog("got kernel port [" + kernelPort + "]");
-        if (!kernelPort || canceled()) {
+        if (canceled()) {
+            return false;
+        }
+        if (!kernelPort) {
+            showAppLogMessage(kernelPortUnavailableMessage);
             return false;
         }
         if (firstAttempt && !preparedBoot) {
@@ -238,6 +252,7 @@ const createKernelBoot = ({
     const waitForWorkspaceExit = async (startup: KernelStartup, kernelPath: string, lang: string | undefined,
         canceled: () => boolean): Promise<boolean> => {
         const currentWorkspace = startup.workspace;
+        if (!currentWorkspace) return false;
         const currentBootWindow = startup.window;
         let waiting = !!currentBootWindow.previousExitWaiting;
         const language = lang || languageModule.resolveAppLanguage(app.getPreferredSystemLanguages());
@@ -247,18 +262,14 @@ const createKernelBoot = ({
         const syncFailedOnExit = languages._kernel?.[96] ?? "";
         const forceExit = languages._kernel?.[97] ?? "";
         try {
-            const ready = await waitForPreviousWorkspaceExit(currentWorkspace, {
+            const options: Parameters<typeof waitForPreviousWorkspaceExit>[1] = {
                 canceled,
                 watchProcess: (marker, signal) => watchWorkspaceExitProcess(kernelPath, marker, signal),
                 hasActiveWindow: () => state.workspaces.some((item: Workspace) =>
                     item.workspaceDir === currentWorkspace &&
                     item.browserWindow && !item.browserWindow.isDestroyed()),
-                recover: (marker, signal, force) => {
-                    if (!currentWorkspace) {
-                        return Promise.resolve(0);
-                    }
-                    return requestWorkspaceExitRecovery(currentWorkspace, marker, signal, net.fetch, undefined, force);
-                },
+                recover: (marker, signal, force) =>
+                    requestWorkspaceExitRecovery(currentWorkspace, marker, signal, net.fetch, undefined, force),
                 onRecoveryFailed: async (syncFailed: boolean) => {
                     if (canceled()) return false;
                     const {response} = await dialog.showMessageBox(currentBootWindow, {
@@ -273,16 +284,31 @@ const createKernelBoot = ({
                     return response === 2 && syncFailed ? "force" : response === 0;
                 },
                 onWaiting: async () => {
+                    if (waiting && currentBootWindow.previousExitWaiting === languages.previousExitWaiting) return;
                     waiting = true;
                     writeLog("waiting for previous workspace exit");
                     currentBootWindow.previousExitWaiting = languages.previousExitWaiting;
                     await currentBootWindow.webContents.executeJavaScript(
                         `window.setPreviousExitWaiting(${JSON.stringify(languages.previousExitWaiting)})`);
                 },
-            });
-            if (!ready || canceled()) {
-                if (!canceled()) currentBootWindow.destroy();
-                return false;
+            };
+            // 取消启动后，退出请求可能尚未送达，工作空间还没有退出标记。等原进程关闭，
+            // 期间一旦出现标记就由原有流程处理同步失败等需要用户决定的情况。
+            const key = previousKernelExit.getWorkspaceStartupKey(currentWorkspace);
+            let deadline: number | undefined;
+            for (; ;) {
+                if (!await waitForPreviousWorkspaceExit(currentWorkspace, options) || canceled()) {
+                    if (!canceled()) currentBootWindow.destroy();
+                    return false;
+                }
+                if (!startupExit.pending(key)) break;
+                if (deadline === undefined) {
+                    deadline = now() + STARTUP_EXIT_TIMEOUT_MS;
+                    startupExit.resume(key);
+                }
+                if (now() >= deadline) throw new Error("Canceled kernel is still running");
+                await options.onWaiting();
+                await sleep(200);
             }
             if (waiting) {
                 currentBootWindow.previousExitWaiting = "";
@@ -318,6 +344,7 @@ const createKernelBoot = ({
         writeLog("booted kernel process [pid=" + kernelProcess.pid + ", port=" + kernelPort + "]");
         kernelProcess.on("close", (code: number | null, signal: string) => {
             attempt.run.exited = true;
+            attempt.controller.abort();
             if (startup.process === kernelProcess) startup.kernelRunning = false;
             if (state.kernel.processes.get(kernelPortKey) === kernelProcess) {
                 state.kernel.processes.delete(kernelPortKey);
@@ -349,14 +376,28 @@ const createKernelBoot = ({
                 if (!startup.window.isDestroyed()) {
                     startup.window.destroy();
                 }
-                attempt.settle(false);
             }
+            attempt.settle(false);
         });
+    };
+
+    const showVersionFailure = (attempt: KernelAttempt, error: Error) => {
+        if (attempt.startup.ownsKernel && isConnectionRefused(error)) {
+            showStaticMessage(bootTimeoutMessage, {logPath: getWorkspaceLogPath(path, attempt.startup.workspace)});
+        } else if (isLocalKernelRequestTimeout(error) || error.message === "net::ERR_TIMED_OUT") {
+            showKernelUnresponsiveWindow(attempt.request.lang);
+        } else if (error.message.startsWith("net::ERR_CERT_")) {
+            showAppLogMessage(kernelCertificateMessage);
+        } else {
+            showAppLogMessage(kernelVersionQueryMessage);
+        }
     };
 
     // 轮询内核版本接口，版本匹配时返回 true；失败时自行提示并结束本次尝试。
     const waitForKernelVersion = async (attempt: KernelAttempt): Promise<boolean> => {
         const {startup, kernelPort} = attempt;
+        // 从进程创建完成后计时，前置的锁等待和启动进度各自有独立时限。
+        const deadline = startup.ownsKernel ? now() + VERSION_READY_TIMEOUT_MS : Infinity;
         let count = 0;
         writeLog("checking kernel version");
         for (; ;) {
@@ -365,41 +406,43 @@ const createKernelBoot = ({
             }
             let apiData;
             try {
-                apiData = await fetchLocalKernelJSON(kernelEndpoint.getServer(kernelPort) + "/api/system/version");
+                apiData = await fetchLocalKernelJSON(kernelEndpoint.getServer(kernelPort) + "/api/system/version",
+                    attempt.controller.signal, deadline - now());
             } catch (e) {
-                writeLog("get kernel version failed: " + errorMessage(e));
                 if (settleIfCanceled(attempt)) {
                     return false;
                 }
-                // 本机请求超时说明端口已监听但通道不通，与防火墙拦截区分提示。
-                if (exhaustedVersionAttempts(++count)) {
-                    const versionTimedOut = isLocalKernelRequestTimeout(toError(e));
-                    writeLog("get kernel ver failed [timeout=" + versionTimedOut + "]");
-                    if (versionTimedOut) {
-                        showKernelUnresponsiveWindow(attempt.request.lang);
-                    } else {
-                        showStaticMessage(kernelPortUnavailableMessage);
+                const error = toError(e);
+                writeLog("get kernel version failed: " + error.message);
+                const remaining = deadline - now();
+                if (canRetryVersion(error, ++count, startup.ownsKernel) && remaining > 0) {
+                    await sleep(Math.min(versionRetryDelay(count), remaining));
+                    if (settleIfCanceled(attempt)) {
+                        return false;
                     }
-                    startup.window.destroy();
-                    attempt.settle(false);
-                    return false;
+                    if (now() < deadline) {
+                        continue;
+                    }
                 }
-                await sleep(VERSION_RETRY_INTERVAL_MS);
-                continue;
+                writeLog(`kernel version query failed [port=${kernelPort}, attempts=${count}]: ${error.message}`);
+                showVersionFailure(attempt, error);
+                attempt.settle(false);
+                return false;
             }
             if (settleIfCanceled(attempt)) {
                 return false;
             }
-            if (0 !== apiData.code) {
-                writeLog(`get kernel version failed: ${apiData.code}, ${apiData.msg}`);
+            if (0 !== apiData?.code || typeof apiData.data !== "string" || !apiData.data) {
+                writeLog(`invalid kernel version response [port=${kernelPort}, code=${apiData?.code}]`);
+                showAppLogMessage(kernelVersionQueryMessage);
                 attempt.settle(false);
                 return false;
             }
             attempt.run.started = true;
             writeLog("got kernel version [" + apiData.data + "]");
             if (!paths.isDevEnv && apiData.data !== paths.appVer) {
-                writeLog(`kernel [${apiData.data}] is running, shutdown it now and then start kernel [${paths.appVer}]`);
-                startup.window.destroy();
+                writeLog(`kernel version mismatch [kernel=${apiData.data}, app=${paths.appVer}]`);
+                showAppLogMessage(kernelVersionQueryMessage);
                 attempt.settle(false);
                 return false;
             }
@@ -426,15 +469,15 @@ const createKernelBoot = ({
                 return;
             }
             try {
-                const progressData = await fetchLocalKernelJSON(kernelEndpoint.getServer(kernelPort) + "/api/system/bootProgress");
+                const progressData = await fetchLocalKernelJSON(kernelEndpoint.getServer(kernelPort) + "/api/system/bootProgress",
+                    attempt.controller.signal);
                 if (settleIfCanceled(attempt)) {
                     return;
                 }
                 progressFailures = 0;
                 const {progress, details} = progressData.data;
                 if (progress >= 100) {
-                    // 内核完成后等待动画快进收尾再进入主窗口。
-                    await sleep(BOOT_ANIMATION_SETTLE_MS);
+                    // 启动页会保留到主窗口就绪，动画收尾与主窗口加载可以同时进行。
                     attempt.settle(bootCanceled(attempt) ? false : kernelPort);
                     return;
                 }
@@ -461,6 +504,8 @@ const createKernelBoot = ({
                 }
                 if (isLocalKernelRequestTimeout(toError(e))) {
                     showKernelUnresponsiveWindow(attempt.request.lang);
+                } else if (errorMessage(e).startsWith("net::ERR_CERT_")) {
+                    showAppLogMessage(kernelCertificateMessage);
                 }
                 startup.window.destroy();
                 attempt.settle(false);
@@ -496,13 +541,21 @@ const createKernelBoot = ({
             settle(false);
             return;
         }
+        // 显式指定端口或启动并发时，不能覆盖另一工作空间仍在使用的子进程记录。
+        if (startup.ownsKernel && state.kernel.processes.has(kernelPort.toString())) {
+            const report = describeKernelExit(21, {port: kernelPort.toString()});
+            writeLog(`kernel port already in use [port=${kernelPort}]`);
+            showErrorWindow(report.titleZh || "", report.titleEn || "", report.content || "");
+            settle(false);
+            return;
+        }
 
         const attempt: KernelAttempt = {
-            startup, request, settle, kernelPort, kernelPath, canceled,
+            startup, request, settle, kernelPort, kernelPath, canceled, controller: new AbortController(),
             run: {exited: false, started: false},
         };
         const cmds: string[] = ["serve", "--port", kernelPort.toString(), "--wd", paths.appDir, "--attach-ui"];
-        if (!startup.ownsKernel) {
+        if (!startup.ownsKernel || (paths.isDevEnv && request.safeMode)) {
             cmds.push("--mode", "dev");
         }
         if (startup.workspace && "" !== startup.workspace) {
@@ -518,16 +571,23 @@ const createKernelBoot = ({
         if (startup.ownsKernel) {
             startKernelProcess(attempt, cmds);
         }
-        if (!await waitForKernelVersion(attempt)) {
-            return;
+        const onClosed = () => {
+            attempt.controller.abort();
+            settle(false);
+        };
+        startup.window.once("closed", onClosed);
+        try {
+            if (await waitForKernelVersion(attempt)) {
+                await waitForBootProgress(attempt);
+            }
+        } finally {
+            startup.window.removeListener("closed", onClosed);
         }
-        await waitForBootProgress(attempt);
     };
 
     // 拉起内核分四步：定位工作空间 - 复用已运行窗口 - 登记启动并挂取消 - 带锁冲突重试执行。
     const initKernel: InitKernel = async (request) => {
-        // port 与 safeMode 只经由 request 转交给单次尝试，这里只取回退逻辑与重试提示需要的字段。
-        const {workspace, lang, preparedBoot} = request;
+        const {workspace, lang} = request;
         // 命令行、SIYUAN_WORKSPACE_PATH 与上次工作空间依次回退，三者都没有时无法确定工作空间。
         const targetWorkspace = [workspace, process.env.SIYUAN_WORKSPACE_PATH, state.startup.lastWorkspacePath]
             .find((item): item is string => typeof item === "string" && item !== "");
@@ -546,9 +606,9 @@ const createKernelBoot = ({
             showWindow(runningWindow);
             return undefined;
         }
-        const startup = createKernelStartup(targetWorkspace, preparedBoot);
+        const startup = createKernelStartup(targetWorkspace, request);
         state.kernel.startups.set(key, startup);
-        const cancelStartup = createStartupCanceller(startup);
+        const cancelStartup = createStartupCanceller(startup, key);
         app.on("before-quit", cancelStartup);
         let started = false;
         try {
@@ -571,21 +631,24 @@ const createKernelBoot = ({
 
     // 启动页与启动记录必须在首次异步等待前就位，否则会重复启动或因为没有窗口而退出应用。
     const createKernelStartup = (targetWorkspace: string,
-        preparedBoot: KernelStartRequest["preparedBoot"]): KernelStartup => ({
+        {preparedBoot, safeMode}: KernelStartRequest): KernelStartup => ({
         workspace: targetWorkspace,
         window: preparedBoot ? preparedBoot.window : createBootWindow(),
-        ownsKernel: !paths.isDevEnv || state.workspaces.length > 0 || state.kernel.startups.size > 0,
+        ownsKernel: !runtime.useExternalDevKernel(safeMode),
         devPort: state.kernel.port,
     });
 
     // 退出时中止本次启动：请求内核退出并关闭启动页，避免留下无法继续的等待窗口。
-    const createStartupCanceller = (startup: KernelStartup): (() => void) => () => {
+    const createStartupCanceller = (startup: KernelStartup, key: string): (() => void) => () => {
         startup.canceled = true;
         const startupPort = startup.port;
         if (startup.kernelRunning && !startup.exitRequested && startupPort !== undefined) {
             startup.exitRequested = true;
-            state.kernel.expectedExitPorts.add(startupPort.toString());
-            requestKernelExit(startupPort, {setCurrentWorkspace: false});
+            const child = state.kernel.processes.get(startupPort.toString());
+            if (child && child === startup.process) {
+                state.kernel.expectedExitPorts.add(startupPort.toString());
+                startupExit.request(key, child, startupPort);
+            }
         }
         if (!startup.window.isDestroyed()) {
             startup.window.destroy();

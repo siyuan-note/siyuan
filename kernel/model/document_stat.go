@@ -27,6 +27,7 @@ const (
 
 // DocumentStat 表示文档本身及包含嵌入块后的统计结果。
 type DocumentStat struct {
+	Locations     []filesys.StatLocation
 	Stat          *util.BlockStatResult `json:"stat"`
 	ContainsEmbed bool                  `json:"containsEmbed"`
 	StatWithEmbed *util.BlockStatResult `json:"statWithEmbed,omitempty"`
@@ -60,7 +61,7 @@ type documentEmbedStatResolver struct {
 }
 
 // GetDocumentStat 统计文档，并按需解析查询嵌入块。
-func GetDocumentStat(ctx context.Context, id, boxID string, includeEmbed bool) (ret *DocumentStat) {
+func GetDocumentStat(ctx context.Context, id, boxID string, includeEmbed, includeLocations bool) (ret *DocumentStat) {
 	confSearchSnapshot := Conf.LoadSearch()
 
 	tree := loadDocumentStatTree(id, boxID)
@@ -69,8 +70,12 @@ func GetDocumentStat(ctx context.Context, id, boxID string, includeEmbed bool) (
 	}
 
 	ret = &DocumentStat{
-		Stat:          filesys.StatTreeFromTree(tree),
 		ContainsEmbed: containsQueryEmbed([]*ast.Node{tree.Root}),
+	}
+	if includeLocations {
+		ret.Stat, ret.Locations = filesys.StatTreeWithLocations(tree)
+	} else {
+		ret.Stat = filesys.StatTreeFromTree(tree)
 	}
 	if !includeEmbed {
 		return

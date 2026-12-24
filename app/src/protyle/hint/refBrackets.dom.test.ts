@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = (source: string) => {
     const check = require("node:assert/strict");
@@ -253,12 +253,12 @@ test("reference brackets preserve native ranges, close once, delete together and
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
-    const file = createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"), ScriptTarget.Latest, true);
+    const file = createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"));
     const hint = file.statements.find(isClassDeclaration);
     const names = ["autoCloseRefBrackets", "handleRefBracketInput", "handleRefBracketBeforeInput", "getRefBracketContext", "canResumeBlockHint",
         "getRefCloseContext", "isRefCloseContextCurrent", "trackBlockHintQuery", "extendBlockHintQuery",
         "consumeRefBracketClose", "getKey"];
-    const methods = names.map(name => hint.members.find(member => member.name?.getText(file) === name).getText(file));
+    const methods = names.map(name => hint.members.find(member => getNameOfDeclaration(member)?.getText(file) === name).getText(file));
     const helpers = readFileSync(path.join(__dirname, "blockHintRange.ts"), "utf8").replaceAll("export ", "");
     const source = transpileModule(helpers + "\nclass Hint {" + methods.join("\n") + "}", {
         compilerOptions: {target: ScriptTarget.ES2021},

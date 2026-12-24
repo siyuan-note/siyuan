@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const setup = (mobile = true) => {
     const events: string[] = [];
@@ -66,6 +66,19 @@ const setup = (mobile = true) => {
     };
     return {...load("inputDialog"), ...load("confirmDialog"), events, pending, messages, pendingOptions};
 };
+
+for (const mobile of [false, true]) {
+    test("dialog title icons follow the action on " + (mobile ? "mobile" : "desktop"), () => {
+        const f = setup(mobile);
+        const input = {title: "Name", value: "", onConfirm() {}};
+        const confirm = {title: "Review", text: "Details"};
+        assert.equal(f.openInputDialog(input).options.titleIcon, "iconEdit");
+        assert.equal(f.openInputDialog({...input, type: "password"}).options.titleIcon, "iconKey");
+        assert.equal(f.confirmDialog(confirm).options.titleIcon, "iconHelp");
+        assert.equal(f.confirmDialog({...confirm, isDelete: true}).options.titleIcon, "iconTrashcan");
+        assert.equal(f.confirmDialog({...confirm, titleIcon: "iconTriangleAlert"}).options.titleIcon, "iconTriangleAlert");
+    });
+}
 
 test("input actions use the same full-width touch group as confirmations", () => {
     const f = setup();

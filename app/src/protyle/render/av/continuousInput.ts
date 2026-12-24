@@ -34,14 +34,15 @@ const getInputCell = (block: HTMLElement, point: IAVCellPoint) => {
         .find(item => item.dataset.colId === point.colID);
 };
 
-export const openAVRangeInput = (protyle: IProtyle, block: HTMLElement, open: (cell: HTMLElement) => void) => {
+export const openAVRangeInput = (protyle: IProtyle, block: HTMLElement, open: (cell: HTMLElement) => void, fromAnchor = false) => {
     const selection = getAVCellSelection(block);
     if (!selection || selection.cells.length < 2 || !isTableLikeView(block.dataset.avType) ||
         !block.isConnected || !protyle.element.isConnected ||
         protyle.disabled || window.siyuan.config.readonly || window.siyuan.isPublish ||
         protyle.options?.history?.created || protyle.options?.history?.snapshot ||
         document.querySelector(".av__mask, .av__panel, [data-av-location-editor]")) return false;
-    const point = selection.input || selection.cells.find(supportsRangeInput);
+    const anchor = fromAnchor && selection.cells.find(cell => samePoint(cell, selection.anchor) && supportsRangeInput(cell));
+    const point = selection.input || anchor || selection.cells.find(supportsRangeInput);
     const data = getAVData(block);
     const target = point && data && resolveAVSelectedCell(data, point);
     const cell = target && supportsRangeInput(target) && getInputCell(block, target);

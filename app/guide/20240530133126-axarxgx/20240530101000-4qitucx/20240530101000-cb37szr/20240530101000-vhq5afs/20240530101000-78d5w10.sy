@@ -21,7 +21,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "アセットホスティングは、ドキュメントと資源ファイルを WeChat MP、Zhihu、Yuque などへコピーするためのクラウドサービスです。下記の手順でアップロードして貼り付けると、相手先のエディターが資源ファイルを取得します。"
+					"Data": "画像付きのノートを WeChat 公式アカウントや Zhihu、Yuque で公開する場合は、先にリソースファイルをアップロードします。ノートを貼り付けると、各サービスのエディターがファイルを取得します。"
 				}
 			]
 		},
@@ -35,7 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "アップロード前に、外部へ配信してよいアセットか確認してください。アセットホスティングは相手先のプラットフォームがファイルを取得するための機能で、暗号化バックアップではありません。クラウド上のファイルを削除しても、配信済みのコピーや CDN キャッシュは直ちに回収されません。"
+					"Data": "外部に共有できるファイルだけをアップロードしてください。暗号化バックアップには使えません。アップロードしたファイルを削除しても、他のサービスが取得したコピーは残ります。"
 				}
 			]
 		},
@@ -128,7 +128,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "違法または機密性の高いファイル (ポルノ、暴力、テロ、個人情報など) はアップロードしないでください。アップロードされたファイルは第三者機関が提供するサービスを通じて審査されます。違法なファイルをアップロードした場合はアカウントが永久に停止され、法的責任を負う可能性があります"
+									"Data": "違法なファイル、規約に違反するファイル、機密性の高いファイルはアップロードしないでください。アップロードしたファイルは外部サービスが審査します。違反するとアカウントが永久に停止され、法的責任を問われる場合があります"
 								}
 							]
 						}
@@ -240,25 +240,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "同じメニューで "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "編集モードの切り替え"
+									"TextMarkTextContent": "プレビューモードに切り替える"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ から "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "プレビュー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ を選択します"
+									"Data": " を選びます"
 								}
 							]
 						}
@@ -289,17 +280,13 @@
 							},
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "ツールバーの "
-								},
-								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Wechat MP にコピーする"
+									"TextMarkTextContent": "WeChat MP にコピー"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -308,7 +295,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​、"
+									"Data": "、"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -317,39 +304,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ アイコンをクリックします"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-3o1k9k6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"ID": "20240530101000-g2ofb58",
-						"id": "20240530101000-3o1k9k6",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-7niin4z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-1u22hru",
-								"id": "20240530101000-7niin4z",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "コピーした内容を目的のプラットフォームのエディタに貼り付けます"
+									"Data": " のいずれかを選び、投稿先のエディターに貼り付けます"
 								}
 							]
 						}
@@ -367,10 +322,6 @@
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "アセットホスティング内のファイルを削除する必要がある場合は、 "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://liuyun.io/settings/file?type=3",
@@ -378,7 +329,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から操作してください。削除するとファイルが占有していたストレージスペースは直ちに解放されますが、CDN キャッシュの都合上ファイルの URL は最大 30 日間アクセス可能なままになります。"
+					"Data": " でファイルを削除すると、ストレージの空き容量はすぐに増えます。CDN キャッシュが 30 日後に失効するまで、元のリンクからファイルを開けることがあります。"
 				}
 			]
 		},

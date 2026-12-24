@@ -7,6 +7,7 @@ type InputDialogConfirmResult = void | boolean | Promise<void | boolean>;
 
 interface IBaseInputDialogOptions<T extends Dialog, ConfirmResult = InputDialogConfirmResult> {
     title: string,
+    titleIcon?: string,
     value: string,
     label?: string,
     width?: string,
@@ -84,6 +85,7 @@ const createDesktopInputDialog = <T extends Dialog>(options: IBaseInputDialogOpt
     ].filter(Boolean).join('<div class="fn__space"></div>');
     const dialog = new DialogConstructor({
         title: options.title,
+        titleIcon: options.titleIcon || (options.type === "password" ? "iconKey" : "iconEdit"),
         positionId: options.positionId,
         content: `<div class="b3-dialog__content">${options.prefixContent || ""}${options.label ? `<label>${escapeHtml(options.label)}<div class="fn__hr"></div>${inputHTML}</label>` : inputHTML}${options.description ? `<div class="b3-label__text">${options.description}</div>` : ""}${options.extraContent || ""}</div>
 <div class="b3-dialog__action">
@@ -168,6 +170,7 @@ const createSheetInputDialog = (options: IInputDialogOptions): Dialog => {
     ].filter(Boolean).join("");
     const dialog = new AdaptiveDialog({
         title: options.title,
+        titleIcon: options.titleIcon || (options.type === "password" ? "iconKey" : "iconEdit"),
         mobileSheet: options.mobileSheet,
         positionId: options.positionId,
         content: `<div class="b3-dialog__content">${options.prefixContent || ""}${options.label ? `<label>${escapeHtml(options.label)}<div class="fn__hr"></div>${inputHTML}</label>` : inputHTML}${options.description ? `<div class="b3-label__text">${options.description}</div>` : ""}${options.extraContent || ""}</div>

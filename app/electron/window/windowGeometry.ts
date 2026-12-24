@@ -1,4 +1,7 @@
+import * as fs from "node:fs";
 import type {BrowserWindow, Rectangle, Screen} from "electron";
+import {writeJsonAtomically} from "../shared/atomicJsonFile";
+import type {LogFunction} from "../shared/types";
 import {MIN_WINDOW_HEIGHT, MIN_WINDOW_WIDTH} from "../shared/desktopDefaults";
 
 type WindowGeometry = {
@@ -31,12 +34,12 @@ const captureWindowGeometry = (window: BrowserWindow): WindowGeometry => ({
 });
 
 // 标题栏仍可操作时保留跨屏边界，否则移入当前显示器工作区。
-const normalizeWindowGeometry = (value: unknown, screen: Screen): Rectangle | undefined => {
+const normalizeWindowGeometry = (value: unknown, screen: Screen,
+    {minWidth = MIN_WINDOW_WIDTH, minHeight = MIN_WINDOW_HEIGHT} = {}): Rectangle | undefined => {
     if (!isWindowGeometry(value)) {
         return;
     }
-    const bounds = {x: value.x, y: value.y, width: Math.max(MIN_WINDOW_WIDTH, value.width),
-        height: Math.max(MIN_WINDOW_HEIGHT, value.height)};
+    const bounds = {x: value.x, y: value.y, width: Math.max(minWidth, value.width), height: Math.max(minHeight, value.height)};
     const reachable = screen.getAllDisplays().some(({workArea}) => {
         const visibleWidth = Math.min(bounds.x + bounds.width, workArea.x + workArea.width) - Math.max(bounds.x, workArea.x);
         return visibleWidth >= 160 && bounds.y >= workArea.y && bounds.y + 32 <= workArea.y + workArea.height;
@@ -45,8 +48,8 @@ const normalizeWindowGeometry = (value: unknown, screen: Screen): Rectangle | un
         return bounds;
     }
     const {workArea} = screen.getDisplayMatching({x: value.x, y: value.y, width: value.width, height: value.height});
-    const width = Math.max(MIN_WINDOW_WIDTH, Math.min(value.width, workArea.width));
-    const height = Math.max(MIN_WINDOW_HEIGHT, Math.min(value.height, workArea.height));
+    const width = Math.max(minWidth, Math.min(value.width, workArea.width));
+    const height = Math.max(minHeight, Math.min(value.height, workArea.height));
     return {
         x: Math.max(workArea.x, Math.min(value.x, workArea.x + Math.max(0, workArea.width - width))),
         y: Math.max(workArea.y, Math.min(value.y, workArea.y + Math.max(0, workArea.height - height))),
@@ -54,6 +57,28 @@ const normalizeWindowGeometry = (value: unknown, screen: Screen): Rectangle | un
         height,
     };
 };
+
+// 独立编辑器可以在没有工作空间的情况下启动，窗口状态保存在本机配置目录。
+const createWindowGeometryStore = (file: string, screen: Screen, log: LogFunction) => ({
+    read(minimum: {minWidth: number; minHeight: number}) {
+        try {
+            if (fs.statSync(file).size > 4096) return;
+            const saved: WindowGeometry = JSON.parse(fs.readFileSync(file, "utf8"));
+            const bounds = normalizeWindowGeometry(saved, screen, minimum);
+            if (bounds) return {bounds, maximized: saved.maximized, fullscreen: saved.fullscreen};
+        } catch (error) {
+            if ((error as NodeJS.ErrnoException).code !== "ENOENT") log("read window geometry failed: " + error);
+        }
+    },
+    save(window: BrowserWindow) {
+        try {
+            const geometry = captureWindowGeometry(window);
+            if (isWindowGeometry(geometry)) writeJsonAtomically(file, geometry);
+        } catch (error) {
+            log("save window geometry failed: " + error);
+        }
+    },
+});
 
 const leaveFullScreen = (window: BrowserWindow): Promise<boolean> => new Promise<boolean>(resolve => {
     const finish = (): void => {
@@ -98,4 +123,4 @@ const restoreWindowGeometry = async (window: BrowserWindow, value: unknown, scre
     return true;
 };
 
-export {captureWindowGeometry, normalizeWindowGeometry, restoreWindowGeometry};
+export {captureWindowGeometry, createWindowGeometryStore, normalizeWindowGeometry, restoreWindowGeometry};

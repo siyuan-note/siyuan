@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("the mobile bottom bar flashcard button resumes progress before starting a new review", () => {
     const compiled = transpileModule(readFileSync("src/mobile/util/mobileBottomBar.ts", "utf8"), {

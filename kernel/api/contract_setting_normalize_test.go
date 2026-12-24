@@ -89,6 +89,36 @@ func TestAPIContractSettingNormalization(t *testing.T) {
 	if code != 0 || model.Conf.Flashcard.Load().Weights != conf.DefaultFSRSWeights() || model.Conf.Flashcard.Load().NewCardLimit != conf.NewFlashcard().NewCardLimit {
 		t.Fatalf("flashcard normalization failed: %s", message)
 	}
+	for _, entry := range []struct{ body, want string }{
+		{`{"flashcard":{"documentReviewMode":"reinforcement"}}`, "reinforcement"},
+		{`{"flashcard":{"documentReviewMode":null}}`, "normal"},
+		{`{"flashcard":{"documentReviewMode":"reinforcement"}}`, "reinforcement"},
+		{`{"flashcard":{"documentReviewMode":"unknown"}}`, "normal"},
+		{`{"flashcard":{"documentReviewMode":"reinforcement"}}`, "reinforcement"},
+	} {
+		code, message, _ = settingContractRequest(t, "patch", patchSetting, entry.body)
+		if code != 0 || model.Conf.Flashcard.Load().DocumentReviewMode != entry.want {
+			t.Fatalf("flashcard mode patch %s: %s", entry.body, message)
+		}
+	}
+	for _, entry := range []struct{ body, normal, reinforcement string }{
+		{`{"flashcard":{"documentNormalOrder":"difficulty"}}`, "difficulty", "default"},
+		{`{"flashcard":{"documentReinforcementOrder":"random"}}`, "difficulty", "random"},
+		{`{"flashcard":{"documentNormalOrder":null}}`, "default", "random"},
+		{`{"flashcard":{"documentNormalOrder":"due","documentReinforcementOrder":"invalid"}}`, "due", "default"},
+	} {
+		code, message, _ = settingContractRequest(t, "patch", patchSetting, entry.body)
+		value := model.Conf.Flashcard.Load()
+		if code != 0 || value.DocumentNormalOrder != entry.normal || value.DocumentReinforcementOrder != entry.reinforcement {
+			t.Fatalf("flashcard order patch %s: %s/%s (%s)", entry.body, value.DocumentNormalOrder, value.DocumentReinforcementOrder, message)
+		}
+	}
+	code, message, data = settingContractRequest(t, "setFlashcard", setFlashcard, `{"documentReinforcementOrder":"lapses"}`)
+	var flashcard conf.Flashcard
+	if err := json.Unmarshal(data, &flashcard); err != nil || code != 0 || flashcard.DocumentNormalOrder != "due" ||
+		flashcard.DocumentReviewMode != "reinforcement" || flashcard.DocumentReinforcementOrder != "lapses" {
+		t.Fatalf("flashcard order response: %s %s (%v)", message, data, err)
+	}
 	code, message, _ = settingContractRequest(t, "setFiletree", setFiletree, `{"maxListCount":0,"largeFileWarningSize":1,"shorthandSavePath":"notes"}`)
 	if code != 0 || model.Conf.FileTree.Load().MaxListCount != 512 || util.LargeFileWarningSize.Load() != 8 || model.Conf.FileTree.Load().ShorthandSavePath != "/notes" {
 		t.Fatalf("file tree normalization failed: %s", message)

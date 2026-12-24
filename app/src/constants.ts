@@ -63,6 +63,7 @@ export abstract class Constants {
     public static readonly SIYUAN_SYNC_APP_MENU: string = "siyuan-sync-app-menu";
     public static readonly SIYUAN_SYNC_MARKDOWN_KEYMAP: string = "siyuan-sync-markdown-keymap";
     public static readonly SIYUAN_SYNC_NOTICE_HEADER: string = "X-Siyuan-Sync-Notice";
+    public static readonly SYNC_RESULT_CLOUD_PENDING = 3;
     public static readonly SIYUAN_INIT: string = "siyuan-init";
     public static readonly SIYUAN_READY_TO_SHOW: string = "siyuan-ready-to-show";
     public static readonly SIYUAN_SEND_WINDOWS: string = "siyuan-send-windows"; // 主窗口和各新窗口之间的通信
@@ -428,6 +429,7 @@ export abstract class Constants {
         nl: "20210808180117-6v0mkxr",
         sk: "20210808180117-6v0mkxr",
         sr: "20210808180117-6v0mkxr",
+        sv: "20210808180117-6v0mkxr",
         tr: "20210808180117-6v0mkxr",
         uk: "20210808180117-6v0mkxr",
         vi: "20210808180117-6v0mkxr",
@@ -559,11 +561,17 @@ export abstract class Constants {
             agentSend: {default: "⌘↩", custom: "⌘↩"},
             ...createDockKeymapDefaults("darwin"),
             flashcardReviewAll: {default: "", custom: ""},
+            flashcardResumePreviousReview: {default: "", custom: ""},
+            flashcardBuryCurrent: {default: "", custom: ""},
+            flashcardSuspendCurrent: {default: "", custom: ""},
+            flashcardResetCurrent: {default: "", custom: ""},
+            flashcardRemoveCurrent: {default: "", custom: ""},
             flashcardManageCards: {default: "", custom: ""},
             config: {default: "⌥P", custom: "⌥P"},
             dataHistory: {default: "⌥H", custom: "⌥H"},
             toggleWin: {default: "⌥M", custom: "⌥M"},
             lockScreen: {default: "⌥N", custom: "⌥N"},
+            lockAllEncryptedNotebooks: {default: "", custom: ""},
             recentDocs: {default: "⌘E", custom: "⌘E"},
             goToTab1: {default: "⌘1", custom: "⌘1"},
             goToTab2: {default: "⌘2", custom: "⌘2"},
@@ -942,7 +950,7 @@ export abstract class Constants {
 </svg>`;
 
     // assets
-    public static readonly SIYUAN_ASSETS_IMAGE: string[] = [".apng", ".ico", ".cur", ".jpg", ".jpe", ".jpeg", ".jfif", ".pjp", ".pjpeg", ".png", ".gif", ".webp", ".bmp", ".svg", ".avif", ".tiff", ".tif", ".heic", ".heif"];
+    public static readonly SIYUAN_ASSETS_IMAGE: string[] = [".apng", ".ico", ".cur", ".jpg", ".jpe", ".jpeg", ".jfif", ".pjp", ".pjpeg", ".png", ".gif", ".webp", ".bmp", ".svg", ".avif", ".jxl", ".tiff", ".tif", ".heic", ".heif"];
     public static readonly AGENT_IMAGE_MIME_TYPES: readonly string[] = ["image/png", "image/jpeg", "image/gif", "image/webp"];
     public static readonly SIYUAN_ASSETS_AUDIO: string[] = [".mp3", ".wav", ".ogg", ".m4a", ".aac", ".flac"];
     public static readonly SIYUAN_ASSETS_VIDEO: string[] = [".mov", ".weba", ".mkv", ".mp4", ".webm"];

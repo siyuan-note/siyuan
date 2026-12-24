@@ -2,16 +2,16 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {getSlashEntryKey, TSlashMenuItem} from "./slashMenu";
 import {rankFrequentSlashItems} from "./frequentSlash";
 import {escapeAttr} from "../../util/escape";
 
 const text = readFileSync("src/protyle/hint/index.ts", "utf8");
-const source = createSourceFile("index.ts", text, ScriptTarget.Latest);
+const source = createSourceFile("index.ts", text);
 const declaration = source.statements.find(node => isClassDeclaration(node) && node.name.text === "Hint");
 assert.ok(declaration && isClassDeclaration(declaration));
-const methods = declaration.members.filter(member => ["fillCommand", "fill", "getHTMLByData", "consumeRefBracketClose", "openNewTableCell"].includes(member.name?.getText(source)))
+const methods = declaration.members.filter(member => ["fillCommand", "fill", "getHTMLByData", "consumeRefBracketClose", "openNewTableCell"].includes(getNameOfDeclaration(member)?.getText(source)))
     .map(member => member.getText(source)).join("\n");
 const code = transpileModule(`class Hint { ${methods} } new Hint();`, {
     compilerOptions: {target: ScriptTarget.ES2020},

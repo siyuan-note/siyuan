@@ -148,6 +148,15 @@ jobs:
           GOOS: ${{ fromJSON(inputs.config).goos }}
           GOARCH: ${{ fromJSON(inputs.config).goarch }}
 
+      - name: Copy Windows elevation helper
+        if: fromJSON(inputs.config).goos == 'windows'
+        shell: bash
+        working-directory: ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/kernel
+        env:
+          GOARCH: ${{ fromJSON(inputs.config).goarch }}
+          KERNEL_PATH: ${{ fromJSON(inputs.config).kernel_path }}
+        run: cp "../app/elevator/elevator-${GOARCH}.exe" "$(dirname "$KERNEL_PATH")/elevator.exe"
+
       - name: Building Linux Kernel
         if: fromJSON(inputs.config).goos == 'linux'
         run: go build -buildmode=pie -tags "fts5 sqlcipher" -o "${{ fromJSON(inputs.config).kernel_path }}" -ldflags "${{ fromJSON(inputs.config).build_args_prefix }} github.com/${{ github.repository }}/kernel/util.${{ fromJSON(inputs.config).build_args_suffix }} -extldflags -static-pie" .
@@ -405,9 +414,11 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      - name: Install RPM build tools
+      - name: Install Linux package build tools
         if: fromJSON(inputs.config).goos == 'linux'
-        run: sudo apt-get install -y rpm
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y rpm binutils zsync
 
       - name: Building Electron App
         if: ${{ !inputs.runtime_only }}
@@ -442,6 +453,7 @@ jobs:
           name: siyuan-linux
           path: |
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.AppImage
+            ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.AppImage.zsync
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.tar.gz
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.deb
             ${{ github.workspace }}/go/src/github.com/${{ github.repository }}/app/build/siyuan-*-linux.rpm

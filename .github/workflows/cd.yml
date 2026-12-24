@@ -20,6 +20,7 @@ on:
           - linux
           - static
           - release-check
+          - android-gradle-cache
       artifact_run_id:
         description: Workflow run ID containing the installers for verification
         type: string
@@ -32,6 +33,60 @@ env:
   GOMODCACHE: ${{ github.workspace }}/go/pkg/mod
 
 jobs:
+  android_gradle_cache:
+    name: Warm Android Gradle dependency cache (no release)
+    if: github.event_name == 'workflow_dispatch' && inputs.startup_check == 'android-gradle-cache' &&
+        (github.ref == 'refs/heads/master' || github.ref == 'refs/heads/dev')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      ANDROID_GRADLE_CACHE_KIND: warm
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          path: go/src/github.com/${{ github.repository }}
+      - uses: actions/checkout@v7
+        with:
+          repository: siyuan-note/siyuan-android
+          ref: refs/heads/main
+          persist-credentials: false
+          path: siyuan-android
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - &prepare-android-gradle-cache
+        name: Select official Android repositories and fingerprint Gradle inputs
+        id: android-gradle-cache
+        run: python3 "$GITHUB_WORKSPACE/go/src/github.com/$GITHUB_REPOSITORY/scripts/prepare-android-gradle-cache.py"
+        working-directory: ${{ github.workspace }}/siyuan-android
+
+      - &restore-android-gradle-cache
+        name: Cache Gradle distributions and dependencies
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.gradle/wrapper/dists
+            ~/.gradle/caches/modules-2
+          key: android-gradle-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.android-gradle-cache.outputs.wrapper }}-${{ steps.android-gradle-cache.outputs.inputs }}-${{ env.ANDROID_GRADLE_CACHE_KIND }}
+          restore-keys: |
+            android-gradle-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.android-gradle-cache.outputs.wrapper }}-${{ steps.android-gradle-cache.outputs.inputs }}-
+            android-gradle-v1-${{ runner.os }}-${{ runner.arch }}-${{ steps.android-gradle-cache.outputs.wrapper }}-
+
+      - name: Resolve Gradle configuration without release credentials
+        run: |
+          cp signings.templates.gradle signings.gradle
+          printf 'sdk.dir=%s\n' "$ANDROID_HOME" > local.properties
+          chmod +x ./gradlew
+          retry="$GITHUB_WORKSPACE/go/src/github.com/$GITHUB_REPOSITORY/scripts/cd-retry.py"
+          python3 "$retry" android ./gradlew --no-daemon --console=plain help
+          ./gradlew --no-daemon --console=plain --offline help
+        working-directory: ${{ github.workspace }}/siyuan-android
+
   startup_candidate_prepare:
     if: github.event_name == 'workflow_dispatch' && inputs.startup_check == 'windows-candidate'
     runs-on: ubuntu-24.04
@@ -122,7 +177,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y 7zip
-      - name: Verify the eight release assets
+      - name: Verify the release assets
         shell: bash
         env:
           VERSION: ${{ needs.prepare.outputs.version || inputs.artifact_version }}
@@ -1027,6 +1082,7 @@ jobs:
     runs-on: ubuntu-24.04
     name: ubuntu build android.apk
     env:
+      ANDROID_GRADLE_CACHE_KIND: full
       GOPATH: ${{ github.workspace }}/go
     # Android 与桌面构建并行，前端检查由发布汇总等待。
     needs: [prepare, languages]
@@ -1139,15 +1195,8 @@ jobs:
           ref: ${{ needs.prepare.outputs.android_ref }}
           path: ${{ github.workspace }}/siyuan-android
 
-      - name: Patch siyuan-android Repositories
-        # siyuan-android 默认把阿里云镜像排在最前,某些依赖(如 org.apache:apache:31)
-        # 在阿里云镜像缺失会导致解析失败。CI 在海外,直接走 google()/mavenCentral()
-        # 更稳;sed 删除所有 maven.aliyun.com 行,保留官方仓库。
-        run: |
-          sed -i '/maven.aliyun.com/d' build.gradle
-          echo "=== Patched build.gradle repositories ==="
-          grep -A 6 "repositories" build.gradle | head -20
-        working-directory: ${{ github.workspace }}/siyuan-android
+      - *prepare-android-gradle-cache
+      - *restore-android-gradle-cache
 
       - name: Prepare siyuan-android Build Inputs
         run: |
@@ -1194,9 +1243,9 @@ jobs:
           retry="$GITHUB_WORKSPACE/go/src/github.com/$GITHUB_REPOSITORY/scripts/cd-retry.py"
           # 新版 Android 工程验证所有渠道；固定到旧提交的构建仍可使用原有流程。
           if [ -f scripts/verify-build.gradle ]; then
-            python3 "$retry" android ./gradlew --init-script scripts/verify-build.gradle :app:verifyBuildConfiguration
+            python3 "$retry" android ./gradlew --no-daemon --console=plain --init-script scripts/verify-build.gradle :app:verifyBuildConfiguration
           fi
-          python3 "$retry" android ./gradlew assembleOfficialRelease
+          python3 "$retry" android ./gradlew --no-daemon --console=plain assembleOfficialRelease
           cd app/build/outputs/apk/official/release
           mv siyuan-*-official-release.apk siyuan-${{ needs.prepare.outputs.version }}.apk
         working-directory: ${{ github.workspace }}/siyuan-android
@@ -1252,6 +1301,7 @@ jobs:
           VERSION="${{ needs.prepare.outputs.version }}"
           mkdir -p release-assets
           cp "siyuan-linux/siyuan-${VERSION}-linux.AppImage" release-assets/
+          cp "siyuan-linux/siyuan-${VERSION}-linux.AppImage.zsync" release-assets/
           cp "siyuan-linux/siyuan-${VERSION}-linux.tar.gz" release-assets/
           cp "siyuan-linux/siyuan-${VERSION}-linux.deb" release-assets/
           cp "siyuan-linux/siyuan-${VERSION}-linux.rpm" release-assets/

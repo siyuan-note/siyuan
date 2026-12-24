@@ -1,7 +1,7 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
-import {ScriptTarget, ModuleKind, transpileModule} from "typescript";
+import {ScriptTarget, ModuleKind, transpileModule} from "../testSupport/typescript.mjs";
 import {evaluateModule} from "../testSupport/loadModule";
 import {DOMFixture} from "../protyle/render/av/testDOM";
 

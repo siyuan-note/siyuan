@@ -21,6 +21,7 @@ interface IAIEditorAction {
 
 const editDialog = (item: IAIEditorAction) => {
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconSparkles",
         title: item.id ? window.siyuan.languages.update : window.siyuan.languages.aiCustomAction,
         content: `<div class="b3-dialog__content">
     <input class="b3-text-field fn__block" placeholder="${window.siyuan.languages.memo}">
@@ -72,6 +73,7 @@ const editDialog = (item: IAIEditorAction) => {
 
 const customDialog = (protyle: IProtyle, elements: HTMLElement[], range?: Range) => {
     const dialog = new AdaptiveDialog({
+        titleIcon: "iconSparkles",
         title: window.siyuan.languages.aiCustomAction,
         content: `<div class="b3-dialog__content">
     <input class="b3-text-field fn__block" value="" placeholder="${window.siyuan.languages.memo}">

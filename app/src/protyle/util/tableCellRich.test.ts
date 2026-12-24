@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string) => {
     const check: typeof assert = require("node:assert/strict");
@@ -182,7 +182,7 @@ test("rich table snapshots reuse conversions while preserving formatting, replay
         .replace(/^export (?:type )?\{[\s\S]*?\}(?: from "[^"]+")?;\r?\n/gm, "")
         .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const extract = (file: string, names: string[]) => {
-        const parsed = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+        const parsed = createSourceFile(file, read(file));
         return parsed.statements.filter(isVariableStatement).filter(statement =>
             statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(parsed))))
             .map(statement => statement.getText(parsed)).join("\n");

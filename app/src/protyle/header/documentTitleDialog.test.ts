@@ -7,7 +7,7 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {runInNewContext} from "node:vm";
 import {compile} from "sass";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import type {ProtyleRuntimeCapabilities} from "../runtimeCapabilities";
 
 const deferred = () => {
@@ -481,7 +481,7 @@ test("mobile title drawer releases viewport bindings immediately when its notebo
 test("desktop title editing retains the centered dialog without mobile viewport bindings", () => {
     const state = setup(false);
     const dialog = state.open();
-    assert.equal(dialog.options.width, "560px");
+    assert.equal(dialog.options.width, "520px");
     assert.equal(dialog.options.height, undefined);
     assert.equal(dialog.options.hideCloseIcon, undefined);
     assert.equal(dialog.classes.size, 0);

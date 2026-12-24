@@ -191,8 +191,8 @@ describe("HTML embedded assets", () => {
             hasAttributes() {
                 return true;
             },
-            querySelector() {
-                return {outerHTML: svgHTML};
+            querySelector(selector: string) {
+                return selector === "svg" ? {outerHTML: svgHTML} : null;
             },
         } as unknown as Element;
         const root = {
@@ -220,8 +220,8 @@ describe("HTML embedded assets", () => {
             hasAttributes() {
                 return true;
             },
-            querySelector() {
-                return {outerHTML: "<svg><rect width=\"1\" height=\"1\"></rect></svg>"};
+            querySelector(selector: string) {
+                return selector === "svg" ? {outerHTML: "<svg><rect width=\"1\" height=\"1\"></rect></svg>"} : null;
             },
             ownerDocument: {
                 createElement() {
@@ -238,6 +238,7 @@ describe("HTML embedded assets", () => {
             },
         } as unknown as ParentNode;
 
+        assert.equal(hasHTMLEmbeddedAssets(root), true);
         const assets = collectHTMLEmbeddedAssets(root);
         applyHTMLEmbeddedAssetPaths(assets, ["assets/image.svg"]);
 
@@ -245,6 +246,30 @@ describe("HTML embedded assets", () => {
         assert.equal(replacement, image);
         assert.equal(attributes.get("src"), "assets/image.svg");
         assert.equal(attributes.get("alt"), "image");
+    });
+
+    it("keeps code blocks that contain SVG icons", () => {
+        // 智能体回复等代码块会在 pre 中渲染复制按钮图标，划选整个代码块时图标会一起进入剪贴板
+        const block = {
+            hasAttributes() {
+                return true;
+            },
+            querySelector(selector: string) {
+                if (selector === "svg") {
+                    return {outerHTML: "<svg><use xlink:href=\"#iconCopy\"></use></svg>"};
+                }
+                return selector === "code" ? {} : null;
+            },
+        } as unknown as Element;
+        const root = {
+            querySelectorAll(selector: string) {
+                return selector === "pre" ? [block] : [];
+            },
+        } as unknown as ParentNode;
+
+        assert.equal(hasHTMLEmbeddedAssets(root), false);
+        assert.doesNotThrow(() => validateHTMLEmbeddedAssetSizes(root, 0));
+        assert.equal(collectHTMLEmbeddedAssets(root).length, 0);
     });
 
     it("applies only successful upload paths", () => {

@@ -85,7 +85,13 @@ export const initBlockPopover = (app: App) => {
         }
         cancelPendingPopover();
     };
-    document.addEventListener("pointerdown", cancelOnPress, {capture: true, passive: true});
+    document.addEventListener("pointerdown", (event) => {
+        cancelOnPress(event);
+        // 按下时也会取消延迟隐藏，需在开始选字前按当前位置判断是否关闭浮窗。
+        if (event.pointerType === "mouse" && event.button === 0 && window.siyuan.menus && window.siyuan.blockPanels.length > 0) {
+            hidePopover(event);
+        }
+    }, {capture: true, passive: true});
     document.addEventListener("mousedown", cancelOnPress, {capture: true, passive: true});
     document.addEventListener("contextmenu", cancelOnPress, {capture: true, passive: true});
     /// #if !MOBILE

@@ -5,7 +5,7 @@ import * as path from "path";
 import {fetchPost, fetchSyncPost} from "../util/fetch";
 import {ContractFormData} from "../util/contractFormData";
 import {genUUID} from "../util/genID";
-import {getAssetExtension, getAssetName, useShell} from "../util/pathName";
+import {getAssetExtension, getAssetName, isEncryptedBox, useShell} from "../util/pathName";
 import {openFileById} from "../editor/util";
 import {Constants} from "../constants";
 import {openNewWindowById} from "../window/openNewWindow";
@@ -95,6 +95,10 @@ export const writeAssetToClipboard = (src: string) => {
     }
     /// #if !BROWSER
     if (["windows", "darwin"].includes(window.siyuan.config.system.os)) {
+        // 加密资源的磁盘路径始终指向密文，解锁后也不能直接作为文件复制。
+        if (isEncryptedBox(new URL(src, window.location.href).searchParams.get("box")?.trim())) {
+            return {ignore: true};
+        }
         return {
             id: "copyFile",
             label: window.siyuan.languages.copyFile,
@@ -325,18 +329,28 @@ export const copyPNGByLink = (link: string) => {
             showCopyError();
         }
     };
-    // 通过 fetch 拿到 blob 后再写入剪贴板，避免跨域图片直接 drawImage 污染 canvas 导致 toBlob 失败
-    // （浏览器访问 Docker 部署时常见，报错：Tainted canvases may not be exported）
-    // 把任意图片 blob 画进 canvas 再导出为 PNG；blob URL 为同源，不会污染 canvas
+    // 先通过 fetch 获取图片，避免直接绘制跨域图片导致画布无法导出。
     const blobToPNGClipboard = (blob: Blob) => {
         if (blob.type === "image/png") {
             copyBlob(blob);
             return;
         }
-        const objectURL = URL.createObjectURL(blob);
         const tempElement = document.createElement("img");
+        if (blob.type.split(";")[0].trim().toLowerCase() === "image/svg+xml") {
+            // Mermaid 的 HTML 标签使用 foreignObject。Chromium 绘制这类 SVG 的 Blob URL 后无法导出画布。
+            const reader = new FileReader();
+            reader.onerror = showCopyError;
+            reader.onload = () => {
+                tempElement.src = reader.result as string;
+            };
+            tempElement.onload = () => imageToPNGClipboard(tempElement, true);
+            tempElement.onerror = showCopyError;
+            reader.readAsDataURL(blob);
+            return;
+        }
+        const objectURL = URL.createObjectURL(blob);
         tempElement.onload = () => {
-            imageToPNGClipboard(tempElement, blob.type.split(";")[0].trim().toLowerCase() === "image/svg+xml");
+            imageToPNGClipboard(tempElement);
             URL.revokeObjectURL(objectURL);
         };
         tempElement.onerror = () => {

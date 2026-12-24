@@ -243,7 +243,6 @@ function webViewerLoad(file, element, pdfPage, annoId, previewOnly = false) {
   // SiYuan 通过 AppOptions.set 显式配置 viewer,禁用从 localStorage 读取的 Preferences,
   AppOptions.set("disablePreferences", true);
   AppOptions.set("workerSrc", `${Constants.PROTYLE_CDN}/js/pdf/pdf.worker.compat.mjs?v=6.4.299-siyuan.5`);
-  AppOptions.set("defaultUrl", file);
   AppOptions.set("cMapUrl", `${Constants.PROTYLE_CDN}/js/pdf/cmaps/`);
   AppOptions.set("iccUrl", `${Constants.PROTYLE_CDN}/js/pdf/iccs/`);
   AppOptions.set("standardFontDataUrl", `${Constants.PROTYLE_CDN}/js/pdf/standard_fonts/`);
@@ -284,7 +283,7 @@ function webViewerLoad(file, element, pdfPage, annoId, previewOnly = false) {
       document.dispatchEvent(event);
     }
   }
-  const runPromise = pdf.run(config);
+  const runPromise = pdf.run(config).catch(reason => pdf._documentError(reason));
   const disposeMaximize = bindPdfMaximize(element, pdf, previewOnly);
   if (previewOnly) {
     // 未引用资源仅用于预览，不读取或写入批注文件。
@@ -301,13 +300,10 @@ function webViewerLoad(file, element, pdfPage, annoId, previewOnly = false) {
     }
     isDestroyed = true;
     pdf._destroyed = true;
+    element.removeAttribute("data-loading");
     disposeMaximize();
     destroyAnno(element);
-    try {
-      await runPromise;
-    } catch {
-      // 初始化失败时仍继续清理已创建的资源。
-    }
+    await runPromise;
     await destroy();
   };
   return pdf

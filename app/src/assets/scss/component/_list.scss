@@ -19,16 +19,55 @@
   pointer-events: none;
 }
 
+.file-tree__items > [role="tree"],
+[data-pin-list] > [role="tree"] {
+  container: file-tree / inline-size;
+
+  &:focus-visible {
+    @include mixin.focus-ring(1px, -1px);
+  }
+}
+
 .file-tree__row {
   --file-tree-indent: 16px;
   --file-tree-toggle-size: 22px;
   --file-tree-toggle-padding: 4px;
-  --file-tree-toggle-left: calc(var(--file-tree-depth) * var(--file-tree-indent) + var(--file-tree-toggle-padding));
-  --file-toggle-width: calc(var(--file-tree-depth) * var(--file-tree-indent) + var(--file-tree-toggle-size));
+  --file-tree-offset: calc(var(--file-tree-depth) * var(--file-tree-indent));
+  --file-tree-toggle-left: calc(var(--file-tree-offset) + var(--file-tree-toggle-padding));
+  --file-toggle-width: calc(var(--file-tree-offset) + var(--file-tree-toggle-size));
   --file-action-offset: var(--file-toggle-width);
 
   > .b3-list-item__icon {
     font-family: var(--b3-font-family-emoji-file-tree, "Emojis File Tree", var(--b3-font-family-emoji));
+  }
+
+  > .b3-list-item__text {
+    overflow: hidden;
+    white-space: nowrap;
+
+    // 标题放得下时滚动时间线不生效。滑到最右端时取消渐隐，露出完整的末字。
+    @supports (animation-timeline: scroll(self x)) {
+      animation: file-tree-title-fade step-end;
+      animation-timeline: scroll(self x);
+    }
+  }
+}
+
+@keyframes file-tree-title-fade {
+  from {
+    mask-image: linear-gradient(to left, transparent, #000 12px);
+  }
+
+  to {
+    mask-image: none;
+  }
+}
+
+// 窄面板优先给文档名留空间，拖放提示和展开热区沿用相同的缩进。
+@container file-tree (min-width: 0px) {
+  .file-tree__row {
+    --file-tree-indent: clamp(8px, 25cqi - 50px, 16px);
+    --file-tree-offset: min(calc(var(--file-tree-depth) * var(--file-tree-indent)), max(0px, 100cqi - 174px));
   }
 }
 
@@ -43,6 +82,37 @@
   padding-bottom: 8px;
   margin-bottom: 6px;
   border-bottom: 1px solid var(--b3-border-color);
+
+  &--fixed {
+    display: flex;
+    flex-direction: column;
+    flex: 2 1 0px;
+    max-height: max-content;
+    min-height: calc(var(--b3-ui-list-height, 28px) + 10px);
+    overflow: hidden;
+
+    > .b3-list {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    [data-pin-list] {
+      min-height: 0;
+      overflow: auto;
+    }
+  }
+
+  // 置顶区和普通文档树按 2:3 分配空间，内容较短的一侧让出多余高度。
+  &--fixed:not(.fn__none) + [data-file-tree-scroll] {
+    flex: 3 1 0px;
+    max-height: max-content;
+    margin-bottom: auto;
+  }
+
+  [data-pin-layout] svg {
+    transform: rotate(180deg);
+  }
 
   [data-pin-heading] {
     --file-toggle-width: 22px;
@@ -69,7 +139,7 @@
   }
 
   mark {
-    background-color: var(--b3-protyle-inline-mark-background);
+    background-color: var(--b3-search-mark-background, var(--b3-protyle-inline-mark-background));
     color: var(--b3-protyle-inline-mark-color);
   }
 
@@ -81,10 +151,13 @@
     }
 
     &:hover:not(.b3-list-item--header):not(.b3-list-item--focus):not(.b3-list-item--split):not(.dragover):not(.dragover__current):not(.dragover__top):not(.dragover__bottom),
-    &--focus:not(.b3-list-item--header):not(.b3-list-item--split),
-    &--split > .b3-list-item__summary:hover,
-    &--split.b3-list-item--focus > .b3-list-item__summary {
+    &--split > .b3-list-item__summary:hover {
       background-color: var(--b3-list-hover);
+    }
+
+    &--focus:not(.b3-list-item--header):not(.b3-list-item--split),
+    &--split.b3-list-item--focus > .b3-list-item__summary {
+      background-color: var(--b3-list-focus, var(--b3-list-hover));
     }
 
     &--split > .b3-list-item__summary {
@@ -167,6 +240,10 @@
     border: 0;
     color: var(--b3-theme-on-background);
     margin: 1px 8px;
+
+    &:focus-visible {
+      @include mixin.focus-ring(1px, -1px);
+    }
 
     &[data-treetype="outline"] > .b3-list-item__text {
       span[data-type~="inline-math"] {
@@ -297,6 +374,7 @@
         display: none;
       }
 
+      &:focus-within > [data-pin-layout],
       &:hover > .b3-list-item__action,
       &:hover > .fn__space {
         display: flex;
@@ -427,7 +505,10 @@
       border: 0;
       padding: 0;
       color: var(--b3-theme-on-background);
-      @include mixin.text-clamp(1);
+
+      &:where(:not(.file-tree__row > *)) {
+        @include mixin.text-clamp(1);
+      }
 
       // 搜索列表中自定义图标
       & > img:not(.emoji),
@@ -495,6 +576,15 @@
       &:hover {
         color: var(--b3-theme-on-background);
         background-color: var(--b3-list-icon-hover);
+      }
+
+      &--touch {
+        [data-frontend="mobile"] &,
+        [data-frontend="browser-mobile"] & {
+          min-width: 36px;
+          min-height: 44px;
+          justify-content: center;
+        }
       }
 
       &--warning:hover {

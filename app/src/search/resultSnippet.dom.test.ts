@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {promisify} from "node:util";
 import {test} from "node:test";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 const browserCases = async (source: string, css: string) => {
@@ -149,6 +149,15 @@ const browserCases = async (source: string, css: string) => {
     }
 };
 
+const mirrorControlStyles = async () => {
+    const buttons = Array.from(document.querySelectorAll(".search__mirror-toggle, .search__mirror-link"));
+    await Promise.all(buttons.flatMap(button => button.getAnimations().map(animation => animation.finished)));
+    return buttons.map(button => {
+        const style = getComputedStyle(button);
+        return {background: style.backgroundColor, shadow: style.boxShadow};
+    });
+};
+
 test("search results reveal clipped matches and keep mirror controls separate from the summary", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
@@ -180,8 +189,7 @@ app.whenReady().then(async () => {
         const force = (nodeId, forcedPseudoClasses) => browser.sendCommand("CSS.forcePseudoState", {nodeId, forcedPseudoClasses});
         await force(toggle, ["focus"]);
         await force(firstLink, ["hover"]);
-        const styles = () => win.webContents.executeJavaScript(
-            "[...document.querySelectorAll('.search__mirror-toggle, .search__mirror-link')].map(button => { const style = getComputedStyle(button); return {background: style.backgroundColor, shadow: style.boxShadow}; })");
+        const styles = () => win.webContents.executeJavaScript(${JSON.stringify(`(${mirrorControlStyles.toString()})()`)});
         const [pointerFocus, hovered, other] = await styles();
         if (pointerFocus.background !== "rgba(0, 0, 0, 0)" || pointerFocus.shadow !== "none" ||
             hovered.background !== "rgb(85, 98, 111)" || other.background !== "rgba(0, 0, 0, 0)") {

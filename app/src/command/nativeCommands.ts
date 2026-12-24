@@ -25,10 +25,13 @@ const getHotkey = (item: INativeCommandCatalogItem) => {
 
 const publishUnavailableCommands = new Set([
     "addToDatabase", "closeUnmodified", "editReadonly", "switchReadonly", "replace",
-    "move", "newFile", "dailyNote", "syncNow", "dataHistory",
+    "move", "newFile", "dailyNote", "syncNow", "dataHistory", "lockAllEncryptedNotebooks",
 ]);
 
 const matchesContext = (item: INativeCommandCatalogItem, context: ICommandContextSnapshot) => {
+    if (item.legacyId === "lockAllEncryptedNotebooks") {
+        return !window.siyuan.config.readonly;
+    }
     if (DATABASE_ROW_COMMANDS.some(command => command === item.legacyId)) {
         const button = getDatabaseRowNavigationButton(context, item.legacyId);
         return !!button && !button.disabled;
@@ -51,6 +54,7 @@ const createNativeCommand = (
     item: INativeCommandCatalogItem,
     order: number,
     execute: TNativeCommandExecutor,
+    available: (command: string) => boolean,
 ): ICommandDefinition => ({
     id: item.id,
     category: "core",
@@ -61,12 +65,12 @@ const createNativeCommand = (
     hotkey: () => getHotkey(item),
     order,
     platform: environment => isNativeCommandSupported(item, environment),
-    when: () => !window.siyuan.isPublish || !publishUnavailableCommands.has(item.legacyId),
+    when: () => (!window.siyuan.isPublish || !publishUnavailableCommands.has(item.legacyId)) && available(item.legacyId),
     enabled: context => matchesContext(item, context),
     execute: context => execute(item.legacyId, context),
 });
 
-export const ensureNativeCommands = (app: object, execute: TNativeCommandExecutor) => {
+export const ensureNativeCommands = (app: object, execute: TNativeCommandExecutor, available: (command: string) => boolean = () => true) => {
     if (initializedApps.has(app)) {
         return;
     }
@@ -79,7 +83,7 @@ export const ensureNativeCommands = (app: object, execute: TNativeCommandExecuto
     const disposers: Array<() => boolean> = [];
     try {
         items.forEach((item, order) =>
-            disposers.push(registry.register(createNativeCommand(item, order, execute), owner)));
+            disposers.push(registry.register(createNativeCommand(item, order, execute, available), owner)));
         initializedApps.add(app);
     } catch (error) {
         disposers.reverse().forEach(dispose => dispose());

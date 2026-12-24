@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
     .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -17,7 +17,7 @@ const compileModule = (file: string) => {
     return `const {${names}} = (() => {${compile(source)}; return {${names}};})();`;
 };
 const extract = (file: string, names: string[]) => {
-    const source = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+    const source = createSourceFile(file, read(file));
     const statements = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
     assert.equal(statements.length, names.length);
@@ -28,6 +28,7 @@ const browserCases = async (source: string) => {
     const check = require("node:assert/strict");
     const identity = (html: string) => html;
     let nativeClipboard: {textPlain: string, textHTML: string, textSiyuan: string};
+    let selectedValue: IAVCellValue;
     const dependencies = {
         writeClipboardData: async (data: typeof nativeClipboard) => {
             nativeClipboard = data;
@@ -50,6 +51,9 @@ const browserCases = async (source: string) => {
         getBlockSelectionModeElement: (): HTMLElement | null => null,
         getAVTemplateInteractiveElement: (): HTMLElement | null => null,
         getAVSelectedCells: (): HTMLElement[] => [],
+        getAVSelectedTableCells: () => [{rowID: "row", cell: {value: selectedValue}}],
+        cloneAVCellValueSnapshot: (value: IAVCellValue) => structuredClone(value),
+        hasAVRenderTemplateResult: () => false,
         isTableLikeView: () => false,
         isNestedListCrossBlockSelection: () => false,
         cleanBlockSelectionModeHTML: identity,
@@ -82,7 +86,7 @@ const browserCases = async (source: string) => {
     const editor = new api.CopyEditor();
     editor.element = root;
     editor.lastHTMLs = {};
-    const protyle = {wysiwyg: editor, lute, toolbar: {getCurrentType: (): string[] => []}, notebookId: "notebook",
+    const protyle = {wysiwyg: editor, lute, element: root, lite: false, toolbar: {getCurrentType: (): string[] => []}, notebookId: "notebook",
         options: {render: {breadcrumb: false}}, hint: {render: () => {}}};
     editor.bindCopy(protyle);
     editor.bindCut(protyle);
@@ -146,6 +150,30 @@ const browserCases = async (source: string) => {
         false, false, (element, range) => range.selectNodeContents(element.querySelector(".av__cursor")));
     check.match(mirror.siyuan, /data-type="NodeAttributeView"/);
     check.match(mirror.siyuan, /custom-sy-av-visible-views="selected"/);
+    const marked = '<span data-type="text">复旦大学</span>';
+    const database = '<div class="av" data-node-id="20261119120000-abcdefg" data-type="NodeAttributeView">' +
+        '<div class="av__cell av__cell--select"></div><div class="av__cursor" contenteditable="true">&#8203;</div></div>';
+    for (const content of ["复旦大学", ""]) {
+        selectedValue = {id: "field", type: "text", text: {content, rich: {spec: 1, format: "kramdown", content: content ? marked : ""}}};
+        const cell = await copy(database, false, false, (element, range) => range.selectNodeContents(element.querySelector(".av__cursor")));
+        check.equal(cell.plain, content);
+        check.deepEqual(JSON.parse(cell.siyuan), [[selectedValue]]);
+    }
+    const field = paragraph(marked);
+    check.equal((await copy(field, true)).plain, marked, "ordinary document blocks still copy as Markdown");
+    protyle.lite = true;
+    root.classList.add("av__richtext-host");
+    const copiedField = await copy(field, true);
+    check.equal(copiedField.plain, "复旦大学");
+    check.ok(copiedField.siyuan.includes(marked));
+    check.equal((await copy(field + paragraph("**第二行**"), true)).plain, "复旦大学\n第二行");
+    check.equal((await copy(field, false, false, (element, range) => {
+        const text = element.querySelector("span").firstChild;
+        range.setStart(text, 0);
+        range.setEnd(text, 2);
+    })).plain, "复旦");
+    root.classList.remove("av__richtext-host");
+    protyle.lite = false;
     const imageCount = (html: string) => {
         const container = document.createElement("div");
         container.innerHTML = html;
@@ -241,7 +269,7 @@ test("editor text selections preserve formatting and block structure on the clip
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 30000,
 }, async () => {
-    const sourceFile = createSourceFile("index.ts", read("../wysiwyg/index.ts"), ScriptTarget.Latest, true);
+    const sourceFile = createSourceFile("index.ts", read("../wysiwyg/index.ts"));
     const editor = sourceFile.statements.find(isClassDeclaration);
     const methods = editor.members.filter(member => isMethodDeclaration(member) && ["emojiToMd", "clearAttrContent",
         "normalizeCrossBlockCopy", "normalizeTableCellClipboardSelection", "getTableCellClipboardText"
@@ -252,7 +280,7 @@ test("editor text selections preserve formatting and block structure on the clip
     const copy = bind.body.statements[0].getText(sourceFile);
     assert.match(copy, /addEventListener\("copy"/);
     let cut = "";
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (node.getText(sourceFile).startsWith('this.element.addEventListener("cut",')) {
             cut = node.getText(sourceFile);
             return;
@@ -263,6 +291,10 @@ test("editor text selections preserve formatting and block structure on the clip
     assert.ok(cut);
     const source = ["queryEmbedClipboard.ts", "hasClosest.ts", "normalizeText.ts", "inlineElementBoundary.ts",
         "inlineElementMarker.ts", "blockClipboard.ts", "../wysiwyg/removeEmbed.ts"].map(compileModule).join("\n") +
+        extract("../render/av/richTextValue.ts", ["projectAVRichTextPlainBlocks", "AV_RICH_TEXT_SPEC", "AV_RICH_TEXT_FORMAT",
+            "getAVTextSource", "getAVTextPlainContent", "getAVTextCopyContent"]) +
+        extract("../render/av/cell.ts", ["getAVCellData", "getCellValueText"]) +
+        extract("../render/av/richText.ts", ["getAVRichTextPlainContent"]) +
         extract("paste.ts", ["getPlainText", "normalizeVirtualBlockRef", "pasteCrossBlockRange"]) +
         compile(`class CopyEditor {${methods.map(method => method.getText(sourceFile)).join("\n")}
 bindCopy(protyle) {${copy}} bindCut(protyle) {${cut}}}`);

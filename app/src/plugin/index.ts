@@ -2,6 +2,7 @@ import {sendGlobalShortcut} from "../boot/globalEvent/globalShortcut";
 import {cancelPluginColorPickers, registerColorPickerOwner} from "../colorPicker/owners";
 import {cancelPluginDatePickers, registerDatePickerOwner} from "../datePicker/owners";
 import type {App} from "../index";
+import type {JSONValue} from "../types/api";
 import {EventBus} from "./EventBus";
 import type {subMenu} from "../menus/Menu";
 import {setTopBarContextMenu} from "./topBarContextMenu";
@@ -11,6 +12,8 @@ import {isMobile, isWindow} from "../util/functions";
 import {getAllEditor, getAllModels} from "../layout/getAll";
 /// #if !MOBILE
 import {Custom} from "../layout/dock/Custom";
+import {registerTabHistory, type TabHistoryRestore} from "./tabHistory";
+import {writeTabHistory} from "../util/backForward";
 import {Tab} from "../layout/Tab";
 import {resizeTopBar, setPanelFocus} from "../layout/util";
 import {getDockByType, setTabPosition} from "../layout/tabUtil";
@@ -628,7 +631,24 @@ export class Plugin {
         return tabs;
     }
 
+    public pushNavigationHistory(options: {tabId: string, state: JSONValue}): boolean {
+        /// #if !MOBILE
+        return !isPluginDisposed(this) && !isSettingsWindow() && writeTabHistory(this, options, false);
+        /// #else
+        return false;
+        /// #endif
+    }
+
+    public replaceNavigationHistory(options: {tabId: string, state: JSONValue}): boolean {
+        /// #if !MOBILE
+        return !isPluginDisposed(this) && !isSettingsWindow() && writeTabHistory(this, options, true);
+        /// #else
+        return false;
+        /// #endif
+    }
+
     public addTab(options: {
+        onHistoryRestore?: TabHistoryRestore,
         type: string,
         destroy?: (this: Custom) => void,
         beforeDestroy?: (this: Custom) => void,
@@ -648,7 +668,11 @@ export class Plugin {
                 tab: arg.tab,
                 type: type2,
                 data: arg.data,
-                init: options.init,
+                init: (custom) => {
+                    // init 内也可提交首条记录，此时 Tab.addModel 尚未执行。
+                    registerTabHistory(this, custom, options.onHistoryRestore);
+                    options.init.call(custom, custom);
+                },
                 beforeDestroy: options.beforeDestroy,
                 destroy: options.destroy,
                 resize: options.resize,

@@ -2,14 +2,14 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
 for (const mobile of [false, true]) {
     test(`full block indicator switch uses standard boolean settings (mobile=${mobile})`, () => {
         const source = createSourceFile("editorTab.ts", parse(readFileSync("src/config/tabs/editorTab.ts", "utf8"),
-            {BROWSER: true, MOBILE: mobile}, false, true), ScriptTarget.ES2021, true);
+            {BROWSER: true, MOBILE: mobile}, false, true));
         const registration = source.statements.find(node => node.getText(source).startsWith("const registerEditorBehaviorGroup ="));
         assert.ok(registration);
         const rows: Array<{kind: string; id: string; spec: {

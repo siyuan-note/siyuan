@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import test from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isClassDeclaration, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {layoutListMindmapSummaries} from "./summary";
 
-const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"), ScriptTarget.Latest, true);
+const source = createSourceFile("view.ts", readFileSync("src/protyle/render/listMindmap/view.ts", "utf8"));
 const declaration = source.statements.find(isClassDeclaration);
-const methods = declaration.members.filter(member => ["animateFold", "positionNodes"].includes(member.name?.getText(source)));
+const methods = declaration.members.filter(member => ["animateFold", "positionNodes"].includes(getNameOfDeclaration(member)?.getText(source)));
 assert.equal(methods.length, 2);
 const compiled = transpileModule(`class View {${methods.map(member => member.getText(source)).join("\n")}} globalThis.View = View;`, {
     compilerOptions: {target: ScriptTarget.ES2021},

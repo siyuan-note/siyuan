@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {test} from "node:test";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCaseClause, Node, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isCaseClause, Node, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {compileModule, evaluateModule} from "../../../testSupport/loadModule";
 import {DOMFixture} from "./testDOM";
 
@@ -85,13 +85,13 @@ test("switching one database carrier refreshes only its copies and preserves oth
 });
 
 test("kernel database notifications preserve automatic refresh for tables, attribute panels and row previews", () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/index.ts", "utf8"), ScriptTarget.ES2022, true);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/index.ts", "utf8"));
     let code: string;
     const visit = (node: Node) => {
         if (isCaseClause(node) && node.expression.getText(source) === '"refreshAttributeView"') {
             code = node.getText(source);
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(code);

@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import {
     PROGRESS_FAILURE_LIMIT, BOOT_PROGRESS_TIMEOUT_MS, LOCK_RETRY_DEADLINE_MS, VERSION_QUERY_ATTEMPTS,
-    canRetryProgress, bootProgressTimedOut, exhaustedVersionAttempts, lockRetryExpired,
+    canRetryProgress, bootProgressTimedOut, canRetryVersion, lockRetryExpired,
 } from "./kernelBootBudget";
 const assert = require("node:assert/strict");
 
@@ -28,10 +28,13 @@ test("other errors are never retried", () => {
     }
 });
 
-test("version queries stop after the documented attempt count", () => {
-    assert.equal(exhaustedVersionAttempts(1), false);
-    assert.equal(exhaustedVersionAttempts(VERSION_QUERY_ATTEMPTS), false);
-    assert.equal(exhaustedVersionAttempts(VERSION_QUERY_ATTEMPTS + 1), true);
+test("only connection refusals from an owned kernel can exceed the version retry count", () => {
+    const refused = new Error("net::ERR_CONNECTION_REFUSED");
+    const exhausted = VERSION_QUERY_ATTEMPTS + 1;
+    assert.equal(canRetryVersion(refused, VERSION_QUERY_ATTEMPTS, false), true);
+    assert.equal(canRetryVersion(refused, exhausted, false), false);
+    assert.equal(canRetryVersion(refused, exhausted, true), true);
+    assert.equal(canRetryVersion(new Error("net::ERR_CERT_AUTHORITY_INVALID"), exhausted, true), false);
 });
 
 test("boot measures inactivity from the last progress and lock waiting uses its deadline", () => {

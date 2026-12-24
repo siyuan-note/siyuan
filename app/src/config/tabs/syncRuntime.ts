@@ -39,6 +39,7 @@ const setSyncProvider = async (provider: Config.ISync["provider"]) => {
     try {
         const confirmed = await new Promise<boolean>((resolve) => {
             confirmDialog({
+                titleIcon: "iconCloud",
                 title: window.siyuan.languages.syncProvider,
                 text: window.siyuan.languages.syncProviderChangeConfirm,
                 confirm: () => resolve(true),

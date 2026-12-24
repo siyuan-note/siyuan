@@ -34,6 +34,13 @@ func avContractView(value av.Viewable) apicontract.AVViewInstance {
 	switch view := value.(type) {
 	case *av.Table:
 		return apicontract.NewAVTableInstance(toContractAVTable(view))
+	case *av.Chart:
+		table := toContractAVTable(view.Table)
+		table.Chart = toContractAVChartSettings(&view.Settings)
+		table.ChartPoints = avContractSlice(view.Points, func(p av.ChartPoint) apicontract.AVChartPoint {
+			return apicontract.AVChartPoint{Name: p.Name, Value: p.Value, Samples: p.Samples}
+		})
+		return apicontract.NewAVTableInstance(table)
 	case *av.Calendar:
 		return apicontract.NewAVTableInstance(toContractAVTable(view.Table))
 	case *av.List:
@@ -46,6 +53,14 @@ func avContractView(value av.Viewable) apicontract.AVViewInstance {
 		return apicontract.AVViewInstance{}
 	}
 }
+func toContractAVChartSettings(value *av.ChartSettings) *apicontract.AVChartSettings {
+	if value == nil {
+		return nil
+	}
+	return &apicontract.AVChartSettings{Type: value.Type, GroupKeyID: value.GroupKeyID, DateUnit: value.DateUnit,
+		Aggregate: value.Aggregate, NumberKeyID: value.NumberKeyID}
+}
+
 func toContractAVTable(value *av.Table) *apicontract.AVTable {
 	if value == nil {
 		return nil
@@ -1067,34 +1082,36 @@ func toContractAVView(value *av.View) *apicontract.AVView {
 		return nil
 	}
 	return &apicontract.AVView{
-		SubItemsDisplay:   value.SubItemsDisplay,
-		ConditionalColors: avContractSlice(value.ConditionalColors, toContractAVConditionalColorRule),
-		ID:                value.ID,
-		Icon:              value.Icon,
-		Name:              value.Name,
-		HideAttrViewName:  value.HideAttrViewName,
-		Desc:              value.Desc,
-		Filters:           avContractSlice(value.Filters, func(value *av.ViewFilter) *apicontract.AVViewFilter { return toContractAVViewFilter(value) }),
-		Sorts:             avContractSlice(value.Sorts, func(value *av.ViewSort) *apicontract.AVViewSort { return toContractAVViewSort(value) }),
-		PageSize:          value.PageSize,
-		LayoutType:        string(value.LayoutType),
-		Table:             toContractAVLayoutTable(value.Table),
-		List:              toContractAVLayoutTable(value.List),
-		Calendar:          toContractAVLayoutCalendar(value.Calendar),
-		Gallery:           toContractAVLayoutGallery(value.Gallery),
-		Kanban:            toContractAVLayoutKanban(value.Kanban),
-		ItemIDs:           value.ItemIDs,
-		Group:             toContractAVViewGroup(value.Group),
-		GroupCreated:      value.GroupCreated,
-		Groups:            avContractSlice(value.Groups, func(value *av.View) *apicontract.AVView { return toContractAVView(value) }),
-		GroupItemIDs:      value.GroupItemIDs,
-		SubItemsItemIDs:   value.SubItemsItemIDs,
-		GroupCalc:         toContractAVGroupCalc(value.GroupCalc),
-		GroupKey:          toContractAVKey(value.GroupKey),
-		GroupVal:          toContractAVValue(value.GroupVal),
-		GroupFolded:       value.GroupFolded,
-		GroupHidden:       value.GroupHidden,
-		GroupSort:         value.GroupSort,
+		SubItemsDisplay:         value.SubItemsDisplay,
+		SubItemsFilterRootsOnly: value.SubItemsFilterRootsOnly,
+		ConditionalColors:       avContractSlice(value.ConditionalColors, toContractAVConditionalColorRule),
+		ID:                      value.ID,
+		Icon:                    value.Icon,
+		Name:                    value.Name,
+		HideAttrViewName:        value.HideAttrViewName,
+		Desc:                    value.Desc,
+		Filters:                 avContractSlice(value.Filters, func(value *av.ViewFilter) *apicontract.AVViewFilter { return toContractAVViewFilter(value) }),
+		Sorts:                   avContractSlice(value.Sorts, func(value *av.ViewSort) *apicontract.AVViewSort { return toContractAVViewSort(value) }),
+		PageSize:                value.PageSize,
+		LayoutType:              string(value.LayoutType),
+		Table:                   toContractAVLayoutTable(value.Table),
+		List:                    toContractAVLayoutTable(value.List),
+		Chart:                   toContractAVChartSettings(value.Chart),
+		Calendar:                toContractAVLayoutCalendar(value.Calendar),
+		Gallery:                 toContractAVLayoutGallery(value.Gallery),
+		Kanban:                  toContractAVLayoutKanban(value.Kanban),
+		ItemIDs:                 value.ItemIDs,
+		Group:                   toContractAVViewGroup(value.Group),
+		GroupCreated:            value.GroupCreated,
+		Groups:                  avContractSlice(value.Groups, func(value *av.View) *apicontract.AVView { return toContractAVView(value) }),
+		GroupItemIDs:            value.GroupItemIDs,
+		SubItemsItemIDs:         value.SubItemsItemIDs,
+		GroupCalc:               toContractAVGroupCalc(value.GroupCalc),
+		GroupKey:                toContractAVKey(value.GroupKey),
+		GroupVal:                toContractAVValue(value.GroupVal),
+		GroupFolded:             value.GroupFolded,
+		GroupHidden:             value.GroupHidden,
+		GroupSort:               value.GroupSort,
 	}
 }
 func toContractAVLayoutTable(value *av.LayoutTable) *apicontract.AVLayoutTable {

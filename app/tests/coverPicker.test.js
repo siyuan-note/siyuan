@@ -263,7 +263,7 @@ const runElectron = async () => {
     }});
     let exitCode = 0;
     try {
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const preprocess = require("ifdef-loader/preprocessor").parse;
         const sass = require("sass");
         const root = path.join(__dirname, "..");

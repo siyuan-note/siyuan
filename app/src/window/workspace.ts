@@ -235,6 +235,7 @@ export const removeWindowWorkspace = (id: string) => {
     const workspace = getWindowWorkspace(id);
     if (workspace) {
         confirmDialog({
+            titleIcon: "iconTrashcan",
             title: window.siyuan.languages.delete,
             text: window.siyuan.languages.windowWorkspaceRemoveTip
             .replace("${x}", escapeHtml(workspace.name)),
@@ -263,6 +264,7 @@ export const editWindowWorkspace = (id?: string) => {
         return;
     }
     workspaceDialog = openInputDialog({
+        titleIcon: "iconWorkspace",
         title: workspace ? window.siyuan.languages.windowWorkspaces :
             window.siyuan.languages.windowWorkspaceSave,
         value: workspace?.name || "",

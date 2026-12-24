@@ -31,6 +31,7 @@ import (
 	"github.com/88250/gulu"
 	"github.com/88250/lute"
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/editor"
 	"github.com/88250/lute/html"
 	"github.com/88250/lute/html/atom"
 	"github.com/88250/lute/parse"
@@ -297,6 +298,31 @@ func applyImportedSYSort(boxID, targetPath string, importedDocs []*importedSYSor
 
 func importSY(zipPath, boxID, toPath string, createNotebook, autoDetect bool) (createdBoxID string, err error) {
 	return importSY0(zipPath, boxID, toPath, createNotebook, autoDetect, nil, false)
+}
+
+// 与粘贴保持一致，将导入的 JavaScript 查询保留为普通代码块，避免打开文档时自动执行。
+// 原地转换以保留块 ID、属性和引用关系。
+func neutralizeImportedJSEmbed(node *ast.Node) {
+	script := node.ChildByType(ast.NodeBlockQueryEmbedScript)
+	if script == nil {
+		return
+	}
+	content := strings.ReplaceAll(script.TokensStr(), editor.Caret, "")
+	content = strings.ReplaceAll(content, editor.IALValEscNewLine, "\n")
+	content = html.UnescapeHTMLStr(content)
+	if !strings.HasPrefix(strings.TrimSpace(content), "//!js") {
+		return
+	}
+
+	for node.FirstChild != nil {
+		node.FirstChild.Unlink()
+	}
+	node.Type = ast.NodeCodeBlock
+	node.IsFencedCodeBlock = true
+	node.AppendChild(&ast.Node{Type: ast.NodeCodeBlockFenceOpenMarker, Tokens: []byte("```"), CodeBlockFenceLen: 3})
+	node.AppendChild(&ast.Node{Type: ast.NodeCodeBlockFenceInfoMarker, CodeBlockInfo: []byte("js")})
+	node.AppendChild(&ast.Node{Type: ast.NodeCodeBlockCode, Tokens: []byte(content)})
+	node.AppendChild(&ast.Node{Type: ast.NodeCodeBlockFenceCloseMarker, Tokens: []byte("```"), CodeBlockFenceLen: 3})
 }
 
 // checkEncryptedImportFlashcards 检查待导入文档是否带有闪卡属性。
@@ -603,6 +629,9 @@ func importSY0(zipPath, boxID, toPath string, createNotebook, autoDetect bool, s
 		ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
 			if !entering {
 				return ast.WalkContinue
+			}
+			if n.Type == ast.NodeBlockQueryEmbed {
+				neutralizeImportedJSEmbed(n)
 			}
 			if "" == n.ID {
 				return ast.WalkContinue

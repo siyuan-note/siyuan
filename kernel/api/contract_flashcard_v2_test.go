@@ -65,18 +65,32 @@ func TestAPIContractFlashcardMigratedRequestCompatibility(t *testing.T) {
 		apicontract.CreateBasicFlashcardSource, []string{`{"OperationID":"op","BlockIDs":["block"],"createdAt":1,"bidirectional":null}`, `{"createdAt":1.5}`})
 	compareFlashcardRequest[apicontract.FlashcardV2AdvancedSourceRequest, apicontract.FlashcardV2AdvancedSourceResult, flashcardv2.AdvancedSourceRequest](t,
 		apicontract.CreateAdvancedFlashcardSource, []string{
+			`{"mode":"cloze","blockIDs":["title","answer"],"contextBlockIDs":["title"],"clozeGroups":[{"id":"g","blockIDs":["answer"]}]}`,
+			`{"contextBlockIDs":null}`, `{"contextBlockIDs":[false]}`,
 			`{"mode":"choice","distractorQuery":{"version":1,"root":{"operator":"predicate","value":9007199254740993}}}`,
 			`{"mode":"imageOcclusion","imageConfig":{"groups":[{"id":"a","shapeIDs":["shape","other"],"stepOrder":["other","shape"],"visibleRegion":{"x":0.1,"y":0.2,"width":0.5,"height":0.4}}]}}`,
 			`{"mode":"imageOcclusion","imageConfig":{"shapes":[{"id":"shape","answer":"Cerebellum","explanationBlockID":"20261128123000-abcdefg"}]}}`,
+		})
+	compareFlashcardRequest[apicontract.FlashcardV2AdvancedSourceUpdateRequest, apicontract.FlashcardV2AdvancedSourceResult, flashcardv2.AdvancedSourceUpdateRequest](t,
+		apicontract.UpdateAdvancedFlashcardSource, []string{
+			`{"mode":"cloze","blockIDs":["title","answer"],"contextBlockIDs":["title"],"clozeGroups":[{"id":"g","blockIDs":["answer"]}]}`,
+			`{"contextBlockIDs":null}`, `{"contextBlockIDs":"title"}`,
 		})
 	compareFlashcardRequest[apicontract.FlashcardV2MutateFlashcardEntitiesRequest, apicontract.FlashcardV2EntityMutationResult, mutateFlashcardEntitiesRequest](t,
 		apicontract.MutateFlashcardEntities, []string{`{"operationID":"op","mutations":[{"entityType":"source","payload":{"n":9007199254740993}},{"payload":null},{}]}`})
 	compareFlashcardRequest[apicontract.FlashcardV2ReviewRequest, apicontract.FlashcardV2ReviewResult, flashcardv2.ReviewRequest](t,
 		apicontract.ReviewFlashcard, []string{`{"cardID":"card","answerResult":{"n":9007199254740993}}`, `{"answerResult":null}`, `{"rating":42}`})
 	compareFlashcardRequest[apicontract.FlashcardV2StudyQueueRequest, apicontract.FlashcardV2StudyQueueResult, flashcardv2.StudyQueueRequest](t,
-		apicontract.StartFlashcardSession, []string{`{"ReviewSetID":"set","newLimit":0,"query":null}`, `{"now":null,"includeSuspended":null}`})
+		apicontract.StartFlashcardSession, []string{`{"ReviewSetID":"set","newLimit":0,"query":null}`, `{"now":null,"includeSuspended":null}`,
+			`{"reviewMode":"normal","normalOrder":"difficulty"}`, `{"normalOrder":null}`, `{"normalOrder":false}`,
+			`{"reviewMode":"reinforcement","reinforcementOrder":"lapses"}`})
 	compareFlashcardRequest[apicontract.FlashcardV2GetFlashcardSessionQueueRequest, apicontract.FlashcardV2QueueData, getFlashcardSessionQueueRequest](t,
 		apicontract.GetFlashcardSessionQueue, []string{`{"sessionID":"session","now":123,"reviewDayStart":1,"reviewDayEnd":2}`})
+	compareFlashcardRequest[apicontract.FlashcardV2ListFlashcardConflictsRequest, []apicontract.FlashcardV2EntityConflictGroup, listFlashcardConflictsRequest](t,
+		apicontract.ListFlashcardConflicts, []string{
+			`{"limit":1000}`, `{"limit":1,"reviewSetID":null}`, `{"limit":1,"reviewSetID":""}`,
+			`{"limit":1,"reviewSetID":"deck"}`, `{"limit":1,"reviewSetID":false}`,
+		})
 	for _, entry := range []struct {
 		body string
 		want int
@@ -147,10 +161,19 @@ func compareFlashcardResponse[Data, Legacy any](t *testing.T, path string, legac
 }
 
 func TestAPIContractFlashcardMigratedResponseCompatibility(t *testing.T) {
+	compareFlashcardResponse[apicontract.FlashcardV2ReviewSetCardPage](t, "/api/flashcard/previewReviewSet",
+		flashcardv2.ReviewSetCardPage{CardIDs: []string{"card"}, Total: 1, Cards: []flashcardv2.CardSearchResult{
+			{Card: flashcardv2.Card{ID: "card", GenerationStatus: flashcardv2.GenerationActive}, ReviewSetIDs: []string{"one", "two"}},
+		}})
 	compareFlashcardResponse[apicontract.FlashcardV2EntityRevision](t, "/api/flashcard/restoreSourceHistory",
 		flashcardv2.EntityRevision{Payload: json.RawMessage(`{"n":9007199254740993}`)})
 	compareFlashcardResponse[apicontract.FlashcardV2ReviewResult](t, "/api/flashcard/reviewCard", flashcardv2.ReviewResult{})
 	compareFlashcardResponse[apicontract.FlashcardV2StatisticsResult](t, "/api/flashcard/getStatistics", flashcardv2.StatisticsResult{})
+	for _, summaries := range []map[string]flashcardv2.ReviewSetSummary{{}, {"healthy": {ReviewSetID: "healthy"}}} {
+		compareFlashcardResponse[apicontract.FlashcardV2SummariesData](t, "/api/flashcard/summarizeReviewSets", struct {
+			Summaries map[string]flashcardv2.ReviewSetSummary `json:"summaries"`
+		}{summaries})
+	}
 	point := flashcardv2.StatisticsDistributionPoint{Min: 1, Max: math.Inf(1), Count: 2}
 	converted, err := convertFlashcardPayload[apicontract.FlashcardV2StatisticsDistributionPoint](point)
 	if err != nil || converted.Max != nil || converted.Min != 1 || converted.Count != 2 {
@@ -202,9 +225,13 @@ func TestAPIContractFlashcardPresetMetadataAndDailyLimit(t *testing.T) {
 	} {
 		compareFlashcardResponse[apicontract.FlashcardV2EntityPage](t, "/api/flashcard/listEntities", page)
 	}
-	for _, limited := range []bool{false, true} {
-		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession",
-			flashcardv2.StudyQueueResult{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: limited})
+	for _, result := range []flashcardv2.StudyQueueResult{
+		{SessionCards: []flashcardv2.SessionCard{}},
+		{SessionCards: []flashcardv2.SessionCard{}, PresetDailyLimited: true},
+		{SessionCards: []flashcardv2.SessionCard{}, ConflictBlocked: true},
+		{SessionCards: []flashcardv2.SessionCard{{CardID: "card", Status: "queued"}}, MigrationLimitConflict: true},
+	} {
+		compareFlashcardResponse[apicontract.FlashcardV2StudyQueueResult](t, "/api/flashcard/startSession", result)
 	}
 }
 

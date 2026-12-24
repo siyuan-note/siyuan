@@ -4,7 +4,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isIfStatement, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isIfStatement, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import * as bindings from "../../util/keymapBindings";
 import {isDisallowedTextInputHotkey, isReservedKeymap} from "../../util/hotKeyPolicy";
 
@@ -21,7 +21,7 @@ const constants = evaluate(readFileSync("src/constants.ts", "utf8"), {
 }).Constants;
 
 const loadFunction = (path: string, name: string, globals: Record<string, unknown>) => {
-    const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(path, readFileSync(path, "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === name));
     assert.ok(declaration);
@@ -45,14 +45,14 @@ for (const mac of [false, true]) {
     });
     for (const path of menuPaths) {
         test(`context menu respects defaults, rebindings and unbinding: ${path}, mac=${mac}`, async () => {
-            const source = createSourceFile(path, readFileSync(path, "utf8"), ScriptTarget.ES2021, true);
+            const source = createSourceFile(path, readFileSync(path, "utf8"));
             let branch = "";
-            const find = (node: import("typescript").Node) => {
+            const find = (node: import("../../testSupport/typescript.mjs").Node) => {
                 if (isIfStatement(node) && node.expression.getText(source).includes("matchHotKey(window.siyuan.config.keymap.general.openContextMenu, event)")) {
                     branch = node.getText(source);
                     return;
                 }
-                forEachChild(node, find);
+                node.forEachChild(find);
             };
             find(source);
             assert.ok(branch);

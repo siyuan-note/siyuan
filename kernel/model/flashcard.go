@@ -30,6 +30,10 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+type flashcardBlockMissingError string
+
+func (err flashcardBlockMissingError) Error() string { return string(err) }
+
 // ValidateFlashcardBlockIDs 只允许普通笔记本中可确认存在的块进入全局闪卡存储。
 func ValidateFlashcardBlockIDs(blockIDs []string) error {
 	for _, blockID := range blockIDs {
@@ -45,7 +49,7 @@ func ValidateFlashcardBlockIDs(blockIDs []string) error {
 		if blockTree != nil && IsEncryptedBox(blockTree.BoxID) {
 			return errors.New(Conf.Language(313))
 		}
-		return errors.New(Conf.Language(180))
+		return flashcardBlockMissingError(Conf.Language(180))
 	}
 	return nil
 }

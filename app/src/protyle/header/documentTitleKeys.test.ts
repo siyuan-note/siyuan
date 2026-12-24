@@ -3,7 +3,7 @@ import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("document title keyboard keeps inline styles and rejects configured block transformations", () => {
     const source = transpileModule(readFileSync(join(__dirname, "documentTitleKeys.ts"), "utf8"), {

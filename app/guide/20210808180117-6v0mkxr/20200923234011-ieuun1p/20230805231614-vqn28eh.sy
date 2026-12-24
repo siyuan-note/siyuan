@@ -11,20 +11,6 @@
 	},
 	"Children": [
 		{
-			"ID": "20230805231739-lefcwty",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805231739-lefcwty",
-				"updated": "20230805231739"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Membership privileges are divided into two parts:"
-				}
-			]
-		},
-		{
 			"ID": "20230805231739-xyiqizg",
 			"Type": "NodeList",
 			"ListData": {},
@@ -55,7 +41,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Annual subscription "
+									"Data": "An annual subscription to "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -63,6 +49,10 @@
 									"TextMarkBlockRefID": "20210808180303-v9awwp0",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Cloud Services"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " includes the paid features for the term of the subscription"
 								}
 							]
 						}
@@ -90,32 +80,22 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "One-time payment "
+									"Data": "A one-time purchase of "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805231816-h1z9mpc",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Function Features"
+									"TextMarkTextContent": "paid features"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " excludes cloud services"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20230805231739-8ld7004",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230805231739-8ld7004",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose the service that meets your needs. An annual cloud subscription includes paid features while the subscription is active. A one-time feature purchase does not include cloud services."
 				}
 			]
 		}

@@ -213,9 +213,21 @@ func runStoredAttributeViewAutomation(ctx context.Context, avID, blockID, ruleID
 					}
 				}
 				plan.targets[item.BlockID][action] = selected
-				operations := len(selected) * len(action.Fields)
+				fieldCount := len(action.Fields)
+				if action.PrimaryKeyIcon != nil && action.Fields[target.GetBlockKey().ID] == nil {
+					fieldCount++
+				}
+				operations := len(selected) * fieldCount
+				// 非绑定条目的文本和图标合并写入，绑定条目需额外写入源块属性。
+				if action.UpdateBoundIcon && action.Fields[target.GetBlockKey().ID] != nil {
+					for _, id := range selected {
+						if row := target.GetBlockValue(id); row != nil && !row.IsDetached {
+							operations++
+						}
+					}
+				}
 				if action.Type == "add" {
-					operations = 1 + len(action.Fields)
+					operations = 1 + fieldCount
 				}
 				count += operations
 				if count > maxAutomationOperations {

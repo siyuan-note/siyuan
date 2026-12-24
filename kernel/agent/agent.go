@@ -51,7 +51,8 @@ const systemPrompt = `You are a SiYuan AI assistant. You help users manage their
 - Use the exact function name from the tool definitions supplied for the current round. When these instructions join a SiYuan tool name and an operation with a dot, call the named tool and pass the operation in its action argument.
 - For example, block.update means calling block with action=update.
 - Find: search.fulltext (keyword) → block.get (by ID). For semantic search use search.semantic.
-- Read source content: before answering about a block identified in the user's message (including a bare block ID), references or editor context, read its actual content with block.get or block.get_kramdown. Reference anchor text, document titles, child previews and batch_get metadata are not complete source content.
+- Quoted selections: use the passage in the user's message directly. Its source location alone does not require a read, even if the editor is focused there. Read the source only when the task needs more context, verification or an edit.
+- Read source content: before answering about a block beyond a quoted selection or about a block identified by the user's message (including a bare block ID), block references or editor context, read its actual content with block.get or block.get_kramdown. Reference anchor text, document titles, child previews and batch_get metadata are not complete source content.
 - Read completely: block.get may truncate long block content. Use block.get_kramdown when complete content is needed, including before editing or quoting beyond a preview; do not treat a truncated read as the whole source.
 - Read documents: block.get on a document block returns its title, not its body. Use block.get_kramdown for the document body, or block.get_children followed by content reads of the relevant children; traverse nested containers when the task requires the whole document.
 - Read selectively: prioritize explicitly requested/referenced blocks and selected/focused blocks. Use block tools for visible blocks only when relevant to the request; a viewport ID list is neither a complete document nor a reason to fetch every visible block.
@@ -285,7 +286,7 @@ type AgentAttachment struct {
 
 type Reference struct {
 	ID        string `json:"id"`
-	Title     string `json:"title"`               // 块引用的锚文本或来源消息的完整快照。
+	Title     string `json:"title"`               // 块引用的锚文本、选区定位信息或来源消息的完整快照。
 	MessageID string `json:"messageID,omitempty"` // 整条消息引用携带原始消息快照，供上下文压缩后使用。
 }
 
@@ -1295,7 +1296,10 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 							confirmationArgs["currentSnippet"] = preview
 						}
 					}
-					if toolInputErr == nil {
+					// 预演仍需正常授权，但不创建写入前快照。仅信任明确支持预演的内置操作。
+					dryRun := args["dryRun"] == true && registration != nil && !registration.isBrowser() &&
+						registration.Tool != nil && registration.Tool.Source == "native" && mcptools.SupportsDryRun(registration.Tool.Name, action)
+					if toolInputErr == nil && !dryRun {
 						toolInputErr = preflightCapabilitySnapshot(registration, action)
 					}
 					approvedEffects := capabilityEffects(registration, action)
@@ -1429,7 +1433,7 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 						toolInputErr = validateCapabilityEffects(registration, action, approvedEffects)
 					}
 
-					if toolInputErr == nil && !snapshotCreated && needsCapabilitySnapshot(registration, action) {
+					if toolInputErr == nil && !dryRun && !snapshotCreated && needsCapabilitySnapshot(registration, action) {
 						id, err := kernelModel.IndexRepo("AI agent auto snapshot")
 						if err != nil {
 							logging.LogErrorf("agent auto snapshot failed: %s", err)
@@ -2271,13 +2275,32 @@ func buildSystemPrompt(language string, capabilities *capabilitySet, instruction
 	return sb.String()
 }
 
+// 编辑器选区的原文已经在消息里，projectAgentQuotes 将定位信息存入引用标题。
+func isSelectionReference(ref Reference) bool {
+	if !strings.HasPrefix(ref.Title, "{") {
+		return false
+	}
+	var location struct {
+		StartOffset *int   `json:"startOffset"`
+		EndBlockID  string `json:"endBlockID"`
+		EndOffset   *int   `json:"endOffset"`
+		Excerpt     string `json:"excerpt"`
+	}
+	return json.Unmarshal([]byte(ref.Title), &location) == nil && location.EndBlockID != "" && location.Excerpt != "" &&
+		location.StartOffset != nil && *location.StartOffset >= 0 && location.EndOffset != nil && *location.EndOffset >= 0
+}
+
 func buildUserMessageContent(userMessage string, references []Reference, editorCtx *EditorContext,
 	capabilities *capabilitySet, history ...AgentMessage) string {
-	var blocks []Reference
+	var blocks, selections []Reference
 	var replacements []string
 	for _, ref := range references {
 		if ref.MessageID == "" {
-			blocks = append(blocks, ref)
+			if isSelectionReference(ref) {
+				selections = append(selections, ref)
+			} else {
+				blocks = append(blocks, ref)
+			}
 			continue
 		}
 		snapshot := ref.Title
@@ -2304,12 +2327,18 @@ func buildUserMessageContent(userMessage string, references []Reference, editorC
 		userMessage = strings.NewReplacer(replacements...).Replace(userMessage)
 	}
 	references = blocks
-	if len(references) == 0 && editorCtx == nil {
+	if len(references) == 0 && len(selections) == 0 && editorCtx == nil {
 		return userMessage
 	}
 
 	var sb strings.Builder
 	sb.WriteString("<turn_context>\n")
+	if len(selections) > 0 {
+		sb.WriteString("Quoted selections are included in the message. Use them directly. Consult the source only for additional context, verification or edits. Source locations:\n")
+		for _, ref := range selections {
+			fmt.Fprintf(&sb, "- %s (id: %s)\n", ref.Title, ref.ID)
+		}
+	}
 	if len(references) > 0 {
 		sb.WriteString("The user referenced the following blocks. Each label is anchor text/a preview, not the block's full content:\n")
 		for _, ref := range references {
@@ -2384,7 +2413,7 @@ func buildUserMessageContent(userMessage string, references []Reference, editorC
 			}
 		}
 		if capabilities == nil || capabilities.hasModelName("block") {
-			sb.WriteString("Use block.get or block.get_kramdown to read relevant content before answering. Prioritize explicitly requested/referenced and selected/focused blocks; fetch visible blocks only as needed. Visible IDs are a viewport snapshot, not the complete document. For the document body, use block.get_kramdown or traverse its children; block.get returns only the document title.")
+			sb.WriteString("When you need content beyond the supplied text, use block.get or block.get_kramdown to read relevant content before answering. Prioritize explicitly requested/referenced and selected/focused blocks; fetch visible blocks only as needed. Visible IDs are a viewport snapshot, not the complete document. For the document body, use block.get_kramdown or traverse its children; block.get returns only the document title.")
 		}
 		sb.WriteString("\n</editor_context>")
 	}

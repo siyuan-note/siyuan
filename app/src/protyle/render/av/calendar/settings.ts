@@ -7,6 +7,9 @@ import {openViewSettingMenu} from "../viewSettingMenu";
 
 export const isCalendarDateColumn = (column: IAVColumn) => isAVDateType(column?.type);
 
+const getSettingValue = (settings: IAVCalendarSettings, key: keyof IAVCalendarSettings) =>
+    (key === "rowLimit" ? settings.rowLimit || 3 : settings[key] ?? "").toString();
+
 const getCalendarSettingItems = (view: IAVTable): Array<{
     key: keyof IAVCalendarSettings;
     label: string;
@@ -17,6 +20,11 @@ const getCalendarSettingItems = (view: IAVTable): Array<{
     return [{
         key: "dateKeyID", label: window.siyuan.languages.calendarDateField,
         choices: fields(view.columns.filter(isCalendarDateColumn)),
+    }, {
+        key: "endDateKeyID", label: window.siyuan.languages.calendarEndDateField,
+        choices: [{value: "", label: window.siyuan.languages.calendarSameDateFieldEnd},
+            ...view.columns.filter(column => column.id !== view.calendar.dateKeyID && isCalendarDateColumn(column))
+                .map(column => ({value: column.id, label: column.name}))],
     }, {
         key: "rowLimit", label: window.siyuan.languages.calendarRowLimit,
         choices: [3, 5, 10, -1].map(value => ({value: value.toString(),
@@ -29,7 +37,7 @@ const getCalendarSettingItems = (view: IAVTable): Array<{
 };
 
 export const getCalendarSettingsHTML = (view: IAVTable, asMenu = false) => getCalendarSettingItems(view).map(item => {
-    const value = (item.key === "rowLimit" ? view.calendar.rowLimit || 3 : view.calendar[item.key]).toString();
+    const value = getSettingValue(view.calendar, item.key);
     if (asMenu) {
         const selected = item.choices.find(choice => choice.value === value);
         return `<button class="b3-menu__item" data-calendar-setting="${item.key}">
@@ -64,10 +72,13 @@ export const bindCalendarSettings = (options: {
             const view = options.data.view as IAVTable;
             const previous = {...view.calendar};
             const setting = item.key;
-            if ((setting === "rowLimit" ? previous.rowLimit || 3 : previous[setting]).toString() === value) {
+            if (getSettingValue(previous, setting) === value) {
                 return;
             }
             const next = {...previous, [setting]: setting === "weekStart" || setting === "rowLimit" ? Number(value) : value};
+            if (setting === "dateKeyID" && next.dateKeyID === next.endDateKeyID) {
+                delete next.endDateKeyID;
+            }
             const operation = {
                 action: "setAttrViewCalendar" as const,
                 avID: options.data.id,
@@ -82,9 +93,10 @@ export const bindCalendarSettings = (options: {
             select.addEventListener("click", (event) => {
                 const menu = new Menu();
                 const view = options.data.view as IAVTable;
-                item.choices.forEach(choice => menu.addItem({
+                const current = getCalendarSettingItems(view).find(current => current.key === item.key);
+                current.choices.forEach(choice => menu.addItem({
                     iconHTML: "", label: escapeHtml(choice.label),
-                    checked: (item.key === "rowLimit" ? view.calendar.rowLimit || 3 : view.calendar[item.key]).toString() === choice.value,
+                    checked: getSettingValue(view.calendar, item.key) === choice.value,
                     click: () => update(choice.value),
                 }));
                 openViewSettingMenu(menu, select);

@@ -2,7 +2,7 @@ import {test} from "node:test";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import {MemoryOperationState, memoryModelOptions} from "./state";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 import {memoryTaskErrorMessage} from "./taskError";

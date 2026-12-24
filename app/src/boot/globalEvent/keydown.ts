@@ -54,8 +54,8 @@ import {setZoom} from "../../layout/topBar";
 /// #endif
 import {openHistory} from "../../history/history";
 import {openAllFlashcards, openCard, openCardByScope} from "../../card/openCard";
-import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management} from "../../card/flashcardV2";
-import {lockScreen} from "../../dialog/processSystem";
+import {openFlashcardV2BlockScope, openFlashcardV2DocumentTree, openFlashcardV2Management, resumePreviousFlashcardReview} from "../../card/flashcardV2";
+import {lockAllEncryptedNotebooks, lockScreen} from "../../dialog/processSystem";
 import {isWindow} from "../../util/functions";
 import {reloadProtyle} from "../../protyle/util/reload";
 import {openRecentDocs} from "../../business/openRecentDocs";
@@ -358,9 +358,14 @@ const documentKeydown = (app: App, event: KeyboardEvent, protyle: IProtyle, rang
     }
     if (!event.repeat && !protyle.options.backlinkData &&
         matchHotKey(window.siyuan.config.keymap.editor.general.editMode, event)) {
+        event.preventDefault();
+        // 闪卡编辑器切换到导出预览后可能失去焦点，仅允许从已有预览返回编辑。
+        if (protyle.preview.element.classList.contains("fn__none") &&
+            protyle.element.closest(".card__block, [data-flashcard-source-editor]")) {
+            return true;
+        }
         toggleEditMode(protyle);
         saveLayout();
-        event.preventDefault();
         return true;
     }
     return false;
@@ -504,15 +509,31 @@ const editKeydown = (app: App, event: KeyboardEvent) => {
                     selectElement.push(block);
                 }
             });
+            let rect: DOMRect;
             if (selectElement.length === 0) {
                 const nodeElement = hasClosestBlock(range.startContainer, true);
                 if (nodeElement) {
                     selectElement.push(nodeElement);
+                    rect = range.getBoundingClientRect();
+                    if (!rect.width && !rect.height) {
+                        rect = nodeElement.getBoundingClientRect();
+                    }
                 }
+            } else {
+                // 块选区的文本 Range 可能为空或仍停留在之前的光标处。
+                const viewport = (protyle.contentElement || protyle.element).getBoundingClientRect();
+                for (const block of selectElement) {
+                    const bounds = block.getBoundingClientRect();
+                    if (bounds.height && bounds.bottom > viewport.top && bounds.top < viewport.bottom) {
+                        rect = bounds;
+                        break;
+                    }
+                }
+                rect ??= selectElement[0].getBoundingClientRect();
             }
             const blockIDs = selectElement.filter(item => item.getAttribute("data-type") !== "NodeThematicBreak")
                 .map(item => item.getAttribute("data-node-id")).filter(Boolean);
-            openFlashcardCreationMenu(blockIDs, range.getBoundingClientRect());
+            openFlashcardCreationMenu(blockIDs, rect);
         }
         event.preventDefault();
         return true;
@@ -1311,6 +1332,7 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
         hideElements(["dialog"]);
         switchDialog = new Dialog({
             positionId: Constants.DIALOG_SWITCHTAB,
+            titleIcon: "iconTabs",
             title: window.siyuan.languages.switchTab,
             content: `<div class="fn__flex-column switch-doc">
     <input style="opacity: 0;height: 0.1px;box-sizing: border-box;margin: 0;padding: 0;border: 0;">
@@ -1427,6 +1449,13 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
         editorConfigApi.patch("editor.readOnly", !window.siyuan.config.editor.readOnly);
         return;
     }
+    if (matchHotKey(window.siyuan.config.keymap.general.lockAllEncryptedNotebooks, event)) {
+        event.preventDefault();
+        if (!event.repeat) {
+            void lockAllEncryptedNotebooks();
+        }
+        return;
+    }
     if (matchHotKey(window.siyuan.config.keymap.general.lockScreen, event)) {
         lockScreen();
         event.preventDefault();
@@ -1493,6 +1522,13 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
     }
     if (matchHotKey(window.siyuan.config.keymap.general.flashcardManageCards, event)) {
         openFlashcardV2Management();
+        event.preventDefault();
+        return;
+    }
+    if (!isTabWindow && matchHotKey(window.siyuan.config.keymap.general.flashcardResumePreviousReview, event)) {
+        if (!event.repeat) {
+            resumePreviousFlashcardReview(app);
+        }
         event.preventDefault();
         return;
     }
@@ -1667,7 +1703,7 @@ export const windowKeyDown = (app: App, event: KeyboardEvent) => {
             }
         }
         const lastBackStack = window.siyuan.backStack[window.siyuan.backStack.length - 1];
-        if (lastBackStack && lastBackStack.protyle.toolbar.range) {
+        if (lastBackStack?.protyle?.toolbar.range) {
             focusByRange(lastBackStack.protyle.toolbar.range);
         } else {
             const editor = getAllModels().editor[0];

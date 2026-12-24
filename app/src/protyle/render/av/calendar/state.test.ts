@@ -3,7 +3,7 @@ import {test} from "node:test";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../../testSupport/typescript.mjs";
 import * as dates from "./date";
 
 const stateExports = {};
@@ -71,19 +71,18 @@ test("only a calendar with an ordinary date source supplies the date of a new en
 });
 
 test("calendar header creation supplies the browsing date with and without a template", () => {
-    const action = ts.createSourceFile("action.ts", readFileSync(join(__dirname, "../action.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const action = ts.createSourceFile("action.ts", readFileSync(join(__dirname, "../action.ts"), "utf8"));
     let branch = "";
     const visit = (node: ts.Node) => {
         if (ts.isIfStatement(node) && node.expression.getText(action) === 'type === "av-add-more" && !protyle.disabled') {
             branch = node.thenStatement.getText(action);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(action);
     assert.ok(branch);
     const template = ts.createSourceFile("newItemTemplate.ts",
-        readFileSync(join(__dirname, "../newItemTemplate.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        readFileSync(join(__dirname, "../newItemTemplate.ts"), "utf8"));
     const create = template.statements.find(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => declaration.name.getText(template) === "createAttributeViewItem"));
     assert.ok(create);

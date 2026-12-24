@@ -16,7 +16,7 @@ import {normalizeInlineElementBoundaries, prepareInlineElementBoundaryMutation} 
 import {renderLongTextRuns} from "../util/longTextWrap";
 import {repairHiddenTabSelection} from "../util/tabsSelection";
 import {isTabTextBoundary} from "./tabsBoundary";
-import {captureCompositionText} from "./compositionCaret";
+import {captureCompositionText, isSingleSpace} from "./compositionCaret";
 import {isCommittedTextInput, prepareInlineMathComposition} from "./compositionInput";
 import {bindIOSTouchCaret} from "./touchCaret";
 import {shouldUseNativeTextMenu} from "./nativeTextMenu";
@@ -61,6 +61,7 @@ import {getTableCellPlainText, mergeTableCellContents} from "../util/tableCellRi
 import {resolveDocumentBlockElement} from "../util/outlineBlock";
 import {isMobile} from "../../util/functions";
 import {previewDocImage} from "../preview/image";
+import {handleMermaidLink} from "../preview/mermaidLink";
 import {getDiagramBlock, previewDiagram} from "../preview/diagram";
 import {
     contentMenu,
@@ -107,7 +108,8 @@ import {
     ICrossBlockComposition,
     prepareCrossBlockComposition,
     removeBlockPreservingSelectionMode,
-    removeCrossBlockRange
+    removeCrossBlockRange,
+    removeEmptyCallout
 } from "./remove";
 import {highlightRender} from "../render/highlightRender";
 import {openAttr} from "../../menus/commonMenuItem";
@@ -135,6 +137,7 @@ import {
     isMac,
     isOnlyMeta,
     isPhablet,
+    isWindows,
     writeClipboardData
 } from "../util/compatibility";
 import {MenuItem} from "../../menus/Menu";
@@ -169,6 +172,7 @@ import {canInput} from "../../mobile/util/mobileAppUtil";
 import {notifyMobileKeyboardChange} from "../../mobile/util/mobileKeyboardChange";
 import {commonClick} from "./commonClick";
 import {avClick, avContextmenu, switchAVView, updateAVName} from "../render/av/action";
+import {getAVRichTextPlainContent} from "../render/av/richText";
 import {selectRow, stickyRow, updateHeader} from "../render/av/row";
 import {getAVSelectedItemIDs, getAVSelectedTableCells, updateAVRowSelect} from "../render/av/virtualScroll";
 import {autoFitAVColumns, setFreezeColumn, showAVColumnWidthMenu, showColMenu} from "../render/av/col";
@@ -204,6 +208,8 @@ import {reloadProtyle} from "../util/reload";
 import {nbsp2space, removeZWJ} from "../util/normalizeText";
 import {setFold, toggleListFold} from "../util/blockFold";
 import {bindHeadingFoldIndicators} from "../util/headingFoldIndicator";
+import {enterCalloutBody} from "./callout";
+import {bindCalloutActions} from "./calloutActions";
 import {isEncryptedBox, parseSiYuanUriInfo} from "../../util/pathName";
 import {processSiYuanUri} from "../../util/uri";
 import {enhanceRichClipboard, prepareExternalClipboardHTML, prepareRichClipboardHTML} from "../util/richClipboard";
@@ -271,6 +277,11 @@ import {
 interface IShiftClickBlockPoint {
     blockElement: HTMLElement;
     toStart: boolean;
+}
+
+interface ICompositionDeletion {
+    block: HTMLElement;
+    space: boolean;
 }
 
 const refreshGutterByPointer = (protyle: IProtyle, pointerElement: Element | null,
@@ -422,7 +433,7 @@ export class WYSIWYG {
     private inputTimeout: number;
     private pendingInputTimeouts = new Map<number, {
         callback: () => void | Promise<void>;
-        compositionBlock?: HTMLElement;
+        deletion?: ICompositionDeletion;
     }>();
     private runningInputTasks = new Set<Promise<void>>();
     private persistComposition?: () => void;
@@ -433,6 +444,7 @@ export class WYSIWYG {
     private disposeFocusMemory?: () => void;
     private disposeEmbedToolbarVisibility?: () => void;
     private disposeHeadingFoldIndicators?: () => void;
+    private disposeCalloutActions?: () => void;
     private disposeBoundedBlockDragSelect?: () => void;
     private disposeTouchCaret?: () => void;
     private disposeTouchBlockDragSelect?: () => void;
@@ -441,7 +453,7 @@ export class WYSIWYG {
     private disposeImageResize?: () => void;
 
     private scheduleInput(callback: () => void | Promise<void>, delay = 0, replace = true,
-                          compositionBlock?: HTMLElement) {
+                          deletion?: ICompositionDeletion) {
         if (replace && this.inputTimeout) {
             clearTimeout(this.inputTimeout);
             this.pendingInputTimeouts.delete(this.inputTimeout);
@@ -453,7 +465,7 @@ export class WYSIWYG {
             }
             void this.runInput(callback);
         }, delay);
-        this.pendingInputTimeouts.set(timeout, {callback, compositionBlock});
+        this.pendingInputTimeouts.set(timeout, {callback, deletion});
         if (replace) {
             this.inputTimeout = timeout;
         }
@@ -622,6 +634,9 @@ export class WYSIWYG {
         if (protyle.options.action.includes(Constants.CB_GET_HISTORY)) {
             return;
         }
+        if (isMobile() && !protyle.lite) {
+            this.disposeCalloutActions = bindCalloutActions(protyle, this.element);
+        }
         this.disposeHeadingFoldIndicators = bindHeadingFoldIndicators(protyle, this.element, (ids, notebook, done) => {
             fetchPost("/api/block/getBlockTreeInfos", {ids, notebook}, response => {
                 done(response.code === 0 ? response.data : null);
@@ -641,6 +656,7 @@ export class WYSIWYG {
         this.persistComposition?.();
         this.persistComposition = undefined;
         this.disposeHeadingFoldIndicators?.();
+        this.disposeCalloutActions?.();
         this.disposeEmbedToolbarVisibility?.();
         this.disposeSpellcheckFocus?.();
         this.disposeBoundedBlockDragSelect?.();
@@ -695,7 +711,7 @@ export class WYSIWYG {
         });
     }
 
-    // text block-ref file-annotation-ref a 结尾处打字应为普通文本
+    // 行内元素边界处的普通文本输入
     private escapeInline(protyle: IProtyle, range: Range, event: InputEvent) {
         if (!event.data && event.inputType !== "insertLineBreak") {
             return;
@@ -716,27 +732,23 @@ export class WYSIWYG {
             return;
         }
 
-        let dataLength = inputData.length;
-        if (inputData === "<" || inputData === ">") {
-            // 使用 inlineElement.innerHTML 会出现 https://ld246.com/article/1627185027423 中的第2个问题
-            dataLength = 4;
-        } else if (inputData === "&") {
-            // https://github.com/siyuan-note/siyuan/issues/12239
-            dataLength = 5;
-        }
         // https://github.com/siyuan-note/siyuan/issues/5924
-        if (currentTypes.length > 0 && range.toString() === "" && range.startOffset === inputData.length &&
-            inlineElement.tagName === "SPAN" &&
-            inlineElement.textContent.replace(Constants.ZWSP, "") !== inputData &&
-            inlineElement.textContent.replace(Constants.ZWSP, "").length >= inputData.length &&
-            !hasPreviousSibling(range.startContainer) && !hasPreviousSibling(inlineElement)) {
-            const html = inlineElement.innerHTML.replace(Constants.ZWSP, "");
-            inlineElement.innerHTML = html.substr(dataLength);
-            const textNode = document.createTextNode(inputData);
-            inlineElement.before(textNode);
-            range.selectNodeContents(textNode);
-            range.collapse(false);
-            return;
+        if (currentTypes.length > 0 && range.collapsed && range.startOffset === inputData.length &&
+            inlineElement.tagName === "SPAN" && range.startContainer instanceof Text &&
+            !hasPreviousSibling(range.startContainer) &&
+            inlineElement.textContent.replace(Constants.ZWSP, "").length > inputData.length) {
+            const previous = hasPreviousSibling(inlineElement);
+            // 软换行后的链接与段首链接一样，首字符前输入的文字不属于链接。
+            const afterBreak = previous && (previous.nodeName === "BR" ||
+                (previous.nodeType === Node.TEXT_NODE && previous.textContent.endsWith("\n")));
+            if (!previous || (afterBreak && currentTypes.includes("a"))) {
+                const textNode = range.startContainer;
+                textNode.splitText(range.startOffset);
+                inlineElement.before(textNode);
+                range.selectNodeContents(textNode);
+                range.collapse(false);
+                return;
+            }
         }
         if (// 表格行内公式之前无法插入文字 https://github.com/siyuan-note/siyuan/issues/3908
             inlineElement.tagName === "SPAN" &&
@@ -753,6 +765,14 @@ export class WYSIWYG {
             const position = getSelectionOffset(inlineElement, protyle.wysiwyg.element, range);
             const html = inlineElement.innerHTML;
             if (position.start === inlineElement.textContent.length) {
+                let dataLength = inputData.length;
+                if (inputData === "<" || inputData === ">") {
+                    // 使用 inlineElement.innerHTML 会出现 https://ld246.com/article/1627185027423 中的第2个问题
+                    dataLength = 4;
+                } else if (inputData === "&") {
+                    // https://github.com/siyuan-note/siyuan/issues/12239
+                    dataLength = 5;
+                }
                 // 使用 inlineElement.textContent **$a$b** 中数学公式消失
                 inlineElement.innerHTML = html.substr(0, html.length - dataLength);
                 const textNode = document.createTextNode(inputData);
@@ -1270,7 +1290,11 @@ export class WYSIWYG {
             }
             const externalBlockDOM = selectAVElement ? externalHTML :
                 transformSemanticInlineHTML(normalizeSemanticInlineHTML(externalHTML), "legacy");
-            textPlain = textPlain || protyle.lute.BlockDOM2StdMd(externalBlockDOM).trimEnd();
+            if (!textPlain && !selectAVElement) {
+                // 数据库字段内整块复制时从当前编辑内容提取纯文本，避免 Markdown 包含行内样式标签。
+                textPlain = selectElements.length > 0 && protyle.lite && protyle.element.classList.contains("av__richtext-host") ?
+                    getAVRichTextPlainContent(externalBlockDOM, protyle.lute) : protyle.lute.BlockDOM2StdMd(externalBlockDOM).trimEnd();
+            }
             textPlain = removeZWJ(nbsp2space(textPlain)) // Replace non-breaking spaces with normal spaces when copying https://github.com/siyuan-note/siyuan/issues/9382
                 // Remove ZWSP when copying inline elements https://github.com/siyuan-note/siyuan/issues/13882
                 .replaceAll(Constants.ZWSP, "");
@@ -1769,6 +1793,11 @@ export class WYSIWYG {
                         columnElements.push(columnElement);
                     }
                 });
+                const groupWidthElement = nodeElement.querySelector<HTMLElement>(
+                    `:scope > .av__container > .av__group-width > [data-col-id="${dragColId}"]`);
+                if (groupWidthElement) {
+                    columnElements.push(groupWidthElement);
+                }
                 const initialDragRight = dragRect.right;
                 const widthScale = dragRect.width / oldWidth || 1;
                 const snapGuideThreshold = 16;
@@ -2134,6 +2163,7 @@ export class WYSIWYG {
                         dragElement.style.height = "";
                         dragElement.removeAttribute("width");
                         dragElement.removeAttribute("height");
+                        dragElement.parentElement.style.removeProperty("max-width");
                         dragElement.parentElement.style.width = width + "px";
                         return;
                     }
@@ -3796,6 +3826,29 @@ export class WYSIWYG {
         });
 
         let beforeContextmenuRange: Range;
+        /// #if MOBILE
+        let lastTouchPointerDown = -Infinity;
+        let androidTouchDoubleClick = false;
+        const isRecentTouch = (event: MouseEvent) => event.timeStamp >= lastTouchPointerDown &&
+            event.timeStamp - lastTouchPointerDown < Constants.TIMEOUT_LONGPRESS;
+        const isAndroidTouchDoubleClick = (event: MouseEvent) => event.button === 0 && event.detail === 2 &&
+            isRecentTouch(event) && !!isInAndroid();
+        const getMobileWordSelection = (target: HTMLElement) => {
+            const nodeElement = hasClosestBlock(target);
+            const selection = getSelection();
+            if (nodeElement && !isNotEditBlock(nodeElement) && !nodeElement.classList.contains("av") &&
+                !target.closest(".protyle-action, .protyle-attr, a, button, input, textarea, select") &&
+                target.closest("[contenteditable]")?.getAttribute("contenteditable") !== "false" &&
+                selection?.rangeCount && !selection.isCollapsed && selection.toString() &&
+                nodeElement.contains(selection.anchorNode) && nodeElement.contains(selection.focusNode)) {
+                return {nodeElement, range: selection.getRangeAt(0)};
+            }
+        };
+        // Android WebView 在双击的第二次 mousedown 后、dblclick 前请求系统菜单。
+        this.element.addEventListener("mousedown", (event: MouseEvent) => {
+            androidTouchDoubleClick = isAndroidTouchDoubleClick(event);
+        }, true);
+        /// #endif
         this.element.addEventListener("contextmenu", async (event: MouseEvent & { detail: any }) => {
             if (event.shiftKey || protyle.toolbar.isMultiSelectMode()) {
                 return;
@@ -3808,9 +3861,17 @@ export class WYSIWYG {
             }
             const selectElements = protyle.wysiwyg.element.querySelectorAll(".protyle-wysiwyg--select");
             /// #if MOBILE
-            if (!event.detail.target && (!(event instanceof PointerEvent) || event.pointerType !== "mouse") &&
+            // Android WebView 双击选词时会派发无鼠标按钮的 contextmenu，指针类型却是 mouse。
+            const mouseContextMenu = event instanceof PointerEvent && event.pointerType === "mouse" &&
+                (event.button !== -1 || !isRecentTouch(event));
+            if (!event.detail.target && !mouseContextMenu &&
                 selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
-                // 不在系统选词菜单上叠加正文浮层，保留原生选区和选择手柄。
+                if (androidTouchDoubleClick && isRecentTouch(event) && getMobileWordSelection(target)) {
+                    // 保留 WebView 已建立的选区，由后续 dblclick 显示思源工具栏。
+                    event.preventDefault();
+                    return;
+                }
+                // 长按沿用系统文字菜单和选择手柄。
                 protyle.toolbar.subElement.classList.add("fn__none");
                 if (event.isTrusted && !protyle.disabled && window.JSAndroid?.prepareWordSelection) {
                     const blockElement = hasClosestBlock(target);
@@ -4061,6 +4122,10 @@ export class WYSIWYG {
         });
 
         this.element.addEventListener("pointerdown", (event: PointerEvent) => {
+            /// #if MOBILE
+            lastTouchPointerDown = event.pointerType === "touch" ? event.timeStamp : -Infinity;
+            androidTouchDoubleClick = false;
+            /// #endif
             clearTouchBlockSelection(protyle, event);
             if (getSelection().rangeCount > 0) {
                 beforeContextmenuRange = getSelection().getRangeAt(0);
@@ -4193,6 +4258,7 @@ export class WYSIWYG {
         let lineBreakUndoContext: Record<string, string>;
         // 原生向前删除在 input 触发前已经修改 DOM，需预存光标供撤销恢复。
         let forwardDeleteUndoContext: Record<string, string>;
+        let windowsSpaceDeletion: HTMLElement;
         // 仅矫正从数据库外进入的占位光标，避免重置数据库内部的方向键导航。
         let arrowStartElement: false | HTMLElement | undefined;
         // Android 软键盘在空块中会先发送 Unidentified 并清空选区，需在实际回车或退格事件前恢复。
@@ -4354,16 +4420,16 @@ export class WYSIWYG {
             // 但搜狗输入法选中后继续输入不走 keydown，isComposition 阻止了 keyup 记录，因此需在此记录。
             const range = getEditorRange(protyle.wysiwyg.element);
             const nodeElement = hasClosestBlock(range.startContainer);
-            let pendingDeletion = false;
+            let pendingDeletion: ICompositionDeletion;
             this.pendingInputTimeouts.forEach((task, timeout) => {
-                if (range.collapsed && nodeElement && task.compositionBlock === nodeElement) {
+                if (range.collapsed && nodeElement && task.deletion?.block === nodeElement) {
                     // 原生补全先删词再组合输入，将删除并入本次组合，保留删除前快照并停用旧选区。
                     clearTimeout(timeout);
                     this.pendingInputTimeouts.delete(timeout);
                     if (this.inputTimeout === timeout) {
                         this.inputTimeout = undefined;
                     }
-                    pendingDeletion = true;
+                    pendingDeletion = task.deletion;
                 }
             });
             const selectionModeElement = getBlockSelectionModeElement(protyle.wysiwyg.element);
@@ -4373,8 +4439,11 @@ export class WYSIWYG {
             }
             if (nodeElement) {
                 const startCell = hasClosestByTag(range.startContainer, "TD") || hasClosestByTag(range.startContainer, "TH");
-                const hasRetainedText = isIOSDevice() ? captureCompositionText(
-                    startCell || getContenteditableElement(nodeElement, range.startContainer), range) : undefined;
+                // Windows 文本建议可能先删除词尾空格，也可能直接选中空格再用标点替换。
+                const replacingSpace = isWindows() && (pendingDeletion?.space || isSingleSpace(range));
+                const hasRetainedText = isIOSDevice() || replacingSpace ? captureCompositionText(
+                    startCell || getContenteditableElement(nodeElement, range.startContainer), range,
+                    replacingSpace ? /^[.?!]$/ : undefined) : undefined;
                 if (startCell && !isAfterInlineMath(range)) {
                     compositionRange = {
                         cell: startCell as HTMLElement,
@@ -4461,10 +4530,11 @@ export class WYSIWYG {
             if (!blockElement) {
                 return;
             }
-            // iOS 的空结束事件仍可能保留已提交的括号，只在确认文本保留后处理最近的组合输入。
-            const refBracketText = event.data || (compositionRange?.hasRetainedText?.(range) &&
+            // 空结束事件也可能已提交 iOS 括号或 Windows 标点，确认文本和光标后再按正常输入提交。
+            const retained = !event.data && compositionRange?.hasRetainedText?.(range);
+            const refBracketText = event.data || (retained &&
                 /^[【】]{1,2}$/.test(compositionInputText) ? compositionInputText : "");
-            if ("" !== event.data || refBracketText) {
+            if ("" !== event.data || refBracketText || (retained && isWindows())) {
                 compositionRange = undefined;
                 this.escapeInline(protyle, range, event);
                 if (protyle.hint.handleRefBracketInput(protyle, range, refBracketText)) {
@@ -4482,7 +4552,7 @@ export class WYSIWYG {
                 }
                 // https://github.com/siyuan-note/siyuan/issues/17584
                 // iOS 的空结束事件若保留了输入文字及其末尾光标，不再恢复到输入前的位置。
-                if (compositionRange && !compositionRange.hasRetainedText?.(range)) {
+                if (compositionRange && !retained) {
                     if ("range" in compositionRange) {
                         // https://github.com/siyuan-note/siyuan/issues/14667
                         if (this.element.contains(compositionRange.range.startContainer)) {
@@ -4535,7 +4605,11 @@ export class WYSIWYG {
                 (event.inputType === "insertParagraph" || event.inputType === "insertLineBreak")) {
                 const blockElement = hasClosestBlock(calloutTitleElement);
                 if (blockElement) {
-                    focusBlock(calloutTitleElement.closest(".tab-item") || blockElement);
+                    if (blockElement.dataset.type === "NodeCallout") {
+                        enterCalloutBody(protyle, blockElement);
+                    } else {
+                        focusBlock(calloutTitleElement.closest(".tab-item") || blockElement);
+                    }
                 }
                 event.preventDefault();
                 event.stopPropagation();
@@ -4557,6 +4631,14 @@ export class WYSIWYG {
                     event.stopPropagation();
                     return;
                 }
+            }
+            // 部分软键盘只发送 beforeinput，Android 已转发的退格由 keydown 处理。
+            if (calloutTitleElement && !unidentifiedState && !isComposition && !event.isComposing &&
+                event.inputType === "deleteContentBackward" &&
+                removeEmptyCallout(protyle, calloutTitleElement, getEditorRange(this.element))) {
+                event.preventDefault();
+                event.stopPropagation();
+                return;
             }
             if (crossBlockComposition && isComposition &&
                 ["insertText", "insertReplacementText", "insertCompositionText"].includes(event.inputType)) {
@@ -4610,6 +4692,15 @@ export class WYSIWYG {
             forwardDeleteUndoContext = !event.defaultPrevented && event.inputType === "deleteContentForward" &&
             selection.rangeCount > 0 && selection.getRangeAt(0).collapsed ?
                 getUndoFocusContext(protyle.wysiwyg.element, selection.getRangeAt(0)) : undefined;
+            // input 触发时空格已经删除，需在这里检查原生替换范围。
+            windowsSpaceDeletion = undefined;
+            if (!event.defaultPrevented && !isComposition && !event.isComposing && selection.rangeCount > 0 &&
+                ["deleteContentBackward", "deleteContentForward"].includes(event.inputType) && isWindows()) {
+                const target = event.getTargetRanges()[0] || selection.getRangeAt(0);
+                if (isSingleSpace(target)) {
+                    windowsSpaceDeletion = hasClosestBlock(target.startContainer) || undefined;
+                }
+            }
             if (event.defaultPrevented || !isTextInputType(event.inputType, event.data) ||
                 selection.rangeCount === 0) {
                 return;
@@ -4636,6 +4727,8 @@ export class WYSIWYG {
         });
 
         this.element.addEventListener("input", (event: InputEvent) => {
+            const deletedSpaceBlock = windowsSpaceDeletion;
+            windowsSpaceDeletion = undefined;
             const undoContext = event.inputType === "insertLineBreak" ? lineBreakUndoContext :
                 event.inputType === "deleteContentForward" ? forwardDeleteUndoContext : undefined;
             let inputOperations: Parameters<typeof input>[5];
@@ -4729,9 +4822,12 @@ export class WYSIWYG {
                     this.scheduleInput(() => input(protyle, blockElement, range, true, event),
                         Constants.TIMEOUT_INPUT, false);
                 } else {
+                    // Windows 替换空格时也可能向前删除，普通 Delete 仍由原任务独立处理。
+                    const space = deletedSpaceBlock === blockElement;
+                    const mergeDeletion = event.inputType === "deleteContentBackward" ||
+                        (event.inputType === "deleteContentForward" && space);
                     this.scheduleInput(() => input(protyle, blockElement, range, true, event,
-                        inputOperations), 0, true,
-                    event.inputType === "deleteContentBackward" ? blockElement : undefined);
+                        inputOperations), 0, true, mergeDeletion ? {block: blockElement, space} : undefined);
                 }
             }
             event.stopPropagation();
@@ -4860,8 +4956,7 @@ export class WYSIWYG {
             }
             const target = event.target as HTMLElement;
             /// #if MOBILE
-            if (shouldUseNativeTextMenu(target, this.element)) {
-                // 双击选词与长按共用系统文字菜单，避免正文浮层覆盖后续触摸位置。
+            if (shouldUseNativeTextMenu(target, this.element) && !isAndroidTouchDoubleClick(event)) {
                 protyle.toolbar.subElement.classList.add("fn__none");
                 return;
             }
@@ -4913,23 +5008,19 @@ export class WYSIWYG {
             // https://github.com/siyuan-note/siyuan/issues/12691
             const diagramElement = getDiagramBlock(hasClosestBlock(target) as HTMLElement);
             if (diagramElement) {
+                if (handleMermaidLink(protyle.app, event)) {
+                    return;
+                }
                 previewDiagram(diagramElement);
                 event.stopPropagation();
                 event.preventDefault();
                 return;
             }
             /// #if MOBILE
-            const nodeElement = hasClosestBlock(target);
-            const selection = getSelection();
-            if (nodeElement && !isNotEditBlock(nodeElement) && !nodeElement.classList.contains("av") &&
-                !target.closest(".protyle-action, .protyle-attr, a, button, input, textarea, select") &&
-                target.closest("[contenteditable]")?.getAttribute("contenteditable") !== "false" &&
-                selection?.rangeCount && !selection.isCollapsed && selection.toString() &&
-                nodeElement.contains(selection.anchorNode) && nodeElement.contains(selection.focusNode)) {
-                if (isAndroidWordSelectionPending(nodeElement)) {
-                    return;
-                }
-                protyle.toolbar.range = expandAndroidWordSelection(nodeElement) || selection.getRangeAt(0);
+            const wordSelection = getMobileWordSelection(target);
+            if (wordSelection && !isAndroidWordSelectionPending(wordSelection.nodeElement)) {
+                const {nodeElement, range} = wordSelection;
+                protyle.toolbar.range = expandAndroidWordSelection(nodeElement) || range;
                 contentMenu(protyle, nodeElement);
             }
             /// #endif
@@ -5001,6 +5092,9 @@ export class WYSIWYG {
             const templateInteractiveElement = getAVTemplateInteractiveElement(event.target);
             if (templateInteractiveElement && !isAVTemplateLink(templateInteractiveElement)) {
                 event.stopPropagation();
+                return;
+            }
+            if (handleMermaidLink(protyle.app, event)) {
                 return;
             }
             const ctrlIsPressed = isOnlyMeta(event);

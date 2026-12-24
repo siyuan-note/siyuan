@@ -35,7 +35,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Performance depends on hardware, system load, data volume, and content structure. If an operation is slow, first identify whether it involves startup, search, editing, or network access, then check the relevant settings below."
+					"Data": "Check whether the whole app feels slow or only a particular task, such as searching, editing one note, or connecting remotely."
 				}
 			]
 		},
@@ -49,7 +49,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose one operation that reliably feels slow. Change one setting at a time and compare using the same document and operation. Restore settings that do not help, so that several simultaneous changes do not obscure the cause."
+					"Data": "Change one setting at a time and repeat the same action in the same document. Undo the change if it does not help."
 				}
 			]
 		},
@@ -64,21 +64,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Overall Performance"
-				}
-			]
-		},
-		{
-			"ID": "20230405172238-vcy1xy7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405172238-vcy1xy7",
-				"updated": "20230405172238"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Optimization suggestions:"
+					"Data": "Slow startup or search"
 				}
 			]
 		},
@@ -113,25 +99,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Put infrequently used documents or clipped documents separately into "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Archive Notebook"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Clipped Notebook"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, after closing it, the number of database indexes will be reduced to improve performance"
+									"Data": "Keep seldom-used notes and clippings in a separate notebook. Close it when you do not need it to reduce the amount of content SiYuan indexes"
 								}
 							]
 						}
@@ -159,16 +127,30 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Decrease "
+									"Data": "If search is slow, reduce "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Search"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "The number of search results displayed"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, we will monitor the performance of the search request response time, if the response time exceeds the threshold, a pop-up will prompt the user to decrease the configuration item"
 								}
 							]
 						},
@@ -182,7 +164,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The performance monitoring threshold can be set through the environment variable "
+									"Data": "After a search takes more than 15 seconds, SiYuan suggests displaying fewer results. The "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -191,35 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​, in milliseconds, and the default is 15000, which is 15 seconds"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-vusmko3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-vusmko3",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-65wv8v6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-65wv8v6",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Maintain sufficient system resources"
+									"Data": " environment variable sets this threshold in milliseconds and defaults to 15000"
 								}
 							]
 						}
@@ -247,35 +201,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Using a solid-state drive, placing the workspace on a SSD can effectively improve overall performance"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-aur9ljz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-aur9ljz",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-hrrkysd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-hrrkysd",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If hardware resources are insufficient, consider upgrading memory, the processor, or storage according to the bottleneck"
+									"Data": "If opening and saving documents is also slow, consider keeping your workspace on an SSD"
 								}
 							]
 						}
@@ -294,21 +220,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Editor Performance"
-				}
-			]
-		},
-		{
-			"ID": "20230405172238-hw2kzh6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405172238-hw2kzh6",
-				"updated": "20230405172238"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Optimization suggestions:"
+					"Data": "Slow typing or pasting"
 				}
 			]
 		},
@@ -371,16 +283,39 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Reduce "
+									"Data": "For documents with many formulas, code blocks, or charts, try reducing "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Settings"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Editor"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Behavior"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Number of dynamically loaded blocks"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, especially for scenarios with many formula blocks, code blocks or chart blocks. There is no specific optimal value for this parameter, please refer to your experience after adjustment"
 								}
 							]
 						}
@@ -436,7 +371,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Desktop accessibility support is disabled by default to reduce long-text editing or pasting freezes in some environments. If you use a screen reader or other assistive tools, enable it in "
+									"Data": "On desktop, "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -472,7 +407,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". This setting applies to all workspaces on this device and requires fully quitting and restarting SiYuan. If enabling it causes freezes, try disabling it and restarting to compare the behavior"
+									"Data": " is off by default. Turn it on if you use a screen reader. It affects all workspaces on this device. Quit SiYuan completely and restart after changing it. On some devices, enabling it slows down editing or pasting long text"
 								}
 							]
 						}
@@ -505,7 +440,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Regularly optimize the index using "
+					"Data": "You can periodically run "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -555,7 +490,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: factors that affect performance"
+					"Data": "Finding the cause of a slowdown"
 				}
 			],
 			"HeadingLevel": 2
@@ -570,7 +505,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Factors affecting overall performance"
+					"Data": "Several documents feel slow"
 				}
 			],
 			"HeadingLevel": 3
@@ -606,35 +541,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Block count and size: Affect document loading, search, and writes; the impact also depends on hardware and content structure, so block count alone is not a reliable measure"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-r7jjtjq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-r7jjtjq",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-ysivby7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-ysivby7",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "System environment: the current load of the operating system will affect the overall performance"
+									"Data": "Check memory and CPU usage. Block size and the structure of your notes also affect how quickly SiYuan opens, searches, and saves them"
 								}
 							]
 						}
@@ -662,7 +569,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Network environment: The network quality will affect the request response time when using "
+									"Data": "If you use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -671,7 +578,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​​"
+									"Data": ", compare the same document locally. If it is slow only over the network, check the connection first"
 								}
 							]
 						}
@@ -689,7 +596,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Factors affecting editor performance"
+					"Data": "Only one document feels slow"
 				}
 			],
 			"HeadingLevel": 3
@@ -703,62 +610,6 @@
 				"updated": "20261128160511"
 			},
 			"Children": [
-				{
-					"ID": "20230405172238-nxx7ops",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-nxx7ops",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-8bg5c75",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-8bg5c75",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Leaf block size: The size of a single leaf block mainly affects the performance of the editor. If a leaf block contains a large number of characters, the editor may freeze"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230405172238-7vgeyd9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230405172238-7vgeyd9",
-						"updated": "20230405172238"
-					},
-					"Children": [
-						{
-							"ID": "20230405172238-gyuvf0e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230405172238-gyuvf0e",
-								"updated": "20230405172238"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The number of dynamically loaded blocks: The number of loaded blocks mainly affects the performance of the editor, especially for the case where there are many formula blocks, code blocks, and chart blocks. If more blocks are loaded, the editor may freeze"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20230405172238-cukxnf0",
 					"Type": "NodeListItem",
@@ -781,7 +632,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Code block line number: The code block line number mainly affects the performance of the editor. If a code block has a lot of content and the line number display is turned on, the editor may freeze"
+									"Data": "If the document contains long code blocks, try hiding line numbers"
 								}
 							]
 						}
@@ -809,7 +660,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Formulas, images and charts: Formulas, images and charts mainly affect the performance of the editor. If the document contains a large number of formulas, images and charts, the editor may freeze"
+									"Data": "If the document has many images, formulas, or charts, fold sections you are not using and check whether editing feels faster"
 								}
 							]
 						}

@@ -25,6 +25,7 @@ func TestDocumentTitleEncryptedConditionalCommit(t *testing.T) {
 	if _, err = Mount(boxID); err != nil {
 		t.Fatal(err)
 	}
+	testDocumentTitleTreeOrder(t, boxID)
 	testDocumentTitleConditionalCommit(t, boxID)
 	testDocumentTitleCommitDescendantPaths(t, boxID)
 	testDocumentTitlePlainStorage(t, boxID)

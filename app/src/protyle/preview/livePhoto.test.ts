@@ -8,7 +8,7 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {runInNewContext} from "node:vm";
 import {compileString} from "sass";
-import {transpileModule, ModuleKind, ScriptTarget} from "typescript";
+import {transpileModule, ModuleKind, ScriptTarget} from "../../testSupport/typescript.mjs";
 
 const source = transpileModule(readFileSync("src/protyle/preview/livePhoto.ts", "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022},

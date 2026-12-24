@@ -153,7 +153,7 @@ const validateDragPoints = (from, to) => {
 
 const runElectron = async () => {
     const {app, BrowserWindow} = require("electron");
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     app.setPath("userData", process.argv[2]);
     app.commandLine.appendSwitch("disable-gpu");
     await app.whenReady();
@@ -164,7 +164,7 @@ const runElectron = async () => {
         const root = path.join(__dirname, "../src/protyle");
         let source = ["render/mathRender.ts", "render/mathRenderSecurity.ts", "render/foldedContent.ts",
             "util/hasClosest.ts", "util/selectionOffsets.ts", "wysiwyg/getBlock.ts"].map(file => {
-            const parsed = ts.createSourceFile(file, readFileSync(path.join(root, file), "utf8"), ts.ScriptTarget.Latest, true);
+            const parsed = ts.createSourceFile(file, readFileSync(path.join(root, file), "utf8"));
             const statements = parsed.statements.filter(statement => !ts.isImportDeclaration(statement) &&
                 (file !== "wysiwyg/getBlock.ts" || ts.isVariableStatement(statement) &&
                     statement.declarationList.declarations.some(declaration =>
@@ -173,8 +173,7 @@ const runElectron = async () => {
                     statement.declarationList.declarations.some(declaration => declaration.name.getText(parsed) === "focusByRange")));
             return statements.map(statement => statement.getText(parsed)).join("\n").replace(/^export /gm, "");
         }).join("\n");
-        const clicks = ts.createSourceFile("index.ts", readFileSync(path.join(root, "wysiwyg/index.ts"), "utf8"),
-            ts.ScriptTarget.Latest, true);
+        const clicks = ts.createSourceFile("index.ts", readFileSync(path.join(root, "wysiwyg/index.ts"), "utf8"));
         let caretSource;
         let mathClickSource;
         const visit = node => {
@@ -194,7 +193,7 @@ const runElectron = async () => {
                     }
                 });
             }
-            ts.forEachChild(node, visit);
+            node.forEachChild(visit);
         };
         visit(clicks);
         assert.ok(caretSource);

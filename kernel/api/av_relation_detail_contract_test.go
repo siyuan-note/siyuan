@@ -170,6 +170,61 @@ func (fixture *relationDetailAPIFixture) candidatesPayload() map[string]any {
 		"page": 1, "pageSize": -1, "selectedBlockIDs": []string{fixture.rowIDs[0]}, "relationContext": fixture.context}
 }
 
+func TestAPIContractRelationDetailExcludeLinked(t *testing.T) {
+	fixture := setupRelationDetailAPITest(t)
+	field, err := fixture.attrView.GetKeyValues(fixture.relationKeyID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	field.Key.Relation.CandidateFilters = nil
+	fixture.target.Views[0].Filters = []*av.ViewFilter{{Column: fixture.target.GetBlockKey().ID, Operator: av.FilterOperatorContains,
+		Value: &av.Value{Type: av.KeyTypeBlock, Block: &av.ValueBlock{Content: "unrelated"}}}}
+	extra := ast.NewNodeID()
+	fixture.target.GetBlockKeyValues().Values = append(fixture.target.GetBlockKeyValues().Values, &av.Value{
+		ID: ast.NewNodeID(), KeyID: fixture.target.GetBlockKey().ID, BlockID: extra, Type: av.KeyTypeBlock, IsDetached: true,
+		Block: &av.ValueBlock{Content: "extra target"}})
+	fixture.target.Views[0].ItemIDs = append(fixture.target.Views[0].ItemIDs, extra)
+	for _, database := range []*av.AttributeView{fixture.attrView, fixture.target} {
+		if err := av.SaveAttributeView(database); err != nil {
+			t.Fatal(err)
+		}
+	}
+	payload := fixture.candidatesPayload()
+	payload["selectedBlockIDs"] = []string{extra}
+	payload["pageSize"] = 1
+	recorder, response := callRelationDetailCandidatesContract(t, payload, model.RoleAdministrator)
+	if response.Code != 0 || response.Data == nil || response.Data.Total != 3 {
+		t.Fatalf("default candidates changed: %s", recorder.Body.String())
+	}
+	payload["excludeLinked"] = true
+	for _, keyword := range []string{"", "target"} {
+		payload["keyword"] = keyword
+		seen := map[string]bool{}
+		for page := 1; page <= 2; page++ {
+			payload["page"] = page
+			recorder, response = callRelationDetailCandidatesContract(t, payload, model.RoleAdministrator)
+			data := response.Data
+			if response.Code != 0 || data == nil || data.Total != 2 || len(data.Rows) != 1 ||
+				len(data.SelectedRows) != 1 || data.SelectedRows[0].ID != fixture.rowIDs[0] {
+				t.Fatalf("unexpected candidate page: %s", recorder.Body.String())
+			}
+			seen[data.Rows[0].ID] = true
+		}
+		if !seen[extra] || !seen[fixture.rowIDs[1]] {
+			t.Fatalf("wrong unlinked entries: %v", seen)
+		}
+	}
+	field.Values[0].Relation.BlockIDs = nil
+	if err := av.SaveAttributeView(fixture.attrView); err != nil {
+		t.Fatal(err)
+	}
+	payload["page"], payload["pageSize"] = 1, 3
+	recorder, response = callRelationDetailCandidatesContract(t, payload, model.RoleAdministrator)
+	if response.Code != 0 || response.Data == nil || response.Data.Total != 3 || len(response.Data.SelectedRows) != 0 {
+		t.Fatalf("unlinked entry missing: %s", recorder.Body.String())
+	}
+}
+
 func TestAPIContractRelationDetailCandidates(t *testing.T) {
 	fixture := setupRelationDetailAPITest(t)
 	payload := fixture.candidatesPayload()

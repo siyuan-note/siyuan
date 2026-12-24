@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import test from "node:test";
 import {promisify} from "node:util";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, css: string) => {
     const check = require("node:assert/strict");
@@ -399,12 +399,11 @@ test("mind map selection and clipboard preserve branches, metadata, identities a
         .replace(/^import [\s\S]*?;\r?\n/gm, "").replace(/^export /gm, ""), {
         compilerOptions: {target: ts.ScriptTarget.ES2021},
     }).outputText;
-    const sourceFile = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const sourceFile = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname, "index.ts"), "utf8"));
     const controller = sourceFile.statements.find(ts.isClassDeclaration);
     const methods = controller.members.filter(member =>
         ["copyNodes", "removeNodes", "replaceClipboardSource", "replaceSourceChildren", "pasteNodes", "add"]
-            .includes(member.name?.getText(sourceFile)));
+            .includes(ts.getNameOfDeclaration(member)?.getText(sourceFile)));
     const source = ["../../wysiwyg/listContext.ts", "summary.ts", "appearance.ts", "relationGeometry.ts", "model.ts", "../../util/tabsCopy.ts", "clipboard.ts",
         "fold.ts", "routing.ts", "pan.ts", "connectors.ts", "../av/richTextValue.ts", "view.ts",
         "../../util/blockDOMClipboard.ts", "../../util/clipboardData.ts", "../../util/queryEmbedClipboard.ts"].map(compile).join("\n") +

@@ -2,11 +2,11 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isClassDeclaration, isMethodDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 import {CALLOUT_PRESETS} from "../../protyle/wysiwyg/calloutType";
 
 test("binding refresh keeps the active conflict filter until another search", () => {
-    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === "refreshKeymapBindings"));
     const code = transpileModule(declaration.getText(source) + "\nexports.refresh = refreshKeymapBindings;", {
@@ -53,13 +53,13 @@ test("binding refresh keeps the active conflict filter until another search", ()
 });
 
 test("editing, deleting and resetting a binding preserves the current search results", () => {
-    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     let declaration: string;
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isVariableStatement(node) && node.declarationList.declarations.some(item => item.name.getText(source) === "saveRow")) {
             declaration = node.getText(source);
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.ok(declaration);
@@ -97,14 +97,14 @@ test("editing, deleting and resetting a binding preserves the current search res
 });
 
 test("a shortcut search keeps an edited row visible until the next explicit search", () => {
-    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     const declarations: string[] = [];
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isVariableStatement(node) && node.declarationList.declarations.some(item =>
             ["saveRow", "searchKeymapList"].includes(item.name.getText(source)))) {
             declarations.push(node.getText(source));
         }
-        forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(source);
     assert.equal(declarations.length, 2);
@@ -136,8 +136,8 @@ test("a shortcut search keeps an edited row visible until the next explicit sear
     }
 });
 
-test("callout shortcut rows use localized labels without requiring separate translation keys", () => {
-    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"), ScriptTarget.ES2021, true);
+test("flashcard and callout shortcuts use localized command labels", () => {
+    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === "getKeymapLabel"));
     assert.ok(declaration);
@@ -146,9 +146,13 @@ test("callout shortcut rows use localized labels without requiring separate tran
     }).outputText;
     const exports = {} as {label: (key: string) => string};
     runInNewContext(code, {exports, CALLOUT_PRESETS, window: {siyuan: {languages: {
-        callout: "提示块", quote: "引述块", spaceRepetition: "间隔重复", flashcardReviewAll: "复习全部卡片",
+        callout: "提示块", quote: "引述块", flashcardReviewPreferredDeck: "复习首选卡包",
+        flashcardCustomReview: "自定义复习", flashcardReviewDocumentTree: "复习当前文档及子文档的闪卡",
+        flashcardReviewAll: "复习全部卡片", flashcardResumePreviousReview: "继续上次复习",
     }}}});
-    assert.equal(exports.label("riffCard"), "间隔重复");
+    assert.equal(exports.label("riffCard"), "复习首选卡包");
+    assert.equal(exports.label("flashcardReviewDocumentTree"), "自定义复习");
+    assert.equal(exports.label("flashcardResumePreviousReview"), "继续上次复习");
     assert.equal(exports.label("flashcardReviewAll"), "复习全部卡片");
     for (const preset of CALLOUT_PRESETS) {
         assert.equal(exports.label(preset.id), `提示块 - ${preset.title}`);
@@ -157,7 +161,7 @@ test("callout shortcut rows use localized labels without requiring separate tran
 });
 
 test("a failed binding save restores saved bindings without changing search results", async () => {
-    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === "saveKeymapRow"));
     assert.ok(declaration);
@@ -193,7 +197,7 @@ test("a failed binding save restores saved bindings without changing search resu
 });
 
 test("settings keymap search keeps undeclared owner plugins visible", () => {
-    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     const declarations = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => ["buildKeymapPluginDisplayNames", "pluginHasKeymapItems"].includes(item.name.getText(source))));
     const code = transpileModule(declarations.map(item => item.getText(source)).join("\n") +
@@ -205,8 +209,7 @@ test("settings keymap search keeps undeclared owner plugins visible", () => {
 });
 
 test("panel mounts forward refresh intent without changing search and navigation arguments", async () => {
-    const source = createSourceFile("builder.ts", readFileSync("src/config/setting/builder.ts", "utf8"),
-        ScriptTarget.ES2021, true);
+    const source = createSourceFile("builder.ts", readFileSync("src/config/setting/builder.ts", "utf8"));
     const builder = source.statements.find(statement => isClassDeclaration(statement) && statement.name.text === "SettingBuilder");
     assert.ok(isClassDeclaration(builder));
     const method = builder.members.find(member => isMethodDeclaration(member) && member.name.getText(source) === "panel");
@@ -228,8 +231,7 @@ test("panel mounts forward refresh intent without changing search and navigation
 });
 
 test("keymap refresh retains local search and untouched controls while synchronizing changed bindings", async () => {
-    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"),
-        ScriptTarget.ES2021, true);
+    const source = createSourceFile("keymapUi.ts", readFileSync("src/config/tabs/keymapUi.ts", "utf8"));
     const declaration = source.statements.find(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(item => item.name.getText(source) === "mountKeymapTab"));
     assert.ok(declaration);

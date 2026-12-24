@@ -160,7 +160,7 @@ func TestFillAttributeViewBlockRefSubtypes(t *testing.T) {
 		},
 	}
 
-	fillAttributeViewBlockRefSubtypes(attrView, attrs)
+	FillAttributeViewBlockRefSubtypes(attrView, attrs)
 
 	if av.BlockRefSubtypeDynamic != dynamic.Block.RefSubtype || "Dynamic" != dynamic.Block.Content {
 		t.Fatalf("unexpected dynamic block value: %+v", dynamic.Block)

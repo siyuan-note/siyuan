@@ -12,6 +12,10 @@ import (
 
 // cloneAttributeViewLayouts 同时复制当前和暂存布局，保持切换布局后的用户设置。
 func cloneAttributeViewLayouts(target, source *av.View) (err error) {
+	if source.Chart != nil {
+		settings := *source.Chart
+		target.Chart = &settings
+	}
 	if nil != source.Table {
 		target.Table = &av.LayoutTable{}
 		if err = copier.CopyWithOption(target.Table, source.Table, copier.Option{DeepCopy: true}); nil != err {
@@ -54,7 +58,7 @@ func cloneAttributeViewLayouts(target, source *av.View) (err error) {
 // attributeViewFieldIDs 按当前布局的字段顺序返回字段 ID，布局数据缺失时返回空列表。
 func attributeViewFieldIDs(view *av.View) (ret []string) {
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if layout := view.GetTableLayout(); nil != layout {
 			for _, column := range layout.Columns {
 				ret = append(ret, column.ID)

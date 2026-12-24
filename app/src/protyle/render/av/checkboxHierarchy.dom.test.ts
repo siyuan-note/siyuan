@@ -5,10 +5,10 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 
 const declarations = (file: string, names: string[]) => {
-    const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(path.join(__dirname, file), "utf8"));
     return names.map(name => source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === name))
         .getText(source).replace(/^export /, "")).join("\n");
@@ -33,13 +33,15 @@ const updateCellsValue = (_protyle, _block, value, elements) => {
 };
 ${declarations("cellValue.ts", ["getStoredCellValueByElement"])}
 ${declarations("cell.ts", ["genCellValueByElement", "updateCellValueByInput"])}
-${declarations("subItemsState.ts", ["getSubItemsPaging", "getSubItemsControlHTML"])}
+const escapeAttr = value => value;
+${declarations("subItemsState.ts", ["subItemsFooters", "getSubItemsPaging", "getSubItemsControlHTML"])}
 (async () => {
     for (const layout of ["table", "list"]) {
         for (const kind of ["parent", "leaf", "paging", "plain"]) {
             const row = {id: "row", hierarchy: kind === "plain" ? undefined : {
                 depth: 1, expanded: kind === "paging", childCount: kind === "leaf" ? 0 : 60}};
             const data = {nested: {childPaging: {row: {page: 2, pageSize: 20, total: 60}}}};
+            subItemsFooters.set(data, new Map());
             const block = document.createElement("div");
             block.setAttribute("data-av-type", layout);
             block.setAttribute("data-av-id", "av");

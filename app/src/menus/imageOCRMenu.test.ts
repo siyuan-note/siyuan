@@ -1,6 +1,6 @@
 import * as assert from "node:assert/strict";
 import {test} from "node:test";
-import {ScriptTarget} from "typescript";
+import {ScriptTarget} from "../testSupport/typescript.mjs";
 import {loadModule} from "../testSupport/loadModule";
 
 test("shared local OCR menu refreshes tooltip state after successful and failed requests", async () => {

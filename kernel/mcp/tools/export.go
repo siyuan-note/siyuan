@@ -30,9 +30,12 @@ var ExportTool = &Tool{
 	InputSchema: ToolSchema{
 		Type: "object",
 		Properties: map[string]Property{
-			"action": {Type: "string", Description: "Operation", Enum: []string{"md", "html", "preview", "docx", "sy", "md-zip", "data"}},
-			"id":     {Type: "string", Description: "Document block ID (for md, html, preview, docx, sy, md-zip)"},
-			"output": {Type: "string", Description: "Destination directory on the kernel host, required only for docx and ignored by other actions. Use an absolute path; relative paths resolve from the kernel process working directory, not the workspace. The document title determines the .docx filename; an existing filename is made unique"},
+			"action":    {Type: "string", Description: "Operation", Enum: []string{"md", "html", "preview", "docx", "sy", "md-zip", "data"}},
+			"id":        {Type: "string", Description: "Document block ID (for md, html, preview, docx, sy, md-zip)"},
+			"output":    {Type: "string", Description: "Destination directory on the kernel host, required only for docx and ignored by other actions. Use an absolute path; relative paths resolve from the kernel process working directory, not the workspace. The document title determines the .docx filename; an existing filename is made unique"},
+			"refMode":   {Type: "integer", Description: "Block references for md only: 2 = SiYuan block links, 3 = anchor text only, 4 = in-document anchor links and footnotes for external references (default)"},
+			"embedMode": {Type: "integer", Description: "Embedded blocks for md only: 0 = original content (default), 1 = blockquotes"},
+			"yfm":       {Type: "boolean", Description: "Include YAML front matter for md only (default true)"},
 		},
 		Required: []string{"action"},
 	},
@@ -73,7 +76,7 @@ func exportMd(args map[string]any) (CallToolResult, error) {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "id is required"}}, IsError: true}, nil
 	}
 
-	hPath, content := model.ExportMarkdownContent(id, &model.ExportOptions{
+	opts := &model.ExportOptions{
 		BlockRefMode:   new(4),
 		BlockEmbedMode: new(0),
 		MarkdownYFM:    new(true),
@@ -83,7 +86,23 @@ func exportMd(args map[string]any) (CallToolResult, error) {
 			AdjustHeadingLevel: false,
 			ImgTag:             false,
 		},
-	})
+	}
+	if refMode, ok := toInt(args["refMode"]); ok {
+		if refMode < 2 || refMode > 4 {
+			return CallToolResult{Content: []ContentItem{{Type: "text", Text: "refMode must be 2, 3, or 4"}}, IsError: true}, nil
+		}
+		opts.BlockRefMode = &refMode
+	}
+	if embedMode, ok := toInt(args["embedMode"]); ok {
+		if embedMode < 0 || embedMode > 1 {
+			return CallToolResult{Content: []ContentItem{{Type: "text", Text: "embedMode must be 0 or 1"}}, IsError: true}, nil
+		}
+		opts.BlockEmbedMode = &embedMode
+	}
+	if yfm, ok := args["yfm"].(bool); ok {
+		opts.MarkdownYFM = &yfm
+	}
+	hPath, content := model.ExportMarkdownContent(id, opts)
 	if content == "" {
 		return CallToolResult{Content: []ContentItem{{Type: "text", Text: "export failed or empty"}}, IsError: true}, nil
 	}

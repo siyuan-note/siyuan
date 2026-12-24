@@ -197,6 +197,19 @@ const intersectRects = (...rects: ITableControlRect[]) => {
     };
 };
 
+const getTableHorizontalScrollbarTop = (scroller: HTMLElement) => {
+    if (scroller.scrollWidth <= scroller.clientWidth) {
+        return;
+    }
+    const {clientTop, clientHeight, offsetHeight} = scroller;
+    const clientBottom = clientTop + clientHeight;
+    if (offsetHeight - clientBottom <= parseFloat(getComputedStyle(scroller).borderBottomWidth)) {
+        return;
+    }
+    const rect = scroller.getBoundingClientRect();
+    return rect.top + clientBottom * rect.height / offsetHeight;
+};
+
 export const getCommonTableCellStyle = (cells: HTMLTableCellElement[], property: string) => {
     if (cells.length === 0) {
         return undefined;
@@ -1210,7 +1223,8 @@ export class TableControl {
         const edgeHover = !fromCellHandle && (!targetCell || (targetViewportRect &&
             (event.clientX <= targetViewportRect.left + TABLE_EDGE_CONTROL_TRIGGER_SIZE ||
                 event.clientX >= targetViewportRect.right - TABLE_ADD_EDGE_TRIGGER_SIZE ||
-                event.clientY >= targetViewportRect.bottom - TABLE_ADD_EDGE_TRIGGER_SIZE))) ?
+                event.clientY >= Math.min(targetViewportRect.bottom,
+                    getTableHorizontalScrollbarTop(targetTable.parentElement) ?? Infinity) - TABLE_ADD_EDGE_TRIGGER_SIZE))) ?
             this.getEdgeHover(event.clientX, event.clientY, fromAddControl) : undefined;
         let boundary: ITableDimensionBoundary;
         const resizeHandle = (event.target as Element).closest(".table__resize");
@@ -1743,8 +1757,11 @@ export class TableControl {
 
     private getDesktopAddControls(table: HTMLTableElement, gridRect: ITableControlRect, viewport: ITableControlRect,
                                   content: ITableControlRect) {
-        const tableBounds = this.getTableViewportRect(table);
-        const rowEdge = this.getTableAddRowEdge(table);
+        const viewportBounds = this.getTableViewportRect(table);
+        const scrollbarTop = getTableHorizontalScrollbarTop(table.parentElement);
+        const tableBounds = scrollbarTop === undefined || scrollbarTop >= viewportBounds.bottom ? viewportBounds :
+            intersectRects(viewportBounds, {...viewportBounds, bottom: scrollbarTop});
+        let rowEdge = this.getTableAddRowEdge(table);
         const columnEdge = this.getTableAddColumnControlEdge(table, gridRect.right, viewport.right, Infinity);
         let rowLimit = content.bottom;
         let columnLimit = content.right;
@@ -1770,12 +1787,24 @@ export class TableControl {
                 break;
             }
         }
+        let row: ReturnType<typeof getTableAddControlAxis>;
+        if (viewport.width > 0 && rowEdge >= content.top && rowEdge <= content.bottom + 1) {
+            row = getTableAddControlAxis(rowEdge, scrollbarTop === undefined ? tableBounds.top : rowEdge, rowLimit);
+            if (scrollbarTop !== undefined) {
+                // 横向滚动条不参与新增行的命中，外侧放不下时把整条移到滚动条上方。
+                if (row) {
+                    rowEdge += TABLE_ADD_EDGE_TRIGGER_SIZE;
+                } else {
+                    rowEdge = scrollbarTop;
+                    row = getTableAddControlAxis(rowEdge, tableBounds.top, Math.min(rowLimit, scrollbarTop));
+                }
+            }
+        }
         return {
             tableBounds,
             rowEdge,
             columnEdge,
-            row: viewport.width > 0 && rowEdge >= content.top && rowEdge <= content.bottom + 1 ?
-                getTableAddControlAxis(rowEdge, tableBounds.top, rowLimit) : undefined,
+            row,
             column: viewport.height > 0 && columnEdge >= viewport.left ?
                 getTableAddControlAxis(columnEdge, tableBounds.left, columnLimit) : undefined,
         };
@@ -2100,7 +2129,9 @@ export class TableControl {
             return;
         }
         this.tableHeightResizeTable = table;
-        this.setPosition(this.tableHeightResizeHandle, edge.left + edge.width / 2, edge.bottom - TABLE_HEIGHT_CONTROL_INSET);
+        const scrollbarTop = this.touch ? undefined : getTableHorizontalScrollbarTop(table.parentElement);
+        this.setPosition(this.tableHeightResizeHandle, edge.left + edge.width / 2,
+            (scrollbarTop ?? edge.bottom) - TABLE_HEIGHT_CONTROL_INSET);
         this.tableHeightResizeHandle.classList.remove("fn__none");
     }
 

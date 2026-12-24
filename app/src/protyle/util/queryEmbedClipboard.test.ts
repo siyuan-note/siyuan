@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {promisify} from "node:util";
 import test from "node:test";
-import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isClassDeclaration, isMethodDeclaration, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const compile = (source: string) => transpileModule(source.replace(/^import [\s\S]*?;\r?\n/gm, "")
     .replace(/^export /gm, ""), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
@@ -17,7 +17,7 @@ const compileModule = (file: string) => {
     return `const {${names}} = (() => {${compile(source)}; return {${names}};})();`;
 };
 const extract = (file: string, names: string[]) => {
-    const source = createSourceFile(file, read(file), ScriptTarget.Latest, true);
+    const source = createSourceFile(file, read(file));
     const statements = source.statements.filter(statement => isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => names.includes(declaration.name.getText(source))));
     assert.equal(statements.length, names.length);
@@ -171,7 +171,7 @@ test("query embed copy exports selected results while preserving internal embeds
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 30000,
 }, async () => {
-    const sourceFile = createSourceFile("index.ts", read("../wysiwyg/index.ts"), ScriptTarget.Latest, true);
+    const sourceFile = createSourceFile("index.ts", read("../wysiwyg/index.ts"));
     const editor = sourceFile.statements.find(isClassDeclaration);
     const methods = editor.members.filter(member => isMethodDeclaration(member) && ["emojiToMd", "clearAttrContent",
         "normalizeCrossBlockCopy", "normalizeTableCellClipboardSelection", "getTableCellClipboardText"

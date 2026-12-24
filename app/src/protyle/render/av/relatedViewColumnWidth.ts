@@ -10,7 +10,7 @@ export const applyRelatedAVColumnWidths = (element: HTMLElement, widths: Record<
     prepareAVColumnWindow(element);
     // 同步分组缓存，保证虚拟滚动和展开分组使用当前面板的列宽。
     updateAVTableColumnWidths(data.view as IAVTable, widths);
-    element.querySelectorAll<HTMLElement>(".av__row [data-col-id], .av__row--footer [data-col-id]").forEach(cell => {
+    element.querySelectorAll<HTMLElement>(".av__row [data-col-id], .av__row--footer [data-col-id], .av__group-width [data-col-id]").forEach(cell => {
         const width = widths[cell.dataset.colId];
         if (width) cell.style.width = width;
     });

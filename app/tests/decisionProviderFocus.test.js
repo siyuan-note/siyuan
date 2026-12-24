@@ -333,7 +333,7 @@ const runCases = async (sources, languages, reproduceUnsafeFocus = false) => {
 
 const runElectron = async () => {
     const {app, BrowserWindow, ipcMain} = require("electron");
-    const {ModuleKind, ScriptTarget, transpileModule} = require("typescript");
+    const {ModuleKind, ScriptTarget, transpileModule} = require("../src/testSupport/typescript.mts");
     const appRoot = path.join(__dirname, "..");
     const sources = Object.fromEntries(sourceModules.map(id => [id, transpileModule(
         fs.readFileSync(path.join(appRoot, "src", `${id}.ts`), "utf8"), {

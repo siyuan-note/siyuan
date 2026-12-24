@@ -92,7 +92,10 @@ const cases = async (source, css, densityCSS, mobileCSS) => {
             await new Promise(resolve => setTimeout(resolve, 0));
             const container = document.getElementById("message");
             const rect = container.getBoundingClientRect();
-            near(rect.top, safeTop + 35, "mobile notifications retain their safe-area offset");
+            near(rect.top, safeTop + 48 + 4, "mobile notifications clear the top bar and safe area");
+            document.body.classList.add("mobile-topbar--merged");
+            near(container.getBoundingClientRect().top, safeTop + 42 + 4, "merged toolbars use the breadcrumb height");
+            document.body.classList.remove("mobile-topbar--merged");
             near(innerWidth - rect.right, width <= 520 ? width * 0.1 - 18 : 30,
                 "mobile notifications retain their wide and narrow window margins");
             near(innerHeight - rect.top - parseFloat(getComputedStyle(container).maxHeight), 16,
@@ -111,7 +114,7 @@ if (process.versions.electron && process.type === "browser") {
             webPreferences: {nodeIntegration: true, contextIsolation: false, offscreen: true, backgroundThrottling: false}});
         ipcMain.handle("resize", (_event, width) => win.setContentSize(width, 600));
         await win.loadURL("data:text/html,<html><body></body></html>");
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const source = ts.transpileModule(readFileSync(path.join(__dirname, "../src/dialog/message.ts"), "utf8")
             .replace(/^import .*;\r?\n/gm, "").replace(/^export /gm, ""),
         {compilerOptions: {target: ts.ScriptTarget.ES2021}}).outputText;

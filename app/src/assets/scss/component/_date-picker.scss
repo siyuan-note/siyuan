@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .date-picker-reminder-dialog {
   max-height: calc(100vh - 32px);
   max-height: calc(100dvh - 32px);
@@ -106,6 +108,19 @@
     }
   }
 
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px;
+
+    [data-frontend="mobile"] & > button,
+    [data-frontend="browser-mobile"] & > button {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
   &--inline > [role="status"] {
     padding-inline: 8px;
   }
@@ -132,13 +147,18 @@
 
   &__month-heading {
     display: flex;
+    flex: 0 1 10em;
     align-items: center;
     gap: 4px;
     min-width: 0;
-    margin-inline-end: auto;
+  }
+
+  &__today {
+    margin-inline-start: auto;
   }
 
   &__month-toggle {
+    flex: 1;
     min-width: 0;
   }
 
@@ -172,8 +192,7 @@
 
   &__months > button:focus-visible,
   &__calendar button:focus-visible {
-    outline: 2px solid var(--b3-theme-primary);
-    outline-offset: -2px;
+    @include mixin.focus-ring(2px, -2px);
   }
 
   &__calendar {
@@ -282,7 +301,7 @@
 }
 
 .date-picker-input[data-date-picker-active="true"] {
-  outline-color: var(--b3-theme-primary);
+  outline-color: mixin.$focus-color;
 }
 
 .mobile-bottom-sheet-dialog .date-picker-actions .mobile-sheet-action-group {

@@ -154,8 +154,8 @@ func TestCreateBasicSourceIsAtomicAndCreateOnly(t *testing.T) {
 	request := BasicSourceRequest{OperationID: "create-basic-invalid-set", SourceID: "source-basic-atomic",
 		BlockIDs: []string{"block-prompt", "block-answer"}, Direction: BasicDirectionForward,
 		ReviewSetIDs: []string{"missing-review-set"}, CreatedAt: 100}
-	if _, err := store.CreateBasicSource(ctx, request); err == nil {
-		t.Fatal("basic source with an invalid review set was accepted")
+	if _, err := store.CreateBasicSource(ctx, request); !errors.Is(err, ErrReviewSetNotFound) {
+		t.Fatalf("expected missing review set error, got %v", err)
 	}
 	if _, found, err := store.Projection().CurrentEntity(ctx, EntityCardSource, request.SourceID); err != nil || found {
 		t.Fatalf("failed basic source creation left partial state: found=%v err=%v", found, err)

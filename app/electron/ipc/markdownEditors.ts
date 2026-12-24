@@ -3,16 +3,11 @@ import * as electron from "electron";
 import {APP_PAGE} from "../shared/pagePaths";
 import {isSystemShuttingDown, state, writeLog} from "../shared/runtime";
 import {getWindowKernelTarget, isWindowInitialized} from "../window/windowRegistry";
-import {isMarkdownBusy, openMarkdownEditor, openMarkdownAsset} from "../startup/markdownEditors";
+import {getMarkdownWorkspaceKey, isMarkdownBusy, openMarkdownEditor, openMarkdownAsset} from "../startup/markdownEditors";
 import {normalizeMarkdownAsset, verifyMarkdownAssetPath} from "./markdownAsset";
 import type {IpcMainEvent, IpcMainInvokeEvent} from "electron";
-import type {Workspace} from "../shared/types";
 import {Channel} from "../shared/channels";
 import {readSidebarKeymap} from "../../src/util/dockKeymap";
-
-const shortcutSource = (workspace: Workspace): string => workspace.kernelTarget.mode === "remote" ?
-    "remote:" + workspace.kernelTarget.origin : workspace.workspaceDir ? "local:" + workspace.workspaceDir :
-        "window:" + workspace.webContentsId;
 
 // Both entry points require a live workspace main frame. Asset paths are resolved separately below.
 const authorizedWorkspace = (event: IpcMainEvent | IpcMainInvokeEvent, sync = false) => {
@@ -36,7 +31,7 @@ const authorizedWorkspace = (event: IpcMainEvent | IpcMainInvokeEvent, sync = fa
 
 const handleOpenMarkdown = (event: IpcMainEvent): void => {
     const workspace = authorizedWorkspace(event);
-    if (workspace) openMarkdownEditor(shortcutSource(workspace));
+    if (workspace) openMarkdownEditor(getMarkdownWorkspaceKey(workspace));
 };
 
 const handleOpenAsset = async (event: IpcMainInvokeEvent, value: unknown): Promise<boolean> => {
@@ -56,7 +51,7 @@ const handleOpenAsset = async (event: IpcMainInvokeEvent, value: unknown): Promi
         const file = await verifyMarkdownAssetPath(directory, result.data);
         if (authorizedWorkspace(event) !== workspace || workspace.kernelTarget.mode !== "local" ||
             workspace.kernelTarget.origin !== origin || workspace.workspaceDir !== directory) return false;
-        await openMarkdownAsset(file, shortcutSource(workspace));
+        await openMarkdownAsset(file, getMarkdownWorkspaceKey(workspace));
         return true;
     } catch {
         writeLog("open local Markdown asset failed");
@@ -70,7 +65,7 @@ const registerMarkdownIpc = (): void => {
     electron.ipcMain.on(Channel.SIYUAN_SYNC_MARKDOWN_KEYMAP, (event, value) => {
         const workspace = authorizedWorkspace(event, true);
         const keymap = readSidebarKeymap(value);
-        if (workspace && keymap) state.markdown.windows?.updateKeymap(shortcutSource(workspace), keymap);
+        if (workspace && keymap) state.markdown.windows?.updateKeymap(getMarkdownWorkspaceKey(workspace), keymap);
     });
 };
 

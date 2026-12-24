@@ -37,6 +37,7 @@ const cases = async (source, helpers, languages) => {
     let sheets = 0;
     let disposed = 0;
     const treeUpdates = [];
+    const tabUpdates = [];
     class Dialog {
         constructor(options) {
             this.options = options;
@@ -70,7 +71,13 @@ const cases = async (source, helpers, languages) => {
         },
         reloadEmoji() {}, addEmoji: value => recent.push(value), showMessage: message => messages.push(message),
         getRandomEmoji: () => "1f600",
-        updateFileTreeEmoji: (...args) => treeUpdates.push(args), updateOutlineEmoji() {},
+        updateFileTreeEmoji: (...args) => treeUpdates.push(args), getAllModels: () => ({
+            outline: [],
+            editor: mobile ? [] : ["document", "other", "document"].map((rootID, index) => ({
+                editor: {protyle: {block: {rootID}}},
+                parent: {setDocIcon: icon => tabUpdates.push([index, icon])},
+            })),
+        }),
         fetchPost: (url, data, callback) => {
             requests.push({url, data});
             callback(failure ? {code: 1} : {code: 0, data: {path: "custom-icon.png"}});
@@ -134,6 +141,7 @@ const cases = async (source, helpers, languages) => {
         check.equal(requests[0].url, "/api/attr/setBlockAttrs");
         check.deepEqual(requests[0].data, {id: "document", attrs: {icon: "1f600"}});
         check.deepEqual(treeUpdates.at(-1), ["1f600", "document"]);
+        check.deepEqual(tabUpdates.splice(0), mobile ? [] : [[0, "1f600"], [2, "1f600"]]);
         dialog.destroy();
         requests.length = 0;
         openEmojiPanel("document", "doc", {x: 100, y: 100, h: 28, w: 100});
@@ -142,6 +150,7 @@ const cases = async (source, helpers, languages) => {
         dialog.element.querySelector(".emojis__item").click();
         check.equal(requests.length, 1, "a selected emoji writes once");
         check.deepEqual(requests[0].data, {id: "document", attrs: {icon: "1f680"}});
+        check.deepEqual(tabUpdates.splice(0), mobile ? [] : [[0, "1f680"], [2, "1f680"]]);
         check.equal(dialog.element.isConnected, false, "selecting an emoji closes the picker");
         requests.length = 0;
     }
@@ -225,13 +234,13 @@ if (process.versions.electron && process.type === "browser") {
         win.show();
         win.focus();
         assert.deepEqual(await win.webContents.executeJavaScript("[innerWidth, innerHeight]"), [1000, 900]);
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const compile = value => ts.transpileModule(value, {
             compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2021},
         }).outputText;
-        const parsed = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname, "../src/emoji/index.ts"), "utf8"), ts.ScriptTarget.Latest, true);
+        const parsed = ts.createSourceFile("index.ts", readFileSync(path.join(__dirname, "../src/emoji/index.ts"), "utf8"));
         const source = compile(parsed.statements.filter(node => ts.isVariableStatement(node) &&
-            node.declarationList.declarations.some(item => ["openEmojiPanel", "genWeekdayOptions"].includes(item.name.getText(parsed))))
+            node.declarationList.declarations.some(item => ["openEmojiPanel", "genWeekdayOptions", "updateDocumentEmoji"].includes(item.name.getText(parsed))))
             .map(node => node.getText(parsed).replace(/^export /, "")).join("\n"));
         const helpers = {};
         for (const [name, file] of [["dynamicIcon", "emoji/dynamicIcon"], ["dateModel", "datePicker/model"], ["dateBinding", "datePicker/binding"], ["escape", "util/escape"], ["iconValue", "emoji/iconValue"], ["contractFormData", "util/contractFormData"]]) {

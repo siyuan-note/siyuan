@@ -41,7 +41,8 @@ const rendererModules = (sources) => {
         electron: {ipcRenderer, webFrame}, "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd"}}, "../layout/util": {},
     });
     const controls = loadRendererModule(sources.controls, {
-        electron: {ipcRenderer}, "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd", LOCAL_ZOOM: "zoom"}},
+        electron: {ipcRenderer: {send: ipcRenderer.send.bind(ipcRenderer), invoke: async () => undefined}},
+        "../constants": {Constants: {SIYUAN_CMD: "siyuan-cmd", LOCAL_ZOOM: "zoom"}},
         "../util/functions": {setToolbarLeftMac() {}}, "./windowControlsOverlay": overlay,
     });
     document.body.classList.toggle("body--windows", process.platform !== "darwin");
@@ -277,6 +278,9 @@ const runCases = async (sources) => {
     });
     const saving = loadRendererModule(sources.save, {
         "./mount": mounting,
+        "./domIO": loadRendererModule(sources.domIO, {
+            "../util/dotPath": loadRendererModule(sources.dotPath, {}),
+        }),
         "./item": {getSettingItem: id => ({readValue: input => input.checked, save: value => {
             toggles[id] = value;
             saves.push(id);
@@ -566,7 +570,7 @@ if (process.versions.electron && process.type === "browser") {
         const otherOwners = new Set();
         const shown = new Set();
         const commands = [];
-        const ts = require("typescript");
+        const ts = require("../src/testSupport/typescript.mts");
         const sources = {};
         const styles = require("sass").compile(path.join(__dirname, "../src/assets/scss/base.scss"), {
             logger: {warn() {}, debug() {}},
@@ -581,7 +585,8 @@ if (process.versions.electron && process.type === "browser") {
             settingInterface: "config/setting/interface.ts",
             paint: "util/windowPaint.ts", frontend: "util/functions.ts", titles: "util/processTitle.ts",
             mount: "config/setting/mount.ts",
-            save: "config/setting/save.ts", fragments: "config/render/fragments.ts",
+            save: "config/setting/save.ts", domIO: "config/setting/domIO.ts", dotPath: "config/util/dotPath.ts",
+            fragments: "config/render/fragments.ts",
             bazaarPath: "config/bazaar/openPath.ts", tooltip: "dialog/tooltip.ts", hoverInput: "util/hoverInput.ts"})) {
             let source = fs.readFileSync(path.join(__dirname, "../src", file), "utf8");
             if (key === "frontend") {
@@ -592,8 +597,7 @@ if (process.versions.electron && process.type === "browser") {
             }).outputText;
         }
         sources.dialog = require("./fixtures/anchoredInputRuntime.cjs").withAnchoredInputRuntime(sources.dialog);
-        const pluginSource = ts.createSourceFile("plugin/index.ts", fs.readFileSync(path.join(__dirname, "../src/plugin/index.ts"), "utf8"),
-            ts.ScriptTarget.ES2021, true);
+        const pluginSource = ts.createSourceFile("plugin/index.ts", fs.readFileSync(path.join(__dirname, "../src/plugin/index.ts"), "utf8"));
         const pluginSetting = pluginSource.statements.find(statement => ts.isVariableStatement(statement) &&
             statement.declarationList.declarations.some(item => item.name.getText(pluginSource) === "hasPluginSetting"));
         sources.pluginSettings = ts.transpileModule(pluginSetting.getText(pluginSource), {

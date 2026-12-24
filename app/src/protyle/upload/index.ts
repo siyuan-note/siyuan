@@ -192,7 +192,8 @@ const genUploadedLabel = async (responseText: string, protyle: IProtyle, options
         const name = filename.substring(0, filename.length - type.length);
         hasImage = Constants.SIYUAN_ASSETS_IMAGE.includes(type);
         let label = genAssetHTML(type, success.path, name, filename,
-            getHostCapabilities().localFileSystem && options?.htmlAsIframe);
+            getHostCapabilities().localFileSystem && options?.htmlAsIframe,
+            success.path.startsWith("assets/") ? window.siyuan.config.editor.uploadImgMaxWidthPercent : 0);
         if (hasImage && livePhotos?.videos.has(success.index)) {
             label = attachLivePhotoVideo(label, livePhotos.videos.get(success.index));
         }
@@ -414,6 +415,7 @@ const uploadPreparedLocalFiles = (input: Extract<IAssetUploadInput, { kind: "loc
         return;
     }
     confirmDialog({
+        titleIcon: "iconUpload",
         title: window.siyuan.languages.upload,
         text: msg,
         confirm: upload,
@@ -597,6 +599,7 @@ const uploadPreparedFiles = (input: Extract<IAssetUploadInput, { kind: "files" }
         return;
     }
     confirmDialog({
+        titleIcon: "iconUpload",
         title: window.siyuan.languages.upload,
         text: msg,
         confirm: upload,

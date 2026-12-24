@@ -1,9 +1,10 @@
+import {getJSEmbedRestriction} from "../../util/hostCapabilities";
 import * as dockKeymap from "../../util/dockKeymap";
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import {getEmbedBreadcrumbPaths, resolveEmbedBreadcrumbPreference} from "./embedBreadcrumb";
 
 const constants = {} as typeof import("../../constants");
@@ -55,7 +56,7 @@ test("SQL and JS embed rendering use global preferences and per-result document 
         normalizeHTMLAssetIFrameBlockDOM: (html: string) => html,
         improveBreadcrumbAppearance: noop, processRender: noop, renderEmbedToolbarVisibility: noop, highlightRender: noop, avRender: noop,
         hasClosestByAttribute: () => false, isDirectHeadingEmbed: () => false, isFoldedRenderContent: () => false,
-        isEncryptedBox: () => false, genEmbedRenderFrame: noop, getHostCapabilities: () => ({}),
+        isEncryptedBox: () => false, genEmbedRenderFrame: noop, getHostCapabilities: () => ({jsEmbeds: true}), getJSEmbedRestriction,
         fetchPost: (_url: string, data: typeof requests[number], callback: (data: unknown) => void) => {
             requests.push(data);
             callback({data: {blocks: [{block: {rootID: "document", id: "block", content: "one"},

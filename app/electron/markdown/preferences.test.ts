@@ -24,6 +24,16 @@ test("independent preferences serialize updates and survive reopening", async t 
     assert.equal((await preferences.read()).sources.fontSize, "b".repeat(64));
 });
 
+test("adaptive width is optional, validated and preserved across mode changes", async t => {
+    const {directory, preferences} = await fixture(t);
+    await preferences.update({fullWidth: true});
+    await preferences.update({mode: "wysiwyg"});
+    await assert.rejects(preferences.update({fullWidth: "false"}));
+    assert.deepEqual(await createMarkdownPreferences(directory).read(), {mode: "wysiwyg", fullWidth: true});
+    await preferences.update({fullWidth: false});
+    assert.equal((await createMarkdownPreferences(directory).read()).fullWidth, false);
+});
+
 test("unknown or corrupt preferences are preserved instead of overwritten", async t => {
     const {directory, preferences} = await fixture(t);
     const file = path.join(directory, "preferences.json");

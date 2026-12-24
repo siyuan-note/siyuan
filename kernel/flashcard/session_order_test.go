@@ -172,6 +172,85 @@ func assertOrderedSessionCards(t *testing.T, cards []SessionCard, expected []str
 	}
 }
 
+func TestNormalStudyOrderFiltersBeforeSortingAndLimits(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	const now = int64(1786449600000)
+	preset := testSchedulerPreset("normal-order", false, false)
+	preset.NewLimit, preset.ReviewLimit = 2, 2
+	ids := setupDailyLimitCards(t, ctx, store, now-1000, preset, 6)
+	for i, id := range ids[:3] {
+		setReviewStateForTest(t, ctx, store, "review-"+id, id, now-100, now-50+int64(i), 2)
+	}
+	setReviewStateForTest(t, ctx, store, "future", ids[3], now-100, now+1, 1)
+	request := StudyQueueRequest{Now: now,
+		ReviewMode: "normal", NewLimit: 1, ReviewLimit: 1,
+		Query: &QueryAST{Version: QueryVersion, Root: QueryExpression{Operator: QueryPredicate, Field: "cardID",
+			Comparator: QueryIn, Value: mustRawJSON(t, ids[:5])}}}
+	start := func(name, order string) StudyQueueResult {
+		t.Helper()
+		request.OperationID, request.SessionID, request.NormalOrder = name, name, order
+		result, err := store.StartStudySession(ctx, request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return result
+	}
+	assertOrderedSessionCards(t, start("normal-default", "").SessionCards, []string{ids[0], ids[4]})
+	assertOrderedSessionCards(t, start("normal-due", "due").SessionCards, []string{ids[4], ids[0]})
+	for _, order := range []string{"difficulty", "lapses"} {
+		assertOrderedSessionCards(t, start("normal-"+order, order).SessionCards, []string{ids[0], ids[4]})
+	}
+	// 若先应用任一限额，倒序候选中最早到期的旧卡会被截掉。
+	request.CardIDs = []string{ids[5], ids[3], ids[2], ids[1], ids[0], ids[4]}
+	assertOrderedSessionCards(t, start("normal-reordered", "due").SessionCards, []string{ids[4], ids[0]})
+	request.CardIDs = nil
+	request.Seed = "stable"
+	first := start("normal-random", "random")
+	second := start("normal-random-2", "random")
+	if len(first.SessionCards) != 2 || len(second.SessionCards) != 2 || first.SessionCards[0].CardID != second.SessionCards[0].CardID ||
+		first.SessionCards[1].CardID != second.SessionCards[1].CardID {
+		t.Fatal("random order changed for the same seed")
+	}
+	if err := store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	retry, err := store.StartStudySession(ctx, request)
+	if err != nil || retry.Batch.BatchID != second.Batch.BatchID {
+		t.Fatalf("retry after rebuild failed: %v", err)
+	}
+	for _, order := range []string{"", "due"} {
+		request.NormalOrder = order
+		if _, err = store.StartStudySession(ctx, request); !errors.Is(err, ErrOperationConflict) {
+			t.Fatalf("changed normal order accepted: %v", err)
+		}
+	}
+	for _, invalid := range []StudyQueueRequest{
+		{ReviewMode: "normal", NormalOrder: "unknown"},
+		{ReviewMode: "normal", ReinforcementOrder: "due"},
+		{ReviewMode: "reinforcement", NormalOrder: "due"},
+	} {
+		invalid.Now, invalid.OperationID, invalid.SessionID = now, "invalid", "invalid"
+		if _, err = store.StartStudySession(ctx, invalid); err == nil {
+			t.Fatalf("invalid order accepted: %+v", invalid)
+		}
+	}
+}
+
+func TestTemporaryStudyOrderKeepsTies(t *testing.T) {
+	for _, entry := range []struct{ order, want string }{{"difficulty", "bca"}, {"lapses", "acb"}} {
+		cards := []CardSearchResult{{Card: Card{ID: "a"}}, {Card: Card{ID: "b"}}, {Card: Card{ID: "c"}}}
+		cards[0].ReviewState.Difficulty, cards[0].ReviewState.Lapses = 3, 2
+		cards[1].ReviewState.Difficulty, cards[1].ReviewState.Lapses = 9, 1
+		cards[2].ReviewState.Difficulty, cards[2].ReviewState.Lapses = 9, 2
+		sortTemporaryStudyQueue(cards, entry.order, "seed")
+		if got := cards[0].Card.ID + cards[1].Card.ID + cards[2].Card.ID; got != entry.want {
+			t.Fatalf("%s: got %s, want %s", entry.order, got, entry.want)
+		}
+	}
+}
+
 func TestReinforcementTemporaryOrderPrecedesIndependentCap(t *testing.T) {
 	ctx := context.Background()
 	store := newGenerationTestStore(t, ctx)

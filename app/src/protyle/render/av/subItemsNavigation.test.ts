@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import {clampGroupTableVirtualData, getTableRowBudget, GROUP_TABLE_INITIAL_ROW_BUDGET} from "./groupTableVirtual";
 
 it("folding a repeated group row restores that occurrence, preserves its viewport anchor and resets stale virtual windows", () => {
@@ -50,8 +50,26 @@ it("folding a repeated group row restores that occurrence, preserves its viewpor
     assert.equal(focused, true);
 });
 
+it("targets the current group and the correct parent from a row or the end of its subtree", () => {
+    const exports = {} as typeof import("./subItemsNavigation");
+    const additions: string[][] = [];
+    runInNewContext(ts.transpileModule(readFileSync(join(__dirname, "subItemsNavigation.ts"), "utf8"), {
+        compilerOptions: {module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022},
+    }).outputText, {exports, require: (id: string) => id === "./subItems" ? {
+        addSubItem: (_editor: IProtyle, _block: HTMLElement, parent: string, group: string) => additions.push([parent, group]),
+    } : {}});
+    const block = {hasAttribute: (name: string) => name === "data-sub-items-nested", contains: () => true} as unknown as HTMLElement;
+    for (const footer of [false, true]) {
+        const target = {getAttribute: (name: string) => name === "data-type" ? "av-sub-items-add" : "root",
+            closest: (selector: string) => selector === ".av__body" ? {dataset: {groupId: "group"}} :
+                footer ? null : {dataset: {id: "child"}}} as unknown as Element;
+        assert.equal(exports.navigateSubItems(target, block, {} as IProtyle), true);
+    }
+    assert.deepEqual(additions, [["child", "group"], ["root", "group"]]);
+});
+
 it("expanded table/list data uses the row window budget even when its root page is small", () => {
-    const source = ts.createSourceFile("render.ts", readFileSync(join(__dirname, "render.ts"), "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile("render.ts", readFileSync(join(__dirname, "render.ts"), "utf8"));
     const statement = source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === "getTableHTMLs"));
     assert.ok(statement);

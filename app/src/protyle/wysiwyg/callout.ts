@@ -1,8 +1,27 @@
+import {genEmptyElement} from "../../block/util";
+import {focusBlock, focusByWbr, getEditorRange, getUndoFocusContext} from "../util/selection";
 import {openInputDialog} from "../../dialog/inputDialog";
 import {transaction, turnsOneInto} from "./transaction";
 import {Constants} from "../../constants";
 import {focusByRange} from "../util/selectionOffsets";
 import {CALLOUT_PRESETS, ICalloutPreset} from "./calloutType";
+
+// 桌面端按键与移动端 beforeinput 共用入口。仅在正文为空时插入首段。
+export const enterCalloutBody = (protyle: IProtyle, block: HTMLElement) => {
+    const content = block.querySelector<HTMLElement>(":scope > .callout-content");
+    if (!content || content.firstElementChild || protyle.disabled) {
+        focusBlock(block);
+        return;
+    }
+    const range = getEditorRange(protyle.wysiwyg.element);
+    const context = getUndoFocusContext(protyle.wysiwyg.element, range, true);
+    const paragraph = genEmptyElement(false);
+    const id = paragraph.dataset.nodeId;
+    content.append(paragraph);
+    transaction(protyle, [{action: "insert", id, parentID: block.dataset.nodeId, data: paragraph.outerHTML}],
+        [{action: "delete", id, context}]);
+    focusByWbr(paragraph, range);
+};
 
 const turnBlockquoteIntoCallout = (blockElements: HTMLElement[], protyle: IProtyle,
                                  callout: Pick<ICalloutPreset, "type" | "title" | "icon">) => {
@@ -60,6 +79,7 @@ export const updateCustomCalloutType = (blockElements: HTMLElement[], protyle: I
     const currentType = blockElements.every(item => item.dataset.subtype === blockElements[0].dataset.subtype) ?
         blockElements[0].dataset.subtype : "";
     openInputDialog({
+        titleIcon: "iconCallout",
         title: `${window.siyuan.languages.callout} - ${window.siyuan.languages.custom}`,
         value: currentType || "",
         label: window.siyuan.languages.type,

@@ -12,8 +12,9 @@ import {MarkdownTree, treeFailure} from "./tree";
 import {createMarkdownTreeView} from "./treeView";
 import {getSidebarKeymap, readSidebarKeymap, SidebarKeymap} from "../../src/util/dockKeymap";
 import {isMarkdownSidebarShortcut} from "./shortcuts";
+import {isNodeID} from "../../src/util/nodeID";
 import type {App, BrowserWindow as ElectronWindow, Dialog, Input, IpcMain, IpcMainInvokeEvent, MessageBoxOptions, NativeTheme, Protocol,
-    Shell, TitleBarOverlay, WebContents} from "electron";
+    Rectangle, Shell, TitleBarOverlay, WebContents} from "electron";
 import type {FSWatcher} from "node:fs";
 import type {ExpectedMarkdownFile} from "./disk";
 import type {MarkdownInitial} from "./host";
@@ -34,8 +35,13 @@ export type MarkdownWindowsOptions = {
     app: Pick<App, "getLocale">; BrowserWindow: typeof ElectronWindow; ipcMain: Pick<IpcMain, "handle">;
     dialog: Dialog; shell: Pick<Shell, "openExternal" | "showItemInFolder">; protocol?: Protocol; nativeTheme?: NativeTheme;
     rootDirectory: string; configDirectory: string; lang?: string | (() => string); platform?: NodeJS.Platform;
+    createWindowState: (file: string) => {
+        read: (minimum: {minWidth: number; minHeight: number}) => {bounds: Rectangle; maximized: boolean; fullscreen: boolean} | undefined;
+        save: (window: ElectronWindow) => void;
+    };
     systemFonts?: (language: string) => Promise<MarkdownSystemFont[]>;
     onAppearance?: () => void;
+    openBlockLink?: (blockID: string, source?: string) => boolean;
     onEmpty?: () => void; host?: MarkdownDesktopHost; windowControls: MarkdownWindowControls; devTools: MarkdownDevTools;
 };
 export type MarkdownWindows = {
@@ -91,11 +97,12 @@ const trustedEvent = (event: Pick<IpcMainInvokeEvent, "sender" | "senderFrame">,
     }
 };
 
-const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, rootDirectory, configDirectory,
-    lang, platform = process.platform, nativeTheme, systemFonts, onAppearance, onEmpty, host: injectedHost, windowControls, devTools}: MarkdownWindowsOptions): MarkdownWindows => {
+const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, rootDirectory, configDirectory, createWindowState,
+    lang, platform = process.platform, nativeTheme, systemFonts, onAppearance, openBlockLink, onEmpty, host: injectedHost, windowControls, devTools}: MarkdownWindowsOptions): MarkdownWindows => {
     const directory = path.join(rootDirectory, "stage", "build", "markdown");
     const host = injectedHost || new MarkdownDesktopHost({directory: path.join(configDirectory, "recovery")});
     const preferences = createMarkdownPreferences(configDirectory);
+    const windowState = createWindowState(path.join(configDirectory, "window-state.json"));
     const treeView = createMarkdownTreeView(configDirectory);
     const records = new Map<string, MarkdownWindowRecord>();
     const keymaps = new Map<string, SidebarKeymap>();
@@ -340,7 +347,9 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
             await host.releaseSession({sessionId, targetGeneration: initial.recovered?.targetGeneration ?? 0});
             return;
         }
-        const window = new BrowserWindow({width: 1000, height: 760, minWidth: 380, minHeight: 300,
+        const minimum = {minWidth: 380, minHeight: 300};
+        const saved = windowState.read(minimum);
+        const window = new BrowserWindow({width: 1000, height: 760, ...saved?.bounds, ...minimum,
             title: initial.target?.displayName || text("untitled"), show: false, autoHideMenuBar: true,
             frame: platform === "darwin", titleBarStyle: "hidden", trafficLightPosition: {x: 8, y: 8},
             titleBarOverlay: windowControls.getOptions(platform, 32), icon: path.join(rootDirectory, "stage", "icon-large.png"),
@@ -389,7 +398,10 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
         window.webContents.on("will-attach-webview", event => event.preventDefault());
         window.webContents.on("will-frame-navigate", event => event.preventDefault());
         window.on("close", event => {
-            if (record.approved) return;
+            if (record.approved) {
+                windowState.save(window);
+                return;
+            }
             event.preventDefault();
             if (record.closing) return;
             record.closing = true;
@@ -447,7 +459,11 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
             rendererUnavailable();
             failure(record).catch(() => undefined);
         });
-        window.once("ready-to-show", () => window.show());
+        window.once("ready-to-show", () => {
+            if (saved?.maximized) window.maximize();
+            if (saved?.fullscreen) window.setFullScreen(true);
+            window.show();
+        });
         updateWatch(record);
         await followTreeTarget(record);
         try {
@@ -704,6 +720,10 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
                 const resolved = await current.resources.resolve(payload, currentTarget(record)?.descriptor.path);
                 return stillCurrent() ? resolved : undefined;
             }
+            case "block-link": {
+                if (!isNodeID(payload) || quitting || record.closing || !stillCurrent()) return false;
+                return openBlockLink?.(payload, record.shortcutSource) ?? false;
+            }
             case "link": {
                 if (typeof payload !== "string" || payload.length > 8192) throw new Error("Invalid Markdown link");
                 const url = new URL(payload);
@@ -713,7 +733,7 @@ const createMarkdownWindows = ({app, BrowserWindow, ipcMain, dialog, shell, root
             }
             case "preferences": {
                 const patch = payload as Partial<MarkdownPreferences> | undefined;
-                if (!patch || Object.keys(patch).some(key => key !== "mode")) throw new Error("Invalid Markdown preferences");
+                if (!patch || Object.keys(patch).some(key => key !== "mode" && key !== "fullWidth")) throw new Error("Invalid Markdown preferences");
                 return preferences.update(patch);
             }
             case "system-fonts": {

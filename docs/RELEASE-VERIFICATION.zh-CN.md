@@ -1,6 +1,6 @@
 # 发布流程、构建与安装包校验
 
-<!-- release-version: 3.9.0 -->
+<!-- release-version: 3.9.1 -->
 
 > **使用范围：`scripts/build-release.py` 是思源官方打包脚本，仅供官方发布环境使用，其他环境请勿使用。脚本依赖官方构建机器的目录结构、工具链、WSL 配置和签名环境，不是通用打包工具。**
 
@@ -13,7 +13,7 @@
 
 ## 开发版发布步骤
 
-alpha、beta、rc 使用语义化预发布版本号，例如 `3.9.0-alpha.1`、`3.9.0-beta.1`、`3.9.0-rc.1`。以下以 `3.9.0-beta.1` 为例，执行时替换为本次版本。自动发布由 [CD 工作流](../.github/workflows/cd.yml) 执行，无需运行本地四平台构建脚本。
+alpha、beta、rc 使用语义化预发布版本号，例如 `3.9.1-alpha.1`、`3.9.1-beta.1`、`3.9.1-rc.1`。以下以 `3.9.1-beta.1` 为例，执行时替换为本次版本。自动发布由 [CD 工作流](../.github/workflows/cd.yml) 执行，无需运行本地四平台构建脚本。
 
 ### 1. 准备版本并同步代码
 
@@ -28,40 +28,41 @@ alpha、beta、rc 使用语义化预发布版本号，例如 `3.9.0-alpha.1`、`
 在主仓库根目录执行，仅推送本次标签：
 
 ```powershell
-git tag v3.9.0-beta.1
-git push origin v3.9.0-beta.1
+git tag v3.9.1-beta.1
+git push origin v3.9.1-beta.1
 ```
 
 推送包含 `-alpha`、`-beta` 或 `-rc` 的标签会触发 `CD For SiYuan`，以及 [Release Docker Image](../.github/workflows/dockerimage.yml) 的预发行镜像构建。标签去掉开头的 `v` 后必须与 `app/package.json` 版本完全一致，Android 版本也必须匹配，否则准备阶段会失败。预发行镜像只发布 `v` 加版本号的标签，不更新 `latest`。
 
 ### 3. 等待自动构建与发布
 
-在 GitHub Actions 中查看本次标签对应的 `CD For SiYuan` 运行记录。工作流生成发布说明、运行检查并构建以下八个安装包：
+在 GitHub Actions 中查看本次标签对应的 `CD For SiYuan` 运行记录。工作流生成发布说明、运行检查并生成八个安装包和一个 AppImage 更新文件：
 
 | 平台 | 自动发布产物 |
 | --- | --- |
 | Windows | AMD64 NSIS 安装包 |
-| Linux | AMD64 AppImage、tar.gz、deb、rpm，共四个包 |
+| Linux | AMD64 AppImage、tar.gz、deb、rpm 和对应的 `.AppImage.zsync` |
 | macOS | Intel、Apple Silicon 两个 DMG |
 | Android | 官方版 ARM64 APK |
 
 开发版当前不自动发布 Windows ARM64、Linux ARM64、Appx、鸿蒙、iOS 或其他 Android 渠道包，不使用正式版的全平台齐全清单。
 
-工作流会自动生成并校验 `SHA256SUMS.txt`，创建预发布草稿，上传安装包与摘要文件，再核对远端资产摘要，全部匹配后自动公开为预发布版本。这里的摘要由 GitHub Actions 生成；正式版本地构建脚本仍不生成摘要，由发布者最后手动执行自己的工具。
+工作流会自动生成并校验 `SHA256SUMS.txt`，创建预发布草稿，上传安装包、更新文件与摘要文件，再核对远端资产摘要，全部匹配后自动公开为预发布版本。这里的摘要由 GitHub Actions 生成；正式版本地构建脚本仍不生成摘要，由发布者最后手动执行自己的工具。
 
 ### 4. 检查结果与处理失败
 
 - 确认本次工作流完成，检查测试日志；部分测试允许失败后继续，发布成功不代表所有测试都通过
-- 确认对应标签的 GitHub Release 已公开且标记为预发布，版本正确，八个安装包及 `SHA256SUMS.txt` 均已上传
+- 确认对应标签的 GitHub Release 已公开且标记为预发布，版本正确，八个安装包、`.AppImage.zsync` 及 `SHA256SUMS.txt` 均已上传
 - 若构建或上传失败，先检查失败步骤和已有 Release 状态；修复环境问题后可重跑失败任务，涉及源代码或版本调整时使用新的预发布版本和标签
-- Android 依赖请求遇到 HTTP 429 或临时 5xx，以及 GitHub 发布接口遇到临时 5xx 时，失败步骤最多退避重试两次；编译、签名、权限及校验错误不会因此重试
+- Android 依赖下载遇到 HTTP 429 时，基础等待为 120、240、480 秒，每次额外随机等待 0–30 秒；临时 5xx 和 GitHub 发布接口的临时 5xx 仍最多短退避两次。编译、签名、权限及校验错误不会因此重试。
+- Android CD 仅缓存 Gradle 分发包及依赖。不同预发行标签不能共享彼此的 Actions 缓存；需要跨标签减少冷下载时，请在默认分支运行 `CD For SiYuan` 的 `android-gradle-cache` 模式预热。它只配置 Android Gradle 项目并检查离线缓存，不构建、不签名、不发布。选 `dev` 可验证该步骤，但其缓存不会供其他标签使用。
 - 重试发布前重新读取草稿和远端资产，跳过摘要匹配的文件，只补缺失文件或 GitHub 留下的空上传占位；不会覆盖已上传但摘要不符的文件，也不会修改已公开的版本。不要同时手动上传或提前公开草稿
 
 ### 预发布产物验证
 
-`CD For SiYuan` 发布前要求 Windows AMD64 的 `win.exe`、macOS ARM64 的 DMG 和 Linux AMD64 的 deb 实际安装并启动到主界面。八个发布资产（含 Android APK）均需通过静态校验。三个桌面启动报告的 SHA-256 必须与待发布文件一致，发布任务还会按校验报告中的摘要复核全部待上传的安装包。
+`CD For SiYuan` 发布前要求 Windows AMD64 的 `win.exe`、macOS ARM64 的 DMG 和 Linux AMD64 的 deb 实际安装并启动到主界面。九个发布资产（含 Android APK 和 AppImage 更新文件）均需通过静态校验。三个桌面启动报告的 SHA-256 必须与待发布文件一致，发布任务还会按校验报告中的摘要复核全部待上传的安装包和更新文件。
 
-在 `CD For SiYuan` 的手动启动表单中选择 `windows`、`macos`、`linux` 或 `static`，填写构建的 Actions 运行 ID 和安装包版本号。桌面任务分别静默安装 Windows AMD64 安装包、挂载并部署 Apple Silicon DMG、通过包管理器安装 Linux AMD64 deb。应用启动后，验收等待可见主界面的前端就绪信号，并上传日志及安装包的 SHA-256。选择 `static` 可对同一次构建的八个发布资产运行包内静态校验。
+在 `CD For SiYuan` 的手动启动表单中选择 `windows`、`macos`、`linux` 或 `static`，填写构建的 Actions 运行 ID 和安装包版本号。桌面任务分别静默安装 Windows AMD64 安装包、挂载并部署 Apple Silicon DMG、通过包管理器安装 Linux AMD64 deb。应用启动后，验收等待可见主界面的前端就绪信号，并上传日志及安装包的 SHA-256。选择 `static` 可对同一次构建的九个发布资产运行静态校验。
 
 选择 `windows-candidate` 可从所选分支单独构建 Windows AMD64 安装包，再运行同一项安装启动验收。选择 `release-check` 并填写现有构建的 Actions 运行 ID 和版本号，可运行同样的三项安装启动和八项静态校验。该模式只生成验收报告和校验和。
 
@@ -78,7 +79,7 @@ git push origin v3.9.0-beta.1
 在主仓库根目录指定本次正式版版本，先查看准备计划：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.9.0
+python -X utf8 scripts/prepare-release.py 3.9.1
 ```
 
 脚本更新本文版本示例（包括下载地址）、内核、前端、Appx、Android、鸿蒙和 `b3log-index` 官网版本。本地须已有 `b3log-index` 仓库，默认放在主仓库同级目录。检查计划中的版本和路径后，选择以下一种方式执行。
@@ -86,14 +87,14 @@ python -X utf8 scripts/prepare-release.py 3.9.0
 仅修改文件，留待人工检查和提交：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.9.0 --execute
+python -X utf8 scripts/prepare-release.py 3.9.1 --execute
 ```
 
 确认主仓库、Android、鸿蒙已跟踪的改动均需发布，且 `b3log-index` 分支正确、无冲突或无关改动后，查看提交推送计划，再执行：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.9.0 --publish
-python -X utf8 scripts/prepare-release.py 3.9.0 --publish --execute
+python -X utf8 scripts/prepare-release.py 3.9.1 --publish
+python -X utf8 scripts/prepare-release.py 3.9.1 --publish --execute
 ```
 
 `--publish --execute` 会先完成版本准备，再提交并推送主仓库、Android、鸿蒙的全部已跟踪改动，创建并推送 Android 标签，并构建、校验、提交和推送官网。执行前处理未跟踪文件并确认各仓库分支；官网服务器在安装包发布并验证后部署。参数及失败处理见[发布准备脚本说明](#发布准备脚本说明)。
@@ -101,7 +102,7 @@ python -X utf8 scripts/prepare-release.py 3.9.0 --publish --execute
 如果各仓库已手动提交并推送，可仅在 Android 当前提交版本匹配且工作区干净时创建本地标签，然后自行推送：
 
 ```powershell
-python -X utf8 scripts/prepare-release.py 3.9.0 --tag-android --execute
+python -X utf8 scripts/prepare-release.py 3.9.1 --tag-android --execute
 ```
 
 准备脚本默认使用主仓库同级的 `siyuan-android`、`siyuan-harmony`、`b3log-index`，可用 `--android-dir`、`--harmony-dir`、`--index-dir` 指定路径。主仓库正式版标签在 GitHub 发布 Release 时创建，iOS 仓库仍需手动准备和同步。
@@ -112,16 +113,26 @@ python -X utf8 scripts/prepare-release.py 3.9.0 --tag-android --execute
 
 构建包含 Linux 或鸿蒙时，`build-release.py --execute` 会在预检阶段自动同步 WSL 仓库，无需手动拉取。默认使用用户 `d` 和 `/home/d/88250/siyuan`，目录须已有仓库及可用的 `origin` 远端。
 
-WSL 同步安排在环境检查和签名证书检查之前。如果 SSH 需要私钥口令，启动脚本后按提示输入即可；同步完成后才继续检查和构建，后续构建不会再次拉取仓库。已通过 SSH 代理解锁或两端提交一致时不会提示输入。脚本不保存口令。Windows 默认启动时隐藏输入一次签名 PIN，预检通过后自动签名；设备要求触摸或使用 `--signing-ui` 时仍需人工交互。
+WSL 同步安排在环境检查和签名证书检查之前。如果 SSH 需要私钥口令，脚本可从 `SIYUAN_WSL_SSH_PASSPHRASE` 读取；未设置时按终端提示输入。同步完成后才继续检查和构建，后续构建不会再次拉取仓库。已通过 SSH 代理解锁或两端提交一致时不会提示输入。脚本不保存口令。Windows 优先读取环境变量 `CODE_SIGN_KEY`，未提供 PIN 时才提示隐藏输入，预检通过后自动签名；设备要求触摸或使用 `--signing-ui` 时仍需人工交互。
 
 两端提交不同时，脚本要求 Windows 和 WSL 工作区均无未提交或未跟踪文件，从 WSL 的 `origin` 获取 Windows 当前分支，确认 Windows 当前提交已在该远端分支中，且包含 WSL 当前提交，再以分离 HEAD 方式检出 Windows 的确切提交。不会跟随远端后续新增的提交，也不会强制重置、清理或暂存本地改动；遇到未推送提交、分叉或 WSL 超前时停止，由发布者处理。两端已是同一提交时跳过同步，继续检查构建输入一致性。只查看计划时不执行同步。
 
+Windows 构建机可在当前进程或 Windows 用户环境中配置以下两个变量。脚本优先使用进程变量，已打开的终端未继承变量时会读取 Windows 用户环境。不要在命令行、脚本或聊天中填写实际值。用户环境变量会持久保存，同一用户的其他进程也可能读取，仅在受信任的构建机上配置。
+
+| 环境变量 | 用途 | 未配置时 |
+| --- | --- | --- |
+| `CODE_SIGN_KEY` | Windows 代码签名的 YubiKey PIN | 兼容旧进程变量 `SIYUAN_SIGNING_PIN`，否则隐藏输入 |
+| `SIYUAN_WSL_SSH_PASSPHRASE` | WSL 执行 `git fetch` 时解锁 SSH 私钥 | 使用现有 SSH 代理或终端提示 |
+
+配置 SSH 口令时，脚本仅向同步用的 WSL 拉取进程传递该变量。临时助手只响应 OpenSSH 私钥解锁提示，主机密钥须已核实并受信任。认证失败时先检查主机密钥、SSH 身份和变量配置，不要将口令作为 Git 参数传入。
+
 ### 3. 准备构建环境
 
+- 在 WSL 中安装 `binutils` 和 `zsync`，Linux 打包需要 `readelf` 和 `zsyncmake`
 - 准备 Go、Node、pnpm、Windows 双架构编译器、gomobile、Android SDK/NDK、DevEco Studio 和 7-Zip；Appx 还需 `electron-windows-store`
 - OCR 运行库归档缓存位于项目的 `.cache/ocr/`；手动下载时保留原文件名，不解压，脚本校验摘要后复用
 - 停止正在运行的前端开发构建
-- 插好 YubiKey，执行构建时隐藏输入一次签名 PIN
+- 插好 YubiKey，确认构建进程可读取 `CODE_SIGN_KEY`，也可在启动时隐藏输入 PIN
 - 确认 Android、鸿蒙签名配置可用
 - 桌面 `siyuan` 文件夹不要留有旧版本或同名安装包；分批构建时保留本次版本已验证的其他平台产物
 
@@ -151,15 +162,15 @@ Linux 双架构打包命令固定设置 `ELECTRON_BUILDER_COMPRESSION_LEVEL=5`�
 
 并行编译日志分别保存在本次临时构建目录的 `kernel-logs/` 中，主日志记录任务启动、结束和失败。编译、打包失败或按 Ctrl+C 时，停止队列并回收仍在运行的编译进程；未开始的任务不再执行。Windows 资源准备阶段仅记录资源生成，各架构安装包阶段可与剩余内核编译重叠。
 
-包含 Windows 时，先隐藏输入一次签名 PIN；预检验证通过后自动完成后续签名。仅查看计划或构建其他平台时不询问 PIN。WSL 的 SSH 认证仍在预检阶段完成，预检通过后再离开电脑。
+包含 Windows 时，先读取签名 PIN；预检验证通过后自动完成后续签名。仅查看计划或构建其他平台时不询问 PIN。WSL 的 SSH 认证仍在预检阶段完成，预检通过后再离开电脑。
 
-由代理协助启动时，打开本机可见、可交互的终端运行脚本，让发布者直接在该终端隐藏输入签名 PIN，以及后续可能提示的 SSH 私钥口令。不要通过聊天传递口令，也不要通过无法交互的后台命令启动需要认证的构建。在仓库根目录可执行：
+由代理协助启动时，打开本机可见、可交互的终端运行脚本，供发布者在需要时输入签名 PIN 或 SSH 私钥口令。不要通过聊天传递口令，也不要通过无法交互的后台命令启动需要认证的构建。在仓库根目录可执行：
 
 ```powershell
 Start-Process -FilePath "powershell.exe" -WorkingDirectory "D:\88250\siyuan" -ArgumentList '-NoExit', '-Command', 'python -u -X utf8 scripts/build-release.py --appx --execute'
 ```
 
-默认先输入 Windows 签名 PIN，再在 WSL 同步阶段按提示输入 SSH 私钥口令。若日志停在 `git fetch`，先查看交互终端是否等待认证，不要重复启动构建；认证完成后脚本继续执行。`--signing-ui` 仅将 Windows 签名改为系统认证弹窗，不能代替 WSL 的 SSH 终端交互。
+WSL 同步时会自动执行 `git fetch`。未配置 `SIYUAN_WSL_SSH_PASSPHRASE` 时，可按提示输入私钥口令。不要把 SSH 口令填入 `CODE_SIGN_KEY`。若日志停在 `git fetch`，先查看交互终端是否等待认证，不要重复启动构建；认证完成后脚本继续执行。`--signing-ui` 仅将 Windows 签名改为系统认证弹窗，不能代替 WSL 的 SSH 终端交互。
 
 补充：需要单独构建某个平台或排查构建问题时，可选择对应命令：
 
@@ -170,9 +181,9 @@ python -X utf8 scripts/build-release.py --platforms android --execute
 python -X utf8 scripts/build-release.py --platforms harmony --execute
 ```
 
-脚本自动构建、复制移动端内核和资源，各平台产物生成后立即收集到桌面 `siyuan` 文件夹，不等待全部平台完成；所有选定平台构建结束后只提示手动校验命令，不自动调用安装包校验器。后续平台构建失败时，已收集的包仍保留；构建成功不代表安装包已校验通过。Android 官方版命名为 `siyuan-版本号.apk`，例如 `siyuan-3.9.0.apk`。已有同名安装包不会覆盖。脚本不生成或更新 `SHA256SUMS.txt`，也不调用 `checksum.exe`。
+脚本自动构建、复制移动端内核和资源，各平台产物生成后立即收集到桌面 `siyuan` 文件夹，不等待全部平台完成；所有选定平台构建结束后只提示手动校验命令，不自动调用安装包校验器。后续平台构建失败时，已收集的包仍保留；构建成功不代表安装包已校验通过。Android 官方版命名为 `siyuan-版本号.apk`，例如 `siyuan-3.9.1.apk`。已有同名安装包不会覆盖。脚本不生成或更新 `SHA256SUMS.txt`，也不调用 `checksum.exe`。
 
-实际执行时，脚本在主仓库同级的 `release-records/版本号/时间-随机后缀/` 保存本次记录，例如 `D:\88250\release-records\3.9.0\20260929-093000-xxxxxxxx\`。启动和结束时都会打印完整目录，构建失败后也会保留。可用 `--records-dir` 指定记录根目录；记录须与源码仓库、安装包目录及系统临时目录分开。仅预览计划不会创建记录。
+实际执行时，脚本在主仓库同级的 `release-records/版本号/时间-随机后缀/` 保存本次记录，例如 `D:\88250\release-records\3.9.1\20260929-093000-xxxxxxxx\`。启动和结束时都会打印完整目录，构建失败后也会保留。可用 `--records-dir` 指定记录根目录；记录须与源码仓库、安装包目录及系统临时目录分开。仅预览计划不会创建记录。
 
 | 文件 | 内容 |
 | --- | --- |
@@ -181,7 +192,7 @@ python -X utf8 scripts/build-release.py --platforms harmony --execute
 
 进度文件在阶段开始、结束、命令执行及产物收集时原子更新，Windows AMD64 和 ARM64 分别记录。状态为 `pending`（未开始）、`running`（进行中）、`succeeded`（完成）、`failed`（失败）或 `interrupted`（收到中断）。总体及平台阶段完成仅表示构建和收集完成，不包含安装包校验阶段，也不自动生成校验报告；需要报告时，单独运行 `verify-release.py check` 并指定 `--report`。按 Ctrl+C 时记录中断状态；进程被强制结束或机器断电时，文件可能停留在 `running`，不能据此认为仍在运行。当前记录用于查看和排查，不自动续跑或复用产物。
 
-SSH 拉取保留直接终端交互，不采集认证命令的终端输出或键盘输入；日志记录命令和退出结果。内部查询命令的返回内容不直接写入日志，也不保存环境变量、私钥口令或 YubiKey PIN。
+未配置 SSH 口令时，SSH 拉取保留直接终端交互，不采集认证命令的终端输出或键盘输入；日志记录命令和退出结果。内部查询命令的返回内容不直接写入日志，也不保存环境变量、私钥口令或 YubiKey PIN。
 
 ### 6. 汇总其他平台产物
 
@@ -196,7 +207,7 @@ macOS、iOS 在对应构建机器上完成构建和签名。macOS 完成公证�
 | 平台 | 必需产物 |
 | --- | --- |
 | Windows | AMD64、ARM64 两个 NSIS 安装包 |
-| Linux | AMD64、ARM64 各包含 AppImage、tar.gz、deb、rpm，共八个包 |
+| Linux | AMD64、ARM64 各包含 AppImage、tar.gz、deb、rpm 和对应的 `.AppImage.zsync`，共八个包和两个更新文件 |
 | macOS | Intel、Apple Silicon 两个 DMG |
 | Microsoft Store | 两个架构的 Appx |
 | Android | 官方版、国内渠道 APK，以及 Google Play、华为渠道 AAB，共四个包 |
@@ -205,14 +216,16 @@ macOS、iOS 在对应构建机器上完成构建和签名。macOS 完成公证�
 核对版本、平台和架构后，在仓库根目录执行：
 
 ```powershell
-python -X utf8 scripts/verify-release.py check --version 3.9.0
+python -X utf8 scripts/verify-release.py check --version 3.9.1
 ```
 
 校验器已检查必需前端入口，整套前端漏打包会报错。当前架构检查并不完整，也不检查此次应发布的平台是否齐全，因此不能代替上面的人工核对；校验器不验证 `SHA256SUMS.txt`。
 
+AppImage 内嵌的更新信息按架构匹配文件，正式版使用 `latest`，开发版使用 `latest-pre`。每个 `.AppImage.zsync` 都要和同名 AppImage 一起发布。校验器会检查下载地址、文件名、大小、SHA-1 和分块校验表长度。重新打包后需要使用同次构建生成的更新文件。
+
 ### 8. 手动生成校验和
 
-全部产物收齐并校验通过后，在桌面 `siyuan` 目录中手动执行自己的 `checksum.exe`，生成 `SHA256SUMS.txt`。后续添加或替换安装包后，需重新检查并再次手动生成。上传时使用这份最终清单。
+全部产物收齐并校验通过后，在桌面 `siyuan` 目录中手动执行自己的 `checksum.exe`，生成 `SHA256SUMS.txt`。确认清单包含两个 `.AppImage.zsync` 文件。后续添加或替换安装包或更新文件后，需重新检查并再次手动生成。上传时使用这份最终清单。
 
 ### 9. 手动发布与上架
 
@@ -228,9 +241,9 @@ $releaseCommit = "<构建提交的完整 SHA>"
 git diff --exit-code $releaseCommit origin/master
 ```
 
-在 GitHub 创建 Release 时输入新标签 `v3.9.0`，选择创建新标签，目标分支选择 `master`，核对目标提交。发布 Release 时由 GitHub 创建标签，无需在本地手动打标签或推送标签。已有同名标签时先核对其指向，不覆盖或重复创建。
+在 GitHub 创建 Release 时输入新标签 `v3.9.1`，选择创建新标签，目标分支选择 `master`，核对目标提交。发布 Release 时由 GitHub 创建标签，无需在本地手动打标签或推送标签。已有同名标签时先核对其指向，不覆盖或重复创建。
 
-- 将公开分发的安装包和最终的 `SHA256SUMS.txt` 上传至 `siyuan-note/siyuan` 的 GitHub Release，核对版本、目标提交和文件名后公开正式版
+- 将公开分发的安装包、两个 `.AppImage.zsync` 和最终的 `SHA256SUMS.txt` 上传至 `siyuan-note/siyuan` 的 GitHub Release，核对版本、目标提交和文件名后公开正式版
 - 确认正式版标签已创建，并检查 [Release Docker Image](../.github/workflows/dockerimage.yml) 的运行状态；该工作流监听 `v*` 标签推送，正式版同时更新 `latest`，预发行版只发布版本标签，仅合并分支不会触发
 - 通过下载域名下载安装包并核对摘要
 - 上传百度网盘
@@ -249,8 +262,8 @@ Docker 工作流收尾时会清理 `build-<runId>-<attempt>-<platform>` 和 `bui
 `release.liuyun.io` 通过 Cloudflare Worker `siyuan-release` 从正式版安装包文件名提取版本号，代理 GitHub Release 下载：
 
 ```text
-公开下载地址：https://release.liuyun.io/siyuan/siyuan-3.9.0-win.exe
-GitHub 源地址：https://github.com/siyuan-note/siyuan/releases/download/v3.9.0/siyuan-3.9.0-win.exe
+公开下载地址：https://release.liuyun.io/siyuan/siyuan-3.9.1-win.exe
+GitHub 源地址：https://github.com/siyuan-note/siyuan/releases/download/v3.9.1/siyuan-3.9.1-win.exe
 ```
 
 预发布安装包及 `SHA256SUMS.txt` 使用 GitHub Release 地址。
@@ -323,8 +336,8 @@ python -X utf8 scripts/verify-release.py check
 默认从包名推断发布版本。版本混杂、包名不含版本，或希望明确检查目标时指定版本：
 
 ```text
-python -X utf8 scripts/verify-release.py check --version 3.9.0
-python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.0 --report D:/releases/verification.json
+python -X utf8 scripts/verify-release.py check --version 3.9.1
+python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.1 --report D:/releases/verification.json
 ```
 
 报告路径必须是尚不存在的 `.json` 文件。退出码 `0` 表示所有包通过当前检查，`1` 表示失败或无法验证。检查不会运行安装器、内核或包内 JavaScript，不修改安装包；每个包使用独立临时目录，检查后清理。
@@ -357,7 +370,7 @@ python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.
 - `--platforms` 接受逗号分隔的平台名称，可选 `windows`、`linux`、`android`、`harmony`；默认构建四个平台，Appx 需额外指定 `--appx`
 - `--output` 可指定产物收集目录，默认桌面 `siyuan`；脚本不覆盖已有同名安装包
 - `--records-dir` 可指定持久化记录根目录，默认主仓库同级 `release-records`；每次执行创建独立目录，保存日志和阶段进度，清理发布产物时保留
-- Windows 默认在预检前隐藏输入一次签名 PIN；自动执行环境可通过进程环境变量 `SIYUAN_SIGNING_PIN` 提供，脚本读取后移出父进程环境，不写入命令行参数、配置文件或发布记录；`--signing-ui` 可沿用系统 PIN 弹窗
+- Windows 在预检前优先读取进程环境变量 `CODE_SIGN_KEY`，其次兼容进程变量 `SIYUAN_SIGNING_PIN`，再读取 Windows 用户变量 `CODE_SIGN_KEY`，均未设置时提示隐藏输入。脚本从自身环境移除这两个签名变量，不写入命令行参数、配置文件或发布记录；`--signing-ui` 可沿用系统 PIN 弹窗
 - 脚本保留现有 Android 与鸿蒙签名配置，不读取或输出这些配置里的密码
 - WSL 默认用户 `d`、仓库 `/home/d/88250/siyuan`，可通过 `--wsl-user`、`--wsl-repo`、`--wsl-distro` 调整；Linux 或鸿蒙构建预检时自动同步到 Windows 的确切提交，受检查的构建输入须一致，自动同步条件见步骤 2
 - Android、鸿蒙仓库默认在思源仓库同级，可用 `--android-dir`、`--harmony-dir` 调整；构建工具路径可用 `--arm64-cc`、`--deveco` 调整；`--sevenzip` 仅传入完成后提示的手动校验命令，构建时不检查或调用该工具
@@ -367,8 +380,8 @@ python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.
 - 本地前端生产构建一次，Linux 前端在 WSL 中构建
 - Windows 在全新目录构建两个架构内核，生成临时 Electron Builder 配置启用证书签名，不修改仓库 YAML，不复用开发内核目录；默认生成两个 NSIS 包并检查 Authenticode 签名
 - Windows 资源工具固定为 `goversioninfo v1.7.0`：先检查 `GOBIN`（未设置时为 `GOPATH/bin`）下的工具及其 Go 模块版本，匹配时直接复用，仅缺失或版本不符时安装该固定版本，安装后再次验证；不在每次构建时查询 `latest`
-- Linux 调用现有 `scripts/linux-build.sh --target=all`，收集双架构 TAR、AppImage、DEB、RPM 共八个包
-- Android 在本次临时目录生成新 AAR，确认内核版本和架构后复制到工程；生成并复制新 `app.zip`，再运行 `gradlew clean buildReleaseTask` 生成四个渠道包；官方版收集为 `siyuan-版本号.apk`（例如 `siyuan-3.9.0.apk`），不带 `official` 或 `release` 后缀，其他渠道保持原文件名
+- Linux 调用现有 `scripts/linux-build.sh --target=all`，收集双架构 TAR、AppImage、DEB、RPM 共八个包和两个 `.AppImage.zsync` 文件
+- Android 在本次临时目录生成新 AAR，确认内核版本和架构后复制到工程；生成并复制新 `app.zip`，再运行 `gradlew clean buildReleaseTask` 生成四个渠道包；官方版收集为 `siyuan-版本号.apk`（例如 `siyuan-3.9.1.apk`），不带 `official` 或 `release` 后缀，其他渠道保持原文件名
 - 鸿蒙仅构建并复制 ARM64 真机内核，不构建 x86_64 模拟器内核；release 工程须保持 ARM64 ABI 筛选及排除 x86_64 库的配置。使用同一份新 `app.zip`，通过 Hvigor release 模式执行 `assembleApp`，对应 DevEco Studio 的“构建 - 编译 Hap(s)/APP(s) - 编译 APP(s)”，只收集 `build/outputs/default/siyuan-harmony-default-signed.app`，缺少签名产物时失败，不收集 `unsigned.app` 或单独的 HAP
 - 鸿蒙内核通过 `scripts/harmony-kernel-build.sh` 构建，复用开发部署流程的独立 Go 工具链适配；Linux 打包期间的后台编译和单独鸿蒙构建均使用该入口。工具链副本及三处源码适配见[贡献指南](../.github/CONTRIBUTING.zh-CN.md#harmony)，不修改系统 Go 或共享模块缓存
 - 每条命令失败立即停止，产物必须是本次生成，复制时再次核对摘要
@@ -378,9 +391,9 @@ python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.
 
 ### YubiKey PIN
 
-默认通过 Windows 智能卡驱动和 Authenticode 接口自动签名，支持 CNG 的 RSA、ECDSA 签名密钥。启动时隐藏输入一次 PIN，预检将已有的 AMD64 elevator EXE 复制到临时目录，验证 PIN 后对副本执行 SHA256 签名、时间戳请求和验签，通过后才开始耗时构建；原文件保持不变，临时副本在成功或失败后均删除。PIN 仅在进程内存中暂存，经签名子进程的标准输入传递，不写入文件或日志。每个发布文件仍单独签名并检查证书和时间戳；预检通过不保证后续网络或设备状态不变。失败时仅输出阶段、错误码和签名状态，不输出凭据或异常原文；仅设备通信中断自动重试一次，PIN 错误立即停止。
+默认通过 Windows 智能卡驱动和 Authenticode 接口自动签名，支持 CNG 的 RSA、ECDSA 签名密钥。启动时读取一次 PIN，预检将已有的 AMD64 elevator EXE 复制到临时目录，验证 PIN 后对副本执行 SHA256 签名、时间戳请求和验签，通过后才开始耗时构建；原文件保持不变，临时副本在成功或失败后均删除。PIN 仅在进程内存中暂存，经签名子进程的标准输入传递，不写入文件或日志。每个发布文件仍单独签名并检查证书和时间戳；预检通过不保证后续网络或设备状态不变。失败时仅输出阶段、错误码和签名状态，不输出凭据或异常原文；仅设备通信中断自动重试一次，PIN 错误立即停止。
 
-自动执行时可由启动程序通过进程环境变量 `SIYUAN_SIGNING_PIN` 提供 PIN，无需把密码写进命令或脚本。仍需保持签名设备连接；脚本不改变 PIN 或触摸策略，需要触摸的密钥不能完全无人值守。若驱动不支持自动认证，可添加 `--signing-ui` 沿用系统弹窗。
+`CODE_SIGN_KEY` 的值是 YubiKey 签名 PIN。若修改了 Windows 用户环境变量，旧终端可能仍保留之前的值，请在刷新环境后重新启动终端。不要打印变量值。仍需保持签名设备连接；脚本不改变 PIN 或触摸策略，需要触摸的密钥不能完全无人值守。若驱动不支持自动认证，可添加 `--signing-ui` 沿用系统弹窗。
 
 自动签名对每个文件使用同目录临时副本：签名期间禁止原文件写入，副本签名后独立检查签名、证书和时间戳，并确认原文件哈希未变化，才原子替换原文件。失败时保留原文件并删除临时副本，不以重签或忽略 `HashMismatch` 代替验证。安装包收集前仍执行最终验签。
 
@@ -393,12 +406,12 @@ python -X utf8 scripts/verify-release.py check D:/releases/siyuan --version 3.9.
 以 Android 为例，先从本次构建日志取得“本次构建目录”，替换下面的 `$releaseWork`。新构建的 AAR 位于该目录的 `android/kernel.aar`，用于打包的资源归档位于 `mobile/app.zip`。不要使用主仓库的 `kernel/kernel.aar` 或未筛选的 `app/`，它们可能是旧产物或包含未打包的历史更新日志。
 
 ```powershell
-$releaseWork = "C:\Users\DL882\AppData\Local\Temp\siyuan-release-3.9.0-实际目录后缀"
+$releaseWork = "C:\Users\DL882\AppData\Local\Temp\siyuan-release-3.9.1-实际目录后缀"
 $resources = Join-Path $releaseWork "baseline-resources"
 $baseline = Join-Path $releaseWork "android-arm64.release-baseline.json"
 Expand-Archive -LiteralPath (Join-Path $releaseWork "mobile/app.zip") -DestinationPath $resources
-python -X utf8 scripts/verify-release.py baseline --version 3.9.0 --target android-arm64 --kernel (Join-Path $releaseWork "android/kernel.aar") --resources $resources --output $baseline
-python -X utf8 scripts/verify-release.py check ../siyuan-android/app/build-release/siyuan-3.9.0-all --version 3.9.0 --baseline $baseline
+python -X utf8 scripts/verify-release.py baseline --version 3.9.1 --target android-arm64 --kernel (Join-Path $releaseWork "android/kernel.aar") --resources $resources --output $baseline
+python -X utf8 scripts/verify-release.py check ../siyuan-android/app/build-release/siyuan-3.9.1-all --version 3.9.1 --baseline $baseline
 ```
 
 上述资源解压目录和基准文件应使用尚不存在的路径，Android 检查目录须与本次工程路径和版本一致。此示例只检查 Android 四渠道包；检查混合平台目录时，须重复传入 `--baseline` 提供各平台所需基准。

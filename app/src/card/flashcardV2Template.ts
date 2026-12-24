@@ -31,6 +31,7 @@ export const openFlashcardV2Template = (cardID: string) => {
     let busy = false;
     const abort = new AbortController();
     const dialog = new Dialog({
+        titleIcon: "iconFileText",
         title: language.flashcardInspectTemplate,
         width: isMobile() ? "92vw" : "640px",
         height: "70vh",

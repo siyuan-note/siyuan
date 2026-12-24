@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
-import {transpileModule, ScriptTarget} from "typescript";
+import {transpileModule, ScriptTarget} from "../testSupport/typescript.mjs";
 import type {MarkdownAppearanceGroup, MarkdownAppearancePatch, MarkdownIndependentAppearance} from "./bridge";
 
 const setup = (source = "workspace") => {

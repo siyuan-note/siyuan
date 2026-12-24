@@ -3,7 +3,7 @@ import {join} from "node:path";
 import {runInNewContext} from "node:vm";
 import {describe, it} from "node:test";
 import * as assert from "node:assert/strict";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 const {loadMenuToggle} = require("../../tests/menu-toggle-fixture.cjs");
 
 const source = ts.transpileModule(readFileSync(join(__dirname, "Wnd.ts"), "utf8"), {

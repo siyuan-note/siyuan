@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {pathToFileURL} from "node:url";
 import {promisify} from "node:util";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 test("Markdown submenus preserve fractional borders at Windows 150 percent scaling", {

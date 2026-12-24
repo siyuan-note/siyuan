@@ -3,13 +3,15 @@ import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../../testSupport/typescript.mjs";
 import type {IAVPanelContext, IOpenAVPanelOptions} from "./types";
 
 const createPanel = (mobile = false) => {
     const calls: string[] = [];
     const events = new Map<string, (event: unknown) => unknown>();
     const observers: Array<() => void> = [];
+    const visualViewport = Object.assign(new EventTarget(), {offsetTop: 20, height: 300});
+    let resizeContent: () => void;
     const positions: Array<{left: number, top: number}> = [];
     const requests: Array<{url: string, data: {ignoreRows: boolean}}> = [];
     const transactions: Array<{doOperations: IOperation[], undoOperations: IOperation[]}> = [];
@@ -19,6 +21,7 @@ const createPanel = (mobile = false) => {
     let backTarget: HTMLElement;
     const menuClasses = new Set<string>();
     const menu = {isConnected: true, clientWidth: 100, dataset: {}, querySelector: (): null => null, contains: () => false,
+        bottom: 200, getBoundingClientRect(): {bottom: number} { return {bottom: this.bottom}; },
         classList: {contains: (name: string) => menuClasses.has(name)}};
     const panel = {isConnected: true, lastElementChild: menu, parentElement: {},
         remove: () => { existing = false; panel.isConnected = false; calls.push("remove"); },
@@ -61,16 +64,23 @@ const createPanel = (mobile = false) => {
         exports, require: () => dependencies,
         document: {querySelector: () => existing ? panel : null, body, activeElement: body},
         window: {siyuan: {zIndex: 0, menus: {menu: {remove: () => { calls.push("menu.remove"); onMenuRemove(); }, element: {classList: classes}}}},
+            innerHeight: 800, visualViewport,
             addEventListener: (name: string, callback: (event: unknown) => unknown) => {
                 calls.push("resize.bind");
                 events.set(name, callback);
             }, removeEventListener: () => calls.push("resize.unbind")},
+        ResizeObserver: class {
+            constructor(callback: () => void) { resizeContent = callback; }
+            observe(element: HTMLElement) { assert.equal(element, menu); }
+            disconnect() { resizeContent = undefined; }
+        },
         MutationObserver: class { constructor(callback: () => void) { observers.push(callback); } observe() {} disconnect() {} },
         setTimeout: (callback: () => void) => callback(),
     });
     const open = exports.openMenuPanel as typeof import("../openMenuPanel").openMenuPanel;
     const click = (detail: unknown) => events.get("click")({detail, target: {dataset: {}, closest: (): null => null}, preventDefault: () => {}, stopPropagation: () => {}});
-    return {open, options, calls, click, observers, menuClasses, positions, requests, transactions, resize: () => events.get("resize")({}),
+    return {open, options, calls, click, observers, visualViewport, menuClasses, positions, requests, transactions, resize: () => events.get("resize")({}),
+        resizeList: (bottom: number) => { menu.bottom = bottom; resizeContent?.(); },
         onMenuRemove: (callback: () => void) => { onMenuRemove = callback; },
         setBackTarget: () => {
             backTarget = {dataset: {type: "go-properties"}, closest: (): null => null} as unknown as HTMLElement;
@@ -80,7 +90,7 @@ const createPanel = (mobile = false) => {
 
 for (const mobile of [false, true]) {
     for (const type of ["select", "date", "asset", "edit"] as const) {
-        test(`${type} editors load metadata without moving the cell panel on resize (${mobile ? "mobile" : "desktop"})`, () => {
+        test(`${type} editors load metadata and only desktop selects track viewport changes (${mobile ? "mobile" : "desktop"})`, () => {
             const h = createPanel(mobile);
             h.options.type = type;
             h.options.data = undefined;
@@ -96,7 +106,26 @@ for (const mobile of [false, true]) {
             if (type === "select" || type === "date") {
                 assert.ok(h.calls.includes(type === "select" ? "setSelectMenuPosition" : "setAVCellPanelPosition"));
             }
-            assert.ok(!h.calls.includes("resize.bind"));
+            const trackSelect = type === "select" && !mobile;
+            assert.equal(h.calls.includes("resize.bind"), trackSelect);
+            h.calls.length = 0;
+            if (trackSelect) h.resize();
+            h.visualViewport.dispatchEvent(new Event("resize"));
+            h.visualViewport.dispatchEvent(new Event("scroll"));
+            assert.deepEqual(h.calls, trackSelect ? Array(3).fill("setSelectMenuPosition") : []);
+            h.calls.length = 0;
+            h.resizeList(320);
+            assert.deepEqual(h.calls, []);
+            h.resizeList(500);
+            assert.deepEqual(h.calls, trackSelect ? ["setSelectMenuPosition"] : []);
+            h.context.avPanelElement.remove();
+            h.observers.forEach(callback => callback());
+            assert.equal(h.calls.includes("resize.unbind"), trackSelect);
+            h.calls.length = 0;
+            h.resizeList(500);
+            h.visualViewport.dispatchEvent(new Event("resize"));
+            h.visualViewport.dispatchEvent(new Event("scroll"));
+            assert.deepEqual(h.calls, []);
         });
     }
 }

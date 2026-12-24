@@ -1,12 +1,12 @@
 import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
-import {test} from "node:test";
+import {mock, test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, forEachChild, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "typescript";
+import {createSourceFile, isCallExpression, ModuleKind, ScriptTarget, transpileModule, type Node} from "../testSupport/typescript.mjs";
 
 const harness = (id: string, buried = false) => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
-    const file = createSourceFile("session.ts", source, ScriptTarget.Latest);
+    const file = createSourceFile("session.ts", source);
     let action = "";
     const find = (node: Node) => {
         if (isCallExpression(node) && node.expression.getText(file) === "menu.addItem" &&
@@ -14,15 +14,15 @@ const harness = (id: string, buried = false) => {
             action = node.getText(file);
             return;
         }
-        forEachChild(node, find);
+        node.forEachChild(find);
     };
     find(file);
     assert.ok(action, id);
-    const helpers = source.slice(source.indexOf("const resetCurrentCard ="), source.indexOf("const setCurrentDue ="));
+    const helpers = source.slice(source.indexOf("const runCurrentCardAction ="), source.indexOf("const setCurrentDue ="));
     const script = transpileModule(helpers + action, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
     }).outputText;
-    let item: {icon?: string, label: string, click: () => void | Promise<void>};
+    let item: {icon?: string, accelerator?: string, label: string, click: () => void | Promise<void>};
     let confirm: () => void;
     let query: (response: unknown) => void;
     let queryData: {query: {root: {field: string, value: string}}, options: {includeConflicts: boolean}};
@@ -30,11 +30,11 @@ const harness = (id: string, buried = false) => {
     let notice = "";
     const mutations: Array<{ids: string[], action: string}> = [];
     const history: string[] = [];
-    const current = {card: {id: "card", sourceID: "source"}};
+    const current = {card: {id: "card", sourceID: "source"}, reviewState: {buriedUntil: buried ? Date.now() + 86400000 : 0, suspended: false}};
     const recordMutation = (ids: string[], action: string) => mutations.push({ids, action});
     const state = {
-        current, queue: [current], index: 0, sessionFinished: false, requestPending: false,
-        buried, buryLabel: buried ? "Unbury" : "Bury",
+        current, queue: [current] as Array<{card: {id: string, sourceID: string}}>, index: 0, sessionFinished: false, requestPending: false,
+        suspendLabel: "Suspend", buried, buryLabel: buried ? "Unbury" : "Bury",
         dialog: {element: {isConnected: true, dataset: {}}},
         lang: {flashcardReviewHistory: "Review history", flashcardReviewRemoveCard: "Remove card", selected: "Selected"},
         canUseReviewActions: () => !state.requestPending && !state.sessionFinished,
@@ -48,10 +48,15 @@ const harness = (id: string, buried = false) => {
         notifyFlashcardV2ReviewChange: (type: string) => history.push(type),
         skipManagedSessionCards: (ids: string[], action: string) => mutations.push({ids, action}),
         reviewActionTip: () => ({}), nextLocalDay: () => 86400000,
+        setCurrentDue: mock.fn(() => true),
+        outline: {toggle: mock.fn(() => true)},
         escapeHtml: (value: string) => value,
         showMessage: (value: string) => { notice = value; },
         openFlashcardV2CardHistory: (id: string) => history.push(id),
-        window: {siyuan: {config: {readonly: false}, languages: {reset: "Reset", resetCardTip: "Reset ${x}",
+        window: {siyuan: {config: {readonly: false, keymap: {general: {
+            flashcardBuryCurrent: {custom: "⌥1"}, flashcardSuspendCurrent: {custom: "⌥2"},
+            flashcardResetCurrent: {custom: "⌥3"}, flashcardRemoveCurrent: {custom: "⌥4"},
+        }}}, languages: {reset: "Reset", resetCardTip: "Reset ${x}", flashcardReviewRemoveCard: "Remove card", selected: "Selected",
             flashcardSuspendSource: "Suspend source", flashcardSourceActionCounts: "Process ${affected}, skip ${skipped} due to conflicts",
             flashcardLoadFailed: "Load failed", emptyContent: "Empty"}}},
         menu: {addItem: (value: typeof item) => { item = value; }},
@@ -103,6 +108,34 @@ test("returning from management restores undo and discards history for excluded 
     }
 });
 
+test("deck edits preserve the revealed answer or advance if the current card leaves the session", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const sync = source.slice(source.indexOf("const syncAfterManagement ="), source.indexOf("const openManagement ="));
+    const js = transpileModule(sync + "syncAfterManagement();", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const skipped of [false, true]) {
+        const card = {card: {id: "card"}, sessionCard: {status: "queued"}, reviewState: {stateRevisionID: "rev"}};
+        const queue = [card];
+        const nextCard = mock.fn();
+        const renderCurrent = mock.fn();
+        const context: Record<string, unknown> = {
+            queue, index: 0, renderCurrent, nextCard, managementVisited: true, closeManagementActivity: undefined,
+            requestPending: false, reviewDisposed: false, reveals: 1, transferredAnswer: undefined,
+            canUseReviewActions: () => true, updateUndoButton() {}, notifyDailyLimit() {}, invalidateUndo() {},
+            answerInputs: () => [{value: "answer", checked: true}], sessionID: "study", managementLifecycle: new AbortController(),
+            flashcardV2ReviewDay: () => ({}), fetchSyncPost: async () => ({
+                code: 0, data: {cards: [{...card, sessionCard: {status: skipped ? "skipped" : "queued"}}]},
+            }),
+            refreshFlashcardV2Queue: (items: typeof queue, refreshed: typeof queue) => { items[0] = refreshed[0]; },
+        };
+        await runInNewContext(js, context);
+        assert.equal(nextCard.mock.callCount(), skipped ? 1 : 0);
+        assert.equal(renderCurrent.mock.callCount(), skipped ? 0 : 1);
+        assert.equal(JSON.stringify(context.transferredAnswer), skipped ? undefined :
+            JSON.stringify({reveals: 1, values: [{value: "answer", checked: true}]}));
+        assert.equal(context.requestPending, false);
+    }
+});
+
 test("review bury and unbury share the clock icon and keep their respective actions", () => {
     for (const buried of [false, true]) {
         const h = harness("flashcardV2Bury", buried);
@@ -112,6 +145,37 @@ test("review bury and unbury share the clock icon and keep their respective acti
         assert.equal(h.mutations[0].action, buried ? "unbury" : "bury");
         assert.deepEqual(Array.from(h.mutations[0].ids), ["card"]);
     }
+});
+
+test("review menu displays the current card shortcuts and guards pending or read-only actions", () => {
+    for (const [index, id] of ["Bury", "Suspend", "Reset", "RemoveCard"].entries()) {
+        const h = harness("flashcardV2" + id);
+        assert.equal(h.item().accelerator, "⌥" + (index + 1));
+        h.state.requestPending = true;
+        h.click();
+        h.state.requestPending = false;
+        h.state.window.siyuan.config.readonly = true;
+        h.click();
+        assert.equal(h.message(), "");
+        assert.deepEqual(h.mutations, []);
+    }
+    const h = harness("flashcardV2Suspend");
+    h.click();
+    h.state.current.reviewState.suspended = true;
+    h.click();
+    assert.deepEqual(h.mutations.map(item => item.action), ["suspend", "resume"]);
+});
+
+test("opening the due date dialog closes the scheduling menu even when the shortcut handler returns true", () => {
+    const h = harness("flashcardV2SetDue");
+    assert.equal(h.click(), undefined);
+    assert.equal(h.state.setCurrentDue.mock.callCount(), 1);
+});
+
+test("toggling the outline closes the review menu on success", () => {
+    const h = harness("flashcardV2WorkspaceOutline");
+    assert.equal(h.click(), undefined);
+    assert.equal(h.state.outline.toggle.mock.callCount(), 1);
 });
 
 test("review reset requires confirmation and refuses a stale card or ended session", () => {

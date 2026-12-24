@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {createSourceFile, isArrowFunction, isBlock, isIfStatement, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isArrowFunction, isBlock, isIfStatement, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 const {createMockRequire} = require("../../tests/fixtures/mockModules.cjs");
 
 const loadModule = (filename: string, globals: Record<string, unknown>, dependencies: Record<string, unknown> = {}, tail = "") => {
@@ -197,7 +197,7 @@ test("sort responses cannot restore older preview anchors or update a closing di
 
 test("recent Arrow and Enter handlers ignore popover editors and closing dialog controls", () => {
     const filename = "src/boot/globalEvent/keydown.ts";
-    const source = createSourceFile(filename, readFileSync(filename, "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile(filename, readFileSync(filename, "utf8"));
     const declaration = source.statements.find(item => isVariableStatement(item) &&
         item.declarationList.declarations.some(variable => variable.name.getText(source) === "windowKeyDown"));
     assert.ok(declaration && isVariableStatement(declaration));

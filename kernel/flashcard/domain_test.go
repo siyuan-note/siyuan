@@ -700,3 +700,118 @@ func assertBusinessProjection(t *testing.T, ctx context.Context, projection *Pro
 		t.Fatalf("unexpected projected review event: id=%s err=%v", projectedEventID, err)
 	}
 }
+
+func TestSyncedMembershipSurvivesConcurrentDeckDeletion(t *testing.T) {
+	ctx := context.Background()
+	root := filepath.Join(t.TempDir(), "v2")
+	open := func(writer string) *Store {
+		t.Helper()
+		store, err := OpenStore(ctx, root, filepath.Join(t.TempDir(), "flashcards.db"), writer, &JournalOptions{WriterID: writer})
+		if err != nil {
+			t.Fatal(err)
+		}
+		t.Cleanup(func() { _ = store.Close() })
+		return store
+	}
+	local := open(testWriterA)
+	setupLegacyCompatibilityBuiltins(t, ctx, local, 1)
+	set, err := local.CreateLegacyReviewSet(ctx, "create-set", "deck", "Deck", 2, 20, 200)
+	if err != nil {
+		t.Fatal(err)
+	}
+	cards, err := local.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "create-card", BlockIDs: []string{"block"}, CreatedAt: 3})
+	if err != nil {
+		t.Fatal(err)
+	}
+	remote := open(testWriterB)
+	if _, err = local.DeleteReviewSet(ctx, "delete-set", set.ReviewSetID, "", 4); err != nil {
+		t.Fatal(err)
+	}
+	if _, err = remote.SetReviewSetMemberships(ctx, SetReviewSetMembershipsRequest{
+		OperationID: "include", ReviewSetID: set.ReviewSetID, CardIDs: cards.CardIDs, Mode: MembershipInclude, ChangedAt: 5,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err = remote.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err = local.Refresh(ctx); err != nil {
+		t.Fatal(err)
+	}
+	for i, block := range []string{"after-sync", "after-rebuild"} {
+		if i == 1 {
+			if err = local.RebuildProjection(ctx); err != nil {
+				t.Fatal(err)
+			}
+		}
+		if _, err = local.ToggleQuickSources(ctx, QuickSourceRequest{OperationID: block,
+			BlockIDs: []string{block}, CreatedAt: int64(6 + i)}); err != nil {
+			t.Fatalf("%s: unrelated creation failed: %v", block, err)
+		}
+		if got, queryErr := local.Projection().LegacyQuickCards(ctx, "deck"); queryErr != nil || len(got) != 0 {
+			t.Fatalf("deleted deck returned cards: %+v, %v", got, queryErr)
+		}
+	}
+	payload := mustCanonicalJSON(t, ReviewSet{ID: set.ReviewSetID, Name: "Deck", LegacyDeckID: "deck", DefaultReviewMode: "normal"})
+	if _, err = local.MutateEntities(ctx, "restore", []EntityMutation{{EntityType: EntityReviewSet,
+		EntityID: set.ReviewSetID, Payload: payload, UpdatedAt: 8}}); err != nil {
+		t.Fatal(err)
+	}
+	if got, queryErr := local.Projection().LegacyQuickCards(ctx, "deck"); queryErr != nil || len(got) != 1 || got[0].Card.ID != cards.CardIDs[0] {
+		t.Fatalf("restored deck lost membership: %+v, %v", got, queryErr)
+	}
+	if _, err = local.MutateEntities(ctx, "invalid-delete", []EntityMutation{{EntityType: EntityReviewSet,
+		EntityID: set.ReviewSetID, Deleted: true, UpdatedAt: 9}}); err == nil {
+		t.Fatal("accepted a deletion leaving a dangling membership")
+	}
+}
+
+func TestMembershipBeforeCardArrival(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+	set, err := store.CreateLegacyReviewSet(ctx, "create-set", "deck", "Deck", 2, 20, 200)
+	if err != nil {
+		t.Fatal(err)
+	}
+	member := ReviewSetMembership{ID: "membership", CardID: LegacyQuickCardID("late"),
+		ReviewSetID: set.ReviewSetID, Mode: MembershipInclude}
+	mutation := EntityMutation{EntityType: EntityReviewSetMembership, EntityID: member.ID,
+		Payload: mustCanonicalJSON(t, member), UpdatedAt: 3}
+	if _, err = store.MutateEntities(ctx, "invalid-add", []EntityMutation{mutation}); err == nil {
+		t.Fatal("accepted a new membership for a missing card")
+	}
+	// 模拟来自另一台设备的成员关系先于卡片到达。
+	revision, err := NewOperationEntityRevision("synced", EntityReviewSetMembership, member.ID, nil, 3, false, member)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "synced", []Change{{Kind: RecordEntityRevision, Revision: &revision}}); err != nil {
+		t.Fatal(err)
+	}
+	assertIncluded := func(want int) {
+		t.Helper()
+		summaries, queryErr := store.Projection().ReviewSetSummaries(ctx, []string{set.ReviewSetID}, 10)
+		if queryErr != nil || len(summaries) != 1 || summaries[set.ReviewSetID].Included != want {
+			t.Fatalf("want %d included cards, got %+v, %v", want, summaries, queryErr)
+		}
+	}
+	assertIncluded(0)
+	if _, err = store.MutateEntities(ctx, "invalid-edit", []EntityMutation{mutation}); err == nil {
+		t.Fatal("accepted a write to an unresolved membership")
+	}
+	for i, block := range []string{"other", "late"} {
+		if _, err = store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: block,
+			BlockIDs: []string{block}, CreatedAt: int64(4 + i)}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	assertIncluded(1)
+	if _, err = store.MutateEntities(ctx, "invalid-delete", []EntityMutation{
+		{EntityType: EntityCard, EntityID: member.CardID, Deleted: true, UpdatedAt: 6},
+		{EntityType: EntityReviewState, EntityID: member.CardID, Deleted: true, UpdatedAt: 6},
+	}); err == nil || !strings.Contains(err.Error(), "membership") {
+		t.Fatalf("expected dangling membership error, got %v", err)
+	}
+}

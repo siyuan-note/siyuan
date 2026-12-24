@@ -13,6 +13,7 @@ export const openCalendarJump = (anchor: number, weekStart: number, onJump: (dat
     const languages = window.siyuan.languages;
     const dialog = openInputDialog({
         destroyCallback: () => picker?.destroy(),
+        titleIcon: "iconCalendar",
         title: languages.calendarJump,
         width: isMobile() ? "92vw" : "min(300px, 92vw)",
         type: "date",

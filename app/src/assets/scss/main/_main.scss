@@ -1,3 +1,4 @@
+@use "../util/mixin";
 @use "../component/counter";
 
 /*
@@ -118,6 +119,118 @@ body.body--harmony {
   padding-top: 0;
 }
 
+:root[data-android-tablet-measured] {
+  #toolbar {
+    padding-left: max(5px, var(--android-tablet-top-left, 0px));
+    padding-right: max(5px, var(--android-tablet-top-right, 0px));
+  }
+
+  #status {
+    padding-left: max(7px, var(--android-tablet-bottom-left, 0px));
+    padding-right: max(7px, var(--android-tablet-bottom-right, 0px));
+  }
+}
+
+:root[data-android-tablet-cutout] {
+  --android-tablet-top-offset: 0px;
+  --android-tablet-top-clearance: var(--android-tablet-cutout-height);
+
+  &[data-android-tablet-toolbar-fallback],
+  &[data-android-tablet-tabs-fallback] {
+    --android-tablet-top-offset: var(--android-tablet-cutout-height);
+    --android-tablet-top-clearance: 0px;
+  }
+
+  body {
+    padding-top: var(--android-tablet-top-offset);
+  }
+
+  #toolbar {
+    height: max(var(--b3-ui-toolbar-height, 32px), var(--android-tablet-top-clearance));
+    flex-shrink: 0;
+  }
+
+  .body--toolbar-hide {
+    --android-tablet-row-height: max(var(--b3-ui-panel-height, 42px), var(--android-tablet-top-clearance));
+
+    #toolbar {
+      top: var(--android-tablet-top-offset);
+      height: var(--android-tablet-row-height);
+    }
+
+    [data-android-tablet-top-row] {
+      min-height: var(--android-tablet-row-height);
+    }
+
+    #dockLeft,
+    #dockRight,
+    .layout__dockl:not(.layout--float),
+    .layout__dockr:not(.layout--float) {
+      margin-top: var(--android-tablet-row-height);
+    }
+
+    #dockLeft:not(.dock--float),
+    #dockRight:not(.dock--float) {
+      height: calc(100% - var(--android-tablet-row-height));
+    }
+  }
+
+  .fullscreen {
+    top: var(--android-tablet-cutout-height);
+    max-height: calc(100vh - var(--android-tablet-cutout-height));
+  }
+
+  .layout-tab-bar[data-android-tablet-tab-strip] {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-anchor: none;
+    clip-path: polygon(evenodd,
+      0 0, var(--android-tablet-tab-gap-left, 50%) 0, var(--android-tablet-tab-gap-left, 50%) 100%, 0 100%, 0 0,
+      var(--android-tablet-tab-gap-right, 50%) 0, 100% 0, 100% 100%, var(--android-tablet-tab-gap-right, 50%) 100%,
+      var(--android-tablet-tab-gap-right, 50%) 0);
+
+    & + .layout-tab-bar--readonly {
+      flex: 0 0 auto;
+      margin-left: 0;
+    }
+
+    &::after {
+      content: "";
+      flex: 0 0 var(--android-tablet-tab-tail, 0px);
+    }
+
+    > .item {
+      max-width: var(--android-tablet-tab-max-width, 186px);
+      transition-property: background-color, color, box-shadow;
+
+      &[data-android-tablet-tab-break] {
+        margin-left: var(--android-tablet-tab-margin-left);
+      }
+    }
+  }
+}
+
+// 轮廓向下收窄时，页签和操作按钮利用顶栏已有的额外高度。
+:root[data-android-tablet-cutout-profile] .body--toolbar-hide [data-android-tablet-top-row] > .layout-tab-bar {
+  align-items: flex-end;
+
+  > .item {
+    margin-bottom: 2px;
+  }
+
+  &--readonly {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+  }
+}
+
+.body--harmony.body--toolbar-hide .layout__wnd--center > [data-type="wnd"] > .fn__flex > .layout-tab-bar--readonly {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
 :root[data-harmony-window-controls] .body--harmony {
   --b3-window-controls-height: var(--harmony-window-controls-bottom);
 
@@ -198,6 +311,14 @@ body.body--harmony {
     margin-left: 2px;
   }
 
+  // 桌面环境把窗口按钮放在标题栏左侧时使用，贴齐窗口左边缘。
+  #windowControlsLeft {
+    top: 0;
+    z-index: 9;
+    position: relative;
+    margin: 0 2px 0 -5px;
+  }
+
   &__window-gap {
     display: none;
     -webkit-app-region: drag;
@@ -260,14 +381,34 @@ body.body--harmony {
     line-height: 16px;
     height: 23.5px;
 
-    &:not(.toolbar__item--disabled):not(.toolbar__item--close):hover,
-    &--active {
+    &--primary {
+      color: var(--b3-toolbar-emphasis, var(--b3-toolbar-color));
+    }
+
+    &:not(.toolbar__item--disabled, .toolbar__item--close, .toolbar__item--active, .toolbar__item--kde):hover {
       background-color: var(--b3-toolbar-hover);
+    }
+
+    // 同步时保留激活标记以防重复触发，圆环沿用普通工具栏图标的颜色。
+    &--active:where(:not([data-topbar-entry="barSync"])) {
+      color: var(--b3-theme-primary-text, var(--b3-toolbar-color));
+      background-color: var(--b3-list-focus, var(--b3-toolbar-hover));
+    }
+
+    &:focus-visible {
+      @include mixin.focus-ring(2px, -2px);
     }
 
     svg {
       height: 15.5px;
       width: 15.5px;
+    }
+
+    > .b3-loading {
+      width: 15.5px;
+      height: 15.5px;
+      color: var(--b3-loading-color, inherit);
+      pointer-events: none;
     }
 
     svg.toolbar__svg {
@@ -305,6 +446,64 @@ body.body--harmony {
         background-color: var(--b3-theme-error)
       }
     }
+
+    // KDE Breeze 风格的窗口按钮：按钮占满标题栏高度便于点击，悬停时圆形底色与图形颜色互换。
+    &--kde {
+      align-self: stretch;
+      align-items: center;
+      height: auto;
+      margin: 0;
+      padding: 0 3px;
+      border-radius: 0;
+
+      svg {
+        width: 18px;
+        height: 18px;
+        overflow: visible;
+      }
+
+      .toolbar__kde-bg {
+        fill: transparent;
+        transition: var(--b3-transition);
+      }
+
+      .toolbar__kde-glyph {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.2;
+        stroke-linecap: round;
+        stroke-linejoin: miter;
+      }
+
+      &:hover .toolbar__kde-bg {
+        fill: var(--b3-toolbar-color);
+      }
+
+      &:hover .toolbar__kde-glyph {
+        stroke: var(--b3-theme-background);
+      }
+
+      &:active .toolbar__kde-bg {
+        opacity: .7;
+      }
+    }
+
+    // 最外侧按钮到窗口侧边与到顶边的距离相等，间距由脚本按标题栏实际高度计算，默认值对应 32px 顶栏。
+    &--kde-start {
+      padding-left: var(--b3-kde-edge-spacing, 7px);
+    }
+
+    &--kde-end {
+      padding-right: var(--b3-kde-edge-spacing, 7px);
+    }
+
+    &--kde-close:hover .toolbar__kde-bg {
+      fill: var(--b3-theme-error);
+    }
+
+    &--kde-close:hover .toolbar__kde-glyph {
+      stroke: var(--b3-theme-on-error);
+    }
   }
 
   &__window {
@@ -320,16 +519,43 @@ body.body--harmony {
       -webkit-app-region: drag;
     }
 
+    &--kde,
+    &--left {
+      height: var(--b3-ui-panel-height, 42px);
+    }
+
+    &--left {
+      right: auto;
+      left: 0;
+
+      .toolbar__window-drag {
+        order: 1;
+      }
+    }
+
     .toolbar__item {
       padding: var(--b3-ui-window-control-padding, 13.25px);
       height: var(--b3-ui-panel-height, 42px);
       margin: 0;
       border-radius: 0;
 
-      &:not(.toolbar__item--disabled):not(.toolbar__item--close):hover,
+      &:not(.toolbar__item--disabled):not(.toolbar__item--close):not(.toolbar__item--kde):hover,
       &--active {
         background-color: var(--b3-theme-background-light);
       }
+    }
+
+    .toolbar__item--kde {
+      padding: 0 3px;
+      height: auto;
+    }
+
+    .toolbar__item--kde-start {
+      padding-left: var(--b3-kde-edge-spacing, 7px);
+    }
+
+    .toolbar__item--kde-end {
+      padding-right: var(--b3-kde-edge-spacing, 7px);
     }
   }
 
@@ -341,6 +567,11 @@ body.body--harmony {
     white-space: nowrap;
     user-select: none;
   }
+}
+
+// 与 KDE 一样，窗口失去焦点时减淡标题栏按钮图形。
+.body--blur .toolbar__item--kde:not(:hover) .toolbar__kde-glyph {
+  opacity: .6;
 }
 
 html[data-frontend="desktop"] {
@@ -467,14 +698,33 @@ html.window-controls-overlay {
 
   &__counter {
     display: flex;
-    flex-shrink: 0;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: auto hidden;
+    scrollbar-width: none;
     font-size: 12px;
+    color: var(--b3-theme-on-background);
+    font-variant-numeric: tabular-nums;
+
+    > .fn__space {
+      width: 10px;
+    }
+  }
+
+  &__location {
+    align-self: center;
+    flex-shrink: 0;
+    min-height: 24px;
+    margin-inline: -4px;
   }
 
   &__backgroundtask {
     display: flex;
     color: var(--b3-theme-on-surface);
     font-size: 12px;
+    align-items: center;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
   }
 
   &__format-painter {

@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compileString} from "sass";
-import {createSourceFile, isClassDeclaration, isIfStatement, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, isIfStatement, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (renderSource: string, resizeSource: string, luteSource: string, css: string,
                             bridgeSource: string, coreSource: string, insertSources: Record<string, string>,
@@ -826,9 +826,9 @@ test("media and mind map resize handles preserve source, axes, historical dimens
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 90000,
 }, async () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"), ScriptTarget.ES2021, true);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/wysiwyg/index.ts", "utf8"));
     let resize = "";
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../../testSupport/typescript.mjs").Node) => {
         if (isIfStatement(node) && node.expression.getText(source) === '!protyle.disabled && target.classList.contains("protyle-action__drag")') {
             resize = node.getText(source);
         }
@@ -856,7 +856,7 @@ test("media and mind map resize handles preserve source, axes, historical dimens
         "src/protyle/util/editorFocus",
     ].map(file => [file, transpileModule(readFileSync(file + ".ts", "utf8"),
         {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText]));
-    const blockFile = createSourceFile("block.ts", readFileSync("src/block/util.ts", "utf8"), ScriptTarget.ES2021, true);
+    const blockFile = createSourceFile("block.ts", readFileSync("src/block/util.ts", "utf8"));
     const emptyDeclaration = blockFile.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(item => item.name.getText(blockFile) === "genEmptyElement"));
     assert.ok(emptyDeclaration);
@@ -864,13 +864,13 @@ test("media and mind map resize handles preserve source, axes, historical dimens
         emptyDeclaration.getText(blockFile), {compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021}}).outputText;
     const mobileCSS = compileString('@use "main/mobile";',
         {loadPaths: ["src/assets/scss"], logger: {warn() {}, debug() {}}}).css;
-    const hintFile = createSourceFile("hint.ts", readFileSync("src/protyle/hint/index.ts", "utf8"), ScriptTarget.ES2021, true);
+    const hintFile = createSourceFile("hint.ts", readFileSync("src/protyle/hint/index.ts", "utf8"));
     const hintDeclaration = hintFile.statements.find(node => isClassDeclaration(node) && node.name.text === "Hint");
     assert.ok(hintDeclaration && isClassDeclaration(hintDeclaration));
-    const hintMethods = hintDeclaration.members.filter(member => ["fill", "fillCommand", "consumeRefBracketClose", "openNewTableCell"].includes(member.name?.getText(hintFile)))
+    const hintMethods = hintDeclaration.members.filter(member => ["fill", "fillCommand", "consumeRefBracketClose", "openNewTableCell"].includes(getNameOfDeclaration(member)?.getText(hintFile)))
         .map(member => member.getText(hintFile)).join("\n");
     const hintSource = transpileModule(`class Hint { ${hintMethods} }`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const menuFile = createSourceFile("menu.ts", readFileSync("src/menus/protyle.ts", "utf8"), ScriptTarget.ES2021, true);
+    const menuFile = createSourceFile("menu.ts", readFileSync("src/menus/protyle.ts", "utf8"));
     const menuDeclaration = menuFile.statements.find(node => isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(menuFile) === "iframeMenu"));
     assert.ok(menuDeclaration);

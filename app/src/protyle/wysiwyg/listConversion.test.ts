@@ -2,12 +2,12 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
-import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "typescript";
-import type {Node} from "typescript";
+import {createSourceFile, isVariableStatement, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
+import type {Node} from "../../testSupport/typescript.mjs";
 
 const extract = (name: string) => {
     const source = readFileSync(path.join(__dirname, "transaction.ts"), "utf8");
-    const parsed = createSourceFile("transaction.ts", source, ScriptTarget.Latest, true);
+    const parsed = createSourceFile("transaction.ts", source);
     let result: string;
     const visit = (node: Node) => {
         if (isVariableStatement(node) && node.declarationList.declarations.some(item => item.name.getText(parsed) === name)) {

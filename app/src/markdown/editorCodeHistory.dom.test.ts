@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {pathToFileURL} from "node:url";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (cdn: string, lutePath: string) => {
     const check: typeof assert = require("node:assert/strict");

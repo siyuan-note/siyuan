@@ -8,6 +8,7 @@ import {locateRequests} from "./locateState";
 import {renderCalendar} from "./calendar/render";
 import {isFoldedRenderContent} from "../foldedContent";
 import {getCalendarRequestRange} from "./calendar/state";
+import {renderDatabaseChart} from "./chart";
 import {isTableLikeView} from "./viewType";
 import {isAVRenderData} from "./renderData";
 import {fetchSyncPost} from "../../../util/fetch";
@@ -196,10 +197,10 @@ export const genTabHeaderHTML = (data: IAV, showSearch: boolean, editable: boole
                 <svg><use xlink:href="#iconFocus"></use></svg>
             </span>
             <div class="fn__space"></div>` : ""}
-            <span data-type="av-sort" aria-label="${blockElement.hasAttribute("data-readonly-sort") ? window.siyuan.languages.avTemporarySort : window.siyuan.languages.sort}" data-position="8south" class="ariaLabel block__icon${blockElement.hasAttribute("data-readonly-sort") ? " av__readonly-sort" : ""}${data.view.sorts.length > 0 ? " block__icon--active" : ""}">
+            ${data.viewType === "chart" ? "" : `<span data-type="av-sort" aria-label="${blockElement.hasAttribute("data-readonly-sort") ? window.siyuan.languages.avTemporarySort : window.siyuan.languages.sort}" data-position="8south" class="ariaLabel block__icon${blockElement.hasAttribute("data-readonly-sort") ? " av__readonly-sort" : ""}${data.view.sorts.length > 0 ? " block__icon--active" : ""}">
                 <svg><use xlink:href="#iconSort"></use></svg>
             </span>
-            <div class="fn__space"></div>
+            <div class="fn__space"></div>`}
             <button data-type="av-search-icon" aria-label="${window.siyuan.languages.search}" data-position="8south" class="ariaLabel block__icon">
                 <svg><use xlink:href="#iconSearch"></use></svg>
             </button>
@@ -341,7 +342,7 @@ export const getGroupTitleHTML = (group: IAVView, counter: number) => {
     }
     // av__group-name 为第三方需求，本应用内没有使用，但不能移除 https://github.com/siyuan-note/siyuan/issues/15736
     return `<div class="av__group-title">
-    <div class="av__group-icon ariaLabel" data-type="av-group-fold" data-id="${group.id}" data-position="north" aria-label="${getGroupFoldTip(!!group.groupFolded)}">
+    <div class="av__group-icon ariaLabel" data-type="av-group-fold" data-id="${escapeHtmlTextAndAttr(group.id)}" data-position="north" aria-label="${getGroupFoldTip(!!group.groupFolded)}">
         <svg class="${group.groupFolded ? "" : "av__group-arrow--open"}"><use xlink:href="#iconRight"></use></svg>
     </div>
     <span class="fn__space"></span>
@@ -355,6 +356,16 @@ export const getGroupFoldTip = (folded: boolean) => {
     const action = folded ? window.siyuan.languages.expand : window.siyuan.languages.collapse;
     const actionAll = folded ? window.siyuan.languages.expandAll : window.siyuan.languages.foldAll;
     return `${action}<div class='ft__on-surface'>${updateHotkeyTip("⌥" + window.siyuan.languages.click)} ${actionAll}</div>`;
+};
+
+const getGroupedTableWidthHTML = (columns: IAVColumn[]) => {
+    const columnWidths = columns.filter(column => !column.hidden).map(column =>
+        `<span data-col-id="${escapeAttr(column.id)}" style="width: ${escapeAttr(column.width) || "200px"}"></span>`).join("");
+    return `<div class="av__group-width" aria-hidden="true">
+    <div class="av__firstcol"><svg></svg></div>
+    ${columnWidths}
+    <div class="block__icons"><div class="block__icon"><svg></svg></div><div class="fn__space"></div><div class="block__icon"><svg></svg></div></div>
+</div>`;
 };
 
 const renderGroupTable = (options: ITableOptions) => {
@@ -372,19 +383,26 @@ const renderGroupTable = (options: ITableOptions) => {
             const virtualData = plan.virtualData[group.id];
             const renderBody = !group.groupFolded || virtualData?.locate;
             avBodyHTML += `${getGroupTitleHTML(group, group.rowCount)}
-<div data-group-id="${escapeAttr(group.id)}" data-page-size="${group.pageSize}"${group.nested ? ` data-root-page="${group.nested.page}"` : ""} data-dtype="${escapeAttr(group.groupKey.type)}" data-content="${escapeHtmlTextAndAttr(group.groupValue.text?.content || "")}"${virtualData?.locate ? ' data-av-locate-window="true"' : ""} style="float: left" class="av__body${group.groupFolded ? " fn__none" : ""}">${renderBody ? getTableHTMLs(group, options.blockElement, virtualData, true) : ""}</div>`;
+<div data-group-id="${escapeHtmlTextAndAttr(group.id)}" data-page-size="${group.pageSize}"${group.nested ? ` data-root-page="${group.nested.page}"` : ""} data-dtype="${escapeAttr(group.groupKey.type)}" data-content="${escapeHtmlTextAndAttr(group.groupValue.text?.content || "")}"${virtualData?.locate ? ' data-av-locate-window="true"' : ""} style="float: left" class="av__body${group.groupFolded ? " fn__none" : ""}">${renderBody ? getTableHTMLs(group, options.blockElement, virtualData, true) : ""}</div>`;
         }
     });
+    const widthHTML = options.data.viewType === "table" ? getGroupedTableWidthHTML((options.data.view as IAVTable).columns) : "";
     if (options.renderAll) {
         replaceAVContainer(options.blockElement, `<div class="av__container av__container--grouped">
     ${genTabHeaderHTML(options.data, isSearching || !!query, !options.protyle.disabled, options.blockElement)}
     <div class="av__scroll">
         ${avBodyHTML}
     </div>
+    ${widthHTML}
     <div class="av__cursor" contenteditable="true">${Constants.ZWSP}</div>
 </div>`);
     } else {
-        options.blockElement.firstElementChild.querySelector(".av__scroll").innerHTML = avBodyHTML;
+        const container = options.blockElement.firstElementChild;
+        container.classList.add("av__container--grouped");
+        const scroll = container.querySelector(".av__scroll");
+        scroll.innerHTML = avBodyHTML;
+        container.querySelector(":scope > .av__group-width")?.remove();
+        scroll.insertAdjacentHTML("afterend", widthHTML);
     }
     afterRenderTable(options);
 };
@@ -810,6 +828,10 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
         if (data.view.nested && !data.pendingHTTPTemplates?.length) {
             prepareSubItemsViewport(e, data, resetData.virtualData);
         }
+        if (data.viewType === "chart") {
+            renderDatabaseChart(e, protyle, data, cb);
+            continue;
+        }
         if (data.viewType === "calendar") {
             await renderCalendar(e, protyle, data, cb);
             continue;
@@ -839,7 +861,10 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
     <div class="av__cursor" contenteditable="true">${Constants.ZWSP}</div>
 </div>`);
         } else {
-            e.firstElementChild.querySelector(".av__scroll").innerHTML = avBodyHTML;
+            const container = e.firstElementChild;
+            container.classList.remove("av__container--grouped");
+            container.querySelector(":scope > .av__group-width")?.remove();
+            container.querySelector(".av__scroll").innerHTML = avBodyHTML;
         }
         afterRenderTable({
             renderAll,
@@ -1053,7 +1078,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
                 // 折叠分组和虚拟滚动从缓存创建单元格，列宽需同步更新到全部分组。
                 updateAVTableColumnWidths(data.view as IAVTable, widths);
             }
-            item.querySelectorAll(".av__row, .av__row--footer").forEach(rowItem => {
+            item.querySelectorAll(".av__row, .av__row--footer, .av__group-width").forEach(rowItem => {
                 Object.entries(widths).forEach(([columnID, width]) => {
                     const columnElement = rowItem.querySelector(`[data-col-id="${columnID}"]`) as HTMLElement;
                     if (columnElement) {
@@ -1245,7 +1270,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
             item.removeAttribute("data-render");
             const subItemsRefresh = prepareSubItemsRefresh(item, protyle, operation);
             if (["setAttrViewCardSize", "setAttrViewCardWidth", "setAttrViewCardAspectRatio",
-                "setAttrViewConditionalColors", "setAttrViewCalendar", "setAttrViewCardAspectRatioValue", "setAttrViewCardLayout", "setAttrViewColFullRow",
+                "setAttrViewConditionalColors", "setAttrViewChart", "setAttrViewCalendar", "setAttrViewCardAspectRatioValue", "setAttrViewCardLayout", "setAttrViewColFullRow",
                 "setAttrViewDisplayFieldName"].includes(operation.action) &&
                 (!operation.viewID || getViewIDByAVElement(item) === operation.viewID)) {
                 // 卡片尺寸或字段布局变化后原虚拟滚动占位高度已失效，重渲时从首项重新初始化。

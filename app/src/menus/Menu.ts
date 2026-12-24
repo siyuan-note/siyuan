@@ -89,15 +89,15 @@ export class Menu {
             }
         }).observe(this.element, {childList: true, subtree: true, characterData: true});
         this.element.querySelector(".b3-menu__title .b3-menu__label").innerHTML = window.siyuan.languages.back;
-        const activateKeymapInput = (event: Event) => {
+        const activateMenuControl = (event: Event) => {
             const target = event.target as HTMLElement;
-            if (["INPUT", "TEXTAREA"].includes(target.tagName) &&
-                target.hasAttribute(Constants.ATTRIBUTE_MENU_KEYMAP)) {
+            if ((["INPUT", "TEXTAREA"].includes(target.tagName) && target.hasAttribute(Constants.ATTRIBUTE_MENU_KEYMAP)) ||
+                (event.type === "focusin" && target.matches("button.b3-menu__item:not(.b3-menu__item--readonly):not(.b3-menu__item--current)"))) {
                 setMenuInputCurrent(this.element, target);
             }
         };
-        this.element.addEventListener("focusin", activateKeymapInput);
-        this.element.addEventListener("pointerdown", activateKeymapInput);
+        this.element.addEventListener("focusin", activateMenuControl);
+        this.element.addEventListener("pointerdown", activateMenuControl);
         if (isMobile()) {
             const preserveBlockMenuFocus = (event: MouseEvent) => {
                 const name = this.element.getAttribute("data-name");
@@ -1092,6 +1092,9 @@ export const bindMenuKeydown = (event: KeyboardEvent) => {
             const inputElement = actionMenuElement.querySelector(":scope > .b3-text-field") as HTMLInputElement || keymapInputElement;
             if (inputElement) {
                 inputElement.focus();
+            } else if (target.localName === "button" && target.classList.contains("b3-menu__item") &&
+                window.siyuan.menus.menu.element.contains(target) && actionMenuElement instanceof HTMLButtonElement) {
+                actionMenuElement.focus({preventScroll: true});
             }
             actionMenuElement.classList.remove("b3-menu__item--show");
             const parentRect = actionMenuElement.parentElement.getBoundingClientRect();

@@ -3,7 +3,7 @@ import {join} from "node:path";
 import {it} from "node:test";
 import * as assert from "node:assert/strict";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 class Transition {
     transitionProperty = "transform";

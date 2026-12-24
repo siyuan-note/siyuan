@@ -26,7 +26,7 @@ const showStaticMessage = (message: StaticMessage): void => {
     showErrorWindow(message.titleZh, message.titleEn, message.content);
 };
 
-// 七条启动分支。分支字段与各自的载荷绑在一起，构造不出「分支与载荷不匹配」的组合。
+// 启动分支。分支字段与各自的载荷绑在一起，构造不出「分支与载荷不匹配」的组合。
 type StartupBranch =
     | {branch: "markdown-editor"}
     | {branch: "remote-arg-invalid"; remoteKernelArgError: {code?: string} | undefined}
@@ -34,6 +34,7 @@ type StartupBranch =
     | {branch: "first-open"}
     | {branch: "crash-recovery"; appCrashInfo: {workspaceDir?: string; crashInfo: string}}
     | {branch: "workspace-missing"}
+    | {branch: "workspace-choice"}
     | {branch: "local-kernel"};
 
 type StartupContext = StartupBranch & {
@@ -70,6 +71,9 @@ const resolveStartupBranch = (
     if (startup.lastWorkspaceMissing) {
         return {branch: "workspace-missing"};
     }
+    if (startup.availableWorkspaces.length > 0) {
+        return {branch: "workspace-choice"};
+    }
     return {branch: "local-kernel"};
 };
 
@@ -81,7 +85,7 @@ const isDirectory = (filePath: string): boolean => {
     }
 };
 
-// 工作空间选择页（崩溃恢复与目录丢失）共用同一窗口比例。
+// 正常选择、崩溃恢复与目录丢失共用同一窗口比例。
 const WORKSPACE_CHOICE_RATIO = {widthRatio: 0.55, heightRatio: 0.65};
 let workspaceChoiceWindow: BrowserWindow | undefined;
 
@@ -129,6 +133,11 @@ type WorkspaceChoiceBinding = {
 const bindWorkspaceChoice = ({context, channel, window, onStarted}: WorkspaceChoiceBinding): void => {
     const choose = (event: IpcMainEvent, data: {workspace: string; lang: string; safeMode?: boolean}) => {
         if (event.sender !== window.webContents) return;
+        if (context.branch === "workspace-choice") {
+            startLocalKernel(context, data);
+            window.destroy();
+            return;
+        }
         void context.initKernel({workspace: data.workspace, lang: data.lang, safeMode: data.safeMode})
             .then((startedKernelPort) => {
                 if (startedKernelPort) {
@@ -171,7 +180,8 @@ const runStartupBranch = (context: StartupContext): void => {
             return;
 
         case "workspace-missing":
-            openMissingWorkspaceWindow(context);
+        case "workspace-choice":
+            openWorkspaceChoiceWindow(context);
             return;
 
         case "local-kernel":
@@ -238,23 +248,23 @@ const openCrashRecoveryWindow = (context: StartupContext,
     });
 };
 
-// 上次的工作空间已不存在：列出可用工作空间让用户重选。
-const openMissingWorkspaceWindow = (context: StartupContext): void => {
+// 主动选择时列表含上次打开的工作空间，目录丢失时额外提示原路径。
+const openWorkspaceChoiceWindow = (context: StartupContext): void => {
     const probe = context.workspaceProbe ?? state.startup;
-    const missingWorkspaceWindow = showStartupWindow({
+    const window = showStartupWindow({
         html: "workspace.html",
         query: {
             missing: probe.missingWorkspacePath,
-            workspaces: probe.availableWorkspaces.join("\n"),
+            workspaces: JSON.stringify(probe.availableWorkspaces),
         },
         ...WORKSPACE_CHOICE_RATIO,
     });
-    bindWorkspaceChoice({context, channel: Channel.SIYUAN_SELECT_WORKSPACE, window: missingWorkspaceWindow});
+    bindWorkspaceChoice({context, channel: Channel.SIYUAN_SELECT_WORKSPACE, window});
 };
 
 // 本地内核：命令行的工作空间、端口、语言与安全模式直接交给启动编排，启动页可能已提前创建。
-const startLocalKernel = (context: StartupContext): void => {
-    const workspace = getArgFrom(context.launchArguments, "--workspace") || (context.workspaceProbe ?
+const startLocalKernel = (context: StartupContext, choice?: {workspace: string; lang: string}): void => {
+    const workspace = choice?.workspace || getArgFrom(context.launchArguments, "--workspace") || (context.workspaceProbe ?
         process.env.SIYUAN_WORKSPACE_PATH || context.workspaceProbe.lastWorkspacePath : undefined);
     if (workspace) {
         writeLog("got arg [--workspace=" + workspace + "]");
@@ -267,7 +277,7 @@ const startLocalKernel = (context: StartupContext): void => {
     if (safeMode) {
         writeLog("got arg [--safe-mode=true]");
     }
-    const lang = getArgFrom(context.launchArguments, "--lang") || "";
+    const lang = choice?.lang || getArgFrom(context.launchArguments, "--lang") || "";
     if (lang) {
         writeLog("got arg [--lang=" + lang + "]");
     }
@@ -288,7 +298,7 @@ const resumeWorkspaceStartup = (launchArguments: string[], handlers: Pick<Startu
     }
     // 仅打开文件时不读取工作空间与崩溃记录，普通启动请求到达后再执行完整的工作空间启动检查。
     const workspaceProbe = getArgFrom(launchArguments, "--workspace") ? emptyLastWorkspaceProbe() :
-        readLastWorkspace(paths.confDir, writeLog);
+        readLastWorkspace(paths.confDir, writeLog, getArgFrom(launchArguments, "--openAsHidden") !== undefined);
     const startup = {...state.startup, ...workspaceProbe,
         firstOpen: !fs.existsSync(path.join(paths.confDir, "workspace.json")),
         remoteKernelTarget: undefined, remoteKernelArgError: undefined};

@@ -267,7 +267,7 @@ func AttributeViewViewFieldIDs(view *av.View) (ret []string) {
 		return
 	}
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
 		if layout := view.GetTableLayout(); nil != layout {
 			for _, column := range layout.Columns {
 				if nil != column && "" != column.ID {

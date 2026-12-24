@@ -3,17 +3,17 @@ import {readFileSync} from "node:fs";
 import {resolve} from "node:path";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 
 const {parse} = require("ifdef-loader/preprocessor");
 
-type AccessibilitySetting = {enabled: boolean; override: boolean | null};
-type Invoke = (channel: string, data: {cmd: string; enabled?: boolean}) => Promise<AccessibilitySetting>;
+type DesktopSetting = {enabled: boolean; override?: boolean | null};
+type Invoke = (channel: string, data: {cmd: string; enabled?: boolean}) => Promise<DesktopSetting>;
 type Slot = {key: string; html: () => string; afterMount: (root: unknown) => Promise<void>};
 
-const getAccessibilitySlot = (browser: boolean, mobile: boolean, invoke?: Invoke, slotKey = "accessibilitySupport",
-                              switches: string[] = [], scheme = "http"): Slot | undefined => {
+const getAppSlot = (browser: boolean, mobile: boolean, invoke?: Invoke, slotKey = "accessibilitySupport",
+                              switches: string[] = [], scheme = "http", workspaces = false): Slot | undefined => {
     const source = readFileSync(resolve(process.cwd(), "src/config/tabs/appTab.ts"), "utf8");
     const processed = parse(source, {BROWSER: browser, MOBILE: mobile}, false, true);
     const code = transpileModule(processed, {compilerOptions: {module: ModuleKind.CommonJS}}).outputText;
@@ -34,9 +34,13 @@ const getAccessibilitySlot = (browser: boolean, mobile: boolean, invoke?: Invoke
             if (name === "../../constants") {
                 return {Constants: {SIYUAN_GET: "siyuan-get"}};
             }
-            if (name === "../../mobile/menu/workspaceManager") return {canManageMobileWorkspaces: () => false};
+            if (name === "../../mobile/menu/workspaceManager") return {canManageMobileWorkspaces: () => workspaces};
+            if (name === "../util/resourceConfig") {
+                return {requestMobileWorkspaceSelection: (enabled?: boolean) =>
+                    invoke("workspaceSelection", {cmd: "workspaceSelection", enabled})};
+            }
             if (name === "../../util/hostCapabilities") {
-                return {getHostCapabilities: () => ({importExport: false, workspaces: false})};
+                return {getHostCapabilities: () => ({importExport: false, workspaces})};
             }
             if (name === "../../util/escape") {
                 return {escapeHtmlTextAndAttr};
@@ -60,21 +64,21 @@ const getAccessibilitySlot = (browser: boolean, mobile: boolean, invoke?: Invoke
 
 test("workspace storage is available in desktop, browser and mobile without local workspace management", () => {
     for (const [browser, mobile] of [[false, false], [true, false], [true, true]]) {
-        assert.ok(getAccessibilitySlot(browser, mobile, undefined, "workspaceStorage"));
+        assert.ok(getAppSlot(browser, mobile, undefined, "workspaceStorage"));
     }
 });
 
 test("settings window mode is configurable only in the Electron desktop client", () => {
     for (const [browser, mobile] of [[false, false], [true, false], [true, true], [false, true]]) {
         const switches: string[] = [];
-        getAccessibilitySlot(browser, mobile, undefined, "unused", switches);
+        getAppSlot(browser, mobile, undefined, "unused", switches);
         assert.equal(switches.includes("system.settingsWindow"), !browser && !mobile);
     }
 });
 
 test("network proxy renders escaped values in every build target", () => {
     for (const [browser, mobile] of [[false, false], [true, false], [true, true], [false, true]]) {
-        const slot = getAccessibilitySlot(browser, mobile, undefined, "networkProxy");
+        const slot = getAppSlot(browser, mobile, undefined, "networkProxy");
         assert.ok(slot);
         assert.ok(slot.html().includes('value="user:&quot;&lt;&amp;@host"'));
         assert.ok(slot.html().includes('value="7890"'));
@@ -82,13 +86,13 @@ test("network proxy renders escaped values in every build target", () => {
 });
 
 test("network proxy keeps its layout space and hides only the manual inputs", () => {
-    const manual = getAccessibilitySlot(true, false, undefined, "networkProxy");
+    const manual = getAppSlot(true, false, undefined, "networkProxy");
     assert.ok(manual);
     assert.ok(manual.html().includes('<div id="networkProxyManual" class="fn__flex fn__flex-1">'));
     assert.equal(manual.html().includes('class="b3-text-field fn__flex-1 fn__none"'), false);
 
     for (const scheme of ["system", ""]) {
-        const automatic = getAccessibilitySlot(true, false, undefined, "networkProxy", [], scheme);
+        const automatic = getAppSlot(true, false, undefined, "networkProxy", [], scheme);
         assert.ok(automatic);
         assert.ok(automatic.html().includes('<div id="networkProxyManual" class="fn__flex fn__flex-1">'));
         assert.equal(automatic.html().match(/class="b3-text-field fn__flex-1 fn__none"/g)?.length, 2);
@@ -133,12 +137,12 @@ const proxyControls = (scheme: string) => {
 test("network proxy hides host and port inputs unless a manual scheme is selected", async () => {
     const cases = [["http", false], ["https", false], ["socks5", false], ["system", true], ["", true]] as const;
     for (const [scheme, hidden] of cases) {
-        const slot = getAccessibilitySlot(true, false, undefined, "networkProxy");
+        const slot = getAppSlot(true, false, undefined, "networkProxy");
         const view = proxyControls(scheme);
         await slot.afterMount(view.root);
         assert.deepEqual(view.hidden, {host: [hidden], port: [hidden]}, `scheme ${scheme}`);
     }
-    const slot = getAccessibilitySlot(true, false, undefined, "networkProxy");
+    const slot = getAppSlot(true, false, undefined, "networkProxy");
     const view = proxyControls("http");
     await slot.afterMount(view.root);
     view.schemeElement.value = "system";
@@ -146,7 +150,7 @@ test("network proxy hides host and port inputs unless a manual scheme is selecte
     assert.deepEqual(view.hidden, {host: [false, true], port: [false, true]});
 });
 
-const controls = () => {
+const controls = (key = "accessibilitySupport") => {
     let change: () => Promise<void>;
     const input = {
         checked: false,
@@ -154,19 +158,47 @@ const controls = () => {
         addEventListener: (_: string, listener: () => Promise<void>) => { change = listener; },
     };
     const status = {textContent: "", classList: {toggle: (): void => undefined}};
-    const root = {querySelector: (selector: string) => selector === "#accessibilitySupport" ? input : status};
+    const root = {querySelector: (selector: string) => selector === "#" + key ? input : status};
     return {root, input, status, change: () => change()};
 };
 
+test("local desktop clients offer workspace selection on startup", async () => {
+    let enabled = false;
+    const slotFor = (browser: boolean, mobile: boolean, workspaces: boolean) =>
+        getAppSlot(browser, mobile, async (channel, data) => {
+            assert.equal(channel, "siyuan-get");
+            if (data.cmd === "setWorkspaceSelection") {
+                enabled = data.enabled;
+            } else {
+                assert.equal(data.cmd, "getWorkspaceSelection");
+            }
+            return {enabled};
+        }, "workspaceSelection", [], "http", workspaces);
+    assert.equal(slotFor(true, false, true), undefined);
+    assert.equal(slotFor(false, true, false), undefined);
+    assert.equal(slotFor(false, false, false), undefined);
+    for (const value of [true, false]) {
+        const slot = slotFor(false, false, true);
+        assert.match(slot.html(), /id="workspaceSelection"/);
+        const view = controls(slot.key);
+        await slot.afterMount(view.root);
+        assert.equal(view.input.disabled, false);
+        assert.equal(view.input.checked, !value);
+        view.input.checked = value;
+        await view.change();
+        assert.equal(enabled, value);
+    }
+});
+
 test("accessibility preference is available in Electron but excluded from browser and mobile", () => {
-    assert.ok(getAccessibilitySlot(false, false));
-    assert.equal(getAccessibilitySlot(true, false), undefined);
-    assert.equal(getAccessibilitySlot(true, true), undefined);
+    assert.ok(getAppSlot(false, false));
+    assert.equal(getAppSlot(true, false), undefined);
+    assert.equal(getAppSlot(true, true), undefined);
 });
 
 test("accessibility preference loads and saves through the desktop process", async () => {
     let saved = false;
-    const slot = getAccessibilitySlot(false, false, async (channel, data) => {
+    const slot = getAppSlot(false, false, async (channel, data) => {
         assert.equal(channel, "siyuan-get");
         if (data.cmd === "setAccessibilitySetting") {
             saved = data.enabled;
@@ -187,7 +219,7 @@ test("accessibility preference loads and saves through the desktop process", asy
 
 test("startup overrides display their effective state and explain the locked control", async () => {
     for (const override of [false, true]) {
-        const slot = getAccessibilitySlot(false, false, async () => ({enabled: !override, override}));
+        const slot = getAppSlot(false, false, async () => ({enabled: !override, override}));
         const view = controls();
         await slot.afterMount(view.root);
         assert.equal(view.input.checked, override);
@@ -197,7 +229,7 @@ test("startup overrides display their effective state and explain the locked con
 });
 
 test("read failures keep the preference disabled and visible to the user", async () => {
-    const slot = getAccessibilitySlot(false, false, async () => { throw new Error("Unavailable"); });
+    const slot = getAppSlot(false, false, async () => { throw new Error("Unavailable"); });
     const view = controls();
     await slot.afterMount(view.root);
     assert.equal(view.input.disabled, true);
@@ -205,7 +237,7 @@ test("read failures keep the preference disabled and visible to the user", async
 });
 
 test("save failures restore the previous choice and allow retry", async () => {
-    const slot = getAccessibilitySlot(false, false, async (_, data) => {
+    const slot = getAppSlot(false, false, async (_, data) => {
         if (data.cmd === "setAccessibilitySetting") {
             throw new Error("Unable to save");
         }
@@ -218,4 +250,27 @@ test("save failures restore the previous choice and allow retry", async () => {
     assert.equal(view.input.checked, false);
     assert.equal(view.input.disabled, false);
     assert.equal(view.status.textContent, "accessibilitySupportError");
+});
+
+test("mobile workspace selection follows workspace permissions and persists both switch values", async () => {
+    let enabled = false;
+    const invoke: Invoke = async (key, data) => {
+        assert.equal(key, "workspaceSelection");
+        if (data.enabled !== undefined) {
+            enabled = data.enabled;
+        }
+        return {enabled};
+    };
+    assert.equal(getAppSlot(true, true, invoke, "workspaceSelection"), undefined);
+    for (const value of [true, false]) {
+        const slot = getAppSlot(true, true, invoke, "workspaceSelection", [], "http", true);
+        assert.ok(slot);
+        const view = controls(slot.key);
+        await slot.afterMount(view.root);
+        assert.equal(view.input.disabled, false);
+        assert.equal(view.input.checked, !value);
+        view.input.checked = value;
+        await view.change();
+        assert.equal(enabled, value);
+    }
 });

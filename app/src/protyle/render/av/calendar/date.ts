@@ -108,8 +108,28 @@ export const getCalendarDate = (value: IAVCellValue, format: TAVDateFormat = "")
 };
 
 // 全天结束日期包含当天，带时间的结束端点不包含自身；缺失端点不补造时长。
-export const getCalendarInterval = (value: IAVCellValue, format: TAVDateFormat = ""): ICalendarInterval | undefined => {
+export const getCalendarInterval = (value: IAVCellValue, format: TAVDateFormat = "",
+                                    endField?: {value?: IAVCellValue; format?: TAVDateFormat}): ICalendarInterval | undefined => {
     const date = getCalendarDate(value, format);
+    if (endField) {
+        const endDate = getCalendarDate(endField.value, endField.format);
+        const hasStart = date?.isNotEmpty && Number.isFinite(date.content);
+        const hasEnd = endDate?.isNotEmpty && Number.isFinite(endDate.content);
+        if (!hasStart && !hasEnd) {
+            return;
+        }
+        const first = hasStart ? date : endDate;
+        const firstAllDay = (hasStart ? value : endField.value).type === "date" && first.isNotTime;
+        const start = firstAllDay ? calendarDay(first.content) : first.content;
+        const singleEnd = firstAllDay ? addCalendarDays(start, 1) : start;
+        if (!hasStart || !hasEnd) {
+            return {start, end: singleEnd, invalid: false};
+        }
+        const lastAllDay = endField.value.type === "date" && endDate.isNotTime;
+        const end = lastAllDay ? addCalendarDays(calendarDay(endDate.content), 1) : endDate.content;
+        const invalid = end < start || end === start && (firstAllDay || lastAllDay);
+        return {start, end: invalid ? singleEnd : end, invalid};
+    }
     if (!date) {
         return;
     }
@@ -158,6 +178,7 @@ export const resizeCalendarDate = (date: IAVCellDateValue, endpoint: "start" | "
 export interface ICalendarEvent extends ICalendarInterval {
     row: IAVRow;
     date: IAVCell;
+    endDate?: IAVCell;
     rowIndex?: number;
 }
 

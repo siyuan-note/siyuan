@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../testSupport/typescript.mjs";
 import {withFetchTimeout} from "./fetchTimeout";
 import {flushSettingSaves, settingSaveFailures, trackSettingRequest} from "../config/setting/pending";
 import {trackEditorSaveRequest} from "../protyle/util/editorSave";
@@ -35,7 +35,8 @@ const loadFetchPost = (fetchImplementation: typeof fetch = () => new Promise(() 
                 case "../template/http": return {beginTemplateHTTPRequest: () => templateRequest,
                     getTemplateHTTPWindow: () => ({app: "app", session: "main"})};
                 case "../protyle/render/av/automaticHTTP": return {scheduleAutomaticHTTP: (jobs: unknown[]) => scheduled.push(jobs)};
-                case "../constants": return {Constants: {SIYUAN_QUIT: "quit", SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice"}};
+                case "../constants": return {Constants: {SIYUAN_QUIT: "quit", SIYUAN_SYNC_NOTICE_HEADER: "X-Siyuan-Sync-Notice",
+                    SYNC_RESULT_CLOUD_PENDING: 3}};
                 case "electron": return {ipcRenderer: {send: (...args: unknown[]) => sends.push(args)}};
                 case "./processMessage": return {processMessage: processResponse};
                 case "./kernelFault": return {kernelError: () => { kernelChecks++; }};
@@ -210,24 +211,70 @@ it("shows the HTTP sync notice if the socket reconnects after missing its push",
     assert.deepEqual(displayed, [["Sync failed", 0, "error", id]]);
 });
 
-it("shows a sync notice once in either delivery order and displays a different ID independently", async () => {
+for (const url of ["/api/sync/getSyncSourceState", "/api/sync/performSync"]) {
+    it(`shows one cancellation notice for ${url} in either delivery order and displays a different ID independently`, async () => {
+        const id = "sync-notice-abcd0123456789ef";
+        const otherId = "sync-notice-abcd0123456789ee";
+        const msg = "Sync canceled";
+        const pushed = {cmd: "msg", code: 0, msg, data: {id, closeTimeout: 10000}};
+        for (const socketFirst of [true, false]) {
+            const {processMessage, displayed} = loadSyncNoticeProcessor();
+            const state = loadFetchPost(async () => new Response(JSON.stringify({code: -1, msg, data: null}), {
+                headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": id + ";0;10000"},
+            }), processMessage);
+            if (socketFirst) processMessage(pushed);
+            await state.fetchPost(url, {}, () => assert.fail("canceled sync reached the success callback"),
+                {"X-Siyuan-Sync-Notice": "2"});
+            if (!socketFirst) processMessage(pushed);
+            assert.deepEqual(displayed, [[msg, 10000, "info", id]]);
+            processMessage({...pushed, data: {...pushed.data, id: otherId}});
+            assert.deepEqual(displayed, [[msg, 10000, "info", id], [msg, 10000, "info", otherId]]);
+        }
+    });
+}
+
+it("keeps repository actions on one notification in both sync delivery orders", async () => {
     const id = "sync-notice-abcd0123456789ef";
-    const otherId = "sync-notice-abcd0123456789ee";
-    const msg = "Sync canceled";
-    const pushed = {cmd: "msg", code: 0, msg, data: {id, closeTimeout: 10000}};
+    const repoNotice = "80;490;all;SiYuan";
+    const msg = "Missing sync index";
+    const pushed = {cmd: "msg", code: -1, msg, data: {id, closeTimeout: 0, repoNotice}};
     for (const socketFirst of [true, false]) {
         const {processMessage, displayed} = loadSyncNoticeProcessor();
         const state = loadFetchPost(async () => new Response(JSON.stringify({code: -1, msg, data: null}), {
-            headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": id + ";0;10000"},
+            headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": id + ";-1;0", "X-Siyuan-Repo-Notice": repoNotice},
         }), processMessage);
         if (socketFirst) processMessage(pushed);
-        await state.fetchPost("/api/sync/performSync", {}, () => assert.fail("failed sync reached the success callback"),
-            {"X-Siyuan-Sync-Notice": "2"});
+        await state.fetchPost("/api/sync/performSync", {}, undefined, {"X-Siyuan-Sync-Notice": "2"});
         if (!socketFirst) processMessage(pushed);
-        assert.deepEqual(displayed, [[msg, 10000, "info", id]]);
-        processMessage({...pushed, data: {...pushed.data, id: otherId}});
-        assert.deepEqual(displayed, [[msg, 10000, "info", id], [msg, 10000, "info", otherId]]);
+        assert.deepEqual(displayed, [[msg, 0, "error", id, repoNotice]]);
     }
+});
+
+it("handles backup failures from both HTTP helpers without changing the response body", async () => {
+    const {processMessage, displayed} = loadSyncNoticeProcessor();
+    const repoNotice = "84;502;local;WebDAV";
+    const payload: IWebSocketData = {code: -1, msg: "Missing data", data: null};
+    const state = loadFetchPost(async () => new Response(JSON.stringify(payload), {
+        headers: {"Content-Type": "application/json", "X-Siyuan-Repo-Notice": repoNotice},
+    }), processMessage);
+    const url = "/api/repo/uploadCloudSnapshot";
+    await state.fetchPost(url, {});
+    assert.deepEqual(await state.fetchSyncPost(url, {}), payload);
+    const args = [payload.msg, 0, "error", undefined, repoNotice];
+    assert.deepEqual(displayed, [args, args]);
+});
+
+it("leaves pending cloud confirmation to the sync status", async () => {
+    const {fetchPost, notifications} = loadFetchPost(async () => new Response(JSON.stringify({
+        code: -1, msg: "Waiting for the cloud", data: null,
+    }), {headers: {"Content-Type": "application/json", "X-Siyuan-Sync-Notice": "pending"}}), () => {
+        assert.fail("pending sync reached the error notice handler");
+    });
+    let result: number;
+    await fetchPost("/api/sync/performSync", {}, (response: IWebSocketData) => { result = response.code; },
+        {"X-Siyuan-Sync-Notice": "2"});
+    assert.equal(result, 3);
+    assert.deepEqual(notifications, []);
 });
 
 it("keeps the standard sync error path for legacy, invalid or unrequested notice metadata", async () => {

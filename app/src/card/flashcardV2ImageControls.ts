@@ -44,7 +44,8 @@ export const readFlashcardImageExplanationSummary = async (id: string): Promise<
     }
 };
 
-export const openFlashcardImageExplanationSearch = (sourceBlockID: string | undefined, onSelect: (id: string, summary: string) => void) => {
+export const openFlashcardBlockSearch = (sourceBlockID: string | undefined, onSelect: (id: string, summary: string) => void,
+    options?: {title: string, exclude: string[]}) => {
     const lang = window.siyuan.languages;
     const loadInitial = async (): Promise<TExplanationCandidate[]> => {
         const info = sourceBlockID ? await readExplanationBlockInfo(sourceBlockID) : undefined;
@@ -75,7 +76,8 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
     let inputTimer: number;
     let revision = 0;
     const dialog = new Dialog({
-        title: lang.flashcardImageSearchExplanation,
+        titleIcon: "iconInfo",
+        title: options?.title || lang.flashcardImageSearchExplanation,
         width: "min(88vw, 680px)",
         containerClassName: "card__v2-image-search-dialog",
         content: `<div class="b3-dialog__content card__v2-image-search">
@@ -105,6 +107,7 @@ export const openFlashcardImageExplanationSearch = (sourceBlockID: string | unde
     };
     const render = (blocks: TExplanationCandidate[]) => {
         for (const [index, block] of blocks.entries()) {
+            if (options?.exclude.includes(block.id)) { continue; }
             const button = document.createElement("button");
             button.type = "button";
             button.className = "b3-list-item b3-list-item--two";

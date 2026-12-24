@@ -6,7 +6,7 @@ import {join} from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {createSourceFile, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, getNameOfDeclaration, isClassDeclaration, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {FLASHCARD_SLASH_TYPES, type IFlashcardV2ClozeDraft, type IFlashcardV2SlashDraft, type TFlashcardAuthoringMode} from "./flashcardV2AuthoringTypes";
 import {matchShortcut} from "../util/shortcut";
 
@@ -183,7 +183,7 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     const placeholders = [];
     const splitTitles = [];
     const splitFocus = [];
-    for (const mode of ["qa", "multiLineAll", "typedAnswer", "choiceSingle", "choiceMultiple"] as const) {
+    for (const mode of ["qa", "multiLineSteps", "typedAnswer", "choiceSingle", "choiceMultiple"] as const) {
         const emptyBlock = paragraph(mode, "/card");
         editor.appendChild(emptyBlock);
         invoke(emptyBlock, 0, 5, mode);
@@ -206,10 +206,49 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     answer.firstElementChild.textContent = "My answer";
     const beforeEditUndo = transactions.length;
     await opened.restore();
-    return {confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
+    const editedUndo = [edited.textContent, answer.textContent, transactions.length === beforeEditUndo];
+    const multi = paragraph("multi", "/card");
+    editor.append(multi);
+    invoke(multi, 0, 5, "multiLineSteps");
+    await settle();
+    const message = document.createElement("div");
+    message.id = "message";
+    message.innerHTML = '<button data-type="addFlashcardPoint"></button>';
+    document.body.append(message);
+    const saved: string[][] = [];
+    let closed = 0;
+    const finish = opened.bindPoints(message, async ids => { saved.push(ids); }, () => { closed++; });
+    const write = (text: string, offset = text.length) => {
+        const target = editor.lastElementChild.firstElementChild as HTMLElement;
+        target.focus();
+        target.textContent = text;
+        selection.collapse(target.firstChild || target, offset);
+        target.dispatchEvent(new InputEvent("input", {bubbles: true, inputType: "insertText"}));
+    };
+    const enter = (options: KeyboardEventInit = {}) => !editor.dispatchEvent(new KeyboardEvent("keydown",
+        {key: "Enter", cancelable: true, ...options}));
+    const mobile = () => !editor.dispatchEvent(new InputEvent("beforeinput", {inputType: "insertParagraph", cancelable: true}));
+    write("one", 1);
+    const middle = enter();
+    write("one");
+    const handled = [middle, enter({shiftKey: true}), enter({isComposing: true}), enter()];
+    write("two");
+    handled.push(mobile());
+    write("three");
+    message.querySelector("button").click();
+    write("four");
+    write("");
+    handled.push(enter());
+    write("ordinary");
+    handled.push(enter(), mobile());
+    await finish();
+    const authored = [...editor.children].slice(-5).map(block => block.textContent);
+    const pointIDs = Array.from(editor.querySelectorAll<HTMLElement>("[data-node-id]")).slice(-5).map(block => block.dataset.nodeId);
+    const points = {handled, closed, authored, saved: saved.map(ids => ids.map(id => pointIDs.indexOf(id)))};
+    return {points, confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
         blankNeedsNoConfirmation, list: listChanges, listPreserved, listCaretKept, cancelled, undoMarks,
         unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates,
-        placeholders, splitTitles, splitFocus, editedUndo: [edited.textContent, answer.textContent, transactions.length === beforeEditUndo]};
+        placeholders, splitTitles, splitFocus, editedUndo};
 };
 
 const runInAuthoringBrowser = async (body: string) => {
@@ -237,6 +276,53 @@ const runInAuthoringBrowser = async (body: string) => {
 const authoringSource = (file: string) => transpileModule(readFileSync("src/card/" + file, "utf8"), {
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
+
+const pointEditorCase = (source: string, css: string) => {
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.append(style);
+    const root = document.createElement("div");
+    root.className = "card__v2-advanced-section";
+    root.style.width = "260px";
+    root.style.fontSize = "24px";
+    document.body.append(root);
+    const exports: Record<string, unknown> = {};
+    const excluded: string[][] = [];
+    const dependencies = {
+        "../util/escape": {escapeAttr: String, escapeHtml: String},
+        "./flashcardV2ImageControls": {openFlashcardBlockSearch: (_id: string, select: (id: string, text: string) => void,
+            options: {exclude: string[]}) => {
+            excluded.push(options.exclude);
+            select("c", "C");
+        }},
+    };
+    new Function("exports", "require", source)(exports, (path: keyof typeof dependencies) => dependencies[path]);
+    const original = ["q", "a", "b"];
+    const changes: string[][] = [];
+    const {bindFlashcardPoints} = exports as typeof import("./flashcardV2Points");
+    const ids = bindFlashcardPoints(root, original, id => id.repeat(90), () => changes.push(ids()));
+    const click = (row: number, control: number) =>
+        root.querySelectorAll(".card__v2-point")[row].querySelectorAll("button")[control].click();
+    const fits = root.scrollWidth <= root.clientWidth;
+    root.querySelector<HTMLButtonElement>(":scope > div:last-child button").click();
+    click(2, 0);
+    click(0, 1);
+    click(2, 2);
+    click(0, 2);
+    const locked = [...root.querySelectorAll(".card__v2-point button")].every(button => button.matches(":disabled"));
+    return {original, changes, excluded, locked, fits};
+};
+
+test("multi-line editing keeps the question, changes only the draft order and retains one point", async () => {
+    const css = ["util/_reset.scss", "business/_block.scss", "business/_card.scss"]
+        .map(file => compile("src/assets/scss/" + file, {quietDeps: true}).css).join("\n");
+    const result = await runInAuthoringBrowser("window.siyuan={languages:{}};(" + pointEditorCase.toString() + ")(" +
+        JSON.stringify(authoringSource("flashcardV2Points.ts")) + "," + JSON.stringify(css) + ");");
+    assert.deepEqual(result, {
+        original: ["q", "a", "b"], excluded: [["q", "a", "b"]], locked: true, fits: true,
+        changes: [["q", "a", "b", "c"], ["q", "a", "c", "b"], ["q", "c", "a", "b"], ["q", "c", "a"], ["q", "a"]],
+    });
+});
 
 const blockReferenceFocusCase = (hintProgram: string, selectionProgram: string, focusProgram: string,
     newFileProgram: string, formProgram: string) => {
@@ -341,10 +427,10 @@ const blockReferenceFocusCase = (hintProgram: string, selectionProgram: string, 
 };
 
 test("reference insertion returns keyboard focus to the inline flashcard editor", async () => {
-    const source = createSourceFile("index.ts", readFileSync("src/protyle/hint/index.ts", "utf8"), ScriptTarget.Latest);
+    const source = createSourceFile("index.ts", readFileSync("src/protyle/hint/index.ts", "utf8"));
     const declaration = source.statements.find(node => isClassDeclaration(node) && node.name.text === "Hint");
     assert.ok(declaration && isClassDeclaration(declaration));
-    const fill = declaration.members.find(member => member.name?.getText(source) === "fill");
+    const fill = declaration.members.find(member => getNameOfDeclaration(member)?.getText(source) === "fill");
     const hint = transpileModule(`return new class { source = "search"; splitChar = "(("; lastIndex = -1;
         consumeRefBracketClose() {} ${fill.getText(source)} };`, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const programs = [hint, authoringSource("../util/newFileSelection.ts"), authoringSource("../util/blockReferenceFocus.ts"),
@@ -408,6 +494,257 @@ test("desktop review details stay open over counter descendants and close with t
     assert.deepEqual(result, {remainsVisible: true, iconVisible: true, left: true, ownsTooltip: true, destroyed: true});
 });
 
+const clozeAuthoringCase = async (program: string, occlusion: string, form: string) => {
+    let sequence = 0;
+    const genUUID = () => "id-" + ++sequence;
+    const errors: string[] = [];
+    const load = (script: string) => {
+        const exports = {};
+        new Function("exports", "require", script)(exports, () => ({
+            genUUID, TABLE_CELL_RICH_ATTRIBUTE: "data-sy-table-cell-rich", showMessage: (message: string) => errors.push(message),
+        }));
+        return exports;
+    };
+    const phrase = '<span data-type="mark text" style="color:red">长期执政</span><span data-type="mark">的马克思主义</span>' +
+        '<span data-type="mark strong">政党</span>';
+    const paragraph = (id: string, content: string, index = 1) =>
+        `<div data-type="NodeParagraph" data-node-id="${id}" data-node-index="${index}"><div contenteditable="true">${content}</div></div>`;
+    let dom = paragraph("block", phrase + "、怎么建设" + phrase);
+    const current: Record<string, string> = {};
+    const batches: {id: string, data: string}[][] = [];
+    let rejectSource = false;
+    let mobile = false;
+    const blocks = {heading: "<h2>Area</h2>", formula: '<div data-type="NodeMathBlock" data-content="A=xy"></div>',
+        note: "<p>Use the side lengths</p>"};
+    let saved: {blockIDs: string[], contextBlockIDs?: string[], inlineOcclusions: {id: string}[],
+        clozeGroups: {id: string, occlusionIDs: string[], blockIDs: string[]}[]};
+    let previewed: typeof saved;
+    const marked: string[] = [];
+    window.siyuan.languages.flashcardMarksChanged = "reopen";
+    window.siyuan.languages.flashcardSaveFailed = "retry";
+    window.siyuan.languages.flashcardRichCellUnsupported = "rich";
+    const deps = {
+        ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
+        sortFlashcardDecks: (items: unknown[]) => items,
+        ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
+        flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => mobile,
+        markFlashcardV2SourceBlock: (id: string) => marked.push(id),
+        refreshFlashcardV2Badges: () => {},
+        FlashcardV2DraftPreview: class {
+            invalidate() {}
+            run(request: () => Promise<unknown>) { return request(); }
+        },
+        readFlashcardV2RenderModel: (model: unknown) => model,
+        Dialog: class {
+            element = document.createElement("div");
+            constructor({content}: {content: string}) {
+                this.element.innerHTML = content;
+                document.body.replaceChildren(this.element);
+            }
+            destroy() { this.element.remove(); }
+        },
+        fetchSyncPost: async (url: string, request: {ids: string[], blocks: {id: string, data: string}[]}) => {
+            if (url === "/api/block/getBlockDOMs") {
+                return {code: 0, data: Object.fromEntries(request.ids.map(id => [id, id === "block" ? dom : current[id]]))};
+            }
+            if (url !== "/api/block/batchUpdateBlock") { throw new Error(url); }
+            batches.push(request.blocks);
+            request.blocks.forEach(({id, data}) => {
+                if (id === "block") { dom = data; }
+                else { current[id] = data; }
+            });
+            return {code: 0};
+        },
+        fetchPost: (url: string, request: typeof saved, reply: (response?: unknown) => void) => {
+            switch (url) {
+                case "/api/flashcard/listEntities": return reply({data: {entities: []}});
+                case "/api/block/getBlockDOMs": return reply({data: {block: dom, ...blocks}});
+                case "/api/flashcard/previewAdvancedSource": previewed = request; return reply({data: {models: [], doms: blocks}});
+                case "/api/flashcard/updateAdvancedSource":
+                case "/api/flashcard/createAdvancedSource":
+                    if (rejectSource) { return; }
+                    saved = request;
+                    return reply();
+                default: throw new Error(url);
+            }
+        },
+    };
+    const open = new Function(...Object.keys(deps), program + "\nreturn openFlashcardV2AdvancedSourceEditor;")(...Object.values(deps));
+    const choices = () => [...document.querySelectorAll<HTMLSelectElement>('select[data-type="clozeGroups"]')];
+    const groups = () => choices().map(select => select.selectedIndex);
+    const confirm = () => document.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button--text");
+    const preview = () => document.querySelector<HTMLButtonElement>('[data-type="draftPreview"]');
+    const toggle = (target: number, group: number) => choices()[target].nextElementSibling.querySelectorAll("input")[group].click();
+    open(["block"]);
+    const defaults = groups();
+    const groupCount = choices()[0].length;
+    document.querySelector<HTMLButtonElement>('[data-type="addClozeGroup"]').click();
+    const options = choices()[1].nextElementSibling.querySelectorAll("input");
+    options[0].click();
+    const inlineBlocked = confirm().disabled && preview().disabled;
+    options[2].click();
+    const split = groups();
+    document.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button--text").click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const ids = saved.inlineOcclusions.map(({id}) => id);
+    const template = document.createElement("template");
+    template.innerHTML = dom;
+    const written = [...template.content.querySelectorAll("[data-occlusion-id]")].map(mark => mark.getAttribute("data-occlusion-id"));
+    open(["block"], {sourceType: "cloze", references: [], generationConfig: {
+        groups: saved.clozeGroups, occlusions: ids.map(id => ({id,
+            groupIDs: saved.clozeGroups.filter(group => group.occlusionIDs.includes(id)).map(group => group.id)})),
+    }});
+    const reopened = groups();
+    dom = '<div><span data-type="mark" data-occlusion-id="old">old</span>' + phrase + " " + phrase +
+        "<br>" + phrase + "</div>";
+    open(["block"]);
+    const separated = groups();
+    const blockIDs = Object.keys(blocks);
+    open(blockIDs);
+    const blockDefaults = groups();
+    const formulaLabel = choices()[1].parentElement.querySelector(".b3-label__text").textContent;
+    toggle(0, 0);
+    toggle(2, 2);
+    toggle(1, 1);
+    const emptyBlocked = confirm().disabled && preview().disabled;
+    toggle(1, 1);
+    preview().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    confirm().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const created = saved;
+    saved = undefined;
+    const groupID = created.clozeGroups[1].id;
+    open(blockIDs, {sourceType: "cloze", references: blockIDs.map(entityID => ({
+        entityID, role: entityID === "formula" ? "occlusion:mask" : "content",
+    })), generationConfig: {groups: created.clozeGroups, occlusions: [{id: "mask", groupIDs: [groupID]}]}});
+    const reopenedBlocks = groups();
+    const mode = document.querySelector<HTMLSelectElement>('[data-type="mode"]');
+    mode.value = "orderedCards";
+    mode.dispatchEvent(new Event("change"));
+    const clozePreview = previewed;
+    preview().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    mode.value = "cloze";
+    mode.dispatchEvent(new Event("change"));
+    confirm().click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    const previous = {defaults, groupCount, split, ids, written, reopened, separated, inlineBlocked,
+        marked: [...marked], blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
+
+    const save = async () => {
+        confirm().click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+    };
+    const mark = (text: string) => `<span data-type="mark">${text}</span>`;
+    const first = paragraph("first", mark("one") + " and " + mark("two"));
+    const nested = paragraph("nested", mark("three"));
+    const table = (rich: boolean) => '<div data-node-id="table" data-type="NodeTable"><table><tbody><tr>' +
+        "<td>" + mark("four") + '</td><td data-sy-table-cell-rich="original">' +
+        (rich ? mark("five") : "context") + "</td></tr></tbody></table></div>";
+    const container = '<div data-node-id="list" data-type="NodeList"><div data-node-id="item" data-type="NodeListItem">' +
+        nested + "</div></div>";
+    current.first = first;
+    current.nested = nested;
+    current.table = table(false);
+    batches.length = 0;
+    saved = undefined;
+    dom = paragraph("unmarked", "intro") + first.replace('index="1"', 'index="2"') + container + table(false) + paragraph("end", "end");
+    open(["block"]);
+    current.nested = paragraph("nested", "someone else edited this");
+    await save();
+    const stale = {writes: batches.length, saved: !!saved, message: errors.pop(), canRetry: !confirm().disabled};
+    current.nested = nested;
+    rejectSource = true;
+    await save();
+    const failed = {writes: batches.length, saved: !!saved, message: errors.pop(), canRetry: !confirm().disabled};
+    rejectSource = false;
+    await save();
+    const documentSave = {batches: [...batches], saved};
+    batches.length = 0;
+    saved = undefined;
+    const invalid: string[] = [];
+    for (const snapshot of [first + first, '<div data-node-id="block" data-type="NodeDocument">' + mark("bad") + "</div>",
+        "<div>" + mark("orphan") + "</div>"]) {
+        dom = snapshot;
+        open(["block"]);
+        await save();
+        invalid.push(errors.pop());
+    }
+    const rejected = {invalid, writes: batches.length, saved: !!saved};
+    mobile = true;
+    dom = table(true);
+    saved = undefined;
+    batches.length = 0;
+    open(["block", "note"]);
+    const changeMode = (value: string) => {
+        const select = document.querySelector<HTMLSelectElement>('[data-type="mode"]');
+        select.value = value;
+        select.dispatchEvent(new Event("change"));
+    };
+    const blocked = ["cloze", "orderedSingle", "orderedCards"].map(value => {
+        changeMode(value);
+        const warning = document.querySelector('[data-type="richCellWarning"]');
+        confirm().dispatchEvent(new Event("click"));
+        return confirm().disabled && preview().disabled && !warning.classList.contains("fn__none") && warning.textContent === "rich";
+    });
+    changeMode("typedAnswer");
+    const otherMode = !confirm().disabled && document.querySelector('[data-type="richCellWarning"]').classList.contains("fn__none");
+    const rich = {blocked, otherMode, writes: batches.length, saved: !!saved};
+    dom = container;
+    current.nested = nested;
+    open(["block"]);
+    changeMode("orderedCards");
+    await save();
+    return {...previous, stale, failed, documentSave, rejected, rich, mobileWrites: batches.map(batch => batch.map(item => item.id))};
+};
+
+test("cloze editing preserves groups and context and writes only to unchanged content blocks", async () => {
+    const source = readFileSync("src/card/flashcardV2.ts", "utf8");
+    const snippet = source.slice(source.indexOf("const flashcardV2BlockText ="), source.indexOf("const bindFlashcardV2ImageEditor =")) +
+        source.slice(source.indexOf("const flashcardV2AdvancedEditMode ="), source.indexOf("const flashcardV2AdvancedModeLabel =")) +
+        source.slice(source.indexOf("const openFlashcardV2AdvancedSourceEditor ="), source.indexOf("const openFlashcardV2AdvancedSourcePicker ="));
+    const program = transpileModule(snippet, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts")];
+    const result = await runInAuthoringBrowser("window.siyuan={languages:{}};window.DOMPurify={sanitize:value=>value};(" + clozeAuthoringCase.toString() +
+        ")(..." + JSON.stringify(scripts) + ");");
+    assert.deepEqual(result.stale, {writes: 0, saved: false, message: "reopen", canRetry: true});
+    assert.deepEqual(result.failed, {writes: 1, saved: false, message: "retry", canRetry: true});
+    assert.deepEqual(result.rejected, {invalid: ["reopen", "reopen", "reopen"], writes: 0, saved: false});
+    const {batches, saved} = result.documentSave;
+    assert.equal(batches.length, 1);
+    assert.deepEqual(batches[0].map((item: {id: string}) => item.id), ["first", "nested", "table"]);
+    assert.deepEqual(saved.blockIDs, ["block"]);
+    assert.deepEqual(saved.inlineOcclusions.map((item: {blockID: string}) => item.blockID), Array(4).fill("block"));
+    const updatedMarks = batches[0].flatMap(({data}: {data: string}) =>
+        [...data.matchAll(/data-occlusion-id="([^"]+)"/g)].map(match => match[1]));
+    assert.deepEqual(updatedMarks, saved.inlineOcclusions.map((item: {id: string}) => item.id));
+    assert.match(batches[0][2].data, /data-sy-table-cell-rich="original">context/);
+    assert.deepEqual(result.rich, {blocked: [true, true, true], otherMode: true, writes: 0, saved: false});
+    assert.deepEqual(result.mobileWrites, [["nested"]]);
+    assert.deepEqual(result.defaults, [0, 0, 0, 1, 1, 1]);
+    assert.equal(result.groupCount, 2);
+    assert.deepEqual(result.split, [0, 2, 0, 1, 1, 1]);
+    assert.equal(new Set(result.ids).size, 6);
+    assert.deepEqual(result.written, result.ids);
+    assert.deepEqual(result.reopened, result.split);
+    assert.deepEqual(result.separated, [0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
+    assert.equal(result.inlineBlocked, true);
+    assert.deepEqual(result.marked.slice(-6), ["heading", "formula", "note", "heading", "formula", "note"]);
+    assert.deepEqual(result.blockDefaults, [0, 1, 2]);
+    assert.equal(result.formulaLabel, "A=xy");
+    assert.equal(result.emptyBlocked, true);
+    assert.deepEqual(result.reopenedBlocks, [-1, 1, -1]);
+    assert.equal(result.orderedPreview.mode, "orderedCards");
+    assert.equal(result.orderedPreview.contextBlockIDs, undefined);
+    for (const payload of [result.clozePreview, result.created, result.updated]) {
+        assert.deepEqual(payload.blockIDs, ["heading", "formula", "note"]);
+        assert.deepEqual(payload.contextBlockIDs, ["heading", "note"]);
+        assert.deepEqual(payload.clozeGroups, result.created.clozeGroups);
+        assert.deepEqual(payload.clozeGroups.map((group: {blockIDs: string[]}) => group.blockIDs), [[], ["formula"], []]);
+    }
+});
+
 interface IQuickClozeTestRequest {
     clozeGroups?: {id: string, displayOrder: number, occlusionIDs: string[]}[];
     expectedRevision?: string;
@@ -426,7 +763,7 @@ const quickClozeCase = async (program: string) => {
     let rejectSource = false;
     const action = new Function("deps", `
 const {genUUID, fetchSyncPost, showMessage, hideMessage, escapeHtml, submitFlashcardV2Form,
-    markFlashcardV2SourceBlock, refreshFlashcardV2BadgeAfterRemoval, loadFlashcardV2AdvancedCandidates,
+    markFlashcardV2SourceBlock, refreshFlashcardV2Badges, loadFlashcardV2AdvancedCandidates,
     openFlashcardV2AdvancedSourceEditor} = deps;
 ${program}
 return createQuickFlashcardV2ClozeGroup;
@@ -445,7 +782,7 @@ return createQuickFlashcardV2ClozeGroup;
         escapeHtml: String,
         submitFlashcardV2Form: (_message: HTMLElement, submit: () => Promise<boolean>) => submit(),
         markFlashcardV2SourceBlock: (): void => undefined,
-        refreshFlashcardV2BadgeAfterRemoval: (): void => undefined,
+        refreshFlashcardV2Badges: (): void => undefined,
         loadFlashcardV2AdvancedCandidates: async () => [{edit: {sourceID: "existing"}}],
         openFlashcardV2AdvancedSourceEditor: (...args: unknown[]) => {
             if (args[5]) {
@@ -538,6 +875,7 @@ const quickTextCase = async (program: string) => {
     const adjusted: string[] = [];
     let id = 0;
     let restored = 0;
+    const marked: string[] = [];
     let removed = 0;
     let failRestore = false;
     let undoFailed = false;
@@ -554,11 +892,11 @@ const quickTextCase = async (program: string) => {
         fetchFlashcardV2Data: async (_endpoint: string, request: {query: {root: {value: string}}}) => ({
             cards: [{card: {sourceID: request.query.root.value}}],
         }),
-        loadFlashcardV2AdvancedCandidate: async ({card}: {card: {sourceID: string}}) => ({edit: {sourceID: card.sourceID}}),
+        loadFlashcardV2AdvancedCandidate: async ({card}: {card: {sourceID: string}}) => ({edit: {sourceID: card.sourceID, references: [{entityID: "q"}, {entityID: "a"}]}}),
         openFlashcardV2Direction: (sourceID: string) => adjusted.push(sourceID),
         openFlashcardV2AdvancedSourceEditor: (_ids: string[], edit: {sourceID: string}) => adjusted.push(edit.sourceID),
-        markFlashcardV2SourceBlock: () => {},
-        refreshFlashcardV2BadgeAfterRemoval: () => { removed++; },
+        markFlashcardV2SourceBlock: (id: string) => marked.push(id),
+        refreshFlashcardV2Badges: () => { removed++; },
         submitFlashcardV2Form: async (_message: HTMLElement, submit: () => Promise<boolean>) => {
             try { return await submit(); } catch { undoFailed = true; return false; }
         },
@@ -575,7 +913,8 @@ const quickTextCase = async (program: string) => {
     };
     await action(["q", "a"], "qa", draft);
     await click("adjustFlashcardSource");
-    await action(["q", "a"], "multiLineAll", draft);
+    await action(["q", "a"], "multiLineSteps", {...draft, bindPoints: (_message: HTMLElement, save: (ids: string[]) => Promise<void>) =>
+        async () => { await save(["q", "a", "b"]); await save(["q", "a", "b", "c"]); }});
     await click("adjustFlashcardSource");
     await action(["q", "a"], "typedAnswer", draft);
     await click("undoFlashcardSource");
@@ -585,7 +924,7 @@ const quickTextCase = async (program: string) => {
     await click("undoFlashcardSource");
     failRestore = false;
     await click("undoFlashcardSource");
-    return {requests, adjusted, restored, removed, undoFailed};
+    return {requests, adjusted, restored, removed, undoFailed, marked};
 };
 
 test("slash creation uses type defaults and adjusts or undoes only the new card source", async () => {
@@ -596,11 +935,18 @@ test("slash creation uses type defaults and adjusts or undoes only the new card 
     const result: Awaited<ReturnType<typeof quickTextCase>> = await runInAuthoringBrowser(
         "window.siyuan={languages:{undo:'Undo',flashcardQuickTextCreated:'Created'}};(" +
         quickTextCase.toString() + ")(" + JSON.stringify(script) + ");");
-    const [qa, multiLine, typed, undoTyped, single, multiple, undoMultiple, restoreMultiple, retryMultiple] = result.requests;
+    const [qa, multiLine, second, third, typed, undoTyped, single, multiple, undoMultiple, restoreMultiple, retryMultiple] = result.requests;
+    assert.deepEqual(result.marked.slice(0, 4), ["q", "a", "q", "a"]);
+    assert.ok(result.marked.includes("c"));
     assert.equal(qa[0], "createBasicSource");
     assert.equal(qa[1].direction, "forward");
     assert.equal(multiLine[0], "createAdvancedSource");
-    assert.equal(multiLine[1].mode, "multiLineAll");
+    assert.equal(multiLine[1].mode, "multiLineSteps");
+    assert.equal(second[0], "updateAdvancedSource");
+    assert.equal(second[1].expectedRevisionID, "rev-2");
+    assert.equal(third[1].expectedRevisionID, "rev-3");
+    assert.equal(third[1].sourceID, multiLine[1].sourceID);
+    assert.deepEqual(third[1].blockIDs, ["q", "a", "b", "c"]);
     assert.equal(typed[1].mode, "typedAnswer");
     assert.deepEqual(typed[1].typedConfig, {fuzzyMaxRatio: 0.1, trimWhitespace: true, collapseWhitespace: true});
     assert.deepEqual(result.adjusted, [qa[1].sourceID, multiLine[1].sourceID]);
@@ -610,10 +956,10 @@ test("slash creation uses type defaults and adjusts or undoes only the new card 
     }
     assert.deepEqual([undoTyped, undoMultiple, restoreMultiple, retryMultiple].map(([route, body]) =>
         [route, body.sourceID, body.action, body.expectedRevision]), [
-        ["manageSourceLifecycle", typed[1].sourceID, "delete", "rev-3"],
-        ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-6"],
-        ["manageSourceLifecycle", multiple[1].sourceID, "restore", "rev-7"],
+        ["manageSourceLifecycle", typed[1].sourceID, "delete", "rev-5"],
         ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-8"],
+        ["manageSourceLifecycle", multiple[1].sourceID, "restore", "rev-9"],
+        ["manageSourceLifecycle", multiple[1].sourceID, "delete", "rev-10"],
     ]);
     assert.equal(result.restored, 2);
     assert.equal(result.removed, 2);
@@ -944,6 +1290,11 @@ test("slash card commands ask before splitting and directly handle empty paragra
         browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," +
         JSON.stringify(FLASHCARD_SLASH_TYPES) + ");");
     assert.deepEqual(result, {
+        points: {
+            handled: [false, false, false, true, true, true, false, false],
+            closed: 1, authored: ["Question", "one", "two", "three", "ordinary"],
+            saved: [[0, 1, 2], [0, 1, 2, 3], [0, 1, 2, 3, 4], [0, 1, 2, 3]],
+        },
         confirmationRequired: true,
         split: [["update", "Question "], ["insert", " Answer"]],
         splitVisible: ["Question ", " Answer"],
@@ -990,7 +1341,10 @@ const mountBadgeMenu = (source: string) => {
             return button;
         },
         popup: () => element.classList.remove("fn__none"),
+        removeCB: undefined as () => void,
         remove: () => {
+            menu.removeCB?.();
+            menu.removeCB = undefined;
             element.replaceChildren();
             element.classList.add("fn__none");
             menu.data = undefined;
@@ -1006,6 +1360,7 @@ const mountBadgeMenu = (source: string) => {
 const badgeMenuArgument = "(" + mountBadgeMenu.toString() + ")(" + JSON.stringify(authoringSource("../menus/menuToggle.ts")) + ")";
 
 const imageAndBadgeCase = async (imageSource: string, badgeSource: string, authoringSource: string, menuToggle: object) => {
+    let tooltipAnchor: Element;
     const pending: Array<(items: IMenu[]) => void> = [];
     const root = document.createElement("div");
     root.className = "protyle";
@@ -1033,7 +1388,8 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     const cancellations: Array<[string, string, string]> = [];
     const constants = {ZWSP: "\u200b", SIYUAN_ASSETS_IMAGE: [".png"], DATA_FLASHCARD_SOURCE: "data-flashcard-source"};
     const dependencies: Record<string, unknown> = {
-        "../asset/renderAssets": {genAssetHTML: (_extension: string, path: string) => '<img data-src="' + path + '">'},
+        "../asset/renderAssets": {genAssetHTML: (...args: Parameters<typeof import("../asset/renderAssets").genAssetHTML>) =>
+            `<img data-src="${args[1]}" data-limit="${args[5]}">`},
         "../block/util": {genEmptyElement: () => paragraph("image-block", "")},
         "../constants": {Constants: constants},
         "../dialog": {Dialog: class {
@@ -1097,6 +1453,10 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
         "../util/imageURL": {isBrowserRenderableImagePath: () => true},
         "../util/pathName": {isEncryptedBox: (box: string) => box === "encrypted"},
         "./flashcardV2ImageEntry": {createFlashcardFromImage: (image: HTMLImageElement) => opened.push(image.dataset.src)},
+        "../dialog/tooltip": {
+            isTooltipOpenFor: (target: Element) => target === tooltipAnchor,
+            hideTooltip: () => { tooltipAnchor = undefined; },
+        },
         "../menus/menuToggle": menuToggle,
         "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>, writable: boolean) => {
             menus.push([[...blocks.keys()], writable]);
@@ -1204,11 +1564,14 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     const badgeCount = badges.length;
     editor.addEventListener("click", event => handleFlashcardV2Badge(event, protyle));
     const menu = window.siyuan.menus.menu.element;
+    tooltipAnchor = badges[0];
     badges[0].click();
+    const tooltipHidden = !tooltipAnchor && !badges[0].classList.contains("ariaLabel") && badges[0].getAttribute("aria-label") === "Cards";
     const immediate = menu.textContent;
     await new Promise(resolve => setTimeout(resolve, 0));
     badges[0].click();
     const dismissed = menu.classList.contains("fn__none");
+    const tooltipRestored = badges[0].classList.contains("ariaLabel");
     badges[0].click();
     await new Promise(resolve => setTimeout(resolve, 0));
     pending[0]([{label: "Stale"}]);
@@ -1221,10 +1584,11 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
     renderFlashcardV2Badge(imageBlock);
     return {
         uploads, uploadSources, messages, opened, undos, menus, immediate, dismissed, afterStaleResult, loaded, badgeCount,
+        tooltipHidden, tooltipRestored,
         transactionSelections, unrelatedSelectionPreserved,
         remainingBadges: editor.querySelectorAll("[data-flashcard-badge]").length,
         original: editor.firstElementChild.textContent, stale: cancel.textContent,
-        image: imageBlock.querySelector("img").dataset.src,
+        image: imageBlock.querySelector("img").dataset.src, limit: imageBlock.querySelector("img").dataset.limit,
         blankImage: editor.querySelector<HTMLElement>('[data-node-id="blank"] img').dataset.src,
         pastedImage: editor.querySelector<HTMLElement>('[data-node-id="pasted"] img').dataset.src,
         pastePrevented: paste.defaultPrevented,
@@ -1234,16 +1598,17 @@ const imageAndBadgeCase = async (imageSource: string, badgeSource: string, autho
 };
 
 test("image slash upload preserves surrounding text and its document, and the source badge addresses that block", async () => {
-    const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{flashcardImageUploadHint:'image-only'," +
+    const result = await runInAuthoringBrowser("window.siyuan={config:{editor:{uploadImgMaxWidthPercent:37}},languages:{flashcardImageUploadHint:'image-only'," +
         "uploadInsertTargetUnavailable:'stale-target',riffCard:'Cards',loading:'Loading...'}};(" + imageAndBadgeCase.toString() + ")(" +
         JSON.stringify(authoringSource("flashcardV2ImageUpload.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2Badge.ts")) + "," +
         JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," + badgeMenuArgument + ");");
     assert.deepEqual(result, {
-        uploads: 5, uploadSources: ["drop", "drop", "file-picker", "paste", "drop"], messages: ["image-only", "stale-target"],
+        uploads: 5, limit: "37", uploadSources: ["drop", "drop", "file-picker", "paste", "drop"], messages: ["image-only", "stale-target"],
         opened: ["assets/diagram.png", "assets/diagram.png", "assets/diagram.png"],
         undos: [["delete:image-block", "update:original"], ["update:blank"], ["update:pasted"]], menus: [[["image-block"], true], [["image-block"], true]],
         immediate: "Loading...", dismissed: true, afterStaleResult: "Loading...", loaded: "Preview",
+        tooltipHidden: true, tooltipRestored: true,
         badgeCount: 1, remainingBadges: 0, transactionSelections: [null, "unrelated", null], unrelatedSelectionPreserved: true,
         original: "Keep  the text", stale: "/image", image: "assets/diagram.png", blankImage: "assets/diagram.png",
         pastedImage: "assets/diagram.png", pastePrevented: true,
@@ -1280,6 +1645,7 @@ const overlappingBadgeCase = async (badgeSource: string, css: string, menuToggle
         "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source"}},
         "../util/pathName": {isEncryptedBox: () => false},
         "../menus/menuToggle": menuToggle,
+        "../dialog/tooltip": {isTooltipOpenFor: () => false},
         "./flashcardV2": {getFlashcardV2BadgeMenuItems: (blocks: ReadonlyMap<string, Element>) => {
             menus.push([...blocks.keys()]);
             return [{label: "Preview"}];
@@ -1376,7 +1742,8 @@ const pendingBadgeCase = async (badgeSource: string) => {
     };
     const exports = {};
     new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
-    const {renderFlashcardV2Badges} = exports as typeof import("./flashcardV2Badge");
+    const {renderFlashcardV2Badges, markFlashcardV2SourceBlock, refreshFlashcardV2Badges} =
+        exports as typeof import("./flashcardV2Badge");
     const editor = document.querySelector(".protyle-wysiwyg");
     const editable = editor.querySelector<HTMLElement>("[contenteditable]");
     renderFlashcardV2Badges(editor);
@@ -1388,12 +1755,20 @@ const pendingBadgeCase = async (badgeSource: string) => {
 
     deliver({code: 0, data: ["card", "changed"]});
     await new Promise(resolve => setTimeout(resolve, 0));
+    const keptNewerMarker = editor.querySelector('[data-node-id="changed"]').getAttribute("data-flashcard-source");
+    markFlashcardV2SourceBlock("changed");
+    const refresh = refreshFlashcardV2Badges();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    markFlashcardV2SourceBlock("changed");
+    deliver({code: 0, data: []});
+    await refresh;
     return {
+        marked: editor.querySelector('[data-flashcard-source="true"]')?.getAttribute("data-node-id"),
         requests,
         labels: Array.from(editor.querySelectorAll("[data-flashcard-badge]")).map(badge => badge.getAttribute("aria-label")),
         text: editable.textContent,
         keptFocus: document.activeElement === editable,
-        keptNewerMarker: editor.querySelector('[data-node-id="changed"]').getAttribute("data-flashcard-source"),
+        keptNewerMarker,
     };
 };
 
@@ -1401,7 +1776,7 @@ test("pending source markers update in place after startup without overwriting n
     const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{riffCard:'Cards'}};(" +
         pendingBadgeCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
     assert.deepEqual(result, {
-        requests: [["card", "changed"]], labels: ["Cards"], text: "Edited before flashcards were ready",
+        marked: "changed", requests: [["card", "changed"], ["card", "changed"]], labels: ["Cards"], text: "Edited before flashcards were ready",
         keptFocus: true, keptNewerMarker: "false",
     });
 });
@@ -1429,6 +1804,12 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
         };
         const before = snapshot();
         options.open = true;
+        const summary = win.getComputedStyle(options.querySelector("summary"));
+        const singleArrow = summary.listStyleType === "none" && summary.display === "flex";
+        const group = options.querySelector<HTMLSelectElement>('[data-type="imageGroup"]');
+        const newGroup = group.value === "" && group.selectedOptions[0].textContent === "New";
+        const groupAligned = group.getBoundingClientRect().left ===
+            options.querySelector('[data-type="pauseAllImageGroups"]').getBoundingClientRect().left;
         doc.querySelector('[data-type="imageMaskLabelField"]').classList.remove("fn__none");
         doc.querySelector('[data-type="imageStepOrder"]').classList.remove("fn__none");
         const after = snapshot();
@@ -1479,7 +1860,7 @@ const imageEditorLayoutCase = async (css: string, dialogHTML: string) => {
         doc.body.style.setProperty("--b3-toolbar-left-mac", "72px");
         const macInset = parseFloat(win.getComputedStyle(header).paddingLeft);
         frame.remove();
-        return {imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset, drawingTools, toolsAligned,
+        return {singleArrow, newGroup, groupAligned, imagePositionStable, docked, inAppFullWidth, rightAligned, windowsInset, detachedInset, macInset, drawingTools, toolsAligned,
             backgroundInset, floatingFits, floatingWraps: floatingRows > 1, bareToolbar, opaqueButtons, pauseLabelAndTip,
             ...(!imagePositionStable ? {before, after, layout} : {})};
     };
@@ -1502,7 +1883,7 @@ test("image editor keeps the canvas stationary and fullscreen toolbars reserve w
         dialogHTML.replace("fn__none card__v2-advanced-section", "card__v2-advanced-section") + "</div></div></div></div>";
     const result = await runInAuthoringBrowser("(" + imageEditorLayoutCase.toString() + ")(" +
         JSON.stringify(css) + "," + JSON.stringify(fixture) + ");");
-    assert.deepEqual(result, [true, false].map(docked => ({imagePositionStable: true, docked, inAppFullWidth: true,
+    assert.deepEqual(result, [true, false].map(docked => ({singleArrow: true, newGroup: true, groupAligned: true, imagePositionStable: true, docked, inAppFullWidth: true,
         rightAligned: true, windowsInset: 136.5, detachedInset: 168, macInset: 72, toolsAligned: true, backgroundInset: true,
         floatingFits: true, floatingWraps: !docked, bareToolbar: true, opaqueButtons: true,
         pauseLabelAndTip: ["Suspend", "Suspend until manually resumed"],
@@ -1568,8 +1949,8 @@ const imageAuthoringAuxiliaryCase = async (searchSource: string, outlineSource: 
         (path: string) => dependencies[path]);
     run(searchSource, searchModule);
     run(outlineSource, outlineModule);
-    const {openFlashcardImageExplanationSearch, readFlashcardImageExplanationSummary} = searchModule as typeof import("./flashcardV2ImageControls");
-    openFlashcardImageExplanationSearch("image-source", (id, summary) => selected.push(id, summary));
+    const {openFlashcardBlockSearch, readFlashcardImageExplanationSummary} = searchModule as typeof import("./flashcardV2ImageControls");
+    openFlashcardBlockSearch("image-source", (id, summary) => selected.push(id, summary));
     const input = dialog.querySelector("input");
     await new Promise(resolve => setTimeout(resolve, 0));
     const currentCandidates = [...dialog.querySelectorAll("button")].map(button => button.querySelector(".b3-list-item__text").textContent);

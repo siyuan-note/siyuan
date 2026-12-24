@@ -4,7 +4,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {join} from "node:path";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import * as cellValue from "./cellValue";
 import * as dragFillValue from "./dragFillValue";
 import * as viewType from "./viewType";

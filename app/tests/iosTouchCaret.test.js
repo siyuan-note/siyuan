@@ -4,9 +4,9 @@ const path = require("node:path");
 const os = require("node:os");
 
 const rendererSource = () => {
-    const ts = require("typescript");
+    const ts = require("../src/testSupport/typescript.mts");
     const read = name => readFileSync(path.join(__dirname, "../src/protyle", `${name}.ts`), "utf8");
-    const selection = ts.createSourceFile("selectionOffsets.ts", read("util/selectionOffsets"), ts.ScriptTarget.Latest, true);
+    const selection = ts.createSourceFile("selectionOffsets.ts", read("util/selectionOffsets"));
     const focus = selection.statements.find(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => declaration.name.getText(selection) === "focusByRange"));
     assert.ok(focus);
@@ -14,11 +14,11 @@ const rendererSource = () => {
         'const resolvePlatformClass = () => "body--ios";\n' +
         "const revealTabsForTarget = () => {};\n" + focus.getText(selection) + "\n" +
         ["wysiwyg/compositionInput", "wysiwyg/touchNavigation", "wysiwyg/touchCaret", "wysiwyg/nativeTextMenu"].map(name => {
-            const parsed = ts.createSourceFile(name + ".ts", read(name), ts.ScriptTarget.Latest, true);
+            const parsed = ts.createSourceFile(name + ".ts", read(name));
             return parsed.statements.filter(statement => !ts.isImportDeclaration(statement))
                 .map(statement => statement.getText(parsed)).join("\n");
         }).join("\n");
-    const wysiwyg = ts.createSourceFile("index.ts", read("wysiwyg/index"), ts.ScriptTarget.Latest, true);
+    const wysiwyg = ts.createSourceFile("index.ts", read("wysiwyg/index"));
     let doubleClick;
     let tableTap;
     const visit = node => {
@@ -29,19 +29,19 @@ const rendererSource = () => {
         if (ts.isCallExpression(node) && node.expression.getText(wysiwyg) === "bindIOSTouchCaret") {
             tableTap = node.arguments[2]?.getText(wysiwyg);
         }
-        ts.forEachChild(node, visit);
+        node.forEachChild(visit);
     };
     visit(wysiwyg);
     assert.ok(doubleClick);
     assert.ok(tableTap);
-    const menus = ts.createSourceFile("protyle.ts", readFileSync(path.join(__dirname, "../src/menus/protyle.ts"), "utf8"),
-        ts.ScriptTarget.Latest, true);
+    const menus = ts.createSourceFile("protyle.ts", readFileSync(path.join(__dirname, "../src/menus/protyle.ts"), "utf8"));
     const contentMenu = menus.statements.find(statement => ts.isVariableStatement(statement) &&
         statement.declarationList.declarations.some(declaration => declaration.name.getText(menus) === "contentMenu"));
     assert.ok(contentMenu);
     const integration = `exports.bindNativeDoubleClick = function(element, toolbar) {
         const protyle = {toolbar};
         const getAVTemplateInteractiveElement = () => undefined;
+        const isAndroidTouchDoubleClick = () => false;
         (function() { ${doubleClick}; }).call({element});
     };
     exports.createNativeTableTap = function(element) {

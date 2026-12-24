@@ -3,7 +3,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import * as ts from "typescript";
+import * as ts from "../../../testSupport/typescript.mjs";
 import {isAVReadonlyType} from "./capabilities";
 import {createAVDragFillOperation, genAVDragFillValue} from "./dragFillValue";
 import {cloneAVCellValueSnapshot, createAVStableTextCell} from "./cellValue";
@@ -11,7 +11,7 @@ import {getAVHostBlockID} from "./host";
 import dayjs from "dayjs";
 
 const load = (file: string, name: string, dependencies: Record<string, unknown>) => {
-    const source = ts.createSourceFile(file, readFileSync(`src/protyle/render/av/${file}`, "utf8"), ts.ScriptTarget.ES2022, true);
+    const source = ts.createSourceFile(file, readFileSync(`src/protyle/render/av/${file}`, "utf8"));
     const statement = source.statements.find(node => ts.isVariableStatement(node) &&
         node.declarationList.declarations.some(declaration => declaration.name.getText(source) === name));
     return runInNewContext(ts.transpileModule(statement.getText(source).replace(/^export /, ""), {

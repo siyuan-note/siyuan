@@ -303,10 +303,6 @@
     "count": 1,
     "reason": "AV 菜单保持既有构造和交互"
   },
-  "app/src/protyle/render/av/view.ts | addView | addMenu | open": {
-    "count": 1,
-    "reason": "AV 菜单保持既有构造和交互"
-  },
   "app/src/protyle/render/av/view.ts | openViewMenu | menu | open": {
     "count": 1,
     "reason": "AV 菜单保持既有构造和交互"

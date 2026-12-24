@@ -6,7 +6,7 @@ import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
 import {compile} from "sass";
-import {createSourceFile, isPropertyAssignment, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isPropertyAssignment, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = async (sources: string[], css: string, languages: Record<string, string>[], themes: Record<string, string>) => {
     const check: typeof assert = require("node:assert/strict");
@@ -156,9 +156,9 @@ test("recent documents controls fit resized dialogs without changing the shared 
         .map(file => transpileModule(readFileSync(file, "utf8"), {
             compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
         }).outputText);
-    const keydown = createSourceFile("keydown.ts", readFileSync("src/boot/globalEvent/keydown.ts", "utf8"), ScriptTarget.Latest, true);
+    const keydown = createSourceFile("keydown.ts", readFileSync("src/boot/globalEvent/keydown.ts", "utf8"));
     const switchTemplates: string[] = [];
-    const visit = (node: import("typescript").Node) => {
+    const visit = (node: import("../testSupport/typescript.mjs").Node) => {
         if (isPropertyAssignment(node) && node.name.getText(keydown) === "content" &&
             node.initializer.getText(keydown).includes("switch-doc__path")) {
             switchTemplates.push(node.initializer.getText(keydown));

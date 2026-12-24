@@ -141,6 +141,11 @@ export const getLayoutHTML = (data: IAV) => {
                 <div class="fn__hr"></div>
                 <div>${window.siyuan.languages.kanban}</div>
             </div>
+            <div data-type="set-layout" data-view-type="chart" class="av__layout-item${data.viewType === "chart" ? " av__layout-item--select" : ""}">
+                <svg><use xlink:href="#iconChartColumnIncreasing"></use></svg>
+                <div class="fn__hr"></div>
+                <div>${window.siyuan.languages.chart}</div>
+            </div>
             <div data-type="set-layout" data-view-type="calendar" class="av__layout-item${data.viewType === "calendar" ? " av__layout-item--select" : ""}">
                 <svg><use xlink:href="#iconCalendar"></use></svg>
                 <div class="fn__hr"></div>
@@ -153,8 +158,11 @@ export const getLayoutHTML = (data: IAV) => {
         <span class="fn__space fn__flex-1"></span>
         <input data-type="toggle-view-title" type="checkbox" class="b3-switch b3-switch--menu" ${view.hideAttrViewName ? "" : "checked"}>
     </label>
-    ${html}
-    <label class="b3-menu__item b3-menu__item--wrap">
+    ${html}`;
+    if (data.viewType === "chart") {
+        return html + "</div>";
+    }
+    html += `<label class="b3-menu__item b3-menu__item--wrap">
         <span class="b3-menu__label fn__flex-center">${window.siyuan.languages.databaseShowIcon}</span>
         <span class="fn__space"></span>
         <input data-type="toggle-entries-icons" type="checkbox" class="b3-switch b3-switch--menu" ${view.showIcon ? "checked" : ""}>
@@ -256,6 +264,9 @@ export const bindLayoutEvent = (options: {
         }]);
         options.data.view.hideAttrViewName = !checked;
     });
+    if (options.data.viewType === "chart") {
+        return;
+    }
     const toggleIconElement = options.menuElement.querySelector('.b3-switch[data-type="toggle-entries-icons"]') as HTMLInputElement;
     toggleIconElement.addEventListener("change", () => {
         const checked = toggleIconElement.checked;

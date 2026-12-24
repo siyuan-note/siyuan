@@ -4,6 +4,22 @@
 
 package util
 
+import "golang.org/x/text/language"
+
+// IsRTLLang 判断界面语言是否从右到左书写，按 BCP 47 基础语言判断并兼容历史下划线标识。
+func IsRTLLang(lang string) bool {
+	tag, err := language.Parse(LangToBCP47(lang))
+	if err != nil {
+		return false
+	}
+	base, _ := tag.Base()
+	switch base.String() {
+	case "ar", "ckb", "dv", "fa", "he", "ps", "sd", "ug", "ur", "yi":
+		return true
+	}
+	return false
+}
+
 // langLegacyToBCP47 从历史下划线标识映射到 BCP 47 标准语言代码。
 var LangLegacyToBCP47 = map[string]string{
 	"zh_CN":  "zh-CN",
@@ -28,6 +44,7 @@ var LangLegacyToBCP47 = map[string]string{
 	"tr_TR":  "tr",
 	"sk_SK":  "sk",
 	"sr_RS":  "sr",
+	"sv_SE":  "sv",
 }
 
 // langBCP47ToLegacy 从 BCP 47 标准语言代码映射到历史下划线标识。

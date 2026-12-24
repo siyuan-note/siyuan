@@ -29,6 +29,8 @@ module.exports = (env, argv) => {
             minimizer: [
                 new EsbuildPlugin({
                     target: "es6",
+                    // filesize 初始化时使用 BigInt 幂运算，转换为 Math.pow 会抛出 TypeError。
+                    supported: {"exponent-operator": true},
                     sourcemap: argv.mode !== "production",
                 }),
             ],
@@ -48,6 +50,7 @@ module.exports = (env, argv) => {
                     loader: "html-loader",
                     options: {
                         sources: false,
+                        preprocessor: (html) => html.replace("?v=SIYUAN_VERSION", "?v=" + pkg.version),
                     },
                 },
                 {

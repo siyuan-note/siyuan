@@ -1,7 +1,7 @@
 const {readFileSync} = require("node:fs");
 const {join} = require("node:path");
 const {runInNewContext} = require("node:vm");
-const {transpileModule, ModuleKind, ScriptTarget} = require("typescript");
+const {transpileModule, ModuleKind, ScriptTarget} = require("../src/testSupport/typescript.mts");
 
 exports.loadMenuToggle = globals => {
     const exports = {};

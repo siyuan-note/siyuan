@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {ModuleKind, ScriptTarget, transpileModule} from "../../../testSupport/typescript.mjs";
 import {compile} from "sass";
 
 const browserCases = (sources: Record<string, string>, language: Record<string, unknown>, data: unknown, css: string) => {
@@ -179,13 +179,25 @@ const browserCases = (sources: Record<string, string>, language: Record<string, 
         time.value = "14:07:99";
         time.dispatchEvent(new Event("input", {bubbles: true}));
         time.dispatchEvent(new Event("change", {bubbles: true}));
-        if (index === 1) { menu.querySelector<HTMLInputElement>("[data-lunar-end]").click(); }
+        if (index === 1) {
+            const end = menu.querySelector<HTMLInputElement>("[data-lunar-end]");
+            end.click();
+            check.equal(end.checked, true, "invalid lunar end time remains visible for correction");
+        }
         const toggle = menu.querySelector<HTMLInputElement>("[data-lunar-include-time]");
         toggle.click();
         check.equal(toggle.checked, true, "invalid time cannot be hidden by changing to an all-day lunar date");
         check.equal(time.value, "14:07:99", "rejected lunar time toggle preserves invalid draft");
         submit();
-        check.equal(updates.length, 0, "invalid visible or hidden lunar endpoint time is never normalized on submit");
+        check.equal(updates.length, 0, "invalid lunar endpoint time is never normalized on submit");
+
+        time.value = index ? "225" : "22:5";
+        time.dispatchEvent(new Event("input", {bubbles: true}));
+        time.dispatchEvent(new KeyboardEvent("keydown", {key: "Enter", bubbles: true, cancelable: true}));
+        check.equal(time.value, index ? "02:25" : "22:05");
+        check.equal(updates.length, 1);
+        check.equal(index ? updates[0].content2 : updates[0].content,
+            new Date(2025, 6, 25 + index, index ? 2 : 22, index ? 25 : 5).valueOf());
     }
 
     const commonMenu = document.createElement("div");

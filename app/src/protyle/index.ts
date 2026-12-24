@@ -3,7 +3,7 @@ import {Constants} from "../constants";
 import {Hint} from "./hint";
 import {getLute} from "./render/setLute";
 import {Preview} from "./preview";
-import {addLoading, initUI, removeLoading} from "./ui/initUI";
+import {initUI, removeLoading} from "./ui/initUI";
 import {BACKLINK_EDITOR_PADDING} from "./ui/padding";
 import {LocalUndo, Undo} from "./undo";
 import {Upload} from "./upload";
@@ -281,11 +281,6 @@ export class Protyle {
                                 this.protyle.databaseAttributePanel.refresh(true);
                             }
                             queueDatabaseRowRefresh(this.protyle.id, data.data.id);
-                            break;
-                        case "addLoading":
-                            if (data.data === this.protyle.block.rootID) {
-                                addLoading(this.protyle, data.msg);
-                            }
                             break;
                         case "unfoldHeading":
                             setFoldById(data.data, this.protyle);

@@ -11,6 +11,7 @@ import (
 	"os"
 	"path/filepath"
 	"runtime"
+	"time"
 
 	"github.com/88250/gulu"
 	figure "github.com/common-nighthawk/go-figure"
@@ -19,6 +20,7 @@ import (
 )
 
 func BootMobile(container, appDir, workspaceBaseDir, lang string) {
+	start := time.Now()
 	IncBootProgress(3, BootStageStarting)
 	initMime()
 	initHttpClient()
@@ -46,12 +48,27 @@ func BootMobile(container, appDir, workspaceBaseDir, lang string) {
 		os.Exit(logging.ExitCodeInitWorkspaceErr)
 	}
 
+	updateMobileWorkspaceUse(false)
 	initWorkspaceDirMobile(workspaceBaseDir)
 
 	initPathDir()
 	bootBanner := figure.NewFigure("SiYuan", "", true)
 	logging.LogInfo("\n" + bootBanner.String())
 	logBootInfo()
+	logging.LogInfof("initialized mobile workspace [elapsed=%s]", time.Since(start))
+}
+
+func mobileBootWorkspace(base string, paths []string) string {
+	for i := len(paths) - 1; i >= 0; i-- {
+		if selectableMobileWorkspace(base, paths[i], paths) != "" {
+			return paths[i]
+		}
+	}
+	fallback := filepath.Join(base, "siyuan")
+	if selectableMobileWorkspace(base, fallback, paths) == "" {
+		return ""
+	}
+	return fallback
 }
 
 func initWorkspaceDirMobile(workspaceBaseDir string) {
@@ -65,36 +82,30 @@ func initWorkspaceDirMobile(workspaceBaseDir string) {
 	defaultWorkspaceDir := filepath.Join(workspaceBaseDir, "siyuan")
 
 	var workspacePaths []string
-	if !gulu.File.IsExist(workspaceConf) {
-		logging.LogInfof("workspace conf [%s] not exist, use the default workspace [%s]", workspaceConf, defaultWorkspaceDir)
-		WorkspaceDir = defaultWorkspaceDir
-		if !gulu.File.IsDir(WorkspaceDir) {
-			logging.LogWarnf("use the default workspace [%s] since the specified workspace [%s] is not a dir", WorkspaceDir, defaultWorkspaceDir)
-			WorkspaceDir = defaultWorkspaceDir
+	var readErr error
+	if gulu.File.IsExist(workspaceConf) {
+		workspacePaths, readErr = ReadWorkspacePaths()
+		if readErr != nil {
+			// 保留无法读取的登记文件，避免将回退目录写成唯一的工作空间。
+			workspacePaths = nil
 		}
-		workspacePaths = append(workspacePaths, WorkspaceDir)
-	} else {
-		workspacePaths, _ = ReadWorkspacePaths()
 		if migrated {
 			workspacePaths = replaceLegacyIOSWorkspacePath(workspacePaths, workspaceBaseDir, defaultWorkspaceDir)
 		}
-
-		if 0 < len(workspacePaths) {
-			WorkspaceDir = workspacePaths[len(workspacePaths)-1]
-			if !gulu.File.IsDir(WorkspaceDir) {
-				logging.LogWarnf("use the default workspace [%s] since the specified workspace [%s] is not a dir", defaultWorkspaceDir, WorkspaceDir)
-				WorkspaceDir = defaultWorkspaceDir
-			}
-			workspacePaths[len(workspacePaths)-1] = WorkspaceDir
-		} else {
-			WorkspaceDir = defaultWorkspaceDir
-			workspacePaths = append(workspacePaths, WorkspaceDir)
-		}
 	}
 
-	if err := WriteWorkspacePaths(workspacePaths); err != nil {
-		logging.LogErrorf("write workspace conf [%s] failed: %s", workspaceConf, err)
+	// 未启用启动选择时也不能直接打开历史记录中的嵌套工作空间。保留原有登记以便用户处理。
+	WorkspaceDir = mobileBootWorkspace(workspaceBaseDir, workspacePaths)
+	if WorkspaceDir == "" {
+		logging.LogErrorf("no usable workspace in [%s]", workspaceBaseDir)
 		os.Exit(logging.ExitCodeInitWorkspaceErr)
+	}
+	if readErr == nil {
+		workspacePaths = append(RemoveWorkspacePath(workspacePaths, WorkspaceDir), WorkspaceDir)
+		if err := WriteWorkspacePaths(workspacePaths); err != nil {
+			logging.LogErrorf("write workspace conf [%s] failed: %s", workspaceConf, err)
+			os.Exit(logging.ExitCodeInitWorkspaceErr)
+		}
 	}
 
 	WorkspaceName = filepath.Base(WorkspaceDir)

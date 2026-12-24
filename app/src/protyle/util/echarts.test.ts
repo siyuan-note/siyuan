@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import * as path from "node:path";
 import {test} from "node:test";
-import {ModuleKind, transpileModule} from "typescript";
+import {ModuleKind, transpileModule} from "../../testSupport/typescript.mjs";
 
 test("ECharts loading shares the pending script and allows retry after failure", async () => {
     const source = transpileModule(readFileSync(path.join(__dirname, "echarts.ts"), "utf8"), {

@@ -2,7 +2,7 @@ import * as assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {test} from "node:test";
 import {runInNewContext} from "node:vm";
-import {ScriptTarget, transpileModule} from "typescript";
+import {ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
 import {notifyFlashcardV2ReviewChange, onFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
 
@@ -17,15 +17,15 @@ test("only completed review mutations and session endings notify management", ()
         }
         assert.equal(calls, 0);
         for (const type of ["flashcard-review-rating-completed", "flashcard-review-undone",
-            "flashcard-review-session-ended", "flashcard-review-card-removed", "flashcard-review-paused"]) {
+            "flashcard-review-session-ended", "flashcard-review-card-removed", "flashcard-review-decks-changed", "flashcard-review-paused"]) {
             notifyFlashcardV2ReviewChange(type);
         }
-        assert.equal(calls, 5);
+        assert.equal(calls, 6);
     } finally {
         controller.abort();
     }
     notifyFlashcardV2ReviewChange("flashcard-review-session-ended");
-    assert.equal(calls, 5);
+    assert.equal(calls, 6);
 });
 
 test("management refresh follows latest filters once per change and stops on close", () => {

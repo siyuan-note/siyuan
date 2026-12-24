@@ -240,7 +240,8 @@ const registerRepoGroup = (tab: SettingTabBuilder) => {
         afterMount: (root) => {
             root.querySelector("#purgeRepo")?.addEventListener("click", () => {
                 confirmDialog({
-                    title: "♻️ " + window.siyuan.languages.dataRepoPurge,
+                    titleIcon: "iconClear",
+                    title: window.siyuan.languages.dataRepoPurge,
                     text: window.siyuan.languages.dataRepoPurgeConfirm,
                     confirm: () => {
                         fetchPost("/api/repo/purgeRepo");
@@ -285,7 +286,8 @@ const registerRepoGroup = (tab: SettingTabBuilder) => {
         afterMount: (root) => {
             root.querySelector("#purgeCloudData")?.addEventListener("click", () => {
                 confirmDialog({
-                    title: "♻️ " + window.siyuan.languages.cloudStoragePurge,
+                    titleIcon: "iconClear",
+                    title: window.siyuan.languages.cloudStoragePurge,
                     text: `<div class="b3-typography">${window.siyuan.languages.cloudStoragePurgeConfirm}</div>`,
                     confirm: () => {
                         fetchPost("/api/repo/purgeCloudRepo");
@@ -308,7 +310,8 @@ const mountRepoKey = (root: HTMLElement) => {
     root.querySelector("#importKey")?.addEventListener("click", () => {
         const passwordDialog = openInputDialog({
             awaitConfirm: true,
-            title: "🔑 " + window.siyuan.languages.key,
+            titleIcon: "iconKey",
+            title: window.siyuan.languages.key,
             value: "",
             placeholder: window.siyuan.languages.keyPlaceholder,
             width: "520px",
@@ -324,7 +327,8 @@ const mountRepoKey = (root: HTMLElement) => {
     });
     root.querySelector("#initKey")?.addEventListener("click", () => {
         confirmDialog({
-            title: "🔑 " + window.siyuan.languages.genKey,
+            titleIcon: "iconKey",
+            title: window.siyuan.languages.genKey,
             text: window.siyuan.languages.initRepoKeyTip,
             confirm: () => {
                 fetchPost("/api/repo/initRepoKey", {}, (response) => {
@@ -345,7 +349,8 @@ const mountRepoKey = (root: HTMLElement) => {
     });
     root.querySelector("#resetRepo")?.addEventListener("click", () => {
         confirmDialog({
-            title: "⚠️ " + window.siyuan.languages.resetRepo,
+            titleIcon: "iconTriangleAlert",
+            title: window.siyuan.languages.resetRepo,
             text: window.siyuan.languages.resetRepoTip,
             confirm: () => {
                 fetchPost("/api/repo/resetRepo", {}, () => {

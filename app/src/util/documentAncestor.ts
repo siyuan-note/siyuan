@@ -74,6 +74,7 @@ export const selectDocumentAncestor = (notebook: string, ambiguity: DocumentAnce
         }
     };
     current = confirmDialog({
+        titleIcon: "iconAddDoc",
         title: window.siyuan.languages.newFile,
         text: `<label>${escapeHtml(window.siyuan.languages.documentAncestorAmbiguous)}
 <div class="fn__hr"></div><select class="b3-select fn__block" data-ancestor-select>

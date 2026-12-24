@@ -64,7 +64,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The connector is available in the WorkBuddy connector marketplace. Search for “SiYuan”, add “SiYuan Official Connector”, and enter your SiYuan instance address and API token."
+					"Data": "Search the WorkBuddy connector marketplace for “SiYuan”. Add “SiYuan Official Connector” and enter your SiYuan address and API token."
 				}
 			]
 		},
@@ -163,7 +163,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The plugin is available in the Doubao desktop app. Search for and add “思源笔记” (SiYuan) in the plugin marketplace."
+					"Data": "In the Doubao desktop app, search the plugin marketplace for “思源笔记” (SiYuan) and add it."
 				}
 			]
 		},
@@ -212,7 +212,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The plugin is not yet listed in the OpenAI marketplace. To use it with Codex in the ChatGPT desktop app, download the local installation package from GitHub and follow the repository’s instructions for manual installation."
+					"Data": "To use SiYuan with Codex in the ChatGPT desktop app, download the local plugin package from the GitHub repository below and follow its installation instructions."
 				}
 			]
 		},

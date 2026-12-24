@@ -6,6 +6,7 @@ import type {MarkdownResourceDirectory} from "./resourceDirectories";
 
 export interface MarkdownPreferences {
     mode: "ir" | "wysiwyg" | "sv";
+    fullWidth?: boolean;
     theme?: "system" | "light" | "dark";
     fontSize?: number;
     sources?: Partial<Record<MarkdownAppearanceGroup, string>>;
@@ -81,6 +82,7 @@ export interface MarkdownBridge {
     insertImage(): Promise<{kind: "inserted"; reference: string} | {kind: "cancelled" | "blocked"}>;
     resolveResource(reference: string): Promise<string | undefined>;
     openLink(url: string): Promise<void>;
+    openBlockLink?(blockID: string): Promise<boolean>;
     prepareDocumentLink?(reference: string): Promise<MarkdownTreeOpen>;
     preferences(patch: Partial<MarkdownPreferences>): Promise<MarkdownPreferences>;
     systemFonts?(): Promise<MarkdownSystemFont[]>;

@@ -5,7 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
-import {createSourceFile, isImportDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "typescript";
+import {createSourceFile, isImportDeclaration, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
 const browserCases = async (source: string, imageActionsSource: string, imageEntrySource: string, badgeSource: string) => {
     const check = require("node:assert/strict");
@@ -234,6 +234,42 @@ const browserCases = async (source: string, imageActionsSource: string, imageEnt
         }
     }
     check.deepEqual(failures, []);
+    lute.SetHTMLTag2TextMark(true);
+    for (const marker of ["- ", "+\u00a0", "1. "]) {
+        const id = "20261105000000-target0";
+        root.innerHTML = paragraph(id, '<span data-type="strong">alpha\nbeta</span>');
+        const block = root.firstElementChild as HTMLElement;
+        const original = block.outerHTML;
+        const protyle = {lute, wysiwyg: {element: root, lastHTMLs: {[id]: original}},
+            hint: {render: noop}, toolbar: {showRender: noop}, block: {parentID: "document"},
+            options: {typewriterMode: false}, contentElement: root, scroll: {}};
+        const text = block.querySelector("span").firstChild as Text;
+        text.insertData(6, marker);
+        const range = document.createRange();
+        if (marker.startsWith("+")) {
+            range.setStart(text.splitText(7), 1);
+        } else {
+            range.setStart(text, 6 + marker.length);
+        }
+        range.collapse(true);
+        getSelection().removeAllRanges();
+        getSelection().addRange(range);
+        batches.length = 0;
+        await input(protyle, block, range, true, new InputEvent("input", {inputType: "insertText", data: " "}));
+        const verify = (element: HTMLElement) => {
+            check.equal(element.querySelector(".p").firstElementChild.textContent, "alpha");
+            check.equal(element.querySelector(".li .p").firstElementChild.textContent, "beta");
+            check.deepEqual(Array.from(element.querySelectorAll('[data-type="strong"]'), item => item.textContent), ["alpha", "beta"]);
+        };
+        verify(root);
+        check.ok(root.querySelector(".li span[data-type=strong]").contains(getSelection().anchorNode));
+        const persisted = document.createElement("div");
+        persisted.innerHTML = original;
+        replay(persisted, batches[0].doOperations);
+        verify(persisted);
+        replay(persisted, batches[0].undoOperations);
+        check.equal(persisted.querySelector("span").textContent, "alpha\nbeta");
+    }
     root.innerHTML = lute.Md2BlockDOM("![diagram](assets/diagram.png)");
     const block = root.firstElementChild as HTMLElement;
     const id = block.dataset.nodeId;
@@ -285,7 +321,7 @@ const browserCases = async (source: string, imageActionsSource: string, imageEnt
 
 test("input preserves horizontal columns and restores image actions after Lute replaces the DOM", {timeout: 45000}, async () => {
     const extract = (file: string, names?: string[]) => {
-        const source = createSourceFile(file, readFileSync(path.join(__dirname, file + ".ts"), "utf8"), ScriptTarget.Latest, true);
+        const source = createSourceFile(file, readFileSync(path.join(__dirname, file + ".ts"), "utf8"));
         if (names) {
             return names.map(name => {
                 const declaration = source.statements.filter(isVariableStatement).flatMap(statement =>

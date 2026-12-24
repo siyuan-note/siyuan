@@ -489,7 +489,85 @@ func getBlockTreePublishAccessStatus(c *gin.Context, publishAccess, publishDisab
 	if password != "" && !CheckPublishAuthCookie(c, passwordID, password) {
 		return PublishAccessPasswordRequired
 	}
-	return PublishAccessAllowed
+	return publishBlockStatus(c, publishAccess, bt.ID, bt.BoxID, bt.Path)
+}
+
+// 文档路径不含容器块和上级标题。仅在同一文档存在块级限制时读取语法树，并在本次请求内复用结果。
+func publishBlockStatus(c *gin.Context, access PublishAccess, id, boxID, docPath string) PublishAccessStatus {
+	rootID := strings.TrimSuffix(path.Base(docPath), ".sy")
+	if id == "" || id == rootID {
+		return PublishAccessAllowed
+	}
+	status := PublishAccessAllowed
+	for _, rule := range access {
+		if !rule.Disable && (rule.Password == "" || CheckPublishAuthCookie(c, rule.ID, rule.Password)) {
+			continue
+		}
+		if rule.ID != id && !publishBlockContains(c, boxID, rootID, rule.ID, id) {
+			continue
+		}
+		if rule.Disable {
+			return PublishAccessDenied
+		}
+		status = PublishAccessPasswordRequired
+	}
+	return status
+}
+
+type publishBlockScope struct {
+	rootID      string
+	descendants map[string]bool
+}
+
+func publishBlockContains(c *gin.Context, boxID, rootID, ruleID, id string) bool {
+	if !ast.IsNodeIDPattern(ruleID) || ruleID == boxID || ruleID == rootID {
+		return false
+	}
+	key := "publishBlockScope:" + boxID + ":" + ruleID
+	var scope *publishBlockScope
+	if c != nil {
+		if cached, ok := c.Get(key); ok {
+			scope = cached.(*publishBlockScope)
+		}
+	}
+	if scope == nil {
+		scope = &publishBlockScope{}
+		bt := treenode.GetBlockTreeInExactBox(ruleID, boxID)
+		if bt != nil && bt.ID != bt.RootID {
+			scope.rootID = bt.RootID
+		}
+		if c != nil && scope.rootID != rootID {
+			c.Set(key, scope)
+		}
+	}
+	if scope.rootID == "" || scope.rootID != rootID {
+		return false
+	}
+	if scope.descendants == nil {
+		// 先完整构建再缓存，避免同一请求中的并发读取看到部分结果。
+		scope = &publishBlockScope{rootID: rootID}
+		tree := loadTreeForBlockDOM(rootID, boxID)
+		if tree == nil {
+			return true
+		}
+		node := treenode.GetNodeInTree(tree, ruleID)
+		if node == nil {
+			return true
+		}
+		scope.descendants = map[string]bool{}
+		for _, root := range embeddedBlockNodes(node, 0) {
+			ast.Walk(root, func(n *ast.Node, entering bool) ast.WalkStatus {
+				if entering && n.IsBlock() {
+					scope.descendants[n.ID] = true
+				}
+				return ast.WalkContinue
+			})
+		}
+		if c != nil {
+			c.Set(key, scope)
+		}
+	}
+	return scope.descendants[id]
 }
 
 func checkBlockTreeAccessableByPublishAccess(c *gin.Context, publishAccess PublishAccess, bt *treenode.BlockTree) bool {
@@ -1369,10 +1447,8 @@ func FilterBlockAttributeViewKeysByPublishAccess(c *gin.Context, publishAccess P
 		accessable := false
 		bts := treenode.GetBlockTrees(blockAttributeViewKey.BlockIDs)
 		for _, bt := range bts {
-			passwordID, password := GetPathPasswordByPublishAccess(bt.BoxID, bt.Path, publishAccess)
-			if (password == "" || CheckPublishAuthCookie(c, passwordID, password)) &&
-				CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishInvisible) &&
-				CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishDisable) {
+			if getBlockTreePublishAccessStatus(c, publishAccess, publishDisable, bt) == PublishAccessAllowed &&
+				CheckPathAccessableByPublishIgnore(bt.BoxID, bt.Path, publishInvisible) {
 				accessable = true
 				break
 			}
@@ -1629,7 +1705,8 @@ func FilterEmbedBlocksByPublishAccess(c *gin.Context, publishAccess PublishAcces
 
 		block := embedBlock.Block
 		passwordID, password := GetPathPasswordByPublishAccess(block.Box, block.Path, publishAccess)
-		accessible := CheckPathAccessableByPublishIgnore(block.Box, block.Path, publishInvisible) &&
+		accessible := publishBlockStatus(c, publishAccess, block.ID, block.Box, block.Path) == PublishAccessAllowed &&
+			CheckPathAccessableByPublishIgnore(block.Box, block.Path, publishInvisible) &&
 			CheckPathAccessableByPublishIgnore(block.Box, block.Path, publishDisable) &&
 			(password == "" || CheckPublishAuthCookie(c, passwordID, password))
 		if !accessible {
@@ -1859,7 +1936,8 @@ func FilterGraphByPublishAccess(c *gin.Context, publishAccess PublishAccess, nod
 			nodeByID[node.ID] = node
 			virtualNodeIDs[node.ID] = true
 		} else {
-			if node.Box == "" || node.Path == "" || !CheckPathAccessableByPublishIgnore(node.Box, node.Path, publishInvisible) ||
+			if node.Box == "" || node.Path == "" || publishBlockStatus(c, publishAccess, node.ID, node.Box, node.Path) != PublishAccessAllowed ||
+				!CheckPathAccessableByPublishIgnore(node.Box, node.Path, publishInvisible) ||
 				!CheckPathAccessableByPublishIgnore(node.Box, node.Path, publishDisable) {
 				continue
 			}

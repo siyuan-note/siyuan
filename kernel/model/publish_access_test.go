@@ -1983,3 +1983,27 @@ func TestFilterBlockInfoByPublishAccessFiltersRefIDs(t *testing.T) {
 		t.Fatalf("document without references reference IDs = %v, count = %d, want empty slice", empty.RefIDs, empty.RefCount)
 	}
 }
+
+func TestPublishIndividualBlockAccess(t *testing.T) {
+	const blockID = "20261224000000-block01"
+	bt := &treenode.BlockTree{ID: blockID, BoxID: "box", Path: "/document.sy"}
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest(http.MethodGet, "/", nil)
+	access := PublishAccess{{ID: blockID, Visible: true, Password: "password"}}
+	check := func(want PublishAccessStatus, count int) {
+		t.Helper()
+		if got := GetBlockTreePublishAccessStatus(c, access, bt); got != want {
+			t.Fatalf("status = %v, want %v", got, want)
+		}
+		blocks := FilterEmbedBlocksByPublishAccess(c, access, []*EmbedBlock{{Block: &Block{ID: blockID, Box: bt.BoxID, Path: bt.Path}}})
+		nodes, _ := FilterGraphByPublishAccess(c, access, []*GraphNode{{ID: blockID, Box: bt.BoxID, Path: bt.Path}}, nil)
+		if len(blocks) != count || len(nodes) != count {
+			t.Fatalf("blocks = %d, graph nodes = %d, want %d", len(blocks), len(nodes), count)
+		}
+	}
+	check(PublishAccessPasswordRequired, 0)
+	c.Request.AddCookie(&http.Cookie{Name: "publish-auth-" + blockID, Value: PublishAuthCookieValue(blockID, "password")})
+	check(PublishAccessAllowed, 1)
+	access[0].Disable = true
+	check(PublishAccessDenied, 0)
+}

@@ -1824,7 +1824,7 @@ func getBlock(id string, tree *parse.Tree) (ret *Block, err error) {
 	return
 }
 
-func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, headingMode int, breadcrumb, forPublish bool) (block *Block, blockPaths []*BlockPath) {
+func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, headingMode int, breadcrumb bool, access *BlockDOMPublishAccess) (block *Block, blockPaths []*BlockPath) {
 	tree, _ := trees[sqlBlock.RootID]
 	if nil == tree {
 		if IsEncryptedBox(sqlBlock.Box) {
@@ -1837,7 +1837,7 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 		return
 	}
 	def := treenode.GetNodeInTree(tree, sqlBlock.ID)
-	if nil == def {
+	if !access.allowsNode(def) {
 		return
 	}
 
@@ -1866,10 +1866,7 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 
 	luteEngine := NewLute()
 	luteEngine.RenderOptions.ProtyleContenteditable = true
-	visibleNodes := cleanRenderNodes(nodes, true)
-	if forPublish {
-		clearPublishDOMMemos(visibleNodes...)
-	}
+	visibleNodes := access.filterRenderNodes(cleanRenderNodes(nodes, true))
 	dom := renderBlockDOMByNodes(visibleNodes, luteEngine)
 	content := renderBlockContentByNodes(visibleNodes)
 	block = newEmbeddedBlock(def, b, dom, content)
@@ -1880,7 +1877,7 @@ func getEmbeddedBlock(trees map[string]*parse.Tree, sqlBlock *sql.Block, heading
 		ialStr = strings.TrimSuffix(ialStr, "}")
 		ial := parse.Tokens2IAL([]byte(ialStr))
 		for _, kv := range ial {
-			if !forPublish || kv[0] != "memo" {
+			if access == nil || kv[0] != "memo" {
 				block.IAL[kv[0]] = kv[1]
 			}
 		}

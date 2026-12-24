@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Nie można tworzyć luk z zaznaczeń w komórkach z tekstem sformatowanym. Wybierz inne bloki",
+	"flashcardMarksChanged": "Treść się zmieniła. Otwórz ponownie edytor fiszek",
 	"agentSessionDeleteConfirm": "Trwale usunąć wybrane sesje (${count})? Nie cofnie to działań wykonanych przez agenta.",
 	"agentSessionDeleteResult": "Usunięto: ${deleted} · Zajęte: ${busy} · Niepowodzenia: ${failed}",
 	"flashcardSelectedDecks": "Liczba wybranych talii: ${x}",

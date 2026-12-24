@@ -80,7 +80,8 @@ import {flashcardV2DocumentTreeQuery, flashcardV2LocationQuery, type IFlashcardQ
 import {flashcardV2FlagColors, flashcardV2FlagIcon, flashcardV2FlagLabel, flashcardV2FlagMenuItems, setFlashcardV2FlagIcon} from "./flashcardV2Flag";
 import {
     appendFlashcardV2ClozeTargets,
-    resolveFlashcardV2InlineOcclusions,
+    flashcardV2MarkUpdates,
+    prepareFlashcardV2InlineOcclusions,
     type IFlashcardV2InlineOcclusion,
 } from "./flashcardV2Occlusion";
 import {
@@ -5755,41 +5756,6 @@ const flashcardV2BlockText = (blockID: string, dom: string) => {
     return text || blockID;
 };
 
-const prepareFlashcardV2InlineOcclusions = (blockIDs: string[], doms: Record<string, string>) => {
-    const blocks = [...new Set(blockIDs)].map((blockID) => {
-        const template = document.createElement("template");
-        template.innerHTML = doms[blockID] || "";
-        return {blockID, template, marks: [...template.content.querySelectorAll<HTMLElement>('span[data-type~="mark"]')]};
-    });
-    const resolved = resolveFlashcardV2InlineOcclusions(blocks.flatMap(({blockID, marks}) =>
-        marks.map((mark) => ({id: mark.dataset.occlusionId, blockID, label: mark.textContent || ""}))),
-    () => Lute.NewNodeID());
-    const continuations = new Set<string>();
-    let index = 0;
-    const sources = blocks.map(({blockID, template, marks}) => {
-        const changes = marks.flatMap((mark, position) => {
-            const id = resolved.ids[index++];
-            // 字色等格式会把连续高亮拆成多个节点。只关联直接相邻且都没有挖空 ID 的标记，保留各自的 ID 供单独分组。
-            const previous = marks[position - 1];
-            if (previous && mark.previousSibling === previous && !previous.dataset.occlusionId && !mark.dataset.occlusionId) {
-                continuations.add(id);
-            }
-            return mark.dataset.occlusionId === id ? [] : [{id, position}];
-        });
-        return {blockID, template, changes};
-    });
-    const pending = new Set(sources.flatMap(({changes}) => changes.map(({id}) => id)));
-    const updates = (selected: ReadonlySet<string>) => sources.flatMap(({blockID, template, changes}) => {
-        const included = changes.filter(({id}) => selected.has(id));
-        if (!included.length) { return []; }
-        const copy = template.content.cloneNode(true) as DocumentFragment;
-        const marks = copy.querySelectorAll<HTMLElement>('span[data-type~="mark"]');
-        included.forEach(({id, position}) => { marks[position].dataset.occlusionId = id; });
-        return [{id: blockID, data: copy.firstElementChild.outerHTML, dataType: "dom" as const}];
-    });
-    return {targets: resolved.targets, continuations, pending, updates};
-};
-
 const bindFlashcardV2ImageEditor = (element: Element, assetID: string,
     onChange: (hasShapes: boolean) => void, initial?: IFlashcardV2AdvancedEdit["generationConfig"], sourceBlockID?: string): IFlashcardV2ImageEditor => {
     const image = element.querySelector("img") as HTMLImageElement;
@@ -7013,7 +6979,7 @@ const openFlashcardV2AdvancedSourceEditor = (blockIDs: string[], edit?: IFlashca
             const openDialog = (doms: Record<string, string>, imageSource?: { assetID: string, blockID: string }) => {
                 const pluginTypes = listFlashcardV2PluginTypes().filter((item) => item.registration.create);
                 const preparedInline = prepareFlashcardV2InlineOcclusions(blockIDs,
-                    clozeDraft ? {...doms, [clozeDraft.blockID]: clozeDraft.dom} : doms);
+                    clozeDraft ? {...doms, [clozeDraft.blockID]: clozeDraft.dom} : doms, () => Lute.NewNodeID());
                 const initialOcclusionIDs = new Set([
                     ...(edit?.generationConfig.occlusions || []).map((occlusion) => occlusion.id),
                     ...(edit?.generationConfig.steps || []).flatMap((step) => step.occlusionIDs),
@@ -7227,6 +7193,7 @@ ${membershipCardIDs?.length ? `<div class="card__v2-advanced-section-action"><bu
         ${pluginTypes.map((item) => `<option value="${escapeAttr(item.sourceType)}">${escapeHtml(item.registration.displayName || item.registration.typeName)}</option>`).join("")}
     </select>
 </label>
+<div data-type="richCellWarning" class="b3-label__text ft__error fn__none">${window.siyuan.languages.flashcardRichCellUnsupported}</div>
 ${clozeEditorHTML}
 ${imageEditorHTML}
 ${choiceEditorHTML}
@@ -7280,6 +7247,10 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 dialog.element.querySelector('[data-type="sourceMembership"]')?.addEventListener("click",
                     () => openFlashcardV2Membership(membershipCardIDs, () => undefined));
                 const hasUnwrittenMarks = () => clozePending || clozeTargets.some(target => preparedInline.pending.has(target.id));
+                const usesInlineMarks = (mode: string) => usesInlineTargets &&
+                    (mode === "cloze" || mode === "orderedSingle" || mode === "orderedCards");
+                const hasRichCellMarks = (mode: string) => usesInlineMarks(mode) && clozeTargets.some(target => preparedInline.richCellIDs.has(target.id));
+                const richCellWarning = dialog.element.querySelector('[data-type="richCellWarning"]');
                 const hasValidClozeGroups = () => usesInlineTargets ?
                     clozeSelects.length > 0 && clozeSelects.every((select) => select.selectedOptions.length > 0) :
                     clozeSelects.some((select) => select.selectedOptions.length > 0);
@@ -7289,12 +7260,15 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     const orderedMode = modeElement.value === "orderedSingle" || modeElement.value === "orderedCards";
                     const imageMode = modeElement.value === "imageOcclusion";
                     const choiceMode = modeElement.value === "choiceSingle" || modeElement.value === "choiceMultiple";
-                    buttons[1].disabled = dialog.element.getAttribute("aria-busy") === "true" || (clozeMode || orderedMode) && clozeTargets.length === 0 ||
+                    const unsupported = hasRichCellMarks(modeElement.value);
+                    richCellWarning.classList.toggle("fn__none", !unsupported);
+                    buttons[1].disabled = dialog.element.getAttribute("aria-busy") === "true" || unsupported ||
+                        (clozeMode || orderedMode) && clozeTargets.length === 0 ||
                         clozeMode && !hasValidClozeGroups() ||
                         imageMode && !imageEditor?.hasShapes() ||
                         choiceMode && !choiceInputs.some((input) => input.checked);
                     const unavailable = modeElement.value.startsWith("plugin:") || choiceMode && dynamicChoice?.checked ||
-                        (clozeMode || orderedMode) && usesInlineTargets && hasUnwrittenMarks() ||
+                        usesInlineMarks(modeElement.value) && hasUnwrittenMarks() ||
                         imageMode && imageEditor?.getConfig().assetID !== persistedImageAsset;
                     previewButton.disabled = buttons[1].disabled || previewButton.dataset.busy === "true" || unavailable;
                     previewButton.title = unavailable ? window.siyuan.languages.flashcardDraftPreviewUnsupported : "";
@@ -7460,6 +7434,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 const submit = (preview = false) => {
                     const mode = modeElement.value;
                     if (!validateFlashcardV2Fields(dialog.element) ||
+                        hasRichCellMarks(mode) ||
                         mode === "cloze" && !hasValidClozeGroups() ||
                         mode === "imageOcclusion" && !imageEditor?.hasShapes()) {
                         return;
@@ -7484,8 +7459,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     })) : undefined;
                     if (preview && (mode.startsWith("plugin:") ||
                         (mode === "choiceSingle" || mode === "choiceMultiple") && dynamicChoice?.checked ||
-                        (mode === "cloze" || mode === "orderedSingle" || mode === "orderedCards") &&
-                        usesInlineTargets && hasUnwrittenMarks() ||
+                        usesInlineMarks(mode) && hasUnwrittenMarks() ||
                         mode === "imageOcclusion" && imageEditor.getConfig().assetID !== persistedImageAsset)) {
                         showMessage(window.siyuan.languages.flashcardDraftPreviewUnsupported);
                         return;
@@ -7509,8 +7483,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         blockIDs: mode === "imageOcclusion" ? [imageSource.blockID] : selectedIDs(),
                         contextBlockIDs: contextBlockIDs.length ? contextBlockIDs : undefined,
                         clozeGroups,
-                        inlineOcclusions: (mode === "cloze" || mode === "orderedSingle" ||
-                        mode === "orderedCards") && usesInlineTargets && clozeTargets.length > 0 ?
+                        inlineOcclusions: usesInlineMarks(mode) && clozeTargets.length > 0 ?
                             clozeTargets.map(({id, blockID, displayOrder}) => ({id, blockID, displayOrder})) :
                             undefined,
                         imageConfig: mode === "imageOcclusion" ? imageEditor.getConfig() : undefined,
@@ -7569,21 +7542,22 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     }
                     const operation = operationFor(payload);
                     void submitFlashcardV2Form(dialog.element, async () => {
-                        if (usesInlineTargets && (mode === "cloze" || mode === "orderedSingle" ||
-                            mode === "orderedCards") && hasUnwrittenMarks()) {
+                        if (usesInlineMarks(mode) && hasUnwrittenMarks()) {
                             const selected = new Set(clozeTargets.map(target => target.id));
-                            const updates = preparedInline.updates(selected);
-                            let updated: boolean;
+                            const changes = preparedInline.changesFor(selected);
+                            if (!changes) { return window.siyuan.languages.flashcardMarksChanged; }
                             if (clozePending) {
-                                updated = await clozeDraft.save(updates[0]?.data || clozeDraft.dom);
+                                const draft = changes.get(clozeDraft.blockID);
+                                if (changes.size !== (draft ? 1 : 0)) { return window.siyuan.languages.flashcardMarksChanged; }
+                                if (!await clozeDraft.save(draft?.after.outerHTML || clozeDraft.dom)) { return false; }
                             } else {
-                                updated = false;
-                                await fetchPost("/api/block/batchUpdateBlock", {blocks: updates}, () => {
-                                    updated = true;
-                                });
-                            }
-                            if (!updated) {
-                                return false;
+                                const current = await fetchSyncPost("/api/block/getBlockDOMs", {ids: [...changes.keys()]});
+                                if (current.code !== 0 || !current.data) { return false; }
+                                const blocks = flashcardV2MarkUpdates(changes, current.data);
+                                if (!blocks) { return window.siyuan.languages.flashcardMarksChanged; }
+                                if (blocks.length && (await fetchSyncPost("/api/block/batchUpdateBlock", {blocks})).code !== 0) {
+                                    return false;
+                                }
                             }
                             // 卡源保存重试不重复覆盖已经写入的标记。
                             clozePending = false;

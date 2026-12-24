@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Sorotan di sel teks berformat tidak dapat digunakan untuk isian rumpang. Pilih blok lain",
+	"flashcardMarksChanged": "Konten telah berubah. Buka kembali editor kartu belajar",
 	"agentSessionDeleteConfirm": "Hapus sesi yang dipilih (${count}) secara permanen? Tindakan yang telah dilakukan agen tidak akan dibatalkan.",
 	"agentSessionDeleteResult": "Dihapus: ${deleted} · Sibuk: ${busy} · Gagal: ${failed}",
 	"flashcardSelectedDecks": "Dek yang dipilih: ${x}",

@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Markeringen in cellen met opgemaakte tekst kunnen niet als invulvelden worden gebruikt. Selecteer andere blokken",
+	"flashcardMarksChanged": "De inhoud is gewijzigd. Open de kaarteditor opnieuw",
 	"agentSessionDeleteConfirm": "Geselecteerde sessies (${count}) definitief verwijderen? Eerdere acties van de agent worden niet ongedaan gemaakt.",
 	"agentSessionDeleteResult": "Verwijderd: ${deleted} · Bezig: ${busy} · Mislukt: ${failed}",
 	"flashcardSelectedDecks": "Geselecteerde kaartensets: ${x}",

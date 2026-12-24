@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Os destaques em células com texto formatado não podem ser usados para criar lacunas. Selecione outros blocos",
+	"flashcardMarksChanged": "O conteúdo mudou. Reabra o editor de cartões",
 	"agentSessionDeleteConfirm": "Excluir permanentemente as sessões selecionadas (${count})? As ações já realizadas pelo agente não serão desfeitas.",
 	"agentSessionDeleteResult": "Excluídas: ${deleted} · Em uso: ${busy} · Falhas: ${failed}",
 	"flashcardSelectedDecks": "Baralhos selecionados: ${x}",

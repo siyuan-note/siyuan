@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "富文本单元格中的高亮暂不支持挖空，请选择其他块",
+	"flashcardMarksChanged": "正文已变化，请重新打开闪卡编辑器",
 	"agentSessionDeleteConfirm": "确定永久删除选中的 ${count} 个会话吗？删除会话不会撤销智能体已执行的操作。",
 	"agentSessionDeleteResult": "已删除 ${deleted} 个会话，跳过 ${busy} 个忙碌的会话，${failed} 个删除失败",
 	"flashcardSelectedDecks": "已选 ${x} 个卡包",

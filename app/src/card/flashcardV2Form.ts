@@ -74,7 +74,7 @@ export const validateFlashcardV2Fields = (element: HTMLElement, skip?: (field: H
 };
 
 // 保存期间冻结表单；失败后恢复每个控件原有状态，避免重复提交或把已禁用的选项误启用。
-export const submitFlashcardV2Form = async (element: HTMLElement, save: () => Promise<boolean>) => {
+export const submitFlashcardV2Form = async (element: HTMLElement, save: () => Promise<boolean | string>) => {
     if (element.getAttribute("aria-busy") === "true") {
         return;
     }
@@ -83,18 +83,18 @@ export const submitFlashcardV2Form = async (element: HTMLElement, save: () => Pr
     const disabled = controls.map((control) => control.disabled);
     element.setAttribute("aria-busy", "true");
     controls.forEach((control) => control.disabled = true);
-    let saved = false;
+    let result: boolean | string = false;
     try {
-        saved = await save();
+        result = await save();
     } catch (error) {
         console.error(error);
     } finally {
         // 保存成功后继续锁定控件，直到对话框完成关闭动画。
-        if (!saved) {
+        if (result !== true) {
             element.removeAttribute("aria-busy");
             controls.forEach((control, index) => control.disabled = disabled[index]);
             if (element.isConnected) {
-                showMessage(window.siyuan.languages.flashcardSaveFailed, 6000, "error");
+                showMessage(typeof result === "string" ? result : window.siyuan.languages.flashcardSaveFailed, 6000, "error");
             }
         }
     }

@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Il testo evidenziato nelle celle con testo formattato non può essere usato per creare lacune. Seleziona altri blocchi",
+	"flashcardMarksChanged": "Il contenuto è cambiato. Riapri l’editor delle schede",
 	"agentSessionDeleteConfirm": "Eliminare definitivamente le sessioni selezionate (${count})? Le azioni già eseguite dall’agente non verranno annullate.",
 	"agentSessionDeleteResult": "Eliminate: ${deleted} · In uso: ${busy} · Non riuscite: ${failed}",
 	"flashcardSelectedDecks": "Mazzi selezionati: ${x}",

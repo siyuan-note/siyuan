@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Les surlignages dans les cellules de texte enrichi ne peuvent pas servir de trous. Sélectionnez d’autres blocs",
+	"flashcardMarksChanged": "Le contenu a changé. Rouvrez l’éditeur de cartes",
 	"agentSessionDeleteConfirm": "Supprimer définitivement les sessions sélectionnées (${count}) ? Les actions déjà effectuées par l’agent ne seront pas annulées.",
 	"agentSessionDeleteResult": "Sessions supprimées : ${deleted} · En cours : ${busy} · Échecs : ${failed}",
 	"flashcardSelectedDecks": "Paquets sélectionnés : ${x}",

@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Zengin metin hücrelerindeki vurgular boşluk doldurma için kullanılamaz. Başka bloklar seçin",
+	"flashcardMarksChanged": "İçerik değişti. Bilgi kartı düzenleyicisini yeniden açın",
 	"agentSessionDeleteConfirm": "Seçilen oturumlar (${count}) kalıcı olarak silinsin mi? Aracının daha önce gerçekleştirdiği işlemler geri alınmaz.",
 	"agentSessionDeleteResult": "Silinen: ${deleted} · Meşgul: ${busy} · Başarısız: ${failed}",
 	"flashcardSelectedDecks": "Seçilen deste sayısı: ${x}",

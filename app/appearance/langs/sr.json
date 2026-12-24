@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Истакнути текст у ћелијама са форматираним текстом не може да се користи за попуњавање празнина. Изаберите друге блокове",
+	"flashcardMarksChanged": "Садржај је промењен. Поново отворите уређивач картица",
 	"agentSessionDeleteConfirm": "Trajno izbrisati izabrane sesije (${count})? Radnje koje je agent već izvršio neće biti poništene.",
 	"agentSessionDeleteResult": "Izbrisano: ${deleted} · Zauzeto: ${busy} · Neuspešno: ${failed}",
 	"flashcardSelectedDecks": "Број изабраних шпилова: ${x}",

@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "서식 있는 텍스트 셀의 강조 표시는 빈칸으로 만들 수 없습니다. 다른 블록을 선택하세요",
+	"flashcardMarksChanged": "내용이 변경되었습니다. 플래시카드 편집기를 다시 여세요",
 	"agentSessionDeleteConfirm": "선택한 세션 ${count}개를 영구 삭제할까요? 에이전트가 이미 수행한 작업은 취소되지 않습니다.",
 	"agentSessionDeleteResult": "삭제 ${deleted}개 · 사용 중 ${busy}개 · 실패 ${failed}개",
 	"flashcardSelectedDecks": "선택한 덱 ${x}개",

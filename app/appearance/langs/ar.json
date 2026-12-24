@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "لا يمكن إخفاء النص المميز داخل خلايا النص المنسق. حدد كتلاً أخرى",
+	"flashcardMarksChanged": "تغيّر المحتوى. أعد فتح محرر البطاقات",
 	"agentSessionDeleteConfirm": "هل تريد حذف الجلسات المحددة (${count}) نهائيًا؟ لن يؤدي ذلك إلى التراجع عن الإجراءات التي نفذها الوكيل.",
 	"agentSessionDeleteResult": "تم الحذف: ${deleted} · مشغولة: ${busy} · فشل الحذف: ${failed}",
 	"flashcardSelectedDecks": "عدد الحزم المحددة: ${x}",

@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Markeringar i celler med formaterad text kan inte användas för lucktexter. Välj andra block",
+	"flashcardMarksChanged": "Innehållet har ändrats. Öppna kortredigeraren igen",
 	"agentSessionDeleteConfirm": "Ta bort de markerade sessionerna (${count}) permanent? Åtgärder som agenten redan har utfört ångras inte.",
 	"agentSessionDeleteResult": "Borttagna: ${deleted} · Upptagna: ${busy} · Misslyckade: ${failed}",
 	"flashcardSelectedDecks": "Valda kortlekar: ${x}",

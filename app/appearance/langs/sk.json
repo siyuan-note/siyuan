@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "Zo zvýraznení v bunkách s formátovaným textom nemožno vytvárať medzery na dopĺňanie. Vyberte iné bloky",
+	"flashcardMarksChanged": "Obsah sa zmenil. Znova otvorte editor kartičiek",
 	"agentSessionDeleteConfirm": "Natrvalo odstrániť vybrané relácie (${count})? Akcie, ktoré už agent vykonal, sa nevrátia späť.",
 	"agentSessionDeleteResult": "Odstránené: ${deleted} · Zaneprázdnené: ${busy} · Neúspešné: ${failed}",
 	"flashcardSelectedDecks": "Počet vybraných balíčkov: ${x}",

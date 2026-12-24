@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "לא ניתן להשתמש בהדגשות בתאי טקסט עשיר להשלמת חסרים. יש לבחור בלוקים אחרים",
+	"flashcardMarksChanged": "התוכן השתנה. יש לפתוח מחדש את עורך הכרטיסיות",
 	"agentSessionDeleteConfirm": "למחוק לצמיתות את ההפעלות שנבחרו (${count})? פעולות שכבר ביצע הסוכן לא יבוטלו.",
 	"agentSessionDeleteResult": "נמחקו: ${deleted} · בשימוש: ${busy} · נכשלו: ${failed}",
 	"flashcardSelectedDecks": "מספר החפיסות שנבחרו: ${x}",

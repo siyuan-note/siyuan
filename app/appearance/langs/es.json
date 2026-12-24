@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "No se pueden crear huecos con el texto resaltado en celdas de texto enriquecido. Selecciona otros bloques",
+	"flashcardMarksChanged": "El contenido ha cambiado. Vuelve a abrir el editor de tarjetas",
 	"agentSessionDeleteConfirm": "¿Eliminar permanentemente las sesiones seleccionadas (${count})? Las acciones ya realizadas por el agente no se desharán.",
 	"agentSessionDeleteResult": "Eliminadas: ${deleted} · En uso: ${busy} · Fallidas: ${failed}",
 	"flashcardSelectedDecks": "Mazos seleccionados: ${x}",

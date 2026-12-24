@@ -1,4 +1,6 @@
 {
+	"flashcardRichCellUnsupported": "リッチテキストのセル内のハイライトは穴埋めに使用できません。他のブロックを選択してください",
+	"flashcardMarksChanged": "内容が変更されました。フラッシュカードの編集画面を開き直してください",
 	"agentSessionDeleteConfirm": "選択した ${count} 件のセッションを完全に削除しますか？エージェントが実行した操作は元に戻りません。",
 	"agentSessionDeleteResult": "削除済み ${deleted} 件、処理中のためスキップ ${busy} 件、削除失敗 ${failed} 件",
 	"flashcardSelectedDecks": "選択中のデッキ：${x}",

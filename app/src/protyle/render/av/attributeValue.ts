@@ -35,12 +35,12 @@ export const genAVRelationHTML = (item: IAVCellValue, rowID: string, showIcon = 
         item.block.richBlockDOM ? getAVPrimaryPreviewHTML(item) : escapeHtmlTextAndAttr(item.block.content || window.siyuan.languages.untitled);
     const templateClass = useTemplate ? " av__celltext--template" : item.block.richBlockDOM ? " av__celltext--rich b3-typography document-title-preview" : "";
     const storedValue = escapeAttr(encodeURIComponent(JSON.stringify(cloneAVCellValueSnapshot(item))));
-    const attributes = `data-row-id="${escapeAttr(rowID)}" data-relation-value="${storedValue}" class="av__cell--relation"`;
+    const attributes = `data-row-id="${escapeHtmlTextAndAttr(rowID)}" data-relation-value="${storedValue}" class="av__cell--relation"`;
     if (item.isDetached) {
         return `<div ${attributes}>${renderAVBlockIcon(item, showIcon)}<div class="av__celltext${templateClass}">${content}</div></div>`;
     }
     const tag = useTemplate || item.block.richBlockDOM ? "div" : "span";
-    return `<div ${attributes} data-block-id="${item.block.id}">${renderAVBlockIcon(item, showIcon)}<${tag} data-type="block-ref" data-id="${item.block.id}" data-subtype="${getAVBlockRefSubtype(item)}" class="av__celltext av__celltext--ref${templateClass}">${content}</${tag}></div>`;
+    return `<div ${attributes} data-block-id="${escapeHtmlTextAndAttr(item.block.id)}">${renderAVBlockIcon(item, showIcon)}<${tag} data-type="block-ref" data-id="${escapeHtmlTextAndAttr(item.block.id)}" data-subtype="${getAVBlockRefSubtype(item)}" class="av__celltext av__celltext--ref${templateClass}">${content}</${tag}></div>`;
 };
 
 const AV_TEMPLATE_INTERACTIVE_SELECTOR = [
@@ -90,7 +90,7 @@ const genAVRollupHTML = (value: IAVCellValue) => {
             if (value?.isDetached) {
                 html = `<span>${escapeHtml(value.block?.content || window.siyuan.languages.untitled)}</span>`;
             } else {
-                html = `<span data-type="block-ref" data-id="${value.block.id}" data-subtype="${getAVBlockRefSubtype(value)}" class="av__celltext--ref">${escapeHtml(value.block?.content || window.siyuan.languages.untitled)}</span>`;
+                html = `<span data-type="block-ref" data-id="${escapeHtmlTextAndAttr(value.block.id)}" data-subtype="${getAVBlockRefSubtype(value)}" class="av__celltext--ref">${escapeHtml(value.block?.content || window.siyuan.languages.untitled)}</span>`;
             }
             break;
         case "text":

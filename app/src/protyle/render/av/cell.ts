@@ -1767,7 +1767,7 @@ export const renderCell = (cellValue: IAVCellValue, rowIndex = 0, showIcon = tru
             text = `${renderAVBlockIcon(cellValue, showIcon)}<div class="av__celltext${primaryClass}"${primaryAttributes}>${primaryContent}</div>`;
         } else {
             const tag = cellValue.block.richBlockDOM ? "div" : "span";
-            text = `${renderAVBlockIcon(cellValue, showIcon)}<${tag} data-type="block-ref" data-id="${cellValue.block.id}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref${primaryClass}"${primaryAttributes}>${primaryContent}</${tag}>`;
+            text = `${renderAVBlockIcon(cellValue, showIcon)}<${tag} data-type="block-ref" data-id="${escapeHtmlTextAndAttr(cellValue.block.id)}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref${primaryClass}"${primaryAttributes}>${primaryContent}</${tag}>`;
         }
         text = `<div class="av__cellprimary">${text}</div>`;
     } else if (cellValue.type === "number") {
@@ -1920,7 +1920,7 @@ const renderRollup = (cellValue: IAVCellValue, showIcon: boolean) => {
         if (cellValue?.isDetached) {
             text = `${renderAVBlockIcon(cellValue, showIcon)}<span class="av__celltext">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
         } else {
-            text = `${renderAVBlockIcon(cellValue, showIcon)}<span data-type="block-ref" data-id="${cellValue.block?.id}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
+            text = `${renderAVBlockIcon(cellValue, showIcon)}<span data-type="block-ref" data-id="${escapeHtmlTextAndAttr(cellValue.block?.id)}" data-subtype="${getAVBlockRefSubtype(cellValue)}" class="av__celltext av__celltext--ref">${escapeHtmlTextAndAttr(cellValue.block?.content || window.siyuan.languages.untitled)}</span>`;
         }
     } else if (cellValue.type === "number") {
         text = escapeHtmlTextAndAttr(cellValue.number.formattedContent || cellValue.number.content);

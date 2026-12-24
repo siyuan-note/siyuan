@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "حذف (${count})",
 	"agentSessionDeleteConfirm": "هل تريد حذف الجلسات المحددة (${count}) نهائيًا؟ لن يؤدي ذلك إلى التراجع عن الإجراءات التي نفذها الوكيل.",
 	"agentSessionDeleteResult": "تم الحذف: ${deleted} · مشغولة: ${busy} · فشل الحذف: ${failed}",
 	"flashcardSelectedDecks": "عدد الحزم المحددة: ${x}",

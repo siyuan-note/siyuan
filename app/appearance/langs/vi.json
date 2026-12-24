@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "Xóa (${count})",
 	"agentSessionDeleteConfirm": "Xóa vĩnh viễn các phiên đã chọn (${count})? Các hành động mà tác nhân đã thực hiện sẽ không bị hoàn tác.",
 	"agentSessionDeleteResult": "Đã xóa: ${deleted} · Đang bận: ${busy} · Thất bại: ${failed}",
 	"flashcardSelectedDecks": "Số bộ thẻ đã chọn: ${x}",

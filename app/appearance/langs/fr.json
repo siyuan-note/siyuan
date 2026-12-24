@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "Supprimer (${count})",
 	"agentSessionDeleteConfirm": "Supprimer définitivement les sessions sélectionnées (${count}) ? Les actions déjà effectuées par l’agent ne seront pas annulées.",
 	"agentSessionDeleteResult": "Sessions supprimées : ${deleted} · En cours : ${busy} · Échecs : ${failed}",
 	"flashcardSelectedDecks": "Paquets sélectionnés : ${x}",

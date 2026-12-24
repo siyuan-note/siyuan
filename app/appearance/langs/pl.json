@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "Usuń (${count})",
 	"agentSessionDeleteConfirm": "Trwale usunąć wybrane sesje (${count})? Nie cofnie to działań wykonanych przez agenta.",
 	"agentSessionDeleteResult": "Usunięto: ${deleted} · Zajęte: ${busy} · Niepowodzenia: ${failed}",
 	"flashcardSelectedDecks": "Liczba wybranych talii: ${x}",

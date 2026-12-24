@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "ลบ (${count})",
 	"agentSessionDeleteConfirm": "ลบเซสชันที่เลือก (${count}) อย่างถาวรหรือไม่ การลบจะไม่ย้อนกลับการดำเนินการที่เอเจนต์ทำไปแล้ว",
 	"agentSessionDeleteResult": "ลบแล้ว ${deleted} · กำลังใช้งาน ${busy} · ล้มเหลว ${failed}",
 	"flashcardSelectedDecks": "เลือกแล้ว ${x} สำรับ",

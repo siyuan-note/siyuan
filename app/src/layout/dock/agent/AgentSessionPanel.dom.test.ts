@@ -17,7 +17,7 @@ const browserCases = async (source: string) => {
     let rejectPin = false;
     let release: () => void;
     let pending: Promise<void> | undefined;
-    let confirmDelete: () => Promise<void>;
+    let confirmation: {text: string, confirm: () => Promise<void>};
     let deleted: string[] = [];
     const store = {
         list: async ({keyword = "", pageSize = 30}) => ({sessions: rows.filter(row => row.title.includes(keyword)).slice(0, pageSize).sort((a, b) => b.pinnedAt - a.pinnedAt || b.createdAt - a.createdAt)
@@ -43,14 +43,14 @@ const browserCases = async (source: string) => {
         "../../../protyle/util/compatibility": {isInMobileApp: () => false, isPhablet: () => false},
         "../../../util/hostCapabilities": {getHostCapabilities: () => ({localFileSystem: false})},
         "../../../menus/menuMouseScroll": {bindMenuMouseScroll: noop},
-        "../../../dialog/confirmDialog": {confirmDialog: (options: {confirm: () => Promise<void>}) => {
-            confirmDelete = options.confirm;
+        "../../../dialog/confirmDialog": {confirmDialog: (options: typeof confirmation) => {
+            confirmation = options;
         }},
         "../../../dialog/message": {showMessage: (message: string) => errors.push(message)},
     };
     new Function("require", "module", "exports", source)((id: string) => dependencies[id] || {}, module, module.exports);
     Object.assign(window, {siyuan: {zIndex: 10, languages: {
-        agentSessionDelete: "Delete (${count})", agentSessionDeleteConfirm: "Delete ${count}?",
+        agentSessionDeleteConfirm: "Delete ${count}?",
         multiSelect: "Select", selectAll: "All", cancel: "Cancel",
         pinDoc: "Pin", unpinDoc: "Unpin", rename: "Rename", more: "More", delete: "Delete",
     }}});
@@ -110,18 +110,24 @@ const browserCases = async (source: string) => {
         check.equal(document.querySelector(".agent-session-more"), null);
         check.ok(document.querySelector<HTMLInputElement>('[data-id="34"] input').disabled);
         check.equal(control("delete").disabled, true);
+        check.equal(control("delete").textContent, "Delete");
+        const checkDelete = (count: number) => {
+            check.equal(control("delete").textContent, "Delete");
+            check.equal(control("delete").disabled, false);
+            control("delete").click();
+            check.equal(confirmation.text, "Delete " + count + "?");
+        };
         control("all").click();
-        check.equal(control("delete").textContent, "Delete (34)");
+        checkDelete(34);
         check.equal(row().querySelector("input").checked, false);
         row().click();
-        check.equal(control("delete").textContent, "Delete (35)");
         check.equal(switched, 0);
         deleted = [];
-        control("delete").click();
+        checkDelete(35);
         check.equal(deleted.length, 0);
         rows.push({id: "new", title: "New", createdAt: 50, pinnedAt: 0});
         await panel.refresh();
-        await confirmDelete();
+        await confirmation.confirm();
         check.equal(deleted.length, 35);
         check.ok(deleted.includes("old") && deleted.includes("0") && !deleted.includes("new"));
         const search = document.querySelector<HTMLInputElement>(".agent-session-popup__search");
@@ -130,7 +136,7 @@ const browserCases = async (source: string) => {
         check.equal(control("delete").disabled, true);
         await new Promise(resolve => setTimeout(resolve, 350));
         control("all").click();
-        check.equal(control("delete").textContent, "Delete (11)");
+        checkDelete(11);
         control("multi").click();
         await tick();
         check.ok(document.querySelector(".agent-session-more"));

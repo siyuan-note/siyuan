@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "Izbriši (${count})",
 	"agentSessionDeleteConfirm": "Trajno izbrisati izabrane sesije (${count})? Radnje koje je agent već izvršio neće biti poništene.",
 	"agentSessionDeleteResult": "Izbrisano: ${deleted} · Zauzeto: ${busy} · Neuspešno: ${failed}",
 	"flashcardSelectedDecks": "Број изабраних шпилова: ${x}",

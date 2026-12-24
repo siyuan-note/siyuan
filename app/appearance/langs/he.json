@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "מחיקה (${count})",
 	"agentSessionDeleteConfirm": "למחוק לצמיתות את ההפעלות שנבחרו (${count})? פעולות שכבר ביצע הסוכן לא יבוטלו.",
 	"agentSessionDeleteResult": "נמחקו: ${deleted} · בשימוש: ${busy} · נכשלו: ${failed}",
 	"flashcardSelectedDecks": "מספר החפיסות שנבחרו: ${x}",

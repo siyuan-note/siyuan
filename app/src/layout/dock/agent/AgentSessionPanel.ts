@@ -129,7 +129,7 @@ export class AgentSessionPanel {
                 '<div class="b3-list b3-list--background fn__flex-1"></div>' +
                 '<div class="agent-session-popup__tools fn__none" data-type="batch">' +
                 '<label class="fn__flex-1"><input type="checkbox" data-type="all"> ' + L.selectAll + "</label>" +
-                '<button class="b3-button b3-button--small b3-button--remove" data-type="delete" disabled></button></div>';
+                '<button class="b3-button b3-button--small b3-button--remove" data-type="delete" disabled>' + L.delete + "</button></div>";
 
             this.popup.innerHTML = html;
 
@@ -435,7 +435,6 @@ export class AgentSessionPanel {
         });
         const remove = this.popup.querySelector<HTMLButtonElement>('[data-type="delete"]');
         remove.disabled = !this.selected.size;
-        remove.textContent = window.siyuan.languages.agentSessionDelete.replace("${count}", String(this.selected.size));
     }
 
     private filter(keyword: string, container: HTMLElement, delay = 300) {

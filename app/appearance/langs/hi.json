@@ -1,5 +1,4 @@
 {
-	"agentSessionDelete": "हटाएँ (${count})",
 	"agentSessionDeleteConfirm": "चुने गए सत्रों (${count}) को हमेशा के लिए हटाएँ? एजेंट की पहले से की गई कार्रवाइयाँ पूर्ववत नहीं होंगी।",
 	"agentSessionDeleteResult": "हटाए गए: ${deleted} · व्यस्त: ${busy} · विफल: ${failed}",
 	"flashcardSelectedDecks": "चुने गए डेक: ${x}",

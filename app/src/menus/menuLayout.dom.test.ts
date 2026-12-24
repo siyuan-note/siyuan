@@ -948,7 +948,8 @@ const browserCases = async (sources: Record<string, string>, css: string,
         await settle();
         root.querySelector<HTMLInputElement>('[data-type="all"]').click();
         const remove = root.querySelector<HTMLButtonElement>('[data-type="delete"]');
-        check.equal(remove.textContent, "删除（90）");
+        check.equal(remove.textContent, "删除");
+        check.equal(remove.disabled, false);
         for (const mode of ["light", "dark"]) {
             root.style.colorScheme = mode;
             root.style.fontSize = mode === "light" ? "16px" : "22px";

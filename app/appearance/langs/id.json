@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Dek yang dipilih: ${x}",
+	"flashcardDeckAction": "Tindakan",
+	"flashcardAddToDecks": "Tambahkan ke dek",
+	"flashcardRemoveFromDecks": "Hapus dari dek",
+	"flashcardSingleDeckRuleTip": "Aturan dek hanya dapat diikuti untuk satu dek dalam satu waktu",
 	"flashcardReviewConflictBlocked": "Konflik menghalangi pengulangan dalam sesi ini. Pilih versi yang ingin disimpan di ${path}",
 	"flashcardMigrationLimitConflict": "Batas harian hasil migrasi berbeda. Sesi ini menggunakan batas yang dipilih. Pilih versi yang ingin disimpan di ${path}",
 	"flashcardRemoveOneConfirm": "Hapus 1 kartu flash?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Dek dengan nama ini sudah ada",
 	"flashcardEditDeck": "Edit dek",
 	"flashcardDeckExists": "Dek ini sudah ada. Pilih untuk mengedit pengaturannya",
-	"flashcardApplyDeck": "Terapkan dek ke kartu",
+	"flashcardApplyDeck": "Ubah dek kartu",
 	"flashcardCreateMissingDeck": "Dek tidak ditemukan. Klik ${x} untuk menambahkannya",
 	"flashcardSearchOrCreateDeck": "Cari dek atau buat dek baru",
 	"flashcardNoDecksFound": "Dek tidak ditemukan",

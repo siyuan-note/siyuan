@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Liczba wybranych talii: ${x}",
+	"flashcardDeckAction": "Działanie",
+	"flashcardAddToDecks": "Dodaj do talii",
+	"flashcardRemoveFromDecks": "Usuń z talii",
+	"flashcardSingleDeckRuleTip": "Reguły można stosować tylko dla jednej talii naraz",
 	"flashcardReviewConflictBlocked": "Konflikty uniemożliwiają powtórkę w tej sesji. Wybierz wersję do zachowania w „${path}”",
 	"flashcardMigrationLimitConflict": "Przeniesione limity dzienne różnią się. W tej sesji obowiązują wybrane limity. Wybierz wersję do zachowania w „${path}”",
 	"flashcardRemoveOneConfirm": "Usunąć 1 fiszkę?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Talia o tej nazwie już istnieje",
 	"flashcardEditDeck": "Edytuj talię",
 	"flashcardDeckExists": "Ta talia już istnieje. Wybierz ją, aby edytować ustawienia",
-	"flashcardApplyDeck": "Zastosuj talię do kart",
+	"flashcardApplyDeck": "Zmień talie kart",
 	"flashcardCreateMissingDeck": "Nie znaleziono talii. Kliknij ${x}, aby ją dodać",
 	"flashcardSearchOrCreateDeck": "Wyszukaj talię lub utwórz nową",
 	"flashcardNoDecksFound": "Nie znaleziono talii",

@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "선택한 덱 ${x}개",
+	"flashcardDeckAction": "작업",
+	"flashcardAddToDecks": "덱에 추가",
+	"flashcardRemoveFromDecks": "덱에서 제거",
+	"flashcardSingleDeckRuleTip": "덱 규칙 따르기는 덱을 하나만 선택한 경우에 사용할 수 있습니다",
 	"flashcardReviewConflictBlocked": "충돌로 인해 이번 세션에서 복습할 수 없습니다. ‘${path}’에서 유지할 버전을 선택하세요",
 	"flashcardMigrationLimitConflict": "이전한 일일 한도가 서로 달라 이번 세션에는 현재 선택한 한도를 적용합니다. ‘${path}’에서 유지할 버전을 선택하세요",
 	"flashcardRemoveOneConfirm": "플래시카드 1개를 제거하시겠습니까?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "같은 이름의 덱이 이미 있습니다",
 	"flashcardEditDeck": "덱 편집",
 	"flashcardDeckExists": "이미 존재하는 덱입니다. 설정을 편집하려면 선택하세요",
-	"flashcardApplyDeck": "카드에 덱 적용",
+	"flashcardApplyDeck": "카드 덱 변경",
 	"flashcardCreateMissingDeck": "덱을 찾을 수 없습니다. ${x}를 클릭하여 추가하세요",
 	"flashcardSearchOrCreateDeck": "덱 검색 또는 새 덱 만들기",
 	"flashcardNoDecksFound": "덱을 찾을 수 없습니다",

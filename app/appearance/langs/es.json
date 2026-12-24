@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Mazos seleccionados: ${x}",
+	"flashcardDeckAction": "Acción",
+	"flashcardAddToDecks": "Añadir a los mazos",
+	"flashcardRemoveFromDecks": "Eliminar de los mazos",
+	"flashcardSingleDeckRuleTip": "Solo se pueden seguir las reglas de un mazo a la vez",
 	"flashcardReviewConflictBlocked": "Los conflictos impiden repasar en esta sesión. Elige qué versión conservar en ${path}",
 	"flashcardMigrationLimitConflict": "Los límites diarios migrados difieren. Esta sesión usa los límites seleccionados. Elige qué versión conservar en ${path}",
 	"flashcardRemoveOneConfirm": "¿Eliminar 1 tarjeta?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Ya existe un mazo con este nombre",
 	"flashcardEditDeck": "Editar mazo",
 	"flashcardDeckExists": "Este mazo ya existe. Selecciónalo para editarlo",
-	"flashcardApplyDeck": "Aplicar mazo a las tarjetas",
+	"flashcardApplyDeck": "Cambiar los mazos de las tarjetas",
 	"flashcardCreateMissingDeck": "No se encontraron mazos. Haz clic en ${x} para añadir uno",
 	"flashcardSearchOrCreateDeck": "Buscar un mazo o crear uno nuevo",
 	"flashcardNoDecksFound": "No se encontraron mazos",

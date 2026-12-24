@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "เลือกแล้ว ${x} สำรับ",
+	"flashcardDeckAction": "การดำเนินการ",
+	"flashcardAddToDecks": "เพิ่มลงในสำรับ",
+	"flashcardRemoveFromDecks": "นำออกจากสำรับ",
+	"flashcardSingleDeckRuleTip": "ทำตามกฎของสำรับได้ครั้งละหนึ่งสำรับเท่านั้น",
 	"flashcardReviewConflictBlocked": "ข้อมูลขัดแย้งกันจึงทบทวนในรอบนี้ไม่ได้ เลือกเวอร์ชันที่ต้องการเก็บไว้ใน ${path}",
 	"flashcardMigrationLimitConflict": "ขีดจำกัดรายวันที่ย้ายมาไม่ตรงกัน รอบนี้ใช้ขีดจำกัดที่เลือกอยู่ เลือกเวอร์ชันที่ต้องการเก็บไว้ใน ${path}",
 	"flashcardRemoveOneConfirm": "ต้องการลบแฟลชการ์ด 1 ใบหรือไม่",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "มีสำรับชื่อนี้อยู่แล้ว",
 	"flashcardEditDeck": "แก้ไขสำรับ",
 	"flashcardDeckExists": "มีสำรับนี้อยู่แล้ว เลือกเพื่อแก้ไขการตั้งค่า",
-	"flashcardApplyDeck": "ใช้สำรับกับบัตร",
+	"flashcardApplyDeck": "เปลี่ยนสำรับของบัตร",
 	"flashcardCreateMissingDeck": "ไม่พบสำรับ คลิก${x}เพื่อเพิ่มสำรับใหม่",
 	"flashcardSearchOrCreateDeck": "ค้นหาสำรับหรือสร้างสำรับใหม่",
 	"flashcardNoDecksFound": "ไม่พบสำรับ",

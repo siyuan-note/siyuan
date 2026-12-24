@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "चुने गए डेक: ${x}",
+	"flashcardDeckAction": "कार्रवाई",
+	"flashcardAddToDecks": "डेक में जोड़ें",
+	"flashcardRemoveFromDecks": "डेक से हटाएं",
+	"flashcardSingleDeckRuleTip": "एक बार में केवल एक डेक के नियमों का पालन किया जा सकता है",
 	"flashcardReviewConflictBlocked": "डेटा के टकराव के कारण इस सत्र में समीक्षा नहीं हो सकती। ${path} में वह संस्करण चुनें जिसे आप रखना चाहते हैं",
 	"flashcardMigrationLimitConflict": "माइग्रेट की गई दैनिक सीमाएँ अलग हैं। इस सत्र में चुनी गई सीमाएँ लागू हैं। ${path} में वह संस्करण चुनें जिसे आप रखना चाहते हैं",
 	"flashcardRemoveOneConfirm": "क्या आप 1 फ़्लैशकार्ड हटाना चाहते हैं?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "इस नाम का डेक पहले से मौजूद है",
 	"flashcardEditDeck": "डेक संपादित करें",
 	"flashcardDeckExists": "यह डेक पहले से मौजूद है। सेटिंग बदलने के लिए इसे चुनें",
-	"flashcardApplyDeck": "कार्ड पर डेक लागू करें",
+	"flashcardApplyDeck": "कार्ड के डेक बदलें",
 	"flashcardCreateMissingDeck": "कोई डेक नहीं मिला। नया डेक बनाने के लिए ${x} पर क्लिक करें",
 	"flashcardSearchOrCreateDeck": "डेक खोजें या नया बनाएँ",
 	"flashcardNoDecksFound": "कोई डेक नहीं मिला",

@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Valda kortlekar: ${x}",
+	"flashcardDeckAction": "Åtgärd",
+	"flashcardAddToDecks": "Lägg till i kortlekar",
+	"flashcardRemoveFromDecks": "Ta bort från kortlekar",
+	"flashcardSingleDeckRuleTip": "Det går bara att följa reglerna för en kortlek i taget",
 	"flashcardReviewConflictBlocked": "Konflikter hindrar repetition i det här passet. Välj vilken version du vill behålla under ${path}",
 	"flashcardMigrationLimitConflict": "De migrerade dagsgränserna skiljer sig åt. Det här passet använder de valda gränserna. Välj vilken version du vill behålla under ${path}",
 	"flashcardRemoveOneConfirm": "Ta bort 1 studiekort?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Det finns redan en kortlek med det namnet",
 	"flashcardEditDeck": "Redigera kortlek",
 	"flashcardDeckExists": "Kortleken finns redan. Välj den för att redigera inställningarna",
-	"flashcardApplyDeck": "Tillämpa kortlek på kort",
+	"flashcardApplyDeck": "Ändra kortens kortlekar",
 	"flashcardCreateMissingDeck": "Inga kortlekar hittades. Klicka på ${x} för att lägga till en",
 	"flashcardSearchOrCreateDeck": "Sök efter en kortlek eller skapa en ny",
 	"flashcardNoDecksFound": "Inga kortlekar hittades",

@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Mazzi selezionati: ${x}",
+	"flashcardDeckAction": "Azione",
+	"flashcardAddToDecks": "Aggiungi ai mazzi",
+	"flashcardRemoveFromDecks": "Rimuovi dai mazzi",
+	"flashcardSingleDeckRuleTip": "È possibile seguire le regole di un solo mazzo alla volta",
 	"flashcardReviewConflictBlocked": "I conflitti impediscono il ripasso in questa sessione. Scegli la versione da mantenere in ${path}",
 	"flashcardMigrationLimitConflict": "I limiti giornalieri migrati sono diversi. Questa sessione usa i limiti selezionati. Scegli la versione da mantenere in ${path}",
 	"flashcardRemoveOneConfirm": "Rimuovere 1 flashcard?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Esiste già un mazzo con questo nome",
 	"flashcardEditDeck": "Modifica mazzo",
 	"flashcardDeckExists": "Questo mazzo esiste già. Selezionalo per modificarne le impostazioni",
-	"flashcardApplyDeck": "Applica mazzo alle carte",
+	"flashcardApplyDeck": "Cambia i mazzi delle carte",
 	"flashcardCreateMissingDeck": "Nessun mazzo trovato. Fai clic su ${x} per aggiungerne uno",
 	"flashcardSearchOrCreateDeck": "Cerca un mazzo o creane uno nuovo",
 	"flashcardNoDecksFound": "Nessun mazzo trovato",

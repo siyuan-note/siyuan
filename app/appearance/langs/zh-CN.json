@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "已选 ${x} 个卡包",
+	"flashcardDeckAction": "操作",
+	"flashcardAddToDecks": "加入卡包",
+	"flashcardRemoveFromDecks": "从卡包中移除",
+	"flashcardSingleDeckRuleTip": "仅选中一个卡包时可使用「按卡包规则」",
 	"flashcardReviewConflictBlocked": "数据冲突导致本轮无法复习。请在「${path}」中选择要保留的版本",
 	"flashcardMigrationLimitConflict": "迁移的每日额度不一致，本轮使用当前选中的额度。请在「${path}」中选择要保留的版本",
 	"flashcardRemoveOneConfirm": "确定移除 1 张闪卡吗？",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "已存在同名卡包",
 	"flashcardEditDeck": "编辑卡包",
 	"flashcardDeckExists": "卡包已存在，选中后可编辑其设置",
-	"flashcardApplyDeck": "为闪卡设置卡包",
+	"flashcardApplyDeck": "更改闪卡所属卡包",
 	"flashcardCreateMissingDeck": "未找到卡包，点击「${x}」即可新建",
 	"flashcardSearchOrCreateDeck": "搜索或新建卡包",
 	"flashcardNoDecksFound": "未找到卡包",

@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Decks · ${x} selected",
+	"flashcardDeckAction": "Action",
+	"flashcardAddToDecks": "Add to decks",
+	"flashcardRemoveFromDecks": "Remove from decks",
+	"flashcardSingleDeckRuleTip": "“Follow deck rules” is available for one deck at a time",
 	"flashcardReviewConflictBlocked": "Conflicts prevent review in this session. Choose which version to keep in ${path}",
 	"flashcardMigrationLimitConflict": "Migrated daily limits differ. This session uses the selected limits. Choose which version to keep in ${path}",
 	"flashcardRemoveOneConfirm": "Remove 1 flashcard?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "A deck with this name already exists",
 	"flashcardEditDeck": "Edit deck",
 	"flashcardDeckExists": "This deck already exists. Select it to edit its settings",
-	"flashcardApplyDeck": "Apply deck to cards",
+	"flashcardApplyDeck": "Change card decks",
 	"flashcardCreateMissingDeck": "No decks found. Click ${x} to create one",
 	"flashcardSearchOrCreateDeck": "Search decks or create a new one",
 	"flashcardNoDecksFound": "No decks found",

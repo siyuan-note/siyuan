@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Выбрано колод: ${x}",
+	"flashcardDeckAction": "Действие",
+	"flashcardAddToDecks": "Добавить в колоды",
+	"flashcardRemoveFromDecks": "Удалить из колод",
+	"flashcardSingleDeckRuleTip": "Следовать правилам колоды можно только при выборе одной колоды",
 	"flashcardReviewConflictBlocked": "Из-за конфликтов повторение в этом сеансе недоступно. Выберите версию, которую нужно сохранить, в разделе «${path}»",
 	"flashcardMigrationLimitConflict": "Перенесённые дневные лимиты различаются. В этом сеансе действуют выбранные лимиты. Выберите версию, которую нужно сохранить, в разделе «${path}»",
 	"flashcardRemoveOneConfirm": "Удалить 1 карточку?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Колода с таким названием уже существует",
 	"flashcardEditDeck": "Изменить колоду",
 	"flashcardDeckExists": "Такая колода уже есть. Выберите её, чтобы изменить настройки",
-	"flashcardApplyDeck": "Применить колоду к карточкам",
+	"flashcardApplyDeck": "Изменить колоды карточек",
 	"flashcardCreateMissingDeck": "Колоды не найдены. Нажмите «${x}», чтобы добавить новую",
 	"flashcardSearchOrCreateDeck": "Найти или создать колоду",
 	"flashcardNoDecksFound": "Колоды не найдены",

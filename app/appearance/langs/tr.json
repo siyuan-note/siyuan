@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Seçilen deste sayısı: ${x}",
+	"flashcardDeckAction": "İşlem",
+	"flashcardAddToDecks": "Destelere ekle",
+	"flashcardRemoveFromDecks": "Destelerden kaldır",
+	"flashcardSingleDeckRuleTip": "Aynı anda yalnızca bir destenin kuralları izlenebilir",
 	"flashcardReviewConflictBlocked": "Çakışmalar bu oturumda tekrarı engelliyor. ${path} bölümünde saklanacak sürümü seçin",
 	"flashcardMigrationLimitConflict": "Taşınan günlük sınırlar farklı. Bu oturumda seçili sınırlar geçerlidir. ${path} bölümünde saklanacak sürümü seçin",
 	"flashcardRemoveOneConfirm": "1 bilgi kartı kaldırılsın mı?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Bu adda bir deste zaten var",
 	"flashcardEditDeck": "Desteyi düzenle",
 	"flashcardDeckExists": "Bu deste zaten var. Ayarlarını düzenlemek için seçin",
-	"flashcardApplyDeck": "Desteyi kartlara uygula",
+	"flashcardApplyDeck": "Kart destelerini değiştir",
 	"flashcardCreateMissingDeck": "Deste bulunamadı. Yeni deste eklemek için ${x}’a tıklayın",
 	"flashcardSearchOrCreateDeck": "Deste ara veya yeni deste oluştur",
 	"flashcardNoDecksFound": "Deste bulunamadı",

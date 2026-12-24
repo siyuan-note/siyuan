@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "選択中のデッキ：${x}",
+	"flashcardDeckAction": "操作",
+	"flashcardAddToDecks": "デッキに追加",
+	"flashcardRemoveFromDecks": "デッキから削除",
+	"flashcardSingleDeckRuleTip": "「デッキのルールに従う」はデッキを 1 つだけ選択した場合に使用できます",
 	"flashcardReviewConflictBlocked": "競合のため今回は復習できません。「${path}」で残すバージョンを選択してください",
 	"flashcardMigrationLimitConflict": "移行した 1 日の上限が一致しないため、今回は選択中の上限を使用します。「${path}」で残すバージョンを選択してください",
 	"flashcardRemoveOneConfirm": "フラッシュカードを 1 枚削除しますか？",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "同じ名前のデッキが既に存在します",
 	"flashcardEditDeck": "デッキを編集",
 	"flashcardDeckExists": "このデッキは既に存在します。選択して設定を編集できます",
-	"flashcardApplyDeck": "カードにデッキを適用",
+	"flashcardApplyDeck": "カードのデッキを変更",
 	"flashcardCreateMissingDeck": "デッキが見つかりません。「${x}」をクリックして作成できます",
 	"flashcardSearchOrCreateDeck": "デッキを検索または新規作成",
 	"flashcardNoDecksFound": "デッキが見つかりません",

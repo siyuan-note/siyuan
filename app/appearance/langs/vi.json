@@ -1,4 +1,9 @@
 {
+	"flashcardSelectedDecks": "Số bộ thẻ đã chọn: ${x}",
+	"flashcardDeckAction": "Thao tác",
+	"flashcardAddToDecks": "Thêm vào các bộ thẻ",
+	"flashcardRemoveFromDecks": "Gỡ khỏi các bộ thẻ",
+	"flashcardSingleDeckRuleTip": "Mỗi lần chỉ có thể áp dụng quy tắc của một bộ thẻ",
 	"flashcardReviewConflictBlocked": "Xung đột khiến bạn không thể ôn tập trong phiên này. Chọn phiên bản muốn giữ trong ${path}",
 	"flashcardMigrationLimitConflict": "Các giới hạn hằng ngày đã di chuyển khác nhau. Phiên này dùng giới hạn đang chọn. Chọn phiên bản muốn giữ trong ${path}",
 	"flashcardRemoveOneConfirm": "Xóa 1 thẻ ghi nhớ?",
@@ -11,7 +16,7 @@
 	"flashcardDeckNameTaken": "Đã có bộ thẻ trùng tên",
 	"flashcardEditDeck": "Chỉnh sửa bộ thẻ",
 	"flashcardDeckExists": "Bộ thẻ này đã tồn tại. Chọn để chỉnh sửa cài đặt",
-	"flashcardApplyDeck": "Áp dụng bộ thẻ cho các thẻ",
+	"flashcardApplyDeck": "Thay đổi bộ thẻ của các thẻ",
 	"flashcardCreateMissingDeck": "Không tìm thấy bộ thẻ. Nhấn ${x} để thêm mới",
 	"flashcardSearchOrCreateDeck": "Tìm bộ thẻ hoặc tạo mới",
 	"flashcardNoDecksFound": "Không tìm thấy bộ thẻ",

@@ -1458,55 +1458,91 @@ const createFlashcardV2MembershipSubmission = () => {
 const flashcardDeckChoice = (id: string, name: string, checked = false) =>
     `<label class="card__v2-checkbox" data-deck-name="${escapeAttr(name)}"><input type="checkbox" data-deck-choice value="${escapeAttr(id)}"${checked ? " checked" : ""}><span>${escapeHtml(name)}</span></label>`;
 
+const saveFlashcardV2Membership = async (decks: string[], cardIDs: string | string[], mode: "include" | "exclude" | "automatic",
+    submission: ReturnType<typeof createFlashcardV2MembershipSubmission>, onSaved: () => void) => {
+    if (mode === "automatic") {
+        return decks.length === 1 && submission.submit(decks[0], cardIDs, mode, onSaved);
+    }
+    // 按实际归属跳过无需变更的卡片，避免把动态匹配固定为手动加入，或为包外卡片新增排除规则。
+    const ids = [...new Set(typeof cardIDs === "string" ? [cardIDs] : cardIDs)];
+    const now = Date.now();
+    for (let start = 0; start < ids.length; start += flashcardV2ManagementBatchSize) {
+        const batch = ids.slice(start, start + flashcardV2ManagementBatchSize);
+        const response = await fetchSyncPost("/api/flashcard/queryCards", {
+            query: {version: 1, root: {operator: "predicate", field: "cardID", comparator: "in", value: batch}},
+            options: {now, includeInactive: true, includeSuspended: true, includeBuried: true,
+                includePaused: true, includeConflicts: true, includeReviewSetIDs: true, limit: batch.length},
+        });
+        if (response.code !== 0 || response.data.cards?.length !== batch.length) { return false; }
+        const memberships = new Map(response.data.cards.map(item => [item.card.id, new Set(item.reviewSetIDs)]));
+        if (batch.some(id => !memberships.has(id))) { return false; }
+        for (const deck of decks) {
+            const changes = batch.filter(id => memberships.get(id).has(deck) === (mode === "exclude"));
+            if (changes.length && !await submission.submit(deck, changes, mode, onSaved)) { return false; }
+        }
+    }
+    return true;
+};
+
 const openFlashcardV2Membership = (cardIDs: string | string[], callback: () => void) => {
+    const lang = window.siyuan.languages;
     return loadFlashcardDeckRevisions(reviewSets => {
         const dialog = new Dialog({
             titleIcon: "iconDeck",
-            title: window.siyuan.languages.flashcardApplyDeck,
+            title: lang.flashcardApplyDeck,
             width: isMobile() ? "92vw" : "460px",
             content: `<div class="b3-dialog__content card__v2-form">
 <div class="b3-label">
-<div class="fn__flex"><span class="b3-label__text fn__flex-1 fn__flex-center">${window.siyuan.languages.flashcardReviewSet}</span>
-<button type="button" data-type="createDeck" class="b3-button b3-button--outline">${window.siyuan.languages.createDeck}</button></div>
+<div class="fn__flex"><span data-deck-count class="fn__flex-1 fn__flex-center ft__primary" role="status"></span>
+<button type="button" data-type="createDeck" class="b3-button b3-button--outline">${lang.createDeck}</button></div>
 ${flashcardDeckSearch()}
 <div class="card__v2-filter-tags" data-deck-list>
-${reviewSets.map((revision, index) => flashcardDeckChoice(revision.entityID, getFlashcardDeckDisplayName(revision.payload), index === 0)).join("")}
+${reviewSets.map(revision => flashcardDeckChoice(revision.entityID, getFlashcardDeckDisplayName(revision.payload), reviewSets.length === 1)).join("")}
 <span data-deck-empty class="ft__on-surface" role="status"></span>
 </div>
 </div>
-<label class="b3-label"><div class="b3-label__text">${window.siyuan.languages.manage}</div><select data-type="mode" class="b3-select fn__block"><option value="include">${window.siyuan.languages.addDeck}</option><option value="exclude">${window.siyuan.languages.removeDeck}</option><option value="automatic">${window.siyuan.languages.flashcardMembershipAutomatic}</option></select><div data-type="automaticTip" class="b3-label__text ft__on-surface fn__none">${window.siyuan.languages.flashcardMembershipAutomaticTip}</div></label>
-</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${window.siyuan.languages.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${window.siyuan.languages.confirm}</button></div>`,
+<label class="b3-label"><div class="b3-label__text">${lang.flashcardDeckAction}</div><select data-type="mode" class="b3-select fn__block">
+<option value="include"></option>
+<option value="exclude"></option>
+<option value="automatic">${lang.flashcardMembershipAutomatic}</option>
+</select>
+<div data-type="singleDeckTip" class="b3-label__text ft__on-surface fn__none" role="status">${lang.flashcardSingleDeckRuleTip}</div>
+<div data-type="automaticTip" class="b3-label__text ft__on-surface fn__none">${lang.flashcardMembershipAutomaticTip}</div></label>
+</div><div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${lang.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${lang.confirm}</button></div>`,
         });
         const list = dialog.element.querySelector<HTMLElement>("[data-deck-list]");
-        const selected = () => list.querySelector<HTMLInputElement>("[data-deck-choice]:checked");
+        const selected = () => Array.from(list.querySelectorAll<HTMLInputElement>("[data-deck-choice]:checked"), input => input.value);
+        const count = dialog.element.querySelector<HTMLElement>("[data-deck-count]");
+        const singleDeckTip = dialog.element.querySelector<HTMLElement>('[data-type="singleDeckTip"]');
         const modeSelect = dialog.element.querySelector<HTMLSelectElement>('[data-type="mode"]');
         const automaticTip = dialog.element.querySelector<HTMLElement>('[data-type="automaticTip"]');
-        const updateAutomaticTip = () => automaticTip.classList.toggle("fn__none", modeSelect.value !== "automatic");
-        modeSelect.addEventListener("change", updateAutomaticTip);
-        updateAutomaticTip();
         const submission = createFlashcardV2MembershipSubmission();
         const buttons = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action .b3-button");
         const createDeck = dialog.element.querySelector<HTMLButtonElement>('[data-type="createDeck"]');
         const isOpen = () => dialog.element.isConnected && dialog.element.dataset.dialogClosing !== "true";
         let opening = false;
         const updateSelection = () => {
-            modeSelect.disabled = buttons[1].disabled = opening || !selected();
+            const size = selected().length;
+            const multiple = size > 1;
+            count.textContent = lang.flashcardSelectedDecks.replace("${x}", size.toLocaleString(window.siyuan.config.lang));
+            modeSelect.options[0].textContent = multiple ? lang.flashcardAddToDecks : lang.addDeck;
+            modeSelect.options[1].textContent = multiple ? lang.flashcardRemoveFromDecks : lang.removeDeck;
+            modeSelect.options[2].disabled = size !== 1;
+            modeSelect.disabled = opening || !size;
+            // 切换到多选时不擅自将「按卡包规则」改为加入或移除，等待用户明确选择操作。
+            const automatic = modeSelect.value === "automatic";
+            buttons[1].disabled = modeSelect.disabled || (automatic && multiple);
+            singleDeckTip.classList.toggle("fn__none", !multiple);
+            automaticTip.classList.toggle("fn__none", !automatic || size !== 1);
         };
-        list.addEventListener("change", event => {
-            const choice = event.target as HTMLInputElement;
-            if (choice.checked) {
-                list.querySelectorAll<HTMLInputElement>("[data-deck-choice]").forEach(input => input.checked = input === choice);
-            }
-            updateSelection();
-        });
+        modeSelect.addEventListener("change", updateSelection);
+        list.addEventListener("change", updateSelection);
         const search = bindFlashcardDeckSearch(dialog.element, (found, typed) => {
             createDeck.disabled = opening || !typed || found;
             list.querySelector("[data-deck-empty]").textContent = typed ?
-                window.siyuan.languages.flashcardCreateMissingDeck.replace("${x}", window.siyuan.languages.createDeck) : window.siyuan.languages.flashcardNoDecksFound;
-            const choice = selected();
-            if (choice?.closest(".fn__none")) { choice.checked = false; }
-            updateSelection();
+                lang.flashcardCreateMissingDeck.replace("${x}", lang.createDeck) : lang.flashcardNoDecksFound;
         });
+        updateSelection();
         createDeck.addEventListener("click", async () => {
             if (createDeck.disabled || !isOpen()) { return; }
             opening = createDeck.disabled = true;
@@ -1516,33 +1552,37 @@ ${reviewSets.map((revision, index) => flashcardDeckChoice(revision.entityID, get
                     if (!canContinue || !isOpen()) { return; }
                     for (const choice of list.querySelectorAll<HTMLInputElement>("[data-deck-choice]")) {
                         if (choice.value === saved.entityID) { choice.parentElement.remove(); }
-                        choice.checked = false;
                     }
                     list.insertAdjacentHTML("afterbegin", flashcardDeckChoice(saved.entityID, getFlashcardDeckDisplayName(saved.payload), true));
+                    modeSelect.value = "include";
                     search.value = "";
                     search.dispatchEvent(new Event("input"));
                     list.scrollTop = 0;
-                    modeSelect.value = "include";
-                    updateAutomaticTip();
+                    updateSelection();
                 }, search.value.trim(), undefined, isOpen);
             } finally {
                 opening = false;
                 search.dispatchEvent(new Event("input"));
+                updateSelection();
             }
         });
         buttons[0].addEventListener("click", () => dialog.destroy());
         buttons[1].addEventListener("click", () => {
-            const reviewSetID = selected()?.value;
-            const mode = modeSelect.value as "include" | "exclude" | "automatic";
-            if (!reviewSetID || !isOpen() || opening) {
+            const decks = selected();
+            const mode = modeSelect.value;
+            if (buttons[1].disabled || !decks.length || !isOpen() || (mode !== "include" && mode !== "exclude" && mode !== "automatic")) {
                 return;
             }
-            void submitFlashcardV2Form(dialog.element, () => submission.submit(reviewSetID, cardIDs, mode, () => {
-                callback();
-                if (isOpen()) {
-                    dialog.destroy();
+            void submitFlashcardV2Form(dialog.element, async () => {
+                let changed = false;
+                try {
+                    const saved = await saveFlashcardV2Membership(decks, cardIDs, mode, submission, () => { changed = true; });
+                    if (saved && isOpen()) { dialog.destroy(); }
+                    return saved;
+                } finally {
+                    if (changed) { callback(); }
                 }
-            }));
+            });
         });
     });
 };

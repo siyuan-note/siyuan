@@ -1,3 +1,4 @@
+import {appendTagNavigation, openTagTarget} from "../../util/tagNavigation";
 import {openInputDialog} from "../../dialog/inputDialog";
 import {toggleMenu} from "../../menus/menuToggle";
 import {markMenuInnerScroll} from "../../menus/Menu";
@@ -9,9 +10,7 @@ import {fetchPost, fetchSyncPost} from "../../util/fetch";
 import {openEmojiPanel, unicode2Emoji} from "../../emoji";
 import {upDownHint} from "../../util/upDownHint";
 /// #if !MOBILE
-import {openGlobalSearch} from "../../search/util";
 /// #else
-import {popSearch} from "../../mobile/menu/search";
 /// #endif
 import {Dialog} from "../../dialog";
 import {Constants} from "../../constants";
@@ -338,19 +337,7 @@ export class Background {
                     event.stopPropagation();
                     break;
                 } else if (type === "open-search") {
-                    /// #if !MOBILE
-                    openGlobalSearch(protyle.app, `#${target.textContent}#`, !window.siyuan.ctrlIsPressed, {method: 0});
-                    /// #else
-                    popSearch(protyle.app, {
-                        hasReplace: false,
-                        method: 0,
-                        hPath: "",
-                        idPath: [],
-                        k: `#${target.textContent}#`,
-                        r: "",
-                        page: 1,
-                    });
-                    /// #endif
+                    openTagTarget(protyle.app, target.textContent, event);
                     event.preventDefault();
                     event.stopPropagation();
                     break;
@@ -365,7 +352,6 @@ export class Background {
             }
         });
 
-        /// #if !MOBILE
         this.tagsElement.addEventListener("contextmenu", (event: MouseEvent) => {
             if (event.shiftKey || protyle.disabled) {
                 return;
@@ -377,6 +363,14 @@ export class Background {
             event.preventDefault();
             event.stopPropagation();
             const tagName = tagElement.textContent.trim();
+            /// #if MOBILE
+            toggleMenu({
+                target: tagElement,
+                toggle: false,
+                build: () => appendTagNavigation(protyle.app, tagName),
+                show: menu => menu.popup({x: event.clientX, y: event.clientY}),
+            });
+            /// #else
             openDocTagMenu({
                 protyle,
                 tagElement,
@@ -388,8 +382,8 @@ export class Background {
                     this.removeTagByName(protyle, tagName);
                 }
             });
+            /// #endif
         });
-        /// #endif
 
         this.element.addEventListener("mousedown", (event: MouseEvent) => {
             this.dragOccurred = false;

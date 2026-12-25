@@ -280,7 +280,7 @@ func preRefMark(key treenode.PreRefKey, anchor string) *ast.Node {
 	return n
 }
 
-func convertPreRefMarks(tree *parse.Tree, key treenode.PreRefKey, id, title string, selected map[string]bool) (count int) {
+func convertPreRefMarks(tree *parse.Tree, key treenode.PreRefKey, id, title string, selected map[string]bool, resolveTags bool) (count int) {
 	if id == "" || tree.ID == id {
 		return 0
 	}
@@ -290,7 +290,7 @@ func convertPreRefMarks(tree *parse.Tree, key treenode.PreRefKey, id, title stri
 		}
 		if k, ok := treenode.PreRefKeyOf(n); ok && k == key {
 			block := treenode.ParentBlock(n)
-			if block != nil && (selected == nil || selected[block.ID]) {
+			if block != nil && (selected == nil || selected[block.ID] || resolveTags && n.IsTextMarkType("tag")) {
 				replacePreRef(n, id, title)
 				treenode.RefreshUpdated(block)
 				count++
@@ -355,11 +355,26 @@ func resolvePreRefSources(key, destination treenode.PreRefKey, target apicontrac
 	if err != nil {
 		return errPreRefBusy
 	}
+	// 手选同名文档时，标签式预引用作为一组处理，不扩大普通预引用的选择范围。
+	resolveTags := false
+	tagSources := map[string]bool{}
+	if selected != nil && match == preRefSelectedDocument && key.Kind == "document" && !IsEncryptedBox(key.Box) {
+		bindings, lookupErr := sql.TagReferences(key.Target, "", false)
+		if lookupErr != nil {
+			return errPreRefBusy
+		}
+		for _, binding := range bindings {
+			if binding.TargetBox == key.Box {
+				tagSources[binding.BlockID] = true
+				resolveTags = resolveTags || selected[binding.BlockID]
+			}
+		}
+	}
 	for len(rows) > 0 {
 		source := rows[0]
 		var expected int
 		for len(rows) > 0 && rows[0].RootID == source.RootID && rows[0].Box == source.Box {
-			if selected == nil || selected[rows[0].BlockID] {
+			if selected == nil || selected[rows[0].BlockID] || resolveTags && tagSources[rows[0].BlockID] {
 				expected++
 			}
 			rows = rows[1:]
@@ -377,7 +392,7 @@ func resolvePreRefSources(key, destination treenode.PreRefKey, target apicontrac
 			result.Failed += expected
 			continue
 		}
-		count := convertPreRefMarks(tree, key, target.ID, target.Title, selected)
+		count := convertPreRefMarks(tree, key, target.ID, target.Title, selected, resolveTags)
 		if count == 0 {
 			continue
 		}

@@ -6,7 +6,7 @@ import {TagTree} from "./TagTree";
 import {setPanelFocus} from "../util";
 import {getDockByType} from "../tabUtil";
 import {updateHotkeyAfterTip} from "../../protyle/util/compatibility";
-import {openGlobalSearch} from "../../search/util";
+import {openTagTarget} from "../../util/tagNavigation";
 import type {App} from "../../index";
 import {openTagMenu} from "../../menus/tag";
 import {appendTagSortMenu} from "./tagSortMenu";
@@ -56,8 +56,8 @@ export class Tag extends Model {
         this.tree = new TagTree({
             element: this.element.lastElementChild as HTMLElement,
             input: inputElement,
-            open: label => openGlobalSearch(app, `#${label}#`, !window.siyuan.ctrlIsPressed, {method: 0}),
-            menu: openTagMenu,
+            open: (label, event) => openTagTarget(app, label, event),
+            menu: (element, event, label) => openTagMenu(element, event, label, app),
             setLoading: loading => refresh.classList.toggle("fn__rotate", loading),
         });
         // 为了快捷键的 dispatch

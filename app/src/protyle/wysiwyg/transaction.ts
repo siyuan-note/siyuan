@@ -1,3 +1,4 @@
+import {syncTagReferences} from "../util/tagReference";
 import {focusByRange} from "../util/selectionOffsets";
 import {suspendTabTitleEditingExit} from "../render/tabsRender";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
@@ -776,6 +777,11 @@ const promiseTransaction = (options: {
             countBlockWord(ids, protyle, true);
             if (!options.skipSync) {
                 responseTransaction.doOperations.forEach((operation: IOperation) => {
+                    if ((operation.action === "update" || operation.action === "insert") &&
+                        typeof operation.data === "string" && operation.data.includes('data-type="tag ') &&
+                        operation.data.includes("block-ref")) {
+                        syncTagReferences(protyle.wysiwyg.element, operation.data);
+                    }
                     if (operation.action === "swapBlockRef" && operation.retData?.length) {
                         reloadProtyle(protyle, false);
                         return;

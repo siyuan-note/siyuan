@@ -11,11 +11,18 @@ import (
 	"github.com/88250/lute/ast"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 // 根块删除和移动包括按路径删除、关闭笔记本及整批移动，均在同一事务中清理来源。
 func ensurePreRefs(database *sql.DB) error {
 	for _, stmt := range []string{
+		`CREATE TABLE IF NOT EXISTS tag_refs (root_id TEXT, block_id TEXT, label TEXT, target_box TEXT, def_id TEXT, mixed INTEGER)`,
+		`CREATE INDEX IF NOT EXISTS idx_tag_refs_root ON tag_refs(root_id)`,
+		`CREATE INDEX IF NOT EXISTS idx_tag_refs_label ON tag_refs(label)`,
+		`CREATE INDEX IF NOT EXISTS idx_tag_refs_def ON tag_refs(def_id)`,
+		`CREATE TRIGGER IF NOT EXISTS delete_tag_refs AFTER DELETE ON blocks WHEN OLD.type='d' BEGIN
+ DELETE FROM tag_refs WHERE root_id=OLD.id; END`,
 		`CREATE TABLE IF NOT EXISTS pre_refs (id TEXT PRIMARY KEY, box TEXT, root_id TEXT, block_id TEXT, target_box TEXT, kind TEXT, target TEXT, content TEXT, subtype TEXT)`,
 		`CREATE INDEX IF NOT EXISTS idx_pre_refs_group ON pre_refs(target_box,kind,target)`,
 		`CREATE INDEX IF NOT EXISTS idx_pre_refs_root ON pre_refs(root_id)`,
@@ -50,10 +57,33 @@ func replacePreRefs(tx *sql.Tx, tree *parse.Tree) (err error) {
 	if IsEncryptedBoxFn != nil && !IsEncryptedBoxFn(tree.Box) {
 		preRefDockChanged.Store(true)
 	}
+	if _, err = tx.Exec("DELETE FROM tag_refs WHERE root_id=?", tree.ID); err != nil {
+		return err
+	}
 	if _, err = tx.Exec("DELETE FROM pre_refs WHERE root_id=?", tree.ID); err != nil {
 		return err
 	}
-	ast.Walk(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+	// refs 已按来源和目标去重。单独记录同一块中是否还存在指向同一目标的普通引用。
+	ordinary := map[[2]string]bool{}
+	var tags []TagReference
+	allowTags := IsEncryptedBoxFn == nil || !IsEncryptedBoxFn(tree.Box)
+	treenode.WalkWithInlineTitles(tree.Root, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if entering && allowTags && treenode.IsBlockRef(n) && !n.IsTextMarkType("tag") {
+			if parent := treenode.ParentBlock(n); parent != nil {
+				ordinary[[2]string{parent.ID, n.TextMarkBlockRefID}] = true
+			}
+		}
+		if entering && allowTags && n.IsTextMarkType("tag") {
+			target, def := "", ""
+			if key, valid := treenode.PreRefKeyOf(n); valid && key.Kind == "document" {
+				target = key.Box
+			} else if treenode.IsBlockRef(n) && ast.IsNodeIDPattern(n.TextMarkBlockRefID) {
+				def = n.TextMarkBlockRefID
+			}
+			if parent := treenode.ParentBlock(n); parent != nil && (def != "" || target != "") && (target == "" || IsEncryptedBoxFn == nil || !IsEncryptedBoxFn(target)) {
+				tags = append(tags, TagReference{RootID: tree.ID, BlockID: parent.ID, Label: util.UnescapeHTML(n.TextMarkTextContent), TargetBox: target, DefID: def})
+			}
+		}
 		if !entering || !treenode.IsPreBlockRef(n) {
 			return ast.WalkContinue
 		}
@@ -71,6 +101,14 @@ func replacePreRefs(tx *sql.Tx, tree *parse.Tree) (err error) {
 		}
 		return ast.WalkContinue
 	})
+	if err != nil {
+		return err
+	}
+	for _, tag := range tags {
+		if _, err = tx.Exec("INSERT INTO tag_refs VALUES (?,?,?,?,?,?)", tree.ID, tag.BlockID, tag.Label, tag.TargetBox, tag.DefID, ordinary[[2]string{tag.BlockID, tag.DefID}]); err != nil {
+			return err
+		}
+	}
 	return
 }
 

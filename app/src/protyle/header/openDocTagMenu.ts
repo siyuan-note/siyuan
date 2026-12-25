@@ -1,3 +1,4 @@
+import {appendTagNavigation} from "../../util/tagNavigation";
 import {toggleMenu} from "../../menus/menuToggle";
 import {escapeHtmlTextAndAttr} from "../../util/escape";
 import {MenuItem} from "../../menus/Menu";
@@ -8,7 +9,6 @@ import {setPosition} from "../../util/setPosition";
 import {encodeBase64, writeText} from "../util/compatibility";
 import {removeZWJ} from "../util/normalizeText";
 import {hasClosestByClassName} from "../util/hasClosest";
-import {openGlobalSearch} from "../../search/util";
 import {
     buildSemanticInlineHTML,
     getSemanticInlineVisibleText,
@@ -115,15 +115,7 @@ export const openDocTagMenu = (options: IOpenDocTagMenuOptions) => {
                 }
             }).element);
             window.siyuan.menus.menu.append(new MenuItem({id: "separator_1", type: "separator"}).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "search",
-                label: window.siyuan.languages.search,
-                accelerator: window.siyuan.languages.click,
-                icon: "iconSearch",
-                click() {
-                    openGlobalSearch(options.protyle.app, `#${tagName}#`, false, {method: 0});
-                }
-            }).element);
+            appendTagNavigation(options.protyle.app, tagName);
             window.siyuan.menus.menu.append(new MenuItem({
                 id: "rename",
                 label: window.siyuan.languages.rename,

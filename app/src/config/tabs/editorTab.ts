@@ -59,6 +59,17 @@ const registerEditorBehaviorGroup = (tab: SettingTabBuilder) => {
         desc: window.siyuan.languages.md30,
         options: CODE_TAB_SPACE_VALUES.map((value) => ({value, label: getCodeTabSpacesLabel(value)})),
     });
+    group.select("editor.tagClickMode", {
+        title: window.siyuan.languages.tagClickMode,
+        options: [
+            {value: 0, label: window.siyuan.languages.preferTagSearch},
+            {value: 1, label: window.siyuan.languages.preferTagBacklinks},
+        ],
+    });
+    group.switch("editor.tagAsRef", {
+        title: window.siyuan.languages.tagAsRef,
+        desc: window.siyuan.languages.tagAsRefTip,
+    });
     group.switch("editor.hashTagSearch", {
         title: window.siyuan.languages.hashTagSearch,
         desc: window.siyuan.languages.hashTagSearchTip,

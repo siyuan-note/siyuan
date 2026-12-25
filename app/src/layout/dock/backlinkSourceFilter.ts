@@ -1,6 +1,8 @@
 export type TBacklinkDailyNoteFilter = "all" | "only" | "exclude";
 
 export interface IBacklinkSourceFilter {
+    referenceKind?: "block" | "tag";
+    includeSubtags?: boolean;
     dailyNote: TBacklinkDailyNoteFilter;
     excludedNotebookIDs: string[];
     excludeSelf: boolean;
@@ -19,6 +21,8 @@ export const normalizeExcludedRefDefIDs = (ids: unknown): string[] => Array.isAr
     Array.from(new Set(ids.filter((id): id is string => typeof id === "string" && /^\d{14}-[a-z0-9]{7}$/.test(id)))).sort() : [];
 
 export const normalizeBacklinkSourceFilter = (filter: IBacklinkSourceFilter): IBacklinkSourceFilter => ({
+    ...(filter.referenceKind ? {referenceKind: filter.referenceKind} : {}),
+    ...(typeof filter.includeSubtags === "boolean" ? {includeSubtags: filter.includeSubtags} : {}),
     dailyNote: ["only", "exclude"].includes(filter.dailyNote) ? filter.dailyNote : "all",
     excludedNotebookIDs: Array.from(new Set(filter.excludedNotebookIDs.filter(Boolean))).sort(),
     excludeSelf: Boolean(filter.excludeSelf),
@@ -31,7 +35,7 @@ export const normalizeBacklinkSourceFilter = (filter: IBacklinkSourceFilter): IB
 
 export const getBacklinkSourceFilterParam = (filter: IBacklinkSourceFilter) => {
     const normalized = normalizeBacklinkSourceFilter(filter);
-    if (normalized.dailyNote === "all" && normalized.excludedNotebookIDs.length === 0 && !normalized.excludeSelf &&
+    if (!normalized.referenceKind && normalized.includeSubtags === undefined && normalized.dailyNote === "all" && normalized.excludedNotebookIDs.length === 0 && !normalized.excludeSelf &&
         normalized.excludedRefDefIDs.length === 0 && !normalized.database) {
         return;
     }

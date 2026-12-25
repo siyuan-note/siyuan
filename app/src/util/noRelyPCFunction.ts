@@ -36,17 +36,22 @@ export const genTagList = (listElement: Element, k: string) => {
 
 // 需独立出来，否则移动端引用的时候会引入 pc 端大量无用代码
 export const renameTag = (labelName: string) => {
+    let documents: number;
     const dialog = openInputDialog({
         title: window.siyuan.languages.rename,
         value: labelName,
         bindInput: false,
         awaitConfirm: true,
-        extraContent: `<div class="b3-list fn__flex-1 b3-list--background fn__none ${isMobile() ? "tag-rename__suggestions" : "protyle-hint"}"${isMobile() ? "" : ' style="position: absolute;width: calc(100% - 48px);"'}>
+        extraContent: `<div class="fn__flex fn__flex-center" role="status" data-tag-preview></div><div class="b3-list fn__flex-1 b3-list--background fn__none ${isMobile() ? "tag-rename__suggestions" : "protyle-hint"}"${isMobile() ? "" : ' style="position: absolute;width: calc(100% - 48px);"'}>
         <div class="fn__flex" style="height:64px;align-items:center;justify-content:center"><span class="b3-loading" aria-hidden="true"></span></div>
     </div>`,
         onConfirm: async (value, dialog) => {
-            const response = await fetchSyncPost("/api/tag/renameTag", {oldLabel: labelName, newLabel: value});
-            if (response.code !== 0) return false;
+            if (documents === undefined) return false;
+            const response = await fetchSyncPost("/api/tag/renameTag", {oldLabel: labelName, newLabel: value, documents});
+            if (response.code !== 0) {
+                window.setTimeout(() => { void load(); });
+                return false;
+            }
             dialog.destroy();
             /// #if MOBILE
             window.siyuan.mobile.docks.tag.update();
@@ -60,6 +65,29 @@ export const renameTag = (labelName: string) => {
     dialog.element.setAttribute("data-key", Constants.DIALOG_RENAMETAG);
     const inputElement = dialog.element.querySelector<HTMLInputElement>("[data-dialog-input]");
     const confirmElement = dialog.element.querySelector<HTMLButtonElement>("[data-input-confirm]");
+    const preview = dialog.element.querySelector<HTMLElement>("[data-tag-preview]");
+    const load = async () => {
+        documents = undefined;
+        confirmElement.disabled = true;
+        const spinner = document.createElement("span");
+        spinner.className = "b3-loading b3-loading--small";
+        spinner.setAttribute("aria-hidden", "true");
+        preview.replaceChildren(spinner, " " + window.siyuan.languages.countingTagDocuments);
+        const result = await fetchSyncPost("/api/tag/getTagReference", {label: labelName}).catch((): undefined => undefined);
+        if (!preview.isConnected) return;
+        if (result?.code === 0) {
+            documents = result.data.documents;
+            preview.textContent = documents ? window.siyuan.languages.renameTagDocuments.replace("${x}", String(documents)) : "";
+            confirmElement.disabled = false;
+        } else {
+            const retry = document.createElement("button");
+            retry.className = "b3-button b3-button--outline";
+            retry.textContent = window.siyuan.languages.retry;
+            retry.onclick = () => void load();
+            preview.replaceChildren(retry);
+        }
+    };
+    void load();
     const listElement = dialog.element.querySelector(".b3-list--background");
     inputElement.addEventListener("keydown", (event: KeyboardEvent) => {
         event.stopPropagation();

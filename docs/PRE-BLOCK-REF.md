@@ -91,7 +91,7 @@ Check the affected group when inserting or editing a pre-reference. After creati
 
 Use the existing location picker and document creation plan. The same target notebook follows the automatic unique-match rule. Only when the plan resolves to a different regular notebook does the user see the destination and scope before creation. Default to this occurrence. Redirect the original group only when the user explicitly selects all sources. Canceling creates nothing. Stop a group redirect if the original notebook now has a candidate or the new title differs. Other groups stay unchanged.
 
-Show a brief message after converting multiple occurrences. A single success is silent. Report the successful and pending counts separately on partial failure. “View sources” opens the target’s backlinks, including earlier references. Deleting the target uses existing broken-reference handling. Never rebind by its former title.
+Show a brief message after converting multiple occurrences. A single success is silent. Report the successful and pending counts separately on partial failure. “View sources” opens the target’s backlinks, including earlier references. Deleting a target leaves ordinary references broken and ineligible for rebinding by title. Tag references retain the tag and revert to pre-references eligible for automatic resolution. Keep existing targets when a notebook is closed or its index is unavailable.
 
 ## Documents and indexes
 

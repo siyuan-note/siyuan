@@ -249,7 +249,116 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​). В настольной версии нажатие на тег показывает совпадающие блоки содержимого в глобальном поиске. Чтобы убрать тег с блока, просто удалите его внутри этого блока."
+					"Data": "​). По умолчанию нажатие на тег открывает глобальный поиск. В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Действие при нажатии на тег"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно выбрать обратные ссылки. Для второго действия удерживайте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в macOS) при нажатии или откройте меню тега. Чтобы добавить тег к поиску, удерживайте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в macOS). Чтобы убрать тег с блока, просто удалите его внутри этого блока."
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-qwy434z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-qwy434z",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Теги как ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в тех же настройках, чтобы связывать новые теги в тексте с документами по полному имени тега. Если в целевом блокноте нет документа с таким именем, ссылка остаётся предварительной. Единственное совпадение связывается автоматически. Если совпадений несколько, выберите документ на панели предварительных ссылок. Старые теги и теги в заголовке документа видны в обратных ссылках тега и не увеличивают счётчик ссылок. Для просмотра вложенных тегов выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Включать вложенные теги"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в фильтре."
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-mk7qq07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-mk7qq07",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При переименовании тега меняются и названия документов, связанных с ним и его вложенными тегами. Перед подтверждением проверьте их число. После удаления документа ссылки из тегов снова становятся предварительными и могут связаться автоматически. При удалении тега документ сохраняется."
 				}
 			]
 		},

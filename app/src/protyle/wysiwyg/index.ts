@@ -1,3 +1,4 @@
+import {appendTagNavigation, openTagTarget} from "../../util/tagNavigation";
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindEditorFocusMemory} from "../util/editorFocusMemory";
 import {recordNativeInputUndo} from "./nativeInputUndo";
@@ -121,9 +122,7 @@ import {pushBack, pushBackByClick} from "../../util/backForward";
 import {bindTouchNavigation} from "./touchNavigation";
 import {openTouchReference} from "./touchReference";
 import {openFileById} from "../../editor/util";
-import {openGlobalSearch} from "../../search/util";
 /// #else
-import {popSearch} from "../../mobile/menu/search";
 /// #endif
 import {
     copyPlainText,
@@ -4035,6 +4034,32 @@ export class WYSIWYG {
                 if (types.length > 0) {
                     removeSearchMark(target);
                 }
+                if (types.includes("tag") && (types.includes("pre-block-ref") || types.includes("block-ref") || protyle.disabled)) {
+                    event.preventDefault();
+                    toggleMenu({
+                        target,
+                        toggle: false,
+                        build: menu => {
+                            appendTagNavigation(protyle.app, getSemanticInlineVisibleText(target));
+                            const pending = types.includes("pre-block-ref");
+                            if (!protyle.disabled) {
+                                menu.append(new MenuItem({
+                                    icon: "iconLink",
+                                    label: pending ? window.siyuan.languages.preBlockRef : window.siyuan.languages.ref,
+                                    click: () => {
+                                        if (pending) {
+                                            openPreBlockRef(protyle, target);
+                                        } else {
+                                            refMenu(protyle, target);
+                                        }
+                                    },
+                                }).element);
+                            }
+                        },
+                        show: menu => menu.popup({x, y}),
+                    });
+                    return false;
+                }
                 if (types.includes("pre-block-ref") && !protyle.disabled) {
                     event.preventDefault();
                     openPreBlockRef(protyle, target);
@@ -5174,6 +5199,15 @@ export class WYSIWYG {
                 event.stopPropagation();
                 return;
             }
+            const tagElement = hasClosestByAttribute(event.target, "data-type", "tag");
+            if (tagElement && !event.shiftKey && !window.getSelection()?.toString()) {
+                openTagTarget(protyle.app, getSemanticInlineVisibleText(tagElement), event);
+                /// #if !MOBILE
+                hideElements(["dialog"]);
+                /// #endif
+                return;
+            }
+
             const preRef = hasClosestByAttribute(event.target, "data-type", "pre-block-ref");
             if (preRef && !protyle.disabled && !window.getSelection()?.toString()) {
                 event.preventDefault();
@@ -5364,26 +5398,6 @@ export class WYSIWYG {
                     index,
                     rect: aElement.getBoundingClientRect()
                 });
-                return;
-            }
-
-            const tagElement = hasClosestByAttribute(event.target, "data-type", "tag");
-            if (tagElement && !event.altKey && !event.shiftKey && range.toString() === "") {
-                const tagName = getSemanticInlineVisibleText(tagElement);
-                /// #if !MOBILE
-                openGlobalSearch(protyle.app, `#${tagName}#`, !ctrlIsPressed, {method: 0});
-                hideElements(["dialog"]);
-                /// #else
-                popSearch(protyle.app, {
-                    hasReplace: false,
-                    method: 0,
-                    hPath: "",
-                    idPath: [],
-                    k: `#${tagName}#`,
-                    r: "",
-                    page: 1,
-                });
-                /// #endif
                 return;
             }
 

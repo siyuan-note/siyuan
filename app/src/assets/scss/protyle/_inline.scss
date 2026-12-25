@@ -250,7 +250,7 @@ html[data-frontend="browser-mobile"] .pre-ref {
     }
   }
 
-  span[data-type~="pre-block-ref"] {
+  span[data-type~="pre-block-ref"]:not([data-type~="tag"]) {
     color: color-mix(in srgb, var(--b3-protyle-inline-blockref-color) 68%, var(--b3-theme-on-surface));
     cursor: pointer;
     border-bottom: 1px dotted currentColor;
@@ -266,7 +266,7 @@ html[data-frontend="browser-mobile"] .pre-ref {
     background-color: var(--b3-theme-secondary);
   }
 
-  span[data-type~="block-ref"]:not(.av__celltext),
+  span[data-type~="block-ref"]:not(.av__celltext, [data-type~="tag"]),
   span[data-type~="file-annotation-ref"] {
     --protyle-ref-line-color: var(--b3-protyle-inline-blockref-color);
     transition: var(--b3-transition);
@@ -276,7 +276,7 @@ html[data-frontend="browser-mobile"] .pre-ref {
     --protyle-ref-line-color: var(--b3-protyle-inline-fileref-color);
   }
 
-  span[data-type~="block-ref"]:not(.av__celltext),
+  span[data-type~="block-ref"]:not(.av__celltext, [data-type~="tag"]),
   span[data-type~="file-annotation-ref"] {
     // 按固定长度绘制虚线，并在换行后的每段文字下方重复显示。
     padding-bottom: 2px;
@@ -290,7 +290,7 @@ html[data-frontend="browser-mobile"] .pre-ref {
   }
 
   span[data-type="virtual-block-ref"]:hover,
-  span[data-type~="block-ref"]:not(.av__celltext):hover,
+  span[data-type~="block-ref"]:not(.av__celltext, [data-type~="tag"]):hover,
   span[data-type~="file-annotation-ref"]:hover {
     background-color: var(--b3-list-hover);
     border-radius: 2px;

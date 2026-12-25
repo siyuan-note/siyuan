@@ -238,7 +238,116 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​) を開きます。デスクトップ版でタグをクリックすると、一致するコンテンツブロックがグローバル検索に表示されます。タグを解除するには、タグの右クリックメニューやドロップダウンメニューから削除を選ぶか、コンテンツブロック内のタグを削除します。"
+					"Data": "​) を開きます。タグをクリックすると、既定ではグローバル検索が開きます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "タグのクリック動作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でバックリンクを優先できます。もう一方の操作は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながらクリックするか、タグメニューから選びます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながらクリックすると検索条件に追加されます。タグを解除するには、タグの右クリックメニューやドロップダウンメニューから削除を選ぶか、コンテンツブロック内のタグを削除します。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-jo4cqmj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-jo4cqmj",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同じ設定で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "タグを参照として使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にすると、新しいインラインタグはタグの完全な名前と同名の文書を参照します。対象のノートブックに文書がない場合は事前参照となり、該当する文書が 1 件になると自動的にリンクされます。複数ある場合は事前参照パネルで選択できます。既存のタグと文書上部のタグもバックリンクに表示されますが、参照数には含まれません。フィルターの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "子タグを含める"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で下位のタグも表示できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-vlnx3uo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-vlnx3uo",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグの名前を変更すると、子タグも含めてリンク先の文書名が変わります。確定前に件数を確認してください。文書を削除するとタグは事前参照に戻り、再び自動でリンクされます。タグを削除しても文書は残ります。"
 				}
 			]
 		},

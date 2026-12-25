@@ -250,13 +250,21 @@ func linkTagSpans(blocks []*Block, nodes *[]*GraphNode, links *[]*GraphLink, tag
 		tagSpansByBlock[blockID] = append(tagSpansByBlock[blockID], tagSpan)
 	}
 
-	// 按块查找标签，保持块顺序、标签顺序和重复连线。
+	// 保留普通标签原有连线。标签式引用在同一来源节点只绘制一条标签边，引用边仍由块引用生成。
+	linked := map[[2]string]bool{}
 	for _, block := range blocks {
 		blockID := block.ID
 		if isGlobal { // 全局关系图将标签链接到文档块上。
 			blockID = block.RootID
 		}
 		for _, tagSpan := range tagSpansByBlock[blockID] {
+			if strings.Contains(tagSpan.Type, "block-ref") {
+				pair := [2]string{tagSpan.Content, blockID}
+				if linked[pair] {
+					continue
+				}
+				linked[pair] = true
+			}
 			*links = append(*links, &GraphLink{
 				From: tagSpan.Content,
 				To:   blockID,

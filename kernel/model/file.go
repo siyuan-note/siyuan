@@ -2572,6 +2572,9 @@ func removeDoc(box *Box, p string, luteEngine *lute.Lute) (ret *parse.Tree, err 
 		"ids": removeIDs,
 	}
 	util.PushEvent(evt)
+	if err := restoreDeletedTagRefs(box.ID, allRemoveRootIDs); err != nil {
+		logging.LogErrorf("restore deleted tag references failed: %s", err)
+	}
 	task.AppendTask(task.DatabaseIndex, removeDoc0, ret)
 	return
 }

@@ -152,6 +152,9 @@ func NormalizeEditor(editor *Editor) *Editor {
 	if editor.FloatWindowMode < 0 || editor.FloatWindowMode > 2 {
 		editor.FloatWindowMode = defaults.FloatWindowMode
 	}
+	if editor.TagClickMode != 1 {
+		editor.TagClickMode = defaults.TagClickMode
+	}
 	if editor.RefCloseAction < 0 || editor.RefCloseAction > 1 {
 		editor.RefCloseAction = defaults.RefCloseAction
 	}

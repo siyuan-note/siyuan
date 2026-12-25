@@ -192,11 +192,11 @@ func validateBacklinkDatabaseFilters(attrView *av.AttributeView, filters []*av.V
 // 候选忽略当前数据库条件，保留其他来源限制，只返回确实绑定引用来源的数据库元数据。
 func GetBacklinkDatabases(id, keyword, boxID string, containChildren bool, filter *BacklinkSourceFilter) ([]*BacklinkDatabase, error) {
 	ret := []*BacklinkDatabase{}
-	definition := sql.GetBlockInBox(id, boxID)
+	definition := backlinkDefinition(id, boxID, false)
 	if definition == nil {
 		return ret, nil
 	}
-	refs := sql.QueryRefsByDefIDInBox(id, containChildren, boxID)
+	refs := backlinkReferences(id, containChildren, boxID, false, filter)
 	var ids []string
 	for _, ref := range refs {
 		ids = append(ids, ref.BlockID)

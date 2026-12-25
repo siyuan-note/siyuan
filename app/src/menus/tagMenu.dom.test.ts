@@ -82,7 +82,7 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
             let transaction = "";
             let transactionCount = 0;
             const dependencies = {
-                Constants, MenuItem, focusByWbr, focusByRange,
+                Constants, MenuItem, focusByWbr, focusByRange, appendTagNavigation() {},
                 ...marker,
                 hasClosestBlock: (element: Element) => element.closest('[data-type="NodeParagraph"]'),
                 hideElements() {}, dayjs: () => ({format: () => "20261002180000"}),

@@ -45,7 +45,7 @@ export class TagTree {
         element: HTMLElement;
         input: HTMLInputElement;
         mobile?: boolean;
-        open: (label: string) => void;
+        open: (label: string, event: MouseEvent) => void;
         menu: (element: HTMLElement, event: MouseEvent, label: string) => void;
         setLoading: (loading: boolean) => void;
     }) {
@@ -300,7 +300,7 @@ export class TagTree {
         } else {
             this.selected = label;
             this.render();
-            this.options.open(label);
+            this.options.open(label, event);
         }
     };
 

@@ -411,6 +411,7 @@ func registerBookmarkRoutes(ginServer *gin.Engine) {
 // registerTagRoutes 注册本域的契约路由。
 func registerTagRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/tag/getTag", contractRouteHandlers(apicontract.GetTag, getTag)...)
+	ginServer.Handle("POST", "/api/tag/getTagReference", contractRouteHandlers(apicontract.GetTagReference, getTagReference)...)
 	ginServer.Handle("POST", "/api/tag/renameTag", contractRouteHandlers(apicontract.RenameTag, renameTag)...)
 	ginServer.Handle("POST", "/api/tag/reorderTag", contractRouteHandlers(apicontract.ReorderTag, reorderTag)...)
 	ginServer.Handle("POST", "/api/tag/removeTag", contractRouteHandlers(apicontract.RemoveTag, removeTag)...)

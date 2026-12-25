@@ -49,7 +49,7 @@ import {
     isBuiltinInlineStyleVisible,
     TBuiltinInlineStyleID,
 } from "../toolbar/inlineStyle";
-import {buildSemanticInlineHTML} from "../util/inlineElementMarker";
+import {newTagHTML} from "../util/tagReference";
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {areProtylePluginExtensionsEnabled} from "../runtimeCapabilities";
 import {
@@ -657,7 +657,7 @@ export const hintTag = (key: string, protyle: IProtyle): IHintData[] => {
         response.data.tags.forEach((item: string) => {
             const value = item.replace(/<mark>/g, "").replace(/<\/mark>/g, "");
             dataList.push({
-                value: buildSemanticInlineHTML("tag", value),
+                value: newTagHTML(protyle, value),
                 html: `<div class="b3-list-item__text">${item}</div>`,
             });
             if (value === response.data.k) {
@@ -666,7 +666,7 @@ export const hintTag = (key: string, protyle: IProtyle): IHintData[] => {
         });
         if (response.data.k && !hasKey) {
             dataList.splice(0, 0, {
-                value: buildSemanticInlineHTML("tag", response.data.k),
+                value: newTagHTML(protyle, response.data.k),
                 html: `<div class="b3-list-item__text">${window.siyuan.languages.newTag} <mark>${escapeHtml(response.data.k)}</mark></div>`,
             });
             if (dataList.length > 1) {

@@ -117,7 +117,7 @@ func excludeBacklinkEntries(entries []*Block, refs map[string]map[string]bool, e
 // GetBacklinkRefDefs 返回应用引用排除前的候选，已选目标即使不再出现也保留。
 func GetBacklinkRefDefs(id, keyword string, containChildren bool, boxID string, filter *BacklinkSourceFilter) (ret []*BacklinkRefDef, err error) {
 	ret = []*BacklinkRefDef{}
-	block := sql.GetBlockInBox(id, boxID)
+	block := backlinkDefinition(id, boxID, false)
 	if nil == block {
 		return
 	}
@@ -128,7 +128,7 @@ func GetBacklinkRefDefs(id, keyword string, containChildren bool, boxID string, 
 		copyFilter.ExcludedRefDefIDs = nil
 		filter = &copyFilter
 	}
-	refs := removeDuplicatedRefs(sql.QueryRefsByDefIDInBox(id, containChildren, boxID))
+	refs := removeDuplicatedRefs(backlinkReferences(id, containChildren, boxID, false, filter))
 	var keywords []string
 	if keyword = strings.TrimSpace(keyword); "" != keyword {
 		keywords = strings.Split(keyword, " ")

@@ -338,8 +338,11 @@ type SettingEditor struct {
 	AutoDirection       bool     `json:"autoDirection" api:"optional,nullable"`
 	Spellcheck          bool     `json:"spellcheck" api:"optional,nullable"`
 	SpellcheckLanguages []string `json:"spellcheckLanguages" api:"optional,nullable"`
-	HashTagSearch       *bool    `json:"hashTagSearch" api:"optional,nullable"`
-	OnlySearchForDoc    bool     `json:"onlySearchForDoc" api:"optional,nullable"`
+	// TagAsRef 只作用于新输入的行级标签。TagClickMode 为 0 时优先搜索，为 1 时优先打开反链。
+	TagAsRef         bool  `json:"tagAsRef" api:"optional,nullable"`
+	TagClickMode     int   `json:"tagClickMode" api:"optional,nullable"`
+	HashTagSearch    *bool `json:"hashTagSearch" api:"optional,nullable"`
+	OnlySearchForDoc bool  `json:"onlySearchForDoc" api:"optional,nullable"`
 	// RefCloseAction 仅适用于手动完成自动闭合的双括号。0（默认）沿用同名文档、日记或新建文档；1 在目标笔记本内按标题匹配，未找到时插入预引用，重名时手选。其他值和 null 恢复默认。
 	RefCloseAction int `json:"refCloseAction" api:"optional,nullable"`
 	// AutoCloseRefBrackets 默认关闭；启用后自动补全 ]] 或 】】，手动键入闭合符时按 RefCloseAction 完成引用。

@@ -192,7 +192,7 @@ func backlinkSourceFilterModel(filter *apicontract.BacklinkSourceFilter) *model.
 	if filter == nil {
 		return nil
 	}
-	ret := &model.BacklinkSourceFilter{DailyNote: filter.DailyNote, ExcludeSelf: filter.ExcludeSelf,
+	ret := &model.BacklinkSourceFilter{ReferenceKind: filter.ReferenceKind, IncludeSubtags: filter.IncludeSubtags, DailyNote: filter.DailyNote, ExcludeSelf: filter.ExcludeSelf,
 		ExcludedRefDefIDs: filter.ExcludedRefDefIDs, ExcludedNotebookIDs: filter.ExcludedNotebookIDs}
 	if filter.Database != nil {
 		ret.Database = &model.BacklinkDatabaseFilter{AvID: filter.Database.AvID,

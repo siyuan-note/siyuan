@@ -241,7 +241,116 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​）。在桌面端點選標籤，會在全域搜尋中顯示相符的內容區塊。若要移除內容區塊上的標籤，直接在區塊中刪除該標籤即可。"
+					"Data": "​）。點選標籤預設開啟全域搜尋。可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤點擊行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中改為優先開啟反向連結面板。按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）點選可執行另一種操作，也可從標籤選單選擇。按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）點選可組合搜尋。若要移除內容區塊上的標籤，直接在區塊中刪除該標籤即可。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-2l0tp0i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-2l0tp0i",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一位置啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤作為引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，新輸入的行內標籤會依完整標籤名稱關聯文件。目標筆記本中沒有同名文件時保留為預引用，出現唯一符合的文件時自動關聯。有多篇同名文件時可在預引用面板中選擇。既有標籤和文件頂端的標籤也會出現在標籤反向連結中，不增加實際引用次數。可在篩選選單中勾選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子標籤"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看下層標籤。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-c72meyb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-c72meyb",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新命名標籤會同時重新命名該標籤及其子標籤關聯的文件，確認前請核對文件數量。刪除關聯文件後，標籤式引用會退回預引用，日後可再次自動關聯。刪除標籤會保留文件。"
 				}
 			]
 		},

@@ -462,6 +462,8 @@ func settingEditorPayload(value *conf.Editor) *apicontract.SettingEditor {
 	result.AutoDirection = value.AutoDirection
 	result.Spellcheck = value.Spellcheck
 	result.SpellcheckLanguages = value.SpellcheckLanguages
+	result.TagAsRef = value.TagAsRef
+	result.TagClickMode = value.TagClickMode
 	result.HashTagSearch = value.HashTagSearch
 	result.OnlySearchForDoc = value.OnlySearchForDoc
 	result.AutoCloseRefBrackets = value.AutoCloseRefBrackets

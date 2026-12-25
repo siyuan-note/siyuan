@@ -1,7 +1,7 @@
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindPanelSearch} from "../../layout/dock/panelSearch";
 import {TagTree} from "../../layout/dock/TagTree";
-import {popSearch} from "../menu/search";
+import {openTagTarget} from "../../util/tagNavigation";
 import type {App} from "../../index";
 import {openTagMenu} from "../../menus/tag";
 import {appendTagSortMenu} from "../../layout/dock/tagSortMenu";
@@ -41,16 +41,8 @@ export class MobileTags {
             element: this.element.querySelector<HTMLElement>(".tagList"),
             input: inputElement,
             mobile: true,
-            open: label => popSearch(app, {
-                hasReplace: false,
-                method: 0,
-                hPath: "",
-                idPath: [],
-                k: `#${label}#`,
-                r: "",
-                page: 1,
-            }),
-            menu: openTagMenu,
+            open: (label, event) => openTagTarget(app, label, event),
+            menu: (element, event, label) => openTagMenu(element, event, label, app),
             setLoading: loading => loadingElement.classList.toggle("fn__none", !loading),
         });
         this.element.addEventListener("click", (event) => {

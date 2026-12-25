@@ -16,7 +16,7 @@ import {registerMobileSecondaryEditor} from "../../mobile/util/secondaryEditors"
 /// #endif
 import {fetchPost} from "../../util/fetch";
 import {Constants} from "../../constants";
-import {isPhablet, updateHotkeyAfterTip} from "../../protyle/util/compatibility";
+import {isPhablet, setStorageVal, updateHotkeyAfterTip} from "../../protyle/util/compatibility";
 import {Protyle} from "../../protyle";
 import {MenuItem} from "../../menus/Menu";
 import type {App} from "../../index";
@@ -218,7 +218,7 @@ export class BacklinkContent extends Model {
         this.rootId = options.rootId;
         this.notebookId = options.notebookId || "";
         this.type = options.type;
-        this.onlyBacklinks = !!options.onlyBacklinks;
+        this.onlyBacklinks = !!options.onlyBacklinks || this.blockId?.startsWith("tag:");
         this.surface = options.surface || options.type;
         this.ownerProtyle = options.ownerProtyle;
         this.emptyChange = options.emptyChange;
@@ -555,6 +555,7 @@ export class BacklinkContent extends Model {
 
     private setViewStateHost(blockID: string) {
         this.mentionCache.clear();
+        delete this.sourceFilter.includeSubtags;
         this.clearReadingAnchorTimers();
         const previousReady = this.viewStateReady;
         const previous = this.viewState;
@@ -571,6 +572,21 @@ export class BacklinkContent extends Model {
                 }
             }
             if (generation !== this.viewStateGeneration || !blockID) {
+                return;
+            }
+            if (blockID.startsWith("tag:")) {
+                if (window.siyuan.config.editor.tagAsRef) {
+                    const saved = window.siyuan.storage[Constants.LOCAL_TAG_SUBTAGS]?.[blockID];
+                    if (typeof saved === "boolean") {
+                        this.sourceFilter.includeSubtags = saved;
+                    } else {
+                        await fetchPost("/api/tag/getTagReference", {label: decodeURIComponent(blockID.slice(4))}, response => {
+                            if (!this.destroyed && generation === this.viewStateGeneration && response.code === 0) {
+                                this.sourceFilter.includeSubtags = !response.data.direct;
+                            }
+                        });
+                    }
+                }
                 return;
             }
             const service = new ViewStateService({
@@ -611,7 +627,7 @@ export class BacklinkContent extends Model {
 
     private handelCallback() {
         /// #if !MOBILE
-        if (this.type === "local") {
+        if (this.type === "local" && !this.blockId.startsWith("tag:")) {
             fetchPost("/api/block/checkBlockExist", {id: this.blockId}, existResponse => {
                 if (!existResponse.data) {
                     this.parent.parent.removeTab(this.parent.id);
@@ -995,7 +1011,7 @@ export class BacklinkContent extends Model {
     private updateSourceFilterButton() {
         this.element.querySelector('[data-type="sourceFilter"]')?.classList.toggle(
             "block__icon--active",
-            Boolean(getBacklinkSourceFilterParam(this.sourceFilter)) ||
+            Boolean(getBacklinkSourceFilterParam({...this.sourceFilter, includeSubtags: this.sourceFilter.includeSubtags || undefined})) ||
             normalizeBacklinkFoldTypes(this.viewState?.get("foldedBlockTypes")).length > 0,
         );
     }
@@ -1075,6 +1091,35 @@ export class BacklinkContent extends Model {
                         this.applySourceFilter({...this.sourceFilter, dailyNote: value});
                     }
                 }));
+                if (!isEncryptedBox(this.notebookId) && !window.siyuan.isPublish) {
+                    const lang = window.siyuan.languages;
+                    const kinds: IBacklinkSourceFilter["referenceKind"][] = [undefined, "block", "tag"];
+                    window.siyuan.menus.menu.append(new MenuItem({
+                        label: lang.referenceKind,
+                        icon: "iconLink",
+                        type: "submenu",
+                        submenu: kinds.map((kind, index) => ({
+                            label: [lang.all, lang.blockReferenceKind, lang.tagReferenceKind][index],
+                            checked: this.sourceFilter.referenceKind === kind,
+                            iconHTML: "",
+                            click: () => this.applySourceFilter({...this.sourceFilter, referenceKind: kind}),
+                        })),
+                    }).element);
+                    if (window.siyuan.config.editor.tagAsRef && this.blockId?.startsWith("tag:")) {
+                        window.siyuan.menus.menu.append(new MenuItem({
+                            label: lang.includeSubtags,
+                            checked: !!this.sourceFilter.includeSubtags,
+                            click: () => {
+                                const includeSubtags = !this.sourceFilter.includeSubtags;
+                                const key = Constants.LOCAL_TAG_SUBTAGS;
+                                const choices = {...window.siyuan.storage[key], [this.blockId]: includeSubtags};
+                                window.siyuan.storage[key] = choices;
+                                setStorageVal(key, choices);
+                                this.applySourceFilter({...this.sourceFilter, includeSubtags});
+                            },
+                        }).element);
+                    }
+                }
                 const notebookSubmenu: IMenu[] = [{
                     checked: this.sourceFilter.excludedNotebookIDs.length === 0,
                     iconHTML: "",
@@ -2001,6 +2046,10 @@ export class BacklinkContent extends Model {
 
     public refresh() {
         this.clearIndexRefresh();
+        if (this.blockId?.startsWith("tag:")) {
+            this.searchBacklinks(false, true);
+            return;
+        }
         if (!this.blockId) {
             return;
         }

@@ -163,11 +163,11 @@ func globalBacklinkAnchor(node *ast.Node, targets map[string]bool) string {
 }
 
 func collectGlobalBacklinks(query GlobalBacklinkQuery, accessible func(string) bool) ([]*GlobalBacklinkItem, error) {
-	definition := sql.GetBlockInBox(query.ID, query.Notebook)
+	definition := backlinkDefinition(query.ID, query.Notebook, query.ForPublish)
 	if definition == nil {
 		return []*GlobalBacklinkItem{}, nil
 	}
-	refs := sql.QueryRefsByDefIDInBox(query.ID, query.ContainChildren, query.Notebook)
+	refs := backlinkReferences(query.ID, query.ContainChildren, query.Notebook, query.ForPublish, query.SourceFilter)
 	targets := map[string]map[string]bool{}
 	var ids []string
 	for _, ref := range refs {
@@ -355,7 +355,7 @@ func GetGlobalBacklinkContexts(query GlobalBacklinkQuery, token string, ids []st
 			var cached bool
 			if avTargets, cached = avTargetsByRoot[location.RootID]; !cached {
 				if !avRefsLoaded {
-					avRefs = sql.QueryRefsByDefIDInBox(query.ID, query.ContainChildren, query.Notebook)
+					avRefs = backlinkReferences(query.ID, query.ContainChildren, query.Notebook, query.ForPublish, query.SourceFilter)
 					avRefsLoaded = true
 				}
 				avTargets = backlinkAttributeViewTargets(tree, avRefs, accessible)

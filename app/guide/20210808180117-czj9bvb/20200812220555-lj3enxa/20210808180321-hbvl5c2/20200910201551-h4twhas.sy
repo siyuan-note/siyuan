@@ -247,7 +247,116 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​）。在桌面端点击标签，会在全局搜索中显示匹配的内容块。要移除内容块上的标签，直接在块中删除该标签即可。"
+					"Data": "​）。点击标签默认打开全局搜索。可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签点击行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中改为优先打开反链面板。按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）点击可执行另一种操作，也可以从标签菜单中选择。按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）点击可组合搜索。要移除内容块上的标签，直接在块中删除该标签即可。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-qeefxi2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-qeefxi2",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在同一位置启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签作为引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，新输入的行级标签会按完整标签名关联文档。目标笔记本中没有同名文档时保留为预引用，出现唯一匹配时自动关联。有多篇同名文档时可在预引用面板中选择。历史标签和文档顶部的标签也会出现在标签反链中，不增加实际引用计数。可在筛选菜单中勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子标签"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看下级标签。"
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-x84brcs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-x84brcs",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重命名标签会同时重命名该标签及其子标签关联的文档，确认前请核对文档数量。删除关联文档后，标签式引用会退回预引用，以后可再次自动关联。删除标签会保留文档。"
 				}
 			]
 		},

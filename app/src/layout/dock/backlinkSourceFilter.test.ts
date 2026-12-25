@@ -41,3 +41,14 @@ describe("backlink source filter", () => {
         assert.deepEqual(filter.excludedRefDefIDs, [id]);
     });
 });
+
+it("tag source filters preserve an explicit opt-out for a virtual parent", () => {
+    const filter = createBacklinkSourceFilter();
+    for (const referenceKind of ["tag", "block"] as const) {
+        for (const includeSubtags of [false, true]) {
+            const source = {...filter, referenceKind, includeSubtags};
+            assert.deepEqual(getBacklinkSourceFilterParam(source), source);
+        }
+    }
+    assert.equal(getBacklinkSourceFilterParam(filter), undefined);
+});

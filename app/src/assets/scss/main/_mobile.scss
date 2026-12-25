@@ -2431,13 +2431,6 @@ body.mobile-topbar--merged {
       opacity: .38;
     }
   }
-
-  &--only-backlinks {
-    > .backlinkMList__header,
-    > .backlinkMList {
-      display: none !important;
-    }
-  }
 }
 
 .mobile-command-panel {

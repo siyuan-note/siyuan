@@ -41,6 +41,9 @@ type BacklinkDocumentRequest struct {
 }
 
 type BacklinkSourceFilter struct {
+	// ReferenceKind 留空合并来源，block 只列普通引用，tag 只列标签。IncludeSubtags 只扩展标签汇总范围。
+	ReferenceKind       string                  `json:"referenceKind" api:"optional,nullable"`
+	IncludeSubtags      *bool                   `json:"includeSubtags" api:"optional,nullable"`
 	DailyNote           string                  `json:"dailyNote" api:"optional,nullable,ignoretype"`
 	ExcludeSelf         bool                    `json:"excludeSelf" api:"optional,nullable"`
 	ExcludedRefDefIDs   []string                `json:"excludedRefDefIDs" api:"optional,nullable,filterstrings"`
@@ -162,6 +165,8 @@ func decodeBacklinkSourceFilter(raw json.RawMessage) *BacklinkSourceFilter {
 		// 非法数据库条件仍保留启用状态，由模型拒绝匹配，避免静默退回全部反链。
 		_ = json.Unmarshal(raw, filter.Database)
 	}
+	_ = json.Unmarshal(fields["referenceKind"], &filter.ReferenceKind)
+	_ = json.Unmarshal(fields["includeSubtags"], &filter.IncludeSubtags)
 	_ = json.Unmarshal(fields["dailyNote"], &filter.DailyNote)
 	_ = json.Unmarshal(fields["excludeSelf"], &filter.ExcludeSelf)
 	for _, field := range []struct {

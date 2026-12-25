@@ -74,9 +74,19 @@ type RemoveTagRequest struct {
 	Label string `json:"label"`
 }
 
+type TagReferenceRequest struct {
+	Label string `json:"label"`
+}
+type TagReferenceInfo struct {
+	Direct    bool `json:"direct"`
+	Documents int  `json:"documents"`
+}
+
 type RenameTagRequest struct {
-	OldLabel string `json:"oldLabel"`
-	NewLabel string `json:"newLabel" api:"trim"`
+	// Documents 可选，提供后在写入前核对受影响的文档数。
+	Documents *int   `json:"documents" api:"optional,nullable"`
+	OldLabel  string `json:"oldLabel"`
+	NewLabel  string `json:"newLabel" api:"trim"`
 }
 
 type BatchSetBlockAttrsRequest struct {

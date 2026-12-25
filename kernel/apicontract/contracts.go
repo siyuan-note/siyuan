@@ -410,7 +410,9 @@ var (
 	RemoveTag      = define[RemoveTagRequest, Null]("removeTag", "/api/tag/removeTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	// 精确匹配标签及其子标签前缀，通过单笔可撤销事务改名并广播编辑操作；成功仍返回 null。
 	// 无匹配时不写入；源快照变化时拒绝提交，保留并发编辑。自动收集保留已有条目和字段。
-	RenameTag = define[RenameTagRequest, Null]("renameTag", "/api/tag/renameTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+	// GetTagReference 返回标签是否直接使用及重命名时受影响的不同文档数，包含子标签。仅限普通笔记本。
+	GetTagReference = define[TagReferenceRequest, TagReferenceInfo]("getTagReference", "/api/tag/getTagReference", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
+	RenameTag       = define[RenameTagRequest, Null]("renameTag", "/api/tag/renameTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	// 按未转义的完整标签路径移动同级标签，允许虚拟父标签。保存手动排序，其他排序方式不受影响。
 	ReorderTag = define[ReorderTagRequest, Null]("reorderTag", "/api/tag/reorderTag", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 )

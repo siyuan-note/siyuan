@@ -696,6 +696,13 @@
 }
 
 .sy__backlink {
+  &--only-backlinks {
+    > .backlinkMList__header,
+    > .backlinkMList {
+      display: none;
+    }
+  }
+
   .backlinkList__source {
     appearance: none;
     display: block;

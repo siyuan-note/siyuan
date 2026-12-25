@@ -1205,7 +1205,8 @@ export const entryCatalog: IEntryCatalogSection[] = [
         children: [
             node("tag", lang("tag")),
             separator("separator_1"),
-            node("search", lang("search")),
+            node("search", lang("globalSearch")),
+            node("backlinks", lang("backlinks")),
             node("rename", lang("rename")),
             separator("separator_2"),
             node("turnIntoText", lang("text")),

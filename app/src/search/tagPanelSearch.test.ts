@@ -7,7 +7,8 @@ import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescri
 
 const load = <T>(file: string, modules: Record<string, unknown>, window: unknown): T => {
     const exports = {};
-    const source = readFileSync(join(__dirname, file), "utf8");
+    const {parse} = require("ifdef-loader/preprocessor");
+    const source = parse(readFileSync(join(__dirname, file), "utf8"), {MOBILE: false, BROWSER: false}, false, true);
     runInNewContext(transpileModule(source, {
         compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022},
     }).outputText, {exports, require: (id: string) => modules[id] || {}, window, HTMLElement: class {}, location: {port: "6806"}});
@@ -16,9 +17,8 @@ const load = <T>(file: string, modules: Record<string, unknown>, window: unknown
 
 test("desktop tag clicks use global search and preserve modifier matching", () => {
     const window = {siyuan: {
-        config: {keymap: {editor: {general: {expand: {}, collapse: {}}}, general: {closeTab: {}}},
+        config: {editor: {tagClickMode: 0}, keymap: {editor: {general: {expand: {}, collapse: {}}}, general: {closeTab: {}}},
             fileTree: {noSplitScreenWhenOpenTab: true}},
-        ctrlIsPressed: false,
         languages: {tag: "Tag", search: "Search"},
         storage: {search: {k: "old", method: 2}},
     }};
@@ -44,7 +44,13 @@ test("desktop tag clicks use global search and preserve modifier matching", () =
     const {newTab} = load<typeof import("../editor/util")>("../editor/util.ts", {
         "../layout/Tab": {Tab: class { constructor(public options: unknown) {} }},
     }, window);
-    let clickTag: (label: string) => void;
+    const backlinks: string[] = [];
+    const navigation = load<typeof import("../util/tagNavigation")>("../util/tagNavigation.ts", {
+        "../protyle/util/compatibility": {isOnlyMeta: (event: MouseEvent) => event.ctrlKey},
+        "../search/util": {openGlobalSearch},
+        "../layout/dock/util": {openBacklink: ({blockId}: {blockId: string}) => backlinks.push(blockId)},
+    }, window);
+    let clickTag: (label: string, event?: Partial<MouseEvent>) => void;
     const {Tag} = load<typeof import("../layout/dock/Tag")>("../layout/dock/Tag.ts", {
         "../Model": {Model: class { public connect() {} }},
         "./TagTree": {TagTree: class {
@@ -53,7 +59,7 @@ test("desktop tag clicks use global search and preserve modifier matching", () =
         }},
         "./panelSearch": {bindPanelSearch() {}},
         "../../protyle/util/compatibility": {updateHotkeyAfterTip: () => ""},
-        "../../search/util": {openGlobalSearch},
+        "../../util/tagNavigation": navigation,
     }, window);
     const control = {addEventListener() {}};
     const tab = {panelElement: {...control, classList: {add() {}}, querySelector: () => control}};
@@ -69,9 +75,14 @@ test("desktop tag clicks use global search and preserve modifier matching", () =
     assert.equal(created.options.title, "Search");
     assert.equal(created.options.icon, "iconSearch");
     clickTag("second");
-    window.siyuan.ctrlIsPressed = true;
-    clickTag("third");
-    assert.deepEqual(updates, [["#second#", true], ["#third#", false]]);
+    clickTag("third", {ctrlKey: true});
+    clickTag("parent/child", {altKey: true});
+    window.siyuan.config.editor.tagClickMode = 1;
+    clickTag("fourth");
+    clickTag("fifth", {altKey: true});
+    clickTag("sixth", {ctrlKey: true});
+    assert.deepEqual(backlinks, ["tag:parent%2Fchild", "tag:fourth"]);
+    assert.deepEqual(updates, [["#second#", true], ["#third#", false], ["#fifth#", true], ["#sixth#", false]]);
     assert.equal(activeHead, headElement);
     assert.equal(tabCount, 1);
 });

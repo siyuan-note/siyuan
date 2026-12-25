@@ -23,7 +23,7 @@ func validateBacklinkDatabaseRequest(c *gin.Context, filter *model.BacklinkSourc
 }
 
 var getBacklinkDatabases = contractHandler(apicontract.GetBacklinkDatabases, func(c *gin.Context, request apicontract.BacklinkDatabasesRequest) apicontract.Response[[]*apicontract.BacklinkDatabase] {
-	if !ast.IsNodeIDPattern(request.ID) {
+	if !ast.IsNodeIDPattern(request.ID) && !(model.IsTagBacklink(request.ID) && request.Notebook == "") {
 		return apicontract.Failure[[]*apicontract.BacklinkDatabase](-1, "invalid block ID")
 	}
 	if model.IsReadOnlyRoleContext(c) || isEncryptedNotebookDeniedForPublish(c, request.Notebook) {

@@ -247,7 +247,116 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​). On desktop, click a tag to find matching blocks in global search. To remove a tag from a content block, delete it in the block."
+					"Data": "​). Click a tag to search by default. In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tag click action"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose to open backlinks first. Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) while clicking for the other action, or use the tag menu. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) adds the tag to a combined search. To remove a tag from a content block, delete it in the block."
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-7bmanyf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-7bmanyf",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Use tags as references"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the same settings to link new inline tags to documents. If no document has the full tag name, the tag stays a pre-reference. A unique match in the target notebook resolves it. For multiple matches, choose a document in the pre-reference panel. Older tags and document tags appear in tag backlinks without increasing the reference count. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include subtags"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the filter to see nested tags."
+				}
+			]
+		},
+		{
+			"ID": "20261225090500-t8695z1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-t8695z1",
+				"updated": "20261225090500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Renaming a tag also renames linked documents, including those linked to subtags. Check the count before confirming. Deleting the document turns its tag references back into pre-references that can link again. Deleting the tag keeps the document."
 				}
 			]
 		},

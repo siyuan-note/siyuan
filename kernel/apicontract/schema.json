@@ -20256,6 +20256,26 @@
               "type": "null"
             }
           ]
+        },
+        "includeSubtags": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "referenceKind": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "additionalProperties": false
@@ -50195,6 +50215,16 @@
     "RenameTagRequestInput": {
       "type": "object",
       "properties": {
+        "documents": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "newLabel": {
           "type": "string"
         },
@@ -55585,6 +55615,26 @@
             }
           ]
         },
+        "tagAsRef": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tagClickMode": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "uploadImgMaxWidthPercent": {
           "anyOf": [
             {
@@ -60265,6 +60315,12 @@
             }
           ]
         },
+        "tagAsRef": {
+          "type": "boolean"
+        },
+        "tagClickMode": {
+          "type": "integer"
+        },
         "uploadImgMaxWidthPercent": {
           "anyOf": [
             {
@@ -60365,6 +60421,8 @@
         "rtlFollowLang",
         "spellcheck",
         "spellcheckLanguages",
+        "tagAsRef",
+        "tagClickMode",
         "uploadImgMaxWidthPercent",
         "virtualBlockRef",
         "virtualBlockRefExclude",
@@ -61245,6 +61303,26 @@
               "items": {
                 "type": "string"
               }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tagAsRef": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "tagClickMode": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -69502,6 +69580,34 @@
         "label",
         "name",
         "type"
+      ],
+      "additionalProperties": false
+    },
+    "TagReferenceInfo": {
+      "type": "object",
+      "properties": {
+        "direct": {
+          "type": "boolean"
+        },
+        "documents": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "direct",
+        "documents"
+      ],
+      "additionalProperties": false
+    },
+    "TagReferenceRequestInput": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "label"
       ],
       "additionalProperties": false
     },
@@ -208183,6 +208289,85 @@
                     "type": "null"
                   }
                 ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  -1
+                ]
+              },
+              "data": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "closeTimeout": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "closeTimeout"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "msg": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "code",
+              "msg",
+              "data"
+            ],
+            "additionalProperties": true
+          }
+        ]
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/tag/getTagReference",
+      "handler": "getTagReference",
+      "authorization": [
+        "authenticated",
+        "admin"
+      ],
+      "body": "json",
+      "request": {
+        "$ref": "#/$defs/TagReferenceRequestInput"
+      },
+      "response": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "code": {
+                "type": "integer",
+                "enum": [
+                  0
+                ]
+              },
+              "data": {
+                "$ref": "#/$defs/TagReferenceInfo"
               },
               "msg": {
                 "type": "string"

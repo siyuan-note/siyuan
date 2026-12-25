@@ -907,6 +907,10 @@ declare namespace Config {
          * Whether to search tags when typing `#`
          */
         hashTagSearch: boolean;
+        /** Only newly entered inline tags are references. Defaults to false. */
+        tagAsRef: boolean;
+        /** 0 prefers global search (default), 1 prefers backlinks. Alt/Option reverses the action. */
+        tagClickMode: number;
         /**
          * Whether to enable virtual references
          */

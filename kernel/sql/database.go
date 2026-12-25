@@ -285,7 +285,7 @@ func initDBTables() {
 		logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "create daily note attributes index failed: %s", err)
 	}
 
-	if _, err = db.Exec("DROP TABLE IF EXISTS pre_refs"); err != nil {
+	if _, err = db.Exec("DROP TABLE IF EXISTS tag_refs; DROP TABLE IF EXISTS pre_refs"); err != nil {
 		logging.LogFatalf(logging.ExitCodeUnavailableDatabase, "drop pre_refs failed: %s", err)
 	}
 	if err = ensurePreRefs(db); err != nil {

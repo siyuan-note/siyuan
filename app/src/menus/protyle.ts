@@ -1,3 +1,4 @@
+import {appendTagNavigation} from "../util/tagNavigation";
 import {canCreateFlashcardFromImage, createFlashcardFromImage} from "../card/flashcardV2ImageEntry";
 import {createImageOCRMenu} from "./imageOCRMenu";
 import {toggleMenu, IMenuSession} from "./menuToggle";
@@ -50,7 +51,6 @@ import {getAllModels} from "../layout/getAll";
 import {pasteAndKeepSourceFormat, pasteAsPlainText, pasteEscaped, pasteFromMenu} from "../protyle/util/paste";
 /// #if !MOBILE
 import {openFileById, updateBacklinkGraph} from "../editor/util";
-import {openGlobalSearch} from "../search/util";
 import {openNewWindowById} from "../window/openNewWindow";
 import {openBacklink, openGraph} from "../layout/dock/util";
 /// #endif
@@ -79,7 +79,6 @@ import {upDownHint} from "../util/upDownHint";
 import {hintRenderAssets} from "../protyle/hint/extend";
 import {Menu} from "../plugin/Menu";
 import {getContenteditableElement, getFirstBlock} from "../protyle/wysiwyg/getBlock";
-import {popSearch} from "../mobile/menu/search";
 import {showMessage} from "../dialog/message";
 import {img3115} from "../boot/compatibleVersion";
 import {hideTooltip} from "../dialog/tooltip";
@@ -2076,28 +2075,7 @@ export const tagMenu = (protyle: IProtyle, tagElement: HTMLElement) => {
     }).element);
     window.siyuan.menus.menu.append(new MenuItem({id: "separator_1", type: "separator"}).element);
 
-    window.siyuan.menus.menu.append(new MenuItem({
-        id: "search",
-        label: window.siyuan.languages.search,
-        accelerator: window.siyuan.languages.click,
-        icon: "iconSearch",
-        click() {
-            const tagName = getSemanticInlineVisibleText(tagElement);
-            /// #if !MOBILE
-            openGlobalSearch(protyle.app, `#${tagName}#`, false, {method: 0});
-            /// #else
-            popSearch(protyle.app, {
-                hasReplace: false,
-                method: 0,
-                hPath: "",
-                idPath: [],
-                k: `#${tagName}#`,
-                r: "",
-                page: 1,
-            });
-            /// #endif
-        }
-    }).element);
+    appendTagNavigation(protyle.app, getSemanticInlineVisibleText(tagElement));
     window.siyuan.menus.menu.append(new MenuItem({
         id: "rename",
         label: window.siyuan.languages.rename,

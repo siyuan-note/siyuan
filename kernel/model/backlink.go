@@ -145,6 +145,9 @@ const (
 )
 
 type BacklinkSourceFilter struct {
+	// ReferenceKind 留空合并来源，block 只列普通引用，tag 只列标签。IncludeSubtags 只扩展标签汇总范围。
+	ReferenceKind       string                  `json:"referenceKind,omitempty"`
+	IncludeSubtags      *bool                   `json:"includeSubtags,omitempty"`
 	DailyNote           string                  `json:"dailyNote"`
 	ExcludedNotebookIDs []string                `json:"excludedNotebookIDs"`
 	ExcludeSelf         bool                    `json:"excludeSelf"`
@@ -177,10 +180,14 @@ func NormalizeBacklinkSourceFilter(filter *BacklinkSourceFilter) *BacklinkSource
 	}
 	sort.Strings(excludedNotebookIDs)
 	excludedRefDefIDs := normalizeBacklinkRefDefIDs(filter.ExcludedRefDefIDs)
-	if BacklinkDailyNoteAll == dailyNote && 0 == len(excludedNotebookIDs) && !filter.ExcludeSelf && 0 == len(excludedRefDefIDs) && nil == filter.Database {
+	if filter.ReferenceKind != "tag" && filter.ReferenceKind != "block" {
+		filter.ReferenceKind = ""
+	}
+	if filter.ReferenceKind == "" && filter.IncludeSubtags == nil && BacklinkDailyNoteAll == dailyNote && 0 == len(excludedNotebookIDs) && !filter.ExcludeSelf && 0 == len(excludedRefDefIDs) && nil == filter.Database {
 		return nil
 	}
 	return &BacklinkSourceFilter{
+		ReferenceKind: filter.ReferenceKind, IncludeSubtags: filter.IncludeSubtags,
 		DailyNote:           dailyNote,
 		ExcludedNotebookIDs: excludedNotebookIDs,
 		ExcludeSelf:         filter.ExcludeSelf,
@@ -274,8 +281,8 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 	}
 
 	ret = []*Backlink{}
-	sqlBlock := sql.GetBlock(defID)
-	if nil == sqlBlock {
+	sqlBlock := backlinkDefinition(defID, "", accessible != nil)
+	if nil == sqlBlock && !IsTagBacklink(defID) {
 		for _, encBoxID := range treenode.GetOpenedEncryptedBoxIDs() {
 			if encBlock := sql.GetBlockInBox(defID, encBoxID); nil != encBlock {
 				sqlBlock = encBlock
@@ -288,9 +295,9 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 	}
 	rootID := sqlBlock.RootID
 
-	tmpRefs := sql.QueryRefsByDefID(defID, containChildren)
+	tmpRefs := backlinkReferences(defID, containChildren, "", accessible != nil, filters...)
 	var encBoxIDUsed string
-	if len(tmpRefs) == 0 {
+	if len(tmpRefs) == 0 && !IsTagBacklink(defID) && sql.GetBlock(defID) == nil {
 		for _, encBoxID := range treenode.GetOpenedEncryptedBoxIDs() {
 			if encRefs := sql.QueryRefsByDefIDInBox(defID, containChildren, encBoxID); len(encRefs) > 0 {
 				tmpRefs = encRefs
@@ -651,7 +658,7 @@ func getBacklink2InBox(id, keyword, mentionKeyword string, sortMode, mentionSort
 	mentionKeyword = strings.TrimSpace(mentionKeyword)
 	backlinks, backmentions = []*Path{}, []*Path{}
 
-	sqlBlock := sql.GetBlockInBox(id, boxID)
+	sqlBlock := backlinkDefinition(id, boxID, accessible != nil)
 	if nil == sqlBlock {
 		return
 	}
@@ -661,7 +668,7 @@ func getBacklink2InBox(id, keyword, mentionKeyword string, sortMode, mentionSort
 		return
 	}
 
-	refs := sql.QueryRefsByDefIDInBox(id, containChildren, boxID)
+	refs := backlinkReferences(id, containChildren, boxID, accessible != nil, sourceFilter)
 	refs = removeDuplicatedRefs(refs)
 
 	linkRefs, linkRefsCount, excludeBacklinkIDs, _ := buildLinkRefsInBox(rootID, refs, keywords, boxID, accessible == nil)
@@ -701,7 +708,7 @@ func getBacklink2InBox(id, keyword, mentionKeyword string, sortMode, mentionSort
 		return backlinks[i].ID > backlinks[j].ID
 	})
 
-	if includeMentions {
+	if includeMentions && !IsTagBacklink(id) {
 		mentionRefs, _ := buildTreeBackmentionInBox(sqlBlock, linkRefs, mentionKeyword, excludeBacklinkIDs, 12, boxID, accessible, notifiers...)
 		backmentions = backlinkListPaths(mentionRefs, boxID)
 	}
@@ -794,12 +801,17 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 	for _, ref := range refs {
 		defSQLBlockIDs[ref.DefBlockID] = true
 		refSQLBlockIDs[ref.BlockID] = true
-		queryBlockIDs = append(queryBlockIDs, ref.DefBlockID)
+		if !IsTagBacklink(ref.DefBlockID) {
+			queryBlockIDs = append(queryBlockIDs, ref.DefBlockID)
+		}
 		queryBlockIDs = append(queryBlockIDs, ref.BlockID)
 	}
 	queryBlockIDs = gulu.Str.RemoveDuplicatedElem(queryBlockIDs)
 	querySQLBlocks := sql.GetBlocksInBox(queryBlockIDs, boxID)
 	defSQLBlocksCache := map[string]*sql.Block{}
+	if IsTagBacklink(defRootID) {
+		defSQLBlocksCache[defRootID] = backlinkDefinition(defRootID, "", false)
+	}
 	for _, defSQLBlock := range querySQLBlocks {
 		if nil != defSQLBlock && defSQLBlockIDs[defSQLBlock.ID] {
 			defSQLBlocksCache[defSQLBlock.ID] = defSQLBlock
@@ -1027,15 +1039,10 @@ func removeDuplicatedRefs(refs []*sql.Ref) (ret []*sql.Ref) {
 	// 同一个块中引用多个块后反链去重
 	// De-duplication of backlinks after referencing multiple blocks in the same block https://github.com/siyuan-note/siyuan/issues/12147
 
+	seen := make(map[string]bool, len(refs))
 	for _, ref := range refs {
-		contain := false
-		for _, r := range ret {
-			if ref.BlockID == r.BlockID {
-				contain = true
-				break
-			}
-		}
-		if !contain {
+		if !seen[ref.BlockID] {
+			seen[ref.BlockID] = true
 			ret = append(ret, ref)
 		}
 	}

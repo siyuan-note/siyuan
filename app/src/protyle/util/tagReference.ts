@@ -20,14 +20,21 @@ export const newTagHTML = (protyle: IProtyle, text: string) => {
 
 const tagSelector = 'span[data-type~="tag"]';
 
-const setTagTarget = (tag: HTMLElement, notebook: string, label: string) => {
-    if (!label) return false;
-    const types = tag.dataset.type.split(" ").filter(t => t !== "pre-block-ref" && t !== "block-ref");
+export const clearTagReference = (tag: HTMLElement) => {
+    tag.dataset.type = tag.dataset.type.split(" ").filter(t => t !== "pre-block-ref" && t !== "block-ref").join(" ");
+    delete tag.dataset.subtype;
+    delete tag.dataset.notebook;
+    delete tag.dataset.target;
     delete tag.dataset.id;
     delete tag.dataset.kind;
     delete tag.dataset.preRefCount;
     delete tag.dataset.candidates;
-    Object.assign(tag.dataset, {type: [...types, "pre-block-ref"].join(" "), notebook, subtype: "d", target: label});
+};
+
+const setTagTarget = (tag: HTMLElement, notebook: string, label: string) => {
+    if (!label) return false;
+    clearTagReference(tag);
+    Object.assign(tag.dataset, {type: tag.dataset.type + " pre-block-ref", notebook, subtype: "d", target: label});
     return true;
 };
 

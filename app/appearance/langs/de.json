@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "In normalen Tag umwandeln",
 	"flashcardManageDocumentTitle": "Lernkarten verwalten – Dokument: ${name}",
 	"flashcardManageDeckTitle": "Lernkarten verwalten – Stapel: ${name}",
 	"flashcardCurrentCardDecks": "Stapel der aktuellen Karte",

@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .sy__preRef {
   .b3-list {
     overflow: auto;
@@ -211,10 +213,7 @@ html[data-frontend="browser-mobile"] .pre-ref {
 
   span[data-type~="tag"] {
     // https://github.com/siyuan-note/siyuan/issues/12305
-    padding-left: 1px;
-    padding-right: 1px;
-    border-bottom: 1px solid;
-    color: var(--b3-protyle-inline-tag-color);
+    @include mixin.inline-tag;
     transition: var(--b3-transition);
     cursor: pointer; // 预览导出无此元素，只读和编辑状态都需要点击 https://github.com/siyuan-note/siyuan/issues/11854
   }
@@ -226,7 +225,6 @@ html[data-frontend="browser-mobile"] .pre-ref {
     border-bottom: 1px solid;
   }
 
-  span[data-type~="tag"]:not(:hover),
   span[data-type~="a"]:not(:hover) {
     border-bottom-color: color-mix(in srgb, currentColor 50%, transparent);
   }

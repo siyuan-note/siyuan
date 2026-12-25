@@ -331,17 +331,14 @@
       }
 
       span[data-type~="tag"] {
-        padding-right: 1px;
-        padding-left: 1px;
-        border-bottom: 1px solid;
-        color: var(--b3-protyle-inline-tag-color);
+        @include mixin.inline-tag;
       }
 
       span[data-type~="a"] {
         color: var(--b3-protyle-inline-link-color);
       }
 
-      span[data-type~="block-ref"],
+      span[data-type~="block-ref"]:not([data-type~="tag"]),
       span[data-type~="file-annotation-ref"] {
         color: var(--b3-protyle-inline-blockref-color);
         opacity: .86;

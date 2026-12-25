@@ -342,7 +342,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 查看下级标签。"
+					"Data": " 查看下级标签。要解除某一处标签的引用或预引用，请打开该行级标签的菜单，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "转为普通标签"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。这一处仍会出现在标签反链中，但不再自动关联文档，也不计入引用次数。"
 				}
 			]
 		},

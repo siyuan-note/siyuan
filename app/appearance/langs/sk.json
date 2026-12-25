@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Zmeniť na bežnú značku",
 	"flashcardManageDocumentTitle": "Spravovať kartičky v dokumente: ${name}",
 	"flashcardManageDeckTitle": "Spravovať kartičky v balíčku: ${name}",
 	"flashcardCurrentCardDecks": "Balíčky aktuálnej kartičky",

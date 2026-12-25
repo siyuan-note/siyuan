@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "تحويل إلى وسم عادي",
 	"flashcardManageDocumentTitle": "إدارة بطاقات المستند: ${name}",
 	"flashcardManageDeckTitle": "إدارة بطاقات الحزمة: ${name}",
 	"flashcardCurrentCardDecks": "حزم البطاقة الحالية",

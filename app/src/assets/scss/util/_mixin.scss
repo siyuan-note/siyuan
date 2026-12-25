@@ -17,6 +17,15 @@ $field-hover-border: var(--b3-field-hover-border-color, var(--b3-border-color));
   outline-offset: $offset;
 }
 
+@mixin inline-tag {
+  padding-inline: 1px;
+  color: var(--b3-protyle-inline-tag-color);
+
+  &::before {
+    content: "#";
+  }
+}
+
 @mixin protyle-list-action-background($radius: 50%) {
   content: "";
   position: absolute;

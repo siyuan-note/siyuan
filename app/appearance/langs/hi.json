@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "सामान्य टैग में बदलें",
 	"flashcardManageDocumentTitle": "दस्तावेज़ के फ़्लैशकार्ड प्रबंधित करें: ${name}",
 	"flashcardManageDeckTitle": "डेक के फ़्लैशकार्ड प्रबंधित करें: ${name}",
 	"flashcardCurrentCardDecks": "मौजूदा कार्ड के डेक",

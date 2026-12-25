@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Konvertera till vanlig tagg",
 	"flashcardManageDocumentTitle": "Hantera studiekort i dokument: ${name}",
 	"flashcardManageDeckTitle": "Hantera studiekort i kortlek: ${name}",
 	"flashcardCurrentCardDecks": "Det aktuella kortets kortlekar",

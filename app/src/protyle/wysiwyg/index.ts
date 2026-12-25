@@ -1,4 +1,4 @@
-import {appendTagNavigation, openTagTarget} from "../../util/tagNavigation";
+import {openTagTarget} from "../../util/tagNavigation";
 import {toggleMenu} from "../../menus/menuToggle";
 import {bindEditorFocusMemory} from "../util/editorFocusMemory";
 import {recordNativeInputUndo} from "./nativeInputUndo";
@@ -73,6 +73,7 @@ import {
     linkMenu,
     refMenu,
     tagMenu,
+    tagReferenceMenu,
     zoomOut
 } from "../../menus/protyle";
 import dayjs from "dayjs";
@@ -4036,28 +4037,7 @@ export class WYSIWYG {
                 }
                 if (types.includes("tag") && (types.includes("pre-block-ref") || types.includes("block-ref") || protyle.disabled)) {
                     event.preventDefault();
-                    toggleMenu({
-                        target,
-                        toggle: false,
-                        build: menu => {
-                            appendTagNavigation(protyle.app, getSemanticInlineVisibleText(target));
-                            const pending = types.includes("pre-block-ref");
-                            if (!protyle.disabled) {
-                                menu.append(new MenuItem({
-                                    icon: "iconLink",
-                                    label: pending ? window.siyuan.languages.preBlockRef : window.siyuan.languages.ref,
-                                    click: () => {
-                                        if (pending) {
-                                            openPreBlockRef(protyle, target);
-                                        } else {
-                                            refMenu(protyle, target);
-                                        }
-                                    },
-                                }).element);
-                            }
-                        },
-                        show: menu => menu.popup({x, y}),
-                    });
+                    tagReferenceMenu(protyle, target, {x, y});
                     return false;
                 }
                 if (types.includes("pre-block-ref") && !protyle.disabled) {

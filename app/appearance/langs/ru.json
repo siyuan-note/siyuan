@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Преобразовать в обычный тег",
 	"flashcardManageDocumentTitle": "Управление карточками документа: ${name}",
 	"flashcardManageDeckTitle": "Управление карточками колоды: ${name}",
 	"flashcardCurrentCardDecks": "Колоды текущей карточки",

@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "แปลงเป็นแท็กปกติ",
 	"flashcardManageDocumentTitle": "จัดการแฟลชการ์ดในเอกสาร: ${name}",
 	"flashcardManageDeckTitle": "จัดการแฟลชการ์ดในสำรับ: ${name}",
 	"flashcardCurrentCardDecks": "สำรับของการ์ดปัจจุบัน",

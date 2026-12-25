@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Normal etikete dönüştür",
 	"flashcardManageDocumentTitle": "Belgedeki bilgi kartlarını yönet: ${name}",
 	"flashcardManageDeckTitle": "Destedeki bilgi kartlarını yönet: ${name}",
 	"flashcardCurrentCardDecks": "Geçerli kartın desteleri",

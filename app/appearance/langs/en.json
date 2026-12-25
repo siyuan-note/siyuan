@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Convert to regular tag",
 	"flashcardManageDocumentTitle": "Manage flashcards in document: ${name}",
 	"flashcardManageDeckTitle": "Manage flashcards in deck: ${name}",
 	"flashcardCurrentCardDecks": "Current card's decks",

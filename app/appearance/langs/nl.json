@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Omzetten naar gewone tag",
 	"flashcardManageDocumentTitle": "Flitskaarten beheren in document: ${name}",
 	"flashcardManageDeckTitle": "Flitskaarten beheren in kaartenset: ${name}",
 	"flashcardCurrentCardDecks": "Kaartensets van de huidige kaart",

@@ -342,7 +342,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the filter to see nested tags."
+					"Data": " in the filter to see nested tags. To remove a reference or pre-reference from just one occurrence, open the inline tag’s menu and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Convert to regular tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The tag still appears in tag backlinks but no longer links automatically or counts as a reference."
 				}
 			]
 		},

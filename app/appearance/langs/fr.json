@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Convertir en étiquette ordinaire",
 	"flashcardManageDocumentTitle": "Gérer les cartes mémoire du document : ${name}",
 	"flashcardManageDeckTitle": "Gérer les cartes mémoire du paquet : ${name}",
 	"flashcardCurrentCardDecks": "Paquets de la carte actuelle",

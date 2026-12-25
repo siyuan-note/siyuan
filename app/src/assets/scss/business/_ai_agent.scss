@@ -1,4 +1,5 @@
 @use "../util/tokens";
+@use "../util/mixin";
 
 .agent-chat {
   min-height: 0;
@@ -323,10 +324,7 @@
   font-size: var(--b3-font-size);
 
   span[data-type~="tag"] {
-    padding-left: 1px;
-    padding-right: 1px;
-    border-bottom: 1px solid;
-    color: var(--b3-protyle-inline-tag-color);
+    @include mixin.inline-tag;
     transition: var(--b3-transition);
     cursor: pointer;
 

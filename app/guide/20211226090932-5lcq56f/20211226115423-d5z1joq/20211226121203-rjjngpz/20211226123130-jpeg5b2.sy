@@ -336,7 +336,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 查看下層標籤。"
+					"Data": " 查看下層標籤。要解除某一處標籤的引用或預引用，請開啟該行級標籤的選單，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "轉為普通標籤"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。這一處仍會出現在標籤反向連結中，但不再自動關聯文件，也不計入引用次數。"
 				}
 			]
 		},

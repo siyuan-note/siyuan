@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Chuyển thành thẻ thông thường",
 	"flashcardManageDocumentTitle": "Quản lý thẻ ghi nhớ trong tài liệu: ${name}",
 	"flashcardManageDeckTitle": "Quản lý thẻ ghi nhớ trong bộ thẻ: ${name}",
 	"flashcardCurrentCardDecks": "Bộ thẻ của thẻ hiện tại",

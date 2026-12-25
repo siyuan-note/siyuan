@@ -1,3 +1,5 @@
+import {clearTagReference} from "../protyle/util/tagReference";
+import {openPreBlockRef} from "../protyle/hint/preBlockRefDialog";
 import {appendTagNavigation} from "../util/tagNavigation";
 import {canCreateFlashcardFromImage, createFlashcardFromImage} from "../card/flashcardV2ImageEntry";
 import {createImageOCRMenu} from "./imageOCRMenu";
@@ -1987,6 +1989,44 @@ style="margin:4px 0;width: ${isMobile() ? "100%" : "360px"}" class="b3-text-fiel
             updateTransaction(protyle, nodeElement, html);
         }
     };
+};
+
+export const tagReferenceMenu = (protyle: IProtyle, target: HTMLElement, position: IPosition) => {
+    toggleMenu({
+        target,
+        toggle: false,
+        build: menu => {
+            appendTagNavigation(protyle.app, getSemanticInlineVisibleText(target));
+            if (protyle.disabled) return;
+            const pending = target.matches('[data-type~="pre-block-ref"]');
+            menu.append(new MenuItem({
+                icon: "iconLink",
+                label: pending ? window.siyuan.languages.preBlockRef : window.siyuan.languages.ref,
+                click: () => {
+                    if (pending) {
+                        openPreBlockRef(protyle, target);
+                    } else {
+                        refMenu(protyle, target);
+                    }
+                },
+            }).element);
+            menu.append(new MenuItem({
+                icon: "iconTag",
+                label: window.siyuan.languages.convertToRegularTag,
+                click: () => {
+                    if (protyle.disabled || !protyle.wysiwyg.element.contains(target) ||
+                        !target.matches('[data-type~="tag"]:is([data-type~="block-ref"], [data-type~="pre-block-ref"])')) return;
+                    const block = hasClosestBlock(target);
+                    if (!block) return;
+                    const oldHTML = block.outerHTML;
+                    clearTagReference(target);
+                    block.setAttribute("updated", dayjs().format("YYYYMMDDHHmmss"));
+                    updateTransaction(protyle, block, oldHTML);
+                },
+            }).element);
+        },
+        show: menu => menu.popup(position),
+    });
 };
 
 export const tagMenu = (protyle: IProtyle, tagElement: HTMLElement) => {

@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Ubah menjadi tag biasa",
 	"flashcardManageDocumentTitle": "Kelola kartu hafalan dalam dokumen: ${name}",
 	"flashcardManageDeckTitle": "Kelola kartu hafalan dalam dek: ${name}",
 	"flashcardCurrentCardDecks": "Dek kartu saat ini",

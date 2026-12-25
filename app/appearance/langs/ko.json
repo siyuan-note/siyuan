@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "일반 태그로 변환",
 	"flashcardManageDocumentTitle": "문서의 플래시카드 관리: ${name}",
 	"flashcardManageDeckTitle": "덱의 플래시카드 관리: ${name}",
 	"flashcardCurrentCardDecks": "현재 카드의 덱",

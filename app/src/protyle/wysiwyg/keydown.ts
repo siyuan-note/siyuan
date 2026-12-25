@@ -118,7 +118,7 @@ import {openBy, openFileById} from "../../editor/util";
 /// #endif
 import {alignImgCenter, alignImgLeft, commonHotkey, downSelect, getStartEndElement, upSelect} from "./commonHotkey";
 import {openPreBlockRef} from "../hint/preBlockRefDialog";
-import {fileAnnotationRefMenu, inlineMathMenu, linkMenu, refMenu, tagMenu} from "../../menus/protyle";
+import {fileAnnotationRefMenu, inlineMathMenu, linkMenu, refMenu, tagMenu, tagReferenceMenu} from "../../menus/protyle";
 import {bindMenuKeydown} from "../../menus/Menu";
 import {foldBlocksRecursively, foldHeadingGroup, getFoldBlock, setFold} from "../util/blockFold";
 import {openAttr} from "../../menus/commonMenuItem";
@@ -1017,6 +1017,11 @@ export const keydown = (protyle: IProtyle, editorElement: HTMLElement) => {
                     if (types.length > 0) {
                         protyle.toolbar.range = range;
                         removeSearchMark(inlineElement);
+                    }
+                    if (types.includes("tag") && (types.includes("pre-block-ref") || types.includes("block-ref"))) {
+                        const rect = range.getBoundingClientRect();
+                        tagReferenceMenu(protyle, inlineElement, {x: rect.left, y: rect.bottom});
+                        return;
                     }
                     if (types.includes("pre-block-ref")) {
                         openPreBlockRef(protyle, inlineElement);

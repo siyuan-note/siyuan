@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "Претвори у обичну ознаку",
 	"flashcardManageDocumentTitle": "Управљање картицама документа: ${name}",
 	"flashcardManageDeckTitle": "Управљање картицама шпила: ${name}",
 	"flashcardCurrentCardDecks": "Шпилови тренутне картице",

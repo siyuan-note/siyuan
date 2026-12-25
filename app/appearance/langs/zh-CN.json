@@ -1,4 +1,5 @@
 {
+	"convertToRegularTag": "转为普通标签",
 	"flashcardManageDocumentTitle": "管理闪卡（文档：${name}）",
 	"flashcardManageDeckTitle": "管理闪卡（卡包：${name}）",
 	"flashcardCurrentCardDecks": "当前卡片的卡包",

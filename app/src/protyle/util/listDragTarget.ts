@@ -8,15 +8,18 @@ export const cleanupDragIndicators = (scope: ParentNode) => {
 };
 
 export const createListDragTarget = () => {
-    let dragCache: {node: HTMLElement, rtl: boolean, indent: number, rgb: {r: number, g: number, b: number}, guides: string};
+    let dragCache: {node: HTMLElement, rtl: boolean, indent: number, childIndent: number, rgb: {r: number, g: number, b: number}, guides: string};
     return (htmlTarget: HTMLElement, event: Pick<DragEvent, "clientX" | "clientY">) => {
         const node = htmlTarget;
-        const isRTL = getComputedStyle(htmlTarget).direction === "rtl";
+        const style = getComputedStyle(htmlTarget);
+        const isRTL = style.direction === "rtl";
         if (!dragCache || dragCache.node !== node || dragCache.rtl !== isRTL) {
             const contentBlock = Array.from(htmlTarget.children).find(c => (c.hasAttribute("data-node-id") || c.hasAttribute("data-table-cell-node"))) as HTMLElement;
             const indent = contentBlock ? parseFloat(getComputedStyle(contentBlock)[isRTL ? "marginRight" : "marginLeft"]) || 34 : 34;
+            // 移动端子列表比标记区窄，插入线和祖先引导线跟随层级间距，命中区域仍按标记宽度计算。
+            const childIndent = parseFloat(style.getPropertyValue("--protyle-list-indent")) || indent;
             const depth = getListDepth(htmlTarget);
-            const computedColor = getComputedStyle(htmlTarget).getPropertyValue("--b3-theme-primary-lighter").trim();
+            const computedColor = style.getPropertyValue("--b3-theme-primary-lighter").trim();
             const rgb = parseHexColor(computedColor) || {r: 53, g: 115, b: 217};
             let siblingGuides = "";
             let ancestor = htmlTarget.parentElement?.closest<HTMLElement>(".li");
@@ -26,7 +29,7 @@ export const createListDragTarget = () => {
                 if (siblingGuides) siblingGuides += ", ";
                 // guide 竖线透明度从 0.5（最近）渐变到 0.1（最远），均低于插入线（0.6）以突出目标位置
                 const opacity = depth <= 1 ? 0.3 : 0.5 - (n - 1) / (depth - 1) * 0.4;
-                let offset = (isRTL ? n : -n) * indent;
+                let offset = (isRTL ? n : -n) * childIndent;
                 if (htmlTarget.hasAttribute("data-auto-direction") && ancestor) {
                     // 混合方向的祖先引导线使用实际位置，避免将另一侧的层级线镜像到当前侧。
                     const ancestorRect = ancestor.getBoundingClientRect();
@@ -36,9 +39,9 @@ export const createListDragTarget = () => {
                 }
                 siblingGuides += `${offset}px 0 0 0 rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${opacity.toFixed(2)})`;
             }
-            dragCache = {node, rtl: isRTL, indent, rgb, guides: siblingGuides || "none"};
+            dragCache = {node, rtl: isRTL, indent, childIndent, rgb, guides: siblingGuides || "none"};
         }
-        const {indent, rgb, guides} = dragCache;
+        const {indent, childIndent, rgb, guides} = dragCache;
 
         const liRect = htmlTarget.getBoundingClientRect();
         const offsetX = isRTL ? (liRect.right - event.clientX) : (event.clientX - liRect.left);
@@ -61,7 +64,7 @@ export const createListDragTarget = () => {
         return {position, isChild, className, apply: () => {
             htmlTarget.classList.add(className);
             htmlTarget.style.setProperty("--drag-indent", `${indent}px`);
-            htmlTarget.style.setProperty("--drag-line-left", isChild ? `${indent}px` : "0");
+            htmlTarget.style.setProperty("--drag-line-left", isChild ? `${childIndent}px` : "0");
             // guide 竖线在 sibling 和 child 时都显示（sibling 时 ::before 为 transparent 不会与 guide 线重叠）
             htmlTarget.style.setProperty("--drag-guides", guides);
             // ::before 目标标记仅在成为子项时显示，sibling 时由横线独占该区域避免半透明叠加变深

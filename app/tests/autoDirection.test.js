@@ -357,6 +357,43 @@ const runListCases = async () => {
         assert.equal(first.style.direction, "rtl");
     }
     destroyAutoDirection(root);
+    container.classList.remove("rtl");
+    for (const frontend of ["mobile", "browser-mobile", "desktop"]) {
+        document.documentElement.dataset.frontend = frontend;
+        const indent = frontend === "desktop" ? 34 : 16;
+        for (const marker of ["-", "1.", "- [ ]"]) {
+            root.innerHTML = lute.Md2BlockDOM(`${marker} Parent\n    ${marker} Child\n        ${marker} Grandchild\n`);
+            const [parent, child, leaf] = items();
+            assert.ok(leaf, marker);
+            const left = el => el.getBoundingClientRect().left;
+            assert.equal(left(child) - left(parent), indent);
+            assert.equal(left(leaf) - left(child), indent);
+            assert.equal(getComputedStyle(content(leaf)).marginLeft, "34px");
+            const rect = leaf.getBoundingClientRect();
+            const drag = window.listDrag.createListDragTarget();
+            assert.equal(drag(leaf, {clientX: rect.left + 24, clientY: rect.bottom - 1}).isChild, false);
+            const target = drag(leaf, {clientX: rect.left + 48, clientY: rect.bottom - 1});
+            assert.ok(target.isChild);
+            target.apply();
+            assert.equal(getComputedStyle(leaf, "::after").left, indent + "px");
+            assert.equal(parseFloat(leaf.style.getPropertyValue("--drag-guides")), -indent);
+            window.listDrag.cleanupDragIndicators(root);
+        }
+        const cell = document.createElement("div");
+        cell.className = "table__cell-rich";
+        cell.innerHTML = root.innerHTML.replaceAll("data-node-id=", "data-table-cell-node=");
+        container.appendChild(cell);
+        assert.equal(getComputedStyle(cell.querySelector(".li > .list")).marginLeft, indent + "px");
+        cell.remove();
+
+        root.innerHTML = original;
+        setAutoDirection(root, true);
+        const nested = root.querySelector(".li > .list");
+        assert.equal(getComputedStyle(nested).marginRight, indent + "px");
+        assert.equal(getComputedStyle(nested).marginLeft, "0px");
+        destroyAutoDirection(root);
+    }
+    delete document.documentElement.dataset.frontend;
     const preview = document.createElement("div");
     preview.className = "b3-typography";
     preview.innerHTML = "<ul><li><p>سلام</p><ul><li>English child</li></ul></li><li>English</li></ul>";
@@ -368,6 +405,15 @@ const runListCases = async () => {
     assert.equal(getComputedStyle(nativeItems[2]).direction, "ltr");
     assert.equal(getComputedStyle(nativeItems[0]).marginLeft, "0px");
     assert.equal(getComputedStyle(nativeItems[2]).marginRight, "0px");
+    document.documentElement.dataset.frontend = "mobile";
+    assert.equal(getComputedStyle(nativeItems[1]).marginLeft, "16px");
+    assert.equal(getComputedStyle(nativeItems[1].parentElement).paddingInlineStart, "0px");
+    setAutoDirection(preview, false);
+    assert.equal(getComputedStyle(nativeItems[1].parentElement).paddingInlineStart, "16px");
+    delete document.documentElement.dataset.frontend;
+    assert.equal(getComputedStyle(nativeItems[1].parentElement).paddingInlineStart,
+        getComputedStyle(preview.firstElementChild).paddingInlineStart);
+    setAutoDirection(preview, true);
     preview.innerHTML = "<ul><li>123<ul><li><p>שלום</p></li></ul></li><li><span>שלום</span></li></ul>";
     await settle();
     const fallbackItems = preview.querySelectorAll("li");

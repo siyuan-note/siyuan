@@ -182,7 +182,7 @@ test("a folded list source displays its answer according to the flashcard list s
             }
         }
         card.firstElementChild.removeAttribute("data-flashcard-face");
-        if (getComputedStyle(answer).marginInlineStart !== "34px") { throw Error("Editor indentation changed"); }
+        if (getComputedStyle(answer).marginInlineStart !== "16px") { throw Error("Mobile editor and review indents differ"); }
         return "Folded list answer verified";
     }, {mode}, css);
     assert.match(output, /Folded list answer verified/);

@@ -6,6 +6,20 @@
 // 导出样式可使用原始方向属性，支持未执行脚本的静态内容。
 $block-rtl-selector: ".protyle-block--rtl" !default;
 
+[data-frontend="mobile"],
+[data-frontend="browser-mobile"] {
+  --protyle-list-indent: 16px;
+}
+
+// 只收窄子列表的缩进，保留每项自身的标记和点击区域。
+@mixin list-item-margin($side) {
+  margin-#{$side}: 34px;
+
+  &.list {
+    margin-#{$side}: var(--protyle-list-indent, 34px);
+  }
+}
+
 // 任务点击保持隐藏布局，正文编辑时恢复引用块；折叠的列表项和标题保留定位内容。
 .protyle-wysiwyg[data-backlink-hide-reference]:is(:not(:focus-within), [data-backlink-task-focus]) {
   [data-backlink-reference]:not([fold="1"]):not(.li[fold="1"] *) {
@@ -241,7 +255,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
 
       & > [data-node-id],
       & > [data-table-cell-node] {
-        margin-left: 34px;
+        @include list-item-margin(left);
       }
 
       > [data-type="NodeIFrame"],
@@ -364,7 +378,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       .li:not([data-auto-direction]) > [data-table-cell-node],
       &:not([data-auto-direction]) > [data-node-id],
       &:not([data-auto-direction]) > [data-table-cell-node] {
-        margin-right: 34px;
+        @include list-item-margin(right);
         margin-left: 0;
       }
 
@@ -402,14 +416,14 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
 
       & > [data-node-id],
       & > [data-table-cell-node] {
-        margin-left: 34px;
+        @include list-item-margin(left);
         margin-right: 0;
       }
 
       &[data-auto-list-direction="rtl"] > [data-node-id],
       &[data-auto-list-direction="rtl"] > [data-table-cell-node] {
         margin-left: 0;
-        margin-right: 34px;
+        @include list-item-margin(right);
       }
 
       &::before {

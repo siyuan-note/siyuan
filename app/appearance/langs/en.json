@@ -4443,6 +4443,7 @@
 		"505": "The file ID received from the sync folder does not match the snapshot",
 		"506": "Some file content read from the sync folder failed verification",
 		"507": "The same history entry refers to different file versions in the workspace and the sync folder",
-		"508": "The document has changed. Try optimizing typography again"
+		"508": "The document has changed. Try optimizing typography again",
+		"509": "Verifying legacy file records %v/%v"
 	}
 }

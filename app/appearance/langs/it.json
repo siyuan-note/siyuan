@@ -4443,6 +4443,7 @@
 		"505": "L’ID del file ricevuto dalla cartella di sincronizzazione non corrisponde all’istantanea",
 		"506": "Parte del contenuto letto dalla cartella di sincronizzazione non ha superato la verifica",
 		"507": "La stessa voce della cronologia indica versioni diverse del file nell’area di lavoro e nella cartella di sincronizzazione",
-		"508": "Il documento è stato modificato. Riprova a ottimizzare la tipografia"
+		"508": "Il documento è stato modificato. Riprova a ottimizzare la tipografia",
+		"509": "Verifica dei record dei file delle versioni precedenti %v/%v"
 	}
 }

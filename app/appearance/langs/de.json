@@ -4443,6 +4443,7 @@
 		"505": "Die Datei-ID aus dem Synchronisierungsordner stimmt nicht mit dem Snapshot überein",
 		"506": "Die Prüfung eines Teils der aus dem Synchronisierungsordner gelesenen Dateiinhalte ist fehlgeschlagen",
 		"507": "Derselbe Verlaufseintrag verweist im Arbeitsbereich und in dem Synchronisierungsordner auf unterschiedliche Dateiversionen",
-		"508": "Das Dokument wurde geändert. Bitte erneut optimieren"
+		"508": "Das Dokument wurde geändert. Bitte erneut optimieren",
+		"509": "Alte Dateieinträge werden geprüft %v/%v"
 	}
 }

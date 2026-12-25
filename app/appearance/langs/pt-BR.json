@@ -4443,6 +4443,7 @@
 		"505": "O ID do arquivo recebido da pasta de sincronização não corresponde ao instantâneo",
 		"506": "Parte do conteúdo lido da pasta de sincronização não passou na verificação",
 		"507": "A mesma entrada do histórico aponta para versões diferentes do arquivo no espaço de trabalho e na pasta de sincronização",
-		"508": "O documento foi alterado. Tente otimizar a tipografia novamente"
+		"508": "O documento foi alterado. Tente otimizar a tipografia novamente",
+		"509": "Verificando registros de arquivos de versões anteriores %v/%v"
 	}
 }

@@ -4443,6 +4443,7 @@
 		"505": "Identifikator datoteke iz fascikle za sinhronizaciju ne odgovara snimku",
 		"506": "Deo sadržaja datoteka pročitanih iz fascikle za sinhronizaciju nije prošao proveru",
 		"507": "Isti zapis istorije upućuje na različite verzije datoteke u radnom prostoru i u fascikli za sinhronizaciju",
-		"508": "Dokument je izmenjen. Pokušajte ponovo da optimizujete tipografiju"
+		"508": "Dokument je izmenjen. Pokušajte ponovo da optimizujete tipografiju",
+		"509": "Provera zapisa o datotekama iz ranijih verzija %v/%v"
 	}
 }

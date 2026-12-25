@@ -4443,6 +4443,7 @@
 		"505": "Fil-ID:t som togs emot från synkroniseringsmappen matchar inte ögonblicksbilden",
 		"506": "Visst filinnehåll som lästes från synkroniseringsmappen klarade inte verifieringen",
 		"507": "Samma historikpost pekar på olika filversioner i arbetsytan och i synkroniseringsmappen",
-		"508": "Dokumentet har ändrats. Försök optimera typografin igen"
+		"508": "Dokumentet har ändrats. Försök optimera typografin igen",
+		"509": "Verifierar filposter från tidigare versioner %v/%v"
 	}
 }

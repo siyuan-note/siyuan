@@ -7,6 +7,7 @@ package model
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -58,6 +59,22 @@ func TestSyncCheckoutRepoEventsReplaceCompletedFileProgress(t *testing.T) {
 	eventbus.Publish(eventbus.EvtCloudBeforeUploadFiles, ctx, 1)
 	if state = GetSyncCheckout("", "").Task; state.Message != Conf.Language(436) {
 		t.Fatalf("repository progress replaced document index recovery: %+v", state)
+	}
+}
+
+func TestSyncCheckoutLegacyVerificationProgress(t *testing.T) {
+	task := prepareSyncCheckoutStateTest(t)
+	task.repo = &dejavu.Repo{}
+	util.Langs["en"][509] = "Verifying legacy file records %v/%v"
+	task.message = "Downloading snapshot"
+	ctx := repoProgressContext(task.repo, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToNone})
+	for _, count := range []int{0, 8} {
+		eventbus.Publish(dejavu.EvtVerifyLegacySyncFiles, ctx, count, 8)
+		task.push()
+		state := GetSyncCheckout("", "").Task
+		if state.Message != fmt.Sprintf(Conf.Language(509), count, 8) {
+			t.Fatalf("stale sync stage: %+v", state)
+		}
 	}
 }
 

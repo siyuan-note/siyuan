@@ -3485,6 +3485,13 @@ func subscribeRepoEvents() {
 		pushRepoProgress(context, msg)
 	})
 
+	eventbus.Subscribe(dejavu.EvtVerifyLegacySyncFiles, func(context map[string]any, count, total int) {
+		if repoProgressDue("verify-legacy-files", count == 0 || count == total) {
+			util.UpdateBootProgress(0, util.BootStageSyncing, int64(count), int64(total))
+			pushRepoProgress(context, fmt.Sprintf(Conf.Language(509), count, total))
+		}
+	})
+
 	eventbus.Subscribe(eventbus.EvtCloudBeforeDownloadFiles, func(context map[string]any, total int) {
 		msg := fmt.Sprintf(Conf.Language(165), 0, total)
 		util.UpdateBootProgress(0, util.BootStageSyncing, 0, int64(total))

@@ -4443,6 +4443,7 @@
 		"505": "Mã tệp nhận từ thư mục đồng bộ không khớp với ảnh chụp nhanh",
 		"506": "Một phần nội dung tệp đọc từ thư mục đồng bộ không vượt qua bước xác minh",
 		"507": "Cùng một mục lịch sử trỏ đến các phiên bản tệp khác nhau trong không gian làm việc và trong thư mục đồng bộ",
-		"508": "Tài liệu đã thay đổi. Hãy thử tối ưu kiểu chữ lại"
+		"508": "Tài liệu đã thay đổi. Hãy thử tối ưu kiểu chữ lại",
+		"509": "Đang xác minh bản ghi tệp từ các phiên bản trước %v/%v"
 	}
 }

@@ -22,7 +22,13 @@ import (
 // Writers outside those locks (templates and agent sessions, for example) are
 // covered by source checks before and after removal, with restoration on change.
 func beginOrdinaryAssetCleanup() (verify func() error, release func(), err error) {
-	syncLock.Lock()
+	// 同步期间资源引用可能发生变化，不排队执行之前确认的清理请求。
+	if !syncLock.TryLock() {
+		if isSyncing.Load() {
+			return nil, nil, errors.New(Conf.Language(222))
+		}
+		return nil, nil, errors.New(Conf.Language(239))
+	}
 	FlushTxQueue()
 	flushLock.Lock()
 	release = func() {

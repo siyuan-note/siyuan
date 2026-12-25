@@ -1025,6 +1025,7 @@ func registerFlashcardRoutes(ginServer *gin.Engine) {
 	ginServer.Handle("POST", "/api/flashcard/ankiConnect", contractRouteHandlers(apicontract.AnkiConnect, ankiConnect)...)
 	ginServer.Handle("POST", "/api/flashcard/getMigrationStatus", contractRouteHandlers(apicontract.GetFlashcardMigrationStatus, getFlashcardMigrationStatus)...)
 	ginServer.Handle("POST", "/api/flashcard/getSourceBlockIDs", contractRouteHandlers(apicontract.GetFlashcardSourceBlockIDs, getFlashcardSourceBlockIDs)...)
+	ginServer.Handle("POST", "/api/flashcard/getSourceBlockMarkers", contractRouteHandlers(apicontract.GetFlashcardSourceBlockMarkers, getFlashcardSourceBlockMarkers)...)
 	ginServer.Handle("POST", "/api/flashcard/previewAnkiPackage", contractRouteHandlers(apicontract.PreviewAnkiFlashcardPackage, previewAnkiFlashcardPackage)...)
 	ginServer.Handle("POST", "/api/flashcard/importAnkiPackage", contractRouteHandlers(apicontract.ImportAnkiFlashcardPackage, importAnkiFlashcardPackage)...)
 	ginServer.Handle("POST", "/api/flashcard/previewMigration", contractRouteHandlers(apicontract.PreviewFlashcardMigration, previewFlashcardMigration)...)

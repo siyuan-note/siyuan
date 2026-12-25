@@ -152,6 +152,28 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
       box-shadow: 2px 0 0 0 var(--b3-protyle-inline-mark-background) inset;
     }
 
+    // 连续段落各保留上下 2px 的外边距，仅补齐左侧色条，不改变文本和图标的位置。
+    &[data-flashcard-bar="start"],
+    &[data-flashcard-bar="middle"] {
+      border-bottom-left-radius: 0;
+    }
+
+    &[data-flashcard-bar="middle"],
+    &[data-flashcard-bar="end"] {
+      border-top-left-radius: 0;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: -4px;
+        width: 2px;
+        height: 4px;
+        background-color: var(--b3-protyle-inline-mark-background);
+        pointer-events: none;
+      }
+    }
+
     [spellcheck],
     [data-table-cell-content] {
       min-height: 1.625em;

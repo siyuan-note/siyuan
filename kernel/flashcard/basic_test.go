@@ -7,6 +7,7 @@ package flashcard
 import (
 	"context"
 	"errors"
+	"maps"
 	"testing"
 )
 
@@ -100,6 +101,51 @@ func TestCreateBasicForwardSourceKeepsBothStableDirectionsAndMemberships(t *test
 		cardStatusForTest(t, ctx, store, reverseID) != GenerationDisabledByTemplate {
 		t.Fatal("forward basic source has incorrect direction states")
 	}
+}
+
+func TestActiveSourceBlockMarkersKeepCardBoundaries(t *testing.T) {
+	ctx := t.Context()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+	if _, err := store.CreateBasicSource(ctx, BasicSourceRequest{
+		OperationID: "create-qa", SourceID: "qa", Direction: BasicDirectionBidirectional,
+		BlockIDs: []string{"prompt", "answer", "shared"}, CreatedAt: 10,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for _, mode := range []string{AdvancedModeChoiceSingle, AdvancedModeChoiceMultiple} {
+		if _, err := store.CreateAdvancedSource(ctx, AdvancedSourceRequest{
+			OperationID: "create-" + mode, SourceID: mode, Mode: mode, CreatedAt: 20,
+			BlockIDs: []string{mode, mode + "-a", "shared"}, CorrectOptionIndexes: []int{0},
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{
+		OperationID: "create-block", BlockIDs: []string{"block"}, CreatedAt: 30,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	ids := []string{"answer", "prompt", "prompt", "shared", "choiceSingle", "choiceMultiple", "block", "other"}
+	want := map[string]string{"prompt": "qa", "answer": "qa", "shared": "", "block": "",
+		"choiceSingle": "choiceSingle", "choiceMultiple": "choiceMultiple"}
+	check := func() {
+		t.Helper()
+		got, err := store.Projection().ActiveSourceBlockMarkers(ctx, ids)
+		if err != nil || !maps.Equal(got, want) {
+			t.Fatalf("source markers = %v, want %v, err %v", got, want, err)
+		}
+	}
+	check()
+	if _, err := store.UpdateBasicSourceDirection(ctx, BasicDirectionRequest{
+		OperationID: "close-qa", SourceID: "qa", Direction: BasicDirectionClosed, UpdatedAt: 40,
+	}); err != nil {
+		t.Fatal(err)
+	}
+	delete(want, "prompt")
+	delete(want, "answer")
+	check()
 }
 
 func TestDeletedBasicSourceCannotChangeDirection(t *testing.T) {

@@ -48,6 +48,9 @@ func TestFlashcardStartupDoesNotHoldDocumentReadsOrWrites(t *testing.T) {
 	if _, err := ResolveFlashcardSourceBlockIDs(ctx, []string{block.ID}); !errors.Is(err, context.Canceled) {
 		t.Fatalf("source marker request did not wait: %v", err)
 	}
+	if _, err := ResolveFlashcardSourceBlockMarkers(ctx, []string{block.ID}); !errors.Is(err, context.Canceled) {
+		t.Fatalf("source group request did not wait: %v", err)
+	}
 }
 
 func TestFlashcardStartupDefaultPresetKeepsSiblingsAvailable(t *testing.T) {

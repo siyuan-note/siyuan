@@ -1725,13 +1725,72 @@ test("overlapping list badges expose one hit target and keep other rows independ
     });
 });
 
+const paragraphBarCase = async (badgeSource: string) => {
+    const markers: Record<string, string> = {
+        q: "qa", a: "qa", question: "choice", first: "choice", second: "choice", shared: "", block: "",
+    };
+    const editor = document.createElement("div");
+    editor.className = "protyle-wysiwyg";
+    document.body.innerHTML = '<div class="protyle"></div>';
+    document.body.firstElementChild.append(editor);
+    for (const id of Object.keys(markers)) {
+        const p = document.createElement("div");
+        p.dataset.nodeId = id;
+        p.dataset.type = "NodeParagraph";
+        p.dataset.flashcardSource = "true";
+        p.innerHTML = '<div contenteditable="true"></div><div class="protyle-attr"></div>';
+        editor.appendChild(p);
+    }
+    const requests: string[][] = [];
+    const modules = {
+        "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source", CUSTOM_RIFF_DECKS: "custom-riff-decks"}},
+        "../util/pathName": {isEncryptedBox: () => false},
+        "../util/fetch": {fetchSyncPost: async (url: string, data: {blockIDs: string[]}) => {
+            if (url !== "/api/flashcard/getSourceBlockMarkers") { throw new Error(url); }
+            requests.push(data.blockIDs);
+            return {code: 0, data: markers};
+        }},
+    };
+    const exports = {};
+    new Function("exports", "require", badgeSource)(exports, (name: keyof typeof modules) => modules[name]);
+    const badge = exports as typeof import("./flashcardV2Badge");
+    const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+    const bars = () => Array.from(editor.querySelectorAll("[data-node-id]"), el => el.getAttribute("data-flashcard-bar") || "-");
+    badge.renderFlashcardV2Badges(editor);
+    badge.renderFlashcardV2Badges(editor);
+    await settle();
+    const initial = bars();
+    const icons = editor.querySelectorAll("[data-flashcard-badge]").length;
+    const spacer = document.createElement("div");
+    editor.firstElementChild.after(spacer);
+    await settle();
+    const split = bars();
+    spacer.remove();
+    await settle();
+    const joined = bars();
+    markers.a = "";
+    delete markers.first;
+    await badge.refreshFlashcardV2Badges();
+    return {initial, icons, split, joined, removed: bars(), requests: requests.length};
+};
+
+test("paragraph bars join adjacent blocks of a single active source and follow edits", async () => {
+    const result = await runInAuthoringBrowser("window.siyuan={config:{},languages:{riffCard:'Cards'}};(" +
+        paragraphBarCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Badge.ts")) + ");");
+    const initial = ["start", "end", "start", "middle", "end", "-", "-"];
+    assert.deepEqual(result, {
+        initial, icons: 7, split: ["-", "-", "start", "middle", "end", "-", "-"], joined: initial,
+        removed: ["-", "-", "-", "-", "-", "-", "-"], requests: 2,
+    });
+});
+
 const pendingBadgeCase = async (badgeSource: string) => {
     document.body.innerHTML = `<div class="protyle"><div class="protyle-wysiwyg">
 <div data-node-id="card" data-flashcard-source="pending"><div contenteditable="true">Before editing</div><div class="protyle-attr"></div></div>
 <div data-node-id="changed" data-flashcard-source="pending"><div class="protyle-attr"></div></div>
 </div></div>`;
     const requests: string[][] = [];
-    let deliver: (value: {code: number; data: string[]}) => void;
+    let deliver: (value: {code: number; data: Record<string, string>}) => void;
     const modules = {
         "../constants": {Constants: {DATA_FLASHCARD_SOURCE: "data-flashcard-source", CUSTOM_RIFF_DECKS: "custom-riff-decks"}},
         "../util/pathName": {isEncryptedBox: () => false},
@@ -1753,14 +1812,14 @@ const pendingBadgeCase = async (badgeSource: string) => {
     editable.textContent = "Edited before flashcards were ready";
     editor.querySelector('[data-node-id="changed"]').setAttribute("data-flashcard-source", "false");
 
-    deliver({code: 0, data: ["card", "changed"]});
+    deliver({code: 0, data: {card: "", changed: ""}});
     await new Promise(resolve => setTimeout(resolve, 0));
     const keptNewerMarker = editor.querySelector('[data-node-id="changed"]').getAttribute("data-flashcard-source");
     markFlashcardV2SourceBlock("changed");
     const refresh = refreshFlashcardV2Badges();
     await new Promise(resolve => setTimeout(resolve, 0));
     markFlashcardV2SourceBlock("changed");
-    deliver({code: 0, data: []});
+    deliver({code: 0, data: {}});
     await refresh;
     return {
         marked: editor.querySelector('[data-flashcard-source="true"]')?.getAttribute("data-node-id"),

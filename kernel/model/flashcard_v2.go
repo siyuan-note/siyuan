@@ -47,6 +47,18 @@ func FlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) []string {
 
 // ResolveFlashcardSourceBlockIDs 等待闪卡加载完成，补齐普通文档中的卡源标记。
 func ResolveFlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
+	ordinaryIDs, err := ordinaryFlashcardMarkerIDs(ctx, blockIDs)
+	if err != nil {
+		return nil, err
+	}
+	ids, err := flashcardSourceBlockIDs(ctx, ordinaryIDs)
+	if ids == nil && err == nil {
+		ids = []string{}
+	}
+	return ids, err
+}
+
+func ordinaryFlashcardMarkerIDs(ctx context.Context, blockIDs []string) ([]string, error) {
 	if err := waitForFlashcardStartup(ctx); err != nil {
 		return nil, err
 	}
@@ -56,14 +68,30 @@ func ResolveFlashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]s
 			ordinaryIDs = append(ordinaryIDs, id)
 		}
 	}
-	ids, err := flashcardSourceBlockIDs(ctx, ordinaryIDs)
-	if ids == nil && err == nil {
-		ids = []string{}
+	return ordinaryIDs, nil
+}
+
+func ResolveFlashcardSourceBlockMarkers(ctx context.Context, blockIDs []string) (map[string]string, error) {
+	ordinaryIDs, err := ordinaryFlashcardMarkerIDs(ctx, blockIDs)
+	if err != nil {
+		return nil, err
 	}
-	return ids, err
+	projection, err := flashcardMarkerProjection(ctx)
+	if err != nil || projection == nil {
+		return map[string]string{}, err
+	}
+	return projection.ActiveSourceBlockMarkers(ctx, ordinaryIDs)
 }
 
 func flashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, error) {
+	projection, err := flashcardMarkerProjection(ctx)
+	if err != nil || projection == nil {
+		return nil, err
+	}
+	return projection.ActiveSourceBlockIDs(ctx, blockIDs)
+}
+
+func flashcardMarkerProjection(ctx context.Context) (*flashcardv2.Projection, error) {
 	flashcardV2StoreMu.Lock()
 	store := flashcardV2Store
 	flashcardV2StoreMu.Unlock()
@@ -74,7 +102,7 @@ func flashcardSourceBlockIDs(ctx context.Context, blockIDs []string) ([]string, 
 	if err != nil || status.State != flashcardv2.MigrationStateActive {
 		return nil, err
 	}
-	return store.Projection().ActiveSourceBlockIDs(ctx, blockIDs)
+	return store.Projection(), nil
 }
 
 func flashcardSourceMarker(active, legacy bool) string {

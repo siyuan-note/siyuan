@@ -10,14 +10,63 @@ const badgeSelector = "[data-flashcard-badge]";
 const badgeSources = new WeakMap<HTMLButtonElement, ReadonlyMap<string, Element>>();
 
 const pendingSourceBlocks = new Set<Element>();
-const requestedSourceBlocks = new WeakSet<Element>();
+const paragraphGroups = new WeakMap<Element, string>();
+const observedParents = new WeakSet<Element>();
+const paragraphSelector = '[data-type="NodeParagraph"]';
 
 const markerRequests = new WeakMap<Element, symbol>();
+
+// 只连接同一卡源在同一容器中的相邻段落。卡源 ID 不写入块属性，避免复制或拆分时继承。
+const updateParagraphBar = (block: Element) => {
+    if (!block?.matches(paragraphSelector)) { return; }
+    const group = !block.parentElement?.matches('.sb[data-sb-layout="col"]') && paragraphGroups.get(block);
+    const before = group && paragraphGroups.get(block.previousElementSibling) === group;
+    const after = group && paragraphGroups.get(block.nextElementSibling) === group;
+    if (before || after) {
+        block.setAttribute("data-flashcard-bar", before ? (after ? "middle" : "end") : "start");
+    } else if (block.hasAttribute("data-flashcard-bar")) {
+        block.removeAttribute("data-flashcard-bar");
+    }
+};
+
+const updateParagraphGroup = (block: Element, group?: string) => {
+    if (!block.matches(paragraphSelector)) { return; }
+    if (group === undefined) {
+        paragraphGroups.delete(block);
+    } else {
+        paragraphGroups.set(block, group);
+    }
+    // 普通段落的插入、移除或移动也会改变两侧卡片的边界，只观察直接子节点。
+    const parent = block.parentElement;
+    if (group && parent && !observedParents.has(parent)) {
+        observedParents.add(parent);
+        new MutationObserver(records => {
+            for (const record of records) {
+                for (const node of [record.previousSibling, ...Array.from(record.addedNodes), record.nextSibling]) {
+                    if (node instanceof Element) { updateParagraphBar(node); }
+                }
+            }
+        }).observe(parent, {childList: true});
+    }
+    updateParagraphBar(block.previousElementSibling);
+    updateParagraphBar(block);
+    updateParagraphBar(block.nextElementSibling);
+};
 
 const resolveSourceMarkers = async (blocks: Element[], selector: string) => {
     if (!blocks.length) { return; }
     const request = Symbol();
     blocks.forEach(block => markerRequests.set(block, request));
+    try {
+        await fetchSourceMarkers(blocks, selector, request);
+    } finally {
+        for (const block of blocks) {
+            if (markerRequests.get(block) === request) { markerRequests.delete(block); }
+        }
+    }
+};
+
+const fetchSourceMarkers = async (blocks: Element[], selector: string, request: symbol) => {
     const {fetchSyncPost} = await import("../util/fetch");
     const blocksByID = new Map<string, Element[]>();
     for (const block of blocks) {
@@ -29,14 +78,13 @@ const resolveSourceMarkers = async (blocks: Element[], selector: string) => {
     const ids = Array.from(blocksByID.keys());
     for (let offset = 0; offset < ids.length; offset += 256) {
         const blockIDs = ids.slice(offset, offset + 256);
-        const response = await fetchSyncPost("/api/flashcard/getSourceBlockIDs", {blockIDs}, undefined, false);
-        if (response.code !== 0) { continue; }
-        const markedIDs = new Set(response.data);
+        const response = await fetchSyncPost("/api/flashcard/getSourceBlockMarkers", {blockIDs}, undefined, false);
+        if (response.code !== 0 || !response.data) { continue; }
         for (const id of blockIDs) {
             for (const block of blocksByID.get(id)) {
                 // 加载期间可能已完成编辑、制卡或切换文档，只更新仍在等待的原块。
                 if (block.getAttribute("data-node-id") === id && block.matches(selector) && markerRequests.get(block) === request) {
-                    updateSourceMarker(block, markedIDs.has(id));
+                    updateSourceMarker(block, Object.hasOwn(response.data, id), response.data[id]);
                 }
             }
         }
@@ -44,16 +92,13 @@ const resolveSourceMarkers = async (blocks: Element[], selector: string) => {
 };
 
 const queueSourceMarker = (block: Element) => {
-    if (requestedSourceBlocks.has(block)) { return; }
-    requestedSourceBlocks.add(block);
+    if (pendingSourceBlocks.has(block) || markerRequests.has(block)) { return; }
     pendingSourceBlocks.add(block);
     if (pendingSourceBlocks.size === 1) {
         queueMicrotask(() => {
             const blocks = Array.from(pendingSourceBlocks);
             pendingSourceBlocks.clear();
-            void resolveSourceMarkers(blocks, pendingSourceSelector).catch((): undefined => undefined).finally(() => {
-                blocks.forEach(item => requestedSourceBlocks.delete(item));
-            });
+            void resolveSourceMarkers(blocks, sourceSelectors).catch((): undefined => undefined);
         });
     }
 };
@@ -97,6 +142,13 @@ export const renderFlashcardV2Badge = (block: Element) => {
         !block.closest(".protyle-wysiwyg__embed, .card__block");
     if (enabled && block.matches(pendingSourceSelector)) {
         queueSourceMarker(block);
+    } else if (block.matches(paragraphSelector)) {
+        if (!enabled || !block.matches(sourceSelector)) {
+            updateParagraphGroup(block);
+        } else if (!paragraphGroups.has(block)) {
+            block.removeAttribute("data-flashcard-bar");
+            queueSourceMarker(block);
+        }
     }
     const marked = enabled ? slots.filter(slot => slot.attrs && slot.source.matches(sourceSelector)) : [];
     const host = marked[0];
@@ -164,8 +216,9 @@ export const restoreFlashcardV2Badges = (source: Element, replacements: readonly
     replacements.forEach(renderFlashcardV2Badges);
 };
 
-const updateSourceMarker = (element: Element, marked: boolean) => {
+const updateSourceMarker = (element: Element, marked: boolean, group?: string) => {
     markerRequests.delete(element);
+    updateParagraphGroup(element, marked ? group : undefined);
     if (marked || element.hasAttribute(Constants.CUSTOM_RIFF_DECKS)) {
         element.setAttribute(Constants.DATA_FLASHCARD_SOURCE, String(marked));
     } else {

@@ -2328,6 +2328,14 @@ var GetFlashcardSourceBlockIDs = define[FlashcardSourceBlockIDsRequest, []string
 	"getFlashcardSourceBlockIDs", "/api/flashcard/getSourceBlockIDs", AuthenticatedAccess|AdminAccess,
 	StructJSONBody, ResponseOptions{}, "POST")
 
+// GetFlashcardSourceBlockMarkers 返回普通文档中有效闪卡块的标记，仅唯一归属的问答或选择题块带有卡源 ID。
+// GetFlashcardSourceBlockMarkers waits for startup and maps requested blocks with active cards to marker groups.
+// The value is the source ID for a block belonging to exactly one active Q&A or choice source, or an empty
+// string for separate markers. Missing, encrypted and unmarked blocks are omitted. No cards are changed.
+var GetFlashcardSourceBlockMarkers = define[FlashcardSourceBlockIDsRequest, map[string]string](
+	"getFlashcardSourceBlockMarkers", "/api/flashcard/getSourceBlockMarkers", AuthenticatedAccess|AdminAccess,
+	StructJSONBody, ResponseOptions{}, "POST")
+
 // GetFlashcardRenderModel 保留闪卡接口的权限、字段默认值与业务校验；失败返回 code=-1 和空 data。
 // GetFlashcardRenderModel returns a card's rendering data. Request includeRatingIntervals to include localized
 // estimates for normal review ratings when the scheduler state is available. This does not submit a review.

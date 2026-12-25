@@ -1104,6 +1104,78 @@ test("image occlusion previews use the matching source image and retain its note
     assert.equal(result.external.thumbnail, undefined);
 });
 
+test("management document cards use the title for the question and the body for the answer", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const sources = browserSources({preview: "src/card/flashcardV2ManagementText.ts", render: "src/card/flashcardV2Render.ts",
+        contract: "src/card/flashcardV2Contract.ts", ordered: "src/card/flashcardV2OrderedSummary.ts"});
+    const output = await runBrowserCase(async data => {
+        const fixtures = [
+            {id: "doc", title: "Plain title", content: '<div data-node-id="paragraph-a">Document body</div>'},
+            {id: "rich", title: "  Rich & linked <title>  ", content: '<div data-node-id="paragraph-b">Long body ' + "x".repeat(170) + "</div>"},
+            {id: "paragraph", title: "Indexed paragraph text", content: '<div data-node-id="paragraph">Live paragraph text</div>'},
+            {id: "untitled", title: "\u200b ", content: '<div data-node-id="paragraph-c">Untitled body</div>'},
+            {id: "custom", title: "Custom source title", content: '<div data-node-id="paragraph-d">Template content</div>'},
+        ];
+        const byID = new Map(fixtures.map(fixture => [fixture.id, fixture]));
+        const requests: string[] = [];
+        const dependencies: Record<string, object> = {
+            "../constants": {Constants: {ZWSP: "\u200b"}},
+            "../util/escape": {escapeAttr: String},
+            "../util/fetch": {fetchSyncPost: async (route: string, args: {cardID?: string, ids?: string[]}) => {
+                requests.push(route);
+                switch (route) {
+                    case "/api/flashcard/getRenderModel": {
+                        const id = args.cardID;
+                        return {code: 0, data: {
+                            card: {id, variantKey: "legacy-quick"},
+                            source: {sourceType: id === "custom" ? "qa" : "block"},
+                            schema: {builtinType: id === "custom" ? "qa" : "block-flashcard", fields: [] as unknown[]},
+                            template: {frontSpec: {type: "block"}, backSpec: {type: "block"}},
+                            references: [{entityType: "block", entityID: id, fieldID: "content", role: "content", sort: 0}],
+                        }};
+                    }
+                    case "/api/block/getBlockDOMs":
+                        return {code: 0, data: Object.fromEntries(args.ids.map(id => [id, byID.get(id).content]))};
+                    case "/api/block/getBlockBreadcrumb":
+                        return {code: 0, data: [{name: "Notebook"}, {name: "Parent document"}, {name: "Source"}]};
+                    default:
+                        throw new Error("Unexpected request " + route);
+                }
+            }},
+        };
+        const load = (source: string) => {
+            const exports = {};
+            new Function("exports", "require", source)(exports, (name: string) => dependencies[name] || {});
+            return exports;
+        };
+        dependencies["./flashcardV2Contract"] = load(data.contract);
+        dependencies["./flashcardV2Render"] = load(data.render);
+        dependencies["./flashcardV2OrderedSummary"] = load(data.ordered);
+        const {loadFlashcardManagementText} = load(data.preview) as typeof import("./flashcardV2ManagementText");
+        const cards = fixtures.map(({id, title}) => ({card: {id}, sourceBlockID: id, sourceTitle: title}));
+        const rows: Record<string, {front?: string, back?: string}> = {};
+        const details: Record<string, {front?: string, back?: string, parent?: string}> = {};
+        await loadFlashcardManagementText(cards, new AbortController().signal, (id, text) => { rows[id] = text; });
+        await loadFlashcardManagementText(cards.slice(0, 2), new AbortController().signal, (id, text) => { details[id] = text; }, true);
+        return JSON.stringify({rows, details, requests});
+    }, sources, "", {show: false});
+    const {rows, details, requests} = JSON.parse(output.trim());
+    assert.deepEqual(rows, {
+        doc: {front: "Plain title", back: "Document body"},
+        rich: {front: "Rich & linked <title>", back: "Long body " + "x".repeat(150) + "..."},
+        paragraph: {front: "Live paragraph text", back: ""},
+        untitled: {front: "Untitled body", back: ""},
+        custom: {front: "Template content", back: ""},
+    });
+    assert.deepEqual(details, {
+        doc: {...rows.doc, parent: "Parent document"},
+        rich: {...rows.rich, parent: "Parent document"},
+    });
+    assert.equal(requests.length, 16);
+    assert.equal(requests.filter((url: string) => url === "/api/block/getBlockBreadcrumb").length, 2);
+});
+
 test("Anki management summaries follow the card template instead of note field order", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {

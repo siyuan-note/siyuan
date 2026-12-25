@@ -35,7 +35,7 @@ const imageSummary = (asset: string, dom: string): {label: string, thumbnail?: s
     return {label: filename};
 };
 
-export const loadFlashcardManagementText = async (cards: Array<{card: {id: string}, sourceBlockID?: string}>,
+export const loadFlashcardManagementText = async (cards: Array<{card: {id: string}, sourceBlockID?: string, sourceTitle?: string}>,
     signal: AbortSignal, update: (cardID: string, text: {parent?: string, front?: string, back?: string, thumbnail?: string}) => void, includeParent = false) => {
     const request = (path: string, data: object) => fetchSyncPost(path, data, undefined, false, signal);
     const breadcrumbs = new Map<string, ReturnType<typeof request>>();
@@ -51,8 +51,9 @@ export const loadFlashcardManagementText = async (cards: Array<{card: {id: strin
                     request("/api/flashcard/getRenderModel", {cardID: card.card.id}), breadcrumbs.get(card.sourceBlockID),
                 ]);
                 if (signal.aborted || response.code !== 0) { continue; }
-                const parent = breadcrumb?.code === 0 && Array.isArray(breadcrumb.data) ?
+                const parentName = breadcrumb?.code === 0 && Array.isArray(breadcrumb.data) ?
                     breadcrumb.data.at(-2)?.name : undefined;
+                const parent = typeof parentName === "string" ? textContent(parentName) : undefined;
                 const model = readFlashcardV2RenderModel(response.data);
                 const references = model.references;
                 let front = selectFlashcardV2References(references, model.template.frontSpec);
@@ -75,6 +76,19 @@ export const loadFlashcardManagementText = async (cards: Array<{card: {id: strin
                 const blocks = ids.length ? await request("/api/block/getBlockDOMs", {ids}) : undefined;
                 if (signal.aborted) { return; }
                 const doms = blocks?.code === 0 ? blocks.data ?? {} : {};
+                const title = card.sourceTitle?.replaceAll(Constants.ZWSP, "").trim();
+                const body = doms[card.sourceBlockID];
+                if (title && typeof body === "string" && model.source.sourceType === "block" &&
+                    model.schema?.builtinType === "block-flashcard" &&
+                    references.length === 1 && references[0].entityType === "block" && references[0].entityID === card.sourceBlockID) {
+                    const template = document.createElement("template");
+                    template.innerHTML = body;
+                    // 文档块返回的是正文子块，源 ID 对应的根节点不在 DOM 中。
+                    if (!template.content.querySelector(`[data-node-id="${CSS.escape(card.sourceBlockID)}"]`)) {
+                        update(card.card.id, {parent, front: title, back: textContent(body)});
+                        continue;
+                    }
+                }
                 const summarize = (side: "front" | "back", parts: typeof front) => {
                     const html = anki ? renderFlashcardV2AnkiTemplate(model, side, doms) : undefined;
                     if (html === undefined) {
@@ -90,8 +104,8 @@ export const loadFlashcardManagementText = async (cards: Array<{card: {id: strin
                     return textContent(html);
                 };
                 const image = asset ? imageSummary(asset, doms[card.sourceBlockID] || "") : undefined;
-                update(card.card.id, {parent: typeof parent === "string" ? textContent(parent) : undefined,
-                    front: image?.label || summarize("front", front), back: summarize("back", back), thumbnail: image?.thumbnail});
+                update(card.card.id, {parent, front: image?.label || summarize("front", front),
+                    back: summarize("back", back), thumbnail: image?.thumbnail});
             } catch (error) {
                 if (!signal.aborted) { console.error("Flashcard row preview failed", error); }
             }

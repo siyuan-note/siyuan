@@ -14,10 +14,14 @@ import (
 
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/cloud"
+	"github.com/siyuan-note/dejavu/entity"
+	repoutil "github.com/siyuan-note/dejavu/util"
 	"github.com/siyuan-note/eventbus"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
+
+const syncPerceptionTestKey = "0123456789abcdef0123456789abcdef"
 
 type syncPerceptionTestClient struct {
 	t       *testing.T
@@ -54,7 +58,7 @@ func newSyncPerceptionTestClient(t *testing.T, root, name string, backend cloud.
 	t.Helper()
 	repo, err := dejavu.NewRepo(filepath.Join(root, "data"), filepath.Join(root, "repo"),
 		filepath.Join(root, "history"), filepath.Join(root, "temp"), name, name, "windows",
-		[]byte("0123456789abcdef0123456789abcdef"), nil, backend)
+		[]byte(syncPerceptionTestKey), nil, backend)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -175,6 +179,59 @@ func TestSyncPerceptionPreservesRealConflictHistory(t *testing.T) {
 	b.assertContent("doc.txt", "local edit")
 	a.sync(false, 0)
 	c.sync(false, 0)
+}
+
+func TestSyncPerceptionLegacyRecoveryPublishesOnce(t *testing.T) {
+	a, b, c := newSyncPerceptionTestClients(t, 0)
+	// 模拟旧客户端在同一秒写入不同内容，两个仓库以同一文件 ID 保存各自的版本。
+	legacyEdit := func(client *syncPerceptionTestClient, body string) {
+		t.Helper()
+		client.write("doc.txt", body, 10)
+		client.index()
+		store, err := dejavu.NewStore(client.repo.Path, []byte(syncPerceptionTestKey))
+		if err != nil {
+			t.Fatal(err)
+		}
+		latest, err := client.repo.Latest()
+		if err != nil {
+			t.Fatal(err)
+		}
+		next := *latest
+		next.ID = repoutil.RandHash()
+		next.Files = append([]string(nil), latest.Files...)
+		for i, id := range next.Files {
+			file, err := store.GetFile(id)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if file.Path != "/doc.txt" {
+				continue
+			}
+			legacy := entity.NewFile(file.Path, file.Size, file.Updated)
+			legacy.Chunks = file.Chunks
+			if err = store.PutFile(legacy); err != nil {
+				t.Fatal(err)
+			}
+			next.Files[i] = legacy.ID
+			if err = client.repo.UpdateLatest(&next); err != nil {
+				t.Fatal(err)
+			}
+			return
+		}
+		t.Fatal("missing test document")
+	}
+	legacyEdit(a, "cloud")
+	legacyEdit(b, "local")
+	a.sync(true, 0)
+	merge := b.sync(true, 1)
+	if !merge.HasHistory() || len(merge.ConflictPaths()) != 1 || merge.ConflictPaths()[0] != "/doc.txt" {
+		t.Fatalf("missing recovery notice: %+v", merge)
+	}
+	// 恢复发布后，原发布端、恢复端和离线设备收到通知均不应重复发布。
+	for _, client := range []*syncPerceptionTestClient{a, b, c} {
+		client.sync(false, 0)
+		client.assertContent("doc.txt", "cloud")
+	}
 }
 
 func TestSyncPerceptionDelayedNotificationPreservesLocalEdit(t *testing.T) {

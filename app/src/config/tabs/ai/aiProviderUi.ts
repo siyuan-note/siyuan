@@ -301,12 +301,12 @@ const renderDraftModels = (container: HTMLElement, models: Config.IModel[], avai
     <button class="b3-button b3-button--remove b3-button--icon" data-action="deleteModel" aria-label="${window.siyuan.languages.delete}">
         <svg><use xlink:href="#iconTrashcan"></use></svg>
     </button>
-    <label class="config-ai-provider__threshold${model.compactionThreshold ? "" : " fn__none"}">
-        <span>${escapeHTML(window.siyuan.languages.compactionThreshold)}</span>
-        <input class="b3-text-field" data-model-field="compactionThreshold" type="number" min="0" max="100000000" step="1" placeholder="0" value="${model.compactionThreshold || ""}">
-        <span class="b3-label__text">${escapeHTML(window.siyuan.languages.compactionThresholdTip)}</span>
-    </label>
 </div>
+<label class="fn__flex config-ai-provider__threshold${model.compactionThreshold ? "" : " fn__none"}">
+    ${genConfigItemMainHtml(window.siyuan.languages.compactionThreshold, window.siyuan.languages.compactionThresholdTip)}
+    <span class="fn__space"></span>
+    <input class="b3-text-field fn__flex-center fn__size200" data-model-field="compactionThreshold" type="number" min="0" max="100000000" step="1" placeholder="0" value="${model.compactionThreshold || ""}">
+</label>
 </div>`).join("");
 };
 

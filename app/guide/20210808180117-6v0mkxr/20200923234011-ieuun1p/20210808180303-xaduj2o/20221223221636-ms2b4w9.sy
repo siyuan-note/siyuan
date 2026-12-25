@@ -2795,7 +2795,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open the deck manager. Use the up and down arrows next to a deck to change its position. The display order is saved only on this device and does not affect the review schedule. If a deck has a conflict, select "
+					"Data": " to open the deck manager. Drag the six-dot handle to the left of a deck to change its position. If you’re searching, clear the search field first. The display order is saved only on this device and does not affect the review schedule. If a deck has a conflict, select "
 				},
 				{
 					"Type": "NodeTextMark",

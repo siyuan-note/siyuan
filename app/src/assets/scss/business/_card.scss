@@ -1496,10 +1496,9 @@
       }
     }
 
-    &-group-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+    &-groups > .b3-list-item > .block__icon {
+      min-width: 36px;
+      min-height: 36px;
     }
 
     &-image-toolbar {
@@ -1893,8 +1892,43 @@
     }
   }
 
+  &__v2-handle {
+    min-width: 36px;
+    min-height: 36px;
+
+    &:enabled {
+      cursor: grab;
+      touch-action: none;
+    }
+  }
+
+  &__v2-dragging {
+    background-color: var(--b3-list-hover);
+
+    > .card__v2-handle {
+      cursor: grabbing;
+      color: var(--b3-theme-primary);
+    }
+  }
+
+  &__v2-insert-before {
+    box-shadow: inset 0 2px var(--b3-theme-primary);
+  }
+
+  &__v2-insert-after {
+    box-shadow: inset 0 -2px var(--b3-theme-primary);
+  }
+
   &__v2-ordered-steps > .b3-label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
     padding-inline: 0;
+
+    > details {
+      min-width: 0;
+      flex: 1;
+    }
   }
 
   &__v2-deck-form {
@@ -2304,11 +2338,6 @@
 
   button:focus-visible {
     @include mixin.focus-ring(2px, -2px);
-  }
-
-  &:first-child [data-type="deckUp"],
-  &:last-child [data-type="deckDown"] {
-    visibility: hidden;
   }
 }
 

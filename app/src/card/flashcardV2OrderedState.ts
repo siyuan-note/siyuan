@@ -60,12 +60,12 @@ export class FlashcardV2OrderedState {
         return true;
     }
 
-    public move(id: string, delta: -1 | 1): boolean {
-        if (this.ended || this.busy || (delta !== -1 && delta !== 1)) { return false; }
+    public move(id: string, delta: number): boolean {
+        if (this.ended || this.busy || !Number.isInteger(delta) || delta === 0) { return false; }
         const index = this.currentSteps.findIndex(step => step.id === id);
         const next = index + delta;
         if (index < 0 || next < 0 || next >= this.currentSteps.length) { return false; }
-        [this.currentSteps[index], this.currentSteps[next]] = [this.currentSteps[next], this.currentSteps[index]];
+        this.currentSteps.splice(next, 0, ...this.currentSteps.splice(index, 1));
         // 草稿修改即开启新计划，不能误重放已经改变过的未知结果请求。
         this.plan = undefined;
         return true;

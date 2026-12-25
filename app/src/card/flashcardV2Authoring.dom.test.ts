@@ -296,7 +296,7 @@ const authoringSource = (file: string) => transpileModule(readFileSync("src/card
     compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
 }).outputText;
 
-const pointEditorCase = (source: string, css: string) => {
+const pointEditorCase = (source: string, reorder: string, css: string) => {
     const style = document.createElement("style");
     style.textContent = css;
     document.head.append(style);
@@ -307,7 +307,10 @@ const pointEditorCase = (source: string, css: string) => {
     document.body.append(root);
     const exports: Record<string, unknown> = {};
     const excluded: string[][] = [];
+    const handles = {};
+    new Function("exports", "require", reorder)(handles, () => ({dragOverScroll() {}, stopScrollAnimation() {}, hideTooltip() {}}));
     const dependencies = {
+        "./flashcardV2Reorder": handles,
         "../util/escape": {escapeAttr: String, escapeHtml: String},
         "./flashcardV2ImageControls": {openFlashcardBlockSearch: (_id: string, select: (id: string, text: string) => void,
             options: {exclude: string[]}) => {
@@ -320,14 +323,31 @@ const pointEditorCase = (source: string, css: string) => {
     const changes: string[][] = [];
     const {bindFlashcardPoints} = exports as typeof import("./flashcardV2Points");
     const {ids} = bindFlashcardPoints(root, original, id => id.repeat(90), () => changes.push(ids()));
-    const click = (row: number, control: number) =>
-        root.querySelectorAll(".card__v2-point")[row].querySelectorAll("button")[control].click();
+    const move = (row: number, key: string) => root.querySelectorAll('[data-type="reorder"]')[row]
+        .dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true}));
+    const unlink = (row: number) => root.querySelectorAll<HTMLButtonElement>(".card__v2-point button:last-child")[row].click();
     const fits = root.scrollWidth <= root.clientWidth;
     root.querySelector<HTMLButtonElement>(":scope > div:last-child button").click();
-    click(2, 0);
-    click(0, 1);
-    click(2, 2);
-    click(0, 2);
+    const drag = (cancel: boolean) => {
+        const handles = root.querySelectorAll<HTMLButtonElement>('[data-type="reorder"]');
+        const handle = handles[2];
+        // 合成事件没有浏览器分配的活动指针。
+        handle.setPointerCapture = () => {};
+        const send = (type: string, clientY: number) => handle.dispatchEvent(new PointerEvent(type, {
+            bubbles: true, pointerId: 1, isPrimary: true, clientY,
+        }));
+        send("pointerdown", handle.getBoundingClientRect().top);
+        const target = handles[1].parentElement.getBoundingClientRect().top;
+        send("pointermove", target);
+        if (!root.querySelector(".card__v2-insert-before")) { throw new Error("Missing insertion line"); }
+        send(cancel ? "pointercancel" : "pointerup", target);
+        if (root.querySelector(".card__v2-insert-before, .card__v2-dragging")) { throw new Error("Stale drag state"); }
+    };
+    drag(true);
+    drag(false);
+    move(0, "ArrowDown");
+    unlink(2);
+    unlink(0);
     const locked = [...root.querySelectorAll(".card__v2-point button")].every(button => button.matches(":disabled"));
     const choices = bindFlashcardPoints(root, ["q", "a", "b", "d"], id => id.repeat(90), () => {}, {
         multiple: true, correctIDs: ["a", "d"], name: "answers",
@@ -337,13 +357,13 @@ const pointEditorCase = (source: string, css: string) => {
     const initial = checked();
     root.querySelector<HTMLButtonElement>(":scope > div:last-child button").click();
     const added = checked();
-    click(0, 1);
+    move(0, "ArrowDown");
     const moved = choices.correctOptionIndexes();
-    click(1, 2);
+    unlink(1);
     const unlinked = choices.correctOptionIndexes();
-    click(1, 2);
+    unlink(1);
     const empty = choices.correctOptionIndexes();
-    const minimum = [...root.querySelectorAll(".card__v2-point")].every(row => row.querySelectorAll("button")[2].disabled);
+    const minimum = [...root.querySelectorAll(".card__v2-point")].every(row => row.querySelector<HTMLButtonElement>("button:last-child").disabled);
     inputs().forEach(input => input.click());
     choices.setMultiple(false);
     const single = checked();
@@ -357,7 +377,8 @@ test("point and choice drafts keep the question, minimum count and correct answe
     const css = ["util/_reset.scss", "business/_block.scss", "business/_card.scss"]
         .map(file => compile("src/assets/scss/" + file, {quietDeps: true}).css).join("\n");
     const result = await runInAuthoringBrowser("window.siyuan={languages:{}};(" + pointEditorCase.toString() + ")(" +
-        JSON.stringify(authoringSource("flashcardV2Points.ts")) + "," + JSON.stringify(css) + ");");
+        JSON.stringify(authoringSource("flashcardV2Points.ts")) + "," + JSON.stringify(authoringSource("flashcardV2Reorder.ts")) +
+        "," + JSON.stringify(css) + ");");
     assert.deepEqual(result, {
         original: ["q", "a", "b"], excluded: [["q", "a", "b"], ["q", "a", "b", "d"]], locked: true, fits: true,
         options: {initial: [true, false, true], added: [true, false, true, false], moved: [1, 2], unlinked: [1],
@@ -536,7 +557,7 @@ test("desktop review details stay open over counter descendants and close with t
     assert.deepEqual(result, {remainsVisible: true, iconVisible: true, left: true, ownsTooltip: true, destroyed: true});
 });
 
-const clozeAuthoringCase = async (program: string, occlusion: string, form: string) => {
+const clozeAuthoringCase = async (program: string, occlusion: string, form: string, reorder: string) => {
     let sequence = 0;
     const genUUID = () => "id-" + ++sequence;
     const errors: string[] = [];
@@ -566,7 +587,7 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     window.siyuan.languages.flashcardSaveFailed = "retry";
     window.siyuan.languages.flashcardRichCellUnsupported = "rich";
     const deps = {
-        ...load(occlusion), ...load(form), genUUID, Lute: {NewNodeID: genUUID},
+        ...load(occlusion), ...load(form), ...load(reorder), genUUID, Lute: {NewNodeID: genUUID},
         sortFlashcardDecks: (items: unknown[]) => items,
         ensureFlashcardV2: (ready: () => void) => ready(), listFlashcardV2PluginTypes: (): never[] => [],
         flashcardV2ImageSource: (): undefined => undefined, escapeAttr: String, escapeHtml: String, isMobile: () => mobile,
@@ -620,6 +641,11 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     open(["block"]);
     const defaults = groups();
     const groupCount = choices()[0].length;
+    const moveGroup = (index: number, key: string) => document.querySelectorAll('[data-group-id] [data-type="reorder"]')[index]
+        .dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true}));
+    moveGroup(0, "End");
+    if (choices()[0].selectedIndex !== groupCount - 1) { throw new Error("Group selection did not follow the moved group"); }
+    moveGroup(groupCount - 1, "Home");
     document.querySelector<HTMLButtonElement>('[data-type="addClozeGroup"]').click();
     const options = choices()[1].nextElementSibling.querySelectorAll("input");
     options[0].click();
@@ -747,7 +773,8 @@ test("cloze editing preserves groups and context and writes only to unchanged co
         source.slice(source.indexOf("const flashcardV2AdvancedEditMode ="), source.indexOf("const flashcardV2AdvancedModeLabel =")) +
         source.slice(source.indexOf("const openFlashcardV2AdvancedSourceEditor ="), source.indexOf("const openFlashcardV2AdvancedSourcePicker ="));
     const program = transpileModule(snippet, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
-    const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts")];
+    const scripts = [program, authoringSource("flashcardV2Occlusion.ts"), authoringSource("flashcardV2Form.ts"),
+        authoringSource("flashcardV2Reorder.ts")];
     const result = await runInAuthoringBrowser("window.siyuan={languages:{}};window.DOMPurify={sanitize:value=>value};(" + clozeAuthoringCase.toString() +
         ")(..." + JSON.stringify(scripts) + ");");
     assert.deepEqual(result.stale, {writes: 0, saved: false, message: "reopen", canRetry: true});

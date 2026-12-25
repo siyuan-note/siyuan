@@ -1,5 +1,6 @@
 import {openFlashcardBlockSearch} from "./flashcardV2ImageControls";
-import {escapeAttr, escapeHtml} from "../util/escape";
+import {bindFlashcardReorder} from "./flashcardV2Reorder";
+import {escapeHtml} from "../util/escape";
 
 // 多行卡和选择题各自维护草稿，增减和排序不修改正文。正确答案跟随块，提交时才转换成选项下标。
 export const bindFlashcardPoints = (root: HTMLElement, blockIDs: string[], summary: (id: string) => string,
@@ -16,12 +17,12 @@ export const bindFlashcardPoints = (root: HTMLElement, blockIDs: string[], summa
 <div><button type="button" class="b3-button b3-button--outline">${escapeHtml(addLabel)}</button></div>`;
     const list = root.querySelector<HTMLElement>('[data-type="points"]');
     const add = root.querySelector("button");
-    const actions = [
-        {icon: "iconUp", label: lang.moveToUp, offset: -1},
-        {icon: "iconDown", label: lang.moveToDown, offset: 1},
-        {icon: "iconLinkOff", label: lang.flashcardImageUnlinkBlock, offset: 0},
-    ];
-    const render = (focusIndex?: number, actionIndex?: number) => {
+    const refreshHandles = bindFlashcardReorder(list, (from, to) => {
+        points.splice(to, 0, ...points.splice(from, 1));
+        render();
+        changed();
+    });
+    const render = (focusIndex?: number) => {
         list.replaceChildren();
         points.forEach((point, index) => {
             const row = document.createElement("div");
@@ -52,39 +53,31 @@ export const bindFlashcardPoints = (root: HTMLElement, blockIDs: string[], summa
             } else {
                 row.append(label);
             }
-            for (const [position, {icon, label, offset}] of actions.entries()) {
-                const button = document.createElement("button");
-                button.type = "button";
-                button.className = "block__icon block__icon--show ariaLabel";
-                button.setAttribute("aria-label", label);
-                button.innerHTML = `<svg aria-hidden="true"><use xlink:href="#${escapeAttr(icon)}"></use></svg>`;
-                const target = index + offset;
-                button.disabled = offset ? target < 0 || target >= points.length : points.length <= minimum;
-                button.addEventListener("click", () => {
-                    points.splice(index, 1);
-                    if (offset) {
-                        points.splice(target, 0, point);
-                    } else {
-                        correct.delete(point.id);
-                    }
-                    render(Math.min(target, points.length - 1), position);
-                    changed();
-                });
-                row.append(button);
-            }
+            const unlink = document.createElement("button");
+            unlink.type = "button";
+            unlink.className = "block__icon block__icon--show block__icon--inset ariaLabel";
+            unlink.setAttribute("aria-label", lang.flashcardImageUnlinkBlock);
+            unlink.innerHTML = '<svg aria-hidden="true"><use xlink:href="#iconLinkOff"></use></svg>';
+            unlink.disabled = points.length <= minimum;
+            unlink.addEventListener("click", () => {
+                points.splice(index, 1);
+                correct.delete(point.id);
+                render(Math.min(index, points.length - 1));
+                changed();
+            });
+            row.append(unlink);
             list.append(row);
         });
+        refreshHandles();
         if (focusIndex !== undefined) {
-            const row = list.children[focusIndex];
-            const preferred = row.querySelectorAll("button")[actionIndex];
-            (preferred && !preferred.disabled ? preferred : row.querySelector<HTMLButtonElement>("button:not(:disabled)") || add).focus();
+            (list.children[focusIndex].querySelector<HTMLButtonElement>("button:not(:disabled)") || add).focus();
         }
     };
     add.addEventListener("click", () => {
         openFlashcardBlockSearch(blockIDs[0], (id, text) => {
             if (!root.isConnected || ids().includes(id)) { return; }
             points.push({id, text});
-            render(points.length - 1, 0);
+            render(points.length - 1);
             changed();
         }, {title: addLabel, exclude: ids()});
     });

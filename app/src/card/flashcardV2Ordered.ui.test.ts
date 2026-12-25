@@ -10,7 +10,7 @@ import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescri
 test("synthetic ordered dialog preserves retry input, focus and safe close/load boundaries", async () => {
     const directory = mkdtempSync(join(tmpdir(), "siyuan-ordered-ui-"));
     const sources: Record<string, string> = {};
-    for (const name of ["flashcardV2Ordered", "flashcardV2OrderedState", "flashcardV2OrderedSummary", "flashcardV2Form"]) {
+    for (const name of ["flashcardV2Ordered", "flashcardV2Reorder", "flashcardV2OrderedState", "flashcardV2OrderedSummary", "flashcardV2Form"]) {
         sources[`./${name}`] = transpileModule(readFileSync(`src/card/${name}.ts`, "utf8"), {
             compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
         }).outputText;
@@ -26,6 +26,7 @@ test("synthetic ordered dialog preserves retry input, focus and safe close/load 
             forceClose(){if(!this.element.isConnected)return;this.element.remove();this.options.destroyCallback?.()}
         }
         const modules={
+            "../boot/globalEvent/dragover": {}, "../dialog/tooltip": {},
             '../dialog':{Dialog}, '../dialog/confirmDialog':{confirmDialog: ({confirm}) => confirmations.push(confirm)},
             '../util/fetch':{fetchPost:(url,data,cb,_headers,fail,signal,timeout)=>new Promise(resolve=>pending.push({url,data:JSON.parse(JSON.stringify(data)),cb,fail,resolve,signal,timeout}))},
             '../util/genID':{genUUID:()=> 'operation-'+(++sequence)}, '../util/functions':{isMobile:()=>false},
@@ -42,12 +43,13 @@ test("synthetic ordered dialog preserves retry input, focus and safe close/load 
             doms:{ba:'<div>Alpha &lt;b&gt;safe&lt;/b&gt;</div>',bb:'<div>Beta</div>'},contentFingerprint:'f'.repeat(64)});
         const open=()=>{openFlashcardV2Ordered('source',()=>reloads++,()=>true);return dialogs.at(-1)};
         const button=(dialog,action)=>dialog.element.querySelector('[data-action="'+action+'"]');
+        const move=dialog=>dialog.element.querySelector('[data-type="reorder"]').dispatchEvent(new KeyboardEvent("keydown",{key:"End",bubbles:true}));
         const first=open();const initial=pending.shift();
         assert(initial.timeout===30000,'load lacks timeout');assert(button(first,'save').disabled,'loading save enabled');
         await finish(initial,{code:0,data:details()});
         assert(first.element.querySelector('summary').textContent==='Alpha <b>safe</b>','summary changed');assert(!first.element.querySelector('summary b'),'summary injected markup');
         assert(first.element.querySelector('details.card__v2-disclosure summary use')?.getAttribute('xlink:href')==='#iconRight','shared disclosure icon missing');
-        assert(button(first,'up').disabled,'top up enabled');first.element.querySelector('details').open=true;button(first,'down').click();
+        first.element.querySelector('details').open=true;move(first);
         assert(first.element.querySelector('[data-step-id="a"] details').open,'expanded content lost after move');
         assert(document.activeElement.closest('li').dataset.stepId==='a','focus did not follow moved identity');
         button(first,'refresh').click();assert(confirmations.length===1,'dirty refresh unconfirmed');
@@ -66,11 +68,11 @@ test("synthetic ordered dialog preserves retry input, focus and safe close/load 
         const unreadable=open();const unreadableRequest=pending.shift();const blank=details();blank.doms.ba='<img src="https://invalid.example/no-alt">';
         await finish(unreadableRequest,{code:0,data:blank});assert(button(unreadable,'save').disabled,'unreadable initial source sortable');button(unreadable,'cancel').click();
 
-        const refreshFailure=open();await finish(pending.shift(),{code:0,data:details()});button(refreshFailure,'down').click();button(refreshFailure,'refresh').click();confirmations.pop()();
+        const refreshFailure=open();await finish(pending.shift(),{code:0,data:details()});move(refreshFailure);button(refreshFailure,'refresh').click();confirmations.pop()();
         await finish(pending.shift(),{code:0,data:blank});assert(button(refreshFailure,'save').disabled,'unreadable refresh re-enabled old save');
-        assert([...refreshFailure.element.querySelectorAll('[data-action="up"],[data-action="down"]')].every(element=>element.disabled),'unreadable refresh re-enabled moves');
+        assert([...refreshFailure.element.querySelectorAll('[data-type="reorder"]')].every(element=>element.disabled),'unreadable refresh re-enabled moves');
         button(refreshFailure,'cancel').click();
-        const forced=open();await finish(pending.shift(),{code:0,data:details()});button(forced,'down').click();button(forced,'save').click();
+        const forced=open();await finish(pending.shift(),{code:0,data:details()});move(forced);button(forced,'save').click();
         const forcedRequest=pending.shift();forced.forceClose();assert(reloads===2,'unknown result close did not refresh');
         await finish(forcedRequest,{code:0});assert(!forced.element.isConnected&&reloads===2,'late save revived or refreshed twice');
         return {passed:true,reloads};

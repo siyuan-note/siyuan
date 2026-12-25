@@ -26,6 +26,7 @@ import {createFlashcardV2AnkiImportState} from "./flashcardV2AnkiImport";
 import {loadFlashcardV2GroupNumbers} from "./flashcardV2GroupNumber";
 import {openFlashcardV2Template} from "./flashcardV2Template";
 import {bindFlashcardPoints} from "./flashcardV2Points";
+import {bindFlashcardReorder} from "./flashcardV2Reorder";
 import {openFlashcardV2Ordered} from "./flashcardV2Ordered";
 import {Dialog, renderDialogTitle} from "../dialog";
 import {AdaptiveDialog} from "../dialog/adaptiveDialog";
@@ -561,8 +562,6 @@ const renderReviewSet = (revision: IFlashcardEntityRevision<IReviewSet>, summary
 ${revision.payload.queryAST ? `<span class="b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.filter}"><svg><use xlink:href="#iconFilter"></use></svg></span>` : ""}
 ${summaryHTML}
 <span class="card__v2-review-set-actions">
-${window.siyuan.config.readonly ? "" : `<button type="button" data-type="deckUp" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${escapeAttr(lang.moveToUp)}"><svg><use xlink:href="#iconUp"></use></svg></button>
-<button type="button" data-type="deckDown" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${escapeAttr(lang.moveToDown)}"><svg><use xlink:href="#iconDown"></use></svg></button>`}
 ${reviewAction}
 <button type="button" data-type="statistics" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardStatistics}"><svg><use xlink:href="#iconChartColumnIncreasing"></use></svg></button>
 <button type="button" data-type="edit" class="b3-list-item__action b3-list-item__action--touch b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.edit}"><svg><use xlink:href="#iconEdit"></use></svg></button>
@@ -5122,9 +5121,26 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
             });
             const input = dialog.element.querySelector<HTMLInputElement>('input[type="search"]');
             const create = dialog.element.querySelector<HTMLButtonElement>('[data-type="create"]');
+            const list = dialog.element.querySelector<HTMLElement>(".card__v2-panel-list");
+            const refreshHandles = window.siyuan.config.readonly ? undefined : bindFlashcardReorder(list, (from, to) => {
+                if (input.value.trim() || window.siyuan.config.readonly) { return; }
+                const item = list.children[from];
+                const target = list.children[to];
+                if (from < to) {
+                    target.after(item);
+                } else {
+                    target.before(item);
+                }
+                revisions.splice(to, 0, ...revisions.splice(from, 1));
+                changed = true;
+                const layout = {...window.siyuan.storage[Constants.LOCAL_FLASHCARD], deckOrder: revisions.map(entry => entry.entityID)};
+                window.siyuan.storage[Constants.LOCAL_FLASHCARD] = layout;
+                void setStorageVal(Constants.LOCAL_FLASHCARD, layout);
+            });
             const filter = () => {
                 const {exact} = filterFlashcardDecks(dialog.element, input.value);
                 create.disabled = !input.value.trim() || exact || window.siyuan.config.readonly;
+                refreshHandles?.(!!input.value.trim());
             };
             input.addEventListener("input", filter);
             filter();
@@ -5136,6 +5152,7 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                     const action = item.contains(active) ? active.dataset.type : undefined;
                     item.outerHTML = renderReviewSet(revision, summaries.get(revision.entityID));
                     if (action) {
+                        if (action === "reorder") { refreshHandles?.(!!input.value.trim()); }
                         const replacement = [...dialog.element.querySelectorAll<HTMLElement>(".b3-list-item")]
                             .find((element) => element.dataset.id === revision.entityID);
                         (replacement?.querySelector<HTMLElement>(`[data-type="${action}"]`) ??
@@ -5182,27 +5199,6 @@ const showFlashcardV2ReviewSets = (app: App, owner?: {
                         return;
                     }
                     const item = target.closest(".b3-list-item") as HTMLElement;
-                    if ((type === "deckUp" || type === "deckDown") && item) {
-                        const from = revisions.findIndex(entry => entry.entityID === item.dataset.id);
-                        const up = type === "deckUp";
-                        const to = from + (up ? -1 : 1);
-                        const neighbor = up ? item.previousElementSibling : item.nextElementSibling;
-                        if (from < 0 || !neighbor || !revisions[to] || window.siyuan.config.readonly) { return; }
-                        [revisions[from], revisions[to]] = [revisions[to], revisions[from]];
-                        if (up) {
-                            neighbor.before(item);
-                        } else {
-                            neighbor.after(item);
-                        }
-                        changed = true;
-                        const layout = {...window.siyuan.storage[Constants.LOCAL_FLASHCARD], deckOrder: revisions.map(entry => entry.entityID)};
-                        window.siyuan.storage[Constants.LOCAL_FLASHCARD] = layout;
-                        void setStorageVal(Constants.LOCAL_FLASHCARD, layout);
-                        const nextAction = !item.previousElementSibling ? "deckDown" : !item.nextElementSibling ? "deckUp" : type;
-                        item.querySelector<HTMLButtonElement>(`[data-type="${nextAction}"]`).focus();
-                        item.scrollIntoView({block: "nearest"});
-                        return;
-                    }
                     if (type === "reviewSetConflict" && item) {
                         const button = target as HTMLButtonElement;
                         const reviewSetID = item.dataset.id;
@@ -7316,6 +7312,29 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         (event.currentTarget as HTMLButtonElement).disabled = true;
                         renderClozeGroupOptions();
                     });
+                const groupList = dialog.element.querySelector<HTMLElement>('[data-type="clozeGroupOrder"]');
+                const refreshGroupHandles = bindFlashcardReorder(groupList, (from, to) => {
+                    clozeGroupOrder.splice(to, 0, ...clozeGroupOrder.splice(from, 1));
+                    renderClozeGroupOptions();
+                });
+                const updateGroupLabels = () => {
+                    const labels = new Map<string, string[]>();
+                    clozeSelects.forEach(select => {
+                        const target = clozeTargets[Number(select.dataset.targetIndex)];
+                        for (const option of select.selectedOptions) {
+                            if (!labels.has(option.value)) { labels.set(option.value, []); }
+                            labels.get(option.value).push(target.label);
+                        }
+                    });
+                    clozeGroupOrder.forEach((id, index) => {
+                        const text = groupList.children[index].querySelector(".b3-list-item__text");
+                        text.textContent = [window.siyuan.languages.group + " " + (index + 1), ...(labels.get(id) || [])].join(" · ");
+                    });
+                    refreshGroupHandles();
+                };
+                dialog.element.querySelector('[data-type="clozeTargets"]').addEventListener("change", event => {
+                    if ((event.target as HTMLElement).dataset.type === "clozeGroups") { updateGroupLabels(); }
+                });
                 const renderClozeGroupOptions = () => {
                     clozeSelects.forEach((select) => {
                         const selected = new Set([...select.selectedOptions].map((option) => option.value));
@@ -7323,30 +7342,20 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                             `<option value="${escapeAttr(groupID)}"${selected.has(groupID) ? " selected" : ""}>${groupIndex + 1}</option>`).join("");
                     });
                     clozeChoices.forEach((render) => render());
-                    dialog.element.querySelector('[data-type="clozeGroupOrder"]').innerHTML =
-                        clozeGroupOrder.map((groupID, groupIndex) => `<div class="b3-list-item b3-list-item--narrow" data-group-id="${escapeAttr(groupID)}">
-<span class="b3-list-item__text">${window.siyuan.languages.group} ${groupIndex + 1}</span>
-<div class="card__v2-advanced-group-actions">
-<button data-type="moveClozeGroupUp" class="b3-button b3-button--outline"${groupIndex === 0 ? " disabled" : ""}>${window.siyuan.languages.up}</button>
-<button data-type="moveClozeGroupDown" class="b3-button b3-button--outline"${groupIndex === clozeGroupOrder.length - 1 ? " disabled" : ""}>${window.siyuan.languages.down}</button>
-<button data-type="removeClozeGroup" class="b3-button b3-button--outline">${window.siyuan.languages.delete}</button>
-</div></div>`).join("");
+                    groupList.innerHTML =
+                        clozeGroupOrder.map(groupID => `<div class="b3-list-item b3-list-item--narrow" data-group-id="${escapeAttr(groupID)}">
+<span class="b3-list-item__text"></span>
+<button type="button" data-type="removeClozeGroup" class="block__icon block__icon--show block__icon--inset block__icon--warning ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.delete)}"><svg aria-hidden="true"><use xlink:href="#iconTrashcan"></use></svg></button>
+</div>`).join("");
+                    updateGroupLabels();
                     updateConfirm();
                 };
-                dialog.element.querySelector('[data-type="clozeGroupOrder"]').addEventListener("click", (event) => {
+                groupList.addEventListener("click", (event) => {
                     const button = (event.target as HTMLElement).closest<HTMLButtonElement>("button[data-type]");
                     const groupID = button?.closest<HTMLElement>("[data-group-id]")?.dataset.groupId;
                     const groupIndex = clozeGroupOrder.indexOf(groupID);
-                    if (!button || button.disabled || groupIndex < 0) {
-                        return;
-                    }
-                    if (button.dataset.type === "removeClozeGroup") {
-                        clozeGroupOrder.splice(groupIndex, 1);
-                    } else {
-                        const nextIndex = groupIndex + (button.dataset.type === "moveClozeGroupUp" ? -1 : 1);
-                        [clozeGroupOrder[groupIndex], clozeGroupOrder[nextIndex]] =
-                            [clozeGroupOrder[nextIndex], clozeGroupOrder[groupIndex]];
-                    }
+                    if (button?.dataset.type !== "removeClozeGroup" || button.disabled || groupIndex < 0) { return; }
+                    clozeGroupOrder.splice(groupIndex, 1);
                     renderClozeGroupOptions();
                 });
                 renderClozeGroupOptions();

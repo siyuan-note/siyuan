@@ -120,7 +120,9 @@ test("global review uses a valid preferred deck and falls back to all cards with
 test("moving decks preserves preferences and restores the order for revisions and deck options", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {
-    const program = source.slice(source.indexOf("const sortFlashcardDecks ="), source.indexOf("const editableReviewSetPredicates:")) +
+    const reorder = readFileSync("src/card/flashcardV2Reorder.ts", "utf8");
+    const program = reorder.slice(reorder.indexOf("const selector =")).replace("export const", "const") +
+        source.slice(source.indexOf("const sortFlashcardDecks ="), source.indexOf("const editableReviewSetPredicates:")) +
         source.slice(source.indexOf("const showFlashcardV2ReviewSets ="), end);
     const result = await runBrowserCase(async data => {
         const storage = {card: {fullscreen: true}};
@@ -155,14 +157,18 @@ test("moving decks preserves preferences and restores the order for revisions an
                 document.querySelectorAll("[data-deck-name]:not(.fn__none)").length,
                 document.querySelector("[data-deck-empty]").classList.contains("fn__none")];
         };
-        const results = [search(" B "), search("new"), search("")];
-        const move = (id: string, type: string) =>
-            document.querySelector<HTMLButtonElement>(`[data-id="${id}"] [data-type="${type}"]`).click();
-        move("a", "deckUp");
-        move("c", "deckDown");
-        move("b", "deckUp");
+        const handle = (id: string) =>
+            document.querySelector<HTMLButtonElement>(`[data-id="${id}"] [data-type="reorder"]`);
+        const move = (id: string, key: string) => handle(id).dispatchEvent(new KeyboardEvent("keydown", {key, bubbles: true}));
+        const results = [search(" B ")];
+        if (!handle("b").disabled) { throw new Error("Filtered decks can be reordered"); }
+        move("b", "Home");
+        results.push(search("new"), search(""));
+        move("a", "ArrowUp");
+        move("c", "ArrowDown");
+        move("b", "Home");
         const focused = (document.activeElement as HTMLElement).dataset.type;
-        move("a", "deckDown");
+        move("a", "End");
         const order = () => [...document.querySelectorAll<HTMLElement>("[data-id]")].map(item => item.dataset.id);
         const moved = order();
         entities[1].payload.name = "Renamed";
@@ -177,7 +183,7 @@ test("moving decks preserves preferences and restores the order for revisions an
     assert.deepEqual(JSON.parse(result), {
         results: [[true, 1, true], [false, 0, false], [true, 3, true]],
         writes: [{fullscreen: true, deckOrder: ["b", "a", "c"]}, {fullscreen: true, deckOrder: ["b", "c", "a"]}],
-        focused: "deckDown", moved: ["b", "c", "a"], reopened: ["b", "c", "a"],
+        focused: "reorder", moved: ["b", "c", "a"], reopened: ["b", "c", "a"],
         options: [{id: "new"}, {id: "b"}, {id: "a"}],
     });
 });
@@ -195,6 +201,7 @@ test("deck management shows healthy counts and refreshes only the deck whose con
     let resolve: () => void;
     let resolved = false;
     const show = runInNewContext(management, {
+        bindFlashcardReorder: () => () => {},
         window: {siyuan: {config: {}, languages: JSON.parse(readFileSync("appearance/langs/en.json", "utf8"))}},
         document: {activeElement: null},
         isMobile: () => false,

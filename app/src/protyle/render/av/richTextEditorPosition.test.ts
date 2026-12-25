@@ -32,7 +32,7 @@ const createPanel = (height: number) => {
                 left: parseFloat(style.left) || 0,
                 top: parseFloat(style.top) || 0,
                 width: Math.max(parseFloat(style.minWidth), Math.min(parseFloat(style.width), parseFloat(style.maxWidth))),
-                height: this.height,
+                height: Math.max(parseFloat(style.minHeight), Math.min(parseFloat(style.height) || this.height, parseFloat(style.maxHeight))),
             });
         },
     };
@@ -123,7 +123,7 @@ describe("attribute view rich-text editor positioning", () => {
         assert.equal(panel.style.left, "8px");
     });
 
-    it("keeps the dragged width through reflow and temporary viewport constraints", () => {
+    it("keeps the dragged size through reflow and temporary viewport constraints", () => {
         Object.assign(window, {innerWidth: 900, innerHeight: 540});
         const panel = createPanel(200);
         const anchor = createAnchor({left: 500, top: 400, width: 180, height: 32});
@@ -137,14 +137,23 @@ describe("attribute view rich-text editor positioning", () => {
         assert.equal(panel.style.left, "372px");
         assert.equal(panel.style.top, "400px");
 
-        Object.assign(window, {innerWidth: 420});
+        panel.style.height = "510px";
+        position();
+        assert.equal(panel.getBoundingClientRect().height, 510);
+        assert.equal(panel.style.top, "22px");
+
+        Object.assign(window, {innerWidth: 420, innerHeight: 320});
         position();
         assert.equal(panel.getBoundingClientRect().width, 404);
+        assert.equal(panel.getBoundingClientRect().height, 304);
         assert.equal(panel.style.left, "8px");
+        assert.equal(panel.style.top, "8px");
 
-        Object.assign(window, {innerWidth: 1100});
+        Object.assign(window, {innerWidth: 1100, innerHeight: 800});
         position();
         assert.equal(panel.getBoundingClientRect().width, 520);
+        assert.equal(panel.getBoundingClientRect().height, 510);
         assert.equal(panel.style.left, "500px");
+        assert.equal(panel.style.top, "282px");
     });
 });

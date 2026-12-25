@@ -237,6 +237,14 @@ export const openAVRichTextEditor = (options: AVRichTextEditorOptions) => {
     window.addEventListener("resize", resize);
     const panelResizeObserver = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(resize);
     panelResizeObserver?.observe(panelElement);
+    // 达到自动高度上限后向下拖动，实际尺寸未变，ResizeObserver 不会触发。
+    const heightObserver = mobile ? undefined : new MutationObserver(() => {
+        if (panelElement.style.height) {
+            heightObserver.disconnect();
+            resize();
+        }
+    });
+    heightObserver?.observe(panelElement, {attributeFilter: ["style"]});
     const ownerObserver = new MutationObserver(() => {
         if (!isOwnerConnected()) {
             void finish(false);
@@ -251,6 +259,7 @@ export const openAVRichTextEditor = (options: AVRichTextEditorOptions) => {
         finished = true;
         ownerObserver.disconnect();
         panelResizeObserver?.disconnect();
+        heightObserver?.disconnect();
         window.removeEventListener("resize", resize);
         fragment.destroy();
         if (!mobile) maskElement.remove();

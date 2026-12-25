@@ -1,6 +1,31 @@
 @use "../util/mixin";
 @use "../util/function";
 
+.tag-rename {
+  &__preview:not(:empty) {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  &__suggestions {
+    min-width: 0;
+    max-height: 30vh;
+    margin-top: 8px;
+    overflow: auto;
+  }
+
+  &__loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 64px;
+  }
+}
+
 .tag-tree {
   min-height: 0;
   overflow: auto;

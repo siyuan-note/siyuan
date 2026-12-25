@@ -751,11 +751,49 @@ html.window-controls-overlay {
   }
 }
 
+// 标签反链常在编辑器旁的窄分栏中打开。标题和按钮分行后保留整排按钮，悬停时不挤动正文。
+.layout-tab-container > .sy__backlink--only-backlinks {
+  container: tag-backlink / inline-size;
+}
+
+@container tag-backlink (max-width: 304px) {
+  .backlinkList__header {
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    row-gap: 4px;
+    padding: 6px 12px;
+
+    > .block__logo {
+      flex: 1 0 100%;
+      align-items: center;
+      min-height: 28px;
+      margin: 0;
+    }
+
+    > .fn__space {
+      flex: 1 0 0;
+      max-width: 8px;
+    }
+
+    > .search__label {
+      top: 6px;
+      right: 12px;
+      width: calc(100% - 24px);
+    }
+  }
+}
+
 .file-tree {
   .block__icons:not(.protyle-wysiwyg *) .block__icon:not(.backlinkList__toggle),
   &:not(.fullscreen) .block__icons:not(.protyle-wysiwyg *) .fn__space {
     display: none;
     transition: opacity .3s cubic-bezier(0, 0, .2, 1) 0ms, display .3s cubic-bezier(0, 0, .2, 1) 0ms allow-discrete;
+
+    @container tag-backlink (max-width: 304px) {
+      display: flex;
+      opacity: 1;
+    }
   }
 
   .block__logo::-webkit-scrollbar {

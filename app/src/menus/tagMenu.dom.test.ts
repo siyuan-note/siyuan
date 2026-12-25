@@ -5,6 +5,7 @@ import {tmpdir} from "node:os";
 import * as path from "node:path";
 import {test} from "node:test";
 import {promisify} from "node:util";
+import {compileString} from "sass";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 
 const browserCases = (sources: Record<string, string>, tagSource: string, focusSource: string) => {
@@ -133,7 +134,49 @@ const browserCases = (sources: Record<string, string>, tagSource: string, focusS
     return "Tag deletion cases passed";
 };
 
-test("tag menu deletion removes structural boundaries and preserves surrounding content", {
+const renameCases = async (source: string, css: string) => {
+    const check: typeof assert = require("node:assert/strict");
+    const style = document.createElement("style");
+    style.textContent = css;
+    document.head.append(style);
+    Object.assign(window.siyuan.languages, {countingTagDocuments: "Counting...", renameTagDocuments: "Renaming ${x} documents", retry: "Retry"});
+    const element = document.createElement("div");
+    document.body.append(element);
+    const api = {} as typeof import("../util/noRelyPCFunction");
+    const replies = [{code: -1}, {code: 0, data: {documents: 2, targetIDs: ["a", "b"]}}];
+    const dependencies: Record<string, unknown> = {
+        "../constants": {Constants: {DIALOG_RENAMETAG: "rename"}},
+        "../dialog/inputDialog": {openInputDialog: ({extraContent}: {extraContent: string}) => {
+            element.innerHTML = '<input data-dialog-input style="display:block">' + extraContent + "<button data-input-confirm>OK</button>";
+            return {element};
+        }},
+        "./fetch": {fetchSyncPost: async () => replies.shift()},
+    };
+    new Function("exports", "require", source)(api, (id: string) => dependencies[id] || {});
+    api.renameTag("Topic");
+    const status = element.querySelector<HTMLElement>("[data-tag-preview]");
+    const confirm = element.querySelector<HTMLButtonElement>("[data-input-confirm]");
+    const input = element.querySelector("input");
+    const spinner = status.querySelector(".b3-loading").getBoundingClientRect();
+    const row = status.getBoundingClientRect();
+    check.ok(confirm.disabled);
+    check.ok(row.top > input.getBoundingClientRect().bottom);
+    check.ok(Math.abs(spinner.top + spinner.height / 2 - row.top - row.height / 2) < 1);
+    check.ok(parseFloat(getComputedStyle(status).columnGap) > 0);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.ok(confirm.disabled);
+    status.querySelector("button").click();
+    await new Promise(resolve => setTimeout(resolve, 0));
+    check.equal(status.innerText, "Renaming 2 documents");
+    check.equal(confirm.disabled, false);
+    const list = element.querySelector<HTMLElement>(".b3-list--background");
+    list.classList.remove("fn__none");
+    list.innerHTML = "<div>Topic</div>".repeat(50);
+    check.ok(list.scrollHeight > list.clientHeight);
+    check.ok(list.getBoundingClientRect().bottom <= confirm.getBoundingClientRect().top);
+};
+
+test("tag menu preserves surrounding content on deletion and keeps rename controls accessible", {
     skip: process.platform === "linux" && !process.env.DISPLAY && !process.env.WAYLAND_DISPLAY,
     timeout: 45000,
 }, async () => {
@@ -151,6 +194,10 @@ test("tag menu deletion removes structural boundaries and preserves surrounding 
         "protyle/util/inlineElementBoundary", "protyle/util/inlineElementMarker"].map(name => [name, compile(read(name))]));
     const source = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(sources)}, ` +
         `${JSON.stringify(extract("menus/protyle", "tagMenu"))}, ${JSON.stringify(extract("protyle/util/selection", "focusByWbr"))})`;
+    const css = compileString('@use "component/list"; @use "component/loading"; @use "util/function";', {
+        loadPaths: [path.resolve(__dirname, "../assets/scss")],
+    }).css;
+    const renameSource = `(${renameCases.toString()})(${JSON.stringify(compile(read("util/noRelyPCFunction")))}, ${JSON.stringify(css)})`;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-tag-menu-test-"));
     const script = path.join(temporary, "run.cjs");
     const lutePath = path.resolve(__dirname, "../../stage/protyle/js/lute/lute.min.js");
@@ -163,6 +210,7 @@ app.whenReady().then(async () => {
         await win.loadURL("about:blank");
         await win.webContents.executeJavaScript(require("node:fs").readFileSync(${JSON.stringify(lutePath)}, "utf8"));
         console.log(await win.webContents.executeJavaScript(${JSON.stringify(source)}));
+        await win.webContents.executeJavaScript(${JSON.stringify(renameSource)});
         win.destroy();
         app.exit(0);
     } catch (error) {

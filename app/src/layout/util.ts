@@ -771,6 +771,15 @@ export const JSONToLayout = (app: App, isStart: boolean) => {
     }
 };
 
+// 标签反链没有所属笔记本，沿用页签过滤规则。只移除完全由这些临时页签组成的分栏，保留用户的空分栏。
+const isTransientTagPane = (pane: Layout | Wnd): boolean => {
+    if (!pane.children?.length) return false;
+    if (pane instanceof Layout) {
+        return pane.type === "normal" && pane.children.every(isTransientTagPane);
+    }
+    return pane.children.every(tab => tab.model instanceof Backlink && tab.model.blockId?.startsWith("tag:") && isSensitiveTab(tab));
+};
+
 export const layoutToJSON = (layout: Layout | Wnd | Tab | Model, json: any, breakObj?: IObject, includeScroll = false) => {
     if (layout instanceof Layout) {
         json.direction = layout.direction;
@@ -915,16 +924,27 @@ export const layoutToJSON = (layout: Layout | Wnd | Tab | Model, json: any, brea
             }
         } else {
             json.children = [];
-            layout.children.forEach((item: Layout | Wnd | Tab) => {
-                if (item instanceof Tab) {
-                    if (isSensitiveTab(item)) {
-                        return;
-                    }
-                }
+            const panes = layout instanceof Layout && layout.children.length > 1 &&
+                (layout.type === "center" || layout.type === "normal") ?
+                layout.children.filter(pane => !isTransientTagPane(pane)) : layout.children;
+            // 即使所有分栏都只显示标签反链，也要留一个窗口供下次打开文档。
+            const children = panes.length ? panes : layout.children.slice(0, 1);
+            children.forEach((item: Layout | Wnd | Tab) => {
+                if (item instanceof Tab && isSensitiveTab(item)) return;
                 const itemJSON = {};
                 json.children.push(itemJSON);
                 layoutToJSON(item, itemJSON, breakObj, includeScroll);
             });
+            if (layout instanceof Layout && children.length < layout.children.length) {
+                delete json.children[0].resize;
+                // 与 fixWndFlex1 一致，由倒数第二个分栏填补剩余空间。
+                const flexible = json.children[Math.max(0, children.length - 2)];
+                if (flexible.instance === "Layout") {
+                    flexible.size = "auto";
+                } else {
+                    delete flexible[layout.direction === "lr" ? "width" : "height"];
+                }
+            }
         }
     } else if (layout instanceof Tab) {
         if (layout.model) {

@@ -19,13 +19,23 @@ test("反链侧栏在最小宽度显示计数和操作按钮", {timeout: 45000, 
         panel.style.cssText = "width:320px; position:absolute; top:0; left:0; font-size:20px";
         document.body.append(panel);
         const render = new Function("window", "updateHotkeyAfterTip", "backlinkSort", "backmentionSort", "return " + template);
-        panel.innerHTML = render.call({type: "pin"}, {
+        const runtime = {
             siyuan: {
                 languages: {backlinks: "反向链接", mentions: "Erwähnungen", search: "Search"},
                 config: {keymap: {general: {closeTab: {}}, editor: {general: {expand: {}, collapse: {}}}}},
             },
-        }, () => "", 0, 0);
+        };
+        panel.innerHTML = render.call({type: "pin"}, runtime, () => "", 0, 0);
         panel.querySelectorAll(".counter").forEach(count => count.textContent = "123");
+        const tab = document.createElement("div");
+        tab.className = "layout-tab-container";
+        const narrow = document.createElement("div");
+        narrow.className = "sy__backlink sy__backlink--only-backlinks file-tree";
+        narrow.style.cssText = "width:197px; position:absolute; top:0; left:330px;";
+        narrow.innerHTML = render.call({type: "local"}, runtime, () => "", 0, 0);
+        narrow.querySelector(".counter").textContent = "123";
+        tab.append(narrow);
+        document.body.append(tab);
         return "反链侧栏已渲染";
     }, {template}, css, {interact: async win => {
         const debug = win.webContents.debugger;
@@ -45,10 +55,27 @@ test("反链侧栏在最小宽度显示计数和操作按钮", {timeout: 45000, 
                     .filter(action => action.getBoundingClientRect().width > 0);
                 return {digits: digits.toJSON(), logo: logo.toJSON(), firstAction: actions[0]?.getBoundingClientRect().left};
             });
-            return counts;
+            const header = document.querySelector(".sy__backlink--only-backlinks .backlinkList__header");
+            const actions = Array.from(header.querySelectorAll(".block__icon"))
+                .map(e => e.getBoundingClientRect().toJSON()).filter(r => r.width);
+            const search = header.querySelector(".search__label");
+            search.classList.remove("fn__none");
+            const logo = header.querySelector(".block__logo");
+            return {counts, actions, search: search.getBoundingClientRect(), header: header.getBoundingClientRect(),
+                logo: logo.getBoundingClientRect(), alignment: getComputedStyle(logo).alignItems, counter: logo.querySelector(".counter").getBoundingClientRect()};
         })())`);
     }});
-    const counts = JSON.parse(result);
+    const {counts, actions, header, logo, search, alignment, counter} = JSON.parse(result);
+    // 字形边界受系统字体影响，以标题行和计数的布局框判断居中。
+    assert.equal(alignment, "center", result);
+    assert.ok(Math.abs((logo.top + logo.bottom - counter.top - counter.bottom) / 2) <= 1, result);
+    assert.equal(actions.length, 6, result);
+    assert.ok(logo.width > 0 && logo.bottom <= actions[0].top, result);
+    assert.ok(search.left >= header.left && search.right <= header.right && search.bottom <= actions[0].top, result);
+    for (const action of actions) {
+        assert.equal(action.top, actions[0].top, result);
+        assert.ok(action.left >= header.left && action.right <= header.right, result);
+    }
     assert.equal(counts.length, 2);
     for (const {digits, logo, firstAction} of counts) {
         assert.ok(digits.width > 0 && digits.right <= logo.right && digits.right <= firstAction, result);

@@ -10,7 +10,6 @@ import {escapeHtml} from "./escape";
 import {hasClosestByClassName} from "../protyle/util/hasClosest";
 import {isNotCtrl, isPhablet} from "../protyle/util/compatibility";
 import {electronUndo} from "../protyle/undo";
-import {isMobile} from "./functions";
 
 export const genTagList = (listElement: Element, k: string) => {
     listElement.classList.remove("fn__none");
@@ -43,9 +42,10 @@ export const renameTag = (labelName: string) => {
         value: labelName,
         bindInput: false,
         awaitConfirm: true,
-        extraContent: `<div class="fn__flex fn__flex-center" role="status" data-tag-preview></div><div class="b3-list fn__flex-1 b3-list--background fn__none ${isMobile() ? "tag-rename__suggestions" : "protyle-hint"}"${isMobile() ? "" : ' style="position: absolute;width: calc(100% - 48px);"'}>
-        <div class="fn__flex" style="height:64px;align-items:center;justify-content:center"><span class="b3-loading" aria-hidden="true"></span></div>
-    </div>`,
+        extraContent: `<div class="tag-rename__preview" role="status" data-tag-preview></div>
+<div class="b3-list b3-list--background fn__none tag-rename__suggestions">
+    <div class="tag-rename__loading"><span class="b3-loading" aria-hidden="true"></span></div>
+</div>`,
         onConfirm: async (value, dialog) => {
             if (documents === undefined) return false;
             const response = await fetchSyncPost("/api/tag/renameTag", {oldLabel: labelName, newLabel: value, documents, targetIDs});
@@ -73,7 +73,7 @@ export const renameTag = (labelName: string) => {
         const spinner = document.createElement("span");
         spinner.className = "b3-loading b3-loading--small";
         spinner.setAttribute("aria-hidden", "true");
-        preview.replaceChildren(spinner, " " + window.siyuan.languages.countingTagDocuments);
+        preview.replaceChildren(spinner, window.siyuan.languages.countingTagDocuments);
         const result = await fetchSyncPost("/api/tag/getTagReference", {label: labelName}).catch((): undefined => undefined);
         if (!preview.isConnected) return;
         if (result?.code === 0) {

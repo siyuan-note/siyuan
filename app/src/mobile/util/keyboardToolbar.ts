@@ -789,8 +789,9 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
     const eligibleItems = hintSlash("", protyle, false, {visibilityRoot: SLASH_MENU_ROOT_PATH});
     const range = protyle.toolbar.range;
     const block = range?.collapsed && hasClosestBlock(range.startContainer);
-    const multiLine = block && block.dataset.type === "NodeParagraph" &&
-        eligibleItems.find(item => item.entryKey === "flashcardMultiLine");
+    const flashcards = block && block.dataset.type === "NodeParagraph" ? eligibleItems.filter(item =>
+        item.entryKey === "flashcardMultiLine" || item.entryKey === "flashcardChoiceSingle" ||
+        item.entryKey === "flashcardChoiceMultiple") : [];
     let pluginHTML = "";
     protyle.app.plugins.forEach((plugin) => {
         plugin.protyleSlash.forEach(slash => {
@@ -823,7 +824,7 @@ const renderSlashMenu = (protyle: IProtyle, toolbarElement: Element) => {
     ${isDisabledFeature("ai") ? "" : getSlashItem("aiWriting", Constants.ZWSP + 5, "iconSparkles", window.siyuan.languages.aiWriting)}
     ${getSlashItem("database", '<div data-type="NodeAttributeView" data-av-type="table"></div>', "iconDatabase", window.siyuan.languages.database, "true")}
     ${getSlashItem("newSubDocRef", Constants.ZWSP + 6, "iconFile", window.siyuan.languages.newSubDocRef)}
-    ${multiLine ? getSlashItem(multiLine.entryKey, multiLine.value, "iconRiffCard", window.siyuan.languages.flashcardMultiLine, "true") : ""}
+    ${flashcards.map(item => getSlashItem(item.entryKey, item.value, "iconRiffCard", window.siyuan.languages[item.entryKey], "true")).join("")}
 </div>
 <div class="keyboard__slash-title"></div>
 <div class="keyboard__slash-block">

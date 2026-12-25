@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "Aggiungi opzione",
 	"convertToRegularTag": "Converti in tag normale",
 	"flashcardManageDocumentTitle": "Gestisci schede di ripasso del documento: ${name}",
 	"flashcardManageDeckTitle": "Gestisci schede di ripasso del mazzo: ${name}",

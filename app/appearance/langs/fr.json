@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "Ajouter une option",
 	"convertToRegularTag": "Convertir en étiquette ordinaire",
 	"flashcardManageDocumentTitle": "Gérer les cartes mémoire du document : ${name}",
 	"flashcardManageDeckTitle": "Gérer les cartes mémoire du paquet : ${name}",

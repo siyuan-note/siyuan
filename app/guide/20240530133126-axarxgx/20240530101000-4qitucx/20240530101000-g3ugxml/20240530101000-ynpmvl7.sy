@@ -642,6 +642,98 @@
 			]
 		},
 		{
+			"ID": "20261225201233-yv2d712",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-yv2d712",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入力して "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "単一選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複数選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。最初は選択肢が 2 つあり、1 つ目が正解です。最後の選択肢の末尾で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すか、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "選択肢を追加"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をクリックして追加します。空行で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと終了します。"
+				}
+			]
+		},
+		{
+			"ID": "20261225201233-l8srla4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-l8srla4",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "調整"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で正解にチェックを入れます。後から問題の横にあるフラッシュカードのアイコンをクリックし、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "高度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、既存のブロックを選択肢として追加したり、選択肢を外したり、並べ替えたりできます。元のブロックは削除も移動もされません。選択肢は 2 つ以上残し、正解を 1 つ以上選んでください。"
+				}
+			]
+		},
+		{
 			"ID": "20261128115453-a146arr",
 			"Type": "NodeParagraph",
 			"Properties": {

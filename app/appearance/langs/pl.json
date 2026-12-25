@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "Dodaj opcję",
 	"convertToRegularTag": "Zamień na zwykły tag",
 	"flashcardManageDocumentTitle": "Zarządzaj fiszkami z dokumentu: ${name}",
 	"flashcardManageDeckTitle": "Zarządzaj fiszkami z talii: ${name}",

@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "विकल्प जोड़ें",
 	"convertToRegularTag": "सामान्य टैग में बदलें",
 	"flashcardManageDocumentTitle": "दस्तावेज़ के फ़्लैशकार्ड प्रबंधित करें: ${name}",
 	"flashcardManageDeckTitle": "डेक के फ़्लैशकार्ड प्रबंधित करें: ${name}",

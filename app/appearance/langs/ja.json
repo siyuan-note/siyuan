@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "選択肢を追加",
 	"convertToRegularTag": "通常のタグに変換",
 	"flashcardManageDocumentTitle": "フラッシュカードを管理（ドキュメント：${name}）",
 	"flashcardManageDeckTitle": "フラッシュカードを管理（デッキ：${name}）",

@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "Добавить вариант",
 	"convertToRegularTag": "Преобразовать в обычный тег",
 	"flashcardManageDocumentTitle": "Управление карточками документа: ${name}",
 	"flashcardManageDeckTitle": "Управление карточками колоды: ${name}",

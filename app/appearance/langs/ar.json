@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "إضافة خيار",
 	"convertToRegularTag": "تحويل إلى وسم عادي",
 	"flashcardManageDocumentTitle": "إدارة بطاقات المستند: ${name}",
 	"flashcardManageDeckTitle": "إدارة بطاقات الحزمة: ${name}",

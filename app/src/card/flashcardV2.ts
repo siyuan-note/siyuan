@@ -7128,9 +7128,7 @@ ${newInlineTargets.length > 0 ? `<div class="card__v2-advanced-section-action"><
 </div>` : "";
                 const choiceEditorHTML = blockIDs.length >= 3 ? `<div data-type="choiceEditor" class="fn__none card__v2-advanced-section">
 <div class="b3-label b3-label--inner card__v2-advanced-field"><div class="b3-label__text">${window.siyuan.languages.flashcardChoiceQuestion}</div>${escapeHtml(flashcardV2BlockText(blockIDs[0], doms[blockIDs[0]] || ""))}</div>
-<div class="b3-label b3-label--inner card__v2-advanced-field"><div class="b3-label__text">${window.siyuan.languages.flashcardCorrectAnswer}</div>
-${blockIDs.slice(1).map((blockID, index) => `<label class="fn__flex card__v2-choice-source"><input data-type="choiceCorrect" data-choice-index="${index}" type="radio" name="flashcardChoiceCorrect"><span>${escapeHtml(flashcardV2BlockText(blockID, doms[blockID] || ""))}</span></label>`).join("")}
-</div>
+<div data-type="choiceOptions" class="b3-label b3-label--inner card__v2-advanced-field"></div>
 <div class="b3-label b3-label--inner card__v2-advanced-switch card__v2-choice-switch">
     <label class="fn__flex fn__flex-center"><input data-type="choiceRandomize" class="b3-switch" type="checkbox" checked><span>${window.siyuan.languages.flashcardRandomizeOptions}</span></label>
 </div>
@@ -7246,12 +7244,17 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 const typedElement = dialog.element.querySelector('[data-type="typedEditor"]');
                 const pointsElement = dialog.element.querySelector<HTMLElement>('[data-type="multiLineEditor"]');
                 const multiLineMode = () => modeElement.value === "multiLineSteps" || modeElement.value === "multiLineAll";
-                let pointIDs: () => string[];
-                const selectedIDs = () => multiLineMode() && pointIDs ? pointIDs() : blockIDs;
+                const isChoiceMode = () => modeElement.value === "choiceSingle" || modeElement.value === "choiceMultiple";
+                let points: ReturnType<typeof bindFlashcardPoints>;
+                let choices: ReturnType<typeof bindFlashcardPoints>;
+                const selectedIDs = () => {
+                    if (multiLineMode() && points) { return points.ids(); }
+                    if (isChoiceMode() && choices) { return choices.ids(); }
+                    return blockIDs;
+                };
                 const updateCount = () => {
                     dialog.element.querySelector(".card__v2-advanced-summary strong").textContent = String(selectedIDs().length);
                 };
-                const choiceInputs = [...dialog.element.querySelectorAll<HTMLInputElement>('[data-type="choiceCorrect"]')];
                 const dynamicChoice = dialog.element.querySelector('[data-type="choiceDynamic"]') as HTMLInputElement;
                 const dynamicChoiceCount = dialog.element.querySelector('[data-type="choiceDynamicCount"]') as HTMLInputElement;
                 const clozeSelects = [...dialog.element.querySelectorAll<HTMLSelectElement>('[data-type="clozeGroups"]')];
@@ -7272,14 +7275,14 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     const clozeMode = modeElement.value === "cloze";
                     const orderedMode = modeElement.value === "orderedSingle" || modeElement.value === "orderedCards";
                     const imageMode = modeElement.value === "imageOcclusion";
-                    const choiceMode = modeElement.value === "choiceSingle" || modeElement.value === "choiceMultiple";
+                    const choiceMode = isChoiceMode();
                     const unsupported = hasRichCellMarks(modeElement.value);
                     richCellWarning.classList.toggle("fn__none", !unsupported);
                     buttons[1].disabled = dialog.element.getAttribute("aria-busy") === "true" || unsupported ||
                         (clozeMode || orderedMode) && clozeTargets.length === 0 ||
                         clozeMode && !hasValidClozeGroups() ||
                         imageMode && !imageEditor?.hasShapes() ||
-                        choiceMode && !choiceInputs.some((input) => input.checked);
+                        choiceMode && !choices?.correctOptionIndexes().length;
                     const unavailable = modeElement.value.startsWith("plugin:") || choiceMode && dynamicChoice?.checked ||
                         usesInlineMarks(modeElement.value) && hasUnwrittenMarks() ||
                         imageMode && imageEditor?.getConfig().assetID !== persistedImageAsset;
@@ -7384,28 +7387,34 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                 modeElement.addEventListener("change", () => {
                     const clozeMode = modeElement.value === "cloze";
                     const imageMode = modeElement.value === "imageOcclusion";
-                    const choiceMode = modeElement.value === "choiceSingle" || modeElement.value === "choiceMultiple";
+                    const choiceMode = isChoiceMode();
                     dialog.element.querySelector(".card__v2-advanced-dialog")?.toggleAttribute("data-image-mode", imageMode);
                     clozeElement.classList.toggle("fn__none", !clozeMode);
                     imageElement?.classList.toggle("fn__none", !imageMode);
                     choiceElement?.classList.toggle("fn__none", !choiceMode);
                     typedElement?.classList.toggle("fn__none", modeElement.value !== "typedAnswer");
                     pointsElement?.classList.toggle("fn__none", !multiLineMode());
-                    if (multiLineMode() && !pointIDs) {
-                        pointIDs = bindFlashcardPoints(pointsElement, blockIDs, id => flashcardV2BlockText(id, doms[id] || ""), () => {
-                            updateCount();
-                            updateConfirm();
-                        });
+                    const summary = (id: string) => flashcardV2BlockText(id, doms[id] || "");
+                    const changed = () => {
+                        updateCount();
+                        updateConfirm();
+                    };
+                    if (multiLineMode() && !points) {
+                        points = bindFlashcardPoints(pointsElement, blockIDs, summary, changed);
+                    }
+                    if (choiceMode) {
+                        const multiple = modeElement.value === "choiceMultiple";
+                        if (!choices) {
+                            const correct = new Set(edit?.generationConfig.correctOptionIDs);
+                            const correctIDs = edit?.references.filter(ref => ref.role.startsWith("option:") &&
+                                correct.has(ref.role.slice("option:".length))).map(ref => ref.entityID) || [];
+                            choices = bindFlashcardPoints(choiceElement.querySelector('[data-type="choiceOptions"]'),
+                                blockIDs, summary, changed, {multiple, correctIDs, name: genUUID()});
+                        } else {
+                            choices.setMultiple(multiple);
+                        }
                     }
                     updateCount();
-                    choiceInputs.forEach((input) => {
-                        input.type = modeElement.value === "choiceMultiple" ? "checkbox" : "radio";
-                    });
-                    if (modeElement.value === "choiceSingle") {
-                        choiceInputs.filter((input) => input.checked).slice(1).forEach((input) => {
-                            input.checked = false;
-                        });
-                    }
                     updateConfirm();
                     if (imageMode) {
                         requestAnimationFrame(() => imageEditor?.redraw());
@@ -7416,18 +7425,12 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     clozeGroupOrder.push(genUUID());
                     renderClozeGroupOptions();
                 });
-                choiceInputs.forEach((input) => input.addEventListener("change", updateConfirm));
                 dynamicChoice?.addEventListener("change", () => {
                     dynamicChoiceCount.disabled = !dynamicChoice.checked;
                     updateConfirm();
                 });
                 modeElement.value = selectedImageAsset ? "imageOcclusion" : initialMode || flashcardV2AdvancedEditMode(edit);
                 if (edit?.sourceType === "choice") {
-                    const correctOptionIDs = new Set(edit.generationConfig.correctOptionIDs || []);
-                    choiceInputs.forEach((input) => {
-                        const option = edit.generationConfig.options?.[Number(input.dataset.choiceIndex)];
-                        input.checked = !!option && correctOptionIDs.has(option.id);
-                    });
                     (dialog.element.querySelector('[data-type="choiceRandomize"]') as HTMLInputElement).checked =
                         edit.generationConfig.randomize !== false;
                     if (dynamicChoice && dynamicChoiceCount) {
@@ -7449,6 +7452,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     if (!validateFlashcardV2Fields(dialog.element) ||
                         hasRichCellMarks(mode) ||
                         mode === "cloze" && !hasValidClozeGroups() ||
+                        isChoiceMode() && !choices?.correctOptionIndexes().length ||
                         mode === "imageOcclusion" && !imageEditor?.hasShapes()) {
                         return;
                     }
@@ -7501,7 +7505,7 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                             undefined,
                         imageConfig: mode === "imageOcclusion" ? imageEditor.getConfig() : undefined,
                         correctOptionIndexes: mode === "choiceSingle" || mode === "choiceMultiple" ?
-                            choiceInputs.filter((input) => input.checked).map((input) => Number(input.dataset.choiceIndex)) :
+                            choices.correctOptionIndexes() :
                             undefined,
                         randomizeOptions: mode === "choiceSingle" || mode === "choiceMultiple" ?
                             (dialog.element.querySelector('[data-type="choiceRandomize"]') as HTMLInputElement).checked :
@@ -7922,10 +7926,10 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
 const clozeSourceSupportsInlineGroups = (edit: IFlashcardV2AdvancedEdit) =>
     edit.generationConfig.occlusions?.length > 0 && !edit.references.some(reference => reference.role.startsWith("occlusion:"));
 
-const showFlashcardV2CreationMessage = (messageID: string, title: string, addPoint = false) => {
+const showFlashcardV2CreationMessage = (messageID: string, title: string, addPoint?: string) => {
     const lang = window.siyuan.languages;
     showMessage(`<div class="b3-snackbar__actions"><div class="b3-snackbar__body">${escapeHtml(title)}</div>
-${addPoint ? `<button type="button" data-type="addFlashcardPoint" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.flashcardAddPoint)}</button>` : ""}
+${addPoint ? `<button type="button" data-type="addFlashcardPoint" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(addPoint)}</button>` : ""}
 <button type="button" data-type="undoFlashcardSource" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.undo)}</button>
 <button type="button" data-type="adjustFlashcardSource" class="b3-button b3-button--white b3-button--wrap b3-snackbar__action">${escapeHtml(lang.flashcardAdjustClozeGroup)}</button></div>`, addPoint ? 0 : 6000, "info", messageID);
     const message = document.querySelector<HTMLElement>(`#message [data-id="${messageID}"] .b3-snackbar__actions`);
@@ -8032,8 +8036,9 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
     const sourceID = genUUID();
     const base = {sourceID, blockIDs, operationID: genUUID(), createdAt: Date.now()};
     const isChoice = mode === "choiceSingle" || mode === "choiceMultiple";
+    const choiceDefaults = isChoice ? {correctOptionIndexes: [0], randomizeOptions: true} : {};
     const payload = mode === "qa" ? {...base, direction: "forward" as const} : {...base, mode,
-        ...(isChoice ? {correctOptionIndexes: [0], randomizeOptions: true} : {}),
+        ...choiceDefaults,
         ...(mode === "typedAnswer" ? {typedConfig: {fuzzyMaxRatio: 0.1, trimWhitespace: true, collapseWhitespace: true}} : {}),
     };
     const retry = async <T>(send: () => Promise<T>) => {
@@ -8048,10 +8053,12 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
     let revisionID = response.data.sourceRevision.revisionID;
     blockIDs.forEach(id => markFlashcardV2SourceBlock(id));
     const messageID = "flashcard-quick-text";
-    const message = showFlashcardV2CreationMessage(messageID, lang.flashcardQuickTextCreated, !!draft.bindPoints);
+    const message = showFlashcardV2CreationMessage(messageID, lang.flashcardQuickTextCreated,
+        draft.bindPoints ? (isChoice ? lang.flashcardAddOption : lang.flashcardAddPoint) : undefined);
     if (!message) { return; }
     const finishPoints = draft.bindPoints?.(message, async ids => {
-        const request = {sourceID, mode: "multiLineSteps", blockIDs: ids, expectedRevisionID: revisionID,
+        const request = {sourceID, mode, blockIDs: ids, expectedRevisionID: revisionID,
+            ...choiceDefaults,
             operationID: genUUID(), updatedAt: Date.now()};
         const updated = await retry(() => fetchSyncPost("/api/flashcard/updateAdvancedSource", request));
         if (updated.code !== 0) { throw new Error(lang.flashcardSaveFailed); }
@@ -8095,7 +8102,7 @@ const createQuickFlashcardV2TextSource = async (blockIDs: string[], mode: Exclud
             const candidate = await loadFlashcardV2AdvancedCandidate(result.cards[0]);
             if (!candidate || !message.isConnected || !draft.isCurrent()) { return false; }
             hideMessage(messageID);
-            const ids = mode === "multiLineSteps" ? candidate.edit.references.map(reference => reference.entityID) : blockIDs;
+            const ids = draft.bindPoints ? candidate.edit.references.map(reference => reference.entityID) : blockIDs;
             openFlashcardV2AdvancedSourceEditor(ids, candidate.edit, undefined, undefined, mode,
                 undefined, response.data.cards.created || []);
             return true;

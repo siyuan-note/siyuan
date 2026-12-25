@@ -641,6 +641,106 @@
 			]
 		},
 		{
+			"ID": "20261225201233-c5kszgj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-c5kszgj",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "輸入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "單選題"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多選題"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。預設產生兩個選項，第一項為正確答案。在最後一個選項末尾按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或點選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新增選項"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 繼續新增，在空白行按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 結束。"
+				}
+			]
+		},
+		{
+			"ID": "20261225201233-i6u005x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-i6u005x",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "點選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "調整"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 勾選正確答案。日後也可以點選題目旁的閃卡圖示，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "高級"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，將現有區塊新增為選項、移除選項或調整順序。移除和排序不會刪除或移動原文區塊。請至少保留兩個選項並勾選一個或多個正確答案。"
+				}
+			]
+		},
+		{
 			"ID": "20261128115453-xwsfn5c",
 			"Type": "NodeParagraph",
 			"Properties": {

@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "Adicionar opção",
 	"convertToRegularTag": "Converter em tag comum",
 	"flashcardManageDocumentTitle": "Gerenciar cartões do documento: ${name}",
 	"flashcardManageDeckTitle": "Gerenciar cartões do baralho: ${name}",

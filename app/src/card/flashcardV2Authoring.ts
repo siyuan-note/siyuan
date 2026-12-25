@@ -2,6 +2,7 @@ import {genEmptyElement} from "../block/util";
 import {Constants} from "../constants";
 import {confirmDialog} from "../dialog/confirmDialog";
 import {focusBlock, focusByOffset, getUndoFocusContext} from "../protyle/util/selection";
+import {waitForPendingTransactions} from "../protyle/util/transactionQueue";
 import {focusByRange} from "../protyle/util/selectionOffsets";
 import {getContenteditableElement} from "../protyle/wysiwyg/getBlock";
 import {transaction, updateTransaction} from "../protyle/wysiwyg/transaction";
@@ -23,13 +24,13 @@ const childListParagraphs = (block: HTMLElement) => {
         ':scope > [data-type="NodeList"] > [data-type="NodeListItem"] > [data-type="NodeParagraph"]'));
 };
 
-// 仅在本次快捷制卡的最后一个要点接管回车。空段落先作为正文，输入内容后再加入卡源。
-const bindMultiLinePoints = (protyle: IProtyle, question: HTMLElement, first: HTMLElement, isCurrent: () => boolean,
+// 仅在本次快捷制卡的最后一个要点或选项接管回车。空段落先作为正文，输入内容后再加入卡源。
+const bindFlashcardEntries = (protyle: IProtyle, question: HTMLElement, initial: HTMLElement[], isCurrent: () => boolean,
     message: HTMLElement, save: (ids: string[]) => Promise<void>, close: () => void) => {
     const controller = new AbortController();
     const {signal} = controller;
     const editor = protyle.wysiwyg.element;
-    const points = [first];
+    const points = initial.slice();
     const add = message.querySelector<HTMLButtonElement>('[data-type="addFlashcardPoint"]');
     const last = () => points[points.length - 1];
     const content = () => getContenteditableElement(last());
@@ -62,7 +63,7 @@ const bindMultiLinePoints = (protyle: IProtyle, question: HTMLElement, first: HT
     // 快速连续输入时，先等待新段落落盘，再按顺序使用上次返回的卡源版本。
     let bound = true;
     const sync = () => {
-        if (!current() || points.length === 1) { return; }
+        if (!current() || points.length === initial.length) { return; }
         const includeLast = filled();
         if (bound === includeLast) { return; }
         bound = includeLast;
@@ -112,11 +113,12 @@ const bindMultiLinePoints = (protyle: IProtyle, question: HTMLElement, first: HT
         event.stopImmediatePropagation();
         if (!filled()) {
             sync();
-            if (points.length > 1) {
+            if (points.length > initial.length) {
                 finish();
             } else {
                 const lang = window.siyuan.languages;
-                showMessage(lang.flashcardInvalidField.replace("${field}", lang.flashcardMultiLinePoint));
+                showMessage(lang.flashcardInvalidField.replace("${field}", initial.length === 1 ?
+                    lang.flashcardMultiLinePoint : lang.flashcardAlternativeAnswer));
             }
             return;
         }
@@ -151,6 +153,8 @@ const bindMultiLinePoints = (protyle: IProtyle, question: HTMLElement, first: HT
         stop();
         await pending;
         await protyle.wysiwyg.flushPendingInput();
+        // 调整卡源时从内核读取选项和要点，等最后一次输入对应的正文事务写入完成。
+        await waitForPendingTransactions(protyle);
     };
 };
 
@@ -345,8 +349,8 @@ export const runFlashcardSlashCommand = (protyle: IProtyle, block: HTMLElement, 
         }
         openFlashcardV2SourceMode(ids, mode, undefined, {
             isCurrent: open, cancelled: onCancel, failed: onCancel, restore,
-            bindPoints: mode === "multiLineSteps" && !bindExisting ?
-                (message, save, close) => bindMultiLinePoints(protyle, block, append[0], open, message, save, close) : undefined,
+            bindPoints: (isChoice || mode === "multiLineSteps") && !bindExisting ?
+                (message, save, close) => bindFlashcardEntries(protyle, block, append, open, message, save, close) : undefined,
         });
     };
     const reportFailure = (error: unknown) => {

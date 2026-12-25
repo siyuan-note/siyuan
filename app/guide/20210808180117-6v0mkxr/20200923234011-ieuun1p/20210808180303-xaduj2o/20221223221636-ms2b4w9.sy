@@ -637,6 +637,106 @@
 			]
 		},
 		{
+			"ID": "20261225201233-fjt2snt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-fjt2snt",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Type "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Single choice"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multiple choice"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The first of the two initial options is marked correct. To add more, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " at the end of the last option or click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Add option"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on a blank line to finish."
+				}
+			]
+		},
+		{
+			"ID": "20261225201233-6x21kkq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-6x21kkq",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Adjust"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to mark the correct answers. To edit the options later, click the flashcard icon beside the question and select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Advanced"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". You can link existing blocks, unlink options or reorder them without deleting or moving the original blocks. Keep at least two options and mark at least one correct answer."
+				}
+			]
+		},
+		{
 			"ID": "20261128115453-k7aeopi",
 			"Type": "NodeParagraph",
 			"Properties": {

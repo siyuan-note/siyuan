@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "הוספת אפשרות",
 	"convertToRegularTag": "המרה לתגית רגילה",
 	"flashcardManageDocumentTitle": "ניהול כרטיסיות במסמך: ${name}",
 	"flashcardManageDeckTitle": "ניהול כרטיסיות בחפיסה: ${name}",

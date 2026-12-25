@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "Додати варіант",
 	"convertToRegularTag": "Перетворити на звичайний тег",
 	"flashcardManageDocumentTitle": "Керування картками документа: ${name}",
 	"flashcardManageDeckTitle": "Керування картками колоди: ${name}",

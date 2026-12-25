@@ -32,6 +32,7 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     let opened: IFlashcardV2SlashDraft;
     const settle = () => new Promise(resolve => setTimeout(resolve, 0));
     const undoMarks: boolean[] = [];
+    let persisted = 0;
     const undoContext = {focus: "caret"};
     const dependencies: Record<string, unknown> = {
         "../block/util": {genEmptyElement: () => paragraph("new-" + (++id), "")},
@@ -68,6 +69,10 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
             selection.addRange(range);
         }},
         "../protyle/wysiwyg/getBlock": {getContenteditableElement: (block: HTMLElement) => block.firstElementChild},
+        "../protyle/util/transactionQueue": {waitForPendingTransactions: async () => {
+            await settle();
+            persisted++;
+        }},
         "../protyle/wysiwyg/transaction": {
             transaction: async (_editor: unknown, operations: Array<{action: string; data: string; id: string}>) => {
                 transactions.push(operations);
@@ -245,7 +250,21 @@ const browserCase = async (source: string, slashTypes: typeof FLASHCARD_SLASH_TY
     const authored = [...editor.children].slice(-5).map(block => block.textContent);
     const pointIDs = Array.from(editor.querySelectorAll<HTMLElement>("[data-node-id]")).slice(-5).map(block => block.dataset.nodeId);
     const points = {handled, closed, authored, saved: saved.map(ids => ids.map(id => pointIDs.indexOf(id)))};
-    return {points, confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
+    const choice = paragraph("choice", "/card");
+    editor.append(choice);
+    invoke(choice, 0, 5, "choiceMultiple");
+    await settle();
+    const options: string[][] = [];
+    const finishChoice = opened.bindPoints(message, async ids => { options.push(ids); }, () => {});
+    write("second");
+    enter();
+    write("third");
+    mobile();
+    write("fourth");
+    await finishChoice();
+    const choiceIDs = [...editor.querySelectorAll<HTMLElement>("[data-node-id]")].slice(-5).map(el => el.dataset.nodeId);
+    return {points, persisted, options: options.map(ids => ids.map(id => choiceIDs.indexOf(id))),
+        confirmationRequired, split, splitVisible, splitRestored, template, templateVisible, templateRestored,
         blankNeedsNoConfirmation, list: listChanges, listPreserved, listCaretKept, cancelled, undoMarks,
         unaffected: [changed, replaced, collapsed, selected, switched].map(block => block.textContent), updates,
         placeholders, splitTitles, splitFocus, editedUndo};
@@ -300,7 +319,7 @@ const pointEditorCase = (source: string, css: string) => {
     const original = ["q", "a", "b"];
     const changes: string[][] = [];
     const {bindFlashcardPoints} = exports as typeof import("./flashcardV2Points");
-    const ids = bindFlashcardPoints(root, original, id => id.repeat(90), () => changes.push(ids()));
+    const {ids} = bindFlashcardPoints(root, original, id => id.repeat(90), () => changes.push(ids()));
     const click = (row: number, control: number) =>
         root.querySelectorAll(".card__v2-point")[row].querySelectorAll("button")[control].click();
     const fits = root.scrollWidth <= root.clientWidth;
@@ -310,16 +329,39 @@ const pointEditorCase = (source: string, css: string) => {
     click(2, 2);
     click(0, 2);
     const locked = [...root.querySelectorAll(".card__v2-point button")].every(button => button.matches(":disabled"));
-    return {original, changes, excluded, locked, fits};
+    const choices = bindFlashcardPoints(root, ["q", "a", "b", "d"], id => id.repeat(90), () => {}, {
+        multiple: true, correctIDs: ["a", "d"], name: "answers",
+    });
+    const inputs = () => [...root.querySelectorAll("input")];
+    const checked = () => inputs().map(input => input.checked);
+    const initial = checked();
+    root.querySelector<HTMLButtonElement>(":scope > div:last-child button").click();
+    const added = checked();
+    click(0, 1);
+    const moved = choices.correctOptionIndexes();
+    click(1, 2);
+    const unlinked = choices.correctOptionIndexes();
+    click(1, 2);
+    const empty = choices.correctOptionIndexes();
+    const minimum = [...root.querySelectorAll(".card__v2-point")].every(row => row.querySelectorAll("button")[2].disabled);
+    inputs().forEach(input => input.click());
+    choices.setMultiple(false);
+    const single = checked();
+    inputs()[1].click();
+    choices.setMultiple(true);
+    return {original, changes, excluded, locked, fits, options: {initial, added, moved, unlinked, empty, minimum, single,
+        current: checked(), ids: choices.ids(), fits: root.scrollWidth <= root.clientWidth}};
 };
 
-test("multi-line editing keeps the question, changes only the draft order and retains one point", async () => {
+test("point and choice drafts keep the question, minimum count and correct answers by block", async () => {
     const css = ["util/_reset.scss", "business/_block.scss", "business/_card.scss"]
         .map(file => compile("src/assets/scss/" + file, {quietDeps: true}).css).join("\n");
     const result = await runInAuthoringBrowser("window.siyuan={languages:{}};(" + pointEditorCase.toString() + ")(" +
         JSON.stringify(authoringSource("flashcardV2Points.ts")) + "," + JSON.stringify(css) + ");");
     assert.deepEqual(result, {
-        original: ["q", "a", "b"], excluded: [["q", "a", "b"]], locked: true, fits: true,
+        original: ["q", "a", "b"], excluded: [["q", "a", "b"], ["q", "a", "b", "d"]], locked: true, fits: true,
+        options: {initial: [true, false, true], added: [true, false, true, false], moved: [1, 2], unlinked: [1],
+            empty: [], minimum: true, single: [true, false], current: [false, true], ids: ["q", "b", "c"], fits: true},
         changes: [["q", "a", "b", "c"], ["q", "a", "c", "b"], ["q", "c", "a", "b"], ["q", "c", "a"], ["q", "a"]],
     });
 });
@@ -924,6 +966,9 @@ const quickTextCase = async (program: string) => {
     await click("undoFlashcardSource");
     failRestore = false;
     await click("undoFlashcardSource");
+    await action(["q", "a", "b"], "choiceMultiple", {...draft, bindPoints: (_message: HTMLElement, save: (ids: string[]) => Promise<void>) =>
+        async () => { await save(["q", "a", "b", "c"]); }});
+    await click("adjustFlashcardSource");
     return {requests, adjusted, restored, removed, undoFailed, marked};
 };
 
@@ -949,7 +994,13 @@ test("slash creation uses type defaults and adjusts or undoes only the new card 
     assert.deepEqual(third[1].blockIDs, ["q", "a", "b", "c"]);
     assert.equal(typed[1].mode, "typedAnswer");
     assert.deepEqual(typed[1].typedConfig, {fuzzyMaxRatio: 0.1, trimWhitespace: true, collapseWhitespace: true});
-    assert.deepEqual(result.adjusted, [qa[1].sourceID, multiLine[1].sourceID]);
+    const addedChoice = result.requests.at(-1);
+    assert.deepEqual(result.adjusted, [qa[1].sourceID, multiLine[1].sourceID, addedChoice[1].sourceID]);
+    assert.equal(addedChoice[0], "updateAdvancedSource");
+    assert.equal(addedChoice[1].mode, "choiceMultiple");
+    assert.deepEqual(addedChoice[1].blockIDs, ["q", "a", "b", "c"]);
+    assert.deepEqual(addedChoice[1].correctOptionIndexes, [0]);
+    assert.equal(addedChoice[1].randomizeOptions, true);
     for (const [choice, mode] of [[single, "choiceSingle"], [multiple, "choiceMultiple"]] as const) {
         assert.equal(choice[1].mode, mode);
         assert.deepEqual(choice[1].correctOptionIndexes, [0]);
@@ -1290,6 +1341,7 @@ test("slash card commands ask before splitting and directly handle empty paragra
         browserCase.toString() + ")(" + JSON.stringify(authoringSource("flashcardV2Authoring.ts")) + "," +
         JSON.stringify(FLASHCARD_SLASH_TYPES) + ");");
     assert.deepEqual(result, {
+        persisted: 2, options: [[0, 1, 2, 3], [0, 1, 2, 3, 4]],
         points: {
             handled: [false, false, false, true, true, true, false, false],
             closed: 1, authored: ["Question", "one", "two", "three", "ordinary"],

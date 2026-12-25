@@ -641,6 +641,106 @@
 			]
 		},
 		{
+			"ID": "20261225201233-rhy5qvb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-rhy5qvb",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "单选题"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多选题"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。默认生成两个选项，第一项为正确答案。在最后一个选项末尾按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或点 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "添加选项"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 继续添加，在空行按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 结束。"
+				}
+			]
+		},
+		{
+			"ID": "20261225201233-twtlrfc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-twtlrfc",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "点 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "调整"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 勾选正确答案。以后也可以点题目旁的闪卡图标，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "高级"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，将已有块添加为选项、移除选项或调整顺序。移除和排序不会删除或移动原文块。请至少保留两个选项并勾选一个或多个正确答案。"
+				}
+			]
+		},
+		{
 			"ID": "20261128115453-07qk51v",
 			"Type": "NodeParagraph",
 			"Properties": {

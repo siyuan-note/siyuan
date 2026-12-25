@@ -94,7 +94,7 @@ for (const iosPhotos of [false, true]) {
                 ["getSlashItem", "renderSlashMenu"].includes(declaration.name.getText(file))))
             .map(statement => statement.getText(file)).join("\n");
         let inTitle = false;
-        let multiLineVisible = true;
+        let flashcardsVisible = true;
         let mounted = 0;
         let boundUploads = 0;
         let eligibilityCalls = 0;
@@ -144,7 +144,11 @@ for (const iosPhotos of [false, true]) {
                 if (inTitle) {
                     return [{entryKey: "ref", html: "Reference"}, {entryKey: "bold", html: "Bold"}];
                 }
-                return [...(multiLineVisible ? [{entryKey: "flashcardMultiLine", value: "flashcard:multiLineSteps"}] : []),
+                return [...(flashcardsVisible ? [
+                    {entryKey: "flashcardMultiLine", value: "flashcard:multiLineSteps"},
+                    {entryKey: "flashcardChoiceSingle", value: "flashcard:choiceSingle"},
+                    {entryKey: "flashcardChoiceMultiple", value: "flashcard:choiceMultiple"},
+                ] : []),
                     {entryKey: "code", html: "Code"}, {entryKey: "insertHTMLFile", html: "HTML upload"},
                     {entryKey: "separator_1", html: "separator"}];
             },
@@ -163,6 +167,8 @@ for (const iosPhotos of [false, true]) {
         assert.equal((util.innerHTML.match(/data-slash-entry-key="insertAsset"/g) || []).length, iosPhotos ? 2 : 1);
         assert.equal(util.innerHTML.includes('data-native-photos="true"'), iosPhotos);
         assert.ok(util.innerHTML.includes('data-slash-entry-key="flashcardMultiLine" data-focus="true" data-value="flashcard%3AmultiLineSteps"'));
+        assert.ok(util.innerHTML.includes('data-slash-entry-key="flashcardChoiceSingle" data-focus="true" data-value="flashcard%3AchoiceSingle"'));
+        assert.ok(util.innerHTML.includes('data-slash-entry-key="flashcardChoiceMultiple" data-focus="true" data-value="flashcard%3AchoiceMultiple"'));
         assert.equal((util.innerHTML.match(/data-slash-entry-key="insertHTMLFile"/g) || []).length, 0);
         assert.equal(boundUploads, 1);
         assert.equal(protyle.hint.splitChar, "/");
@@ -183,10 +189,12 @@ for (const iosPhotos of [false, true]) {
         protyle.toolbar.range.collapsed = false;
         render(protyle, root);
         assert.ok(!util.innerHTML.includes("flashcardMultiLine"));
+        assert.ok(!util.innerHTML.includes("flashcardChoice"));
         protyle.toolbar.range.collapsed = true;
-        multiLineVisible = false;
+        flashcardsVisible = false;
         render(protyle, root);
         assert.ok(!util.innerHTML.includes("flashcardMultiLine"));
+        assert.ok(!util.innerHTML.includes("flashcardChoice"));
     });
 }
 

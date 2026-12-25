@@ -641,6 +641,106 @@
 			]
 		},
 		{
+			"ID": "20261225201233-f92r4in",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-f92r4in",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Введите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Одиночный выбор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Множественный выбор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Из двух начальных вариантов первый отмечен как правильный. Чтобы добавить ещё один, нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в конце последнего варианта или кнопку "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Добавить вариант"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для завершения нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " на пустой строке."
+				}
+			]
+		},
+		{
+			"ID": "20261225201233-j6hg4wg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225201233-j6hg4wg",
+				"updated": "20261225201233"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настроить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и отметьте правильные ответы. Позже нажмите значок карточки рядом с вопросом и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Дополнительно"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Можно добавить существующие блоки, убрать варианты или изменить их порядок. Исходные блоки останутся на месте. Оставьте хотя бы два варианта и отметьте хотя бы один правильный ответ."
+				}
+			]
+		},
+		{
 			"ID": "20261128115453-8vm89jy",
 			"Type": "NodeParagraph",
 			"Properties": {

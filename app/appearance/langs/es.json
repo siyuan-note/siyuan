@@ -1,4 +1,5 @@
 {
+	"flashcardAddOption": "Añadir opción",
 	"convertToRegularTag": "Convertir en etiqueta normal",
 	"flashcardManageDocumentTitle": "Gestionar tarjetas del documento: ${name}",
 	"flashcardManageDeckTitle": "Gestionar tarjetas del mazo: ${name}",

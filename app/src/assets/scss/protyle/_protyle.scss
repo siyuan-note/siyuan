@@ -209,6 +209,38 @@
     }
   }
 
+  &--touch {
+    display: flex;
+    min-width: var(--gutter-touch-width);
+    max-width: var(--gutter-touch-width);
+    scroll-snap-type: y mandatory;
+    scrollbar-width: none;
+    overscroll-behavior: contain;
+
+    > button:not(.protyle-gutters__line):not(.protyle-gutters__plus) {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1 0 auto;
+      box-sizing: border-box;
+      min-width: 0;
+      height: var(--gutter-touch-height);
+      scroll-snap-align: start;
+      // 多出的触控范围向下延展，保证图标与首行文字对齐。
+      padding: 0 0 max(0px, calc(var(--gutter-touch-height) - var(--b3-font-size-editor) * 1.625 - 8px));
+      border-radius: var(--b3-border-radius);
+
+      &:active {
+        background-color: var(--b3-list-icon-hover);
+      }
+
+      svg {
+        max-height: 100%;
+        max-width: 100%;
+      }
+    }
+  }
+
   &[data-scrollable="true"] span {
     touch-action: pan-y;
   }

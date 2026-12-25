@@ -51,7 +51,7 @@ const sources = (full = false) => {
         return source.statements.filter(node => ts.isVariableStatement(node) &&
             node.declarationList.declarations.some(declaration => ["SINGLE_PASS_ESCAPE_MAX_LENGTH", "escapeHtmlTextAndAttr",
                 "getListItemGutterContainer", "getTopAloneElement",
-                "getSbChildBlockCount", "getParentBlock", "getGutterMarginHeight", "getFixedGutterPosition",
+                "getSbChildBlockCount", "getParentBlock", "getMobileGutterSize", "getGutterMarginHeight", "getFixedGutterPosition",
                 "getBacklinkGutterContentTop", "getListGutterAnchorLeft", "getContainerGutterSpace", "isContainerGutterBridge", "getGutterPaneRect",
                 "cancelGutterHover", "renderGutterOnHover", "pendingGutterHovers", "gutterHoverPaths",
                 "getVerticalGutterButton", "resetGutterHover", "bindGutterHover", "getGutterFoldButton",
@@ -576,11 +576,15 @@ ${legacyMindmap ? 'custom-sy-list-mindmap="1"' : ""}>${content}${attr}</div>${p(
 
     const checkFullLayout = vertical => {
         const buttons = Array.from(gutter.element.querySelectorAll("button[data-node-id], button[data-type='fold']"));
+        const previousScroll = gutter.element.scrollTop;
         const rects = buttons.map(button => button.getBoundingClientRect());
         check.equal(new Set(rects.map(rect => vertical ? rect.left : rect.top)).size, 1,
             "complete indicators occupy one whole row or one whole column");
-        for (const [index, button] of buttons.entries()) {
-            const rect = rects[index];
+        for (const button of buttons) {
+            if (gutter.element.dataset.scrollable) {
+                gutter.element.scrollTop = button.offsetTop;
+            }
+            const rect = button.getBoundingClientRect();
             for (const x of [rect.left + 1, rect.right - 1]) {
                 const y = rect.top + rect.height / 2;
                 const target = document.elementFromPoint(x, y);
@@ -590,6 +594,7 @@ ${legacyMindmap ? 'custom-sy-list-mindmap="1"' : ""}>${content}${attr}</div>${p(
                 check.deepEqual(hover(target, x, y), before, "moving across indicators preserves the whole chain");
             }
         }
+        gutter.element.scrollTop = previousScroll;
     };
     checkFullLayout(false);
     root.style.paddingLeft = "24px";
@@ -626,7 +631,7 @@ ${legacyMindmap ? 'custom-sy-list-mindmap="1"' : ""}>${content}${attr}</div>${p(
     const pathIDs = Array.from({length: 8}, (_, index) => `path-${index}`);
     root.innerHTML = pathIDs.reduceRight((html, id) =>
         `<div data-node-id="${id}" data-type="NodeBlockquote" class="bq">${html}${attr}</div>`,
-        p("path-leaf") + p("path-neighbor-1") + p("path-neighbor-2"));
+        p("path-leaf") + Array.from({length: 9}, (_, i) => p(`path-neighbor-${i + 1}`)).join(""));
     const pathLeaf = root.querySelector('[data-node-id="path-leaf"]');
     for (const platform of [false, true]) {
         mobile = platform;
@@ -717,9 +722,11 @@ ${legacyMindmap ? 'custom-sy-list-mindmap="1"' : ""}>${content}${attr}</div>${p(
     root.innerHTML = `<div data-node-id="list" data-type="NodeList" class="list"><div data-node-id="item" data-type="NodeListItem" class="li"><div class="protyle-action"></div>${p("paragraph")}${attr}</div>${attr}</div>`;
     gutter.render(protyle, root.querySelector('[data-node-id="paragraph"]'));
     check.deepEqual(state().ids.sort(), ["item", "list"], "narrow compact mode retains both list and item indicators");
-    check.equal(gutter.element.style.maxHeight, "");
-    check.equal(gutter.element.style.overflowY, "");
-    check.equal(gutter.element.dataset.scrollable, undefined);
+    const compactRect = gutter.element.getBoundingClientRect();
+    const itemRect = root.querySelector('[data-node-id="item"]').getBoundingClientRect();
+    check.ok(compactRect.top >= itemRect.top && compactRect.bottom <= itemRect.bottom,
+        "compact mobile buttons stay inside the list item");
+    checkFullLayout(true);
 
     mobile = false;
     bindInsert.call(gutter, protyle);

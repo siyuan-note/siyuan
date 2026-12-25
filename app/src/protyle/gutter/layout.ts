@@ -33,3 +33,16 @@ export const getContainerGutterSpace = (type: string, usesContainerRect: boolean
 
 export const getListGutterAnchorLeft = (actionLeft: number, contentLeft: number, rtl: boolean) =>
     rtl ? contentLeft : actionLeft;
+
+// 移动端只使用块左侧已有的空白。纵排按钮平分可用高度，过短时保留可滚动的图标行。
+export const getMobileGutterSize = (width: number, height: number, count: number, vertical: boolean, lineHeight: number) => {
+    const columns = vertical ? 1 : count;
+    const rows = vertical ? count : 1;
+    // 深层级按完整行滚动，避免短块底部只露出半个图标。
+    const visibleRows = Math.min(rows, Math.max(1, Math.floor(height / 17)));
+    const rowHeight = Math.min(vertical && rows > 1 ? lineHeight + 4 : Math.max(44, lineHeight), height / visibleRows);
+    return {
+        width: Math.min(32 * columns, Math.max(0, width)),
+        rowHeight,
+    };
+};

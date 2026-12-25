@@ -142,7 +142,8 @@ import {
     getGutterFixedContainerRect,
     getGutterMarginHeight,
     getGutterPaneRect,
-    getListGutterAnchorLeft
+    getListGutterAnchorLeft,
+    getMobileGutterSize
 } from "./layout";
 import {closeSubElement} from "../toolbar/subElementLifecycle";
 import {canShowGutterInsert, genGutterBlockButtonHTML} from "./button";
@@ -3858,7 +3859,9 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
             !isGutterInsertStateMatched(insertElementCount, shouldRenderInsert);
         // 相同内容保留现有 DOM 防止抖动，但仍需继续更新位置 https://github.com/siyuan-note/siyuan/issues/12321
         const wasCompressed = this.element.style.width === "24px";
+        const mobile = isMobile();
         const previousScrollTop = this.element.scrollTop;
+        this.element.classList.remove("protyle-gutters--touch");
         this.element.classList.toggle("protyle-gutters--full", fullGutter);
         this.element.style.flexDirection = "";
         this.element.style.maxHeight = "";
@@ -3944,7 +3947,7 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
             this.element.style.width = "24px";
             let compressedHTML = "";
             Array.from(this.element.children).reverse().forEach((item, index) => {
-                if (index !== 0) {
+                if (!mobile && index !== 0) {
                     (item.firstElementChild as HTMLElement).style.height = "14px";
                 }
                 compressedHTML += item.outerHTML;
@@ -3974,15 +3977,8 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
             this.element.style.flexDirection = vertical ? "column" : "";
             this.element.style.width = `${Math.min(vertical ? buttonWidth : this.naturalWidth, viewportRight - viewportLeft)}px`;
             this.element.style.maxHeight = `${Math.max(0, viewportBottom - Math.max(contentTop, paneRect.top))}px`;
-            if (this.element.scrollHeight > this.element.clientHeight) {
-                this.element.style.overflowY = "auto";
-                this.element.dataset.scrollable = "true";
-                if (!shouldRenderContent) {
-                    this.element.scrollTop = previousScrollTop;
-                }
-            }
         }
-        if (!element.classList.contains("av__row")) {
+        if (!mobile && !element.classList.contains("av__row")) {
             const firstButtonHeight = fullGutter ? (this.element.firstElementChild as HTMLElement)?.offsetHeight : 0;
             // 提示块按整个标题栏居中，换行和折叠都不受正文高度影响。
             const titleRect = calloutHeader && !listItem ? calloutHeader.getBoundingClientRect() : null;
@@ -4005,14 +4001,40 @@ data-type="fold" data-fold-id="${escapeAttr(dataNodeId)}"${viewOccurrenceID ? ` 
         const foldElement = hasClosestByAttribute(element.parentElement, "fold", "1") as HTMLElement;
         const fixedContainerRect = getGutterFixedContainerRect(protyle.element);
         let top = Math.max(rect.top + marginHeight, contentTop, foldElement ? foldElement.getBoundingClientRect().top : 0);
-        if (fullGutter) {
+        if (mobile && buttonCount) {
+            const vertical = compressed || this.element.style.flexDirection === "column";
+            // 竖排可用所属容器的高度，横排只占当前行。引述块的层级缩进不能挤掉最左侧的按钮。
+            const container = vertical && !element.classList.contains("av__row") &&
+                gutterBlockElement.closest('[data-type="NodeListItem"], [data-type="NodeBlockquote"], [data-type="NodeCallout"]');
+            const bounds = container ? container.getBoundingClientRect() : rect;
+            top = Math.max(top, paneRect.top);
+            const height = Math.max(0, Math.min(bounds.bottom, viewportBottom) - top);
+            const available = Math.max(getNaturalLeft(0) + gutterGap - viewportLeft, Math.min(24, horizontalAnchorLeft - viewportLeft));
+            const size = getMobileGutterSize(available, height, buttonCount, vertical,
+                getEditorContextFontSize(this.element) * 1.625 + 8);
+            this.element.classList.add("protyle-gutters--touch");
+            this.element.style.flexDirection = vertical ? "column" : "";
+            this.element.style.setProperty("--gutter-touch-width", `${size.width}px`);
+            this.element.style.setProperty("--gutter-touch-height", `${size.rowHeight}px`);
+            this.element.style.maxHeight = `${height}px`;
+        }
+        if ((mobile || fullGutter) && this.element.scrollHeight > this.element.clientHeight) {
+            this.element.style.overflowY = "auto";
+            this.element.dataset.scrollable = "true";
+            if (!shouldRenderContent) {
+                this.element.scrollTop = previousScrollTop;
+            }
+        }
+        if (!mobile && fullGutter) {
             top = Math.max(contentTop, paneRect.top, Math.min(top, viewportBottom - this.element.clientHeight));
         }
         this.element.style.top = `${getFixedGutterPosition(top, fixedContainerRect?.top)}px`;
         // 压缩模式需加 2，否则和折叠标题无法对齐
         let left = compressed ? horizontalAnchorLeft - this.element.clientWidth - space / 2 + 3 - gutterGap :
             getNaturalLeft(this.element.clientWidth);
-        if (fullGutter) {
+        if (mobile) {
+            left = Math.max(viewportLeft, getNaturalLeft(this.element.clientWidth) + gutterGap);
+        } else if (fullGutter) {
             left = Math.max(viewportLeft, Math.min(left, viewportRight - this.element.clientWidth));
         }
         this.element.style.left = `${getFixedGutterPosition(left, fixedContainerRect?.left)}px`;

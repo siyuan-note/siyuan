@@ -184,6 +184,7 @@ type AISessionFields struct {
 	ContextTokenBreakdown map[string]int   `json:"contextTokenBreakdown,omitempty" api:"optional,nullable"`
 	ContextCachedTokens   int              `json:"contextCachedTokens,omitempty" api:"optional,nullable"`
 	ContextLimit          int              `json:"contextLimit,omitempty" api:"optional,nullable"`
+	CompactionThreshold   int              `json:"compactionThreshold,omitempty" api:"optional,nullable"`
 	MessageHistory        []string         `json:"messageHistory,omitempty" api:"optional,nullable"`
 	CreatedAt             int64            `json:"createdAt,omitempty" api:"optional,nullable"`
 	UpdatedAt             int64            `json:"updatedAt,omitempty" api:"optional,nullable"`
@@ -251,12 +252,13 @@ type AISSEToolResult struct {
 	Result  string `json:"result"`
 }
 type AISSEUsage struct {
-	PromptTokens     int            `json:"promptTokens"`
-	CompletionTokens int            `json:"completionTokens"`
-	LastPromptTokens int            `json:"lastPromptTokens"`
-	TokenBreakdown   map[string]int `json:"tokenBreakdown"`
-	CachedTokens     int            `json:"cachedTokens"`
-	ContextLimit     int            `json:"contextLimit"`
+	PromptTokens        int            `json:"promptTokens"`
+	CompletionTokens    int            `json:"completionTokens"`
+	LastPromptTokens    int            `json:"lastPromptTokens"`
+	TokenBreakdown      map[string]int `json:"tokenBreakdown"`
+	CachedTokens        int            `json:"cachedTokens"`
+	ContextLimit        int            `json:"contextLimit"`
+	CompactionThreshold int            `json:"compactionThreshold,omitempty" api:"optional,nullable"`
 }
 type AISSERetry struct {
 	Attempt    int `json:"attempt"`

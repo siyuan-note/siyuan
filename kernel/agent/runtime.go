@@ -141,30 +141,31 @@ func SetSessionPermissionMode(sessionID, mode string) error {
 }
 
 type agentRuntimeTurn struct {
-	OperationID       string         `json:"operationID,omitempty"`
-	Interactions      []SessionEntry `json:"interactions,omitempty"`
-	TurnID            string         `json:"turnID"`
-	Mode              string         `json:"mode"`
-	UserEntryID       string         `json:"userEntryID"`
-	TargetUserEntryID string         `json:"targetUserEntryID,omitempty"`
-	UserContent       string         `json:"userContent,omitempty"`
-	UserTimestamp     int64          `json:"userTimestamp,omitempty"`
-	UserBlockHTML     *string        `json:"userBlockHTML,omitempty"`
-	UserReferences    *[]Reference   `json:"userReferences,omitempty"`
-	UserEditorContext *EditorContext `json:"userEditorContext,omitempty"`
-	BaseRevision      int64          `json:"baseRevision"`
-	State             string         `json:"state"`
-	Delta             []AgentMessage `json:"delta,omitempty"`
-	DraftContent      string         `json:"draftContent,omitempty"`
-	DraftRoundID      string         `json:"draftRoundID,omitempty"`
-	SnapshotIDs       []string       `json:"snapshotIDs,omitempty"`
-	PromptTokens      int            `json:"promptTokens,omitempty"`
-	CompletionTokens  int            `json:"completionTokens,omitempty"`
-	LastPromptTokens  int            `json:"lastPromptTokens,omitempty"`
-	CachedTokens      int            `json:"cachedTokens,omitempty"`
-	ContextLimit      int            `json:"contextLimit,omitempty"`
-	TokenBreakdown    map[string]int `json:"tokenBreakdown,omitempty"`
-	UpdatedAt         int64          `json:"updatedAt"`
+	OperationID         string         `json:"operationID,omitempty"`
+	Interactions        []SessionEntry `json:"interactions,omitempty"`
+	TurnID              string         `json:"turnID"`
+	Mode                string         `json:"mode"`
+	UserEntryID         string         `json:"userEntryID"`
+	TargetUserEntryID   string         `json:"targetUserEntryID,omitempty"`
+	UserContent         string         `json:"userContent,omitempty"`
+	UserTimestamp       int64          `json:"userTimestamp,omitempty"`
+	UserBlockHTML       *string        `json:"userBlockHTML,omitempty"`
+	UserReferences      *[]Reference   `json:"userReferences,omitempty"`
+	UserEditorContext   *EditorContext `json:"userEditorContext,omitempty"`
+	BaseRevision        int64          `json:"baseRevision"`
+	State               string         `json:"state"`
+	Delta               []AgentMessage `json:"delta,omitempty"`
+	DraftContent        string         `json:"draftContent,omitempty"`
+	DraftRoundID        string         `json:"draftRoundID,omitempty"`
+	SnapshotIDs         []string       `json:"snapshotIDs,omitempty"`
+	PromptTokens        int            `json:"promptTokens,omitempty"`
+	CompletionTokens    int            `json:"completionTokens,omitempty"`
+	LastPromptTokens    int            `json:"lastPromptTokens,omitempty"`
+	CachedTokens        int            `json:"cachedTokens,omitempty"`
+	ContextLimit        int            `json:"contextLimit,omitempty"`
+	CompactionThreshold int            `json:"compactionThreshold,omitempty"`
+	TokenBreakdown      map[string]int `json:"tokenBreakdown,omitempty"`
+	UpdatedAt           int64          `json:"updatedAt"`
 }
 
 type runtimeCompaction struct {
@@ -672,6 +673,11 @@ func applyRuntimeTurnToSessionLocked(session map[string]any, turn *agentRuntimeT
 		session["contextTokens"] = turn.LastPromptTokens
 		session["contextCachedTokens"] = turn.CachedTokens
 		session["contextLimit"] = turn.ContextLimit
+		if turn.CompactionThreshold > 0 {
+			session["compactionThreshold"] = turn.CompactionThreshold
+		} else {
+			delete(session, "compactionThreshold")
+		}
 		if len(turn.TokenBreakdown) > 0 {
 			session["contextTokenBreakdown"] = turn.TokenBreakdown
 		}

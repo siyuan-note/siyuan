@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Ngưỡng nén tự động (token)",
+	"compactionThresholdTip": "Tác nhân thử nén lịch sử trò chuyện khi lượng đầu vào ước tính vượt quá giá trị này. Để trống hoặc nhập 0 để tự động thiết lập. Quá trình nén có thể tiêu tốn thêm token",
 	"flashcardAddOption": "Thêm lựa chọn",
 	"convertToRegularTag": "Chuyển thành thẻ thông thường",
 	"flashcardManageDocumentTitle": "Quản lý thẻ ghi nhớ trong tài liệu: ${name}",

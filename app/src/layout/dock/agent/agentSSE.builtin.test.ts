@@ -31,7 +31,7 @@ test("compiled Agent stream sends the selected paid model directly and derives a
                     'event: builtin_request\ndata: {"requestKey":8}\n\n' +
                     'event: builtin_request\ndata: {"requestKey":"round-one"}\n\n' +
                     'event: content\ndata: {"token":"正文"}\n\n' +
-                    'event: usage\ndata: {"lastPromptTokens":1250,"cachedTokens":250,"contextLimit":10000,"tokenBreakdown":{"messages":1250}}\n\n' +
+                    'event: usage\ndata: {"lastPromptTokens":1250,"cachedTokens":250,"contextLimit":10000,"compactionThreshold":6000,"tokenBreakdown":{"messages":1250}}\n\n' +
                     "event: done\ndata: {}\n\n" +
                     'event: builtin_request\ndata: {"requestKey":"round-two"}', {
                     headers: {"Content-Type": "text/event-stream"},
@@ -62,6 +62,7 @@ test("compiled Agent stream sends the selected paid model directly and derives a
     assert.equal(customUsage?.lastPromptTokens, 1250);
     assert.equal(customUsage?.cachedTokens, 250);
     assert.equal(customUsage?.contextLimit, 10000);
+    assert.equal(customUsage?.compactionThreshold, 6000);
     calls.length = 0;
     deny = true;
     assert.equal(await send(paidID), undefined);

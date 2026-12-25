@@ -126,6 +126,7 @@ export interface AgentSession {
     contextTokenBreakdown?: Record<string, number>;
     contextCachedTokens?: number;
     contextLimit?: number;
+    compactionThreshold?: number;
     messageHistory?: string[];
     createdAt: number;
     updatedAt: number;

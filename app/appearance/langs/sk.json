@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Prah automatickej kompresie (tokeny)",
+	"compactionThresholdTip": "Ak odhadovaný vstup prekročí túto hodnotu, agent sa pokúsi skomprimovať históriu konverzácie. Pre automatické nastavenie nechajte pole prázdne alebo zadajte 0. Kompresia môže spotrebovať ďalšie tokeny",
 	"flashcardAddOption": "Pridať možnosť",
 	"convertToRegularTag": "Zmeniť na bežnú značku",
 	"flashcardManageDocumentTitle": "Spravovať kartičky v dokumente: ${name}",

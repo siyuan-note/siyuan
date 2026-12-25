@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "عتبة الضغط التلقائي (بالرموز)",
+	"compactionThresholdTip": "يحاول الوكيل ضغط المحادثة السابقة عندما يتجاوز الإدخال المقدّر هذه القيمة. اترك الحقل فارغًا أو أدخل 0 للإعداد التلقائي. قد يستهلك الضغط رصيدًا إضافيًا",
 	"flashcardAddOption": "إضافة خيار",
 	"convertToRegularTag": "تحويل إلى وسم عادي",
 	"flashcardManageDocumentTitle": "إدارة بطاقات المستند: ${name}",

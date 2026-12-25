@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Schwelle für automatische Komprimierung (Token)",
+	"compactionThresholdTip": "Überschreitet die geschätzte Eingabe diesen Wert, versucht der Agent, den Verlauf zu komprimieren. Leer oder 0 für Automatik. Die Komprimierung kann zusätzliches Kontingent verbrauchen",
 	"flashcardAddOption": "Option hinzufügen",
 	"convertToRegularTag": "In normalen Tag umwandeln",
 	"flashcardManageDocumentTitle": "Lernkarten verwalten – Dokument: ${name}",

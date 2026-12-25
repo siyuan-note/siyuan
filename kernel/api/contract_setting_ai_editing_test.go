@@ -45,3 +45,28 @@ func TestAPIContractSettingAIEditingReasoningEffort(t *testing.T) {
 		}
 	}
 }
+
+func TestAPIContractSettingAICompactionThreshold(t *testing.T) {
+	aiContractConfiguration(t)
+	readonly, confDir := util.ReadOnly, util.ConfDir
+	t.Cleanup(func() { util.ReadOnly, util.ConfDir = readonly, confDir })
+	util.ReadOnly, util.ConfDir = true, t.TempDir()
+	for _, tc := range []struct {
+		config string
+		want   int
+	}{
+		{`{"providers":[{"displayName":"test","baseURL":"https://example.org","models":[{"name":"first","contextLength":1000000,"compactionThreshold":180000},{"name":"second"}]}]}`, 180000},
+		{`{"agent":{"maxRetries":2}}`, 180000},
+		{`{"providers":[{"displayName":"test","baseURL":"https://example.org","models":[{"name":"first","contextLength":1000000,"compactionThreshold":100000001},{"name":"second","compactionThreshold":-1}]}]}`, 0},
+	} {
+		code, message, data := settingContractRequest(t, "setAI", setAI, tc.config)
+		var result apicontract.SettingAI
+		if err := json.Unmarshal(data, &result); code != 0 || err != nil || len(result.Providers) != 1 || len(result.Providers[0].Models) != 2 {
+			t.Fatalf("setAI failed: %d %s %v", code, message, err)
+		}
+		models := result.Providers[0].Models
+		if models[0].ContextLength != 1000000 || models[0].CompactionThreshold != tc.want || models[1].CompactionThreshold != 0 || model.Conf.AI.Load().Providers[0].Models[0].CompactionThreshold != tc.want {
+			t.Fatalf("unexpected model settings: %+v %+v", models[0], models[1])
+		}
+	}
+}

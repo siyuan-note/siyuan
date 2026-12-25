@@ -310,6 +310,10 @@ declare namespace Config {
         name: string;
         displayName?: string;
         contextLength?: number;
+        /** Try to compact Agent history above this estimated input token count (1–100000000).
+         * Omit or use 0 for automatic sizing. Cannot postpone window protection or guarantee a usage cap.
+         */
+        compactionThreshold?: number;
     }
 
     /**

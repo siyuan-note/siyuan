@@ -72,6 +72,7 @@ export type ISSEResult = {
     tokenBreakdown: Record<string, number>;
     cachedTokens: number;
     contextLimit: number;
+    compactionThreshold?: number;
 } | {
     type: "retry";
     attempt: number;
@@ -504,6 +505,7 @@ function buildSSEResult(event: string, data: Record<string, unknown>): ISSEResul
                 tokenBreakdown: (data.tokenBreakdown as Record<string, number>) || {},
                 cachedTokens: (data.cachedTokens as number) || 0,
                 contextLimit: (data.contextLimit as number) || 0,
+                compactionThreshold: (data.compactionThreshold as number) || 0,
             };
         case "retry":
             return {

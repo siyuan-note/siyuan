@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Soglia di compressione automatica (token)",
+	"compactionThresholdTip": "L’agente prova a comprimere la cronologia se l’input stimato supera questo valore. Lascia vuoto o inserisci 0 per la regolazione automatica. La compressione può consumare token aggiuntivi",
 	"flashcardAddOption": "Aggiungi opzione",
 	"convertToRegularTag": "Converti in tag normale",
 	"flashcardManageDocumentTitle": "Gestisci schede di ripasso del documento: ${name}",

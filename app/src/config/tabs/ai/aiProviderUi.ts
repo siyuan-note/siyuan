@@ -282,27 +282,31 @@ const renderDraftModels = (container: HTMLElement, models: Config.IModel[], avai
         return;
     }
     const modelInputAction = availableModels.length > 0 ? ' data-action="selectModel" data-menu="true"' : "";
-    container.innerHTML = models.map((model, index) => `<div class="fn__flex b3-label config-item config-ai-provider__model" data-model-index="${index}">
+    container.innerHTML = models.map((model, index) => `<div class="b3-label config-item config-ai-provider__model" data-model-index="${index}">
+<div class="config-ai-provider__fields">
     <button class="block__icon block__icon--show config-ai-provider__model-drag" data-action="sortModel" type="button" draggable="true" aria-label="${window.siyuan.languages.sort}">
         <svg><use xlink:href="#iconDrag"></use></svg>
     </button>
-    <span class="fn__space"></span>
     <input class="b3-switch fn__flex-center" data-model-field="enabled" type="checkbox"${model.enabled ? " checked" : ""} aria-label="${window.siyuan.languages.enable}">
-    <span class="fn__space"></span>
-    <input class="b3-text-field fn__flex-1" data-model-field="name" type="text"${modelInputAction} spellcheck="false" placeholder="${window.siyuan.languages.selectModel}" value="${escapeHTML(model.name)}">
-    <span class="fn__space"></span>
-    <input class="b3-text-field fn__flex-1" data-model-field="displayName" type="text" spellcheck="false" placeholder="${window.siyuan.languages.customDisplayName}" value="${escapeHTML(model.displayName || "")}">
-    <span class="fn__space"></span>
-    <input class="b3-text-field fn__size200 ariaLabel" data-model-field="contextLength" data-position="north" type="number" min="0" max="100000000" step="1" placeholder="${window.siyuan.languages.modelContextLength}" aria-label="${window.siyuan.languages.modelContextLengthTip}" value="${model.contextLength || ""}">
-    <span class="fn__space"></span>
+    <input class="b3-text-field" data-model-field="name" type="text"${modelInputAction} spellcheck="false" placeholder="${window.siyuan.languages.selectModel}" value="${escapeHTML(model.name)}">
+    <input class="b3-text-field" data-model-field="displayName" type="text" spellcheck="false" placeholder="${window.siyuan.languages.customDisplayName}" value="${escapeHTML(model.displayName || "")}">
+    <input class="b3-text-field ariaLabel" data-model-field="contextLength" data-position="north" type="number" min="0" max="100000000" step="1" placeholder="${window.siyuan.languages.modelContextLength}" aria-label="${window.siyuan.languages.modelContextLengthTip}" value="${model.contextLength || ""}">
+    <button class="block__icon block__icon--show ariaLabel" type="button" data-action="toggleCompaction" aria-expanded="${!!model.compactionThreshold}" aria-label="${escapeHTML(window.siyuan.languages.compactionThreshold)}">
+        <svg><use xlink:href="#iconSettings"></use></svg>
+    </button>
     <button class="b3-button b3-button--outline" data-action="testModel">
         <svg class="b3-button__icon"><use xlink:href="#iconPlugZap"></use></svg>
         <span>${window.siyuan.languages.testConnection}</span>
     </button>
-    <span class="fn__space"></span>
     <button class="b3-button b3-button--remove b3-button--icon" data-action="deleteModel" aria-label="${window.siyuan.languages.delete}">
         <svg><use xlink:href="#iconTrashcan"></use></svg>
     </button>
+    <label class="config-ai-provider__threshold${model.compactionThreshold ? "" : " fn__none"}">
+        <span>${escapeHTML(window.siyuan.languages.compactionThreshold)}</span>
+        <input class="b3-text-field" data-model-field="compactionThreshold" type="number" min="0" max="100000000" step="1" placeholder="0" value="${model.compactionThreshold || ""}">
+        <span class="b3-label__text">${escapeHTML(window.siyuan.languages.compactionThresholdTip)}</span>
+    </label>
+</div>
 </div>`).join("");
 };
 
@@ -857,11 +861,11 @@ const openProviderDetail = (root: HTMLElement, providerId?: string, preset?: IPr
             }
             return;
         }
-        const modelField = target.dataset.modelField as "name" | "displayName" | "contextLength";
+        const modelField = target.dataset.modelField as "name" | "displayName" | "contextLength" | "compactionThreshold";
         const modelIndex = Number(target.closest<HTMLElement>("[data-model-index]")?.dataset.modelIndex);
         if (modelField && draft.models[modelIndex]) {
-            if (modelField === "contextLength") {
-                draft.models[modelIndex].contextLength =
+            if (modelField === "contextLength" || modelField === "compactionThreshold") {
+                draft.models[modelIndex][modelField] =
                     Number.isSafeInteger(target.valueAsNumber) && target.valueAsNumber > 0
                         ? target.valueAsNumber
                         : 0;
@@ -942,6 +946,15 @@ const openProviderDetail = (root: HTMLElement, providerId?: string, preset?: IPr
             return;
         }
         const modelIndex = Number(actionElement.closest<HTMLElement>("[data-model-index]")?.dataset.modelIndex);
+        if (action === "toggleCompaction") {
+            const details = actionElement.closest("[data-model-index]").querySelector(".config-ai-provider__threshold");
+            const collapsed = details.classList.toggle("fn__none");
+            actionElement.setAttribute("aria-expanded", String(!collapsed));
+            if (!collapsed) {
+                details.querySelector("input").focus();
+            }
+            return;
+        }
         if (action === "selectModel" && availableModels.length > 0) {
             openAvailableModelMenu(actionElement as HTMLInputElement, availableModels, availableModelDisplayNames);
             return;
@@ -987,6 +1000,13 @@ const openProviderDetail = (root: HTMLElement, providerId?: string, preset?: IPr
         }
         if (action === "confirm") {
             if (!validateHeaders()) {
+                return;
+            }
+            const invalid = modelsContainer.querySelector<HTMLInputElement>("[data-model-field='compactionThreshold']:invalid");
+            if (invalid) {
+                invalid.closest("label").classList.remove("fn__none");
+                invalid.closest("[data-model-index]").querySelector("[data-action='toggleCompaction']").setAttribute("aria-expanded", "true");
+                invalid.reportValidity();
                 return;
             }
             const emptyModel = draft.models.find((model) => !model.name.trim());

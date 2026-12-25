@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Drempel voor automatische compressie (tokens)",
+	"compactionThresholdTip": "De agent probeert de gespreksgeschiedenis te comprimeren als de geschatte invoer deze waarde overschrijdt. Laat leeg of vul 0 in voor automatische instelling. Compressie kan extra tokens kosten",
 	"flashcardAddOption": "Optie toevoegen",
 	"convertToRegularTag": "Omzetten naar gewone tag",
 	"flashcardManageDocumentTitle": "Flitskaarten beheren in document: ${name}",

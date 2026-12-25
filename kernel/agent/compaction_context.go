@@ -18,6 +18,22 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
+type compactionThresholdKey struct{}
+type earlyCompactionKey struct{}
+
+// ContextWithCompactionThreshold 绑定本次选中模型的设置，避免运行中切换模型改变压缩策略。
+func ContextWithCompactionThreshold(ctx context.Context, threshold int) context.Context {
+	return context.WithValue(ctx, compactionThresholdKey{}, threshold)
+}
+
+func effectiveCompactionThreshold(ctx context.Context, inputBudget int) int {
+	threshold, _ := ctx.Value(compactionThresholdKey{}).(int)
+	if threshold > 0 && threshold < inputBudget*9/10 {
+		return threshold
+	}
+	return 0
+}
+
 type compactionRequestBudgetKey struct{}
 
 // consumeCompactionRequest 将重试也计入压缩预算，普通对话请求不使用这个计数器。
@@ -26,7 +42,8 @@ func consumeCompactionRequest(ctx context.Context) error {
 	if requests == nil {
 		return nil
 	}
-	if *requests >= compactionMaxRequests {
+	early, _ := ctx.Value(earlyCompactionKey{}).(bool)
+	if *requests >= compactionMaxRequests || early && *requests >= compactionMaxRequests/2 {
 		return errCompactionLimit
 	}
 	*requests++

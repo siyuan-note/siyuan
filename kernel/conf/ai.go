@@ -319,11 +319,12 @@ func (ai *AI) ClearChatGPTAccountIDs() {
 // MaxContexts remain the persisted UI-facing config (the settings page still
 // reads/writes them). Editing holds the runtime view derived from them.
 type Model struct {
-	ID            string `json:"id"`
-	DisplayName   string `json:"displayName,omitempty"`
-	Enabled       bool   `json:"enabled"`
-	Name          string `json:"name"`
-	ContextLength int    `json:"contextLength,omitempty"`
+	ID                  string `json:"id"`
+	DisplayName         string `json:"displayName,omitempty"`
+	Enabled             bool   `json:"enabled"`
+	Name                string `json:"name"`
+	ContextLength       int    `json:"contextLength,omitempty"`
+	CompactionThreshold int    `json:"compactionThreshold,omitempty"`
 }
 
 type MCP struct {
@@ -858,6 +859,9 @@ func (ai *AI) Normalize() {
 				m.Name = "model"
 			}
 			m.DisplayName = strings.TrimSpace(m.DisplayName)
+			if m.CompactionThreshold < 0 || m.CompactionThreshold > 100000000 {
+				m.CompactionThreshold = 0
+			}
 			if m.ContextLength < 0 || 100000000 < m.ContextLength {
 				m.ContextLength = 0
 			}

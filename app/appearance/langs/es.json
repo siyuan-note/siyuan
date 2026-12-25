@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Umbral de compactación automática (tokens)",
+	"compactionThresholdTip": "El agente intenta compactar el historial si la entrada estimada supera este valor. Deja el campo vacío o escribe 0 para el ajuste automático. La compactación puede consumir tokens adicionales",
 	"flashcardAddOption": "Añadir opción",
 	"convertToRegularTag": "Convertir en etiqueta normal",
 	"flashcardManageDocumentTitle": "Gestionar tarjetas del documento: ${name}",

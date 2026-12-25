@@ -216,6 +216,7 @@ type AgentSessionRunViewState = {
     contextTokenBreakdown: Record<string, number>;
     contextCachedTokens: number;
     contextLimit: number;
+    compactionThreshold: number;
     requestStartTime: number;
     currentToolCalls: AgentToolCall[];
     renderedToolCalls: WeakMap<AgentToolCall, AgentToolCallView>;
@@ -310,6 +311,7 @@ export class AgentChat extends Model {
     private contextTokenBreakdown: Record<string, number> = {};
     private contextCachedTokens = 0;
     private contextLimit = 0;
+    private compactionThreshold = 0;
     private tokenPopup: HTMLElement | null = null;
     private tokenPopupShowTimer = 0;
     private tokenPopupHideTimer = 0;
@@ -1560,6 +1562,7 @@ export class AgentChat extends Model {
             contextTokenBreakdown: this.contextTokenBreakdown,
             contextCachedTokens: this.contextCachedTokens,
             contextLimit: this.contextLimit,
+            compactionThreshold: this.compactionThreshold,
             createdAt: this.sessionCreatedAt,
             updatedAt: Date.now(),
             messageHistory: this.composer?.getHistory() || [],
@@ -1890,6 +1893,7 @@ export class AgentChat extends Model {
             contextTokenBreakdown: this.contextTokenBreakdown,
             contextCachedTokens: this.contextCachedTokens,
             contextLimit: this.contextLimit,
+            compactionThreshold: this.compactionThreshold,
             requestStartTime: this.requestStartTime,
             currentToolCalls: this.currentToolCalls,
             renderedToolCalls: this.renderedToolCalls,
@@ -1946,6 +1950,7 @@ export class AgentChat extends Model {
         this.contextTokenBreakdown = state.contextTokenBreakdown;
         this.contextCachedTokens = state.contextCachedTokens;
         this.contextLimit = state.contextLimit;
+        this.compactionThreshold = state.compactionThreshold;
         this.requestStartTime = state.requestStartTime;
         this.currentToolCalls = state.currentToolCalls;
         this.renderedToolCalls = state.renderedToolCalls;
@@ -2363,6 +2368,7 @@ export class AgentChat extends Model {
         this.contextTokenBreakdown = session.contextTokenBreakdown ?? {};
         this.contextCachedTokens = session.contextCachedTokens ?? 0;
         this.contextLimit = session.contextLimit ?? 0;
+        this.compactionThreshold = session.compactionThreshold ?? 0;
         if (session.recoveryTurnID) {
             this.recoveryCommitTurnIDs.set(session.id, session.recoveryTurnID);
         } else {
@@ -2559,6 +2565,7 @@ export class AgentChat extends Model {
         this.contextTokenBreakdown = session.contextTokenBreakdown ?? {};
         this.contextCachedTokens = session.contextCachedTokens ?? 0;
         this.contextLimit = session.contextLimit ?? 0;
+        this.compactionThreshold = session.compactionThreshold ?? 0;
         if (session.model) {
             this.applySessionModelIfValid(session.model);
         }
@@ -3004,6 +3011,7 @@ export class AgentChat extends Model {
         this.contextTokenBreakdown = {};
         this.contextCachedTokens = 0;
         this.contextLimit = 0;
+        this.compactionThreshold = 0;
         this.currentToolCalls = [];
         this.renderedToolCalls = new WeakMap<AgentToolCall, AgentToolCallView>();
         this.currentThinkingText = "";
@@ -3604,7 +3612,7 @@ export class AgentChat extends Model {
                     await this.finishResponse();
                     break;
                 case "usage":
-                    this.appendUsage(event.lastPromptTokens, event.tokenBreakdown, event.cachedTokens, event.contextLimit);
+                    this.appendUsage(event.lastPromptTokens, event.tokenBreakdown, event.cachedTokens, event.contextLimit, event.compactionThreshold);
                     break;
                 case "error": {
                     const sessionID = this.sessionId;
@@ -5513,17 +5521,18 @@ export class AgentChat extends Model {
     }
 
     // 记录最近一轮的 prompt tokens（= 当前上下文已用）+ 分类明细 + 缓存命中 + 模型上限，覆盖式更新而非累加。
-    private appendUsage(lastPromptTokens: number, tokenBreakdown: Record<string, number>, cachedTokens: number, contextLimit: number) {
+    private appendUsage(lastPromptTokens: number, tokenBreakdown: Record<string, number>, cachedTokens: number, contextLimit: number, compactionThreshold = 0) {
         this.contextTokens = lastPromptTokens;
         this.contextTokenBreakdown = tokenBreakdown;
         this.contextCachedTokens = cachedTokens;
         this.contextLimit = contextLimit;
+        this.compactionThreshold = compactionThreshold;
         this.updateTokenDisplay();
     }
 
     // 弹出 token 分类明细面板。breakdown 全 0 时不弹（无内容可显示）。
     private showTokenBreakdownPopup() {
-        if (!this.formatTokenBreakdown().length && this.contextCachedTokens === 0) {
+        if (!this.formatTokenBreakdown().length && this.contextCachedTokens === 0 && !this.compactionThreshold) {
             return;
         }
         this.closeTokenBreakdownPopup();
@@ -5548,6 +5557,11 @@ export class AgentChat extends Model {
                 "</div>";
         } else {
             html += '<div class="agent-token-popup__divider"></div>';
+        }
+        if (this.compactionThreshold > 0) {
+            html += '<div class="agent-token-popup__row">' +
+                "<span>" + escapeHtml(L.compactionThreshold) + "</span>" +
+                '<span class="agent-token-popup__value">' + this.compactionThreshold.toLocaleString() + "</span></div>";
         }
         // 各分类（0 值跳过），百分比格式。
         for (const row of this.formatTokenBreakdown()) {

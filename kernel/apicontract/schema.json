@@ -3984,6 +3984,9 @@
         "cachedTokens": {
           "type": "integer"
         },
+        "compactionThreshold": {
+          "type": "integer"
+        },
         "completionTokens": {
           "type": "integer"
         },
@@ -6450,6 +6453,16 @@
             }
           ]
         },
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "completionTokens": {
           "anyOf": [
             {
@@ -6779,6 +6792,16 @@
             }
           ]
         },
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "completionTokens": {
           "anyOf": [
             {
@@ -7080,6 +7103,9 @@
         "commitTurnID": {
           "type": "string"
         },
+        "compactionThreshold": {
+          "type": "integer"
+        },
         "completionTokens": {
           "type": "integer"
         },
@@ -7212,6 +7238,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -63778,6 +63814,9 @@
     "SettingModel": {
       "type": "object",
       "properties": {
+        "compactionThreshold": {
+          "type": "integer"
+        },
         "contextLength": {
           "type": "integer"
         },
@@ -63804,6 +63843,16 @@
     "SettingModelInput": {
       "type": "object",
       "properties": {
+        "compactionThreshold": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "contextLength": {
           "anyOf": [
             {

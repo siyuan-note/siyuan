@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Próg automatycznej kompresji (tokeny)",
+	"compactionThresholdTip": "Agent próbuje skompresować historię rozmowy, gdy szacowane dane wejściowe przekraczają tę wartość. Pozostaw puste lub wpisz 0, aby ustawić próg automatycznie. Kompresja może zużyć dodatkowe tokeny",
 	"flashcardAddOption": "Dodaj opcję",
 	"convertToRegularTag": "Zamień na zwykły tag",
 	"flashcardManageDocumentTitle": "Zarządzaj fiszkami z dokumentu: ${name}",

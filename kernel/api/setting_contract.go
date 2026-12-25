@@ -300,6 +300,7 @@ func settingModelPayload(value *conf.Model) *apicontract.SettingModel {
 	result.Enabled = value.Enabled
 	result.Name = value.Name
 	result.ContextLength = value.ContextLength
+	result.CompactionThreshold = value.CompactionThreshold
 	return result
 }
 

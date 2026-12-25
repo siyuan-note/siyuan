@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "自動圧縮のしきい値（トークン）",
+	"compactionThresholdTip": "推定入力がこの値を超えると、エージェントは会話履歴の圧縮を試みます。空欄または 0 で自動設定になります。圧縮で追加のトークンを消費する場合があります",
 	"flashcardAddOption": "選択肢を追加",
 	"convertToRegularTag": "通常のタグに変換",
 	"flashcardManageDocumentTitle": "フラッシュカードを管理（ドキュメント：${name}）",

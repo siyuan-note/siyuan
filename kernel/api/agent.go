@@ -308,7 +308,8 @@ func agentChatContract(c *gin.Context, request apicontract.AIAgentChatRequest) a
 		contextLimit := agent.ResolveModelContextLimit(selectedProvider.BaseURL, selectedModel.Name, selectedModel.ContextLength)
 		imageCapabilityKey := fmt.Sprintf("%s\x00%s\x00%s\x00%s\x00%s",
 			selectedProvider.ID, selectedModel.ID, selectedProvider.BaseURL, selectedProvider.Protocol, selectedModel.Name)
-		return agent.AgentChat(ctx, client, selectedProvider.Protocol, selectedModel.Name, imageCapabilityKey,
+		chatCtx := agent.ContextWithCompactionThreshold(ctx, selectedModel.CompactionThreshold)
+		return agent.AgentChat(chatCtx, client, selectedProvider.Protocol, selectedModel.Name, imageCapabilityKey,
 			contextLimit, req.SessionID, req.UserEntryID, contentRevision, req.Message, req.BlockHTML, req.Language,
 			req.References, req.EditorContext, req.FrontendCapabilities, req.Regenerate, confirmTimeout, maxRetries,
 			req.ReasoningEffort, requestTimeout, streamIdleTimeout)
@@ -822,12 +823,13 @@ func encodeAgentEvent(writer io.Writer, event agent.AgentEvent) error {
 		return encodeSSEEvent(writer, "interrupted", apicontract.AISSEMessage{Message: event.Error})
 	case "usage":
 		return encodeSSEEvent(writer, "usage", apicontract.AISSEUsage{
-			PromptTokens:     event.PromptTokens,
-			CompletionTokens: event.CompletionTokens,
-			LastPromptTokens: event.LastPromptTokens,
-			TokenBreakdown:   event.TokenBreakdown,
-			CachedTokens:     event.CachedTokens,
-			ContextLimit:     event.ContextLimit,
+			PromptTokens:        event.PromptTokens,
+			CompletionTokens:    event.CompletionTokens,
+			LastPromptTokens:    event.LastPromptTokens,
+			TokenBreakdown:      event.TokenBreakdown,
+			CachedTokens:        event.CachedTokens,
+			ContextLimit:        event.ContextLimit,
+			CompactionThreshold: event.CompactionThreshold,
 		})
 	case "done":
 		return encodeSSEEvent(writer, "done", apicontract.AISSETurn{TurnID: event.TurnID})

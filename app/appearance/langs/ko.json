@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "자동 압축 기준값(토큰)",
+	"compactionThresholdTip": "예상 입력량이 이 값을 초과하면 에이전트가 대화 기록 압축을 시도합니다. 비워 두거나 0을 입력하면 자동으로 설정됩니다. 압축 시 토큰이 추가로 사용될 수 있습니다",
 	"flashcardAddOption": "선택지 추가",
 	"convertToRegularTag": "일반 태그로 변환",
 	"flashcardManageDocumentTitle": "문서의 플래시카드 관리: ${name}",

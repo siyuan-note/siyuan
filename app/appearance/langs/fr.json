@@ -1,4 +1,6 @@
 {
+	"compactionThreshold": "Seuil de compression automatique (tokens)",
+	"compactionThresholdTip": "L’agent tente de compresser l’historique si l’entrée estimée dépasse cette valeur. Laissez le champ vide ou saisissez 0 pour le réglage automatique. La compression peut consommer des tokens supplémentaires",
 	"flashcardAddOption": "Ajouter une option",
 	"convertToRegularTag": "Convertir en étiquette ordinaire",
 	"flashcardManageDocumentTitle": "Gérer les cartes mémoire du document : ${name}",

@@ -211,11 +211,12 @@ type SettingProvider struct {
 }
 
 type SettingModel struct {
-	ID            string `json:"id" api:"optional,nullable"`
-	DisplayName   string `json:"displayName,omitempty" api:"optional,nullable"`
-	Enabled       bool   `json:"enabled" api:"optional,nullable"`
-	Name          string `json:"name" api:"optional,nullable"`
-	ContextLength int    `json:"contextLength,omitempty" api:"optional,nullable"`
+	ID                  string `json:"id" api:"optional,nullable"`
+	DisplayName         string `json:"displayName,omitempty" api:"optional,nullable"`
+	Enabled             bool   `json:"enabled" api:"optional,nullable"`
+	Name                string `json:"name" api:"optional,nullable"`
+	ContextLength       int    `json:"contextLength,omitempty" api:"optional,nullable"`
+	CompactionThreshold int    `json:"compactionThreshold,omitempty" api:"optional,nullable"`
 }
 
 type SettingSecrets struct {

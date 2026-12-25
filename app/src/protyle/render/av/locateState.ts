@@ -9,6 +9,7 @@ export interface IAVLocateRequest {
     highlight?: boolean;
     persistView?: boolean;
     previousViewID?: string;
+    suppressFilteredMessage?: boolean;
     messageShown?: boolean;
     located?: boolean;
     isValid?: () => boolean;

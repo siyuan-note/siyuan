@@ -313,13 +313,10 @@ export const prepareAVLocate = (blockElement: HTMLElement, data: IAV, resetData:
         return;
     }
     if (data.target.status !== "visible") {
-        if (!request.located && !request.messageShown) {
+        const filtered = data.target.status === "filtered" || data.target.status === "groupHidden";
+        if (!request.located && !request.messageShown && !(filtered && request.suppressFilteredMessage)) {
             request.messageShown = true;
-            if (data.target.status === "filtered" || data.target.status === "groupHidden") {
-                showMessage(window.siyuan.languages.databaseItemFiltered);
-            } else {
-                showMessage(window.siyuan.languages.databaseItemNotFound);
-            }
+            showMessage(filtered ? window.siyuan.languages.databaseItemFiltered : window.siyuan.languages.databaseItemNotFound);
         }
         return;
     }

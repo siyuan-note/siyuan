@@ -25,8 +25,9 @@ import (
 
 const (
 	defaultMaxBatchesPerSegment = 256
-	targetSegmentBatchBytes     = 1 << 20
-	maxSegmentBytes             = 64 * 1024 * 1024
+	// 追加评分要安全重写活动分段，限制单次写入量，不改变旧分段的读取上限。
+	targetSegmentBatchBytes = 256 << 10
+	maxSegmentBytes         = 64 * 1024 * 1024
 )
 
 var (
@@ -255,7 +256,8 @@ func (journal *Journal) Append(operationID string, changes []Change) (OperationB
 	}
 	journal.nextSequence = batch.Sequence
 	journal.registerBatch(batch)
-	if len(journal.active.Batches) >= journal.maxBatchesPerSegment || journal.activeBatchBytes >= targetSegmentBatchBytes {
+	if journal.active != nil && (len(journal.active.Batches) >= journal.maxBatchesPerSegment ||
+		journal.activeBatchBytes >= targetSegmentBatchBytes) {
 		if err = journal.sealActive(); err != nil {
 			return cloneBatch(batch), true, err
 		}
@@ -346,8 +348,13 @@ func (journal *Journal) appendBatch(batch OperationBatch, data json.RawMessage) 
 		EndSequence:   batch.Sequence,
 		Batches:       []OperationBatch{batch},
 	}
-	path := journal.openSegmentPath(segment)
 	encoded := []json.RawMessage{data}
+	// 独占分段的大批次直接以封存状态安全写入，避免先写活动分段再将相同内容写一遍。
+	if len(data) >= targetSegmentBatchBytes {
+		segment.Sealed = true
+		return journal.writeSegment(journal.sealedSegmentPath(segment), segment, encoded)
+	}
+	path := journal.openSegmentPath(segment)
 	if err := journal.writeSegment(path, segment, encoded); err != nil {
 		return err
 	}

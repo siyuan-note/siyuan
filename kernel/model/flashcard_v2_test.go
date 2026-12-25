@@ -9,9 +9,71 @@ import (
 	"encoding/json"
 	"path/filepath"
 	"testing"
+	"time"
 
+	"github.com/88250/lute/ast"
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
+	"github.com/siyuan-note/siyuan/kernel/treenode"
 )
+
+func TestFlashcardV2ReviewRefreshesChangedBlocks(t *testing.T) {
+	box, _ := setupAnkiWorkspaceTest(t)
+	if box == nil {
+		return
+	}
+	ctx := context.Background()
+	tree := treenode.NewTree(box.ID, "/"+ast.NewNodeID()+".sy", "/Initial", "Initial")
+	blockID := tree.Root.FirstChild.ID
+	treenode.UpsertBlockTree(tree)
+	preview, err := PreviewLegacyFlashcardMigration(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = ActivateLegacyFlashcardMigration(ctx, preview.MigrationID, preview.RecordDigest); err != nil {
+		t.Fatal(err)
+	}
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UnixMilli()
+	created, err := store.CreateQuickSources(ctx, flashcardv2.QuickSourceRequest{OperationID: "create", BlockIDs: []string{blockID}, CreatedAt: now})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = StartFlashcardV2Session(ctx, flashcardv2.StudyQueueRequest{OperationID: "start", SessionID: "session", Now: now + 1}); err != nil {
+		t.Fatal(err)
+	}
+	check := func(status flashcardv2.GenerationStatus) flashcardv2.SessionQueueCard {
+		t.Helper()
+		queue, err := GetFlashcardV2SessionQueue(ctx, "session", flashcardv2.StudyDayOptions{Now: now + 2})
+		if err != nil || len(queue) != 1 || queue[0].Card.GenerationStatus != status {
+			t.Fatalf("expected %s, got %+v: %v", status, queue, err)
+		}
+		return queue[0]
+	}
+	tree.HPath = "/Renamed"
+	treenode.UpsertBlockTree(tree)
+	item := check(flashcardv2.GenerationActive)
+	metadata, err := store.Projection().ReviewBlockMetadata(ctx, created.CardIDs[0], "")
+	if err != nil || len(metadata) != 1 || metadata[0].HPath != tree.HPath {
+		t.Fatalf("stale metadata: %+v, %v", metadata, err)
+	}
+	treenode.RemoveBlockTree(box.ID, blockID)
+	check(flashcardv2.GenerationOrphaned)
+	request := flashcardv2.ReviewRequest{OperationID: "review", SessionID: "session", ReviewMode: "normal", CardID: item.Card.ID,
+		StateRevisionID: item.ReviewState.StateRevisionID, Rating: flashcardv2.ReviewEasy, ReviewedAt: now + 3}
+	if _, err = ReviewFlashcardV2Card(ctx, request); err == nil {
+		t.Fatal("accepted a review after its source disappeared")
+	}
+	treenode.UpsertBlockTree(tree)
+	if _, err = ReviewFlashcardV2Card(ctx, request); err != nil {
+		t.Fatalf("rating after source recovery: %v", err)
+	}
+	if got := check(flashcardv2.GenerationActive).SessionCard.Status; got != "reviewed" {
+		t.Fatalf("session status: %s", got)
+	}
+}
 
 func TestReconcileFlashcardV2SourceAvailabilityOnlyVersionsChangedSources(t *testing.T) {
 	ctx := context.Background()

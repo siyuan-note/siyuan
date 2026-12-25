@@ -401,7 +401,8 @@ func TestJournalRotatesByBatchBytesAndReplaysLargeSingleBatch(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer journal.Close()
-	for index, size := range []int{400 << 10, 400 << 10, 400 << 10, targetSegmentBatchBytes + 1, 10} {
+	const chunk = targetSegmentBatchBytes * 3 / 8
+	for index, size := range []int{chunk, chunk, chunk, 1 << 20, 10} {
 		id := fmt.Sprintf("size-%d", index)
 		event := fixedEvent("test", id, "card", int64(index), `{"value":"`+strings.Repeat("x", size)+`"}`)
 		changes := []Change{{Kind: RecordEvent, Event: &event}}
@@ -437,6 +438,33 @@ func TestJournalRotatesByBatchBytesAndReplaysLargeSingleBatch(t *testing.T) {
 	defer peer.Close()
 	if batches := peer.Batches(); len(batches) != 5 {
 		t.Fatalf("peer reloaded %d batches, want 5", len(batches))
+	}
+}
+
+func TestLargeBatchDoesNotAmplifySmallJournalWrites(t *testing.T) {
+	root := filepath.Join(t.TempDir(), "v2")
+	journal, err := OpenJournal(root, "device-a", &JournalOptions{WriterID: testWriterA})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer journal.Close()
+	for i, size := range []int{900 << 10, 32, 32} {
+		id := fmt.Sprintf("batch-%d", i)
+		event := fixedEvent("test", id, "card", int64(i), `{"value":"`+strings.Repeat("x", size)+`"}`)
+		if _, persisted, err := journal.Append(id, []Change{{Kind: RecordEvent, Event: &event}}); err != nil || !persisted {
+			t.Fatalf("append %d: %v", i, err)
+		}
+	}
+	if journal.active == nil || journal.active.StartSequence != 2 || journal.active.EndSequence != 3 || journal.activeBatchBytes > 8<<10 {
+		t.Fatalf("small writes retained the large batch: %d bytes", journal.activeBatchBytes)
+	}
+	peer, err := OpenJournal(root, "device-b", &JournalOptions{WriterID: testWriterB})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer peer.Close()
+	if got := len(peer.Batches()); got != 3 {
+		t.Fatalf("reloaded %d batches", got)
 	}
 }
 

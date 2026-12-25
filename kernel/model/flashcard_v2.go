@@ -12,6 +12,7 @@ import (
 	"html"
 	"os"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -221,6 +222,28 @@ func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Sto
 			allBlockIDs = append(allBlockIDs, blockID)
 		}
 	}
+	metadata, blockTrees := readFlashcardV2BlockMetadata(blockIDs, allBlockIDs)
+	availability := make(map[string]bool, len(dependencies))
+	for _, dependency := range dependencies {
+		available := true
+		for _, blockID := range dependency.BlockIDs {
+			if blockTrees[blockID] == nil {
+				available = false
+				break
+			}
+		}
+		availability[dependency.SourceID] = available
+	}
+	if err = store.Projection().ReplaceBlockMetadataAndSourceAvailability(ctx, metadata, availability); err != nil {
+		return err
+	}
+	if !reconcile {
+		return nil
+	}
+	return store.ReconcileSourceAvailability(ctx, dependencies, availability)
+}
+
+func readFlashcardV2BlockMetadata(blockIDs, allBlockIDs []string) ([]flashcardv2.BlockMetadata, map[string]*treenode.BlockTree) {
 	const chunkSize = 500
 	blockTrees := make(map[string]*treenode.BlockTree, len(allBlockIDs))
 	for offset := 0; offset < len(allBlockIDs); offset += chunkSize {
@@ -250,24 +273,26 @@ func refreshFlashcardV2BlockMetadata(ctx context.Context, store *flashcardv2.Sto
 				Content: blockContents[blockID]})
 		}
 	}
-	availability := make(map[string]bool, len(dependencies))
-	for _, dependency := range dependencies {
-		available := true
-		for _, blockID := range dependency.BlockIDs {
-			if blockTrees[blockID] == nil {
-				available = false
-				break
-			}
-		}
-		availability[dependency.SourceID] = available
-	}
-	if err = store.Projection().ReplaceBlockMetadataAndSourceAvailability(ctx, metadata, availability); err != nil {
+	return metadata, blockTrees
+}
+
+// 评分只依赖当前卡源，队列只依赖本轮成员。位置、内容或可用性变化时仍执行完整刷新，保留原有的卡源恢复和隔离检查。
+func refreshFlashcardV2ReviewMetadata(ctx context.Context, store *flashcardv2.Store, cardID, sessionID string) error {
+	previous, err := store.Projection().ReviewBlockMetadata(ctx, cardID, sessionID)
+	if err != nil {
 		return err
 	}
-	if !reconcile {
-		return nil
+	if len(previous) > 0 {
+		ids := make([]string, len(previous))
+		for i, block := range previous {
+			ids[i] = block.BlockID
+		}
+		current, _ := readFlashcardV2BlockMetadata(ids, ids)
+		if slices.Equal(current, previous) {
+			return nil
+		}
 	}
-	return store.ReconcileSourceAvailability(ctx, dependencies, availability)
+	return refreshFlashcardV2BlockMetadata(ctx, store, cardID != "")
 }
 
 func closeFlashcardV2Store() {
@@ -1098,7 +1123,7 @@ func GetFlashcardV2SessionQueue(ctx context.Context, sessionID string,
 	if err != nil {
 		return nil, err
 	}
-	if err = refreshFlashcardV2BlockMetadata(ctx, store, false); err != nil {
+	if err = refreshFlashcardV2ReviewMetadata(ctx, store, "", sessionID); err != nil {
 		return nil, err
 	}
 	options := flashcardv2.StudyDayOptions{}
@@ -1138,7 +1163,7 @@ func ReviewFlashcardV2Card(ctx context.Context,
 	if err != nil {
 		return flashcardv2.ReviewResult{}, err
 	}
-	if err = refreshFlashcardV2BlockMetadata(ctx, store, true); err != nil {
+	if err = refreshFlashcardV2ReviewMetadata(ctx, store, request.CardID, ""); err != nil {
 		return flashcardv2.ReviewResult{}, err
 	}
 	if err = validateFlashcardV2Card(ctx, store, request.CardID); err != nil {

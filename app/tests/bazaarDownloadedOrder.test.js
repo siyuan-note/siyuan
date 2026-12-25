@@ -15,15 +15,16 @@ const visit = node => {
 };
 visit(source);
 assert.ok(bazaarObject && ts.isObjectLiteralExpression(bazaarObject));
-const methodNames = ["_genMyHTML", "_shouldKeepDownloadedOrder", "_preserveDownloadedOrder", "_sortDownloadedPackages"];
+const methodNames = ["_genMyHTML", "_getDownloadedSortValue", "_shouldKeepDownloadedOrder",
+    "_preserveDownloadedOrder", "_sortDownloadedPackages"];
 const methods = bazaarObject.properties.filter(node => methodNames.includes(node.name?.getText(source)));
 const code = ts.transpileModule(`const bazaar = {${methods.map(node => node.getText(source)).join(",\n")}};`, {
     compilerOptions: {target: ts.ScriptTarget.ES2020},
 }).outputText;
 
 const item = (name, extra = {}) => ({name, invalidReason: "test", ...extra});
-const setup = ({downloaded, downloadedType = "widgets", sort = "0", type = "widgets"}) => {
-    let sortValue = sort;
+const setup = ({downloaded, downloadedType = "widgets", sort, type = "widgets"}) => {
+    const storage = {downloadedSort: sort};
     let request;
     let rendering;
     const attributes = new Map();
@@ -39,11 +40,15 @@ const setup = ({downloaded, downloadedType = "widgets", sort = "0", type = "widg
     };
     // 使用实际渲染回调及排序方法，隔离集市元数据、卡片样式和内核通信。
     const bazaar = new Function("dependencies", `
-        const {BAZAAR_PACKAGE_CONFIG, fetchPost, getFrontend, loadDownloadedRatings, loadDownloadedUserRatings, renderBazaarInstall} = dependencies;
+        const {BAZAAR_PACKAGE_CONFIG, Constants, window, fetchPost, getFrontend,
+            loadDownloadedRatings, loadDownloadedUserRatings, renderBazaarInstall} = dependencies;
         ${code}
         return bazaar;
     `)({
-        BAZAAR_PACKAGE_CONFIG: {[type]: {myType: `my${type}`, api: {installed: "/installed"}}},
+        BAZAAR_PACKAGE_CONFIG: {[type]: {myType: `my${type}`, downloadedSortKey: "downloadedSort",
+            api: {installed: "/installed"}}},
+        Constants: {LOCAL_BAZAAR: "bazaar"},
+        window: {siyuan: {storage: {bazaar: storage}}},
         getFrontend: () => "desktop",
         loadDownloadedRatings() {},
         loadDownloadedUserRatings() {},
@@ -58,7 +63,6 @@ const setup = ({downloaded, downloadedType = "widgets", sort = "0", type = "widg
         _syncPluginGlobalSwitch() {},
         _updateDownloadedToolbar() {},
         _updateDownloadedSortSelect() {},
-        _getDownloadedSortValue: () => sortValue,
         _applyDownloadedDeprecations() {},
         _loadDownloadedDeprecations() {},
         _genInvalidDownloadedCardHTML: pkg => `<card>${pkg.name}</card>`,
@@ -77,14 +81,17 @@ const setup = ({downloaded, downloadedType = "widgets", sort = "0", type = "widg
         assert.equal(bazaar._data.downloadedType, type);
         return names;
     };
-    return {start, respond, setSort: value => {sortValue = value;}};
+    return {start, respond, setSort: value => {storage.downloadedSort = value;}};
 };
 
-test("install refresh places a new package in the default name order", async () => {
-    const {start, respond} = setup({downloaded: [item("zebra")]});
-    assert.notEqual(start(), false);
-    assert.deepEqual(await respond([item("alpha"), item("zebra")]), ["alpha", "zebra"]);
-});
+for (const sort of [undefined, "0"]) {
+    test(`install refresh puts newest packages first with ${sort === "0" ? "legacy" : "missing"} preferences`, async () => {
+        const {start, respond} = setup({downloaded: [item("alpha"), item("beta")], sort});
+        assert.notEqual(start(), false);
+        assert.deepEqual(await respond([item("alpha"), item("beta", {installTime: 1}), item("zebra", {installTime: 2})]),
+            ["zebra", "beta", "alpha"]);
+    });
+}
 
 test("uninstall refresh reapplies the selected update-time order", async () => {
     const {start, respond} = setup({
@@ -116,7 +123,7 @@ test("another package type cannot supply the preserved order", async () => {
 });
 
 test("sort changes during a request override preserved order", async () => {
-    const {start, respond, setSort} = setup({downloaded: [item("alpha"), item("beta")]});
+    const {start, respond, setSort} = setup({downloaded: [item("alpha"), item("beta")], sort: "2"});
     start();
     setSort("1");
     assert.deepEqual(await respond([item("alpha", {installTime: 1}), item("beta", {installTime: 2})]),

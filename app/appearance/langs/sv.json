@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "Storlek på bedömningsknappar",
 	"agentRunUnconfirmed": "Det gick inte att bekräfta att uppgiften skickades. Kontrollera konversationen innan du försöker igen",
 	"agentSendTask": "Skicka. Uppgiften kan fortfarande ändra anteckningar eller medföra kostnader efter att du kopplat från",
 	"agentRunIncomplete": "Uppgiften slutfördes inte. Kontrollera vilka åtgärder som utfördes innan du försöker igen",

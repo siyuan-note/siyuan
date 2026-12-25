@@ -385,7 +385,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
     const css = (entry: string) => compile("src/assets/scss/" + entry + ".scss", {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (data, desktopStyles) => {
         const style = document.head.appendChild(document.createElement("style"));
-        for (const width of [850, 320, 375, 430]) {
+        for (const width of [850, 812, 320, 375, 430]) {
             const mobile = width < 850;
             style.textContent = (width === 320 ? data.dark : data.light) + (mobile ? data.mobileStyles : desktopStyles);
             document.body.style.setProperty("--b3-font-size", width === 430 ? "20px" : "16px");
@@ -551,6 +551,40 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                 for (const y of [right.top + 3, right.bottom - 3]) {
                     if (!later.contains(document.elementFromPoint(right.left + 3, y))) { throw Error("Queue action hit test"); }
                 }
+            }
+            const footer = surface.querySelector<HTMLElement>(".card__v2-session-footer");
+            const ratings = [...footer.querySelectorAll<HTMLElement>("[data-rating]")];
+            const font = (el: Element) => parseFloat(getComputedStyle(el).fontSize);
+            const icon = ratings[0].querySelector(".card__icon");
+            const original = ratings[0].getBoundingClientRect();
+            const labelSize = font(ratings[0]);
+            const iconSize = font(icon);
+            let height = original.height;
+            if (footer.dataset.ratingButtonSize !== "0") { throw Error("Large must be the default"); }
+            for (const size of ["1", "2"]) {
+                footer.dataset.ratingButtonSize = size;
+                const rect = ratings[0].getBoundingClientRect();
+                if (rect.height >= height || rect.height < 44 || rect.width !== original.width ||
+                    ratings.some(button => button.scrollHeight > button.clientHeight || button.getBoundingClientRect().top !== rect.top)) {
+                    throw Error("Rating button bounds at " + width + " for size " + size);
+                }
+                if (size === "1" ? font(ratings[0]) !== labelSize || font(icon) !== iconSize :
+                    font(ratings[0]) >= labelSize || font(icon) >= iconSize) {
+                    throw Error("Rating button typography at " + width + " for size " + size);
+                }
+                if (mobile) {
+                    const reveal = footer.querySelector<HTMLElement>('[data-flashcard-action="reveal"]');
+                    const actions = footer.querySelector<HTMLElement>('[data-flashcard-action="ratings"]');
+                    actions.classList.add("fn__none");
+                    reveal.classList.remove("fn__none");
+                    const show = reveal.querySelector("button").getBoundingClientRect();
+                    if (Math.abs(show.bottom - rect.bottom) > 1 || Math.abs(show.height - rect.height) > 1) {
+                        throw Error("Rating row moved on reveal at " + width + " for size " + size);
+                    }
+                    reveal.classList.add("fn__none");
+                    actions.classList.remove("fn__none");
+                }
+                height = rect.height;
             }
         }
         return "Layout verified";

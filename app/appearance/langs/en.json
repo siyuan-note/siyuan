@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "Rating button size",
 	"agentRunUnconfirmed": "Could not confirm task submission. Check the conversation before trying again",
 	"agentSendTask": "Send. The task may still edit notes or incur charges after you disconnect",
 	"agentRunIncomplete": "The task did not finish. Check which actions took effect before trying again",

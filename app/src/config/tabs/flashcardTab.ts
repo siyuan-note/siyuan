@@ -49,6 +49,15 @@ const registerFlashcardReviewGroup = (tab: SettingTabBuilder) => {
         });
     }
 
+    group.select("flashcard.ratingButtonSize", {
+        title: window.siyuan.languages.flashcardRatingButtonSize,
+        options: [
+            {value: 0, label: window.siyuan.languages.large},
+            {value: 1, label: window.siyuan.languages.medium},
+            {value: 2, label: window.siyuan.languages.compact},
+        ],
+    });
+
     group.button({
         id: "openFlashcardSchedulingPresets",
         title: window.siyuan.languages.flashcardPreset,

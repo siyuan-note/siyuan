@@ -1677,6 +1677,7 @@ var SetSecrets = define[SetSecretsRequest, *SettingSecrets]("setSecrets", "/api/
 var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables", "/api/setting/setVariables", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "variables", Merge: true}}, "POST")
 
 // SetFlashcard 使用与启动、导入相同的规范化规则；保留零张上限，非法记忆参数和权重恢复默认值。
+// ratingButtonSize 是本地复习评分按钮大小，0 为大（默认），1 为中，2 为紧凑。省略保留当前值，null 或越界值恢复默认。
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。
 // SetFlashcard 更新闪卡设置，preferredReviewSetID 为顶栏左键复习的卡包 ID，空字符串或 null 清除该设置。

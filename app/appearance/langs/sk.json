@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "Veľkosť tlačidiel hodnotenia",
 	"agentRunUnconfirmed": "Odoslanie úlohy sa nepodarilo potvrdiť. Pred ďalším pokusom skontrolujte konverzáciu",
 	"agentSendTask": "Odoslať. Aj po odpojení môže úloha meniť poznámky alebo spôsobiť poplatky",
 	"agentRunIncomplete": "Úloha nebola dokončená. Pred ďalším pokusom skontrolujte, ktoré akcie sa vykonali",

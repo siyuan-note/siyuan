@@ -282,6 +282,9 @@ func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	if flashcard.OpenMode < 0 || flashcard.OpenMode > 3 {
 		flashcard.OpenMode = defaults.OpenMode
 	}
+	if flashcard.RatingButtonSize < 0 || flashcard.RatingButtonSize > 2 {
+		flashcard.RatingButtonSize = defaults.RatingButtonSize
+	}
 	if flashcard.ReviewMode < 0 || flashcard.ReviewMode > 2 {
 		flashcard.ReviewMode = defaults.ReviewMode
 	}

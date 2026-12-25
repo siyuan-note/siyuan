@@ -56429,6 +56429,16 @@
             }
           ]
         },
+        "ratingButtonSize": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "requestRetention": {
           "anyOf": [
             {
@@ -62585,6 +62595,9 @@
         "preferredReviewSetID": {
           "type": "string"
         },
+        "ratingButtonSize": {
+          "type": "integer"
+        },
         "requestRetention": {
           "type": "number"
         },
@@ -62621,6 +62634,7 @@
         "newCardLimit",
         "openMode",
         "preferredReviewSetID",
+        "ratingButtonSize",
         "requestRetention",
         "reviewCardLimit",
         "reviewMode",
@@ -62787,6 +62801,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ratingButtonSize": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"

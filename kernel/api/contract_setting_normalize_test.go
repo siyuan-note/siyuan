@@ -89,6 +89,19 @@ func TestAPIContractSettingNormalization(t *testing.T) {
 	if code != 0 || model.Conf.Flashcard.Load().Weights != conf.DefaultFSRSWeights() || model.Conf.Flashcard.Load().NewCardLimit != conf.NewFlashcard().NewCardLimit {
 		t.Fatalf("flashcard normalization failed: %s", message)
 	}
+	for _, entry := range []struct {
+		body string
+		want int
+	}{
+		{`{"flashcard":{"ratingButtonSize":1}}`, 1},
+		{`{"flashcard":{"ratingButtonSize":null}}`, 0},
+		{`{"flashcard":{"ratingButtonSize":2}}`, 2},
+	} {
+		code, message, _ = settingContractRequest(t, "patch", patchSetting, entry.body)
+		if code != 0 || model.Conf.Flashcard.Load().RatingButtonSize != entry.want {
+			t.Fatalf("flashcard rating button size patch %s: %s", entry.body, message)
+		}
+	}
 	for _, entry := range []struct{ body, want string }{
 		{`{"flashcard":{"documentReviewMode":"reinforcement"}}`, "reinforcement"},
 		{`{"flashcard":{"documentReviewMode":null}}`, "normal"},
@@ -116,7 +129,7 @@ func TestAPIContractSettingNormalization(t *testing.T) {
 	code, message, data = settingContractRequest(t, "setFlashcard", setFlashcard, `{"documentReinforcementOrder":"lapses"}`)
 	var flashcard conf.Flashcard
 	if err := json.Unmarshal(data, &flashcard); err != nil || code != 0 || flashcard.DocumentNormalOrder != "due" ||
-		flashcard.DocumentReviewMode != "reinforcement" || flashcard.DocumentReinforcementOrder != "lapses" {
+		flashcard.RatingButtonSize != 2 || flashcard.DocumentReviewMode != "reinforcement" || flashcard.DocumentReinforcementOrder != "lapses" {
 		t.Fatalf("flashcard order response: %s %s (%v)", message, data, err)
 	}
 	code, message, _ = settingContractRequest(t, "setFiletree", setFiletree, `{"maxListCount":0,"largeFileWarningSize":1,"shorthandSavePath":"notes"}`)

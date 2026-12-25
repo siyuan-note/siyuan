@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "평가 버튼 크기",
 	"agentRunUnconfirmed": "작업 전송 여부를 확인할 수 없습니다. 다시 시도하기 전에 대화를 확인하세요",
 	"agentSendTask": "보내기. 연결이 끊긴 후에도 작업이 노트를 수정하거나 비용이 발생할 수 있습니다",
 	"agentRunIncomplete": "작업이 완료되지 않았습니다. 다시 시도하기 전에 어떤 동작이 실행되었는지 확인하세요",

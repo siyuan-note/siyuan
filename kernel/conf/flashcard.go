@@ -21,6 +21,7 @@ type Flashcard struct {
 	DocumentNormalOrder        string `json:"documentNormalOrder"`        // 文档树自定义复习的间隔复习排序
 	DocumentReinforcementOrder string `json:"documentReinforcementOrder"` // 文档树自定义复习的强化练习排序
 	OpenMode                   int    `json:"openMode"`                   // 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口
+	RatingButtonSize           int    `json:"ratingButtonSize"`           // 复习评分按钮大小，0：大，1：中，2：紧凑
 	NewCardLimit               int    `json:"newCardLimit"`               // 新卡上限 https://github.com/siyuan-note/siyuan/issues/7695
 	ReviewCardLimit            int    `json:"reviewCardLimit"`            // 复习卡上限 https://github.com/siyuan-note/siyuan/issues/7703
 	Mark                       bool   `json:"mark"`                       // 是否启用标记制卡 https://github.com/siyuan-note/siyuan/issues/7794
@@ -41,6 +42,7 @@ type Flashcard struct {
 func NewFlashcard() *Flashcard {
 	param := fsrs.DefaultParam()
 	return &Flashcard{
+		RatingButtonSize:           0,
 		DocumentReviewMode:         "normal",
 		DocumentNormalOrder:        "default",
 		DocumentReinforcementOrder: "default",

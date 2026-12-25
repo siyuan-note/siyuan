@@ -366,6 +366,7 @@ func settingFlashcardPayload(value *conf.Flashcard) *apicontract.SettingFlashcar
 	result.DocumentNormalOrder = value.DocumentNormalOrder
 	result.DocumentReinforcementOrder = value.DocumentReinforcementOrder
 	result.OpenMode = value.OpenMode
+	result.RatingButtonSize = value.RatingButtonSize
 	result.NewCardLimit = value.NewCardLimit
 	result.ReviewCardLimit = value.ReviewCardLimit
 	result.Mark = value.Mark

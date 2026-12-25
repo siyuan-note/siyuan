@@ -977,7 +977,7 @@ const flashcardSessionTitle = (name: string) => `<span class="fn__flex">
     <span class="fn__ellipsis fn__flex-center">${escapeHtml(name)}</span>
 </span>`;
 
-const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, embedded = false) => {
+const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, embedded = false, ratingButtonSize = 0) => {
     const actionClasses = "block__icon block__icon--show ariaLabel";
     const toolbarClasses = mobile ? "toolbar__button ariaLabel" : actionClasses;
     const queueClasses = mobile ? actionClasses + " block__icon--touch block__icon--large" : actionClasses;
@@ -1034,7 +1034,7 @@ ${mobile ? `<div class="protyle-breadcrumb card__v2-session-meta">
     <span class="ft__error">${window.siyuan.languages.flashcardSkipIncomplete}</span>
     <button data-type="retry-skip" class="b3-button b3-button--outline">${window.siyuan.languages.retry}</button>
 </div>
-<div class="card__v2-session-footer">
+<div data-rating-button-size="${ratingButtonSize}" class="card__v2-session-footer">
 ${mobile ? "" : undo}
 <div data-flashcard-action="reveal" class="fn__flex card__action card__v2-session-actions">
     <button data-type="show" aria-keyshortcuts="Space Enter" data-tooltip-shortcut="Space / Enter" class="b3-button b3-button--text" disabled><div class="card__icon" aria-hidden="true">👀</div>${lang.cardShowAnswer}</button>
@@ -1817,7 +1817,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 positionId: Constants.DIALOG_OPENCARD,
                 width: "min(80vw, 1024px)",
                 height: "70vh",
-                content: sessionContent(mobile, name, reinforcement, mount?.embedded),
+                content: sessionContent(mobile, name, reinforcement, mount?.embedded, window.siyuan.config.flashcard.ratingButtonSize),
                 beforeClose: mobile ? undefined : () => {
                     const editor = getFlashcardV2InlineEditor(dialog.element);
                     if (!editor) { return true; }

@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "Größe der Bewertungsschaltflächen",
 	"agentRunUnconfirmed": "Die Übermittlung der Aufgabe konnte nicht bestätigt werden. Prüfe vor einem erneuten Versuch den Chat",
 	"agentSendTask": "Senden. Auch nach dem Trennen der Verbindung kann die Aufgabe Notizen ändern oder Kosten verursachen",
 	"agentRunIncomplete": "Aufgabe unvollständig. Prüfe vor einem erneuten Versuch, welche Aktionen ausgeführt wurden",

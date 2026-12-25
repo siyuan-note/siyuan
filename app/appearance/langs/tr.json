@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "Değerlendirme düğmesi boyutu",
 	"agentRunUnconfirmed": "Görevin gönderildiği doğrulanamadı. Yeniden denemeden önce konuşmayı kontrol edin",
 	"agentSendTask": "Gönder. Bağlantı kesildikten sonra da görev notları değiştirebilir veya ücret oluşturabilir",
 	"agentRunIncomplete": "Görev tamamlanmadı. Yeniden denemeden önce hangi işlemlerin gerçekleştiğini kontrol edin",

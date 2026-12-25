@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "Kích thước nút đánh giá",
 	"agentRunUnconfirmed": "Không thể xác nhận tác vụ đã được gửi. Hãy kiểm tra cuộc trò chuyện trước khi thử lại",
 	"agentSendTask": "Gửi. Tác vụ vẫn có thể sửa ghi chú hoặc phát sinh phí sau khi ngắt kết nối",
 	"agentRunIncomplete": "Tác vụ chưa hoàn tất. Hãy kiểm tra những thao tác đã thực hiện trước khi thử lại",

@@ -1,4 +1,5 @@
 {
+	"flashcardRatingButtonSize": "Grootte van beoordelingsknoppen",
 	"agentRunUnconfirmed": "Het verzenden van de taak kon niet worden bevestigd. Controleer het gesprek voordat je het opnieuw probeert",
 	"agentSendTask": "Verzenden. Na het verbreken van de verbinding kan de taak nog steeds notities wijzigen of kosten veroorzaken",
 	"agentRunIncomplete": "De taak is niet voltooid. Controleer welke acties zijn uitgevoerd voordat je het opnieuw probeert",

@@ -1191,6 +1191,8 @@ declare namespace Config {
         documentReinforcementOrder?: string;
         /** 默认打开方式，0：弹窗，1：页签，2：右侧分屏，3：新窗口 */
         openMode: number;
+        /** 本地复习评分按钮大小，0：大（默认），1：中，2：紧凑 */
+        ratingButtonSize: number;
         /**
          * Whether to enable blockquote card making
          */

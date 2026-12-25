@@ -101,3 +101,62 @@ func TestCleanupSyncedBoxResidualsBacksUpFilesBeforeRemoval(t *testing.T) {
 		t.Fatalf("expected unconfirmed notebook documents to be preserved: %v", err)
 	}
 }
+
+func TestCleanupSyncedBoxResidualsPreservesUnconfirmedData(t *testing.T) {
+	oldDataDir, oldHistoryDir := util.DataDir, util.HistoryDir
+	root := t.TempDir()
+	util.DataDir, util.HistoryDir = filepath.Join(root, "data"), filepath.Join(root, "history")
+	t.Cleanup(func() { util.DataDir, util.HistoryDir = oldDataDir, oldHistoryDir })
+
+	const recreated = "20261225000001-abcdefg"
+	files := []string{
+		"20261225000002-bcdefgh/assets/attachment.pdf",
+		"20261225000003-cdefghi/.siyuan/" + notebookCryptoBackupFilename,
+		recreated + "/.siyuan/conf.json",
+		recreated + "/20261225000004-defghij.sy",
+	}
+	for _, name := range files {
+		target := filepath.Join(util.DataDir, name)
+		if err := os.MkdirAll(filepath.Dir(target), 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(target, []byte(name), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	cleanupSyncedBoxResiduals(map[string]bool{recreated: true})
+	cleanupSyncedBoxResiduals(nil)
+	for _, name := range files {
+		if data, err := os.ReadFile(filepath.Join(util.DataDir, name)); err != nil || string(data) != name {
+			t.Errorf("lost %s during sync cleanup: %v", name, err)
+		}
+	}
+}
+
+func TestArchiveSyncedBoxResidualPreservesExistingHistory(t *testing.T) {
+	root := t.TempDir()
+	source, archived := filepath.Join(root, "data"), filepath.Join(root, "history")
+	write := func(dir, name, content string) {
+		t.Helper()
+		if err := os.MkdirAll(dir, 0755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write(source, "file", "current")
+	write(archived, "file", "previous")
+	if err := archiveSyncedBoxResidual(source, archived); !os.IsExist(err) {
+		t.Fatalf("unexpected archive collision result: %v", err)
+	}
+	write(filepath.Join(source, ".siyuan"), "conf.json", "{}")
+	if err := archiveSyncedBoxResidual(source, filepath.Join(root, "later")); err != nil {
+		t.Fatal(err)
+	}
+	for dir, want := range map[string]string{source: "current", archived: "previous"} {
+		if data, err := os.ReadFile(filepath.Join(dir, "file")); err != nil || string(data) != want {
+			t.Fatalf("lost %q after archive: %q, %v", want, data, err)
+		}
+	}
+}

@@ -2946,6 +2946,12 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	}
 	removedEncryptedBox := false
 	for boxID := range removedBoxConfs {
+		if !syncedBoxConfMissing(filepath.Join(util.DataDir, boxID)) {
+			// 配置文件在同步落盘后已恢复，不能再按旧删除记录清除笔记本状态。
+			delete(removedBoxConfs, boxID)
+			needIndexBoxes[boxID] = true
+			continue
+		}
 		if IsEncryptedBox(boxID) || removedBoxCryptoBackups[boxID] {
 			finalizeSyncedEncryptedBoxRemoval(boxID)
 			unindex(boxID)
@@ -3097,49 +3103,37 @@ func removeEmptyPackageDirs(basePath string, dirNames *hashset.Set) {
 	}
 }
 
-// cleanupSyncedBoxResiduals 备份并删除同步确认移除的笔记本目录，以及不含正文的历史残留目录。
-func cleanupSyncedBoxResiduals(removedBoxIDs map[string]bool) {
-	boxIDs := map[string]bool{}
-	for boxID := range removedBoxIDs {
-		boxIDs[boxID] = true
+func syncedBoxConfMissing(boxDir string) bool {
+	_, err := os.Lstat(filepath.Join(boxDir, ".siyuan", "conf.json"))
+	if err != nil && !errors.Is(err, os.ErrNotExist) {
+		logging.LogWarnf("check synced notebook configuration [%s] failed: %s", boxDir, err)
 	}
+	return errors.Is(err, os.ErrNotExist)
+}
 
+// cleanupSyncedBoxResiduals 仅对同步明确移除的笔记本执行备份和整目录清理。其他目录可能仍有附件或恢复材料。
+func cleanupSyncedBoxResiduals(removedBoxIDs map[string]bool) {
 	dirs, err := os.ReadDir(util.DataDir)
 	if err != nil {
 		logging.LogErrorf("read data dir before cleaning up synced box residuals failed: %s", err)
 		return
 	}
+	var historyDir string
 	for _, dir := range dirs {
 		boxID := dir.Name()
-		if !dir.IsDir() || !ast.IsNodeIDPattern(boxID) || boxIDs[boxID] {
+		if !dir.IsDir() || !ast.IsNodeIDPattern(boxID) || util.IsSymlink(dir) {
 			continue
 		}
 		boxDirPath := filepath.Join(util.DataDir, boxID)
-		if filelock.IsExist(filepath.Join(boxDirPath, ".siyuan", "conf.json")) {
+		if !syncedBoxConfMissing(boxDirPath) {
 			continue
 		}
-		hasDocuments, scanErr := hasLiveBoxDocuments(boxDirPath)
-		if scanErr != nil {
-			logging.LogErrorf("scan synced box residual [%s] failed: %s", boxDirPath, scanErr)
-			continue
-		}
-		if hasDocuments || IsEncryptedBox(boxID) {
-			continue
-		}
-		boxIDs[boxID] = true
-	}
-
-	var historyDir string
-	for boxID := range boxIDs {
-		if !ast.IsNodeIDPattern(boxID) {
-			continue
-		}
-		boxDirPath := filepath.Join(util.DataDir, boxID)
-		if !filelock.IsExist(boxDirPath) {
-			continue
-		}
-		if !gulu.File.IsDir(boxDirPath) {
-			logging.LogWarnf("refuse to clean up synced box residual because it is not a directory [%s]", boxDirPath)
+		if !removedBoxIDs[boxID] {
+			if !IsEncryptedBox(boxID) {
+				if _, removeErr := removeEmptyDirectoryTree(boxDirPath); removeErr != nil {
+					logging.LogWarnf("clean up empty synced box directory [%s] failed: %s", boxDirPath, removeErr)
+				}
+			}
 			continue
 		}
 
@@ -3152,16 +3146,24 @@ func cleanupSyncedBoxResiduals(removedBoxIDs map[string]bool) {
 			}
 		}
 		historyPath := filepath.Join(historyDir, boxID)
-		if err := filelock.Copy(boxDirPath, historyPath); err != nil {
-			logging.LogErrorf("backup synced box residual [%s] failed: %s", boxDirPath, err)
+		if err := archiveSyncedBoxResidual(boxDirPath, historyPath); err != nil {
+			logging.LogWarnf("preserve synced box residual [%s], archive failed: %s", boxDirPath, err)
 			continue
 		}
-		if err := removeBoxDir(boxDirPath); err != nil {
-			logging.LogErrorf("remove synced box residual [%s] failed: %s", boxDirPath, err)
-			continue
-		}
-		logging.LogInfof("removed synced box residual [%s]", boxDirPath)
 	}
+}
+
+// 工作空间内直接移动整目录，避免复制期间新增的文件被后续递归删除。历史重名、跨卷或目录占用时保留原件。
+func archiveSyncedBoxResidual(boxDirPath, historyPath string) error {
+	if _, err := os.Lstat(historyPath); err == nil {
+		return os.ErrExist
+	} else if !errors.Is(err, os.ErrNotExist) {
+		return err
+	}
+	if !syncedBoxConfMissing(boxDirPath) {
+		return nil
+	}
+	return os.Rename(boxDirPath, historyPath)
 }
 
 func appendLANSyncTrafficStat(message string, trafficStat *dejavu.TrafficStat) string {

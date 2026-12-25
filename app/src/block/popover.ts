@@ -278,11 +278,10 @@ export const initBlockPopover = (app: App) => {
                     if (!tip && shouldMeasureAVCellContentOverflow(aElement.dataset.wrap, Boolean(richTextElement)) &&
                         event.target.dataset.type !== "block-more" &&
                         !hasClosestByClassName(event.target, "block__icon")) {
-                        aElement.style.overflow = "auto";
+                        // 直接读取裁剪尺寸，临时修改样式会让列虚拟滚动恢复并重新测量整行。
                         if (hasAVCellContentOverflow(aElement, richTextElement)) {
                             tip = escapeHtmlTextAndAttr(getCellText(aElement, "display"));
                         }
-                        aElement.style.overflow = "";
                     }
                 }
             } else if (aElementParent?.parentElement?.classList.contains("av__views") &&

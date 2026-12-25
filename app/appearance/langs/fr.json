@@ -1,4 +1,5 @@
 {
+	"flashcardCurrentCardDecks": "Paquets de la carte actuelle",
 	"tagRenameBlocked": "Impossible de renommer ces documents en toute sécurité. Tous les noms sont conservés. ${x}",
 	"convertTagPreRefs": "Lier toutes les pré-références de cette étiquette",
 	"tagClickMode": "Clic sur une étiquette",

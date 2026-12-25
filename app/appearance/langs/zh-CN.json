@@ -1,4 +1,5 @@
 {
+	"flashcardCurrentCardDecks": "当前卡片的卡包",
 	"tagRenameBlocked": "以下文档无法安全重命名，已保留全部原名。${x}",
 	"convertTagPreRefs": "关联该标签的全部预引用",
 	"tagClickMode": "标签点击行为",

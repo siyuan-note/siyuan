@@ -323,7 +323,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
         ({phone: sessionContent(true, "Review", false, false, 0, true), mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {...breadcrumbGlobals, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
-        window: {siyuan: {languages: {breadcrumb: "Breadcrumb", riffCard: "Flashcards"}}}});
+        window: {siyuan: {languages: {breadcrumb: "Breadcrumb", riffCard: "Flashcards", flashcardCurrentCardDecks: "Card decks"}}}});
     assert.match(render.desktop, /card__v2-session-header[\s\S]*#iconRiffCard[\s\S]*Review &lt;cards>[\s\S]*data-flashcard-count/);
     assert.match(render.desktop, /card__v2-session-heading">\s*<span data-flashcard-title[\s\S]*?<\/span>\s*<button data-flashcard-count><\/button>\s*<\/div>\s*<div data-flashcard-marks/);
     for (const markup of [render.mobile, render.desktop]) {
@@ -335,7 +335,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
         assert.match(header, /data-flashcard-marks[\s\S]*data-type="flag"[\s\S]*data-type="card-tags"[\s\S]*data-type="edit-later"[\s\S]*data-flashcard-toolbar/);
         assert.match(header, /data-flashcard-toolbar[\s\S]*data-type="edit-source"[\s\S]*data-type="read-aloud"[\s\S]*data-type="more"/);
         assert.equal(markup.match(/data-type="card-decks"/g)?.length, 1);
-        assert.match(markup, /data-type="card-decks"[^>]*aria-haspopup="dialog" disabled/);
+        assert.match(markup, /data-type="card-decks"[^>]*aria-label="Card decks"[^>]*aria-haspopup="dialog" disabled/);
         const footer = markup.slice(markup.indexOf("card__v2-session-footer"));
         assert.match(footer, /data-flashcard-action="ratings"[\s\S]*data-type="study-later"[\s\S]*data-type="schedule"/);
         assert.equal(footer.indexOf('data-type="undo-review"') < footer.indexOf('data-flashcard-action="ratings"'), markup === render.desktop);

@@ -7825,13 +7825,14 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
                     })),
                 });
             }
+            const variantLabel = (card: IFlashcardSearchResult, index: number) =>
+                card.card.variantKey === "forward" ? lang.flashcardDirectionForward :
+                    card.card.variantKey === "reverse" ? lang.flashcardDirectionReverse : String(index + 1);
             const suspensionItems: IMenu[] = active.map((card, index) => {
                 const suspended = card.reviewState.suspended;
                 const label = suspended ? lang.flashcardResumeReview : lang.flashcardReviewSuspend;
-                const variant = card.card.variantKey === "forward" ? lang.flashcardDirectionForward :
-                    card.card.variantKey === "reverse" ? lang.flashcardDirectionReverse : String(index + 1);
                 return {
-                    label: active.length > 1 ? variant + " - " + label : label,
+                    label: active.length > 1 ? variantLabel(card, index) + " - " + label : label,
                     icon: suspended ? "iconPlayOutline" : "iconPause",
                     bind: suspended ? undefined : (element) => { element.title = lang.flashcardReviewSuspendTip; },
                     click: () => {
@@ -7875,6 +7876,20 @@ export const getFlashcardV2BadgeMenuItems = async (blocks: ReadonlyMap<string, E
             }
             items.push({label: lang.flashcardSourceTags, icon: "iconTag",
                 click: () => openFlashcardV2SourceTags(sourceID, isCurrent)});
+            const openDecks = (cardID: string) => {
+                const canEdit = () => isCurrent() && !window.siyuan.config.readonly;
+                if (!canEdit()) { return; }
+                void openFlashcardV2CardDecks(cardID, undefined, canEdit).catch(() => {
+                    if (canEdit()) { showMessage(lang.flashcardLoadFailed); }
+                });
+            };
+            items.push({
+                label: lang.flashcardCurrentCardDecks, icon: "iconDeck",
+                click: active.length === 1 ? () => openDecks(active[0].card.id) : undefined,
+                submenu: active.length > 1 ? active.map((card, index) => ({
+                    label: variantLabel(card, index), click: () => openDecks(card.card.id),
+                })) : undefined,
+            });
             items.push({label: lang.flashcardRemoveSource, icon: "iconTrashcan", click: () => {
                 void confirmFlashcardSourceRemoval(sourceID, undefined, undefined, () => isCurrent() && !window.siyuan.config.readonly);
             }});
@@ -8438,8 +8453,8 @@ const saveFlashcardV2CardDecks = async (cardID: string, inputs: Map<HTMLInputEle
     return true;
 };
 
-export const openFlashcardV2CardDecks = async (cardID: string, signal: AbortSignal, isCurrent: () => boolean,
-    onClose: (changed: boolean) => void) => {
+export const openFlashcardV2CardDecks = async (cardID: string, signal: AbortSignal | undefined, isCurrent: () => boolean,
+    onClose?: (changed: boolean) => void) => {
     const lang = window.siyuan.languages;
     const [decks, result] = await Promise.all([
         loadFlashcardDeckOptions(signal, false, true),
@@ -8449,7 +8464,7 @@ export const openFlashcardV2CardDecks = async (cardID: string, signal: AbortSign
                 includePaused: true, includeConflicts: true, includeReviewSetIDs: true, limit: 1},
         }, undefined, false, signal),
     ]);
-    if (!isCurrent() || signal.aborted) { return; }
+    if (!isCurrent() || signal?.aborted) { return; }
     const card = result.code === 0 ? result.data.cards?.[0] : undefined;
     if (card?.card.id !== cardID) { throw new Error(lang.flashcardLoadFailed); }
     const members = new Set(card.reviewSetIDs);
@@ -8457,11 +8472,11 @@ export const openFlashcardV2CardDecks = async (cardID: string, signal: AbortSign
     let changed = false;
     let saving = false;
     const dialog = new Dialog({
-        titleIcon: "iconDeck", title: lang.flashcardReviewSet, width: isMobile() ? "92vw" : "460px",
-        beforeClose: () => !saving || signal.aborted,
+        titleIcon: "iconDeck", title: lang.flashcardCurrentCardDecks, width: isMobile() ? "92vw" : "460px",
+        beforeClose: () => !saving || !!signal?.aborted,
         destroyCallback: () => {
             if (changed) { notifyFlashcardV2ReviewChange("flashcard-review-decks-changed"); }
-            onClose(changed);
+            onClose?.(changed);
         },
         content: `<div class="b3-dialog__content card__v2-form card__v2-deck-form">
 <input type="search" class="b3-text-field" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}">

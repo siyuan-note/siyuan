@@ -141,6 +141,7 @@ test("source badge uses its own card source for review, management and new advan
     const editedQuick: string[] = [];
     const presetsOpened: Array<[string, string, string]> = [];
     const tagSources: string[] = [];
+    const deckCards: string[] = [];
     const removed: string[] = [];
     const managed: Array<{sources: string[], block?: string}> = [];
     const anchor = {isConnected: true, getBoundingClientRect: () => ({left: 5, bottom: 8})};
@@ -158,6 +159,7 @@ test("source badge uses its own card source for review, management and new advan
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
         flashcardReviewSuspend: "Suspend", flashcardReviewSuspendTip: "Suspend reviewing this card until manually resumed",
         flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardSourceTags: "Source tags",
+        flashcardCurrentCardDecks: "Current decks",
         flashcardRemoveSource: "Remove source", flashcardViewInManagement: "View in management",
         flashcardViewAllInManagement: "View all in management"};
     const list = result("list-card", "forward", "active", "list");
@@ -175,6 +177,7 @@ test("source badge uses its own card source for review, management and new advan
             if (blockID === "unavailable") {
                 return;
             }
+            if (blockID === "both") { return {cards: [result("f", "forward"), result("r", "reverse")]}; }
             return {cards: blockID === "list" ? [list, listQA] :
                 [result("f", "forward"), result("r", "reverse", "disabledByTemplate")]};
         },
@@ -188,6 +191,7 @@ test("source badge uses its own card source for review, management and new advan
         openFlashcardManagement: (_reviewSet: string, _name: string, _key: string, scope: {context: {value: string[]}},
             _mount: unknown, _layout: unknown, toggle?: {wide: {value: string}}) =>
             managed.push({sources: [...scope.context.value], block: toggle?.wide.value}),
+        openFlashcardV2CardDecks: async (id: string) => { deckCards.push(id); },
         openFlashcardV2SourceTags: (id: string, current: () => boolean) => { if (current()) { tagSources.push(id); } },
         openFlashcardV2AdvancedSourceEditor: (ids: string[]) => created.push(ids),
         openFlashcardV2ExistingQuickSource: (card: typeof list) => editedQuick.push(card.card.sourceID),
@@ -210,7 +214,7 @@ test("source badge uses its own card source for review, management and new advan
     const question = new Map([["origin", {}]]);
     items.push(...await getItems(question, true, isCurrent));
     assert.deepEqual(items.map(item => item.label), ["New", "Preview", "View in management", "Direction", "Resume",
-        "Source preset", "Source tags", "Remove source"]);
+        "Source preset", "Source tags", "Current decks", "Remove source"]);
     items[1].click(null, null);
     items[2].click(null, null);
     assert.deepEqual(managed[0], {sources: ["qa-source"], block: undefined});
@@ -243,9 +247,19 @@ test("source badge uses its own card source for review, management and new advan
     presetsLoaded({data: {entities: [{payload: {id: "late"}}]}});
     assert.equal(presetsOpened.length, 1);
     items[7].click(null, null);
+    assert.deepEqual(deckCards, []);
+    items[8].click(null, null);
     assert.deepEqual(removed, []);
 
     anchor.isConnected = true;
+    items[7].click(null, null);
+    assert.deepEqual(deckCards, ["f"]);
+    const both: IMenu[] = await getItems(new Map([["both", {}]]), true, isCurrent);
+    const decks = both.find(item => item.label === "Current decks");
+    assert.equal(decks.click, undefined);
+    assert.deepEqual(Array.from(decks.submenu, item => item.label), ["Forward", "Reverse"]);
+    decks.submenu[1].click(null, null);
+    assert.deepEqual(deckCards, ["f", "r"]);
     items.length = 0;
     items.push(...await getItems(question, false, isCurrent));
     assert.deepEqual(items.map(item => item.label), ["Preview", "View in management"]);
@@ -253,7 +267,7 @@ test("source badge uses its own card source for review, management and new advan
     items.length = 0;
     const related = await getItems(new Map([["answer", {}], ["origin", {}]]), true, isCurrent);
     assert.deepEqual(Array.from(related, (item: IMenu) => item.label), ["New", "Preview", "View in management", "Direction",
-        "Resume", "Source preset", "Source tags", "Remove source"]);
+        "Resume", "Source preset", "Source tags", "Current decks", "Remove source"]);
     requests.length = 0;
     items.push(...await getItems(new Map([["list", {}], ["origin", {}], ["unavailable", {}]]), true, isCurrent));
     assert.deepEqual(requests, ["list", "origin", "unavailable"]);

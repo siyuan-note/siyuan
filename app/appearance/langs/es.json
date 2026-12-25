@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Gestionar tarjetas del documento: ${name}",
+	"flashcardManageDeckTitle": "Gestionar tarjetas del mazo: ${name}",
 	"flashcardCurrentCardDecks": "Mazos de la tarjeta actual",
 	"tagRenameBlocked": "No se pueden renombrar estos documentos de forma segura. Se conservan todos los nombres. ${x}",
 	"convertTagPreRefs": "Vincular todas las referencias pendientes de esta etiqueta",

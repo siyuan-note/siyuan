@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "ניהול כרטיסיות במסמך: ${name}",
+	"flashcardManageDeckTitle": "ניהול כרטיסיות בחפיסה: ${name}",
 	"flashcardCurrentCardDecks": "חפיסות הכרטיסייה הנוכחית",
 	"tagRenameBlocked": "לא ניתן לשנות בבטחה את שמות המסמכים הבאים. כל השמות נשארו ללא שינוי. ${x}",
 	"convertTagPreRefs": "קישור כל ההפניות הממתינות של התגית",

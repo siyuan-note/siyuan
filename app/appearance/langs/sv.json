@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Hantera studiekort i dokument: ${name}",
+	"flashcardManageDeckTitle": "Hantera studiekort i kortlek: ${name}",
 	"flashcardCurrentCardDecks": "Det aktuella kortets kortlekar",
 	"tagRenameBlocked": "Det går inte att byta namn på dessa dokument på ett säkert sätt. Alla namn är oförändrade. ${x}",
 	"convertTagPreRefs": "Länka alla väntande referenser för taggen",

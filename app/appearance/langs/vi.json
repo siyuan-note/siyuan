@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Quản lý thẻ ghi nhớ trong tài liệu: ${name}",
+	"flashcardManageDeckTitle": "Quản lý thẻ ghi nhớ trong bộ thẻ: ${name}",
 	"flashcardCurrentCardDecks": "Bộ thẻ của thẻ hiện tại",
 	"tagRenameBlocked": "Không thể đổi tên các tài liệu này một cách an toàn. Mọi tên đều được giữ nguyên. ${x}",
 	"convertTagPreRefs": "Liên kết tất cả tham chiếu đang chờ của thẻ này",

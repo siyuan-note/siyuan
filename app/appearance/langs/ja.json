@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "フラッシュカードを管理（ドキュメント：${name}）",
+	"flashcardManageDeckTitle": "フラッシュカードを管理（デッキ：${name}）",
 	"flashcardCurrentCardDecks": "現在のカードのデッキ",
 	"tagRenameBlocked": "次のドキュメントは安全に名前を変更できないため、すべての名前を保持しました。${x}",
 	"convertTagPreRefs": "このタグの仮参照をすべて関連付ける",

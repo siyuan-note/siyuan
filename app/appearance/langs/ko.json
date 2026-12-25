@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "문서의 플래시카드 관리: ${name}",
+	"flashcardManageDeckTitle": "덱의 플래시카드 관리: ${name}",
 	"flashcardCurrentCardDecks": "현재 카드의 덱",
 	"tagRenameBlocked": "다음 문서의 이름을 안전하게 바꿀 수 없어 모든 이름을 유지했습니다. ${x}",
 	"convertTagPreRefs": "이 태그의 대기 중인 참조 모두 연결",

@@ -6,7 +6,7 @@ import {browserSources, canRunBrowser, runBrowserCase} from "../datePicker/test/
 import {runInNewContext} from "node:vm";
 import {ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {FlashcardV2ManagementView} from "./flashcardV2ManagementView";
-import {countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
+import {countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, flashcardManagementTitle, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort, renderFlashcardManagementTagTree} from "./flashcardV2ManagementLayout";
 import {escapeAttr, escapeHtml} from "../util/escape";
 
 const surface = (inside = true) => {
@@ -617,6 +617,16 @@ test("sidebar counts accumulate across pages and match independent status and ef
     assert.equal(counts.get("tag:leech"), 1);
 });
 
+
+test("management titles identify the document or deck without interpreting replacement tokens in names", () => {
+    const lang = {flashcardManageDocumentTitle: "Manage flashcards in document: ${name}",
+        flashcardManageDeckTitle: "Manage flashcards in deck: ${name}"};
+    const name = "A & B <$&>";
+    assert.equal(flashcardManagementTitle(name, "document", lang), "Manage flashcards in document: " + name);
+    assert.equal(flashcardManagementTitle(name, "deck", lang), "Manage flashcards in deck: " + name);
+    assert.equal(flashcardManagementTitle("Manage flashcards", undefined, lang), "Manage flashcards");
+    assert.equal(flashcardManagementTitle("Manage flashcards", "notebook", lang), "Manage flashcards");
+});
 
 test("notebook entry keeps its initial scope but uses the stable management title", () => {
     const source = readFileSync("src/card/flashcardV2.ts", "utf8");

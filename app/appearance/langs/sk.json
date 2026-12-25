@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Spravovať kartičky v dokumente: ${name}",
+	"flashcardManageDeckTitle": "Spravovať kartičky v balíčku: ${name}",
 	"flashcardCurrentCardDecks": "Balíčky aktuálnej kartičky",
 	"tagRenameBlocked": "Tieto dokumenty nie je možné bezpečne premenovať. Všetky názvy zostali nezmenené. ${x}",
 	"convertTagPreRefs": "Prepojiť všetky čakajúce odkazy tejto značky",

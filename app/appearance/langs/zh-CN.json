@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "管理闪卡（文档：${name}）",
+	"flashcardManageDeckTitle": "管理闪卡（卡包：${name}）",
 	"flashcardCurrentCardDecks": "当前卡片的卡包",
 	"tagRenameBlocked": "以下文档无法安全重命名，已保留全部原名。${x}",
 	"convertTagPreRefs": "关联该标签的全部预引用",

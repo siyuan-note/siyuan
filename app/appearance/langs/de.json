@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Lernkarten verwalten – Dokument: ${name}",
+	"flashcardManageDeckTitle": "Lernkarten verwalten – Stapel: ${name}",
 	"flashcardCurrentCardDecks": "Stapel der aktuellen Karte",
 	"tagRenameBlocked": "Diese Dokumente können nicht sicher umbenannt werden. Alle Namen bleiben unverändert. ${x}",
 	"convertTagPreRefs": "Alle Vorabverweise dieses Tags verknüpfen",

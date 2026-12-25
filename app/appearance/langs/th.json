@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "จัดการแฟลชการ์ดในเอกสาร: ${name}",
+	"flashcardManageDeckTitle": "จัดการแฟลชการ์ดในสำรับ: ${name}",
 	"flashcardCurrentCardDecks": "สำรับของการ์ดปัจจุบัน",
 	"tagRenameBlocked": "ไม่สามารถเปลี่ยนชื่อเอกสารเหล่านี้ได้อย่างปลอดภัย ทุกชื่อยังคงเดิม ${x}",
 	"convertTagPreRefs": "เชื่อมโยงการอ้างอิงที่รอดำเนินการทั้งหมดของแท็กนี้",

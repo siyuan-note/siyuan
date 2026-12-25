@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Керування картками документа: ${name}",
+	"flashcardManageDeckTitle": "Керування картками колоди: ${name}",
 	"flashcardCurrentCardDecks": "Колоди поточної картки",
 	"tagRenameBlocked": "Не вдалося безпечно перейменувати ці документи. Усі назви збережено. ${x}",
 	"convertTagPreRefs": "Пов’язати всі попередні посилання цього тегу",

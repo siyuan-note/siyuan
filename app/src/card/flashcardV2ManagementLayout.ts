@@ -1,6 +1,13 @@
 import {escapeAttr, escapeHtml} from "../util/escape";
 import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 
+export const flashcardManagementTitle = (name: string, scope: "deck" | "document" | "notebook" | undefined,
+    lang: Record<string, string>) => {
+    if (scope === "deck") { return lang.flashcardManageDeckTitle.replace("${name}", () => name); }
+    if (scope === "document") { return lang.flashcardManageDocumentTitle.replace("${name}", () => name); }
+    return name;
+};
+
 export const flashcardManagementColumns = [
     {key: "flag", label: "flashcardFlag", width: 42, min: 38},
     {key: "front", label: "flashcardManagementQA", width: 220, min: 220, flexible: true},

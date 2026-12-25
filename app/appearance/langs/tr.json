@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Belgedeki bilgi kartlarını yönet: ${name}",
+	"flashcardManageDeckTitle": "Destedeki bilgi kartlarını yönet: ${name}",
 	"flashcardCurrentCardDecks": "Geçerli kartın desteleri",
 	"tagRenameBlocked": "Bu belgeler güvenle yeniden adlandırılamıyor. Tüm adlar korundu. ${x}",
 	"convertTagPreRefs": "Bu etiketin bekleyen tüm başvurularını bağla",

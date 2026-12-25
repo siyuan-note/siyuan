@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Gestisci schede di ripasso del documento: ${name}",
+	"flashcardManageDeckTitle": "Gestisci schede di ripasso del mazzo: ${name}",
 	"flashcardCurrentCardDecks": "Mazzi della scheda corrente",
 	"tagRenameBlocked": "Impossibile rinominare questi documenti in sicurezza. Tutti i nomi rimangono invariati. ${x}",
 	"convertTagPreRefs": "Collega tutti i riferimenti in sospeso per questo tag",

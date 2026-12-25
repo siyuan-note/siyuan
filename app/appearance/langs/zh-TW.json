@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "管理閃卡（文件：${name}）",
+	"flashcardManageDeckTitle": "管理閃卡（卡包：${name}）",
 	"flashcardCurrentCardDecks": "目前卡片的卡包",
 	"tagRenameBlocked": "以下文件無法安全重新命名，已保留所有原名。${x}",
 	"convertTagPreRefs": "關聯此標籤的所有預引用",

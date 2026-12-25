@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "إدارة بطاقات المستند: ${name}",
+	"flashcardManageDeckTitle": "إدارة بطاقات الحزمة: ${name}",
 	"flashcardCurrentCardDecks": "حزم البطاقة الحالية",
 	"tagRenameBlocked": "تعذرت إعادة تسمية المستندات التالية بأمان. لم يتغير أي اسم. ${x}",
 	"convertTagPreRefs": "ربط جميع المراجع المسبقة للوسم",

@@ -40,7 +40,7 @@ import {readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {captureFlashcardManagementScroll, FlashcardV2ManagementView, type IFlashcardManagementScroll} from "./flashcardV2ManagementView";
 import {
     bindFlashcardManagementColumns, countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, flashcardManagementSortColumns,
-    flashcardManagementSortOptions, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort,
+    flashcardManagementSortOptions, flashcardManagementTitle, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort,
     renderFlashcardManagementTagTree, type IFlashcardManagementColumnLayout, type IFlashcardManagementSort,
 } from "./flashcardV2ManagementLayout";
 import {flashcardV2ConflictSummary, FlashcardV2ConflictProgress} from "./flashcardV2ConflictSummary";
@@ -2746,6 +2746,7 @@ interface IFlashcardPendingEditsState {
 let pendingEditsReturn: IFlashcardPendingEditsState & {reviewSetID: string};
 
 export interface IFlashcardManagementTabData {
+    allCardsTitle?: string;
     reviewSetID: string;
     name: string;
     filterKey?: string;
@@ -2830,7 +2831,7 @@ export const openFlashcardReviewManagement = (context: IFlashcardReviewManagemen
 
 const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: string,
     scope: IFlashcardManagementFilters = {}, mount?: IFlashcardManagementMount, layout?: "table" | "gallery",
-    scopeSwitch?: IFlashcardManagementScopeSwitch) => {
+    scopeSwitch?: IFlashcardManagementScopeSwitch, allCardsTitle?: string) => {
     if (mount?.signal.aborted) { return; }
     const settings = window.siyuan.storage[Constants.LOCAL_FLASHCARD];
     const filters = {...settings?.managementFilters?.[filterKey]};
@@ -2839,7 +2840,7 @@ const openFlashcardManagement = (reviewSetID: string, name: string, filterKey: s
     const view = new FlashcardV2ManagementView();
     mount?.signal.addEventListener("abort", () => view.close(), {once: true});
     openFlashcardV2ReviewSetCards(reviewSetID, name, 0, {...filters, ...scope}, undefined, undefined, {
-        view, filterKey, scope, scopeSwitch, mount, layout: layout ?? (settings?.managementLayout === "gallery" ? "gallery" : "table"),
+        view, filterKey, scope, scopeSwitch, mount, allCardsTitle, layout: layout ?? (settings?.managementLayout === "gallery" ? "gallery" : "table"),
         sort: normalizeFlashcardManagementSort(settings?.managementSort),
     });
 };
@@ -2850,16 +2851,16 @@ export const mountFlashcardManagement = (data: IFlashcardManagementTabData, moun
             openFlashcardPendingEditsView(data.reviewSetID, data.name, mount,
                 data.pendingEdits === true ? undefined : data.pendingEdits, data.layout);
         } else {
-            openFlashcardManagement(data.reviewSetID, data.name, data.filterKey, data.scope, mount, data.layout, data.scopeSwitch);
+            openFlashcardManagement(data.reviewSetID, data.name, data.filterKey, data.scope, mount, data.layout, data.scopeSwitch, data.allCardsTitle);
         }
     });
 };
 
-const openFlashcardManagementTab = async (data: IFlashcardManagementTabData) => {
+const openFlashcardManagementTab = async (data: IFlashcardManagementTabData, title: string) => {
     /// #if !MOBILE
     const {openFile} = await import("../editor/util");
     return openFile({app: window.siyuan.ws.app, openNewTab: true, removeCurrentTab: false, custom: {
-        id: "siyuan-card-management", icon: "iconRiffCard", title: data.name, data,
+        id: "siyuan-card-management", icon: "iconRiffCard", title, data,
     }});
     /// #endif
 };
@@ -3164,13 +3165,14 @@ ${escapeHtml(lang.more)}</button></li></ul>
 <button type="button" data-type="drawerMore" class="b3-button b3-button--outline ariaLabel" aria-label="${escapeAttr(lang.more)}" aria-haspopup="menu"><svg aria-hidden="true"><use xlink:href="#iconMore"></use></svg></button>
 </div></aside></div></div></div>`;
             const titleIcon = reviewSetID ? "iconDeck" : "iconRiffCard";
+            const title = flashcardManagementTitle(name, reviewSetID && !owner.pendingEdits ? "deck" : policyScope?.type, lang);
             if (owner.dialog) {
                 owner.dialog.element.querySelector(".card__v2-management").outerHTML = content;
             } else if (owner.mount) {
                 owner.mount.element.innerHTML = content;
                 owner.dialog = {element: owner.mount.element, destroy: owner.mount.close};
             } else {
-                owner.dialog = new AdaptiveDialog({titleIcon, title: escapeHtml(name), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
+                owner.dialog = new AdaptiveDialog({titleIcon, title: escapeHtml(title), width: "min(1320px, 96vw)", height: "min(960px, 94vh)",
                     containerClassName: "card__dashboard-dialog", mobileSheet: {initiallyExpanded: true},
                     content, beforeClose: () => { owner.view.close(); return true; },
                     destroyCallback: () => owner.view.close()});
@@ -3183,9 +3185,9 @@ ${escapeHtml(lang.more)}</button></li></ul>
             }
             const dialog = owner.dialog;
             if (owner.mount) {
-                owner.mount.setTitle?.(name);
+                owner.mount.setTitle?.(title);
             } else {
-                dialog.element.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(escapeHtml(name), titleIcon);
+                dialog.element.querySelector(".b3-dialog__header").innerHTML = renderDialogTitle(escapeHtml(title), titleIcon);
             }
             const listenerOptions = owner.view.bind();
             const list = dialog.element.querySelector<HTMLElement>(".card__v2-management-list");
@@ -4012,11 +4014,12 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                         data.name = lang.flashcardPendingEdits;
                         data.pendingEdits = capturePendingEdits();
                     } else {
+                        data.allCardsTitle = owner.allCardsTitle;
                         data.filterKey = owner.filterKey;
                         data.scope = owner.scope;
                         data.scopeSwitch = owner.scopeSwitch;
                     }
-                    void openFlashcardManagementTab(data)
+                    void openFlashcardManagementTab(data, owner.pendingEdits ? data.name : title)
                         .then(tab => {
                             if (tab && dialog.element.isConnected && !listenerOptions.signal.aborted) { dialog.destroy(); }
                         }).catch(error => console.error(error));

@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Zarządzaj fiszkami z dokumentu: ${name}",
+	"flashcardManageDeckTitle": "Zarządzaj fiszkami z talii: ${name}",
 	"flashcardCurrentCardDecks": "Talie bieżącej karty",
 	"tagRenameBlocked": "Nie można bezpiecznie zmienić nazw tych dokumentów. Wszystkie nazwy pozostały bez zmian. ${x}",
 	"convertTagPreRefs": "Połącz wszystkie oczekujące odwołania tego tagu",

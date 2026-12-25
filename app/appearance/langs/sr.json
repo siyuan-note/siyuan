@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Управљање картицама документа: ${name}",
+	"flashcardManageDeckTitle": "Управљање картицама шпила: ${name}",
 	"flashcardCurrentCardDecks": "Шпилови тренутне картице",
 	"tagRenameBlocked": "Није могуће безбедно преименовати ове документе. Сви називи су сачувани. ${x}",
 	"convertTagPreRefs": "Повежи све референце ове ознаке на чекању",

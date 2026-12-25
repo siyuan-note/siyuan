@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Flitskaarten beheren in document: ${name}",
+	"flashcardManageDeckTitle": "Flitskaarten beheren in kaartenset: ${name}",
 	"flashcardCurrentCardDecks": "Kaartensets van de huidige kaart",
 	"tagRenameBlocked": "Deze documenten kunnen niet veilig worden hernoemd. Alle namen zijn ongewijzigd. ${x}",
 	"convertTagPreRefs": "Alle openstaande verwijzingen voor deze tag koppelen",

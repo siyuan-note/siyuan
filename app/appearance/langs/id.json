@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Kelola kartu hafalan dalam dokumen: ${name}",
+	"flashcardManageDeckTitle": "Kelola kartu hafalan dalam dek: ${name}",
 	"flashcardCurrentCardDecks": "Dek kartu saat ini",
 	"tagRenameBlocked": "Nama dokumen berikut tidak dapat diubah dengan aman. Semua nama tetap sama. ${x}",
 	"convertTagPreRefs": "Tautkan semua referensi tertunda untuk tag ini",

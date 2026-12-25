@@ -1,4 +1,6 @@
 {
+	"flashcardManageDocumentTitle": "Manage flashcards in document: ${name}",
+	"flashcardManageDeckTitle": "Manage flashcards in deck: ${name}",
 	"flashcardCurrentCardDecks": "Current card's decks",
 	"tagRenameBlocked": "These documents cannot be renamed safely. All names are unchanged. ${x}",
 	"convertTagPreRefs": "Link all pending references for this tag",

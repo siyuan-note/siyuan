@@ -30,7 +30,7 @@ import {getOrderedListStart, updateListOrder} from "../wysiwyg/list";
 import {escapeHtml, escapeSearchHighlight, stripSearchMark} from "../../util/escape";
 import {zoomOut} from "../../menus/protyle";
 import {hideElements} from "../ui/hideElements";
-import {genAssetHTML} from "../../asset/renderAssets";
+import {genAssetHTML, getAssetInsertType} from "../../asset/renderAssets";
 import {unicode2Emoji} from "../../emoji";
 import {getAVBindingCandidateSubtype} from "../render/av/cellValue";
 import {addWidgetCacheVersion} from "../util/widgetCache";
@@ -1011,9 +1011,10 @@ export const hintRenderWidget = (value: string, protyle: IProtyle) => {
 
 export const hintRenderAssets = (value: string, protyle: IProtyle) => {
     focusByRange(protyle.toolbar.range);
-    const type = getAssetExtension(value).toLowerCase();
+    const extension = getAssetExtension(value);
+    const type = getAssetInsertType(extension.toLowerCase(), protyle, hasClosestBlock(protyle.toolbar.range.startContainer));
     const filename = value.startsWith("assets/") ? getAssetName(value) : value;
-    insertHTML(genAssetHTML(type, value, filename, value.startsWith("assets/") ? filename + type : value), protyle);
+    insertHTML(genAssetHTML(type, value, filename, value.startsWith("assets/") ? filename + extension : value), protyle);
     hideElements(["util"], protyle);
 };
 

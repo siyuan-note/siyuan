@@ -68,11 +68,14 @@ const createHarness = (failLocalUpload = false) => {
         "../util/insertHTML": {insertHTML: (html: string) => { insertedHTML = html; }},
         "../util/hasClosest": {hasClosestBlock: (): undefined => undefined},
         "../../util/pathName": {pathPosix: () => ({extname: (name: string) => name.slice(name.lastIndexOf("."))})},
-        "../../asset/renderAssets": {genAssetHTML: (...args: Parameters<typeof import("../../asset/renderAssets").genAssetHTML>) => {
-            const [type, path] = args;
-            widthLimits.push(args[5]);
-            return type === ".heic" ? `<img src="${path}">` : `<video src="${path}"></video>`;
-        }},
+        "../../asset/renderAssets": {
+            getAssetInsertType: (type: string) => type,
+            genAssetHTML: (...args: Parameters<typeof import("../../asset/renderAssets").genAssetHTML>) => {
+                const [type, path] = args;
+                widthLimits.push(args[5]);
+                return type === ".heic" ? `<img src="${path}">` : `<video src="${path}"></video>`;
+            },
+        },
         "../runtimeCapabilities": {isProtyleUploadDisabled: () => false},
         "../../util/hostCapabilities": {getHostCapabilities: () => ({localFileSystem: true})},
         "../../constants": {Constants: {SIZE_UPLOAD_TIP_SIZE: 1024, SIYUAN_APPID: "upload-window",

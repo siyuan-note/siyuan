@@ -972,12 +972,24 @@ ${reviewMode === "normal" && !presetDailyLimited && !conflictBlocked ? `<span cl
 ${weakCount ? `<div class="fn__hr"></div><span class="ft__on-surface">${window.siyuan.languages.flashcardReviewReinforcementTip}</span>` : ""}
 ${sessionCompletionActions(weakCount)}`;
 
+const mobileReviewFullscreen = (): ((enabled: boolean) => void) | undefined => {
+    const container = window.siyuan.config.system.container;
+    if (container === "ios") {
+        const handler = window.webkit?.messageHandlers?.setReviewFullscreen;
+        return handler && (enabled => handler.postMessage(enabled));
+    }
+    const bridge = container === "android" ? window.JSAndroid : container === "harmony" ? window.JSHarmony : undefined;
+    if (bridge?.setReviewFullscreen && bridge.supportsReviewFullscreen?.()) {
+        return enabled => bridge.setReviewFullscreen(enabled);
+    }
+};
+
 const flashcardSessionTitle = (name: string) => `<span class="fn__flex">
     <svg class="block__logoicon fn__flex-center fn__flex-shrink" aria-hidden="true"><use xlink:href="#iconRiffCard"></use></svg>
     <span class="fn__ellipsis fn__flex-center">${escapeHtml(name)}</span>
 </span>`;
 
-const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, embedded = false, ratingButtonSize = 0) => {
+const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, embedded = false, ratingButtonSize = 0, phone = false) => {
     const actionClasses = "block__icon block__icon--show ariaLabel";
     const toolbarClasses = mobile ? "toolbar__button ariaLabel" : actionClasses;
     const queueClasses = mobile ? actionClasses + " block__icon--touch block__icon--large" : actionClasses;
@@ -993,11 +1005,11 @@ const sessionContent = (mobile: boolean, name: string, reinforcement: boolean, e
         iconButton("read-aloud", lang.flashcardReadAloud, "iconPlay", 'aria-keyshortcuts="R" data-tooltip-shortcut="R"',
             typeof window.speechSynthesis === "undefined" ? toolbarClasses + " fn__none" : toolbarClasses) +
         iconButton("more", lang.more, "iconMore", 'aria-haspopup="menu"') +
-        (mobile || embedded ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"') +
-            iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"'));
+        (mobile || embedded ? "" : iconButton("review-placement", lang.openBy, "iconOpen", 'aria-haspopup="menu"')) +
+        (phone || (!mobile && !embedded) ? iconButton("review-fullscreen", lang.fullscreen, "iconFullscreen", 'aria-pressed="false"') : "");
     const undo = `<button data-flashcard-undo data-type="undo-review" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAriaLabel(lang.undo)}" aria-keyshortcuts="P Q" data-tooltip-shortcut="P / Q" disabled><svg aria-hidden="true"><use xlink:href="#iconLeft"></use></svg></button>`;
     return `<div class="b3-dialog__content fn__flex-column card__v2-session">
-<div class="card__v2-session-header${mobile ? " toolbar toolbar--border" : ""}">
+<div class="card__v2-session-header${mobile ? " toolbar toolbar--border" : ""}"${phone ? " data-review-phone" : ""}>
 ${mobile ? `<span class="toolbar__title toolbar__title--readonly">${flashcardSessionTitle(lang.riffCard)}</span>` : `<div class="fn__flex card__v2-session-heading">
     <span data-flashcard-title class="card__v2-session-title">${flashcardSessionTitle(name)}</span>
     ${flashcardV2ReviewCounterHTML(false)}
@@ -1805,6 +1817,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                     status,
                 });
             };
+            const setMobileFullscreen = mobile ? mobileReviewFullscreen() : undefined;
             let restoreFullscreen: (() => void) | undefined;
             let dismissLeechNotice: (() => void) | undefined;
             const createReviewSurface = mobile || mount?.embedded ? createSessionSurface : createMovableSessionSurface;
@@ -1817,7 +1830,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 positionId: Constants.DIALOG_OPENCARD,
                 width: "min(80vw, 1024px)",
                 height: "70vh",
-                content: sessionContent(mobile, name, reinforcement, mount?.embedded, window.siyuan.config.flashcard.ratingButtonSize),
+                content: sessionContent(mobile, name, reinforcement, mount?.embedded, window.siyuan.config.flashcard.ratingButtonSize, Boolean(setMobileFullscreen)),
                 beforeClose: mobile ? undefined : () => {
                     const editor = getFlashcardV2InlineEditor(dialog.element);
                     if (!editor) { return true; }
@@ -1894,7 +1907,12 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             const fullscreen = surface.querySelector<HTMLButtonElement>('[data-type="review-fullscreen"]');
             const changeFullscreen = (enabled: boolean) => {
                 if (fullscreen) {
-                    setFullscreen(surface, enabled, fullscreen);
+                    if (setMobileFullscreen) {
+                        setMobileFullscreen(enabled);
+                        fullscreen.querySelector("use").setAttribute("xlink:href", enabled ? "#iconFullscreenExit" : "#iconFullscreen");
+                    } else {
+                        setFullscreen(surface, enabled, fullscreen);
+                    }
                     fullscreen.setAttribute("aria-pressed", String(enabled));
                     fullscreen.setAttribute("aria-label", window.siyuan.languages[enabled ? "exitFullscreen" : "fullscreen"]);
                     restoreFullscreen = enabled ? () => changeFullscreen(false) : undefined;
@@ -1903,12 +1921,13 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
             };
             const imageReview: IFlashcardV2ImageReview = {
                 openFullscreen: () => {
-                    if (!fullscreen || surface.classList.contains("fullscreen")) { return false; }
+                    if (setMobileFullscreen || !fullscreen || surface.classList.contains("fullscreen")) { return false; }
                     changeFullscreen(true);
                     return true;
                 },
             };
-            fullscreen?.addEventListener("click", () => changeFullscreen(!surface.classList.contains("fullscreen")));
+            fullscreen?.addEventListener("click", () => changeFullscreen(setMobileFullscreen ?
+                !restoreFullscreen : !surface.classList.contains("fullscreen")));
             let outlineSourceOpen = false;
             const outline = bindWorkspaceReviewOutline(app, dialog.element, mobile, (blockID) => {
                 if (inlineEditing() || outlineSourceOpen || sessionFinished || requestPending || renderPending ||
@@ -2085,6 +2104,7 @@ export const openFlashcardV2ReviewSession = (app: App, reviewSetID: string, name
                 renderPending = Boolean(waiting);
                 completedPending = !waiting;
                 waitingForLearning = Boolean(waiting?.due);
+                if (setMobileFullscreen) { restoreFullscreen?.(); }
                 surface.classList.add("card__v2-session--complete");
                 revealController?.destroy?.();
                 setReviewActionsEnabled(dialog, true);
@@ -2755,7 +2775,10 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                             }
                         }});
                     closeManagementActivity = () => management.destroy();
-                    if (mobile) { surface.classList.add("fn__none"); }
+                    if (mobile) {
+                        restoreFullscreen?.();
+                        surface.classList.add("fn__none");
+                    }
                     openFlashcardReviewManagement(context, {element: management.element.querySelector("[data-review-management]"),
                         signal: controller.signal, close: closeManagementActivity,
                         setTitle: title => {

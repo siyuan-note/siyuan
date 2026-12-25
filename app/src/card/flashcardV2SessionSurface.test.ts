@@ -320,7 +320,7 @@ test("mobile and desktop review group marks, management and scheduling controls"
     const start = source.indexOf("const flashcardSessionTitle =");
     const end = source.indexOf("const renderFlashcardV2Card =", start);
     const render = runInNewContext(transpileModule(`${source.slice(start, end)}
-        ({mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
+        ({phone: sessionContent(true, "Review", false, false, 0, true), mobile: sessionContent(true, "Review <cards>"), desktop: sessionContent(false, "Review <cards>")});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {...breadcrumbGlobals, flashcardV2ReviewCounterHTML: () => "<button data-flashcard-count></button>",
         window: {siyuan: {languages: {breadcrumb: "Breadcrumb", riffCard: "Flashcards"}}}});
@@ -343,6 +343,8 @@ test("mobile and desktop review group marks, management and scheduling controls"
     }
     assert.match(render.desktop, /data-type="more"[\s\S]*data-type="review-placement"[^>]*aria-haspopup="menu"[\s\S]*data-type="review-fullscreen"/);
     assert.doesNotMatch(render.mobile, /data-type="review-placement"|data-type="review-fullscreen"/);
+    assert.doesNotMatch(render.phone, /data-type="review-placement"/);
+    assert.match(render.phone, /data-type="more"[\s\S]*data-type="review-fullscreen" class="toolbar__button ariaLabel"[^>]*aria-pressed="false"/);
     assert.match(render.desktop, /data-type="edit-later"[^>]*data-tooltip-shortcut="T"[^>]*>[\s\S]*?#iconClock/);
     assert.match(render.desktop, /data-type="schedule"[^>]*>[\s\S]*?#iconCalendar/);
     assert.match(source, /id: "flashcardV2Skip",\s*icon: "iconForward",\s*label: lang\.skip/);
@@ -394,7 +396,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             document.body.innerHTML = mobile ? data.mobile : data.desktop;
             const surface = document.querySelector<HTMLElement>(".card__v2-session");
             surface.style.width = width + "px";
-            const header = surface.querySelector<HTMLElement>(".card__v2-session-header");
+            let header = surface.querySelector<HTMLElement>(".card__v2-session-header");
             if (mobile) {
                 const exports = {} as typeof import("./flashcardV2ReviewCounter");
                 class AdaptiveDialog {
@@ -481,6 +483,16 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
                     throw Error("Flashcard title is clipped at " + width + " px");
                 }
                 bound.destroy();
+                const phone = document.createElement("div");
+                phone.innerHTML = data.phone;
+                const phoneHeader = phone.querySelector<HTMLElement>(".card__v2-session-header");
+                header.replaceWith(phoneHeader);
+                header = phoneHeader;
+                const fullscreen = header.querySelector<HTMLButtonElement>('[data-type="review-fullscreen"]');
+                if (!fullscreen || fullscreen.nextElementSibling ||
+                    fullscreen.offsetHeight < 44 || fullscreen.getBoundingClientRect().right > header.getBoundingClientRect().right) {
+                    throw Error("Phone fullscreen must stay visible at " + width);
+                }
             } else {
                 header.querySelector("[data-flashcard-title]").classList.add("fn__none");
                 const count = header.querySelector("[data-flashcard-count]");
@@ -588,7 +600,7 @@ test("mobile review keeps its toolbar in one row and its ratings above separate 
             }
         }
         return "Layout verified";
-    }, {desktop: render(false), mobile: render(true), mobileStyles: css("mobile"), counterSource,
+    }, {desktop: render(false), mobile: render(true), phone: render(true, "Review", false, false, 0, true), mobileStyles: css("mobile"), counterSource,
         longIntervals: JSON.stringify(["3 个月 30 天", "1年 2个月 23天 18小时", "12 Jahre 11 Monate 24 Tage", "12 месяцев 24 дня 22 часа"]),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
         light: readFileSync("appearance/themes/daylight/theme.css", "utf8")}, css("base"), {height: 640, interact: async win => {
@@ -947,6 +959,7 @@ test("image clicks use the review fullscreen state and reset the image fit", () 
             },
             window: {siyuan: {languages: {fullscreen: "Fullscreen", exitFullscreen: "Exit fullscreen"}}},
             restoreFullscreen: undefined,
+            setMobileFullscreen: undefined,
             setFullscreen: (_element: object, enabled: boolean) => { fullscreen = enabled; },
             resetFlashcardV2ImageViewport: () => resets++,
         });
@@ -955,6 +968,50 @@ test("image clicks use the review fullscreen state and reset the image fit", () 
         click?.();
         assert.equal(fullscreen, false);
         assert.equal(resets, desktop ? 2 : 0);
+    }
+});
+
+test("only supported phone bridges toggle the status bar, independently of desktop and image fullscreen", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const resolve = source.slice(source.indexOf("const mobileReviewFullscreen ="), source.indexOf("const flashcardSessionTitle ="));
+    const setup = source.slice(source.indexOf("const fullscreen = surface.querySelector"), source.indexOf("let outlineSourceOpen ="));
+    const compile = (code: string) => transpileModule(code, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    const bridgeScript = compile(resolve + "\nmobileReviewFullscreen();");
+    const sessionScript = compile(setup + "\nimageReview;");
+    for (const container of ["android", "ios", "harmony"]) {
+        const calls: boolean[] = [];
+        const toggle = (enabled: boolean) => calls.push(enabled);
+        const siyuan = {config: {system: {container}}, languages: {fullscreen: "Enter", exitFullscreen: "Exit"}};
+        const native = {supportsReviewFullscreen: () => true, setReviewFullscreen: toggle};
+        const window = {siyuan, JSAndroid: native, JSHarmony: native,
+            webkit: {messageHandlers: {setReviewFullscreen: {postMessage: toggle}}}};
+        assert.equal(runInNewContext(bridgeScript, {window: {siyuan}}), undefined);
+        const tablet = {...native, supportsReviewFullscreen: () => false};
+        assert.equal(runInNewContext(bridgeScript, {window: {siyuan, JSAndroid: tablet, JSHarmony: tablet,
+            webkit: {messageHandlers: {}}}}), undefined);
+        const attrs = new Map<string, string>();
+        let click: () => void;
+        const button = {
+            setAttribute: (key: string, value: string) => attrs.set(key, value),
+            querySelector: () => button,
+            addEventListener: (_type: string, listener: () => void) => { click = listener; },
+        };
+        const context = {window, surface: {querySelector: () => button}, restoreFullscreen: undefined as (() => void) | undefined,
+            setMobileFullscreen: runInNewContext(bridgeScript, {window}), resetFlashcardV2ImageViewport: () => {}};
+        const review = runInNewContext(sessionScript, context);
+        assert.equal(review.openFullscreen(), false);
+        click();
+        assert.equal(attrs.get("aria-label"), "Exit");
+        assert.equal(attrs.get("aria-pressed"), "true");
+        assert.equal(attrs.get("xlink:href"), "#iconFullscreenExit");
+        click();
+        assert.equal(context.restoreFullscreen, undefined);
+        click();
+        context.restoreFullscreen?.();
+        assert.equal(attrs.get("aria-label"), "Enter");
+        assert.equal(attrs.get("aria-pressed"), "false");
+        assert.equal(attrs.get("xlink:href"), "#iconFullscreen");
+        assert.deepEqual(calls, [true, false, true, false]);
     }
 });
 
@@ -1108,7 +1165,9 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(isCurrentFlashcardLocateTarget(element, previousBlock, element), true);
         let outlineResets = 0;
         let waitingClears = 0;
+        let restores = 0;
         const globals: Record<string, unknown> = {
+            setMobileFullscreen: due ? () => {} : undefined, restoreFullscreen: () => { restores++; },
             due, queue: [{}], index: 0, completedPending: false, renderPending: false, renderGeneration: 7,
             options: {reviewMode: "normal"}, reinforcement: false, waitingForLearning: false,
             bookmarkReview: () => {}, selectFlashcardV2LearnAhead: () => 0, escapeHtml,
@@ -1131,6 +1190,7 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.equal(isCurrentFlashcardLocateTarget(element, previousBlock, element), false);
         assert.equal(outlineResets, 1);
         assert.equal(waitingClears, 1);
+        assert.equal(restores, due ? 1 : 0);
         assert.ok(completionClasses.has("card__v2-session--complete"));
         assert.ok(completionClasses.has("card__v2-session-content--complete"));
         assert.equal(globals.renderGeneration, 8);

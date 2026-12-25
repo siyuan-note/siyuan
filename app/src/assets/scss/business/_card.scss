@@ -140,6 +140,26 @@
     }
   }
 
+  .card__v2-session-header[data-review-phone] > .toolbar__title {
+    container: flashcard-phone-title / inline-size;
+  }
+
+  @container flashcard-phone-title (max-width: 5.5em) {
+    .toolbar__title > .fn__flex {
+      justify-content: center;
+    }
+
+    .toolbar__title .fn__ellipsis {
+      display: none;
+    }
+  }
+
+  @container flashcard-phone-title (max-width: 23px) {
+    .toolbar__title .block__logoicon {
+      display: none;
+    }
+  }
+
   @container flashcard-review (max-width: 340px) {
     .card__v2-session-header {
       padding-inline: 2px;

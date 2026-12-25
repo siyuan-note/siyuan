@@ -3092,8 +3092,9 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
             };
             let movingReview = false;
             dialog.element.addEventListener("dblclick", (event: MouseEvent) => {
-                const source = (event.target as Element).closest<HTMLElement>("[data-flashcard-reference]");
-                if (revealedSources.has(source) && isFlashcardV2InlineEditClick(event, source) && startInlineEdit(source)) {
+                const reference = (event.target as Element).closest<HTMLElement>("[data-flashcard-reference]");
+                const source = revealedSources.has(reference) ? reference : mobile ? inlineSource : undefined;
+                if (source && isFlashcardV2InlineEditClick(event, source) && startInlineEdit(source)) {
                     event.preventDefault();
                 }
             });
@@ -3117,7 +3118,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         return;
                     }
                 }
-                if (inlineSource && isFlashcardV2InlineEditClick(event, inlineSource) && startInlineEdit()) { return; }
+                if (!mobile && inlineSource && isFlashcardV2InlineEditClick(event, inlineSource) && startInlineEdit()) { return; }
                 if (target.closest('[data-type="retry-skip"]')) {
                     retryManagedSkip?.();
                     return;

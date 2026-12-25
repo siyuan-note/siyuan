@@ -146,12 +146,12 @@ test("a folded list source displays its answer according to the flashcard list s
         new Function("exports", mode)(exports);
         document.head.appendChild(document.createElement("style")).textContent = css;
         const card = document.body.appendChild(document.createElement("section"));
-        card.className = "card__block";
-        card.innerHTML = '<div class="protyle-wysiwyg"><div data-flashcard-reference="question">' +
+        card.className = "card__block card__v2-session";
+        card.innerHTML = '<div data-flashcard-face><div class="protyle-wysiwyg"><div data-flashcard-reference="question">' +
             '<div class="li" data-type="NodeListItem" data-node-id="question" fold="1">' +
             '<div class="protyle-action"></div><div class="p">Question</div>' +
-            '<div class="list"><div class="li" data-type="NodeListItem" fold="1">Answer</div></div>' +
-            "</div></div></div>";
+            '<div class="list" data-node-id="answer"><div class="li" data-type="NodeListItem" fold="1">Answer</div></div>' +
+            "</div></div></div></div>";
         const reference = card.querySelector("[data-flashcard-reference]");
         const answer = card.querySelector(".list");
         const visible = () => getComputedStyle(answer).display !== "none";
@@ -169,6 +169,20 @@ test("a folded list source displays its answer according to the flashcard list s
         if (visible()) { throw Error("The answer should be hidden before reveal"); }
         exports.showFlashcardAnswer(card);
         if (!visible()) { throw Error("The answer should be visible after reveal"); }
+        const item = card.querySelector<HTMLElement>(".li");
+        for (const frontend of ["desktop", "mobile", "browser-mobile"]) {
+            document.documentElement.dataset.frontend = frontend;
+            const indent = frontend === "desktop" ? "34px" : "16px";
+            for (const dir of ["ltr", "rtl"]) {
+                item.dir = dir;
+                item.classList.toggle("protyle-block--rtl", dir === "rtl");
+                if (getComputedStyle(answer).marginInlineStart !== indent) {
+                    throw Error("Unexpected nested list indentation on " + frontend + " in " + dir);
+                }
+            }
+        }
+        card.firstElementChild.removeAttribute("data-flashcard-face");
+        if (getComputedStyle(answer).marginInlineStart !== "34px") { throw Error("Editor indentation changed"); }
         return "Folded list answer verified";
     }, {mode}, css);
     assert.match(output, /Folded list answer verified/);
@@ -1098,10 +1112,45 @@ test("the save shortcut uses the primary modifier and yields to composition or a
     assert.equal(eventHandler, undefined);
 });
 
+test("mobile review edits a single source on double-tap and desktop keeps single-click editing", () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const start = source.indexOf('dialog.element.addEventListener("dblclick"');
+    const end = source.indexOf("if (target.closest('[data-type=\"retry-skip\"]", start);
+    assert.ok(start >= 0 && end > start);
+    const script = transpileModule(source.slice(start, end) + "});", {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const mobile of [false, true]) {
+        const listeners: Record<string, (event: unknown) => void> = {};
+        const inlineSource = {id: "single"};
+        const other = {id: "other"};
+        const edits: object[] = [];
+        const state = {
+            dialog: {element: {addEventListener: (name: string, handler: (event: unknown) => void) => { listeners[name] = handler; }}},
+            mobile, inlineSource, revealedSources: new Map<object, string>(), closeWaitingActivity: false,
+            inlineEditing: () => false, sourcePanel: false, isFlashcardV2InlineEditClick: () => true,
+            startInlineEdit: (item = inlineSource) => { edits.push(item); return true; },
+        };
+        runInNewContext(script, state);
+        const event = {target: {closest: (query: string) => query === "[data-flashcard-reference]" ? other : null},
+            preventDefault() {}};
+        listeners.click(event);
+        assert.equal(edits.length, mobile ? 0 : 1);
+        listeners.dblclick(event);
+        assert.deepEqual(edits, [inlineSource]);
+        state.inlineSource = undefined;
+        listeners.dblclick(event);
+        assert.equal(edits.length, 1);
+        state.revealedSources.set(other, "other");
+        listeners.dblclick(event);
+        assert.equal(edits[1], other);
+    }
+});
+
 test("clicking the review surface dismisses the source editor only after saving", async () => {
     const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
     const start = source.indexOf("if (sourcePanel && !target.closest");
-    const end = source.indexOf("if (inlineSource && isFlashcardV2InlineEditClick", start);
+    const end = source.indexOf("if (!mobile && inlineSource && isFlashcardV2InlineEditClick", start);
     assert.ok(start >= 0 && end > start);
     const script = transpileModule(`(async () => {${source.slice(start, end)}\nreturn true;})()`, {
         compilerOptions: {target: ScriptTarget.ES2021},

@@ -89,6 +89,20 @@
   background-color: var(--b3-theme-surface);
 }
 
+[data-frontend="mobile"],
+[data-frontend="browser-mobile"] {
+  .card__v2-session [data-flashcard-face] {
+    [data-flashcard-inline-source] {
+      touch-action: manipulation;
+    }
+
+    // 只收窄卡面上子列表的缩进，保留每项自身的标记区域和编辑器布局。
+    [data-flashcard-reference] .li > .list[data-node-id] {
+      margin-inline-start: 16px;
+    }
+  }
+}
+
 .mobile-bottom-sheet-dialog {
   &[data-flashcard-v2-review] .mobile-bottom-sheet > .b3-menu__title--root {
     // 保留标题图标上方的拖动区域，不占用顶栏的高度。

@@ -1572,7 +1572,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After revealing all answers on a single-block card or a single-paragraph cloze, edit the text in place and choose "
+					"Data": "After revealing all answers on a single-block card or a single-paragraph cloze, click the text on desktop or double-tap it on mobile to edit it in place. Choose "
 				},
 				{
 					"Type": "NodeTextMark",

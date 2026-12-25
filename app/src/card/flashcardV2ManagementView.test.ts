@@ -853,6 +853,48 @@ test("tag tree opens selected ancestors and includes orphaned or cyclic legacy t
     }
 });
 
+test("column dividers stay visible and double-click resets only the resized column", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const [renderHeader] = managementRenderers();
+    const header = renderHeader(false, undefined, normalizeFlashcardManagementColumns(undefined));
+    const output = await runBrowserCase(async (data, css) => {
+        document.head.appendChild(document.createElement("style")).textContent = css + data.theme;
+        const management = document.body.appendChild(document.createElement("div"));
+        management.className = "card__v2-management";
+        management.dataset.cardLayout = "table";
+        management.innerHTML = '<ul class="b3-list card__v2-management-list">' + data.header + "</ul>";
+        const list = management.querySelector("ul");
+        const layout = {} as typeof import("./flashcardV2ManagementLayout");
+        new Function("exports", "require", data.layout)(layout, () => ({}));
+        const columns = layout.normalizeFlashcardManagementColumns([{key: "deck", width: 160}, {key: "front", width: 300}]);
+        let saves = 0;
+        layout.bindFlashcardManagementColumns(list, columns, () => saves++, new AbortController().signal);
+        const grip = list.querySelector<HTMLButtonElement>('[data-management-column="deck"] [data-resize-column]');
+        const divider = getComputedStyle(grip, "::before");
+        if (parseFloat(divider.width) < 1 || parseFloat(divider.height) < 1 || divider.backgroundColor === "rgba(0, 0, 0, 0)") {
+            throw Error("Missing column divider at rest");
+        }
+        for (const direction of ["ltr", "rtl"]) {
+            management.dir = direction;
+            const rect = grip.getBoundingClientRect();
+            for (const x of [rect.left + 1, rect.right - 1]) {
+                if (rect.width < 12 || document.elementFromPoint(x, rect.top + rect.height / 2) !== grip) {
+                    throw Error("Clipped resize handle in " + direction);
+                }
+            }
+        }
+        grip.dispatchEvent(new KeyboardEvent("keydown", {key: "ArrowLeft"}));
+        if (columns[0].width !== 168) { throw Error("Unexpected RTL resize"); }
+        grip.dispatchEvent(new MouseEvent("dblclick"));
+        grip.dispatchEvent(new MouseEvent("dblclick"));
+        return JSON.stringify([columns[0].width, columns[1].width, saves]);
+    }, {header, theme: readFileSync("appearance/themes/daylight/theme.css", "utf8"),
+        ...browserSources({layout: "src/card/flashcardV2ManagementLayout.ts"})},
+    compile("src/assets/scss/base.scss", {logger: Logger.silent}).css, {show: false, width: 1280});
+    assert.deepEqual(JSON.parse(output), [null, 300, 2]);
+});
+
 test("desktop right click opens the card or batch menu and keeps checked rows in sync", {
     skip: !canRunBrowser, timeout: 45000,
 }, async () => {

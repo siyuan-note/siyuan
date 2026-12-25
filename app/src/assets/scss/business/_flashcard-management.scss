@@ -522,14 +522,18 @@
     [data-management-cell] {
       grid-row: 1;
       min-inline-size: 0;
-      margin-inline-end: 6px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      --card-column-gap: 6px;
+      margin-inline: var(--card-column-gap);
       white-space: nowrap;
     }
 
+    .card__v2-managed-card [data-management-cell] {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     [data-management-cell]:not([data-management-cell="front"]) {
-      margin-inline: 3px;
+      --card-column-gap: 3px;
       justify-content: center;
       text-align: center;
     }
@@ -827,16 +831,29 @@
 .card__manage-column-grip {
   position: absolute;
   inset-block: 0;
-  inset-inline-end: 0;
-  inline-size: 8px;
+  inset-inline-end: calc(-1 * var(--card-column-gap) - 6px);
+  inline-size: 12px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
   padding: 0;
   border: 0;
   background: transparent;
   cursor: col-resize;
   touch-action: none;
 
-  &:hover,
-  &:focus-visible {
+  &::before {
+    content: "";
+    inline-size: 1px;
+    block-size: 55%;
+    background: var(--b3-border-color);
+  }
+
+  &:hover::before,
+  &:focus-visible::before,
+  &:active::before {
+    inline-size: 2px;
+    block-size: 100%;
     background: var(--b3-theme-primary);
   }
 }

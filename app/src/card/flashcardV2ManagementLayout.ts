@@ -131,10 +131,15 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
         const cell = find(handle);
         const column = columns.find(item => item.key === cell.dataset.managementColumn);
         const definition = definitions.get(column.key);
+        const trackWidth = () => {
+            // 表头两侧的留白也占用网格列宽，拖动和键盘调宽时都要计入。
+            const style = getComputedStyle(cell);
+            return cell.offsetWidth + parseFloat(style.marginInlineStart) + parseFloat(style.marginInlineEnd);
+        };
         let pointer: {id: number; start: number; width: number; previous: number};
         handle.addEventListener("pointerdown", event => {
             if (event.button !== 0 || pointer) { return; }
-            pointer = {id: event.pointerId, start: event.clientX, width: cell.offsetWidth, previous: column.width};
+            pointer = {id: event.pointerId, start: event.clientX, width: trackWidth(), previous: column.width};
             handle.setPointerCapture(pointer.id);
             event.preventDefault();
         }, options);
@@ -155,6 +160,12 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
             pointer = undefined;
             refresh();
         }, options);
+        handle.addEventListener("dblclick", () => {
+            if (column.width === undefined) { return; }
+            column.width = undefined;
+            refresh();
+            save();
+        }, options);
         handle.addEventListener("keydown", event => {
             const step = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
             if (!step) { return; }
@@ -164,7 +175,7 @@ export const bindFlashcardManagementColumns = (list: HTMLElement, columns: IFlas
                 move(cell, sibling instanceof HTMLElement && sibling.hasAttribute("data-management-column") ? sibling : undefined);
                 handle.focus();
             } else {
-                column.width = clampWidth(definition, cell.offsetWidth + step * direction() * 8);
+                column.width = clampWidth(definition, trackWidth() + step * direction() * 8);
                 refresh();
                 save();
             }

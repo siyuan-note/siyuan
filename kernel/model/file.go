@@ -2339,6 +2339,7 @@ func RemoveDoc(boxID, p string) error {
 	}
 
 	FlushTxQueue()
+	defer retryDeletedTagRefs()
 	hpathRefresh.Lock()
 	defer hpathRefresh.Unlock()
 	luteEngine := util.NewLute()
@@ -2369,6 +2370,7 @@ func RemoveDocs(paths []string) error {
 		}
 	}
 	FlushTxQueue()
+	defer retryDeletedTagRefs()
 	hpathRefresh.Lock()
 	defer hpathRefresh.Unlock()
 	luteEngine := util.NewLute()
@@ -2572,9 +2574,7 @@ func removeDoc(box *Box, p string, luteEngine *lute.Lute) (ret *parse.Tree, err 
 		"ids": removeIDs,
 	}
 	util.PushEvent(evt)
-	if err := restoreDeletedTagRefs(box.ID, allRemoveRootIDs); err != nil {
-		logging.LogErrorf("restore deleted tag references failed: %s", err)
-	}
+	queueDeletedTagRefs(box.ID, allRemoveRootIDs)
 	task.AppendTask(task.DatabaseIndex, removeDoc0, ret)
 	return
 }

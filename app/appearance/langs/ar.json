@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "تعذرت إعادة تسمية المستندات التالية بأمان. لم يتغير أي اسم. ${x}",
+	"convertTagPreRefs": "ربط جميع المراجع المسبقة للوسم",
 	"tagClickMode": "إجراء النقر على الوسم",
 	"preferTagSearch": "تفضيل البحث الشامل",
 	"preferTagBacklinks": "تفضيل الروابط الخلفية",

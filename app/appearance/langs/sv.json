@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "Det går inte att byta namn på dessa dokument på ett säkert sätt. Alla namn är oförändrade. ${x}",
+	"convertTagPreRefs": "Länka alla väntande referenser för taggen",
 	"tagClickMode": "Åtgärd vid klick på tagg",
 	"preferTagSearch": "Prioritera global sökning",
 	"preferTagBacklinks": "Prioritera bakåtlänkar",

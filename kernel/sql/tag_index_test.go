@@ -75,8 +75,12 @@ func TestTagSpanIndexPreservesQueries(t *testing.T) {
 		}
 		for _, suffix := range []string{"", " AND path = '/one.sy'", " AND content = '' GROUP BY block_id", " AND content != '' GROUP BY markdown LIMIT 16"} {
 			plan := queryPlanDetails(t, database, "SELECT "+spanSelectColumns+" FROM spans WHERE "+tagSpanPredicate+suffix)
-			if !strings.Contains(plan, "idx_spans_tag_path") {
-				t.Fatalf("tag query does not use partial index: %s", plan)
+			index := "idx_spans_tag_path"
+			if strings.Contains(suffix, "content =") {
+				index = "idx_spans_tag_content"
+			}
+			if !strings.Contains(plan, index) {
+				t.Fatalf("tag query %q does not use %s: %s", suffix, index, plan)
 			}
 		}
 	}
@@ -102,4 +106,37 @@ func queryPlanDetails(t *testing.T, database *gosql.DB, stmt string, args ...any
 		t.Fatal(err)
 	}
 	return strings.Join(details, "\n")
+}
+
+func TestTagPreRefSourceMigration(t *testing.T) {
+	database, err := gosql.Open("sqlite3_extended", ":memory:")
+	if err != nil {
+		t.Fatal(err)
+	}
+	database.SetMaxOpenConns(1)
+	t.Cleanup(func() { database.Close() })
+	// 旧索引中同一来源块可以同时有普通预引用和标签式预引用，升级后分别统计。
+	for _, stmt := range []string{
+		"CREATE TABLE blocks (id, type, box)",
+		"CREATE TABLE pre_refs (id TEXT PRIMARY KEY, box TEXT, root_id TEXT, block_id TEXT, target_box TEXT, kind TEXT, target TEXT, content TEXT, subtype TEXT)",
+		"CREATE TABLE tag_refs (root_id TEXT, block_id TEXT, label TEXT, target_box TEXT, def_id TEXT, mixed INTEGER)",
+		"INSERT INTO pre_refs VALUES ('1','b','r','a','b','document','Topic','Topic','d'), ('2','b','r','a','b','document','Topic','Topic','d'), ('3','b','r','c','b','document','Topic','Topic','d')",
+		"INSERT INTO tag_refs VALUES ('r','a','Topic','b','',0), ('r','c','Topic','','d',0)",
+	} {
+		if _, err = database.Exec(stmt); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for range 2 {
+		if err = ensurePreRefs(database); err != nil {
+			t.Fatal(err)
+		}
+		var total, tags, other int
+		if err = database.QueryRow("SELECT count(*),sum(is_tag),sum(is_tag AND block_id='c') FROM pre_refs").Scan(&total, &tags, &other); err != nil {
+			t.Fatal(err)
+		}
+		if total != 3 || tags != 1 || other != 0 {
+			t.Fatalf("total=%d tags=%d other=%d", total, tags, other)
+		}
+	}
 }

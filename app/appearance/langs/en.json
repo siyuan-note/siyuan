@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "These documents cannot be renamed safely. All names are unchanged. ${x}",
+	"convertTagPreRefs": "Link all pending references for this tag",
 	"tagClickMode": "Tag click action",
 	"preferTagSearch": "Prefer global search",
 	"preferTagBacklinks": "Prefer backlinks",

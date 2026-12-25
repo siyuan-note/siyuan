@@ -2282,7 +2282,7 @@ export type PreBlockRefInfo = { "candidates": Array<PreBlockRefCandidate> | null
 
 export type PreBlockRefResult = { "converted": number; "failed": number; "id": string; "info": PreBlockRefInfo | null; "type": string; };
 
-export type PreBlockRefSource = { "anchor": string; "context": string; "id": string; "notebook": string; "path": string; "rootID": string; };
+export type PreBlockRefSource = { "anchor": string; "context": string; "id": string; "notebook": string; "path": string; "rootID": string; "tag"?: boolean; };
 
 export type PreBlockRefTargetInput = { "date"?: string; "kind"?: string; "notebook"?: string; "title"?: string; };
 
@@ -2366,7 +2366,7 @@ export type RenameNotebookRequestInput = { "name": string; "notebook": string; }
 
 export type RenameRiffDeckRequestInput = { "deckID": string; "name": string; };
 
-export type RenameTagRequestInput = { "documents"?: number | null; "newLabel": string; "oldLabel": string; };
+export type RenameTagRequestInput = { "documents"?: number | null; "newLabel": string; "oldLabel": string; "targetIDs"?: Array<string>; };
 
 export type RenderAttributeViewRequestInput = { "automaticRefresh"?: boolean | null; "blockID"?: string | null; "calendarRange"?: AVCalendarRangeInput | null; "createIfNotExist"?: boolean | null; "deferHTTPTemplates"?: boolean | null; "groupPaging"?: Record<string, AVGroupPagingInput | null> | null; "id": string; "ignoreRows"?: boolean | null; "initialLayout"?: string | null; "nested"?: AVNestedRequestInput | null; "page"?: number | null; "pageSize"?: number | null; "preserveHTTPResults"?: boolean | null; "query"?: string | null; "relationContext"?: AVRelationContextInput | null; "targetGroupID"?: string | null; "targetItemID"?: string | null; "temporaryFilters"?: Array<AVViewFilterInput | null> | null; "temporarySort"?: AVViewSortInput | null; "viewID"?: string | null; };
 
@@ -2432,7 +2432,7 @@ export type ResolveDocPathRequestInput = { "notebook": string; "segments": Array
 
 export type ResolveDocPathResult = (ResolvedDocumentPathData & { "reason"?: never; }) | (DocumentAddressingFailure & { "candidates"?: never; "candidatesTruncated"?: never; "nameConditions"?: never; "nextIndex"?: never; "resolved"?: never; "start"?: never; "status"?: never; });
 
-export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "destination"?: string; "existingBlock"?: boolean; "id": string; "notebook": string; "target": PreBlockRefTargetInput; };
+export type ResolvePreBlockRefRequestInput = { "all"?: boolean; "blockIDs"?: Array<string>; "destination"?: string; "existingBlock"?: boolean; "id": string; "notebook": string; "referenceKind"?: string; "target": PreBlockRefTargetInput; };
 
 export type ResolvedDocumentPathData = { "candidates": Array<DocumentPath> | null; "candidatesTruncated": boolean; "nameConditions": Array<DocumentNameCondition> | null; "nextIndex": number; "resolved": DocumentPath | null; "start": DocumentLocation; "status": "resolved" | "missing" | "ambiguous"; };
 
@@ -3130,9 +3130,9 @@ export type SystemZipData = { "zip": string; };
 
 export type TagData = { "children": Array<TagData | null> | null; "count": number; "depth": number; "label": string; "name": string; "type": string; };
 
-export type TagReferenceInfo = { "direct": boolean; "documents": number; };
+export type TagReferenceInfo = { "blocked": Array<string> | null; "direct": boolean; "documents": number; "targetIDs": Array<string> | null; };
 
-export type TagReferenceRequestInput = { "label": string; };
+export type TagReferenceRequestInput = { "directOnly"?: boolean; "label": string; };
 
 export type TagRemovalChangeInput = { "id": string; "tags": Array<string>; };
 
@@ -6048,6 +6048,7 @@ export interface APIPOSTRoutes {
     };
     /**
      * 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
+     * referenceKind 可选，block 仅转换普通预引用，tag 仅转换标签式预引用。按同名文档转换 tag 需显式指定 all。
      * 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
      * 默认目标必须位于原笔记本。跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
      * existingBlock 仅限普通笔记本，必须明确指定来源 blockIDs，允许选择非同名文档或内容块。
@@ -10628,7 +10629,7 @@ export interface APIPOSTRoutes {
     /**
      * 精确匹配标签及其子标签前缀，通过单笔可撤销事务改名并广播编辑操作；成功仍返回 null。
      * 无匹配时不写入；源快照变化时拒绝提交，保留并发编辑。自动收集保留已有条目和字段。
-     * GetTagReference 返回标签是否直接使用及重命名时受影响的不同文档数，包含子标签。仅限普通笔记本。
+     * GetTagReference 返回直接使用状态、含子标签的关联文档数、目标 ID 和受保护标题。directOnly 跳过重命名预览。仅限普通笔记本。
      */
     "/api/tag/getTagReference": {
         request: TagReferenceRequestInput;
@@ -10671,6 +10672,9 @@ export interface APIPOSTRoutes {
         /** 服务器路由要求；资源权限与笔记本租约仍由内核校验 */
         authorization?: readonly ["authenticated","admin","writable"];
     };
+    /**
+     * 同步修改关联文档。可将预览中的 documents 和 targetIDs 传回以校验范围，省略时兼容旧客户端。
+     */
     "/api/tag/renameTag": {
         request: RenameTagRequestInput;
         response: { "code": 0; "data": null; "msg": string; } | { "code": -1; "data": { "closeTimeout": number; } | null; "msg": string; };

@@ -356,7 +356,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Renaming a tag also renames linked documents, including those linked to subtags. Check the count before confirming. Deleting the document turns its tag references back into pre-references that can link again. Deleting the tag keeps the document."
+					"Data": "Editing an inline tag changes only that occurrence. Choosing a document for an ambiguous tag links all pending occurrences of that tag in the group. Ordinary pre-references are handled separately. Renaming a tag also renames linked documents, including those linked to subtags. Check the count before confirming. Deleting the document turns its tag references back into pre-references that can link again. Deleting the tag keeps the document. If a linked title has rich formatting, the rename stops before any changes are made. Transferring a tag reference to a content block keeps its label and stops automatic matching by document title."
 				}
 			]
 		},

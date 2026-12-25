@@ -778,8 +778,8 @@ const promiseTransaction = (options: {
             if (!options.skipSync) {
                 responseTransaction.doOperations.forEach((operation: IOperation) => {
                     if ((operation.action === "update" || operation.action === "insert") &&
-                        typeof operation.data === "string" && operation.data.includes('data-type="tag ') &&
-                        operation.data.includes("block-ref")) {
+                        typeof operation.data === "string" && operation.data.includes("block-ref") &&
+                        /data-type="(?:[^"]* )?tag(?: |")/.test(operation.data)) {
                         syncTagReferences(protyle.wysiwyg.element, operation.data);
                     }
                     if (operation.action === "swapBlockRef" && operation.retData?.length) {

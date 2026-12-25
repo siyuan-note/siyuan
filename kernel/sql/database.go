@@ -1518,6 +1518,9 @@ func ensureRecentUpdatedBlocksIndexes(database *sql.DB) (err error) {
 }
 
 func ensureTagSpansIndex(database *sql.DB) (err error) {
+	if _, err = database.Exec("CREATE INDEX IF NOT EXISTS idx_spans_tag_content ON spans(content,root_id) WHERE " + tagSpanIndexPredicate); err != nil {
+		return
+	}
 	_, err = database.Exec("CREATE INDEX IF NOT EXISTS idx_spans_tag_path ON spans(path) WHERE " + tagSpanIndexPredicate)
 	return
 }

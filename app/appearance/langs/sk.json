@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "Tieto dokumenty nie je možné bezpečne premenovať. Všetky názvy zostali nezmenené. ${x}",
+	"convertTagPreRefs": "Prepojiť všetky čakajúce odkazy tejto značky",
 	"tagClickMode": "Kliknutie na značku",
 	"preferTagSearch": "Uprednostniť globálne vyhľadávanie",
 	"preferTagBacklinks": "Uprednostniť spätné odkazy",

@@ -3851,6 +3851,7 @@ func flushUpdateRefTextRenameDoc() {
 }
 
 type changedDefNode struct {
+	tag     bool
 	id      string
 	refText string
 	refType string // ref-d/ref-s/embed
@@ -3877,7 +3878,13 @@ func updateRefText(refNode *ast.Node, changedDefNodes map[string]*ast.Node, reso
 
 			if "d" == subtype {
 				var newRefText string
-				if len(resolved) > 0 && resolved[0] != nil {
+				if n.IsTextMarkType("tag") {
+					// 非文档目标由转移引用显式选定，标签继续保留原名。
+					if defNode.Type != ast.NodeDocument {
+						return ast.WalkContinue
+					}
+					newRefText = util.EscapeHTML(treenode.ReadDocumentTitle(defNode).Text)
+				} else if len(resolved) > 0 && resolved[0] != nil {
 					newRefText = resolved[0].refText(refNode, defID)
 				} else {
 					newRefText = strings.TrimSpace(getNodeRefText(defNode))
@@ -3888,10 +3895,14 @@ func updateRefText(refNode *ast.Node, changedDefNodes map[string]*ast.Node, reso
 				if strings.TrimSpace(refText) == newRefText {
 					return ast.WalkContinue
 				}
-				treenode.SetDynamicBlockRefText(n, newRefText)
+				if n.IsTextMarkType("tag") {
+					n.TextMarkTextContent = newRefText
+				} else {
+					treenode.SetDynamicBlockRefText(n, newRefText)
+				}
 				changed = true
 				refText = newRefText
-				defNodes = append(defNodes, &changedDefNode{id: defID, refText: refText, refType: "ref-" + subtype})
+				defNodes = append(defNodes, &changedDefNode{tag: n.IsTextMarkType("tag"), id: defID, refText: refText, refType: "ref-" + subtype})
 			}
 		}
 		return ast.WalkContinue

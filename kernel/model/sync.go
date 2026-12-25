@@ -527,6 +527,7 @@ func incReindex(upserts, removes []string) (upsertRootIDs, removeRootIDs []strin
 	removeRootIDs = []string{}
 
 	util.IncBootProgress(3, util.BootStageSyncReindexing)
+	queueSyncedTagDeletes(removes, upserts)
 	removeRootIDs = removeIndexes(removes) // 先执行 remove，否则移动文档时 upsert 会被忽略，导致未被索引
 	upsertRootIDs = upsertIndexes(upserts)
 

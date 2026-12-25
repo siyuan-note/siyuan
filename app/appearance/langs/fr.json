@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "Impossible de renommer ces documents en toute sécurité. Tous les noms sont conservés. ${x}",
+	"convertTagPreRefs": "Lier toutes les pré-références de cette étiquette",
 	"tagClickMode": "Clic sur une étiquette",
 	"preferTagSearch": "Préférer la recherche globale",
 	"preferTagBacklinks": "Préférer les liens entrants",

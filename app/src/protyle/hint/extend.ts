@@ -49,7 +49,7 @@ import {
     isBuiltinInlineStyleVisible,
     TBuiltinInlineStyleID,
 } from "../toolbar/inlineStyle";
-import {newTagHTML} from "../util/tagReference";
+import {newTagHTML, tagHintText} from "../util/tagReference";
 import {getHostCapabilities} from "../../util/hostCapabilities";
 import {areProtylePluginExtensionsEnabled} from "../runtimeCapabilities";
 import {
@@ -655,7 +655,7 @@ export const hintTag = (key: string, protyle: IProtyle): IHintData[] => {
         const dataList: IHintData[] = [];
         let hasKey = false;
         response.data.tags.forEach((item: string) => {
-            const value = item.replace(/<mark>/g, "").replace(/<\/mark>/g, "");
+            const value = tagHintText(item);
             dataList.push({
                 value: newTagHTML(protyle, value),
                 html: `<div class="b3-list-item__text">${item}</div>`,

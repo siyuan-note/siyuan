@@ -6183,7 +6183,7 @@ test("list mindmap mutations preserve block data in the real DOM and Lute", {
         }).outputText;
     const inputModules = ["../../../util/escape.ts", "../../util/normalizeText.ts", "../../runtimeCapabilities.ts",
         "../../../util/keymapBindings.ts", "../../../util/shortcut.ts", "../../util/hotKey.ts",
-        "../../util/longTextWrap.ts", "../../util/inlineElementBoundary.ts", "../../util/inlineElementMarker.ts",
+        "../../util/longTextWrap.ts", "../../util/inlineElementBoundary.ts", "../../util/inlineElementMarker.ts", "../../util/tagReference.ts",
         "../../util/hasClosest.ts", "../../wysiwyg/getBlock.ts", "../../util/selection.ts",
         "../../wysiwyg/taskListMarker.ts", "../../wysiwyg/turnIntoList.ts", "../../wysiwyg/input.ts"];
     let inputSource = inputModules.map(file => {

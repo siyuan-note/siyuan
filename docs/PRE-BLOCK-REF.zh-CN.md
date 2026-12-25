@@ -177,6 +177,8 @@ Lute 负责在编辑器 BlockDOM、语法树与思源内部 Markdown 之间保�
 
 `POST /api/block/resolvePreBlockRef` 还需传入候选文档 `id`，通过 `blockIDs` 指定来源块，或显式传入 `all: true` 处理整组。跨普通笔记本整组改向时另传 `destination`，按原条件查找来源，按新笔记本、完整标题和 ID 复核目标。日记和加密笔记本不支持跨笔记本改向。
 
+来源中的 `tag: true` 表示标签式预引用。`referenceKind` 取 `block` 时只处理普通预引用，取 `tag` 时只处理标签式预引用。为标签选择同名文档时需传入 `all: true`，仅关联同组的标签式预引用。省略类型时按指定来源范围处理两种预引用。直接编辑正文中的标签文字只重新匹配当前这一处。转移引用到非文档块时保留标签名和选定的块 ID。
+
 从面板明确选择已有块时，`resolvePreBlockRef` 传入 `existingBlock: true`、目标块 ID 和确认过的来源 `blockIDs`，不能同时传 `all: true`。此操作仅限已打开的普通笔记本，允许选择不同标题的文档或内容块。省略该选项时保留同名候选校验。
 
 `POST /api/block/insertPreBlockRef` 追加到段落或标题块 `id` 末尾。以下两个请求体分别提交。

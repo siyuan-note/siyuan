@@ -514,6 +514,7 @@ func unmount0(boxID string) {
 		return
 	}
 
+	suspendTagReferences(box.ID)
 	boxConf := box.GetConf()
 	boxConf.Closed = true
 	if err := box.SaveConfAndSync(boxConf); err != nil {

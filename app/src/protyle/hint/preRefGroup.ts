@@ -21,10 +21,10 @@ import {searchRef} from "./searchRef";
 const available = (id: string) => window.siyuan.notebooks.some(n => n.id === id && !n.closed && !n.encrypted);
 const targetOf = (group: PreBlockRefGroup) => preRefTarget(group.notebook, group.value, group.kind === "dailyNote");
 
-const resolve = async (app: App, group: PreBlockRefGroup, id: string, destination: string, blockIDs?: string[], existingBlock = false) => {
+const resolve = async (app: App, group: PreBlockRefGroup, id: string, destination: string, blockIDs?: string[], existingBlock = false, referenceKind?: "tag" | "block") => {
     if (!available(group.notebook) || !available(destination) || window.siyuan.config.readonly) return;
     const response = await fetchSyncPost("/api/block/resolvePreBlockRef", {
-        notebook: group.notebook, target: targetOf(group), destination, id, existingBlock,
+        notebook: group.notebook, target: targetOf(group), destination, id, existingBlock, referenceKind,
         ...(blockIDs ? {blockIDs} : {all: true}),
     }, undefined, false).catch((): undefined => undefined);
     if (!response || response.code || !response.data || !("converted" in response.data)) {
@@ -125,8 +125,8 @@ const renderActions = (app: App, section: HTMLElement, group: PreBlockRefGroup, 
         actions.appendChild(item);
     };
     const sources = info.sources || [];
-    const choose = (id: string, label: string, box: string, existing = false) => {
-        const rows = sources.filter(s => s.id !== id && s.rootID !== id);
+    const choose = (id: string, label: string, box: string, existing = false, kind?: "tag" | "block") => {
+        const rows = sources.filter(s => s.id !== id && s.rootID !== id && (!kind || !!s.tag === (kind === "tag")));
         if (!rows.length) {
             showMessage(lang.preRefSelf);
             return;
@@ -134,12 +134,17 @@ const renderActions = (app: App, section: HTMLElement, group: PreBlockRefGroup, 
         const ids = Array.from(new Set(rows.map(s => s.id)));
         confirmDialog({
             title: lang.preBlockRef,
-            text: `<strong>${escape(value)}</strong> → ${escape(label)}<br>${preRefCountLabel(lang.preRefAll, rows.length)}`,
-            confirm: () => resolve(app, group, id, box, ids, existing),
+            text: `<strong>${escape(value)}</strong> → ${escape(label)}<br>${preRefCountLabel(kind === "tag" ? lang.convertTagPreRefs : lang.preRefAll, rows.length)}`,
+            confirm: () => resolve(app, group, id, box, kind === "tag" ? undefined : ids, existing, kind),
         });
     };
     if (info.candidates?.length) {
-        for (const doc of info.candidates) add(doc.path, "iconFile", () => choose(doc.id, doc.path, notebook));
+        const hasTags = sources.some(s => s.tag);
+        const hasOrdinary = sources.some(s => !s.tag);
+        for (const doc of info.candidates) {
+            if (hasTags) add(doc.path + " · " + lang.tagReferenceKind, "iconFile", () => choose(doc.id, doc.path, notebook, false, "tag"));
+            if (hasOrdinary) add(doc.path + (hasTags ? " · " + lang.blockReferenceKind : ""), "iconFile", () => choose(doc.id, doc.path, notebook, false, "block"));
+        }
     } else if (group.kind === "dailyNote") {
         add(lang.fileTree11, "iconCalendar", () => create(app, group, false));
     } else {

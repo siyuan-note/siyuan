@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "다음 문서의 이름을 안전하게 바꿀 수 없어 모든 이름을 유지했습니다. ${x}",
+	"convertTagPreRefs": "이 태그의 대기 중인 참조 모두 연결",
 	"tagClickMode": "태그 클릭 동작",
 	"preferTagSearch": "전체 검색 우선",
 	"preferTagBacklinks": "백링크 우선",

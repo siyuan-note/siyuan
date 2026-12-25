@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "לא ניתן לשנות בבטחה את שמות המסמכים הבאים. כל השמות נשארו ללא שינוי. ${x}",
+	"convertTagPreRefs": "קישור כל ההפניות הממתינות של התגית",
 	"tagClickMode": "פעולה בלחיצה על תגית",
 	"preferTagSearch": "העדפת חיפוש כללי",
 	"preferTagBacklinks": "העדפת קישורים חוזרים",

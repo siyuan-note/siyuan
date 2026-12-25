@@ -338,7 +338,7 @@ test("input preserves horizontal columns and restores image actions after Lute r
         extract("../../block/util", ["genSBElement", "refreshSbResize"]),
         extract("transaction", ["refreshSbs", "turnsIntoOneTransaction"]),
         extract("../util/selectionOffsets", ["focusByRange"]),
-        extract("../util/selection", ["focusByWbr"]), extract("input"),
+        extract("../util/selection", ["focusByWbr"]), extract("../util/tagReference"), extract("input"),
     ].join("\n"), {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-input-superblock-test-"));
     const script = path.join(temporary, "run.cjs");

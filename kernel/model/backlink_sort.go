@@ -41,6 +41,23 @@ func expandBacklinkDocumentEntries(blocks []*Block, refs []*sql.Ref, defRootID s
 	return result
 }
 
+// 标签汇总还包含没有定义块 ID 的历史标签和预引用，用实际命中的完整标签名定位锚文本。
+func backlinkAnchorTarget(ref *sql.Ref) string {
+	if ref.Type == "tag" {
+		return "tag:" + ref.Content
+	}
+	return ref.DefBlockID
+}
+
+func matchedBacklinkAnchor(n *ast.Node, targets map[string]bool) (string, bool) {
+	if n.Type == ast.NodeTextMark && n.IsTextMarkType("tag") {
+		text := util.UnescapeHTML(n.TextMarkTextContent)
+		return text, targets["tag:"+text]
+	}
+	id, text, _ := treenode.GetBlockRef(n)
+	return text, id != "" && targets[id]
+}
+
 // 在渲染高亮前提取每个展示条目内首个命中引用的锚文本，保留父块合并后的正文顺序。
 func backlinkAnchorSortKeys(blocks []*Block, tree *parse.Tree, refs []*sql.Ref, originalRefBlockIDs map[string]string, mode int) map[string]string {
 	if mode != 1 && mode != 2 {
@@ -51,7 +68,7 @@ func backlinkAnchorSortKeys(blocks []*Block, tree *parse.Tree, refs []*sql.Ref, 
 		if matched[ref.BlockID] == nil {
 			matched[ref.BlockID] = map[string]bool{}
 		}
-		matched[ref.BlockID][ref.DefBlockID] = true
+		matched[ref.BlockID][backlinkAnchorTarget(ref)] = true
 	}
 	keys := map[string]string{}
 	for _, block := range blocks {
@@ -63,12 +80,15 @@ func backlinkAnchorSortKeys(blocks []*Block, tree *parse.Tree, refs []*sql.Ref, 
 		found := false
 		for _, root := range nodes {
 			treenode.WalkWithInlineTitles(root, func(n *ast.Node, entering bool) ast.WalkStatus {
-				if !entering || !treenode.IsBlockRef(n) {
+				if !entering || n.Type != ast.NodeTextMark && n.Type != ast.NodeBlockRef {
 					return ast.WalkContinue
 				}
-				defID, text, _ := treenode.GetBlockRef(n)
 				parent := treenode.ParentBlock(n)
-				if parent == nil || !matched[parent.ID][defID] {
+				if parent == nil {
+					return ast.WalkContinue
+				}
+				text, ok := matchedBacklinkAnchor(n, matched[parent.ID])
+				if !ok {
 					return ast.WalkContinue
 				}
 				keys[block.ID] = strings.TrimSpace(text)

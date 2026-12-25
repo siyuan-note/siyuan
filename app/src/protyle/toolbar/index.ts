@@ -1,3 +1,4 @@
+import {markNewTag} from "../util/tagReference";
 import {toggleMenu} from "../../menus/menuToggle";
 import {Divider} from "./Divider";
 import {BlockType, getBlockTypeSelection, isAVCellBlockTypeEditor, openBlockTypeMenu, updateBlockTypeButton} from "./BlockType";
@@ -1429,6 +1430,9 @@ export class Toolbar {
         // 插入元素
         for (let i = newNodes.length - 1; i > -1; i--) {
             const node = newNodes[i];
+            if (type === "tag" && !shouldRemove && node instanceof HTMLElement) {
+                markNewTag(protyle, node);
+            }
             if (occlusionID && node instanceof HTMLElement && node.matches('span[data-type~="mark"]')) {
                 node.dataset.occlusionId = occlusionID;
             }

@@ -1,3 +1,4 @@
+import {setSemanticInlineElementMarker} from "../protyle/util/inlineElementMarker";
 import {Constants} from "../constants";
 import {clearReloadSnapshot} from "../layout/reloadSnapshot";
 import {renderBazaarInstall, updateBazaarInstallProgress} from "../config/bazaar/installTask";
@@ -60,13 +61,17 @@ export const processBacklinkIndexCommit = (data: {
 export const setRefDynamicText = (data: {
     "blockID": string,
     "defBlockID": string,
+    "tag"?: boolean,
     "refText": string,
     "rootID": string
 }) => {
     getAllEditor().forEach(editor => {
         // 不能对比 rootId，否则嵌入块中的锚文本无法更新
         editor.protyle.wysiwyg.element.querySelectorAll(`[data-node-id="${data.blockID}"] span[data-type~="block-ref"][data-subtype="d"][data-id="${data.defBlockID}"]`).forEach(item => {
+            const tag = item.matches('[data-type~="tag"]');
+            if (data.tag !== undefined && tag !== data.tag) return;
             item.innerHTML = sanitizeKernelHTML(data.refText);
+            if (tag) setSemanticInlineElementMarker(item as HTMLElement, "canonical");
         });
     });
 };

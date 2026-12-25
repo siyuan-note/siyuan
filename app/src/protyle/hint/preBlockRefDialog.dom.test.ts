@@ -7,14 +7,14 @@ import {test} from "node:test";
 import {promisify} from "node:util";
 import {ModuleKind, ScriptTarget, transpileModule} from "../../testSupport/typescript.mjs";
 
-const browserCases = async (code: string, groupCode: string) => {
+const browserCases = async (code: string, groupCode: string, tagCode: string, escapeCode: string, markerCode: string) => {
     const check: typeof assert = require("node:assert/strict");
     const notebook = {id: "box", name: "Notebook"};
     const candidates: {id: string, path: string}[] = [];
     const sources = ["other", "other", "current"].map(id => ({
         notebook: "box", id, rootID: id, path: "/" + id, anchor: "Budget", context: "Check Budget",
     }));
-    const requests: {blockIDs: string[], id: string}[] = [];
+    const requests: {blockIDs: string[], id: string, referenceKind?: string, all?: boolean}[] = [];
     let mobile = true;
     const openings: string[] = [];
     let position: {x: number, y: number, h: number};
@@ -177,6 +177,20 @@ const browserCases = async (code: string, groupCode: string) => {
     check.deepEqual(requests[0].blockIDs, ["other"]);
     await new Promise(resolve => setTimeout(resolve, 0));
     menu.remove();
+    check.equal(requests[0].referenceKind, "block");
+    Object.assign(sources[0], {tag: true});
+    Object.assign(sources[2], {tag: true});
+    document.body.innerHTML = '<div data-node-id="current"><span data-type="tag pre-block-ref" data-target="Budget" data-notebook="box" data-subtype="d">Budget</span></div>';
+    await open(false, true);
+    check.equal(get("section select"), null);
+    get('input[value="target"]').click();
+    const tagConfirm = get("section button.b3-button:not(.b3-button--text)");
+    check.equal(tagConfirm.querySelector(".counter").textContent, "2");
+    tagConfirm.click();
+    check.equal(requests[1].referenceKind, "tag");
+    check.equal(requests[1].all, true);
+    await new Promise(resolve => setTimeout(resolve, 0));
+    menu.remove();
     candidates.length = 0;
     const group = {} as typeof import("./preRefGroup");
     const search: {id: string, rootID: string}[] = [];
@@ -201,9 +215,37 @@ const browserCases = async (code: string, groupCode: string) => {
     check.equal(search[0].id, "");
     check.equal(search[0].rootID, "");
     get('button[data-id="found"]').click();
-    check.equal(requests.length, 2);
-    check.equal(requests[1].id, "found");
-    check.deepEqual(requests[1].blockIDs, ["other", "current"]);
+    check.equal(requests.length, 3);
+    check.equal(requests[2].id, "found");
+    check.deepEqual(requests[2].blockIDs, ["other", "current"]);
+    const mod = {} as typeof import("../util/tagReference");
+    const helpers = {};
+    new Function("require", "exports", escapeCode)(() => ({}), helpers);
+    new Function("require", "exports", markerCode)(() => ({}), helpers);
+    const editor = {tagAsRef: true};
+    new Function("require", "exports", "window", tagCode)(() => ({...helpers, isEncryptedBox: () => false}), mod, {siyuan: {config: {editor}}});
+    const p = {notebookId: "box", wysiwyg: {lastHTMLs: {current: '<span data-type="tag block-ref" data-id="doc">Old</span>'}}} as unknown as IProtyle;
+    const input = document.createElement("template");
+    const original = document.createElement("div");
+    original.dataset.nodeId = "current";
+    for (const enabled of [true, false]) {
+        editor.tagAsRef = enabled;
+        input.innerHTML = mod.newTagHTML(p, mod.tagHintText("<mark>R</mark>&amp;D"));
+        const tag = input.content.querySelector("span");
+        check.equal(tag.textContent.slice(1), "R&D");
+        check.equal(tag.dataset.target, enabled ? "R&D" : undefined);
+    }
+    input.innerHTML = '<span data-type="tag block-ref" data-id="doc">New<wbr></span>';
+    check.ok(mod.retargetEditedTag(p, input.content, original));
+    check.equal(input.content.querySelector("span").dataset.id, undefined);
+    check.equal(input.content.querySelector("span").dataset.target, "New");
+    input.innerHTML = '<span data-type="tag">Old<wbr></span>';
+    check.equal(mod.retargetEditedTag(p, input.content, original), false);
+    editor.tagAsRef = true;
+    input.innerHTML = '<span data-type="strong tag">Styled</span><span data-type="strong"><wbr></span>';
+    check.ok(mod.markClosedTag(p, input.content, original));
+    check.equal(input.content.querySelector("span").dataset.type, "strong tag pre-block-ref");
+    check.equal(input.content.querySelector("span").dataset.target, "Styled");
     return "Pre-reference panel passed";
 };
 
@@ -216,7 +258,7 @@ test("pre-reference panel separates browsing, editing and explicit source select
     }).outputText;
     const temporary = mkdtempSync(path.join(tmpdir(), "siyuan-pre-ref-"));
     const script = path.join(temporary, "run.cjs");
-    const expression = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(compile("preBlockRefDialog.ts"))}, ${JSON.stringify(compile("preRefGroup.ts"))})`;
+    const expression = `const __name = value => value; (${browserCases.toString()})(${JSON.stringify(compile("preBlockRefDialog.ts"))}, ${JSON.stringify(compile("preRefGroup.ts"))}, ${JSON.stringify(compile("../util/tagReference.ts"))}, ${JSON.stringify(compile("../../util/escape.ts"))}, ${JSON.stringify(compile("../util/inlineElementMarker.ts"))})`;
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(temporary, "profile"))});
 app.commandLine.appendSwitch("disable-gpu");

@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "Diese Dokumente können nicht sicher umbenannt werden. Alle Namen bleiben unverändert. ${x}",
+	"convertTagPreRefs": "Alle Vorabverweise dieses Tags verknüpfen",
 	"tagClickMode": "Klick auf ein Tag",
 	"preferTagSearch": "Globale Suche bevorzugen",
 	"preferTagBacklinks": "Rückverweise bevorzugen",

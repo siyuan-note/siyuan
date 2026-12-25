@@ -49348,6 +49348,9 @@
         },
         "rootID": {
           "type": "string"
+        },
+        "tag": {
+          "type": "boolean"
         }
       },
       "required": [
@@ -50230,6 +50233,12 @@
         },
         "oldLabel": {
           "type": "string"
+        },
+        "targetIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         }
       },
       "required": [
@@ -51685,6 +51694,9 @@
           "type": "string"
         },
         "notebook": {
+          "type": "string"
+        },
+        "referenceKind": {
           "type": "string"
         },
         "target": {
@@ -69586,22 +69598,53 @@
     "TagReferenceInfo": {
       "type": "object",
       "properties": {
+        "blocked": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "direct": {
           "type": "boolean"
         },
         "documents": {
           "type": "integer"
+        },
+        "targetIDs": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
         }
       },
       "required": [
+        "blocked",
         "direct",
-        "documents"
+        "documents",
+        "targetIDs"
       ],
       "additionalProperties": false
     },
     "TagReferenceRequestInput": {
       "type": "object",
       "properties": {
+        "directOnly": {
+          "type": "boolean"
+        },
         "label": {
           "type": "string"
         }

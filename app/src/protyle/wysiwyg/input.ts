@@ -1,4 +1,4 @@
-import {markClosedTag} from "../util/tagReference";
+import {markClosedTag, retargetEditedTag} from "../util/tagReference";
 import {restoreFlashcardV2Badges} from "../../card/flashcardV2Badge";
 import {renderImageActions} from "../render/imageActions";
 import {focusBlock, focusByOffset, focusByWbr, getEditorRange} from "../util/selection";
@@ -487,7 +487,9 @@ const inputBlock = async (protyle: IProtyle, blockElement: HTMLElement, range: R
     }
     const tempElement = document.createElement("template");
     tempElement.innerHTML = html;
-    if (event?.inputType === "insertText" && event.data === "#" && markClosedTag(protyle, tempElement.content, blockElement)) {
+    if ((event?.inputType === "insertText" && event.data === "#" && markClosedTag(protyle, tempElement.content, blockElement)) ||
+        (event && html.includes("block-ref") && /^(insertText|insertCompositionText|insertReplacementText|deleteContent|deleteWord)/.test(event.inputType) &&
+            retargetEditedTag(protyle, tempElement.content, blockElement))) {
         html = tempElement.innerHTML;
     }
     // 列表项内紧挨标记的首个段落块不生成子列表，仅移除触发标记并保留现有内容

@@ -618,13 +618,29 @@ func QueryRefIDsByDefID(defID string, containChildren bool) (refIDs []string) {
 }
 
 func QueryRefsByDefID(defBlockID string, containChildren bool) (ret []*Ref) {
-	var rows *sql.Rows
-	var err error
+	return QueryRefsByDefIDInRoot(defBlockID, containChildren, "", false)
+}
+
+func QueryRefsByDefIDInRoot(defBlockID string, containChildren bool, rootID string, blockOnly bool) (ret []*Ref) {
+	stmt := "SELECT * FROM refs WHERE def_block_id = ?"
 	if containChildren {
-		rows, err = query(queryRefsByDefIDWithChildren, defBlockID)
-	} else {
-		rows, err = query("SELECT * FROM refs WHERE def_block_id = ?", defBlockID)
+		stmt = queryRefsByDefIDWithChildren
 	}
+	args := []any{defBlockID}
+	join := " AND "
+	if containChildren {
+		join = " WHERE "
+	}
+	if rootID != "" {
+		stmt += join + "refs.root_id=?"
+		args = append(args, rootID)
+		join = " AND "
+	}
+	if blockOnly {
+		// 同一来源同时有普通引用和标签式引用时，两种筛选都需要保留该来源。
+		stmt += join + "NOT EXISTS (SELECT 1 FROM tag_refs t WHERE t.block_id=refs.block_id AND t.def_id=refs.def_block_id AND t.mixed=0)"
+	}
+	rows, err := query(stmt, args...)
 	if err != nil {
 		logging.LogErrorf("sql query failed: %s", err)
 		return

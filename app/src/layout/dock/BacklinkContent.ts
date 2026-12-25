@@ -553,6 +553,19 @@ export class BacklinkContent extends Model {
         this.searchBacklinks(true);
     }
 
+    public refreshTagScope(reset = false) {
+        if (!this.blockId?.startsWith("tag:") || this.destroyed) return;
+        if (reset) {
+            const key = Constants.LOCAL_TAG_SUBTAGS;
+            const choices = {...window.siyuan.storage[key]};
+            delete choices[this.blockId];
+            window.siyuan.storage[key] = choices;
+            setStorageVal(key, choices);
+        }
+        this.setViewStateHost(this.blockId);
+        this.searchBacklinks(false, true);
+    }
+
     private setViewStateHost(blockID: string) {
         this.mentionCache.clear();
         delete this.sourceFilter.includeSubtags;
@@ -580,7 +593,7 @@ export class BacklinkContent extends Model {
                     if (typeof saved === "boolean") {
                         this.sourceFilter.includeSubtags = saved;
                     } else {
-                        await fetchPost("/api/tag/getTagReference", {label: decodeURIComponent(blockID.slice(4))}, response => {
+                        await fetchPost("/api/tag/getTagReference", {label: decodeURIComponent(blockID.slice(4)), directOnly: true}, response => {
                             if (!this.destroyed && generation === this.viewStateGeneration && response.code === 0) {
                                 this.sourceFilter.includeSubtags = !response.data.direct;
                             }
@@ -1222,7 +1235,12 @@ export class BacklinkContent extends Model {
                     icon: "iconUndo",
                     label: window.siyuan.languages.reset,
                     click: () => {
-                        this.applySourceFilter(createBacklinkSourceFilter());
+                        if (this.blockId?.startsWith("tag:")) {
+                            this.sourceFilter = createBacklinkSourceFilter();
+                            this.refreshTagScope(true);
+                        } else {
+                            this.applySourceFilter(createBacklinkSourceFilter());
+                        }
                         applyFoldTypes([]);
                     }
                 }).element);

@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "以下文档无法安全重命名，已保留全部原名。${x}",
+	"convertTagPreRefs": "关联该标签的全部预引用",
 	"tagClickMode": "标签点击行为",
 	"preferTagSearch": "优先全局搜索",
 	"preferTagBacklinks": "优先反向链接",

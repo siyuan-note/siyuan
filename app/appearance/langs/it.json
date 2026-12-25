@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "Impossibile rinominare questi documenti in sicurezza. Tutti i nomi rimangono invariati. ${x}",
+	"convertTagPreRefs": "Collega tutti i riferimenti in sospeso per questo tag",
 	"tagClickMode": "Clic su un tag",
 	"preferTagSearch": "Preferisci la ricerca globale",
 	"preferTagBacklinks": "Preferisci i collegamenti in entrata",

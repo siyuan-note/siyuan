@@ -688,7 +688,14 @@ func TransferBlockRef(fromID, toID string, refIDs []string) (err error) {
 		for _, textMark := range textMarks {
 			if textMark.IsTextMarkType("block-ref") && textMark.TextMarkBlockRefID == fromID {
 				textMark.TextMarkBlockRefID = toID
-				if "d" == textMark.TextMarkBlockRefSubtype {
+				if textMark.IsTextMarkType("tag") {
+					if toNode.Type == ast.NodeDocument {
+						textMark.TextMarkBlockRefSubtype = "d"
+						textMark.TextMarkTextContent = util.EscapeHTML(treenode.ReadDocumentTitle(toNode).Text)
+					} else {
+						textMark.TextMarkBlockRefSubtype = "s"
+					}
+				} else if "d" == textMark.TextMarkBlockRefSubtype {
 					textMark.TextMarkTextContent = toRefText
 				}
 			}

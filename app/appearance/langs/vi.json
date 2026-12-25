@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "Không thể đổi tên các tài liệu này một cách an toàn. Mọi tên đều được giữ nguyên. ${x}",
+	"convertTagPreRefs": "Liên kết tất cả tham chiếu đang chờ của thẻ này",
 	"tagClickMode": "Thao tác khi nhấp thẻ",
 	"preferTagSearch": "Ưu tiên tìm kiếm toàn cục",
 	"preferTagBacklinks": "Ưu tiên liên kết ngược",

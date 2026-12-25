@@ -410,9 +410,10 @@ var (
 	RemoveTag      = define[RemoveTagRequest, Null]("removeTag", "/api/tag/removeTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	// 精确匹配标签及其子标签前缀，通过单笔可撤销事务改名并广播编辑操作；成功仍返回 null。
 	// 无匹配时不写入；源快照变化时拒绝提交，保留并发编辑。自动收集保留已有条目和字段。
-	// GetTagReference 返回标签是否直接使用及重命名时受影响的不同文档数，包含子标签。仅限普通笔记本。
+	// GetTagReference 返回直接使用状态、含子标签的关联文档数、目标 ID 和受保护标题。directOnly 跳过重命名预览。仅限普通笔记本。
 	GetTagReference = define[TagReferenceRequest, TagReferenceInfo]("getTagReference", "/api/tag/getTagReference", AuthenticatedAccess|AdminAccess, JSONBody, ResponseOptions{}, "POST")
-	RenameTag       = define[RenameTagRequest, Null]("renameTag", "/api/tag/renameTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
+	// RenameTag 同步修改关联文档。可将预览中的 documents 和 targetIDs 传回以校验范围，省略时兼容旧客户端。
+	RenameTag = define[RenameTagRequest, Null]("renameTag", "/api/tag/renameTag", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 	// 按未转义的完整标签路径移动同级标签，允许虚拟父标签。保存手动排序，其他排序方式不受影响。
 	ReorderTag = define[ReorderTagRequest, Null]("reorderTag", "/api/tag/reorderTag", AuthenticatedAccess|AdminAccess|WritableAccess, StructJSONBody, ResponseOptions{}, "POST")
 )
@@ -1400,6 +1401,7 @@ var GetPreBlockRef = define[GetPreBlockRefRequest, *PreBlockRefInfo]("getPreBloc
 var InsertPreBlockRef = define[InsertPreBlockRefRequest, *PreBlockRefResult]("insertPreBlockRef", "/api/block/insertPreBlockRef", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{}, "POST")
 
 // ResolvePreBlockRef 在当前候选中选择文档并转换指定来源或整组预引用，跳过目标自身和失效来源。
+// referenceKind 可选，block 仅转换普通预引用，tag 仅转换标签式预引用。按同名文档转换 tag 需显式指定 all。
 // 需要管理员写权限和笔记本访问租约，不支持跨加密边界。无效选择返回 -1，部分失败由 failed 指示。
 // 默认目标必须位于原笔记本。跨普通笔记本创建同名文档并改向整组时指定 destination 和 all。
 // existingBlock 仅限普通笔记本，必须明确指定来源 blockIDs，允许选择非同名文档或内容块。

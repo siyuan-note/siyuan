@@ -37,6 +37,7 @@ export const genTagList = (listElement: Element, k: string) => {
 // 需独立出来，否则移动端引用的时候会引入 pc 端大量无用代码
 export const renameTag = (labelName: string) => {
     let documents: number;
+    let targetIDs: string[];
     const dialog = openInputDialog({
         title: window.siyuan.languages.rename,
         value: labelName,
@@ -47,7 +48,7 @@ export const renameTag = (labelName: string) => {
     </div>`,
         onConfirm: async (value, dialog) => {
             if (documents === undefined) return false;
-            const response = await fetchSyncPost("/api/tag/renameTag", {oldLabel: labelName, newLabel: value, documents});
+            const response = await fetchSyncPost("/api/tag/renameTag", {oldLabel: labelName, newLabel: value, documents, targetIDs});
             if (response.code !== 0) {
                 window.setTimeout(() => { void load(); });
                 return false;
@@ -76,6 +77,11 @@ export const renameTag = (labelName: string) => {
         const result = await fetchSyncPost("/api/tag/getTagReference", {label: labelName}).catch((): undefined => undefined);
         if (!preview.isConnected) return;
         if (result?.code === 0) {
+            if (result.data.blocked?.length) {
+                preview.textContent = window.siyuan.languages.tagRenameBlocked.replace("${x}", () => result.data.blocked.join(", "));
+                return;
+            }
+            targetIDs = result.data.targetIDs || [];
             documents = result.data.documents;
             preview.textContent = documents ? window.siyuan.languages.renameTagDocuments.replace("${x}", String(documents)) : "";
             confirmElement.disabled = false;

@@ -295,7 +295,7 @@ func GetBacklinkDocWithSort(defID, refTreeID, keyword string, containChildren, h
 	}
 	rootID := sqlBlock.RootID
 
-	tmpRefs := backlinkReferences(defID, containChildren, "", accessible != nil, filters...)
+	tmpRefs := backlinkReferencesInRoot(defID, containChildren, "", accessible != nil, refTreeID, filters...)
 	var encBoxIDUsed string
 	if len(tmpRefs) == 0 && !IsTagBacklink(defID) && sql.GetBlock(defID) == nil {
 		for _, encBoxID := range treenode.GetOpenedEncryptedBoxIDs() {
@@ -799,6 +799,12 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 	defSQLBlockIDs, refSQLBlockIDs := map[string]bool{}, map[string]bool{}
 	var queryBlockIDs []string
 	for _, ref := range refs {
+		if IsTagBacklink(defRootID) {
+			// 分组使用虚拟定义，排序和上下文仍使用引用原本的目标 ID。
+			refSQLBlockIDs[ref.BlockID] = true
+			queryBlockIDs = append(queryBlockIDs, ref.BlockID)
+			continue
+		}
 		defSQLBlockIDs[ref.DefBlockID] = true
 		refSQLBlockIDs[ref.BlockID] = true
 		if !IsTagBacklink(ref.DefBlockID) {
@@ -827,7 +833,10 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 	var links []*Block
 	excludeBacklinkIDs = hashset.New()
 	for _, ref := range refs {
-		defSQLBlock := defSQLBlocksCache[(ref.DefBlockID)]
+		defSQLBlock := defSQLBlocksCache[ref.DefBlockID]
+		if IsTagBacklink(defRootID) {
+			defSQLBlock = defSQLBlocksCache[defRootID]
+		}
 		if nil == defSQLBlock {
 			continue
 		}
@@ -843,7 +852,7 @@ func buildLinkRefsInBoxWithDocumentGrouping(defRootID string, refs []*sql.Ref, k
 		defBlock := fromSQLBlock(defSQLBlock, "", 12)
 		if defBlock.RootID == defRootID { // 当前文档的定义块
 			links = append(links, defBlock)
-			if ref.DefBlockID == defBlock.ID {
+			if ref.DefBlockID == defBlock.ID || IsTagBacklink(defRootID) {
 				defBlock.Refs = append(defBlock.Refs, refBlock)
 			}
 		}

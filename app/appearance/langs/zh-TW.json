@@ -1,4 +1,6 @@
 {
+	"tagRenameBlocked": "以下文件無法安全重新命名，已保留所有原名。${x}",
+	"convertTagPreRefs": "關聯此標籤的所有預引用",
 	"tagClickMode": "標籤點擊行為",
 	"preferTagSearch": "優先全域搜尋",
 	"preferTagBacklinks": "優先反向連結",

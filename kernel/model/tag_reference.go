@@ -6,7 +6,9 @@ package model
 
 import (
 	"errors"
+	"maps"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/88250/lute/ast"
@@ -36,7 +38,15 @@ func backlinkDefinition(id, box string, publish bool) *sql.Block {
 }
 
 func backlinkReferences(id string, children bool, box string, publish bool, filters ...*BacklinkSourceFilter) []*sql.Ref {
+	return backlinkReferencesInRoot(id, children, box, publish, "", filters...)
+}
+
+func backlinkReferencesInRoot(id string, children bool, box string, publish bool, rootID string, filters ...*BacklinkSourceFilter) []*sql.Ref {
 	virtual := IsTagBacklink(id)
+	definition := id
+	if virtual {
+		definition = ""
+	}
 	if box != "" || publish {
 		if virtual {
 			return nil
@@ -44,7 +54,12 @@ func backlinkReferences(id string, children bool, box string, publish bool, filt
 		return sql.QueryRefsByDefIDInBox(id, children, box)
 	}
 	var refs []*sql.Ref
-	var bindings []sql.TagReference
+	kind := ""
+	var include *bool
+	if len(filters) > 0 && filters[0] != nil {
+		kind = filters[0].ReferenceKind
+		include = filters[0].IncludeSubtags
+	}
 	labels, targets := map[string]bool{}, map[string]bool{}
 	if virtual {
 		label, err := url.PathUnescape(id[4:])
@@ -52,63 +67,43 @@ func backlinkReferences(id string, children bool, box string, publish bool, filt
 			return nil
 		}
 		labels[label] = true
-		bindings, _ = sql.TagReferences(label, "", false)
-		for _, v := range bindings {
-			if v.DefID != "" {
-				targets[v.DefID] = true
+		if kind != "tag" {
+			bindings, _ := sql.TagTargets(label, "", false)
+			for _, v := range bindings {
+				if v.DefID != "" {
+					targets[v.DefID] = true
+				}
 			}
 		}
+	} else {
+		targets[id] = true
+		if kind != "block" {
+			bindings, _ := sql.TagTargets("", id, false)
+			for _, v := range bindings {
+				labels[v.Label] = true
+			}
+		}
+	}
+	if kind != "tag" {
 		for def := range targets {
-			refs = append(refs, sql.QueryRefsByDefID(def, children)...)
-		}
-	} else {
-		refs = sql.QueryRefsByDefID(id, children)
-		bindings, _ = sql.TagReferences("", id, false)
-		for _, v := range bindings {
-			labels[v.Label] = true
+			refs = append(refs, sql.QueryRefsByDefIDInRoot(def, children, rootID, kind == "block")...)
 		}
 	}
-	kind := ""
-	var include *bool
-	if len(filters) > 0 && filters[0] != nil {
-		kind = filters[0].ReferenceKind
-		include = filters[0].IncludeSubtags
-	}
-	// 混合来源在两种筛选下都可见。只排除没有对应普通引用的标签式引用。
-	if kind == "block" {
-		tagOnly := map[[2]string]bool{}
-		for _, v := range bindings {
-			tagOnly[[2]string{v.BlockID, v.DefID}] = !v.Mixed
-		}
-		ordinary := make([]*sql.Ref, 0, len(refs))
-		for _, ref := range refs {
-			if tagOnly[[2]string{ref.BlockID, ref.DefBlockID}] {
-				continue
-			}
-			ordinary = append(ordinary, ref)
-		}
-		refs = ordinary
-	} else {
-		if kind == "tag" {
-			refs = nil
-		}
+	if kind != "block" {
 		for label := range labels {
-			tagged, err := sql.TaggedBlocks(label, include != nil && *include)
+			tagged, err := sql.TaggedBlocks(label, include != nil && *include, rootID, definition)
 			if err != nil {
 				continue
 			}
 			if include == nil && virtual && len(tagged) == 0 && Conf.Editor.Load().TagAsRef {
-				tagged, _ = sql.TaggedBlocks(label, true)
+				if direct, err := sql.HasDirectTag(label); err == nil && !direct {
+					tagged, _ = sql.TaggedBlocks(label, true, rootID, definition)
+				}
 			}
 			for _, v := range tagged {
 				v.DefBlockID = id
 			}
 			refs = append(refs, tagged...)
-		}
-	}
-	if virtual {
-		for _, v := range refs {
-			v.DefBlockID = id
 		}
 	}
 	return refs
@@ -118,7 +113,7 @@ func tagReferenceDocuments(label string) (map[string]string, error) {
 	if label == "" {
 		return nil, errPreRefTarget
 	}
-	rows, err := sql.TagReferences(label, "", true)
+	rows, err := sql.TagTargets(label, "", true)
 	if err != nil {
 		return nil, err
 	}
@@ -128,7 +123,8 @@ func tagReferenceDocuments(label string) (map[string]string, error) {
 			continue
 		}
 		bt := treenode.GetBlockTree(r.DefID)
-		if bt == nil || bt.RootID != bt.ID || IsEncryptedBox(bt.BoxID) {
+		// 目标暂时不可读时仍纳入预览，由预览和提交一起阻止部分重命名。
+		if bt != nil && (bt.RootID != bt.ID || IsEncryptedBox(bt.BoxID)) {
 			continue
 		}
 		docs[r.DefID] = r.Label
@@ -136,14 +132,82 @@ func tagReferenceDocuments(label string) (map[string]string, error) {
 	return docs, nil
 }
 
-func GetTagReference(label string) (apicontract.TagReferenceInfo, error) {
+func GetTagReference(label string, directOnly ...bool) (info apicontract.TagReferenceInfo, err error) {
+	if label == "" {
+		return info, errPreRefTarget
+	}
 	sql.FlushQueue()
+	info.Direct, err = sql.HasDirectTag(label)
+	if err != nil || len(directOnly) > 0 && directOnly[0] {
+		return
+	}
 	docs, err := tagReferenceDocuments(label)
 	if err != nil {
-		return apicontract.TagReferenceInfo{}, err
+		return info, err
 	}
-	tagged, err := sql.TaggedBlocks(label, false)
-	return apicontract.TagReferenceInfo{Documents: len(docs), Direct: len(tagged) > 0}, err
+	info.TargetIDs = slices.Sorted(maps.Keys(docs))
+	if info.TargetIDs == nil {
+		info.TargetIDs = []string{}
+	}
+	info.Documents = len(docs)
+	for _, id := range info.TargetIDs {
+		bt := treenode.GetBlockTree(id)
+		if bt == nil || IsBoxDoc(bt.BoxID, id) || IsEncryptedBox(bt.BoxID) {
+			info.Blocked = append(info.Blocked, docs[id])
+			continue
+		}
+		metadata, loadErr := treenode.GetDocumentMetadata(bt.BoxID, id)
+		if loadErr != nil {
+			return info, loadErr
+		}
+		if metadata.Title.Format == "inline-ast" || metadata.Title.Text != docs[id] {
+			info.Blocked = append(info.Blocked, docs[id])
+		}
+	}
+	return
+}
+
+// 输入和后台任务共用目标判定。已关闭目标只保留原笔记本，不按当前笔记本重匹配。
+func tagDestination(label, fallback string) (box, id string, ready bool) {
+	rows, err := sql.TagTargets(label, "", false)
+	if err != nil {
+		return fallback, "", false
+	}
+	for _, entry := range suspendedTags(label) {
+		rows = append(rows, sql.TagReference{DefID: entry.ID, TargetBox: entry.Box})
+	}
+	boxes, defs := map[string]bool{}, map[string]bool{}
+	for _, r := range rows {
+		if r.DefID != "" {
+			if bt := treenode.GetBlockTree(r.DefID); bt != nil {
+				if bt.ID != bt.RootID {
+					continue
+				}
+				r.TargetBox = bt.BoxID
+			}
+			defs[r.DefID] = true
+		}
+		if r.TargetBox != "" {
+			boxes[r.TargetBox] = true
+		}
+	}
+	if len(defs) > 1 || len(boxes) > 1 {
+		return fallback, "", false
+	}
+	box = fallback
+	for owner := range boxes {
+		box = owner
+	}
+	if IsEncryptedBox(box) {
+		return fallback, "", false
+	}
+	for target := range defs {
+		if bt := treenode.GetBlockTree(target); bt == nil || bt.BoxID != box {
+			return box, "", false
+		}
+		id = target
+	}
+	return box, id, Conf.Box(box) != nil && treenode.DocumentMetadataState(box) == "ready"
 }
 
 // 编辑器只在新建标签时附加预引用。粘贴、载入、重建索引时不扫描普通标签进行转换。
@@ -159,38 +223,21 @@ func resolveInlineTags(root *ast.Node, tree *parse.Tree) (changed bool) {
 		if !ok || key.Kind != "document" || IsEncryptedBox(key.Box) {
 			return ast.WalkContinue
 		}
-		rows, err := sql.TagReferences(key.Target, "", false)
-		if err != nil {
+		box, def, ready := tagDestination(key.Target, key.Box)
+		if key.Box != box {
+			changed = true
+			key.Box = box
+			n.TextMarkPreBlockRefBox = box
+		}
+		if !ready {
 			return ast.WalkContinue
 		}
-		boxes, defs := map[string]bool{}, map[string]bool{}
-		for _, r := range rows {
-			if r.DefID != "" {
-				defs[r.DefID] = true
-			} else if r.TargetBox != "" {
-				boxes[r.TargetBox] = true
-			}
-		}
-		if len(defs) > 1 || len(boxes) > 1 {
-			return ast.WalkContinue
-		}
-		for id := range defs {
-			bt := treenode.GetBlockTree(id)
-			if bt == nil || IsEncryptedBox(bt.BoxID) {
-				return ast.WalkContinue
-			}
-			if bt.RootID != tree.ID {
-				replacePreRef(n, id, key.Target)
+		if def != "" {
+			if def != tree.ID {
+				replacePreRef(n, def, key.Target)
 				changed = true
 			}
 			return ast.WalkContinue
-		}
-		for box := range boxes {
-			if key.Box != box && !IsEncryptedBox(box) {
-				changed = true
-				key.Box = box
-				n.TextMarkPreBlockRefBox = box
-			}
 		}
 		if ids, err := preRefTargetIDs(key); err == nil && len(ids) == 1 && ids[0] != tree.ID {
 			replacePreRef(n, ids[0], key.Target)
@@ -202,7 +249,7 @@ func resolveInlineTags(root *ast.Node, tree *parse.Tree) (changed bool) {
 }
 
 // 仅在确认删除文档后恢复标签式预引用。关闭笔记本或索引暂不可用不能触发恢复。
-func restoreDeletedTagRefs(box string, ids []string) error {
+func restoreDeletedTagRefs(box string, ids []string, execute func(*Transaction) error) error {
 	if IsEncryptedBox(box) {
 		return nil
 	}
@@ -210,12 +257,12 @@ func restoreDeletedTagRefs(box string, ids []string) error {
 	sources := map[string]bool{}
 	for _, id := range ids {
 		removed[id] = true
-		rows, err := sql.TagReferences("", id, false)
+		rows, err := sql.TagReferenceRoots(id)
 		if err != nil {
 			return err
 		}
 		for _, row := range rows {
-			sources[row.RootID] = true
+			sources[row] = true
 		}
 	}
 	before, after, snapshots := map[string]*parse.Tree{}, map[string]*parse.Tree{}, map[string][]byte{}
@@ -231,14 +278,16 @@ func restoreDeletedTagRefs(box string, ids []string) error {
 		if root == nil {
 			continue
 		}
-		ast.Walk(root, func(n *ast.Node, entering bool) ast.WalkStatus {
+		treenode.WalkWithInlineTitles(root, func(n *ast.Node, entering bool) ast.WalkStatus {
 			if entering && n.IsTextMarkType("tag") && treenode.IsBlockRef(n) && removed[n.TextMarkBlockRefID] {
 				n.TextMarkPreBlockRefBox = box
 				n.TextMarkPreBlockRefTarget = html.UnescapeHTMLStr(n.TextMarkTextContent)
 				n.TextMarkType = strings.Replace(n.TextMarkType, "block-ref", "pre-block-ref", 1)
 				n.TextMarkBlockRefID = ""
 				n.TextMarkBlockRefSubtype = "d"
-				changed[treenode.ParentBlock(n).ID] = true
+				if block := treenode.ParentBlock(n); block != nil {
+					changed[block.ID] = true
+				}
 			}
 			return ast.WalkContinue
 		})
@@ -248,7 +297,7 @@ func restoreDeletedTagRefs(box string, ids []string) error {
 	if len(tx.DoOperations) == 0 {
 		return nil
 	}
-	if err := PerformTxSync(tx); err != nil {
+	if err := execute(tx); err != nil {
 		return err
 	}
 	for id := range after {

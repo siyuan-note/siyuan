@@ -152,8 +152,7 @@ func globalBacklinkAnchor(node *ast.Node, targets map[string]bool) string {
 		if n != node && n.IsBlock() {
 			return ast.WalkSkipChildren
 		}
-		id, anchor, _ := treenode.GetBlockRef(n)
-		if id != "" && targets[id] {
+		if anchor, ok := matchedBacklinkAnchor(n, targets); ok {
 			text = strings.TrimSpace(anchor)
 			return ast.WalkStop
 		}
@@ -175,7 +174,7 @@ func collectGlobalBacklinks(query GlobalBacklinkQuery, accessible func(string) b
 			targets[ref.BlockID] = map[string]bool{}
 			ids = append(ids, ref.BlockID)
 		}
-		targets[ref.BlockID][ref.DefBlockID] = true
+		targets[ref.BlockID][backlinkAnchorTarget(ref)] = true
 	}
 	var blocks []*Block
 	contents := map[string]string{}

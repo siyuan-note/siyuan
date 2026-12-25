@@ -46,7 +46,7 @@ const browserCases = async (sources: Record<string, string>, snippets: Record<st
         `<button data-type="${type}"></button>`).join("") + "</div>";
     document.body.append(mobileToolbar);
     const deps: Record<string, any> = {Constants, ...marker, ...boundary, ...inlineRange,
-        ...load("protyle/util/hasClosest"), ...load("protyle/toolbar/inlineFormat"),
+        ...load("protyle/util/hasClosest"), ...load("protyle/util/tagReference"), ...load("protyle/toolbar/inlineFormat"),
         ...load("protyle/toolbar/fontFamilyCore"), ...load("protyle/toolbar/inlineDirectionStyle"),
         dayjs: () => ({format: () => "20261023120000"}), isMobile: () => mobile,
         fixTableRange() {},
@@ -408,7 +408,7 @@ test("inline formatting, block references and pasted links survive editing and s
     const sources = Object.fromEntries(["protyle/wysiwyg/compositionInput", "protyle/wysiwyg/blockSelection", "protyle/util/longTextWrap",
         "protyle/util/inlineElementBoundary", "protyle/util/inlineElementMarker", "protyle/toolbar/inlineRangeBoundary",
         "protyle/toolbar/inlineFormat", "protyle/toolbar/fontFamilyCore", "protyle/toolbar/inlineDirectionStyle",
-        "protyle/util/hasClosest", "protyle/util/paste", "protyle/util/pasteSource", "protyle/util/normalizeText",
+        "protyle/util/hasClosest", "protyle/util/tagReference", "protyle/util/paste", "protyle/util/pasteSource", "protyle/util/normalizeText",
         "protyle/util/queryEmbedClipboard", "protyle/util/mathPaste", "util/escape"].map(name => [name, compile(read(name))]));
     const snippets = {
         selection: extract("protyle/util/selection", ["selectAll"]) +

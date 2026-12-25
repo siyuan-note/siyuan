@@ -52,11 +52,12 @@ type InsertPreBlockRefRequest struct {
 }
 
 // ResolvePreBlockRefRequest 将指定来源块中的同组标记绑定到选定文档。处理整组必须显式设置 all。
-// 选择同名文档时，选中标签式预引用将一并关联组内同标签的预引用。未选中的普通预引用不受影响。
+// ReferenceKind 省略时按原范围处理所有类型，block 仅处理普通预引用，tag 仅处理标签式预引用。选择同名文档时 tag 必须显式指定 all。
 // 跨普通笔记本新建后仅可通过 all 和 destination 显式改向整组，目标必须是新笔记本内同名的文档。
 // ExistingBlock 默认为 false。显式选择已有块时只转换指定 blockIDs 中的同组标记，
 // 目标必须在打开的普通笔记本中，跨普通笔记本时用 destination 指定目标笔记本。
 type ResolvePreBlockRefRequest struct {
+	ReferenceKind string            `json:"referenceKind" api:"optional"`
 	ExistingBlock bool              `json:"existingBlock" api:"optional"`
 	Destination   string            `json:"destination" api:"optional"`
 	Notebook      string            `json:"notebook"`
@@ -74,6 +75,8 @@ type PreBlockRefCandidate struct {
 
 // Context 为来源块中锚文本附近的纯文本，缺少正文时为空。
 type PreBlockRefSource struct {
+	// Tag 标识标签式预引用，旧版响应省略时按普通预引用处理。
+	Tag      bool   `json:"tag,omitempty" api:"optional"`
 	Context  string `json:"context"`
 	Notebook string `json:"notebook"`
 	ID       string `json:"id"`

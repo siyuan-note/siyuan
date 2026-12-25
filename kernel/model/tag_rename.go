@@ -7,10 +7,13 @@ package model
 import (
 	"errors"
 	"fmt"
+	"maps"
+	"slices"
 	"strings"
 	"time"
 
 	"github.com/88250/lute/ast"
+	"github.com/88250/lute/html"
 	"github.com/88250/lute/parse"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/sql"
@@ -27,6 +30,14 @@ func RenameTagWithTransaction(oldLabel, newLabel string, expected ...*int) (*Tra
 }
 
 func renameTag(oldLabel, newLabel string, beforeCommit func(), expected ...*int) (*Transaction, error) {
+	return renameTagChecked(oldLabel, newLabel, beforeCommit, nil, expected...)
+}
+
+func RenameTagWithPreview(oldLabel, newLabel string, count *int, ids []string) (*Transaction, error) {
+	return renameTagChecked(oldLabel, newLabel, nil, ids, count)
+}
+
+func renameTagChecked(oldLabel, newLabel string, beforeCommit func(), ids []string, expected ...*int) (*Transaction, error) {
 	if invalidChar := treenode.ContainsMarker(newLabel); invalidChar != "" {
 		return nil, fmt.Errorf(Conf.Language(112), invalidChar)
 	}
@@ -52,7 +63,7 @@ func renameTag(oldLabel, newLabel string, beforeCommit func(), expected ...*int)
 		if err != nil {
 			return result{err: err}
 		}
-		if len(expected) > 0 && expected[0] != nil && *expected[0] != len(docs) {
+		if len(expected) > 0 && expected[0] != nil && *expected[0] != len(docs) || ids != nil && !slices.Equal(ids, slices.Sorted(maps.Keys(docs))) {
 			return result{err: ErrTagPreviewChanged}
 		}
 		for _, span := range sql.QueryTagSpansByLabel(oldLabel) {
@@ -144,7 +155,9 @@ func renameNodeTags(node *ast.Node, oldLabel, newLabel string) error {
 			return ast.WalkSkipChildren
 		}
 		if n.Type == ast.NodeTextMark && n.IsTextMarkType("tag") {
-			n.TextMarkTextContent = rename(n.TextMarkTextContent)
+			if label := html.UnescapeHTMLStr(n.TextMarkTextContent); rename(label) != label {
+				n.TextMarkTextContent = html.EscapeHTMLStr(rename(label))
+			}
 			if treenode.IsPreBlockRef(n) {
 				n.TextMarkPreBlockRefTarget = rename(n.TextMarkPreBlockRefTarget)
 			}

@@ -12,6 +12,7 @@ import {lineNumberRender} from "../../protyle/render/highlightRender";
 import {updatePageScrollButtons} from "../../protyle/scroll/pageButtons";
 /// #if MOBILE
 import {setTitleAutoDirection} from "../../protyle/render/autoDirection";
+import {getMobileBacklinkPanels} from "../../mobile/util/backlinkPanels";
 import {updateMobileBottomBacklinkPanel} from "../../mobile/util/bottomBacklink";
 /// #endif
 
@@ -23,6 +24,16 @@ const runtime = createSectionRuntime<Config.IEditor>({
         name: "page-scroll-buttons",
         changed: (old, next) => old.pageScrollButtons !== next.pageScrollButtons,
         apply: updatePageScrollButtons,
+    }, {
+        name: "tag-backlinks",
+        changed: (old, next) => old.tagAsRef !== next.tagAsRef,
+        apply: () => {
+            /// #if MOBILE
+            getMobileBacklinkPanels().forEach(panel => panel.refreshTagScope());
+            /// #else
+            getAllModels().backlink.forEach(panel => panel.refreshTagScope());
+            /// #endif
+        },
     }, {
         name: "backlink-panel",
         changed: () => true,

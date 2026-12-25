@@ -177,6 +177,8 @@ The frontend exposes the action in [reference completion](../app/src/protyle/hin
 
 `POST /api/block/resolvePreBlockRef` also requires a candidate document `id` and either selected source `blockIDs` or `all: true` for the entire group. Pass `destination` to explicitly redirect an entire group to a different regular notebook. Look up the original group and recheck the new notebook, full title and ID. Daily notes and encrypted notebooks do not allow this redirect.
 
+A source with `tag: true` is a tag pre-reference. Use `referenceKind` set to `block` for ordinary pre-references or `tag` for tag pre-references. Selecting a same-title document for tags requires `all: true` and applies to the tag group only. Omitting the kind preserves the requested source range across both kinds. Editing the text of an inline tag re-evaluates that occurrence only. Transferring its reference to a content block keeps the label and the selected block ID.
+
 When the user explicitly selects an existing block in the panel, pass `existingBlock: true`, its ID and the confirmed source `blockIDs` to `resolvePreBlockRef`. This option excludes `all: true` and is limited to open regular notebooks. It accepts a differently titled document or a content block. Omitting the option retains candidate validation.
 
 `POST /api/block/insertPreBlockRef` appends to the paragraph or heading specified by `id`. Send each object below as a separate request.

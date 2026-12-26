@@ -725,7 +725,8 @@ func AgentChat(ctx context.Context, client *util.AIClient, protocol, model, imag
 				if !force {
 					return false, nil
 				}
-				return false, fmt.Errorf("%w: model context length is unknown", errCompactionBudget)
+				// 服务端已确认输入超限，但未知窗口大小时无法计算压缩预算。
+				return false, fmt.Errorf("%w: model context length is unknown", errCompactionInputTooLarge)
 			}
 			if inputBudget <= 0 {
 				return false, fmt.Errorf("%w: no input budget remains", errCompactionBudget)
@@ -3055,6 +3056,9 @@ func getAgentErrorMessage(err error) string {
 }
 
 func getAgentRequestErrorMessage(err error, _ []openai.ChatCompletionMessage) string {
+	if isContextOverflow(err) {
+		return kernelModel.Conf.Language(415)
+	}
 	if apiErr, ok := errors.AsType[*openai.APIError](err); ok {
 		message := strings.TrimSpace(apiErr.Message)
 		if message != "" {

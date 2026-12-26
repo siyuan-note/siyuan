@@ -648,6 +648,92 @@ func TestAgentChatRetriesOverflowAfterProactiveCompaction(t *testing.T) {
 	}
 }
 
+func TestAgentChatOllamaContextOverflow(t *testing.T) {
+	const overflow = "the prompt is longer than the context length currently available to the model; " +
+		"shorten the prompt, adjust the context length in settings, or use a model with a longer context length"
+	for _, tc := range []struct {
+		name         string
+		contextLimit int
+		history      bool
+		partial      bool
+		wantRequests int32
+		wantContent  string
+		wantError    string
+	}{
+		{name: "unknown window", wantRequests: 1, wantError: "input too large"},
+		{name: "first turn", contextLimit: 128000, wantRequests: 1, wantError: "input too large"},
+		{name: "compact history", contextLimit: 128000, history: true, wantRequests: 3, wantContent: "answer"},
+		{name: "already streaming", contextLimit: 128000, history: true, partial: true,
+			wantRequests: 1, wantContent: "partial", wantError: "input too large"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			setupCompactionAgentTest(t)
+			originalLangs := util.Langs
+			util.Langs = map[string]map[int]string{"en": {28: "network error", 415: "input too large"}}
+			t.Cleanup(func() { util.Langs = originalLangs })
+
+			entries := []SessionEntry{{ID: "user-2", Type: "user", Content: "hello"}}
+			if tc.history {
+				entries = append([]SessionEntry{
+					{ID: "user-1", Type: "user", Content: "earlier task"},
+					{ID: "assistant-1", Type: "assistant", Content: strings.Repeat("earlier result ", 1024)},
+				}, entries...)
+			}
+			if _, _, err := SaveSessionState(marshalSession(t, map[string]any{
+				"id": testSessionID, "title": "Ollama", "createdAt": int64(1), "updatedAt": int64(1), "entries": entries,
+			})); err != nil {
+				t.Fatal(err)
+			}
+
+			var requests atomic.Int32
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				switch requests.Add(1) {
+				case 1:
+					flusher := prepareTestStream(t, w)
+					if tc.partial {
+						writeTestStreamChunk(t, w, flusher, "partial")
+					}
+					_, _ = fmt.Fprintf(w, "data: {\"error\":{\"message\":%q,\"type\":\"api_error\"}}\n\n", overflow)
+				case 2:
+					writeCompactionSummaryStream(t, w, "earlier task completed", 90, 8)
+				case 3:
+					body, err := io.ReadAll(r.Body)
+					if err != nil || !strings.Contains(string(body), "earlier task completed") ||
+						!strings.Contains(string(body), "hello") || strings.Contains(string(body), "earlier result") {
+						t.Error("expected retry with compacted history")
+					}
+					flusher := prepareTestStream(t, w)
+					writeTestStreamChunk(t, w, flusher, "answer")
+					writeTestStreamDone(t, w, flusher)
+				default:
+					t.Error("unexpected extra request")
+					w.WriteHeader(http.StatusBadRequest)
+				}
+			}))
+			defer server.Close()
+
+			events := AgentChat(context.Background(), newTestOpenAIClient(server.URL), "openai", "test-model", "", tc.contextLimit,
+				testSessionID, "user-2", 1, "hello", nil, "English", nil, EditorContext{}, nil, false,
+				time.Second, 2, "", time.Second, time.Second)
+			var content, message string
+			var done bool
+			for event := range events {
+				switch event.Type {
+				case "content":
+					content += event.Token
+				case "error":
+					message = event.Error
+				case "done":
+					done = true
+				}
+			}
+			if requests.Load() != tc.wantRequests || content != tc.wantContent || message != tc.wantError || done != (tc.wantError == "") {
+				t.Fatalf("requests=%d content=%q error=%q done=%v", requests.Load(), content, message, done)
+			}
+		})
+	}
+}
+
 type managedCompactionTestStream struct {
 	text string
 }

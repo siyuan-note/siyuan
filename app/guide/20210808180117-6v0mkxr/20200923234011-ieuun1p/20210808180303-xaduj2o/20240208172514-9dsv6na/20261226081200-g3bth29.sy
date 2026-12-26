@@ -7,7 +7,7 @@
 		"title": "Database views",
 		"type": "doc",
 		"id": "20261226081200-g3bth29",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-v4cp9kf",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110134234-mano130",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -62,7 +62,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " apply to new databases and views. In an existing view, use "
+					"Data": " apply only to new databases and views. Existing views keep their own settings under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -71,7 +71,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to control icons for primary keys and for relations and rollups. Copying the view or changing layouts preserves both settings."
+					"Data": ", even when copied or switched to another layout."
 				}
 			]
 		},
@@ -109,7 +109,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613162855-gkemixn",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -157,12 +157,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920084445-92ydsjz",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A new list shows only the primary key. You can edit additional fields beside it. The list remembers your selection when you switch layouts and return."
+					"Data": "A list keeps its selected fields when you switch to another layout and back."
 				}
 			]
 		},
@@ -172,7 +172,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260920225154-tz8a00o",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -200,12 +200,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920225154-5g31u7h",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Both ends of a range come from one date field by default. You can use another column for the end date. If only one end is set, the entry appears on that day."
+					"Data": "The end date can come from a separate field. If only one end of the range is filled in, the entry appears on that day."
 				}
 			]
 		},
@@ -214,12 +214,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920225154-3lkyx9g",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With a regular date field, dragging an entry moves the whole range. Drag one end to change only that date. Select an undated entry and then a day to schedule it for the full day. Clearing its date returns it to the undated list."
+					"Data": "Dragging a calendar entry shifts the entire date range. Assigning a day to an entry under No date makes it an all-day entry."
 				}
 			]
 		},
@@ -332,7 +332,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613162855-cdeorum",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -346,12 +346,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613162855-3g52lzy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each kanban column is a group. When you group by a select or multi-select field, new cards take the column’s option. Dragging a task from To do to Done changes its status."
+					"Data": "When you group by a select or multi-select field, new cards take the column’s option. Dragging a task from To do to Done changes its status."
 				}
 			]
 		},
@@ -360,12 +360,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613162855-0c304fq",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A gallery previews the blocks bound to entries. In kanban and gallery views, you can hide the primary key if the cover already shows the same information."
+					"Data": "In kanban and gallery views, you can hide the primary key if the cover already shows the same information."
 				}
 			]
 		},
@@ -375,7 +375,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261203123101-f8u72q8",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -403,12 +403,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261203123101-fzjizyc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A chart includes all entries that match its filters and updates when the data changes. Count entries, or sum or average a number field. Blank values are skipped, and zero is counted. When grouping by a multi-select field, an entry can appear in several groups. Expand the statistics table for the full results."
+					"Data": "A chart includes all entries that match its filters and updates when the data changes. Blank values are skipped, and zero is counted. When grouping by a multi-select field, an entry can appear in several groups."
 				}
 			]
 		},
@@ -418,7 +418,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613171129-edm1pru",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -432,12 +432,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613171129-5e9n0cc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "By default, an entry has to match every filter. To find unread books in either History or Biography, group the two categories with OR and combine that group with the Unread condition."
+					"Data": "To find unread books in either History or Biography, group the two categories with OR and combine that group with the Unread condition."
 				}
 			]
 		},
@@ -446,12 +446,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-jjsv2yc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For a relation rollup using Show original values or Show unique values, use Contains any item or Does not contain any item to test the full set. Selecting entries from the target database distinguishes identical names by ID. Keyword filters support Any, All, and None."
+					"Data": "For a relation rollup using Show original values or Show unique values, use Contains any item or Does not contain any item to test the full set. Selecting entries from the target database distinguishes identical names by ID."
 				}
 			]
 		},
@@ -460,7 +460,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-jtpgxzc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -475,13 +475,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260904022100-h1drat7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To show only entries related to the open document, choose "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -489,7 +485,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on the database block toolbar and select a relation field. A rollup of a relation also works if it uses Show original values or Show unique values. Choose one field at a time. Select it again to turn the filter off."
+					"Data": " uses a relation field to find entries linked to the current document. A rollup of a relation also works if it uses Show original values or Show unique values."
 				}
 			]
 		},
@@ -627,7 +623,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260927112821-dmce6cp",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -641,12 +637,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927112821-xoxibjc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Rules belong to the current view. Table, list, calendar, kanban, and gallery views support entry backgrounds. Table views also support coloring the property used by the condition. Property rules remain stored but do not apply in other layouts."
+					"Data": "Each view stores its own color rules. Rules that color just the cell being tested apply only in table layouts. Switching layouts preserves them."
 				}
 			]
 		},
@@ -655,12 +651,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927112821-7hfkus2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each rule evaluates its own single-field condition; rules are not combined with AND. Drag a rule by its handle to change priority, including on touch screens. The first matching rule for each property wins. A matching entry rule colors the remaining area and stops evaluation; earlier property colors are retained. Default background also counts as a match."
+					"Data": "SiYuan checks rules from top to bottom. Each rule tests a single field. The first matching rule for a field sets its color, even if that color is the default background. A matching rule for the whole entry fills the remaining area and stops further checks."
 				}
 			]
 		},
@@ -683,12 +679,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927112821-e6uldts",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For select and multi-select fields, Match first option uses the first selected option in the entry, including its default color; it does not use the order of option definitions. You can also choose a fixed built-in or custom color. Conditions use the existing filter operators and can use rendered values when available."
+					"Data": "For select and multi-select fields, Match first option uses the first selected option in the entry, including its default color; it does not use the order of option definitions. Conditions use the existing filter operators and can use rendered values when available."
 				}
 			]
 		},
@@ -697,12 +693,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927112821-ks3ham9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Colors do not change field values or filter out entries. Hidden fields can still drive rules. Incomplete conditions and rules referring to deleted fields do not apply. Copying a view copies its rules; editing one view does not change the other. Existing calendar option colors remain available as a compatible rule, and deleting all rules clears the colors."
+					"Data": "Rules can use hidden fields. Incomplete rules and rules that reference deleted fields have no effect. A copied view has an independent set of rules. Earlier calendars keep their option colors as a rule."
 				}
 			]
 		}

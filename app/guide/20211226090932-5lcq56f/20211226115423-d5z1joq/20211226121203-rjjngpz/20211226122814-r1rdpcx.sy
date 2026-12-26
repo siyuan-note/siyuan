@@ -6,7 +6,7 @@
 		"id": "20211226122814-r1rdpcx",
 		"title": "虛擬引用",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -64,12 +64,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-y38rnp9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面版將滑鼠移到有底線的文字上可預覽相符的區塊，行動版點一下即可開啟。若要保留連結，請"
+					"Data": "若要保留連結，請"
 				},
 				{
 					"Type": "NodeTextMark",

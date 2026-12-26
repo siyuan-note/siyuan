@@ -7,7 +7,7 @@
 		"id": "20230405172131-yb16aax",
 		"title": "效能最佳化",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -215,7 +215,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172204-kitngfu",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -230,7 +230,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172204-ncmh788",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -358,7 +358,7 @@
 					},
 					"Properties": {
 						"id": "20260916172814-rzr3jn3",
-						"updated": "20260916172814"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -366,12 +366,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260916172814-j9sgol5",
-								"updated": "20260916172814"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面版的 "
+									"Data": "在桌面版使用讀屏軟體時，請啟用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -407,7 +407,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 預設關閉。使用讀屏軟體時請開啟。這個設定對本機所有工作空間生效，修改後需要完全結束並重新啟動思源。部分裝置開啟後，編輯或貼上長文字會變慢"
+									"Data": "。這個設定對本機所有工作空間生效，修改後需要完全結束並重新啟動思源。部分裝置開啟後，編輯或貼上長文字會變慢"
 								}
 							]
 						}
@@ -421,7 +421,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114815-of1bnnd",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -435,13 +435,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114815-ck2ln4u",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "開啟 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -467,7 +463,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -476,7 +472,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 會檢查並整理現有索引，釋放佔用的空間。搜尋結果有遺漏時，請先檢查搜尋範圍、區塊類型和忽略規則。確認文件仍在卻找不到時，再用 "
+					"Data": " 會檢查並整理現有索引，釋放空間。搜尋結果有遺漏時，請先檢查搜尋範圍、區塊類型和忽略規則。確認文件仍在卻找不到時，再試試 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -485,7 +481,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 重新建立索引。資料多時需要等候。"
+					"Data": "。資料多時需要等候。"
 				}
 			]
 		},

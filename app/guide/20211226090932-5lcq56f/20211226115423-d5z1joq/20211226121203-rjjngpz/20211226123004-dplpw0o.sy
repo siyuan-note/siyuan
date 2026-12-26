@@ -6,7 +6,7 @@
 		"id": "20211226123004-dplpw0o",
 		"title": "範本片段",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -179,7 +179,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260904022100-yzmze6l",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -193,12 +193,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260904022100-hk0s7f1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "每次開會都需要獨立的任務表時，保留預設的 "
+					"Data": "每次開會都需要獨立的任務表時，選擇 "
 				},
 				{
 					"Type": "NodeTextMark",

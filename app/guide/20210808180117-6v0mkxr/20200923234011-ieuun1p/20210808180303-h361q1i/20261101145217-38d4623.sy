@@ -6,7 +6,7 @@
 		"id": "20261101145217-38d4623",
 		"title": "Standalone Markdown editor",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-3a481f4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -52,12 +52,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-8444f00",
-				"updated": "20261101153939"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Android, iOS, and HarmonyOS, choose SiYuan when a system file manager offers Open With for Markdown files to open the independent editor page. Document access comes from the system picker; some providers grant access only temporarily, so you may need to select the file again after restarting."
+					"Data": "On Android, iOS and HarmonyOS, you can open Markdown files in SiYuan from the system file manager. If access is temporary, select the file again after restarting."
 				}
 			]
 		},
@@ -141,12 +141,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-918e675",
-				"updated": "20261125133044"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Windows, choose SiYuan under Open with. Installing SiYuan leaves your default app unchanged. On desktop, drag a file into the editor or open it with "
+					"Data": "On desktop, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -155,7 +155,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to open a file directly. Installing SiYuan leaves the default Markdown app on Windows unchanged."
 				}
 			]
 		},
@@ -427,7 +427,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-94c2a68",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -473,12 +473,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-02a0d08",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If a local image is missing from the preview, open "
+					"Data": "If a local image is missing, allow access to its folder in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -496,7 +496,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". On desktop, select only the listed folders you want to allow for this editing session. You can return here to allow a folder you skipped."
+					"Data": ". On desktop, access lasts only for the current editing session."
 				}
 			]
 		},
@@ -528,12 +528,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-84cf6d4",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The editor can display images from HTTP or HTTPS links. Mermaid and Graphviz diagrams can preview offline. If a diagram fails to render, you see its source. Click a web or email link to open it in the system app. The editor blocks scripts, remote diagram services, audio, video, and embedded pages."
+					"Data": "The editor can display images from HTTP or HTTPS links. Mermaid and Graphviz diagrams can preview offline. If a diagram fails to render, you see its source. The editor blocks scripts, remote diagram services, audio, video, and embedded pages."
 				}
 			]
 		},
@@ -702,42 +702,27 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-snxutrf",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Appearance and font reference"
+					"Data": "Appearance and fonts"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128141055-aq201zw",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-aq201zw",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose a settings source"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261101145217-3d23d38",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-3d23d38",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The theme, font size and fonts are independent by default. If "
+					"Data": "If you can select a workspace in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -755,24 +740,9 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " offers a source selector, each can follow the workspace."
+					"Data": ", the editor can use its appearance mode, font size, and fonts."
 				}
 			]
-		},
-		{
-			"ID": "20261128141055-sqm71j7",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-sqm71j7",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When a source or font is unavailable"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261128141055-hkzzu85",
@@ -789,31 +759,16 @@
 			]
 		},
 		{
-			"ID": "20261128141055-hjy9fji",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-hjy9fji",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Fonts and platform differences"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261128141055-21rbn50",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141055-21rbn50",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set a font priority order for the interface, editor and monospaced text separately. On mobile, available fonts and weights depend on the system and WebView."
+					"Data": "On mobile, available fonts and weights depend on the system and WebView."
 				}
 			]
 		},
@@ -823,35 +778,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128091613-8yst38z",
-				"updated": "20261128091613"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Editing and navigation reference"
-				}
-			]
-		},
-		{
-			"ID": "20261101154840-193b541",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101154840-193b541",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " menu contains file commands and display settings."
+					"Data": "Editing and navigation"
 				}
 			]
 		},
@@ -866,20 +798,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Text committed in one step by an input method can be undone in one step."
-				}
-			]
-		},
-		{
-			"ID": "20261106132257-c3241d1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106132257-c3241d1",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Code blocks retain syntax highlighting while editing in instant rendering and WYSIWYG modes."
 				}
 			]
 		},

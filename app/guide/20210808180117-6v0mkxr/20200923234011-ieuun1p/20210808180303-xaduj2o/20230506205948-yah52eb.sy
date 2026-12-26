@@ -6,7 +6,7 @@
 		"id": "20230506205948-yah52eb",
 		"title": "Plugins and the marketplace",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -169,7 +169,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-ne4hl8i",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -184,12 +184,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261107023948-njpgbae",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If a package is missing from the online list, check "
+					"Data": "If a package is missing from the online list, check whether "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -198,7 +198,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and "
+					"Data": " or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -207,7 +207,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Both filters are off by default. You can enable them separately or together. SiYuan remembers them for each package type. Downloaded and update lists are unaffected."
+					"Data": " is on. SiYuan saves these filters for each package type. Downloaded and update lists are unaffected."
 				}
 			]
 		},
@@ -248,7 +248,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261222004314-apo2rb3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -280,7 +280,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Drag a handle or focus it and use the up and down arrow keys. The order is local to this device and survives enabling, disabling or updating a plugin."
+					"Data": ". To reorder with the keyboard, focus a handle and use the up and down arrow keys. The order is local to this device and survives enabling, disabling or updating a plugin."
 				}
 			]
 		},

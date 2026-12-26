@@ -7,7 +7,7 @@
 		"id": "20210808180320-gyngv2x",
 		"title": "搜索进阶",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-kj7yc3f",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-7wave7j",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -53,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）打开全局搜索，移动端点搜索图标。"
+					"Data": "）打开全局搜索。"
 				}
 			]
 		},
@@ -131,7 +131,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193351-207nxog",
-				"updated": "20261024161058"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -159,12 +159,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130093000-avmshcn",
-				"updated": "20261130093000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一个数据库可能出现在多篇文档里。用单个关键字搜索且不分组时，同一数据库只列一次。点「其他镜像」可查看它还出现在哪些文档中。"
+					"Data": "用单个关键字搜索且不分组时，同一数据库的多个镜像只占一条结果。"
 				}
 			]
 		},
@@ -173,7 +173,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260929000700-huot6nw",
-				"updated": "20260929000700"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -188,7 +188,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260929000700-kuhjj5g",
-				"updated": "20260929000700"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -211,7 +211,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 里。要单独查找分支，勾选「思维导图项块」。默认只搜索整张导图。"
+					"Data": " 里。要单独查找分支，勾选「思维导图项块」。"
 				}
 			]
 		},
@@ -369,7 +369,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193351-plms286",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -379,65 +379,14 @@
 			]
 		},
 		{
-			"ID": "20260613193351-k55b9x3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613193351-k55b9x3",
-				"updated": "20260613193351"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "比如项目改名后，可以一次找出笔记里的旧名称，再逐条或批量替换。"
-				}
-			]
-		},
-		{
 			"ID": "20260613193351-ucgzev5",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613193351-ucgzev5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"ID": "20260613193351-o9uponf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613193351-o9uponf",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20260613193351-0teytuj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613193351-0teytuj",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "搜索旧名称，打开 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "替换"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，输入新名称"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260613193351-rx5hsdr",
 					"Type": "NodeListItem",
@@ -447,7 +396,7 @@
 					},
 					"Properties": {
 						"id": "20260613193351-rx5hsdr",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -455,12 +404,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193351-e4th5pc",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在 "
+									"Data": "比如项目改名时，如果只想改文档标题，先在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -469,7 +418,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中选好要修改的内容，例如正文、文档标题、块的命名、别名或备注，再核对结果"
+									"Data": " 中限定范围，以免同时改动正文"
 								}
 							]
 						},
@@ -626,7 +575,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-buea8ec",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -641,7 +590,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261009182324-ljls7op",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -656,62 +605,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-wscenpu",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用关键字或查询语法搜索时，可以按块类型、笔记本和文档路径筛选，选择是否包含子文档，也能排序、分组或替换。直接搜块 ID 时，筛选和忽略规则仍然生效。用多个关键字搜索时，百分号、下划线和反斜杠都按原字符匹配。按文档分组只整理当前页的结果，同一篇文档的内容可能分布在多页。分组后才能按正文顺序排列。"
-				}
-			]
-		},
-		{
-			"ID": "20261114162405-1c3c4bf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261114162405-1c3c4bf",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按文档分组时，可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "分组结果"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "默认展开"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "默认折叠"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "直接搜块 ID 时，筛选和忽略规则仍然生效。用多个关键字搜索时，百分号、下划线和反斜杠都按原字符匹配。按文档分组只整理当前页的结果，同一篇文档的内容可能分布在多页。分组后才能按正文顺序排列。"
 				}
 			]
 		},
@@ -720,7 +619,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261118224805-wwex1jx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -735,12 +634,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-4yld8po",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正则搜索支持相同的筛选、分组和替换，以及按类型、创建时间和更新时间排序。不支持按相关度排序；按内容顺序仅用于文档分组内的结果。"
+					"Data": "正则搜索不支持按相关度排序。要按正文顺序排列结果，先按文档分组。"
 				}
 			]
 		},
@@ -857,7 +756,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-x5uzamc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -872,12 +771,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-o78o1c9",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存查询条件时会一并保存排序和分组方式。移动端的保存和重置入口在「更多」菜单里。"
+					"Data": "保存查询条件时会一并保存排序和分组方式。"
 				}
 			]
 		},

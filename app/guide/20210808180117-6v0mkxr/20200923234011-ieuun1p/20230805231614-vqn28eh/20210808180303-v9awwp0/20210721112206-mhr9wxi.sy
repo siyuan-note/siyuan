@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -266,7 +266,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-77frbcy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -333,7 +333,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-4pvea6y",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -347,39 +347,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261011151543-l4oq2bn",
-				"updated": "20261211132408"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Account & Sync"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sync"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", select S3, WebDAV, or Local file system and open its settings. Local file system is available only with the standard desktop and Docker kernels. Enter a path on the machine or inside the container running the kernel."
+					"Data": "Local file system is available only with the standard desktop and Docker kernels. Enter a path on the machine or inside the container running the kernel."
 				}
 			]
 		},
@@ -402,7 +375,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020224352-z87gp3i",
-				"updated": "20261211132408"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -416,16 +389,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", and choose a directory. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Test connection"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to check the connection before saving."
+					"Data": ", and choose a directory."
 				}
 			]
 		},
@@ -641,7 +605,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260905184908-022q2es",
-				"updated": "20261105042900"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -655,12 +619,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-jpha7l7",
-				"updated": "20260905184908"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose how to download assets under "
+					"Data": "The setting under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -696,7 +660,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This setting applies only to this device."
+					"Data": " applies only to this device."
 				}
 			]
 		},
@@ -705,12 +669,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-5jlxwbn",
-				"updated": "20260905184908"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Download all is the default. On-demand mode still fully syncs documents, database definitions, and the asset list. Required assets are downloaded when displaying images, audio, video, PDFs, or other content, or when opening asset links. Encrypted notebook assets still require the notebook to be unlocked."
+					"Data": "On-demand mode still fully syncs documents, database definitions, and the asset list. Required assets are downloaded when displaying images, audio, video, PDFs, or other content, or when opening asset links. Encrypted notebook assets still require the notebook to be unlocked."
 				}
 			]
 		},
@@ -805,62 +769,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230219121305-3yj6w9y",
-				"updated": "20261203182003"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Sync modes"
-				}
-			]
-		},
-		{
-			"ID": "20230219121305-p0gorey",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230219121305-p0gorey",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose a mode under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Account & Sync"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sync"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud sync mode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		},
@@ -1007,7 +921,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230219121305-n0v0nlb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1189,7 +1103,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220510105000-03p25i0",
-				"updated": "20261016111431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1201,7 +1115,7 @@
 					},
 					"Properties": {
 						"id": "20220510105000-soqifkx",
-						"updated": "20261016111431"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -1209,13 +1123,9 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220510105000-p9xg0yf",
-								"updated": "20261016111431"
+								"updated": "20261226112200"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Set the delay under "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -1250,7 +1160,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". The default is 30 seconds and the range is 30 to 43,200 seconds. Each new change restarts the timer"
+									"Data": " accepts 30 to 43,200 seconds. Each edit restarts the timer"
 								}
 							]
 						}

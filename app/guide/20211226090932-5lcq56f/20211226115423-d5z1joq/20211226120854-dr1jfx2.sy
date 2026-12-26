@@ -7,7 +7,7 @@
 		"id": "20211226120854-dr1jfx2",
 		"title": "編輯器",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -208,7 +208,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091724-sj0935a",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -222,12 +222,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-m2ossua",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "斜線選單在桌面版預設開啟，行動端預設關閉。若要在手機上使用，請開啟 "
+					"Data": "在手機上使用斜線選單，需在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -263,7 +263,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，在自訂方案中開啟斜線選單，再啟用該方案。"
+					"Data": " 的自訂方案中開啟它，再啟用該方案。"
 				}
 			]
 		},
@@ -272,7 +272,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-4gm4g2v",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -287,12 +287,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-7yj0cwc",
-				"updated": "20261030103731"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次開啟空白工作空間時，略過選擇會使用完整方案。若要調整選單，請先複製內建方案，再修改並啟用副本。拖曳項目前先清空搜尋框。方案只儲存在本機。"
+					"Data": "首次開啟空白工作空間時，略過選擇會使用完整方案。若要調整選單，請先複製內建方案，再修改並啟用副本。方案只儲存在本機。"
 				}
 			]
 		},
@@ -315,12 +315,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-wikmk7m",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "清空搜尋框後，可重設某一層級或全部選單的排序。重設不會改變項目的顯隱或停靠欄位置。"
+					"Data": "調整或重設選單順序前，請先清空搜尋框。重設順序不會改變項目的顯示狀態或停靠欄位置。"
 				}
 			]
 		},
@@ -329,12 +329,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-0vsss95",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要在另一台裝置沿用自訂方案，可匯出方案檔案，再到另一台裝置匯入並啟用。匯入會新增方案，保留原有方案和目前的選擇。"
+					"Data": "匯入方案會保留既有方案和目前的選擇。若要使用新方案，需手動啟用。"
 				}
 			]
 		},
@@ -559,7 +559,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-hqwxm9t",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -574,12 +574,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-mxsofdu",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要預設鎖定所有文件的內文，請啟用 "
+					"Data": "若只想鎖定一份文件的內文，請先關閉全域的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -615,7 +615,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。若只想鎖定一份文件，請先關閉這個選項，再於該文件選擇 "
+					"Data": "，再於該文件中啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -630,15 +630,6 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "只讀模式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "啟用"
 				},
 				{
 					"Type": "NodeText",

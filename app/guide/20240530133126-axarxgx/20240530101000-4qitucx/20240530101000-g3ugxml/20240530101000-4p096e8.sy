@@ -7,7 +7,7 @@
 		"id": "20240530101000-4p096e8",
 		"title": "ワークスペース",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -57,7 +57,7 @@
 			"Properties": {
 				"ID": "20240530101000-dy3las4",
 				"id": "20240530101000-c9x0nlh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -73,7 +73,7 @@
 			"Properties": {
 				"ID": "20240530101000-dhcolxj",
 				"id": "20240530101000-y2rv8ja",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -86,7 +86,7 @@
 					"Properties": {
 						"ID": "20240530101000-req2wqr",
 						"id": "20240530101000-zwpmazv",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -95,21 +95,12 @@
 							"Properties": {
 								"ID": "20240530101000-329zfla",
 								"id": "20240530101000-jr5t0r5",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ版では、左上のメニューの "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ワークスペース"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " から複数のワークスペースを同時に開けます"
+									"Data": "デスクトップでは複数のワークスペースを同時に開けます"
 								}
 							]
 						}
@@ -125,7 +116,7 @@
 					"Properties": {
 						"ID": "20240530101000-x400lts",
 						"id": "20240530101000-26qtta1",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -134,7 +125,7 @@
 							"Properties": {
 								"ID": "20240530101000-i8yieo6",
 								"id": "20240530101000-owkbmon",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -157,16 +148,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で切り替えを確定してから思源を開き直します。追加や削除は "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "管理"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " から行います"
+									"Data": " で切り替えを確定してから思源を開き直します"
 								}
 							]
 						}
@@ -180,7 +162,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261021005120-tctin10",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -194,30 +176,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-1ivo4l4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップ版ではフォルダー名がワークスペース名になります。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ワークスペース"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で対象のワークスペースの "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ファイルの場所を開く"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選び、場所を確認します。名前を変える前に "
+					"Data": "デスクトップ版ではフォルダー名がワークスペース名になります。名前を変える前に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -355,7 +319,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-z16yjti",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -370,12 +334,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105180144-m4p9j2c",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップの終了時にウィンドウが長時間応答しない場合、システムダイアログで待機の継続または終了を選べます。終了すると、まだカーネルに送信されていない編集が失われることがあります。ローカルカーネルの通常終了が成功した場合にのみウィンドウが閉じ、失敗した場合は開いたまま再試行できます。リモート接続を閉じてもリモートカーネルは停止しません。応答しているウィンドウは通常の保存・確認・同期の処理を行います。"
+					"Data": "デスクトップの終了時にウィンドウが長時間応答しない場合、終了を確定するとカーネルに未送信の変更が失われることがあります。ローカルカーネルが正常に終了してからウィンドウが閉じます。リモート接続を閉じてもリモートカーネルは停止しません。"
 				}
 			]
 		},

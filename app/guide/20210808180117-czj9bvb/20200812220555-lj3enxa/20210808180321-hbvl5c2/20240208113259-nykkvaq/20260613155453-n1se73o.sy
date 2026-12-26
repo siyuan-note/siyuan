@@ -6,7 +6,7 @@
 		"id": "20260613155453-n1se73o",
 		"title": "字段类型",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-unck12x",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -25,20 +25,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "按用途选择字段"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-atap4ax",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-atap4ax",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "根据这一列要记录的内容选择字段类型。下表列出了常见用途，以及各类型是否支持排序、筛选和列底部的表格计算。"
 				}
 			]
 		},
@@ -1339,7 +1325,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-h6pbeso",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1364,7 +1350,7 @@
 			},
 			"Properties": {
 				"id": "20260613155453-3mwjq4o",
-				"updated": "20261128162557"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1403,47 +1389,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "。只记一个名称时，直接填写主键文字即可"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-sdq8bse",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-sdq8bse",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-h2yehu0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-h2yehu0",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "任务只能有一个当前状态，用"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "单选"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。一篇文章可以有多个标签，用多选"
 								}
 							]
 						}
@@ -1649,7 +1594,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-n6oj93a",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1667,12 +1612,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111015242-vj5vbjq",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "日期可以从日历中选择，也可以直接输入，例如 2027-8-6、2027/8/6、2027.8.6、2027年8月6日或 20270806。时间框里输入 930 会补成 09:30。启用结束日期时，结束时间初始值与开始时间相同。要修改哪一端，就先选中对应的输入框。"
+					"Data": "日期可直接输入 2027-8-6、2027/8/6、2027.8.6、2027年8月6日或 20270806。在时间框里输入 930 会补成 09:30。"
 				}
 			]
 		},
@@ -1681,12 +1626,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-534of45",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "时间需填写完整才能保存。农历日期可在同一面板中选择。"
+					"Data": "时间需填写完整才能保存。"
 				}
 			]
 		},
@@ -1942,7 +1887,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261009034010-m7nwg3o",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1956,12 +1901,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009034010-8ihp92l",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以只填地名，只填 WGS84 坐标，或两者都填。经纬度要成对填写，用十进制度数表示。经度范围为 -180 到 180，纬度为 -90 到 90，都可以填 0。思源不会自动转换坐标。"
+					"Data": "位置字段可以只保存地名。填写 WGS84 坐标时，经纬度要成对输入，单位为十进制度。经度范围为 -180 到 180，纬度为 -90 到 90，零也是有效值。思源不会自动转换坐标。"
 				}
 			]
 		},

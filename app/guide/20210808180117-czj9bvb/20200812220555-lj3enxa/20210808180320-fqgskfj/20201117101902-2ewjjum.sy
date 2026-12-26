@@ -6,7 +6,7 @@
 		"id": "20201117101902-2ewjjum",
 		"title": "嵌入内容块",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210111224435-y1fesd1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-zud01rx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -110,30 +110,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-qr4ysb6",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果查到的是标题，可在块菜单的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入标题块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择显示标题、标题下的内容或两者。在 "
+					"Data": "嵌入标题时，是否带上标题下的正文由 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -160,7 +142,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中设置默认显示方式。"
+					"Data": " 中的设置决定。可在块菜单的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "嵌入块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "嵌入标题块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中单独调整。"
 				}
 			]
 		},

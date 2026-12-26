@@ -6,7 +6,7 @@
 		"id": "20260804171004-aiagt03",
 		"title": "AI agent",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -293,35 +293,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170027-iffmsq0",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Bring notes into a conversation"
-				}
-			]
-		},
-		{
-			"ID": "20260804170029-ruv8qrs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170029-ruv8qrs",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Agent"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " from the right dock on desktop or the main menu on mobile."
 				}
 			]
 		},
@@ -376,12 +353,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122191701-0o75l48",
-				"updated": "20261128151248"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a passage in a note and choose "
+					"Data": "A message can quote several passages from notes or the conversation. To quote part of a code block on desktop, right-click the selected code and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -390,7 +367,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". On desktop, right-click a selection inside a code block to find this command. In a conversation, quote a selection or an entire message. You can include several quotes in one message and follow each back to its source after sending."
+					"Data": "."
 				}
 			]
 		},
@@ -399,12 +376,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122191702-d2ctxp8",
-				"updated": "20261128151248"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open Quick phrases beside the input and choose a phrase to combine it with your draft. Review the result before sending. On desktop, Ctrl-click a phrase (Command-click on macOS) to send it immediately. Agent Chat and AI Edit share custom actions. Use Manage to add, edit, or delete them. In a template, {{input}} stands for the draft."
+					"Data": "Quick phrases and AI Edit share custom actions. In a template, {{input}} stands for the current draft. On desktop, Ctrl-click a phrase (Command-click on macOS) to send the message immediately."
 				}
 			]
 		},
@@ -582,7 +559,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170039-x813t3f",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -610,12 +587,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261115062149-v84vob9",
-				"updated": "20261128151248"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop and mobile, you can keep composing while a local session runs. Sending at this time queues a snapshot of the message and its references; review the queue above the input and cancel individual messages there. Messages send in order after a normal response ends, using the current model and approval settings. Stopping, an error, or switching sessions pauses the queue; return to that session and use the queue's send button to continue. Queued messages stay only in the current frontend's memory and are lost on refresh or exit. A session running in another instance allows drafting but does not accept queued messages here."
+					"Data": "Messages and their references sent while the agent is responding wait in a queue. After a normal response, they are sent in order using the model and approval settings in effect at send time. Stopping, an error or switching sessions pauses the queue. Resume it in the original session. Refreshing or exiting discards the queue. If the session is running on another device or in another window, you can only draft messages here."
 				}
 			]
 		},
@@ -1182,7 +1159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170050-oqdi4d2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1196,12 +1173,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170051-g7pwyzt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manage skills under "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1228,7 +1205,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Official skills and external skills in "
+					"Data": ", official skills and external skills in your home directory’s "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1237,7 +1214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " under your home directory are read-only. Enable external skills individually. Use workspace skills for workflows you want to edit. If a skill name or directory name conflicts, the workspace skill takes precedence."
+					"Data": " folder are read-only. Use workspace skills for workflows you want to edit. If skill or directory names conflict, the workspace skill takes precedence."
 				}
 			]
 		},
@@ -1550,7 +1527,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-1c4wqjk",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1564,12 +1541,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170055-xr887qs",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "MCP services provide external tools to the agent. Add stdio or HTTP services in "
+					"Data": "Add stdio or HTTP services in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1596,11 +1573,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", configure commands, arguments, environment variables, URLs, HTTP headers, and timeouts, and review connection status and tool count."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " This setting is for external MCP services called by the agent. To connect an external MCP client to SiYuan, see "
+					"Data": " so the agent can call external tools. To connect an external client to SiYuan, see "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1732,7 +1705,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261018102417-6nqgr74",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1779,12 +1752,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018104335-58saaee",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose search and fetch providers separately under "
+					"Data": "DeepSeek Search and Fetch share one API key in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1811,7 +1784,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The defaults are Exa search and direct fetching. DeepSeek Search and Fetch share an API key, configured separately from the chat model."
+					"Data": ". Configure it separately from the chat model."
 				}
 			]
 		},

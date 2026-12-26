@@ -6,7 +6,7 @@
 		"id": "20260804171001-semnt01",
 		"title": "语义搜索",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -163,7 +163,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170126-k37rp2l",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -238,12 +238,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128150301-9me0wvh",
-				"updated": "20261128150301"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "向量维度保留 0 即可使用模型的默认值。只有模型支持自定义维度时，才能改用其他值。"
+					"Data": "模型不支持自定义向量维度时，请将维度保留为 0。"
 				}
 			]
 		},
@@ -266,12 +266,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170133-c5bjsps",
-				"updated": "20261128150307"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开全文搜索，在搜索菜单中选择 "
+					"Data": "在全局搜索中用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -289,7 +289,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，用自己的话描述想找的内容。仍可按笔记本、路径或块类型筛选。"
+					"Data": " 查找大意相近的内容。"
 				}
 			]
 		},
@@ -410,7 +410,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170132-55xn41q",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -438,12 +438,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170137-h4kqcpr",
-				"updated": "20260804180000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "首次建立索引可能需要较长时间。可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -470,7 +470,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可以查看索引进度，包括已完成、等待中、处理失败和因长度或忽略规则跳过的块数。"
+					"Data": " 中查看进度，确认有多少块被跳过或处理失败。"
 				}
 			]
 		},

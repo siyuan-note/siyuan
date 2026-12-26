@@ -7,7 +7,7 @@
 		"id": "20240530101000-6x9ivi7",
 		"title": "テンプレートスニペット",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -177,7 +177,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260904022100-cvnck64",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -191,12 +191,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260904022100-n8kvyo2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "会議ごとに別々のタスク表が必要なら、既定の "
+					"Data": "会議ごとに別々のタスク表が必要なら、"
 				},
 				{
 					"Type": "NodeTextMark",

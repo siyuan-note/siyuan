@@ -7,7 +7,7 @@
 		"id": "20210808180303-l3qg72k",
 		"title": "Advanced search",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-vsb6coz",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-gqmcawn",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -53,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS). On mobile, tap the search icon."
+					"Data": " on macOS)."
 				}
 			]
 		},
@@ -131,7 +131,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193423-e3tpcuq",
-				"updated": "20261024161058"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -159,12 +159,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130093000-avmshen",
-				"updated": "20261130093000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you search for a single keyword in content blocks with grouping off, matching mirrors of the same database take up one result. Select Other mirrors to see the matching documents, then select a document to open its database block."
+					"Data": "When you search for a single keyword with grouping off, matching mirrors of the same database share one result."
 				}
 			]
 		},
@@ -173,7 +173,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260929000700-l9atr7g",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -220,12 +220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-hffoeea",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To find individual branches, enable Mind map item block. By default only whole maps are included."
+					"Data": "To find individual branches, enable Mind map item block."
 				}
 			]
 		},
@@ -383,7 +383,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193423-ws0z1u9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -393,65 +393,14 @@
 			]
 		},
 		{
-			"ID": "20260613193423-cq5kwkr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613193423-cq5kwkr",
-				"updated": "20260613193423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If a project changes its name, you can find the old name in your notes and replace some or all occurrences."
-				}
-			]
-		},
-		{
 			"ID": "20260613193423-6o0q64d",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613193423-6o0q64d",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"ID": "20260613193423-3lwdirc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613193423-3lwdirc",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20260613193423-8b9pf9i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613193423-8b9pf9i",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Search for the old name, open "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Replace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and enter the new name"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260613193423-rzx5n7z",
 					"Type": "NodeListItem",
@@ -461,7 +410,7 @@
 					},
 					"Properties": {
 						"id": "20260613193423-rzx5n7z",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -469,12 +418,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193423-dzmd0tb",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use "
+									"Data": "For example, when renaming a project, limit "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -483,7 +432,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to choose what to change, such as the text, document titles, block names, aliases or memos. Check the matches"
+									"Data": " to document titles if you want the body text to stay unchanged"
 								}
 							]
 						},
@@ -640,7 +589,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-lxxt1q2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -655,7 +604,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261009182324-t1r641c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -670,62 +619,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-1ulhib3",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Keyword and query syntax searches support block-type, notebook and document-path filters, including child documents, as well as sorting, grouping and replacement. Content-order sorting is available only when grouping by document. An exact block ID follows the same notebook, document-path, block-type, subtype and ignore filters. Multi-keyword searches in keyword mode match %, _ and backslashes literally. Grouping by document organizes only the current page and keeps the pagination unit of the selected search method; with block-based pagination, matches from one document can span several pages."
-				}
-			]
-		},
-		{
-			"ID": "20261114162405-28b48a6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261114162405-28b48a6",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When grouping by document, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Grouped results"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Expand by default"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Collapse by default"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "Content-order sorting is available only when grouping by document. An exact block ID follows the same notebook, document-path, block-type, subtype and ignore filters. Multi-keyword searches in keyword mode match %, _ and backslashes literally. Grouping by document organizes only the current page and keeps the pagination unit of the selected search method; with block-based pagination, matches from one document can span several pages."
 				}
 			]
 		},
@@ -734,7 +633,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261118224805-tz4wptt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -749,12 +648,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-49vls9t",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Regular expression search supports the same filters, grouping and replacement, plus type, creation-time and update-time sorting. Relevance sorting is unavailable; content-order sorting applies only within document groups."
+					"Data": "Regular expression searches cannot sort by relevance. Group results by document to sort them in content order."
 				}
 			]
 		},
@@ -871,7 +770,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-4jourou",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -886,12 +785,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-87b7poz",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Saved searches include the sort and grouping options. On mobile, open the More menu to save or reset a search."
+					"Data": "Saved searches include the sort and grouping options."
 				}
 			]
 		},

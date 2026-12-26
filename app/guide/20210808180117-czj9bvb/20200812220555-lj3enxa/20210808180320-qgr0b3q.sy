@@ -7,7 +7,7 @@
 		"id": "20210808180320-qgr0b3q",
 		"title": "自定义外观",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-wpnngjg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -64,13 +64,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508000054-oeruvuw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -96,7 +92,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中调整字号和排版。全局默认字体用于界面和未单独指定字体的内容，编辑器字体用于正文，等宽字体用于代码和行号。某个字显示不出来时，可以在字体列表中补充支持该字的字体。"
+					"Data": " 中的全局字体用于界面和没有单独设置字体的内容。缺字时，可以在相应的字体列表里补充支持该字的字体。"
 				}
 			]
 		},
@@ -105,17 +101,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-w9ul3po",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自适应宽度"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " 控制编辑区是否尽量占满可用宽度。桌面端可在文档的 "
+					"Data": "桌面端可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -133,16 +124,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中为单篇文档单独设置，选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "默认"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后重新跟随全局设置。"
+					"Data": " 中单独设置一篇文档的宽度，不影响其他文档。"
 				}
 			]
 		},
@@ -152,7 +134,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261013113128-3apehkq",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -166,12 +148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261013113128-8do51zi",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想在屏幕上看到更多内容，可以开启 "
+					"Data": "电脑和平板的桌面模式支持 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -207,7 +189,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。工具栏、页签、菜单等处的间距会缩小，编辑器字号、文档和数据库排版及导出结果保持不变。此选项默认关闭，适用于桌面端和平板的桌面模式。"
+					"Data": "。它只缩小界面间距，不影响编辑器字号、文档和数据库排版或导出结果。"
 				}
 			]
 		},
@@ -231,85 +213,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-27ee39e",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "停靠栏、状态栏和浮窗"
-				}
-			]
-		},
-		{
-			"ID": "20261105114500-f7019be",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105114500-f7019be",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "界面"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中启用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "隐藏底部状态栏"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后，还可以开启下方的悬停选项。需要查看状态栏时，把鼠标移到窗口右下角。"
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-yexgfkw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-yexgfkw",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同一组中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "显示浮动停靠栏"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 适用于隐藏的停靠栏。展开浮动侧栏或将鼠标移到窗口边缘，就能临时显示停靠栏。"
+					"Data": "块预览浮窗"
 				}
 			]
 		},
@@ -318,12 +227,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-h8pdrsr",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果浏览时总是不小心打开块预览，可在 "
+					"Data": "浏览时经常误触块预览，可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -377,7 +286,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）悬停，或关闭悬停预览。使用普通悬停时，还可调整触发延迟。"
+					"Data": "）悬停。"
 				}
 			]
 		}

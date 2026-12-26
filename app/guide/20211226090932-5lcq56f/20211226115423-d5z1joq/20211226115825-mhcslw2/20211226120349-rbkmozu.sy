@@ -6,7 +6,7 @@
 		"id": "20211226120349-rbkmozu",
 		"title": "在內容區塊中遨遊",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -40,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120415-oalx1x3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -56,7 +56,7 @@
 			"Properties": {
 				"fold": "0",
 				"id": "20211226120415-x0dza6r",
-				"updated": "20260809232000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -96,7 +96,7 @@
 					},
 					"Properties": {
 						"id": "20211226120415-miu5l7s",
-						"updated": "20211225232741"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -104,12 +104,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120415-0ailfby",
-								"updated": "20211225232741"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "編輯器頂部顯示的路徑叫「導覽路徑」。點其中的標題或文件名稱，就能回到相應位置"
+									"Data": "編輯器頂部的「導覽路徑」顯示從文件到目前區塊的層級"
 								}
 							]
 						}
@@ -234,7 +234,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120415-p3ajlx2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -380,7 +380,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260909204559-o4vhrdw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -395,13 +395,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260909204559-ci181fb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -409,7 +405,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中依日記或筆記本篩選，或排除目前文件、指定引用，結果只在目前面板暫時生效。"
+					"Data": " 中的條件只在目前面板暫時生效。"
 				}
 			]
 		},
@@ -442,7 +438,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261022133332-ng7mw26",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -456,12 +452,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022133332-9qfgdrg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在側欄或文件底部的反向連結面板開啟 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,7 +475,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。選取資料庫後，只會看到已繫結至該資料庫的來源區塊。還可以依欄位篩選。篩選結果不影響資料庫檢視或提及。"
+					"Data": " 中指定資料庫後，反向連結面板只列出綁定至該資料庫的來源區塊。篩選不影響資料庫檢視或提及。"
 				}
 			]
 		},

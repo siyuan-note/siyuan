@@ -6,7 +6,7 @@
 		"id": "20230808120348-hynr7og",
 		"title": "收集箱",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -57,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-igt0oie",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -72,12 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-5wcwm62",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要把每个条目存成一篇文档，在条目菜单中选择 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -86,7 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，指定目标笔记本或上级文档。也可以多选后一起移动。"
+					"Data": " 转入笔记时，每个条目都会单独生成一篇文档。"
 				}
 			]
 		},
@@ -95,13 +95,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-rv0s4el",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要把多个条目合并到一篇笔记中，先打开可编辑的文档，再选择 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -109,7 +105,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。内容会依次追加到文档末尾，条目标题会变成一级标题。"
+					"Data": " 会把所选条目依次追加到已打开的可编辑文档末尾，条目标题会变成一级标题。"
 				}
 			]
 		},

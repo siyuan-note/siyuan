@@ -6,7 +6,7 @@
 		"id": "20230106101434-e6g4av3",
 		"title": "工作空间",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -54,7 +54,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230109113547-eg7zbrh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -69,7 +69,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230106104300-j6nj9t2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -81,7 +81,7 @@
 					},
 					"Properties": {
 						"id": "20230109113554-izjti9n",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -89,21 +89,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113554-4ie5f15",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端可从左上角菜单的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "工作空间"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 同时打开多个工作空间"
+									"Data": "桌面端可以同时打开多个工作空间"
 								}
 							]
 						}
@@ -118,7 +109,7 @@
 					},
 					"Properties": {
 						"id": "20230109113624-du5o3e3",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -126,7 +117,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113624-zjqzh5l",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -149,12 +140,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中切换，确认后重新打开思源。要添加或移除工作空间，请用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "管理"
+									"Data": " 中切换，确认后重新打开思源"
 								}
 							]
 						}
@@ -168,7 +154,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261021005120-0xuqr9x",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -182,30 +168,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-1ud2lka",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端用文件夹名作为工作空间名。在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "工作空间"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中找到对应的工作空间，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "打开文件位置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 定位文件夹。改名前请选择 "
+					"Data": "桌面端用文件夹名作为工作空间名。改名前请选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -343,7 +311,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-z7qb6oz",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -358,12 +326,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105180144-xp0kbf6",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端退出时，如果窗口长时间无响应，可以继续等待或确认退出。确认退出可能丢失尚未发送到内核的修改。只有本机内核正常退出，窗口才会关闭。如果退出失败，可以重试。断开远程连接不会停止远程内核。"
+					"Data": "桌面端退出时，如果窗口长时间无响应，确认退出可能丢失尚未发送到内核的修改。只有本机内核正常退出，窗口才会关闭。断开远程连接不会停止远程内核。"
 				}
 			]
 		},

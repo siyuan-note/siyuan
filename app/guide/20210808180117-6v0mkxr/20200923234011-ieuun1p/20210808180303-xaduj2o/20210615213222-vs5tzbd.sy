@@ -6,7 +6,7 @@
 		"id": "20210615213222-vs5tzbd",
 		"title": "Data history",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -520,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120326-oxyzckb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -535,7 +535,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120326-dopr4db",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -550,7 +550,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220501135308-30uwxvd",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -562,7 +562,7 @@
 					},
 					"Properties": {
 						"id": "20220501135308-kwaramc",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -570,12 +570,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135308-yr7v67z",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "By default, SiYuan saves a version of each changed file every 10 minutes ("
+									"Data": "Scheduled history covers only changed files ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -584,7 +584,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "). To change the interval, use "
+									"Data": "). Even with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -620,7 +620,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Set it to "
+									"Data": " set to "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -629,7 +629,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to turn off scheduled file history"
+									"Data": ", the actions below still create file history"
 								}
 							]
 						}
@@ -1019,7 +1019,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091559-kgrtuyh",
-				"updated": "20261201172039"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1033,20 +1033,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220501133808-qv8l0rm",
-				"updated": "20261201172039"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before confirming, check the filename and version date and save a separate copy of any newer work you need."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Use the rollback button beside a history record and confirm to overwrite the existing file. Preview the record first where available. Viewing or rolling back an encrypted document requires its original notebook to be present and unlocked. Restoring a deleted encrypted notebook is a separate recovery path and also needs matching notebook/global key backups and the master password; see "
+					"Data": "Rolling back overwrites the current file. Save a separate copy of any newer work you need, then check the filename, date and preview if available. To view or roll back an encrypted document, its original notebook must exist and be unlocked. If the notebook was deleted, you also need the master password and matching backups of the notebook and global keys. See "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1391,7 +1383,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-rhii2c7",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1455,12 +1447,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120602-3fqyf3h",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To delete all file history, use "
+					"Data": "Keep any history needed to recover encrypted notebooks. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1496,16 +1488,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and its "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Purge"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " button. Alternatively, exit SiYuan before manually deleting "
+					"Data": " clears all file history. If you quit SiYuan and delete "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1514,7 +1497,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", then rebuild the history index in "
+					"Data": " manually, rebuild the history index in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1523,7 +1506,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Do not delete history you still need for encrypted-notebook recovery."
+					"Data": " afterward."
 				}
 			]
 		},
@@ -1533,7 +1516,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120602-drz9hwc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1832,53 +1815,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-nzrp6gt",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Browse data snapshot"
-				}
-			]
-		},
-		{
-			"ID": "20220615120602-13h2vpv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220615120602-13h2vpv",
-				"updated": "20260914101605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data History"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Data snapshot"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to browse local and cloud snapshots. Select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Tagged snapshots"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to see the versions you tagged."
 				}
 			]
 		},
@@ -1901,12 +1843,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927191121-n45rqtj",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter a file name or snapshot ID directly in the search box to search local snapshots. A hexadecimal ID of 7 to 40 characters is matched against snapshot ID prefixes, ignoring case."
+					"Data": "When you search local snapshots with 7 to 40 hexadecimal characters, SiYuan first checks snapshot ID prefixes, ignoring case. If no ID matches, it searches file names."
 				}
 			]
 		},
@@ -2079,7 +2021,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-cikdh3o",
-				"updated": "20261211131818"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2125,12 +2067,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102161000-d285b6d",
-				"updated": "20261211131818"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Rolling back a snapshot pauses sync and keeps a backup of the previous state. SiYuan shows a message when rollback finishes. If it fails and sync remains paused, check your documents and attachments before following the prompt to resume sync."
+					"Data": "Rolling back a snapshot pauses sync and keeps a backup of the previous state. If it fails and sync remains paused, check your documents and attachments before following the prompt to resume sync."
 				}
 			]
 		},
@@ -2647,7 +2589,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110190000-e77fae5",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2662,7 +2604,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110190000-4350115",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2694,7 +2636,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and find the plugin by display name or package name. For an uninstalled plugin, enter its full package name. Select a snapshot to inspect and preview its program and data files separately."
+					"Data": " and find the plugin by display name or package name. For an uninstalled plugin, enter its full package name."
 				}
 			]
 		},

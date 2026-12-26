@@ -6,7 +6,7 @@
 		"id": "20261029135500-7wxzqiv",
 		"title": "長期記憶",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-gfz8hnp",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -155,12 +155,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029051700-cllodkr",
-				"updated": "20261128151227"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以單獨選擇整理記憶用的模型，按模型支援的選項調整推理強度。切換對話模型不會改變這兩項設定。"
+					"Data": "切換對話模型不會改變整理記憶所用的模型和推理強度。"
 				}
 			]
 		},

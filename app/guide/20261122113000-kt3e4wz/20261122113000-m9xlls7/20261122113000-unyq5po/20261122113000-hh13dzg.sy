@@ -6,7 +6,7 @@
 		"id": "20261122113000-hh13dzg",
 		"title": "Дневник",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,30 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-pnhcnzu",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте сегодняшнюю запись через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Главное меню"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ежедневная заметка"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Сочетание "
+					"Data": "Сочетание "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -46,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (в macOS "
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -55,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ") использует последний выбранный блокнот."
+					"Data": " в macOS) открывает дневник в блокноте, который вы выбрали в прошлый раз."
 				}
 			]
 		},

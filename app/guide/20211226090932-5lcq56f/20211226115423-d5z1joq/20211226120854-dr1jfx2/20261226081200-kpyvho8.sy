@@ -7,7 +7,7 @@
 		"title": "心智圖",
 		"type": "doc",
 		"id": "20261226081200-kpyvho8",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1506,7 +1506,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-sr7kbls",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1622,12 +1622,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022181804-9n8owq8",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選取多個節點後，可以在 "
+					"Data": "調整節點 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1636,7 +1636,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中一併調整。"
+					"Data": " 時，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1695,7 +1695,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-ia87ag4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1751,13 +1751,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017113512-z8j1a4z",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1774,7 +1770,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇連線樣式。這個設定只對本機目前工作空間裡新增的心智圖生效，包括第一次把清單或頁籤轉成的心智圖。已有心智圖、複製或匯入的心智圖都保留原樣式。"
+					"Data": " 只影響本機目前工作空間中新建的心智圖，包括首次將清單或頁籤轉換成的心智圖。已有、複製或匯入的心智圖都保留原樣式，轉為清單或頁籤再轉回來也一樣。"
 				}
 			]
 		},
@@ -1783,13 +1779,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261203221303-zdm1if1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1806,16 +1798,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可為手動新增的子節點和同層節點選擇形狀。選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "跟隨主題"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可沿用心智圖主題。此偏好儲存在目前的工作空間。"
+					"Data": " 儲存在目前的工作空間，只影響手動新增的子節點和同層節點。"
 				}
 			]
 		},
@@ -1875,7 +1858,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-ct7z9gb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1904,12 +1887,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111232017-7pl98iv",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新建關聯線預設使用貝茲曲線，可能穿過其他節點。若要繞過節點和控制項，在 "
+					"Data": "貝茲曲線可能穿過其他節點。若要繞過節點和控制項，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1945,12 +1928,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261001015635-wjlw51s",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "拖曳端點可改變連接位置，也能連到另一個節點。自動避障時，無法繞開節點的位置不會儲存。若配置變更暫時擋住原本的路徑，思源會自動繞行，在空間足夠時還原設定。"
+					"Data": "自動避障時，無法繞開節點的位置不會儲存。若配置變更暫時擋住原本的路徑，思源會自動繞行，在空間足夠時還原設定。"
 				}
 			]
 		},

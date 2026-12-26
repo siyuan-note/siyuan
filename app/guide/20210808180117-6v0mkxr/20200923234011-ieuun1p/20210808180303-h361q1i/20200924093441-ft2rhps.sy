@@ -8,7 +8,7 @@
 		"title": "Formatting elements",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1060,7 +1060,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210604225457-7lq09oe",
-				"updated": "20261024171608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1100,12 +1100,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171608-ctwgnun",
-				"updated": "20261024171608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Hiding the parent path in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1132,7 +1132,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose whether embedded blocks show breadcrumbs and include the path above the document. Hiding the parent path keeps the document title and its internal structure."
+					"Data": " keeps the document title and the levels within the document in the breadcrumb."
 				}
 			]
 		},
@@ -1141,12 +1141,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171608-9eg0kvq",
-				"updated": "20261024171608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To change one embed, use "
+					"Data": "The breadcrumb options under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1155,34 +1155,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Embed Block Breadcrumb"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Embed block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show parent path in breadcrumbs"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in its block icon menu. Choose Default to follow the global settings."
+					"Data": " in the block icon menu override the global settings for that embed only."
 				}
 			]
 		},
@@ -1192,7 +1165,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210604225720-p4ywemu",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1206,7 +1179,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-uhc3zyx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1247,7 +1220,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and choose a numbering format. Override it for one document under "
+					"Data": ". Override it for one document under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3339,7 +3312,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128155719-9lzragf",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3355,7 +3328,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091509-oihpzcz",
-				"updated": "20261128160200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3369,30 +3342,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018213321-j5qp01p",
-				"updated": "20261018213321"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag the handle on the right edge of a Mermaid block to adjust its width. After reducing the width, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Layout"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Center"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " from the block menu to center the block."
+					"Data": "A Mermaid flowchart node can link to a document, block, or database entry in SiYuan."
 				}
 			]
 		},
@@ -3401,12 +3356,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213152000-thocyai",
-				"updated": "20261213152000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To open a document, block or database item from node a1 below, add "
+					"Data": "Add "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3415,7 +3370,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ on a new line at the end of the flowchart. Replace the address in quotes with the full link copied from SiYuan. Class, state, Gantt and sequence diagrams also accept SiYuan links using their respective Mermaid link syntax."
+					"Data": " on a new line at the end of the flowchart code below. Clicking a1 will take you back to the preceding paragraph. To change the destination, replace the address in quotes with a full link copied from SiYuan. Class, state, Gantt, and sequence diagrams also accept SiYuan links using their respective Mermaid syntax."
 				}
 			]
 		},

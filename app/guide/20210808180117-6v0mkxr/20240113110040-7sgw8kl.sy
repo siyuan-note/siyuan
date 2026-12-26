@@ -7,7 +7,7 @@
 		"id": "20240113110040-7sgw8kl",
 		"title": "Mobile app",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -54,7 +54,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-535lvyo",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -69,39 +69,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921090531-lx0v0bv",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Swipe right in the editor for the left sidebar and left for the right sidebar. Customize navigation in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Controls"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "Swipe right in the editor for the left sidebar and left for the right sidebar."
 				}
 			]
 		},
@@ -110,7 +83,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ik5ld3a",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -133,7 +106,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". At least one method must stay enabled."
+					"Data": "."
 				}
 			]
 		},
@@ -185,7 +158,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-nv0mbe3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -200,7 +173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-tc2uvqy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -241,16 +214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". On a phone or tablet, reopen the app after it exits. In a browser, the page reloads automatically. Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reset"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to let SiYuan pick the layout again."
+					"Data": ". On a phone or tablet, reopen the app after it exits. In a browser, the page reloads automatically."
 				}
 			]
 		},
@@ -475,7 +439,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174243-53h143k",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -630,7 +594,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174243-tm05xft",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -644,12 +608,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613174243-2fim9a2",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a notebook and path under "
+					"Data": "The path under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -685,7 +649,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " determines whether notes imported together go into separate documents or a single one."
 				}
 			]
 		},
@@ -695,7 +659,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613174243-nae40wa",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -707,7 +671,7 @@
 					},
 					"Properties": {
 						"id": "20260613174243-xiuy0dr",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -715,12 +679,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613174243-l4q7jer",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The path determines whether a batch of notes stays separate or goes into one document"
+									"Data": "Notes can only be imported into an open, unencrypted notebook"
 								}
 							]
 						},

@@ -7,7 +7,7 @@
 		"id": "20230429114837-70asb4j",
 		"title": "术语表",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -657,7 +657,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-j6668qw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -672,7 +672,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-u3wlhsg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -686,7 +686,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-crvjshi",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -698,12 +698,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429114837-x691uxl",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "停靠栏位于主界面的左侧、右侧和底部，里面的图标用来打开或收起面板。"
+							"Data": "停靠栏是主界面左侧、右侧和底部排列面板图标的区域。"
 						}
 					]
 				}
@@ -823,7 +823,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-1fw1u07",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -837,7 +837,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-pia1jz8",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -849,12 +849,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429114837-efwc1si",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "把页签移到独立窗口，可以对照两篇文档。置顶后，这个窗口会一直显示在其他窗口上方。"
+							"Data": "把页签移到独立窗口，可以对照两篇文档。"
 						}
 					]
 				}

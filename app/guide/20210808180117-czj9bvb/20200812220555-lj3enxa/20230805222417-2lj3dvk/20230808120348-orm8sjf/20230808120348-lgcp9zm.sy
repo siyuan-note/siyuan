@@ -6,7 +6,7 @@
 		"id": "20230808120348-lgcp9zm",
 		"title": "数据备份",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-zi8ct0p",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20230808120348-645onmt",
-				"updated": "20261201173223"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -123,7 +123,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-totosr9",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -131,7 +131,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-td2yby1",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -154,16 +154,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 的本地列表里找到要备份的快照，选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "标记快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，填入便于辨认的名称"
+									"Data": " 中，给要备份的本地快照加上标记"
 								}
 							]
 						}
@@ -180,7 +171,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-pa30615",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -188,12 +179,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-d2nxsko",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "切换到顶部的 "
+									"Data": "在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -202,12 +193,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，在本地列表中找到刚标记的快照，选择 "
+									"Data": " 的本地列表中 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "上传"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 刚标记的快照"
 								}
 							]
 						}
@@ -224,7 +219,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-jybz6et",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -232,30 +227,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-m0re4pa",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "上传完成后，在云端列表中确认快照已出现。手机和较窄的窗口中，可用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "本地快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 和 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "云端快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切换列表"
+									"Data": "在云端列表中确认快照已备份"
 								}
 							]
 						}

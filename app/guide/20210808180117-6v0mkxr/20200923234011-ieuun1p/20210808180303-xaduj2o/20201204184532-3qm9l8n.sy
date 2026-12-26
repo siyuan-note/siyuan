@@ -6,7 +6,7 @@
 		"id": "20201204184532-3qm9l8n",
 		"title": "Template snippets",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -179,7 +179,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260904022100-kqbyhrl",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -193,12 +193,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260904022100-vq38you",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For a separate task list at each meeting, keep the default, "
+					"Data": "For a separate task list at each meeting, choose "
 				},
 				{
 					"Type": "NodeTextMark",

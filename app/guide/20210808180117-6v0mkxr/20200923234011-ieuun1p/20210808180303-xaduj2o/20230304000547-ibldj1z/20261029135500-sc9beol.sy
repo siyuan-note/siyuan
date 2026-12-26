@@ -6,7 +6,7 @@
 		"id": "20261029135500-sc9beol",
 		"title": "Long-term memory",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-7kelad9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -155,12 +155,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029051700-5k5bwhb",
-				"updated": "20261128151227"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a model for organizing memories and, if supported, its reasoning effort. Changing your chat model leaves these settings in place."
+					"Data": "Changing the chat model leaves the model and reasoning effort used for memory processing unchanged."
 				}
 			]
 		},

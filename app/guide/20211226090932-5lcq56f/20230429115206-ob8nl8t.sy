@@ -7,7 +7,7 @@
 		"id": "20230429115206-ob8nl8t",
 		"title": "術語表",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -634,7 +634,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429115527-imhpeay",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -649,7 +649,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115527-sy9uq4j",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -663,7 +663,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-yzgxt5m",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -675,12 +675,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429115527-s4n5iji",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "停靠欄位於主介面的左側、右側和底部，其中的圖示用來開啟或收起面板。"
+							"Data": "停靠欄是主介面左側、右側和底部排列面板圖示的區域。"
 						}
 					]
 				}
@@ -800,7 +800,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429115527-fa5g1fg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -814,7 +814,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-ywq6wb9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -826,12 +826,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429115527-xozwhac",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "把分頁移到獨立視窗，可以對照兩篇文件。置頂後，這個視窗會一直顯示在其他視窗上方。"
+							"Data": "把分頁移到獨立視窗，可以對照兩篇文件。"
 						}
 					]
 				}

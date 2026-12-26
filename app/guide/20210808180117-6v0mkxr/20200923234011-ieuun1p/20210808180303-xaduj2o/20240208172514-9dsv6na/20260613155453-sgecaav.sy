@@ -6,7 +6,7 @@
 		"id": "20260613155453-sgecaav",
 		"title": "Field types",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-piff4he",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -25,20 +25,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Choose a field type"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-fj7c7pk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-fj7c7pk",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose a field type based on what you want to record. The table shows common uses and whether you can sort, filter or calculate a result at the bottom of each column."
 				}
 			]
 		},
@@ -1339,7 +1325,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-gmsny8w",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1364,7 +1350,7 @@
 			},
 			"Properties": {
 				"id": "20260613155453-xr3qxqc",
-				"updated": "20261128162556"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1403,47 +1389,6 @@
 								{
 									"Type": "NodeText",
 									"Data": " if you want to open the note from the database. For a name alone, just enter text"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-o2opwvp",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-o2opwvp",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-0kjc9ro",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-0kjc9ro",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Select"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " for a task’s current status and Multi-Select for an article’s tags"
 								}
 							]
 						}
@@ -1653,7 +1598,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-tvixbm7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1671,12 +1616,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111015242-l23mmjt",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Pick a day from the calendar or type a date, such as 2027-8-6, 2027/8/6, 2027.8.6, or 20270806. Enter the time in the adjacent field. Typing 930 gives 09:30. For a range, enable the end date and click the start or end field to choose that end of the range. The end initially uses the start date and time."
+					"Data": "You can type a date as 2027-8-6, 2027/8/6, 2027.8.6 or 20270806. Typing 930 in the time field gives 09:30."
 				}
 			]
 		},
@@ -1685,12 +1630,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-ldg4afw",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter a complete time before saving. The same panel also supports lunar dates."
+					"Data": "Enter a complete time before saving."
 				}
 			]
 		},
@@ -1946,7 +1891,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261009034010-6kd9rk5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1960,12 +1905,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009034010-0yhiv8g",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Add a field of type Location, then click a cell to edit its optional name and WGS84 coordinates. Enter both longitude and latitude in decimal degrees. Longitude ranges from -180 to 180 and latitude from -90 to 90; zero is valid. Leave both coordinates blank to save only a name. Coordinates are not converted automatically."
+					"Data": "A location can contain just a name. For WGS84 coordinates, enter longitude and latitude together in decimal degrees. Longitude ranges from -180 to 180 and latitude from -90 to 90. Zero is valid. SiYuan does not convert coordinates automatically."
 				}
 			]
 		},

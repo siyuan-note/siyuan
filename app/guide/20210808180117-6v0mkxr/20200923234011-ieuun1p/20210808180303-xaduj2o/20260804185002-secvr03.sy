@@ -6,7 +6,7 @@
 		"id": "20260804185002-secvr03",
 		"title": "Secrets and variables",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -107,7 +107,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224103-secen03",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -121,12 +121,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804224104-secen04",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Add, edit, or delete secrets and variables in "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -144,7 +144,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Each item has a name and value; secrets also have Allowed hosts. Enter exact hostnames without a scheme or port, such as "
+					"Data": ", specify the hosts allowed to use each secret. Enter complete hostnames such as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -153,7 +153,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", separated by commas, whitespace, or semicolons."
+					"Data": " without a scheme or port. Separate multiple names with commas, spaces or semicolons."
 				}
 			]
 		},

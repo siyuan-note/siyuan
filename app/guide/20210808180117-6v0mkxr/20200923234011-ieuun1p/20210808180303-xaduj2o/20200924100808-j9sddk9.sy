@@ -6,7 +6,7 @@
 		"id": "20200924100808-j9sddk9",
 		"title": "Import and export",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223639-oaxmz7d",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -204,7 +204,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511185728-as165rt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -370,7 +370,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-0hh37x1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -385,12 +385,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261002211013-n0y2i86",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When importing Markdown, footnote definitions such as [^note]: become separate numbered list items, and references such as [^note] become superscript block references. Click a reference to open its definition, and use the definition’s backlinks to return to the referring blocks."
+					"Data": "When importing Markdown, footnote definitions such as [^note]: become separate numbered list items, and references such as [^note] become superscript block references."
 				}
 			]
 		},
@@ -413,7 +413,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-nyqf6vn",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -469,12 +469,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-s3kb63s",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before confirming, check the file count, attachment size and link warnings. Links and embeds with several possible targets use the first match. Missing targets and unsupported syntax leave the original text in place."
+					"Data": "Links and embeds with several possible targets use the first match. Missing targets and unsupported syntax leave the original text in place."
 				}
 			]
 		},
@@ -498,7 +498,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511185726-nlnhhsh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -669,12 +669,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020220502-v98hoer",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can cancel before confirming. Once writing starts, you cannot cancel or close the dialog. SiYuan clears saved "
+					"Data": "Once writing starts, you cannot cancel or close the dialog. SiYuan clears saved "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -860,7 +860,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223639-0fnf9vp",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -874,12 +874,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144007-pyfmga9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose PDF or an image for reading, or Markdown, HTML or Word for further editing. Before sharing, check which subdocuments, linked documents and attachments the export includes."
+					"Data": "Before sharing an export, check which subdocuments, linked documents and attachments it includes."
 				}
 			]
 		},
@@ -950,7 +950,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220317223639-8217o1r",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1046,12 +1046,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-am4u30u",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the local desktop app, "
+					"Data": "The desktop app with a local kernel offers additional formats such as EPUB and OPML under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1069,7 +1069,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " also offers EPUB, OPML, ODT, RTF, Org-Mode, AsciiDoc, reStructuredText, Textile and MediaWiki. Word and several other formats use Pandoc. To use your own installation, select its executable under "
+					"Data": ". Word and some other formats use Pandoc. To use your own installation, select its executable in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1105,7 +1105,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-tw78l65",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1120,22 +1120,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261108001000-45919c5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Copying or exporting Markdown omits automatic heading numbers by default. To keep numbers already enabled in a document, turn on "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Include automatic heading numbers in Markdown exports"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " under "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1161,7 +1148,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Other formats are unaffected."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include automatic heading numbers in Markdown exports"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " applies to both copying and exporting Markdown. It preserves numbering already enabled in the document and leaves other formats unchanged."
 				}
 			]
 		},
@@ -1170,12 +1166,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261015174914-f8d6sn4",
-				"updated": "20261015174914"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When exporting an image, turn off the cover option to omit the cover but keep images in the body. This also applies to Copy as PNG."
+					"Data": "Image export and Copy as PNG share the same cover setting. Turning it off keeps images in the body."
 				}
 			]
 		},
@@ -1239,12 +1235,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111230000-n53cyhw",
-				"updated": "20261111230000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For each PDF export, you can choose how block references and block hyperlinks are exported in the desktop preview window or mobile print settings. The initial selection follows the global export settings. Choosing Just anchor text keeps reference labels without including the referenced content. Changes apply only to this export and do not change the global settings; the desktop preview refreshes when you change the selection."
+					"Data": "Changing how block references and block hyperlinks appear in the desktop PDF preview or mobile print settings affects only this export. Global settings stay unchanged."
 				}
 			]
 		},

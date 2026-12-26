@@ -6,7 +6,7 @@
 		"id": "20211226122707-8cr09co",
 		"title": "資料歷史",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -520,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120005-e50u8z7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -535,7 +535,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120005-zarefxu",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -550,7 +550,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220501135134-p6jpw7s",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -562,7 +562,7 @@
 					},
 					"Properties": {
 						"id": "20220501135134-8h6nsrg",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -570,12 +570,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135134-wmi0mal",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "預設每 10 分鐘為有變更的檔案儲存一次歷史紀錄（"
+									"Data": "定時儲存只為有變更的檔案產生歷史紀錄（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -584,7 +584,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "）。可在 "
+									"Data": "）。將 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -620,7 +620,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中調整間隔。設為 "
+									"Data": " 設為 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -629,7 +629,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 會停用定時儲存"
+									"Data": " 後，下列操作仍會產生歷史紀錄"
 								}
 							]
 						}
@@ -1011,7 +1011,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122720-u1qd8zw",
-				"updated": "20261217152626"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1025,12 +1025,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122720-kwrhgnd",
-				"updated": "20261217152626"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "回復會覆蓋目前檔案。請先另存要保留的新內容，再核對檔名和時間。能預覽的檔案請先預覽，確認無誤後點記錄右側的回復按鈕。檢視或回復加密文件時，原筆記本必須存在且已解鎖。如果原筆記本已刪除，還需要主密碼，以及相符的筆記本金鑰備份和全域金鑰備份，詳見"
+					"Data": "回復會覆蓋目前檔案。請先另存要保留的新內容，再核對檔名、時間和預覽內容。檢視或回復加密文件時，原筆記本必須存在且已解鎖。如果原筆記本已刪除，還需要主密碼，以及相符的筆記本金鑰備份和全域金鑰備份，詳見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1375,7 +1375,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120134-r88wlzt",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1439,12 +1439,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120134-aiy219j",
-				"updated": "20261016112108"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如需刪除全部文件歷史，可在 "
+					"Data": "清理前，請先確認復原加密筆記本時不再需要這些歷史。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1480,16 +1480,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 處點擊 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "清理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。也可先退出思源，再手動刪除 "
+					"Data": " 會清空全部文件歷史。若結束思源後手動刪除 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1498,7 +1489,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 資料夾，隨後在 "
+					"Data": " 資料夾，還需在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1507,7 +1498,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中重建歷史索引。不要刪除仍用於加密筆記本復原的歷史。"
+					"Data": " 中重建歷史索引。"
 				}
 			]
 		},
@@ -1517,7 +1508,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120134-cdqs2gt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1816,53 +1807,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120134-kbof9pl",
-				"updated": "20260927191121"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "瀏覽資料快照"
-				}
-			]
-		},
-		{
-			"ID": "20220615120134-9c01krz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220615120134-9c01krz",
-				"updated": "20260914101605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資料歷史"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資料快照"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可查看本機和雲端快照。要找手動標記過的版本，選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "標記快照"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		},
@@ -1885,12 +1835,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927191121-zbh8b1u",
-				"updated": "20260927191121"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本機快照可按檔名或快照 ID 搜尋。輸入 ID 開頭的 7 到 40 位十六進位字元時，先比對 ID，找不到再按檔名搜尋。"
+					"Data": "搜尋本機快照時，輸入 7 到 40 位十六進位字元，思源會先比對快照 ID 的開頭，不區分大小寫。若找不到符合的 ID，再依檔名搜尋。"
 				}
 			]
 		},
@@ -2049,7 +1999,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120134-7prrwzx",
-				"updated": "20261211131818"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2095,12 +2045,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102161000-3461aef",
-				"updated": "20261211131818"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "回復快照會暫停同步，並保留回復前的備份快照。完成後會顯示提示。若回復失敗後同步仍暫停，請先檢查文件與附件，再依提示恢復同步。"
+					"Data": "回復快照會暫停同步，並保留回復前的備份快照。若回復失敗後同步仍暫停，請先檢查文件與附件，再依提示恢復同步。"
 				}
 			]
 		},
@@ -2621,7 +2571,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110190000-d3c48e6",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2636,7 +2586,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110190000-7ab2dfd",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2668,7 +2618,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，依顯示名稱或套件名稱尋找外掛。已解除安裝的外掛需要輸入完整套件名稱。選取快照後，分別查看外掛程式和資料，在面板中預覽要還原的檔案。"
+					"Data": "，依顯示名稱或套件名稱尋找外掛。已解除安裝的外掛需要輸入完整套件名稱。"
 				}
 			]
 		},

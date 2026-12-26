@@ -6,7 +6,7 @@
 		"id": "20211226123154-fd5e001",
 		"title": "日記",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,30 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-c0w0zum",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主選單"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "日記"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 開啟今天的日記。使用 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -55,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）時，思源會沿用上次選取的筆記本。"
+					"Data": "）開啟日記時，思源會沿用上次選取的筆記本。"
 				}
 			]
 		},

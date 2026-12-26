@@ -6,7 +6,7 @@
 		"id": "20230805232903-erdoerp",
 		"title": "對接第三方雲端儲存",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -351,7 +351,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-cca54fs",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -365,13 +365,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614133445-uinovva",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -406,7 +402,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇服務，填寫連線資訊。"
+					"Data": " 支援下列方式。"
 				}
 			]
 		},
@@ -585,7 +581,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-2n2t5a9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -600,13 +596,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-cw1dhol",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "填好連線資訊後，選擇 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -614,7 +606,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。測試會在目標位置寫入少量暫存資料，檢查能否列出或讀回，再嘗試刪除。測試不會儲存設定或啟用同步。確認無誤後請儲存並選好雲端同步目錄。"
+					"Data": " 會在目標位置寫入少量暫存資料，檢查能否列出或讀回，再嘗試刪除。測試不會儲存設定或啟用同步。"
 				}
 			]
 		},

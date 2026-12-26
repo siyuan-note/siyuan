@@ -6,7 +6,7 @@
 		"id": "20260804190003-oidcja1",
 		"title": "OIDC ログイン",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804190001-ja00002",
-				"updated": "20260804193000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OIDC（OpenID Connect）ログインを使用すると、既存の ID プロバイダーによるシングルサインオンを、ブラウザの画面ロックパスワードと併用できます。Custom、Google、Microsoft、GitHub に対応しています。"
+					"Data": "OIDC（OpenID Connect）ログインを使用すると、既存の ID プロバイダーによるシングルサインオンを、ブラウザの画面ロックパスワードと併用できます。"
 				}
 			]
 		},
@@ -159,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804190011-ja0000c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -173,7 +173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804190012-ja0000d",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -210,7 +210,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で必要な項目を入力し、OIDC ログインを有効にします。"
+					"Data": " で ID プロバイダーとアクセスルールを設定します。"
 				}
 			]
 		},

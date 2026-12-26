@@ -6,7 +6,7 @@
 		"id": "20230304000547-ibldj1z",
 		"title": "Artificial intelligence",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-qss2syl",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -104,12 +104,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920123707-dn6uk2y",
-				"updated": "20261023110951"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ask the agent to classify, filter or score several notes using the same criteria. See "
+					"Data": "Use the agent’s "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -120,7 +120,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to configure TypeSafe System One (Jev) or the OpenAI Decisions API."
+					"Data": " to classify, filter, or score a batch of notes using the same criteria."
 				}
 			]
 		},
@@ -426,7 +426,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-24z0hpx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -500,39 +500,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123193455-ifou442",
-				"updated": "20261128145920"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI Edit"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", choose the default model and reasoning effort for AI editing. The Default effort leaves the choice to the model. Changing either option in the result panel regenerates the current task with that selection."
+					"Data": "Changing either option in the result panel regenerates the current task with that selection."
 				}
 			]
 		},

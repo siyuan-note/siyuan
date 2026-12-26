@@ -6,7 +6,7 @@
 		"id": "20200924101200-gss5vee",
 		"title": "Navigate between content blocks",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -40,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428225947-bkizd86",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			},
 			"Properties": {
 				"id": "20210428225949-bxqb5mb",
-				"updated": "20260809232000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -108,19 +108,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210428225949-em0qjd7"
+						"id": "20210428225949-em0qjd7",
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
 							"ID": "20210428225949-vmw0m2j",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210428225949-vmw0m2j"
+								"id": "20210428225949-vmw0m2j",
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The path at the top of the editor is called the breadcrumb trail. Choose a heading or document name to return to it"
+									"Data": "The breadcrumb trail at the top of the editor shows the path from the document to the current block"
 								}
 							]
 						}
@@ -249,7 +251,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101210-3qfiiat",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -399,7 +401,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260909204559-73o59yg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -414,12 +416,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260909204559-0r03n3w",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Filters in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -428,7 +430,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", filtering by daily note or notebook, excluding the current document and excluding specific references are temporary changes to the current panel."
+					"Data": " apply temporarily to the current panel only."
 				}
 			]
 		},
@@ -461,7 +463,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261022133332-4f7jodf",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -475,12 +477,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022133332-rl5m4fh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the sidebar or at the bottom of a document, open "
+					"Data": "When you select a database in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -498,7 +500,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the backlinks panel. Choose a database to see only sources linked to it."
+					"Data": ", the panel lists only source blocks linked to it."
 				}
 			]
 		},
@@ -507,12 +509,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-bsi0cti",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use field conditions to narrow the list. These filters leave database views and mentions unchanged."
+					"Data": "Filtering backlinks leaves database views and mentions unchanged."
 				}
 			]
 		},

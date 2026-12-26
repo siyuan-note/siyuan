@@ -6,7 +6,7 @@
 		"id": "20200924100744-br924ar",
 		"title": "Assets",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201210194734-v2rmiaq",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -325,7 +325,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261021003402-19jkwn2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -354,12 +354,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021003402-up66rhq",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Previews accept files up to 64 MiB and frames up to 50 million pixels on desktop or 12.5 million pixels on mobile. BigTIFF, floating-point, CMYK, and JPEG-compressed TIFF images are not supported. Unsupported files remain available for download and can be opened in an external application."
+					"Data": "Previews accept files up to 64 MiB and frames up to 50 million pixels on desktop or 12.5 million pixels on mobile. BigTIFF, floating-point, CMYK, and JPEG-compressed TIFF images are not supported."
 				}
 			]
 		},
@@ -368,7 +368,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261018221152-70wtkp3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -383,12 +383,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018221152-5v49fj9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On iOS, use "
+					"Data": "On iOS, adding a Live Photo via "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -397,7 +397,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the editor to select Live Photos from Photos. SiYuan retains the original photo and its paired video, including their original metadata."
+					"Data": " preserves both the photo and its paired video, including the original metadata."
 				}
 			]
 		},
@@ -434,7 +434,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261010134815-v9k29uo",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -559,9 +559,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261212182008-ghfozj2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Resizing an image manually overrides "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -596,7 +600,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " limits new images to a percentage of the editor width. Set it to 0 for no limit. Resizing an image manually overrides the limit for that image. Choose the default width to restore it."
+					"Data": " for that image. Choose Default in the image width menu to restore the limit."
 				}
 			]
 		},
@@ -1296,7 +1300,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230117003636-epvk98g",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1310,7 +1314,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230117003636-0buf00n",
-				"updated": "20261005192208"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1333,7 +1337,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose how to recognize text in images and whether to run OCR automatically. PaddleOCR and Tesseract work offline. Install Tesseract on your computer before using it. AI sends images to your provider."
+					"Data": ", PaddleOCR and Tesseract process images offline on your device. Install Tesseract on your computer before using it. Choosing AI sends images to your provider."
 				}
 			]
 		},
@@ -1365,12 +1369,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-4qc5uyi",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New installations use PaddleOCR with automatic recognition off. Imported models sync with the workspace. Each device can use a different provider and model."
+					"Data": "Imported models sync with the workspace. Each device can use a different provider and model."
 				}
 			]
 		},
@@ -1393,12 +1397,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-djp2v4q",
-				"updated": "20261024161816"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Detection and text box confidence thresholds must be greater than 0 and less than 1. Leave them blank to use the model’s settings. Recognition confidence ranges from 0 to 1 and defaults to 0.5. Changes apply to future runs on this device. To update an existing result, run OCR again from the image menu."
+					"Data": "Detection and text box confidence thresholds must be greater than 0 and less than 1. Leave them blank to use the model’s settings. Recognition confidence ranges from 0 to 1. Changes apply to future runs on this device. To update an existing result, run OCR again from the image menu."
 				}
 			]
 		},
@@ -1700,7 +1704,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-r2lk28b",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1715,12 +1719,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261003224949-gtf3qng",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "If AI is missing from "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1738,7 +1742,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", select AI and a model that accepts images. If AI is missing, check that AI, a provider and a model are enabled. To send a single local image to the model, choose "
+					"Data": ", check that AI, the provider, and a model that accepts images are all enabled. Using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1756,7 +1760,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the image menu."
+					"Data": " in the image menu sends the local image to that model."
 				}
 			]
 		},
@@ -1821,12 +1825,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014737-mgio4g1",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set "
+					"Data": "Setting "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1835,7 +1839,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " independently for manual and automatic AI OCR. Default follows model behavior; None disables or minimizes thinking, depending on provider and model support. Unsupported settings return an error and preserve the previous OCR result."
+					"Data": " to None may still allow minimal reasoning. If the provider or model does not support the chosen level, SiYuan reports an error and keeps the previous OCR result."
 				}
 			]
 		},

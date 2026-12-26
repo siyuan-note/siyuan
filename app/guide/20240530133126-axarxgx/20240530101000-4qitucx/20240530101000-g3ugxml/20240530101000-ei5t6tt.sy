@@ -6,7 +6,7 @@
 		"id": "20240530101000-ei5t6tt",
 		"title": "人工知能",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-bsl73zy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -100,12 +100,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920123707-x2ixv5y",
-				"updated": "20261023110951"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "複数のノートを同じ基準で分類、絞り込み、採点するには、"
+					"Data": "複数のノートを同じ基準で分類、絞り込み、採点するには、エージェントで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -116,7 +116,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に TypeSafe System One（Jev）または OpenAI Decisions API を設定します。"
+					"Data": " を使います。"
 				}
 			]
 		},
@@ -418,7 +418,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-b4z0hyu",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -492,35 +492,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123193455-n7667uj",
-				"updated": "20261128145920"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI 編集"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で、AI 編集のデフォルトモデルと思考の強さを選べます。思考の強さを「デフォルト」にすると、モデルが強さを決めます。結果パネルでモデルや思考の強さを変更すると、新しい設定で現在のタスクを再実行します。"
+					"Data": "結果パネルでモデルや思考の強さを変更すると、新しい設定で現在のタスクを再実行します。"
 				}
 			]
 		},

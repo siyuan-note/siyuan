@@ -8,7 +8,7 @@
 		"title": "Элементы форматирования",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1075,7 +1075,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-j359vw9",
-				"updated": "20261122113000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1115,12 +1115,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-kgs7us9",
-				"updated": "20261122113000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В "
+					"Data": "Если скрыть родительский путь в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1147,7 +1147,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно настроить отображение навигационной цепочки во встроенном блоке, а также включение в неё родительского пути документа. При скрытии родительского пути сохраняются имя документа и его внутренняя структура."
+					"Data": ", в навигационной цепочке останутся название и внутренняя структура документа."
 				}
 			]
 		},
@@ -1156,12 +1156,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-z96k8j8",
-				"updated": "20261122113000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для отдельного блока задайте "
+					"Data": "Параметры навигационной цепочки в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1170,34 +1170,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Встраиваемые блоковые крошки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Встраиваемый блок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать родительский путь в навигационной цепочке"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в меню значка блока. Выберите значение по умолчанию, чтобы снова использовать общие настройки."
+					"Data": " меню значка блока переопределяют общие настройки только для этого блока."
 				}
 			]
 		},
@@ -1207,7 +1180,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-sourmld",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1221,7 +1194,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-1ubi4aa",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1262,7 +1235,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и выберите формат. Для отдельного документа используйте "
+					"Data": ". Для отдельного документа используйте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3393,7 +3366,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128155719-0ee3tl3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3409,7 +3382,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-8ejfxr9",
-				"updated": "20261128160201"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3423,30 +3396,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-5qywam5",
-				"updated": "20261122113000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Можно перетащить маркер справа от блока Mermaid для изменения ширины. После уменьшения выберите в меню блока "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Макет"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Центр"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы выровнять блок по центру."
+					"Data": "Из узла блок-схемы Mermaid можно перейти к документу, блоку или записи базы данных в SiYuan."
 				}
 			]
 		},
@@ -3455,12 +3410,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213152000-p1s3o2z",
-				"updated": "20261213152000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы открывать документ, блок или запись базы данных из узла a1 на схеме ниже, добавьте в конце кода схемы отдельную строку "
+					"Data": "Добавьте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3469,7 +3424,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​. Замените адрес в кавычках полной ссылкой, скопированной из SiYuan. Для диаграмм классов, состояний, Ганта и последовательностей используйте синтаксис ссылок Mermaid для соответствующего типа диаграммы."
+					"Data": " с новой строки в конце кода схемы ниже. Нажатие на узел a1 вернёт вас к предыдущему абзацу. Чтобы изменить адрес, замените текст в кавычках полной ссылкой из SiYuan. В диаграммах классов, состояний, Ганта и последовательностей используйте синтаксис ссылок Mermaid для соответствующего типа диаграммы."
 				}
 			]
 		},

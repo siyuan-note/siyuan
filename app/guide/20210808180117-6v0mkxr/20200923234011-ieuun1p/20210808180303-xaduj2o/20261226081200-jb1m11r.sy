@@ -7,7 +7,7 @@
 		"title": "Notebooks and documents",
 		"type": "doc",
 		"id": "20261226081200-jb1m11r",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-95q01fp",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -30,12 +30,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-p7m2ubt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Under "
+					"Data": "SiYuan uses the path and template in the notebook’s "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " first. Blank values inherit the settings under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -62,16 +71,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose separate destinations for regular documents and those created from block references. To override the path or template for one notebook, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in its menu. Leave a path or the new document template blank to use the global value."
+					"Data": ". Documents created from block references can have a different destination from those created directly."
 				}
 			]
 		},
@@ -284,7 +284,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-nnfe8xe",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -332,12 +332,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922150640-l6dnc3c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The tree and the pinned section share the option to expand a parent with one click and open it with two. While children are loading, select the arrow again to cancel expansion."
+					"Data": "The tree and the pinned section share the option to expand a parent with one click and open it with two."
 				}
 			]
 		},

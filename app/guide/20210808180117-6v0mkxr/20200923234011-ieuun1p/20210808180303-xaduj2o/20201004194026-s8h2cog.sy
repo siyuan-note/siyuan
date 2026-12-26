@@ -6,7 +6,7 @@
 		"id": "20201004194026-s8h2cog",
 		"title": "Use SiYuan in a browser",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -374,7 +374,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-5ko83ba",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -403,12 +403,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022093855-9vgq1sq",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After setting a password or enabling OIDC, open "
+					"Data": "Set a lock screen password or enable OIDC to use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -444,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Choose a built-in image or upload a JPEG, PNG or WebP file of up to 10 MiB and 16 megapixels."
+					"Data": ". Custom images must be JPEG, PNG or WebP, up to 10 MiB and 16 megapixels."
 				}
 			]
 		},

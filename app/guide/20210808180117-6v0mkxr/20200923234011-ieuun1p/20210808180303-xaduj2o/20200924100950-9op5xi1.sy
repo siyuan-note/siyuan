@@ -7,7 +7,7 @@
 		"id": "20200924100950-9op5xi1",
 		"title": "Shortcuts",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -2340,7 +2340,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128162543-dhfffrp",
-				"updated": "20261128162543"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2355,12 +2355,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261011091952-wqpp0rc",
-				"updated": "20261128162556"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Assign shortcuts for “Previous database entry” and “Next database entry” under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2387,7 +2387,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", configure “Previous database entry” and “Next database entry” to switch between entries in the current preview using the source view’s filters and sort order. These shortcuts are unassigned by default and also work with an external keyboard on mobile. Navigation is available when the preview is opened from a database view; it stops at the first and last entries."
+					"Data": ". In a preview opened from a database view, navigation follows the view’s filters and sort order and stops at either end. The shortcuts also work with an external keyboard on mobile."
 				}
 			]
 		},
@@ -2730,7 +2730,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210106154056-koo4wdj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -8547,7 +8547,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210106154319-6lhdzmm",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -8902,39 +8902,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924173802-6zzgsf2",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To turn list items into headings, select the list or the items you want and use a heading shortcut from the table above. On desktop or mobile you can also choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Block icon menu"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Turn into"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Heading 1 block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or another heading level. Each selected item’s opening paragraph or heading becomes a separate heading outside the list. Later paragraphs and nested lists stay in order."
+					"Data": "To turn list items into headings, select the list or the items you want and use a heading shortcut from the table above. Each selected item’s opening paragraph or heading becomes a separate heading outside the list. Later paragraphs and nested lists stay in order."
 				}
 			]
 		},
@@ -8943,39 +8916,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-spw9si7",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For a plain paragraph, use the paragraph shortcut or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Block icon menu"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Turn into"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Paragraph block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". To remove just the list markers and keep the original block types, choose "
+					"Data": "To remove just the list markers and keep the original block types, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -11126,7 +11072,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260128161005-l4atyjc",
-				"updated": "20261128162556"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -11140,12 +11086,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261015193140-bd3r41i",
-				"updated": "20261128162556"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Assign callout shortcuts in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -11181,7 +11127,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " you can assign separate shortcuts to the Note, Tip, Important, Warning, and Caution callout blocks. All five are unassigned by default and also work with an external keyboard on mobile. Like the blockquote shortcut, they convert the current or selected blocks, or insert an empty callout when conversion is unavailable. Inside a callout, a different type changes its type; the same type removes the wrapper when it has one unfolded child, or inserts an empty callout after the current child when it has multiple children or a folded child."
+					"Data": ". They also work with an external keyboard on mobile. A shortcut converts the current or selected blocks, or inserts an empty callout when conversion is unavailable. Inside a callout, another type’s shortcut changes the type. Pressing the same shortcut removes the callout wrapper if it has a single unfolded child. Otherwise, it inserts an empty callout after the current child."
 				}
 			]
 		},

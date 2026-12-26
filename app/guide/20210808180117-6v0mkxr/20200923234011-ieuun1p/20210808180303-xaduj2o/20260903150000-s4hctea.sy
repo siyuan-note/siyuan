@@ -6,7 +6,7 @@
 		"id": "20260903150000-s4hctea",
 		"title": "Connect to a remote kernel",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -71,7 +71,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908100358-97gqv2l",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -160,12 +160,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100358-nvq3oum",
-				"updated": "20261128145920"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The connection interface lists remote connection history. Select an address to reconnect, change its trust setting, or remove the entry. Removing an entry deletes its address and trust setting without deleting server data, clearing the login session, or revoking permissions from extensions already loaded in the current connection."
+					"Data": "Removing an address from the connection history clears its trust settings. Server data, your login session, and permissions for extensions already loaded in this connection are unaffected."
 				}
 			]
 		},
@@ -174,7 +174,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908082237-ng9rmna",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -189,12 +189,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908110648-flull9v",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The three permissions below are independent and off by default. Enable only those you need for servers and documents you trust. After a successful connection, the app saves your choices locally by HTTPS address and port. Changes in the connection window or history "
+					"Data": "Enable only those you need for servers and documents you trust. After a successful connection, the app saves your choices locally by HTTPS address and port. Changes in the connection window or history "
 				},
 				{
 					"Type": "NodeTextMark",

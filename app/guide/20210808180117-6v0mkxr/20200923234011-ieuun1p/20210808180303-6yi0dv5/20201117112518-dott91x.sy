@@ -6,7 +6,7 @@
 		"id": "20201117112518-dott91x",
 		"title": "Embed content blocks",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120448-6jnrawi",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -47,7 +47,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-j88ajws",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -114,30 +114,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-h77x29q",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When a query returns headings, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Embed block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Embedded heading block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the block menu to show the headings, their contents or both. Set the default in "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -161,6 +143,24 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Embed block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to set whether embedded headings include the text beneath them. Override this for one block in its menu under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Embed block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Embedded heading block"
 				},
 				{
 					"Type": "NodeText",

@@ -6,7 +6,7 @@
 		"id": "20230805232134-3d6mx2k",
 		"title": "Search inside attachments",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818102341-c9x1xox",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -28,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", switch to "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,16 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and enter a few words from the attachment. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Type"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to narrow the search to any of these file types."
+					"Data": " searches the contents of these file types."
 				}
 			]
 		},

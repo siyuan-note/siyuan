@@ -6,7 +6,7 @@
 		"id": "20260804223002-mcpsv03",
 		"title": "MCP service",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -445,7 +445,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260926135700-qwphgrd",
-				"updated": "20261128151227"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -474,12 +474,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260926135700-ob3m8qh",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OAuth is off by default. Set a lock screen password or configure OIDC sign-in, then open "
+					"Data": "Set a lock screen password or configure OIDC sign-in, then open "
 				},
 				{
 					"Type": "NodeTextMark",

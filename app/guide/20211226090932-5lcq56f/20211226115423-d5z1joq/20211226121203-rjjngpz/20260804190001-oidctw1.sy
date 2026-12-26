@@ -6,7 +6,7 @@
 		"id": "20260804190001-oidctw1",
 		"title": "OIDC 登入",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804130001-tw00002",
-				"updated": "20260804193000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要用已有帳號登入思源，可以設定 OIDC（OpenID Connect）單點登入。可選 Google、Microsoft、GitHub，也可用 Custom 連線其他身份提供商。配置後仍可使用瀏覽器鎖定螢幕密碼。"
+					"Data": "要用已有帳號登入思源，可以設定 OIDC（OpenID Connect）單點登入。配置後仍可使用瀏覽器鎖定螢幕密碼。"
 				}
 			]
 		},
@@ -159,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804130011-tw0000c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -173,7 +173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804130012-tw0000d",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -214,7 +214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中開啟 OIDC 登入，按下方說明填寫提供商資訊和准入規則。"
+					"Data": " 中設定身分提供者和准入規則。"
 				}
 			]
 		},

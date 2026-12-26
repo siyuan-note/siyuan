@@ -9,7 +9,7 @@
 		"title": "書式要素",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1134,7 +1134,7 @@
 			"Properties": {
 				"ID": "20240530101000-9o5xpb4",
 				"id": "20240530101000-69e5xnn",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1175,7 +1175,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171629-7jfvtsh",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1203,7 +1203,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で、埋め込みブロックのパンくずの表示と、文書より上のパスを含めるかを設定できます。上位パスを隠しても、文書名と文書内の構造は表示されます。"
+					"Data": " でパンくずの上位パスを非表示にしても、文書名と文書内の階層は残ります。"
 				}
 			]
 		},
@@ -1212,12 +1212,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171629-mnsfr9m",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "個別に変更するには、埋め込みブロックのブロックアイコンメニューで "
+					"Data": "ブロックアイコンのメニューにある "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1226,34 +1226,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "埋め込みブロックのパンくずリスト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "埋め込みブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "パンくずリストに文書の上位パスを表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を設定します。既定値に戻すと全体の設定に従います。"
+					"Data": " でパンくずの設定を変えると、その埋め込みブロックに限り全体設定より優先されます。"
 				}
 			]
 		},
@@ -1264,7 +1237,7 @@
 			"Properties": {
 				"ID": "20240530101000-ai1fgmx",
 				"id": "20240530101000-qip5gt3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1278,7 +1251,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-zcuaukl",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1315,7 +1288,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をオンにして、番号の形式を選びます。現在の文書だけで切り替えるには "
+					"Data": " をオンにします。現在の文書だけで切り替えるには "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3496,7 +3469,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128155719-aupr6mg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3513,7 +3486,7 @@
 			"Properties": {
 				"ID": "20240530101000-lbctees",
 				"id": "20240530101000-9x9ue7u",
-				"updated": "20261128160201"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3527,30 +3500,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018213321-ho943st",
-				"updated": "20261018213321"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mermaid ブロックの右端にあるハンドルをドラッグすると、幅を調整できます。幅を狭めた後、ブロックメニューの "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "レイアウト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "中央揃え"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選択すると、ブロックを中央に配置できます。"
+					"Data": "Mermaid フローチャートのノードには、SiYuan の文書、ブロック、データベースの項目へのリンクを設定できます。"
 				}
 			]
 		},
@@ -3559,12 +3514,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213152000-f4sv7bf",
-				"updated": "20261213152000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下図のノード a1 からドキュメント、ブロック、データベースの項目を開くには、フローチャートの末尾に新しい行を追加し、"
+					"Data": "下図のソースの末尾に新しい行を追加して "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3573,7 +3528,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ と入力します。引用符内のアドレスを思源からコピーしたリンク全体に置き換えてください。クラス図、状態遷移図、ガントチャート、シーケンス図でも、それぞれの Mermaid のリンク構文で思源のリンクを使用できます。"
+					"Data": " と入力すると、ノード a1 から直前の段落に戻れます。リンク先を変えるには、引用符内のアドレスを SiYuan からコピーしたリンク全体に置き換えてください。クラス図、状態遷移図、ガントチャート、シーケンス図でも、それぞれの Mermaid 構文で SiYuan のリンクを使用できます。"
 				}
 			]
 		},

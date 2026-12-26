@@ -6,7 +6,7 @@
 		"id": "20260804190002-oidcen1",
 		"title": "OIDC login",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804160001-en00002",
-				"updated": "20260804193000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OIDC (OpenID Connect) login lets SiYuan use an existing identity provider for single sign-on alongside the browser lock screen password. Supported providers are Custom, Google, Microsoft, and GitHub."
+					"Data": "OIDC (OpenID Connect) login lets SiYuan use an existing identity provider for single sign-on alongside the browser lock screen password."
 				}
 			]
 		},
@@ -159,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804160011-en0000c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -173,12 +173,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804160012-en0000d",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
+					"Data": "Configure the identity provider and access rules under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -214,7 +214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", complete the configuration, and enable OIDC login."
+					"Data": "."
 				}
 			]
 		},

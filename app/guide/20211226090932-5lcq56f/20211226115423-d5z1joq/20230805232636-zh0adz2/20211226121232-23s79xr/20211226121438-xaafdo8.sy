@@ -6,7 +6,7 @@
 		"id": "20211226121438-xaafdo8",
 		"title": "資料同步",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -266,7 +266,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226121454-g3niy0i",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -333,7 +333,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-1587etm",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -347,39 +347,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261011151543-j3donul",
-				"updated": "20261016111431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "帳號與同步"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "同步"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇 S3、WebDAV 或本地檔案系統，開啟對應的服務設定。只有桌面標準核心和 Docker 核心支援本地檔案系統。請填寫執行核心的裝置或容器內的路徑。在 macOS 或 Linux 上使用本機掛載的 exFAT 卷宗時，請為思源建立專用的同步目錄，避免其他程式在裡面寫入檔案。"
+					"Data": "只有桌面標準核心和 Docker 核心支援本地檔案系統。請填寫執行核心的裝置或容器內的路徑。在 macOS 或 Linux 上使用本機掛載的 exFAT 卷宗時，請為思源建立專用的同步目錄，避免其他程式在裡面寫入檔案。"
 				}
 			]
 		},
@@ -388,7 +361,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020224352-a5ax2ei",
-				"updated": "20261211132408"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -402,16 +375,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中重新整理清單，選擇目錄。儲存前可以用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "測試連線"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 檢查連線。"
+					"Data": " 中重新整理清單，選擇目錄。"
 				}
 			]
 		},
@@ -627,7 +591,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260905184908-43b5is5",
-				"updated": "20261105042900"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -641,13 +605,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-r2oumjv",
-				"updated": "20260905184908"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -682,7 +642,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇下載方式。設定只對目前裝置生效。"
+					"Data": " 的設定只對目前裝置生效。"
 				}
 			]
 		},
@@ -691,12 +651,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-ydno2ri",
-				"updated": "20260905184908"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源預設下載全部資源檔案。改為「按需下載」後，文件、資料庫定義和資源檔案清單仍會完整同步。檢視圖片、音訊和影片、PDF 或開啟資源連結時，思源才會下載所需檔案。加密筆記本中的資源需要先解鎖才能檢視。"
+					"Data": "改為「按需下載」後，文件、資料庫定義和資源檔案清單仍會完整同步。檢視圖片、音訊和影片、PDF 或開啟資源連結時，思源才會下載所需檔案。加密筆記本中的資源需要先解鎖才能檢視。"
 				}
 			]
 		},
@@ -791,62 +751,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230219121211-f7pvncg",
-				"updated": "20261203182003"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "同步模式"
-				}
-			]
-		},
-		{
-			"ID": "20230219121211-z22snch",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230219121211-z22snch",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "帳號與同步"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "同步"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "雲端同步模式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇同步方式。"
 				}
 			]
 		},
@@ -993,7 +903,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226121454-i5h1wl1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1179,7 +1089,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220510105029-d1ufczf",
-				"updated": "20261016111431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1191,7 +1101,7 @@
 					},
 					"Properties": {
 						"id": "20220510105029-4ri0ne0",
-						"updated": "20261016111431"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -1199,13 +1109,9 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220510105029-8rsvfuv",
-								"updated": "20261016111431"
+								"updated": "20261226112200"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -1240,7 +1146,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中可以設定等待時間，預設為 30 秒，可設為 30 到 43200 秒。期間有新修改就重新計時"
+									"Data": " 可設為 30 到 43200 秒。每次修改都會重新計時"
 								}
 							]
 						}

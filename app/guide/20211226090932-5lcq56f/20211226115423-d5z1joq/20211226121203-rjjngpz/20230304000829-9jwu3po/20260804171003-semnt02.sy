@@ -6,7 +6,7 @@
 		"id": "20260804171003-semnt02",
 		"title": "語意搜尋",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -163,7 +163,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170126-8749zd5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -238,12 +238,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128150301-ejlvicd",
-				"updated": "20261128150301"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "向量維度保留 0 即可使用模型的預設值。只有模型支援自訂維度時，才能改用其他值。"
+					"Data": "模型不支援自訂向量維度時，請將維度保留為 0。"
 				}
 			]
 		},
@@ -266,12 +266,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170133-d2hod00",
-				"updated": "20261128150307"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟全文搜尋，在搜尋選單中選擇 "
+					"Data": "在全域搜尋中用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -289,7 +289,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，用自己的話描述想找的內容。仍可按筆記本、路徑或區塊類型篩選。"
+					"Data": " 尋找語意相近的內容。"
 				}
 			]
 		},
@@ -410,7 +410,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170132-sxaeb6u",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -438,12 +438,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170137-ocxpd0x",
-				"updated": "20260804180000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "首次建立索引可能需要較長時間。可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -470,7 +470,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可以查看有多少個區塊已建立索引、仍在等待或處理失敗，以及因長度或忽略規則略過的區塊數量。"
+					"Data": " 中查看進度，確認有多少區塊被略過或處理失敗。"
 				}
 			]
 		},

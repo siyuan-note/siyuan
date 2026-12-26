@@ -7,7 +7,7 @@
 		"id": "20211226120933-vnjgwwh",
 		"title": "搜尋進階",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-9mbp9xt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-wni03a7",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -53,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）開啟全域搜尋，行動版點搜尋圖示。"
+					"Data": "）開啟全域搜尋。"
 				}
 			]
 		},
@@ -131,7 +131,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193945-kyzslnl",
-				"updated": "20261024161058"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -159,12 +159,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130093000-avmshtw",
-				"updated": "20261130093000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一個資料庫可能出現在多份文件裡。用單一關鍵字搜尋且不分組時，同一個資料庫只列一次。點選「其他鏡像」可查看它還出現在哪些文件裡。"
+					"Data": "使用單一關鍵字搜尋且不分組時，同一資料庫的多個鏡像只占一筆結果。"
 				}
 			]
 		},
@@ -173,7 +173,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260929000700-1t67phl",
-				"updated": "20260929000700"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -188,7 +188,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260929000700-ba18qgo",
-				"updated": "20260929000700"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -211,7 +211,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 裡。要單獨查詢分支，勾選「心智圖項目區塊」。預設只搜尋整張心智圖。"
+					"Data": " 裡。要單獨查詢分支，勾選「心智圖項目區塊」。"
 				}
 			]
 		},
@@ -369,7 +369,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613193945-4wxkgoj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -379,65 +379,14 @@
 			]
 		},
 		{
-			"ID": "20260613193945-fkxigni",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613193945-fkxigni",
-				"updated": "20260613193945"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "比如專案改名後，可以一次找出筆記裡的舊名稱，再逐條或批次替換。"
-				}
-			]
-		},
-		{
 			"ID": "20260613193945-4hfyr20",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260613193945-4hfyr20",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"ID": "20260613193945-0ha8zyc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613193945-0ha8zyc",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20260613193945-o4p9q8d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613193945-o4p9q8d",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "搜尋舊名稱，開啟 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "替換"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，輸入新名稱"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260613193945-hf84no5",
 					"Type": "NodeListItem",
@@ -447,7 +396,7 @@
 					},
 					"Properties": {
 						"id": "20260613193945-hf84no5",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -455,12 +404,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613193945-o6gybx0",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在 "
+									"Data": "例如專案改名時，如果只想改文件標題，先在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -469,7 +418,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中選好要修改的內容，例如內文、文件標題、區塊的命名、別名或備註，再核對結果"
+									"Data": " 中限定範圍，以免同時改動內文"
 								}
 							]
 						},
@@ -626,7 +575,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-y5s0cws",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -641,7 +590,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261009182324-g42svwc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -656,62 +605,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-g6i7omp",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用關鍵字或查詢語法搜尋時，可依區塊類型、筆記本和文件路徑篩選，選擇是否包含子文件，也能排序、分組或取代。直接搜尋區塊 ID 時，篩選和忽略規則仍然生效。使用多個關鍵字搜尋時，百分號、底線和反斜線都按原字元比對。依文件分組只會整理目前這一頁，同一份文件的內容可能分布在多頁。分組後才能依正文順序排列。"
-				}
-			]
-		},
-		{
-			"ID": "20261114162405-31b1f46",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261114162405-31b1f46",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按文件分組時，可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "分組結果"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "預設展開"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "預設摺疊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "直接搜尋區塊 ID 時，篩選和忽略規則仍然生效。使用多個關鍵字搜尋時，百分號、底線和反斜線都按原字元比對。依文件分組只會整理目前這一頁，同一份文件的內容可能分布在多頁。分組後才能依正文順序排列。"
 				}
 			]
 		},
@@ -720,7 +619,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261118224805-aqzlzpg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -735,12 +634,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-ugt9zh5",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "正規表示式搜尋支援相同的篩選、分組和取代，以及依類型、建立時間和更新時間排序。不支援依相關度排序；依內容順序僅用於文件分組內的結果。"
+					"Data": "正規表示式搜尋不支援依相關度排序。若要依內文順序排列結果，請先依文件分組。"
 				}
 			]
 		},
@@ -857,7 +756,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-v138qgj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -872,12 +771,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009182324-vejc0gc",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存查詢條件時會一併儲存排序和分組方式。行動版的儲存和重設入口在「更多」選單裡。"
+					"Data": "儲存查詢條件時會一併儲存排序和分組方式。"
 				}
 			]
 		},

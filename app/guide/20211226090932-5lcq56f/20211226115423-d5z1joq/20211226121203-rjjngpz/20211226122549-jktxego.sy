@@ -7,7 +7,7 @@
 		"id": "20211226122549-jktxego",
 		"title": "快捷鍵",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -2722,7 +2722,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122652-htptsmh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -8602,7 +8602,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122652-wez4zj6",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -8957,39 +8957,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924173802-11vvysw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要把清單項目改為小標題，先選取整份清單或需要轉換的項目，再按上表的標題快捷鍵。也可在桌面端或行動裝置上選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊標選單"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "轉換為"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "一級標題區塊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，或選擇其他標題層級。所選項目的第一個段落或標題會脫離清單成為獨立標題，後續段落與子清單維持原有順序。"
+					"Data": "要把清單項目改為小標題，先選取整份清單或需要轉換的項目，再按上表的標題快速鍵。所選項目的第一個段落或標題會脫離清單成為獨立標題，後續段落與子清單維持原有順序。"
 				}
 			]
 		},
@@ -8998,39 +8971,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-9ing3p0",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要改成一般段落，使用段落快捷鍵或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "區塊標選單"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "轉換為"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "段落區塊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。只想移除項目符號、保留標題等原有格式時，選擇 "
+					"Data": "只想移除項目符號、保留標題等原有格式時，選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -9057,7 +9003,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。這些操作會保留區塊 ID、資料庫繫結與欄位值。"
+					"Data": "。這些操作會保留區塊 ID、資料庫綁定與欄位值。"
 				}
 			]
 		},
@@ -11177,7 +11123,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260128160937-uvbwubc",
-				"updated": "20261128162557"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -11191,12 +11137,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261015193140-98at8pv",
-				"updated": "20261128162557"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "五種提示區塊預設都沒有快速鍵。可在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -11232,7 +11178,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中分別設定，行動版接上外接鍵盤後也能用。按快速鍵可轉換目前區塊或選取的區塊，無法轉換時會插入空提示區塊。在提示區塊裡按另一種提示區塊的快速鍵可切換類型。再按同一快速鍵，只有一個未摺疊子區塊時會取消提示區塊，其他情況下會在目前子區塊後插入空提示區塊。"
+					"Data": " 中為提示區塊設定快速鍵後，手機或平板接上外接鍵盤也能用。快速鍵會把目前區塊或選取的區塊轉為提示區塊，無法轉換時會插入空提示區塊。在提示區塊裡按另一種提示區塊的快速鍵可切換類型。再按同一快速鍵，只有一個未摺疊子區塊時會取消提示區塊，其他情況下會在目前子區塊後插入空提示區塊。"
 				}
 			]
 		},

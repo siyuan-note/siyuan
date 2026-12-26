@@ -6,7 +6,7 @@
 		"id": "20230805232018-hgrq0ju",
 		"title": "Connect to third-party cloud storage",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -351,7 +351,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-7558xic",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -365,12 +365,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614133312-64q99zl",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a service under "
+					"Data": "The following services are supported under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -406,7 +406,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and enter the connection details."
+					"Data": "."
 				}
 			]
 		},
@@ -585,7 +585,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-2aibxui",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -600,13 +600,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-g0b78uw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enter the connection details and select "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -614,7 +610,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". SiYuan writes a small amount of temporary data to the destination, checks whether it can list or read it back, then tries to delete it. The test leaves your settings and sync switch unchanged. Save the configuration and choose a cloud sync directory."
+					"Data": " writes a small amount of temporary data to the destination, checks whether it can list or read it back, then tries to delete it. The test neither saves the configuration nor enables sync."
 				}
 			]
 		},

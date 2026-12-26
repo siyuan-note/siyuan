@@ -7,7 +7,7 @@
 		"title": "ノートブックとドキュメント",
 		"type": "doc",
 		"id": "20261226081200-en119g4",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-vn8m5xj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -30,9 +30,22 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-lfxd1wy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新規作成時はノートブックの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にあるパスとテンプレートが優先されます。空欄の項目には "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -58,16 +71,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " では、通常の新規作成とブロック参照からの新規作成で保存先を分けられます。ノートブックごとに変更するには、そのメニューから "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開きます。パスや新規文書のテンプレートが空欄の場合は全体の設定が使われます。"
+					"Data": " の全体設定が使われます。通常の新規作成とブロック参照からの新規作成で保存先を分けられます。"
 				}
 			]
 		},
@@ -276,7 +280,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-jyo7e3c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -324,12 +328,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922150640-g5u649a",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "クリックで展開し、ダブルクリックで親文書を開く設定は、文書ツリーとピン留め欄で共通です。子文書の読み込み中に矢印をもう一度押すと展開を中止できます。"
+					"Data": "クリックで展開し、ダブルクリックで親文書を開く設定は、文書ツリーとピン留め欄で共通です。"
 				}
 			]
 		},

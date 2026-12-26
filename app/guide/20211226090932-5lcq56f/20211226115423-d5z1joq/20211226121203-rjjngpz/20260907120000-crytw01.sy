@@ -6,7 +6,7 @@
 		"id": "20260907120000-crytw01",
 		"title": "加密筆記本",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -250,7 +250,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-tw00011",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -265,7 +265,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260907120000-tw00012",
-				"updated": "20260908150000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -297,7 +297,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中開啟「啟用加密筆記本」，設定主密碼並確認風險提示。建議用密碼管理員產生並儲存至少 12 位的密碼，混合使用大小寫字母、數字和符號。"
+					"Data": " 中設定主密碼時，請仔細閱讀風險提示。建議用密碼管理員產生並儲存至少 12 位的密碼，混合使用大小寫字母、數字和符號。"
 				}
 			]
 		},
@@ -461,7 +461,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-tw00022",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -736,39 +736,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260907120000-tw00030",
-				"updated": "20260908150000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "鑑權"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "加密筆記本"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可以設定閒置多少分鐘後自動鎖定。只要在目前工作空間中操作，所有已解鎖的筆記本都會重新計時。背景同步和索引不會影響計時。設為 0 可關閉自動鎖定。"
+					"Data": "在目前的工作空間中操作時，所有已解鎖的筆記本都會重新計算閒置時間。背景同步和索引不會影響計時。將自動鎖定時間設為 0 可關閉閒置鎖定。"
 				}
 			]
 		},
@@ -974,54 +947,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-tw00031",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "主密碼和金鑰備份"
-				}
-			]
-		},
-		{
-			"ID": "20260907120000-tw00041",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260907120000-tw00041",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "鑑權"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "加密筆記本"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可以修改主密碼、匯出或匯入金鑰備份。"
 				}
 			]
 		},

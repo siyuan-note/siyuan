@@ -7,7 +7,7 @@
 		"id": "20230429115711-ejbts4s",
 		"title": "Glossary",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -642,7 +642,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429120050-5xk88t9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -657,7 +657,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-scwpy3r",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -671,7 +671,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-x3pasb2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -683,12 +683,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429120050-le0yzzw",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Docks run along the left, right, and bottom edges of the main window. Use their icons to show or hide panels."
+							"Data": "Docks hold panel icons along the left, right, and bottom edges of the main window."
 						}
 					]
 				}
@@ -804,7 +804,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429120050-mgddw1u",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -818,7 +818,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-4sot7uc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -830,12 +830,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429120050-klzguje",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "Move a tab into its own window to read two documents side by side. Pin that window to keep it above other windows."
+							"Data": "Move a tab into its own window to read two documents side by side."
 						}
 					]
 				}

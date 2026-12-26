@@ -7,7 +7,7 @@
 		"id": "20230405172236-pg3l9eu",
 		"title": "Performance tips",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -215,7 +215,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172238-v4hbjbe",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -230,7 +230,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172238-udux4az",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -358,7 +358,7 @@
 					},
 					"Properties": {
 						"id": "20260916172814-we94rkx",
-						"updated": "20260916172814"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -366,12 +366,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260916172814-pdghb8i",
-								"updated": "20260916172814"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On desktop, "
+									"Data": "If you use a screen reader on desktop, turn on "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -407,7 +407,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " is off by default. Turn it on if you use a screen reader. It affects all workspaces on this device. Quit SiYuan completely and restart after changing it. On some devices, enabling it slows down editing or pasting long text"
+									"Data": ". It affects all workspaces on this device. Quit SiYuan completely and restart after changing it. On some devices, enabling it slows down editing or pasting long text"
 								}
 							]
 						}
@@ -421,7 +421,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114750-j9t49j2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -435,13 +435,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114750-qtm8i82",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -467,7 +463,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Use "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -476,7 +472,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to check and compact the existing index. For missing results, check the search scope, block types and exclusion rules first. If a document still exists but cannot be found, try "
+					"Data": " checks and compacts the existing index. For missing results, check the search scope, block types and exclusion rules first. If a document still exists but cannot be found, try "
 				},
 				{
 					"Type": "NodeTextMark",

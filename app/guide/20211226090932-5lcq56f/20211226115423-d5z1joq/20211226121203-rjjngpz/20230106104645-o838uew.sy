@@ -6,7 +6,7 @@
 		"id": "20230106104645-o838uew",
 		"title": "工作空間",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -54,7 +54,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230109113932-sal9xjf",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -69,7 +69,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230109113932-3g0ywic",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -81,7 +81,7 @@
 					},
 					"Properties": {
 						"id": "20230109113932-w8e5hz3",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -89,21 +89,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113932-id1bb5p",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面版可從左上角選單的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "工作空間"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 同時開啟多個工作空間"
+									"Data": "桌面版可同時開啟多個工作空間"
 								}
 							]
 						}
@@ -118,7 +109,7 @@
 					},
 					"Properties": {
 						"id": "20230109113932-81uif34",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -126,7 +117,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113932-y9uqtyl",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -149,12 +140,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中切換，確認後重新開啟思源。若要新增或移除工作空間，請用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "管理"
+									"Data": " 中切換，確認後重新開啟思源"
 								}
 							]
 						}
@@ -168,7 +154,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261021005120-n8bw375",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -182,30 +168,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-9cvvpgt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面版以資料夾名稱作為工作空間名稱。在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "工作空間"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中找到對應的工作空間，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "在資料夾中顯示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 找到資料夾。重新命名前請透過 "
+					"Data": "桌面版以資料夾名稱作為工作空間名稱。重新命名前請透過 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -343,7 +311,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-73w1bi1",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -358,12 +326,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105180144-kyxz93i",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面版結束時，如果視窗長時間沒有回應，可以繼續等待或確認結束。確認結束可能遺失尚未傳送到核心的修改。只有本機核心正常結束，視窗才會關閉。如果結束失敗，可以重試。斷開遠端連線不會停止遠端核心。"
+					"Data": "桌面版結束時，若視窗長時間沒有回應，確認結束可能會遺失尚未傳送至核心的修改。只有本機核心正常結束，視窗才會關閉。中斷遠端連線不會停止遠端核心。"
 				}
 			]
 		},

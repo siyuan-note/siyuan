@@ -6,7 +6,7 @@
 		"id": "20230106104821-9nfphwm",
 		"title": "Workspaces",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -54,7 +54,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230109113955-ja8w7gp",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -69,7 +69,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230109113955-471odxk",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -81,7 +81,7 @@
 					},
 					"Properties": {
 						"id": "20230109113955-4p8sitz",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -89,21 +89,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113955-25acju9",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On desktop, use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Workspaces"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " in the top left menu to open several workspaces at once"
+									"Data": "On desktop, you can open several workspaces at once"
 								}
 							]
 						}
@@ -118,7 +109,7 @@
 					},
 					"Properties": {
 						"id": "20230109113955-gi1ao5j",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -126,7 +117,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113955-hpw3tsz",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -149,16 +140,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", then reopen SiYuan. Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Manage"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to add or remove workspaces"
+									"Data": ", then reopen SiYuan"
 								}
 							]
 						}
@@ -172,7 +154,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261021005120-4o8r7y2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -186,30 +168,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-l2mj91t",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, a workspace takes its name from its folder. Under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Workspaces"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show in Folder"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " for the workspace you want to rename. Choose "
+					"Data": "On desktop, a workspace takes its name from its folder. Choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -347,7 +311,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-jldp2bc",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -362,12 +326,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105180144-g4e87db",
-				"updated": "20261128144423"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If a desktop window remains unresponsive during exit, a system dialog offers to keep waiting or confirm exit. Exiting may lose edits that have not reached the kernel. The window closes only after the local kernel accepts a normal exit; otherwise it stays open for retry. Closing a remote connection does not stop the remote kernel. Responsive windows follow the normal save, confirmation and sync process."
+					"Data": "If a desktop window stops responding during exit, confirming exit may lose edits that haven’t reached the kernel. The window closes only after the local kernel shuts down normally. Disconnecting from a remote kernel leaves it running."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20211226123216-tlxw66f",
 		"title": "視窗和分頁",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-3a8f750",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-njaud3m",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -81,15 +81,6 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "在目前分頁中開啟"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。開啟資料庫項目、搜尋或 PDF 時若不想自動分割畫面，請啟用同一組中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "開啟分頁時不分割畫面"
 				},
 				{
 					"Type": "NodeText",
@@ -173,7 +164,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204619-dyapikx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -219,12 +210,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110180000-39c7a25",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重新開啟文件時，預設會回到上次閱讀的位置。如要從頭開啟，可關閉 "
+					"Data": "單份文件的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件開啟位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以覆蓋 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -260,25 +269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。也可以在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "文件開啟位置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中單獨設定這份文件的開啟位置。這項選擇會隨文件同步，閱讀位置則由各裝置分別記錄。從區塊連結、搜尋結果、還原的分頁或瀏覽紀錄開啟時，仍會跳到指定位置。"
+					"Data": " 的設定。這項選擇會隨文件同步，閱讀位置則由各裝置分別記錄。從區塊連結、搜尋結果、還原的分頁或瀏覽紀錄開啟時，仍會跳到指定位置。"
 				}
 			]
 		},
@@ -288,7 +279,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-c8ab2a7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -302,21 +293,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809170000-5ab3282",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在分頁總覽中長按常用分頁，可將它釘選在頂端。關閉其他分頁或所有分頁時，釘選的分頁會保留。若要單獨關閉，請長按後選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "關閉"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "在分頁總覽中長按常用分頁，可將它釘選在頂端。關閉其他分頁或所有分頁時，釘選的分頁會保留。"
 				}
 			]
 		},
@@ -325,13 +307,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260613204621-nsfl544",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟動時還原分頁"
+					"Data": "分頁為什麼不見了？"
 				}
 			]
 		},
@@ -340,12 +322,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-nhdnbf9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "重新啟動後找不到上次開啟的分頁，請先檢查 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -381,7 +363,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇還原上次的分頁、還原後顯示起始頁或關閉所有分頁。"
+					"Data": "。"
 				}
 			]
 		},
@@ -414,7 +396,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260922155242-cvaq88b",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -538,12 +520,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-chpn51p",
-				"updated": "20260923114823"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在主視窗的 "
+					"Data": "從主視窗的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -561,7 +543,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選取要還原的版面配置。如果對應的視窗已開啟，思源會直接切換過去。"
+					"Data": " 還原版面配置時，如果對應的視窗已開啟，思源會直接切換過去。"
 				}
 			]
 		},
@@ -570,7 +552,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-j375giy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -584,16 +566,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "使用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 會還原選取的版面配置，"
+					"Data": " 中選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -626,7 +599,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-1xrty7u",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -644,12 +617,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260930192450-635bol5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面版開啟 "
+					"Data": "桌面版啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -685,21 +658,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，可一邊調整設定，一邊編輯文件。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ct2hwm4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-ct2hwm4",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "更改會同步到目前工作空間的其他視窗。批次清理附件或資料庫、匯入設定時，需等操作完成才能繼續編輯。"
+					"Data": " 後，變更設定仍會影響同一工作空間的其他視窗。批次清理附件或資料庫、匯入設定期間，文件會暫停編輯。"
 				}
 			]
 		}

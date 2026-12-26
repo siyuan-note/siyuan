@@ -8,7 +8,7 @@
 		"id": "20240530101000-xr22qn8",
 		"title": "外観のカスタマイズ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-2qml8e6",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -67,7 +67,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-3nufclk",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -95,7 +95,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で文字サイズとレイアウトを調整します。全体の既定フォントは画面や個別指定のない部分に、エディタ用は本文に、等幅フォントはコードと行番号に使われます。表示できない文字があれば、対応するフォントを一覧に追加します。"
+					"Data": " の全体フォントは画面とフォントを個別に指定していない部分に使われます。表示できない文字があれば、該当する一覧に対応するフォントを追加します。"
 				}
 			]
 		},
@@ -104,17 +104,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-g7533fh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "幅に合わせる"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " を有効にすると、編集領域が利用可能な幅まで広がります。デスクトップ版では文書の "
+					"Data": "デスクトップでは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -132,16 +127,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で個別に指定できます。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "デフォルト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で全体の設定に戻ります。"
+					"Data": " で現在の文書だけ幅の設定を変更できます。"
 				}
 			]
 		},
@@ -151,7 +137,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261013113128-e2px19z",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -165,9 +151,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261013113128-3hus3mv",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップとタブレットのデスクトップモードでは、"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -202,7 +192,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると、デスクトップ画面のツールバー、タブ、ナビゲーションリスト、メニュー、ダイアログの間隔が狭くなります。タブレットアプリのデスクトップモードでも利用できます。初期設定では無効で、切り替えるとすぐに反映されます。エディターの文字サイズ、文書やデータベースの内容のレイアウト、エクスポート結果、モバイル画面は変わりません。"
+					"Data": " で画面の余白を狭くできます。エディタの文字サイズ、文書やデータベースのレイアウト、エクスポート結果は変わりません。"
 				}
 			]
 		},
@@ -226,85 +216,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-dc5c38a",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドック、ステータスバー、ポップアップ"
-				}
-			]
-		},
-		{
-			"ID": "20261105114500-fba23e8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105114500-fba23e8",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップ版の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "スタイル"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "インターフェース"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "下部のステータスバーを非表示にする"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を有効にし、その下のホバー表示をオンにします。ポインターをウィンドウの右下に移すとステータスバーが現れます。"
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-9mm84sd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-9mm84sd",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同じ場所の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "フローティングドックバーを表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を有効にすると、フローティングサイドバーを開くか、ポインターをウィンドウの端に移したときに非表示のドックが一時的に現れます。"
+					"Data": "ブロックのプレビュー"
 				}
 			]
 		},
@@ -313,7 +230,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-50pgz7c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -372,7 +289,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）を押しながらのホバーに変更するか、ホバー表示を無効にできます。通常のホバーでは表示までの時間も調整できます。"
+					"Data": "）を押しながらのホバーに変更できます。"
 				}
 			]
 		}

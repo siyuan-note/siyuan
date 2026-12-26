@@ -6,7 +6,7 @@
 		"id": "20261101145217-93b3519",
 		"title": "独立した Markdown エディタ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-50f3785",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -52,12 +52,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-adaf2b3",
-				"updated": "20261101153939"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Android、iOS、HarmonyOS のモバイル版では、システムのファイル管理アプリに Markdown ファイルの「プログラムから開く」がある場合、思源を選択して独立した編集画面を開けます。文書へのアクセス権はシステムの選択画面から取得します。一時的な権限しか付与しないファイルプロバイダーでは、再起動後にファイルを選び直す必要があります。"
+					"Data": "Android、iOS、HarmonyOS では、システムのファイル管理アプリから Markdown ファイルを SiYuan で開けます。アクセス権が一時的な場合は、再起動後にファイルを選び直してください。"
 				}
 			]
 		},
@@ -141,12 +141,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-69a5cf7",
-				"updated": "20261125133044"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Windows では「プログラムから開く」で SiYuan を選べます。インストールしても既定のアプリは変わりません。デスクトップではファイルをエディタにドラッグするか、"
+					"Data": "デスクトップでは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -155,7 +155,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で開けます。"
+					"Data": " でファイルを直接開けます。SiYuan をインストールしても、Windows の Markdown 用既定アプリは変わりません。"
 				}
 			]
 		},
@@ -423,7 +423,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-93451cb",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -469,12 +469,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-18724c4",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ローカル画像がプレビューに出ないときは、"
+					"Data": "ローカル画像が表示されない場合は、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -492,7 +492,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開きます。デスクトップでは、表示されたフォルダーのうち今回の編集で画像を表示したいものだけを許可してください。見送ったフォルダーは、後からここで選び直せます。"
+					"Data": " で画像のあるフォルダーへのアクセスを許可してください。デスクトップでは今回の編集に限り有効です。"
 				}
 			]
 		},
@@ -524,12 +524,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-0744eab",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTTP または HTTPS の画像はエディター内に表示できます。Mermaid と Graphviz はオフラインでプレビューでき、表示できない場合はソースが表示されます。ウェブやメールのリンクを押すと、システムのアプリで開きます。スクリプト、外部の図表サービス、音声、動画、埋め込みページはブロックされます。"
+					"Data": "HTTP または HTTPS の画像はエディター内に表示できます。Mermaid と Graphviz はオフラインでプレビューでき、表示できない場合はソースが表示されます。スクリプト、外部の図表サービス、音声、動画、埋め込みページはブロックされます。"
 				}
 			]
 		},
@@ -698,37 +698,22 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-5pcvmhj",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外観とフォントの参照"
+					"Data": "外観とフォント"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128141055-ep3vyba",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-ep3vyba",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定の継承元を選ぶ"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261101145217-a6f4517",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-a6f4517",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -747,24 +732,9 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で設定元を選べる場合は、外観モード、文字サイズ、フォントを個別にワークスペースと連動させられます。既定ではすべて独立した設定です。"
+					"Data": " で設定元を選べる場合は、外観モード、文字サイズ、フォントをワークスペースと連動させられます。"
 				}
 			]
-		},
-		{
-			"ID": "20261128141055-oqtoprw",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-oqtoprw",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "継承元やフォントが利用できない場合"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261128141055-smyda3j",
@@ -781,31 +751,16 @@
 			]
 		},
 		{
-			"ID": "20261128141055-nq9lkl2",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-nq9lkl2",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "フォントとプラットフォームの違い"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261128141055-8rceogi",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141055-8rceogi",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "画面全体、エディター、等幅テキストのフォントは、それぞれ優先順位を指定できます。モバイルで使えるフォントや太さはシステムと WebView によって異なります。"
+					"Data": "モバイルで使えるフォントや太さはシステムと WebView によって異なります。"
 				}
 			]
 		},
@@ -815,35 +770,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128091613-urwxtxw",
-				"updated": "20261128091613"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編集とナビゲーションの参考"
-				}
-			]
-		},
-		{
-			"ID": "20261101154840-d38034b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101154840-d38034b",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ファイル操作と表示設定は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "詳細"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " メニューにあります。"
+					"Data": "編集とナビゲーション"
 				}
 			]
 		},
@@ -858,20 +790,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "入力メソッドで一度に確定した文字はまとめて元に戻せます。"
-				}
-			]
-		},
-		{
-			"ID": "20261106132257-c704600",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106132257-c704600",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "即時レンダリングモードと WYSIWYG モードでは、コードブロックの編集中も構文がハイライトされます。"
 				}
 			]
 		},

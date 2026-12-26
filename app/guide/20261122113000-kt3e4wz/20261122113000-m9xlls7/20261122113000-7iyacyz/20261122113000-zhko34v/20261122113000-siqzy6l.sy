@@ -6,7 +6,7 @@
 		"id": "20261122113000-siqzy6l",
 		"title": "Напоминания в WeChat",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -140,7 +140,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-4ko1mkj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -157,7 +157,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-bojrcug",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -315,7 +315,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-udgqnqv",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -323,7 +323,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-msbsq9o",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -337,12 +337,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " и укажите дату и время в будущем. Для отмены снова откройте напоминание блока и выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Удалить"
+									"Data": " и укажите дату и время в будущем"
 								}
 							]
 						}

@@ -7,7 +7,7 @@
 		"id": "20230405155631-leo4vc6",
 		"title": "性能优化",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -214,7 +214,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405171407-ltaakx8",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -229,7 +229,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405171539-llfg8mm",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -357,7 +357,7 @@
 					},
 					"Properties": {
 						"id": "20260916172814-5e0pyui",
-						"updated": "20260916172814"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -365,12 +365,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260916172814-s8fpf6v",
-								"updated": "20260916172814"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端的 "
+									"Data": "在桌面端使用读屏软件时，请启用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -406,7 +406,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 默认关闭。使用读屏软件时请开启。这个设置对本机所有工作空间生效，修改后需要完全退出并重新启动思源。部分设备开启后，编辑或粘贴长文本会变慢"
+									"Data": "。这个设置对本机所有工作空间生效，修改后需要完全退出并重新启动思源。部分设备开启后，编辑或粘贴长文本会变慢"
 								}
 							]
 						}
@@ -420,7 +420,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114421-fq73tbi",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -434,13 +434,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114436-jm8dekc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "打开 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -466,7 +462,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -475,7 +471,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 会检查并整理现有索引，释放占用的空间。搜索结果缺漏时，先检查搜索范围、块类型和忽略规则。确认文档仍在但查不到时，再用 "
+					"Data": " 会检查并整理现有索引，释放空间。搜索结果缺漏时，先检查搜索范围、块类型和忽略规则。确认文档仍在但查不到时，再试试 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -484,7 +480,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 重新建立索引。数据较多时需要等待。"
+					"Data": "。数据较多时需要等待。"
 				}
 			]
 		},

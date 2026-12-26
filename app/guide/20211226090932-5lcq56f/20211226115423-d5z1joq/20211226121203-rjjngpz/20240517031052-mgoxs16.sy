@@ -6,7 +6,7 @@
 		"id": "20240517031052-mgoxs16",
 		"title": "發布服務",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -48,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613195451-38ecvdn",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -259,12 +259,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613195451-7dqqb9c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設為「保護」或「私密」時需要設定密碼。文件還會繼承上層文件和筆記本的密碼、隱藏及禁止發布規則。"
+					"Data": "文件會繼承上層文件和筆記本的密碼、隱藏及禁止發布規則。"
 				}
 			]
 		},

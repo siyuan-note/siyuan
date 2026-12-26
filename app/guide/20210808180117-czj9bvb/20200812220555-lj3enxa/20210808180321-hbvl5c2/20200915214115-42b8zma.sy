@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201210194734-lr6v0s2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -330,7 +330,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261021003402-yv0wj4m",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -377,12 +377,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021003402-g9phpj1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "预览支持不超过 64 MiB 的文件，单帧上限为桌面端 5000 万像素、移动端 1250 万像素。暂不支持 BigTIFF、浮点、CMYK 和 JPEG 压缩的 TIFF 图片。不支持预览的文件仍可下载并使用外部应用打开。"
+					"Data": "预览支持不超过 64 MiB 的文件，单帧上限为桌面端 5000 万像素、移动端 1250 万像素。暂不支持 BigTIFF、浮点、CMYK 和 JPEG 压缩的 TIFF 图片。"
 				}
 			]
 		},
@@ -391,7 +391,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261018221152-tpxbk0c",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -406,12 +406,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018221152-76xy9qt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 iOS 客户端中，使用编辑器的 "
+					"Data": "在 iOS 上用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -420,7 +420,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 从相册选择实况照片。思源保留原图及配对视频，包括原始元数据。"
+					"Data": " 添加实况照片时，思源会保留原图、配对视频和原始元数据。"
 				}
 			]
 		},
@@ -457,7 +457,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261010134815-nlwueda",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -582,9 +582,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261212182008-7hzaqol",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手动调整图片尺寸后，这张图片就不再受 "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -619,7 +623,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 按编辑器宽度的百分比限制新图片的显示宽度。设为 0 可取消限制。手动调整尺寸会解除这张图片的限制，在图片宽度菜单中选「默认」可恢复。"
+					"Data": " 限制。在图片宽度菜单中选「默认」可恢复限制。"
 				}
 			]
 		},
@@ -1337,7 +1341,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230117002036-vmc0mx4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1351,7 +1355,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230117002059-ssmlejt",
-				"updated": "20261005192208"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1374,7 +1378,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择识别方式，并决定是否自动识别。PaddleOCR 和 Tesseract 在本地离线运行。使用 Tesseract 前，要先在电脑上安装它。选择 AI 会把图片发给提供商，详见下文。"
+					"Data": " 中选择 PaddleOCR 或 Tesseract 时，图片在本机离线识别。Tesseract 需先在电脑上安装。选择 AI 会把图片发给提供商。"
 				}
 			]
 		},
@@ -1406,12 +1410,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-g1auy8e",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次使用时默认选择 PaddleOCR，自动识别默认关闭。导入的模型随工作空间同步，识别方式和模型可在每台设备上单独选择。"
+					"Data": "导入的模型随工作空间同步，识别方式和模型可在每台设备上单独选择。"
 				}
 			]
 		},
@@ -1434,12 +1438,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-7ff50je",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "检测阈值和文本框置信度阈值要大于 0、小于 1，留空时使用模型的设置。识别置信度阈值可设为 0 到 1，默认是 0.5。阈值只对本机今后的识别生效。要更新已有结果，请从图片菜单重新识别。"
+					"Data": "检测阈值和文本框置信度阈值要大于 0、小于 1，留空时使用模型的设置。识别置信度阈值可设为 0 到 1。阈值只对本机今后的识别生效。要更新已有结果，请从图片菜单重新识别。"
 				}
 			]
 		},
@@ -1741,7 +1745,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-q4np9m7",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1756,12 +1760,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261003224949-weus2iw",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "如果 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1779,7 +1783,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择 AI 和支持图片输入的模型。看不到 AI 选项时，检查是否已启用 AI、提供商和模型。要识别一张图片，可以从图片菜单选择 "
+					"Data": " 中没有 AI 选项，请检查 AI 功能、提供商和支持图片输入的模型是否都已启用。图片菜单中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1797,7 +1801,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。这会把本地图片发送给所选模型。"
+					"Data": " 会把本地图片发给所选模型。"
 				}
 			]
 		},
@@ -1834,12 +1838,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014737-hcikh93",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "把 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1848,7 +1852,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可以分别设置手动和自动识别的推理强度。默认由模型决定。选择「无」会关闭或尽量减少推理。如果提供商或模型不支持所选强度，思源会提示错误并保留原结果。"
+					"Data": " 设为「无」时，模型可能仍会进行少量推理。如果提供商或模型不支持所选强度，思源会提示错误并保留原结果。"
 				}
 			]
 		},

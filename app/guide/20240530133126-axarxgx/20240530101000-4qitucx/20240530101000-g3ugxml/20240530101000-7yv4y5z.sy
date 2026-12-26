@@ -7,7 +7,7 @@
 		"id": "20240530101000-7yv4y5z",
 		"title": "ウィンドウとタブ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-5b80d49",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-o3gz54q",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -85,16 +85,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をオフにします。データベースの項目、検索、PDF などを開くときの自動分割は、同じ場所の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "タブを開くときに分割表示しない"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で防げます。"
+					"Data": " をオフにします。"
 				}
 			]
 		},
@@ -179,7 +170,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204552-tm8kqnq",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -225,12 +216,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110180000-d57ccd2",
-				"updated": "20261128144608"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文書を開き直すと、前回読んでいた位置に戻ります。先頭から開きたい場合は "
+					"Data": "文書ごとの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "その他"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメントを開く位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -266,25 +275,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をオフにします。文書ごとに変えるには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "その他"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ドキュメントを開く位置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で選びます。この設定は文書と同期され、閲覧位置は端末別に記録されます。ブロックリンク、検索結果、タブの復元、戻る・進む操作では指定の位置に移動します。"
+					"Data": " より優先されます。この設定は文書と同期され、閲覧位置は端末別に記録されます。ブロックリンク、検索結果、タブの復元、戻る・進む操作では指定の位置に移動します。"
 				}
 			]
 		},
@@ -294,7 +285,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-4b69882",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -308,21 +299,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809170000-af2044f",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タブ一覧でよく使うタブを長押しすると先頭に固定できます。「他のタブを閉じる」「すべてのタブを閉じる」を使っても固定したタブは残ります。個別に閉じるには、長押しして "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "閉じる"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。"
+					"Data": "タブ一覧でよく使うタブを長押しすると先頭に固定できます。「他のタブを閉じる」「すべてのタブを閉じる」を使っても固定したタブは残ります。"
 				}
 			]
 		},
@@ -331,13 +313,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260613204554-fzmwd6k",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "起動時のタブの復元"
+					"Data": "タブが消えたときは"
 				}
 			]
 		},
@@ -346,9 +328,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-kfiw8eb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "再起動後に前回のタブが見当たらない場合は、"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -383,7 +369,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で、前回のタブを復元する、復元してスタートページを開く、またはすべて閉じる動作を選びます。"
+					"Data": " を確認してください。"
 				}
 			]
 		},
@@ -416,7 +402,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260922155242-vua2yiz",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -540,7 +526,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-k4faa32",
-				"updated": "20260923114823"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -563,7 +549,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " からレイアウトを選びます。すでに開いている場合はそのウィンドウに切り替わります。"
+					"Data": " からレイアウトを復元するとき、対応するウィンドウがすでに開いていれば、そのウィンドウに切り替わります。"
 				}
 			]
 		},
@@ -572,7 +558,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-hc8rau9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -587,20 +573,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "使用する"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶと保存済みの配置を復元します。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
 					"TextMarkTextContent": "更新"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選ぶと現在の配置で上書きします。"
+					"Data": " を選ぶと、保存済みの配置が現在のウィンドウの状態で上書きされます。"
 				}
 			]
 		},
@@ -624,7 +601,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-sbtyvdc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -642,12 +619,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260930192450-wdavx3g",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップでは "
+					"Data": "デスクトップで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -683,21 +660,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると、設定を確認しながら文書を編集できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-wf1wcmg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-wf1wcmg",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "変更は同じワークスペースのほかのウィンドウにも反映されます。添付ファイルやデータベースの一括整理中と設定のインポート中は編集が一時停止します。"
+					"Data": " を有効にしても、変更は同じワークスペースのほかのウィンドウにも反映されます。添付ファイルやデータベースの一括整理中と設定のインポート中は文書を編集できません。"
 				}
 			]
 		}

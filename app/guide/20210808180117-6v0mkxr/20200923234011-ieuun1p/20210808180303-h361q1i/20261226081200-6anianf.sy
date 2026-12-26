@@ -7,7 +7,7 @@
 		"title": "Mind maps",
 		"type": "doc",
 		"id": "20261226081200-6anianf",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1506,7 +1506,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-00aln26",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1622,12 +1622,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-vrnts6z",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Adjust several nodes at once under "
+					"Data": "When adjusting node width under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1636,7 +1636,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Use "
+					"Data": ", use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1645,7 +1645,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to undo the current adjustment, or "
+					"Data": " to undo the current adjustment or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1695,7 +1695,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-kuq9j6z",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1751,13 +1751,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017113512-rxzvh9f",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1774,7 +1770,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " you can choose the style used when creating a map or converting a list or tabs to a map for the first time. This preference is saved locally in the current workspace and is not included in cloud sync. Changing it does not affect existing maps. Copies, imports, and maps converted to lists or tabs and back retain their original style."
+					"Data": " applies only to new maps in this workspace on this device, including the first time you convert a list or tabs to a map. Existing, copied, or imported maps keep their style, even after conversion to a list or tabs and back."
 				}
 			]
 		},
@@ -1783,13 +1779,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261203221303-2snvxty",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1806,16 +1798,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose a shape for new child and sibling nodes. Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Follow theme"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to use the map’s theme. The preference is saved in the current workspace and applies when you add nodes by hand."
+					"Data": " is saved in the current workspace and applies only to child and sibling nodes you add by hand."
 				}
 			]
 		},
@@ -1875,7 +1858,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161816-b13pkc3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1904,12 +1887,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111232017-xz95pen",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New relationships use a Bézier curve that can cross other nodes. To route around nodes and controls, select "
+					"Data": "A Bézier curve can cross other nodes. To route around nodes and controls, select "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1945,12 +1928,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261001015635-yca6fy3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag an endpoint to change its position or attach it to another node. Automatic routing only saves positions that allow a clear path. If a layout change blocks your route, SiYuan uses a temporary detour and restores your settings when space permits."
+					"Data": "Automatic routing only saves positions that allow a clear path. If a layout change blocks your route, SiYuan uses a temporary detour and restores your settings when space permits."
 				}
 			]
 		},

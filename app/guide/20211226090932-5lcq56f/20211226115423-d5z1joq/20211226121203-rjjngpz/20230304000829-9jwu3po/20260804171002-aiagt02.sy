@@ -6,7 +6,7 @@
 		"id": "20260804171002-aiagt02",
 		"title": "AI 智能體",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -293,35 +293,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170027-qlngedh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "在對話中引用筆記"
-				}
-			]
-		},
-		{
-			"ID": "20260804170029-pspglb3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170029-pspglb3",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面版的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "智能體"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 位於右側停靠欄，行動版則在主選單中。"
 				}
 			]
 		},
@@ -376,12 +353,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122191701-d0lta4q",
-				"updated": "20261128151248"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在筆記中選取文字，點選 "
+					"Data": "一則訊息可以引用筆記或對話中的多段文字。桌面版若要引用程式碼區塊的一部分，選取程式碼後從右鍵選單選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -390,7 +367,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。在桌面端選取程式碼區塊中的片段後，從右鍵選單選擇此項。在對話中可以選取一段話引用，也可以引用整則訊息。一則訊息能帶多段引用，傳送後點選引用可回到原文。"
+					"Data": "。"
 				}
 			]
 		},
@@ -399,12 +376,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122191702-u9aq6oi",
-				"updated": "20261128151248"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點「快捷片語」可把常用指令加到草稿裡。範本中的 "
+					"Data": "快捷片語與智慧編輯共用自訂動作，範本中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -413,7 +390,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 代表目前草稿。電腦上按住 Ctrl（macOS 為 Command）點選短語會直接傳送。快捷短語與智慧編輯共用自訂動作，可以在「管理」中修改。"
+					"Data": " 代表目前草稿。在電腦上按住 Ctrl（macOS 為 Command）點選片語會直接傳送訊息。"
 				}
 			]
 		},
@@ -568,7 +545,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170039-1z57i1s",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -596,12 +573,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261115062149-f8gk17z",
-				"updated": "20261128151248"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "智能體回答時，你可以繼續發訊息。訊息和引用會在輸入框上方排隊，可以逐條取消。目前回覆結束後，思源會按順序傳送，使用傳送時的模型和批准設定。停止、出錯或切換會話會暫停佇列。回到原會話，點佇列上方的傳送按鈕即可繼續。重新整理或結束會遺失排隊中的訊息。如果會話正在其他裝置或視窗執行，這裡只能寫草稿。"
+					"Data": "智能體回覆期間傳送的訊息和引用會先排隊。回覆正常結束後，思源依序傳送，使用傳送時的模型和批准設定。停止、出錯或切換會話會暫停佇列，回到原會話後可繼續傳送。重新整理或結束會遺失排隊中的訊息。如果會話正在其他裝置或視窗執行，這裡只能寫草稿。"
 				}
 			]
 		},
@@ -1149,7 +1126,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170050-vzu9h83",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1163,7 +1140,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170051-ygu80rw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1195,7 +1172,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可管理三類技能。官方技能和使用者家目錄 "
+					"Data": " 中，官方技能和使用者家目錄 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1204,7 +1181,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 下的外部技能為唯讀，外部技能需要逐一啟用。要編輯或重複使用自己的流程，請用工作空間技能。技能名稱或目錄名稱衝突時，會優先使用工作空間技能。"
+					"Data": " 下的外部技能為唯讀。若要編輯自己的流程，請使用工作空間技能。技能名稱或目錄名稱衝突時，工作空間技能優先。"
 				}
 			]
 		},
@@ -1526,7 +1503,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-vppxnqj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1540,12 +1517,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170055-yibcbj8",
-				"updated": "20261217152626"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要讓智能體呼叫外部工具，在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1572,7 +1549,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中新增 stdio 或 HTTP 服務。這裡可以填寫啟動命令或服務位址，並檢視連線狀態和工具數量。要從其他應用存取思源，請參閱"
+					"Data": " 中新增 stdio 或 HTTP 服務後，智能體就能呼叫外部工具。若要讓其他應用程式存取思源，請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1704,7 +1681,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261018102417-6a7ncw2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1751,7 +1728,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018104335-t9urpxi",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1783,7 +1760,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中分別選擇搜尋和擷取服務。預設使用 Exa 搜尋和直接擷取。DeepSeek 的搜尋和擷取共用一把 API 金鑰，與對話模型分開設定。"
+					"Data": " 中，DeepSeek 的搜尋和擷取共用一把 API 金鑰，與對話模型分開設定。"
 				}
 			]
 		},

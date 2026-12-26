@@ -6,7 +6,7 @@
 		"id": "20260907120000-cryen01",
 		"title": "Encrypted notebooks",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -250,7 +250,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00011",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -265,12 +265,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260907120000-en00012",
-				"updated": "20260908150000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
+					"Data": "Read the risk notice when setting a master password in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -297,7 +297,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", turn on Enable encrypted notebook, set and confirm the master password, and acknowledge the risk notice. Use a password manager to generate and store a strong password of at least 12 characters with uppercase and lowercase letters, digits, and symbols."
+					"Data": ". Use a password manager to generate and store a strong password of at least 12 characters with uppercase and lowercase letters, digits, and symbols."
 				}
 			]
 		},
@@ -465,7 +465,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00022",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -740,39 +740,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260907120000-en00030",
-				"updated": "20260908150000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set the idle period under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Authentication"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Encrypted Notebook"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". User interface activity in the current workspace refreshes the timer for every unlocked encrypted notebook; background synchronization, indexing, and other tasks do not. Set it to 0 to disable auto-lock."
+					"Data": "Activity in the current workspace resets the idle timer for every unlocked notebook. Background tasks such as sync and indexing leave the timer running. Set the timeout to 0 to turn off locking on idle."
 				}
 			]
 		},
@@ -978,54 +951,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00031",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Master password and key backup"
-				}
-			]
-		},
-		{
-			"ID": "20260907120000-en00041",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260907120000-en00041",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Change the password and export or import keys under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Authentication"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Encrypted Notebook"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		},

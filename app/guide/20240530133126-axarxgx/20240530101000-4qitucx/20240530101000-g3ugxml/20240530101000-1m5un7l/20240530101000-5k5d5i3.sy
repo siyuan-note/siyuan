@@ -7,7 +7,7 @@
 		"id": "20240530101000-5k5d5i3",
 		"title": "アセットの内容検索",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"Properties": {
 				"ID": "20240530101000-ao948gk",
 				"id": "20240530101000-8d3pmzu",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -26,7 +26,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で "
+					"Data": " の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -35,16 +35,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に切り替え、添付ファイル内の語句を入力します。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "種類"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で次のファイル形式に絞り込めます。"
+					"Data": " で、次の形式のファイルの本文を検索できます。"
 				}
 			]
 		},

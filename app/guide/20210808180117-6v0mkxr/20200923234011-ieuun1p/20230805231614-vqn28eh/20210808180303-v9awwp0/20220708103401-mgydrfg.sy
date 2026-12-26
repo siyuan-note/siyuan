@@ -6,7 +6,7 @@
 		"id": "20220708103401-mgydrfg",
 		"title": "Data backup",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708103921-qto3e6p",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20220708103921-cdo52rq",
-				"updated": "20261201173238"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -123,7 +123,7 @@
 					},
 					"Properties": {
 						"id": "20220708103921-zjs6xun",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -131,12 +131,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708103921-utd4r4b",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Open "
+									"Data": "In "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -154,16 +154,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", find the snapshot to back up in the local pane, click its "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tag Snapshot"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " action, and enter a tag"
+									"Data": ", tag the local snapshot you want to back up"
 								}
 							]
 						}
@@ -180,7 +171,7 @@
 					},
 					"Properties": {
 						"id": "20220708103921-8683oue",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -188,12 +179,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708103921-mqrg0q3",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Switch to "
+									"Data": "Under "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -202,12 +193,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " at the top, find the tagged snapshot in the local pane, and click "
+									"Data": ", use "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Upload"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " on the local snapshot you just tagged"
 								}
 							]
 						}
@@ -224,7 +219,7 @@
 					},
 					"Properties": {
 						"id": "20220708103921-mcdvar5",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -232,30 +227,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708103921-t0fi1cl",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "After uploading, view the backed-up tagged snapshot in the cloud pane; in narrow windows and on mobile, use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Local snapshot"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Cloud snapshot"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to switch between the lists"
+									"Data": "Check that the snapshot appears in the cloud list"
 								}
 							]
 						}

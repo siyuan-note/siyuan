@@ -6,7 +6,7 @@
 		"id": "20211010212318-3wx2kqb",
 		"title": "Virtual references",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -64,12 +64,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-zb3ltc5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, hover over the underlined text to preview the matching block. On mobile, tap to open it. To keep a link in the note, "
+					"Data": "To keep a link in the note, "
 				},
 				{
 					"Type": "NodeTextMark",

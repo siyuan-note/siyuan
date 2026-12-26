@@ -7,7 +7,7 @@
 		"id": "20240530101000-wo49zvq",
 		"title": "データ同期",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -275,7 +275,7 @@
 			"Properties": {
 				"ID": "20240530101000-a9tnmh8",
 				"id": "20240530101000-0goc24t",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -343,7 +343,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-f2vsvp5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -357,35 +357,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261011151543-94ddrfk",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "アカウントと同期"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "同期"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で S3、WebDAV、ローカルファイルシステムのいずれかを選び、接続設定を開きます。ローカルファイルシステムはデスクトップ標準カーネルと Docker カーネルで利用できます。macOS または Linux でローカルにマウントした exFAT ボリュームを使う場合は、SiYuan 専用の同期フォルダーを作成し、ほかのアプリが書き込まないようにしてください。"
+					"Data": "ローカルファイルシステムはデスクトップ標準カーネルと Docker カーネルで利用できます。macOS または Linux でローカルにマウントした exFAT ボリュームを使う場合は、SiYuan 専用の同期フォルダーを作成し、ほかのアプリが書き込まないようにしてください。"
 				}
 			]
 		},
@@ -408,7 +385,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020224352-291guwm",
-				"updated": "20261211132408"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -422,16 +399,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の一覧を更新してディレクトリを選びます。保存前に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "接続テスト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で接続を確認できます。"
+					"Data": " の一覧を更新してディレクトリを選びます。"
 				}
 			]
 		},
@@ -647,7 +615,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260905184908-ntlbfyd",
-				"updated": "20261105042900"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -661,7 +629,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-civg0pm",
-				"updated": "20260905184908"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -698,7 +666,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でダウンロード方法を選びます。この設定は端末ごとに保存されます。"
+					"Data": " の設定は端末ごとに保存されます。"
 				}
 			]
 		},
@@ -707,12 +675,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-8ks0rt1",
-				"updated": "20260905184908"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "既定のモードはすべてダウンロードです。必要時にダウンロードするモードでも、ドキュメント、データベース定義、リソースファイルの一覧は完全に同期されます。画像、音声、動画、PDF などの表示時やリソースへのリンクを開く際に、必要なファイルがダウンロードされます。暗号化ノートブックのリソースにアクセスするには、引き続きロック解除が必要です。"
+					"Data": "必要時にダウンロードするモードでも、ドキュメント、データベース定義、リソースファイルの一覧は完全に同期されます。画像、音声、動画、PDF などの表示時やリソースへのリンクを開く際に、必要なファイルがダウンロードされます。暗号化ノートブックのリソースにアクセスするには、引き続きロック解除が必要です。"
 				}
 			]
 		},
@@ -808,59 +776,12 @@
 			"Properties": {
 				"ID": "20240530101000-sa83wf1",
 				"id": "20240530101000-01df0kh",
-				"updated": "20261203182003"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "同期モード"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-lmow4gl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-frum6h7",
-				"id": "20240530101000-lmow4gl",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "アカウントと同期"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "同期"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "クラウド同期モード"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で同期方法を選びます。"
 				}
 			]
 		},
@@ -1015,7 +936,7 @@
 			"Properties": {
 				"ID": "20240530101000-q5e6vx7",
 				"id": "20240530101000-ayipniy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1208,7 +1129,7 @@
 			"Properties": {
 				"ID": "20240530101000-n0hjtca",
 				"id": "20240530101000-b3qw7ig",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1221,7 +1142,7 @@
 					"Properties": {
 						"ID": "20240530101000-5mcca2s",
 						"id": "20240530101000-o8qcws7",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -1230,7 +1151,7 @@
 							"Properties": {
 								"ID": "20240530101000-4drsllw",
 								"id": "20240530101000-l4xj1ow",
-								"updated": "20261016111431"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -1267,7 +1188,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で待ち時間を設定します。既定は 30 秒で、30～43,200 秒の範囲で変更できます。変更が加わるたびに計時がやり直されます"
+									"Data": " は 30～43,200 秒の範囲で設定できます。編集するたびに計り直されます"
 								}
 							]
 						}

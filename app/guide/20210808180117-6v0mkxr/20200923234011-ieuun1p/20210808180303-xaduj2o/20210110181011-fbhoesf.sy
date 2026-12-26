@@ -6,7 +6,7 @@
 		"id": "20210110181011-fbhoesf",
 		"title": "Daily notes",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,30 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-c3b8z4r",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open today’s note from "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Main Menu"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Daily Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". The shortcut "
+					"Data": "The daily note shortcut "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -55,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) uses the last notebook you selected."
+					"Data": " on macOS) uses the last notebook you chose."
 				}
 			]
 		},

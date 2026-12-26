@@ -6,7 +6,7 @@
 		"id": "20200822191536-rm6hwid",
 		"title": "窗口和页签",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-d150748",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-48f9nps",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -81,15 +81,6 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "在当前页签中打开"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。打开数据库条目、搜索或 PDF 时若不想自动分屏，启用同一组中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "打开页签时不分屏"
 				},
 				{
 					"Type": "NodeText",
@@ -173,7 +164,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204349-qlvuia3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -219,12 +210,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110180000-673fb24",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重新打开文档时，默认接着上次的位置阅读。关闭 "
+					"Data": "单篇文档的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档打开位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以覆盖 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -260,25 +269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，文档会从头打开。想为某篇文档单独设置，打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "文档打开位置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，选择恢复上次位置、从头打开或跟随默认设置。这个选择会随文档同步，阅读位置则由每台设备各自记录。通过块链接、搜索结果、恢复页签或前进后退打开时，仍会跳到指定位置。"
+					"Data": " 的设置。这个选择随文档同步，阅读位置由每台设备各自记录。通过块链接、搜索结果、恢复页签或前进后退打开时，仍会跳到指定位置。"
 				}
 			]
 		},
@@ -288,7 +279,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-705decd",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -302,21 +293,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809170000-ab8f6ff",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在页签概览中长按常用页签，可以把它钉在顶部。关闭其他页签或全部页签时，钉住的页签会保留。要单独关闭它，长按后选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "关闭"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "在页签概览中长按常用页签，可以把它钉在顶部。关闭其他页签或全部页签时，钉住的页签会保留。"
 				}
 			]
 		},
@@ -325,13 +307,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260613204557-mvypn09",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "启动时恢复页签"
+					"Data": "页签为什么不见了？"
 				}
 			]
 		},
@@ -340,12 +322,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-69ujbgk",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "重启后找不到上次打开的页签，先检查 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -381,7 +363,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择恢复上次的页签、恢复后显示起始页或关闭所有页签。"
+					"Data": "。"
 				}
 			]
 		},
@@ -414,7 +396,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260922155242-z5t2n3l",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -538,12 +520,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-v64m1ym",
-				"updated": "20260923114823"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在主窗口的 "
+					"Data": "从主窗口的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -561,7 +543,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择要恢复的布局。如果对应窗口已经打开，思源会直接切换过去。"
+					"Data": " 恢复布局时，如果对应的窗口已打开，思源会直接切换过去。"
 				}
 			]
 		},
@@ -570,7 +552,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-sujwuib",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -584,16 +566,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "使用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 会恢复选中的布局，"
+					"Data": " 中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -626,7 +599,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-4myh8mr",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -644,12 +617,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260930192450-lqv7jpo",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端开启 "
+					"Data": "桌面端启用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -685,21 +658,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，可一边调整设置，一边编辑文档。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-nn655nt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-nn655nt",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "更改会同步到当前工作空间的其他窗口。批量清理附件或数据库、导入设置时，需等操作完成才能继续编辑。"
+					"Data": " 后，修改设置仍会影响同一工作空间的其他窗口。批量清理附件或数据库、导入设置期间，文档会暂停编辑。"
 				}
 			]
 		}

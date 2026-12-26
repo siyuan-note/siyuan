@@ -8,7 +8,7 @@
 		"id": "20240530101000-e6z5okf",
 		"title": "モバイルアプリ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-e3i64fc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -70,39 +70,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921090531-0l8vdyb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタで右にスワイプすると左サイドバー、左にスワイプすると右サイドバーが開きます。操作方法は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "スタイル"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "操作"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で変更できます。"
+					"Data": "エディタで右にスワイプすると左サイドバー、左にスワイプすると右サイドバーが開きます。"
 				}
 			]
 		},
@@ -111,7 +84,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ve0y5gx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -134,7 +107,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をオフにします。少なくとも一方は有効にしておく必要があります。"
+					"Data": " をオフにします。"
 				}
 			]
 		},
@@ -186,7 +159,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-dwjig79",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -201,7 +174,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ye5apjt",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -239,15 +212,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " を切り替えます。スマートフォンやタブレットのアプリは自動終了するので、もう一度開いてください。ブラウザーではページが再読み込みされます。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "リセット"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で自動選択に戻ります。"
 				}
 			]
 		},
@@ -464,7 +428,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174259-xwu9036",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -619,7 +583,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174259-9bcdyay",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -633,9 +597,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613174259-etenqd8",
-				"updated": "20261024163013"
+				"updated": "20261226112200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "まとめて取り込んだクイックメモが別々のドキュメントに保存されるか、一つにまとまるかは、"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -670,7 +638,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でノートブックと保存先を設定します。"
+					"Data": " で決まります。"
 				}
 			]
 		},

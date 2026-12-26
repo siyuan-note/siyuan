@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261201183337"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623200920-67ob14v",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference a decision from your meeting notes in a project plan, and you can jump back to the original passage whenever you need it. The clickable words are the anchor text. Hover over them on desktop to preview the source."
+					"Data": "Referencing a decision in your project plan gives you a link back to the original passage in the meeting notes. The visible text of the reference is its anchor text."
 				}
 			]
 		},
@@ -199,7 +199,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-uxc77yh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -313,7 +313,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-jmapugl",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -365,12 +365,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-mmxwzd1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If several titles match, choose the document by path, then apply the change here, to selected sources or to all sources. Selecting a source block converts every occurrence in that group within the block. Creating the document in a different unencrypted notebook converts only the current occurrence by default."
+					"Data": "If several titles match, choose the document by path. Selecting a source block converts every occurrence in that group within the block. Creating the document in a different unencrypted notebook converts only the current occurrence by default."
 				}
 			]
 		},
@@ -379,7 +379,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-yw9b1tq",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -394,7 +394,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-nab9czh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -435,7 +435,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for a warning if the block has incoming references or is bound to a database. You can cancel during the check. This option is off by default."
+					"Data": " for a warning if the block has incoming references or is bound to a database."
 				}
 			]
 		},
@@ -653,7 +653,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623201008-is3nn7u",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -852,20 +852,6 @@
 			]
 		},
 		{
-			"ID": "20230420185940-emsw72v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230420185940-emsw72v",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The default link text depends on how you insert the reference."
-				}
-			]
-		},
-		{
 			"ID": "20230420185940-z74ufig",
 			"Type": "NodeList",
 			"ListData": {},
@@ -1000,7 +986,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-hxn1y06",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1015,7 +1001,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-szunoty",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1030,7 +1016,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261014130425-k3pzlyv",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1071,7 +1057,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to insert the matching closing brackets when you type [[ or 【【. This option is off by default."
+					"Data": " to insert the matching closing brackets when you type [[ or 【【."
 				}
 			]
 		},

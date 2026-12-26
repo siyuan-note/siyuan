@@ -6,7 +6,7 @@
 		"id": "20220708102441-u6wopo9",
 		"title": "資料備份",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708102537-lsmjxx1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20220708102537-lutxvpc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -123,7 +123,7 @@
 					},
 					"Properties": {
 						"id": "20220708102537-bj7rau1",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -131,7 +131,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708102537-371bx14",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -154,16 +154,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 的本機清單裡找到要備份的快照，選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "標記快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，填入便於辨認的名稱"
+									"Data": " 中，為要備份的本機快照加上標記"
 								}
 							]
 						}
@@ -180,7 +171,7 @@
 					},
 					"Properties": {
 						"id": "20220708102537-ak8i8tk",
-						"updated": "20260914101605"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -188,12 +179,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708102537-g1yyxhr",
-								"updated": "20260914101605"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "切換到頂部的 "
+									"Data": "在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -202,12 +193,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，在本機清單中找到剛標記的快照，選擇 "
+									"Data": " 的本機清單中 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "上傳"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 剛標記的快照"
 								}
 							]
 						}
@@ -224,7 +219,7 @@
 					},
 					"Properties": {
 						"id": "20220708102537-0brwezi",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -232,30 +227,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708102537-4xk5q47",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "上傳完成後，在雲端清單中確認快照已出現。手機和較窄的視窗中，可用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "本機快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 和 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "雲端快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切換清單"
+									"Data": "在雲端清單中確認快照已備份"
 								}
 							]
 						}

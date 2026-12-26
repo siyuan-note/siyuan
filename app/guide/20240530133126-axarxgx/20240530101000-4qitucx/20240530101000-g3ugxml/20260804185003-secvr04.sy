@@ -6,7 +6,7 @@
 		"id": "20260804185003-secvr04",
 		"title": "シークレットと変数",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -107,7 +107,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224303-secja03",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -121,7 +121,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804224304-secja04",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -140,7 +140,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で追加、編集、削除できます。各項目には名前と値があり、シークレットには許可するホストもあります。"
+					"Data": " で、シークレットごとに使用を許可するホストを指定します。"
 				},
 				{
 					"Type": "NodeTextMark",

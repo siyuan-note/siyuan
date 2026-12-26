@@ -6,7 +6,7 @@
 		"id": "20230805232920-5fdco36",
 		"title": "搜尋資源檔案內容",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,13 +14,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818102501-pyzoppc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -28,7 +24,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中切換到 "
+					"Data": " 中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,16 +33,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，輸入附件裡的幾個詞。可依 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "類型"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 縮小範圍。以下檔案支援內文搜尋。"
+					"Data": " 支援以下檔案的內文搜尋。"
 				}
 			]
 		},

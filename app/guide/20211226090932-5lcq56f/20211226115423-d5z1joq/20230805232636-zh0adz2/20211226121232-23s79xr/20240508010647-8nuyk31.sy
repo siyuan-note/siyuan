@@ -6,7 +6,7 @@
 		"id": "20240508010647-8nuyk31",
 		"title": "收件箱",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -57,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-p2ksurx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -72,12 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-3ru51qd",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要將每個項目存成一份文件，請在項目選單選擇 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -86,7 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，指定目標筆記本或上層文件。也可多選後一起移動。"
+					"Data": " 轉入筆記時，每個項目都會各自建立一篇文件。"
 				}
 			]
 		},
@@ -95,13 +95,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-y1hd9ul",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "若要將多個項目合併到一份筆記，先開啟可編輯的文件，再選擇 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -109,7 +105,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。內容會依序加到文件末尾，項目標題會轉成一級標題。"
+					"Data": " 會將所選項目依序加到已開啟且可編輯的文件末尾，項目標題會變成一級標題。"
 				}
 			]
 		},

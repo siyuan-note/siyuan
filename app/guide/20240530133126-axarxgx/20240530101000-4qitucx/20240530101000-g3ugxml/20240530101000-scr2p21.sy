@@ -7,7 +7,7 @@
 		"id": "20240530101000-scr2p21",
 		"title": "デイリーノート",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,27 +15,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-l5hc5xy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "メインメニュー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "デイリーノート"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で今日のノートを開きます。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -52,7 +34,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）を使うと、前回選択したノートブックが使われます。"
+					"Data": "）でデイリーノートを開くと、前回選んだノートブックが使われます。"
 				}
 			]
 		},

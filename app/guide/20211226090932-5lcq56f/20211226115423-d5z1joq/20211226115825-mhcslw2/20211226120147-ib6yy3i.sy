@@ -6,7 +6,7 @@
 		"id": "20211226120147-ib6yy3i",
 		"title": "內容區塊類型",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1521,7 +1521,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120227-esm6f20",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1593,26 +1593,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-itzspnv",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "標題區塊"
-				}
-			]
-		},
-		{
-			"ID": "20211226120227-9otz7cc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226120227-9otz7cc",
-				"updated": "20260730184353"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "標題分為六級，上面的「標題區塊」就是一個例子。"
 				}
 			]
 		},
@@ -1757,7 +1743,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-fe8klj7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1869,7 +1855,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-7bcss75",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1973,7 +1959,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-jx054xz",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1987,12 +1973,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-6swexeg",
-				"updated": "20261128153026"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手機上長按未編輯的儲存格可選取區域，再拖曳角落的控點調整範圍。編輯時長按會選取文字，要改選儲存格請使用鍵盤工具列的區塊選單。"
+					"Data": "手機上長按儲存格可選取區域。編輯時長按會選取文字，要選取儲存格請用鍵盤工具列的區塊選單。"
 				}
 			]
 		},
@@ -2001,12 +1987,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-qpn3xky",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要同時選取不相鄰的列或欄，先在表格工具列啟用 "
+					"Data": "選取不相鄰的列或欄時，請先啟用表格工具列的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2015,7 +2001,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再選取列或欄的控點。"
+					"Data": "。"
 				}
 			]
 		},
@@ -2024,12 +2010,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-5ds55er",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用 "
+					"Data": "關閉 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2038,7 +2024,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，表格會隨編輯區寬度改變。關閉後會還原先前設定的欄寬。"
+					"Data": " 後，表格會還原原來的欄寬。"
 				}
 			]
 		},
@@ -2713,7 +2699,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-ot6klof",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2731,7 +2717,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120227-cegwec6",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2747,7 +2733,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可單獨引用或移到另一份清單。相鄰兩個項目的間距比兩份清單之間小。"
+					"Data": "，可單獨引用或移到另一份清單。"
 				}
 			]
 		},
@@ -2845,7 +2831,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251209211414-k61h1ws",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2859,7 +2845,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20251209211422-dkp0tc8",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"CalloutType": "IMPORTANT",
 			"CalloutTitle": "Important",
@@ -2870,12 +2856,15 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20251209211427-jf7onn3",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
-							"Type": "NodeText",
-							"Data": "提示區塊摺疊後只會顯示圖示和標題，內文和其中的其他區塊都會隱藏。"
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20251209211701-hu8m4pm",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "五種提示區塊的用法"
 						}
 					]
 				}
@@ -3044,7 +3033,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-hqosjsi",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3084,7 +3073,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260928225427-ml4x782",
-				"updated": "20260928225427"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3096,7 +3085,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-1mg1auw",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3104,12 +3093,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-a2itmpm",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "輸入 "
+									"Data": "若要從空白處開始分欄，在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3118,89 +3107,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，搜尋「分欄」，再選 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "橫向超級區塊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "縱向超級區塊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，就能插入左右並排或上下排列的兩個空段落。手機上也能從鍵盤工具列的插入面板選擇"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260928225427-8e5t3i8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260928225427-8e5t3i8",
-						"updated": "20260928225427"
-					},
-					"Children": [
-						{
-							"ID": "20260928225427-0zdub0o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260928225427-0zdub0o",
-								"updated": "20260928225427"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "想在最左邊或最右邊加一欄，從區塊圖示選單選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "超級區塊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在目前超級區塊開頭新增分欄"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "超級區塊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在目前超級區塊末尾新增分欄"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。縱向排列時，相應的命令會在頂部或底部新增空區塊"
+									"Data": " 選單中搜尋「分欄」。手機上可用鍵盤工具列的插入面板"
 								}
 							]
 						}
@@ -3215,7 +3122,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-qqtimqi",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3223,30 +3130,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-9iuexxt",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果只想把縱向超級區塊中的一行分成兩欄，開啟這一行的區塊圖示選單，選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在左側建立局部分欄"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在右側建立局部分欄"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。這一行旁邊會多出一個空段落，其他行保持原樣"
+									"Data": "若要把縱向超級區塊中的一行分成兩欄，在這一行的區塊圖示選單裡建立局部分欄。其他行的版面不變"
 								}
 							]
 						}
@@ -3260,7 +3149,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-ub34qwj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3341,12 +3230,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-dfv76nl",
-				"updated": "20261025133233"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標題裡引用其他區塊後，從對方的反向連結就能跳回這個標題。動態錨文字會隨原文更新。兩個標題互相引用時，思源會取用部分文字，避免標題愈來愈長。"
+					"Data": "標題裡的引用也會出現在目標區塊的反向連結中。動態錨文字會隨原文更新。兩個標題互相引用時，思源會避免重複顯示同一段文字。"
 				}
 			]
 		},
@@ -3604,7 +3493,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-e68cjii",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3619,7 +3508,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261120112341-he6kw3p",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3642,7 +3531,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，視窗過窄時第一欄仍會隨表格捲動。跨越第一欄的合併儲存格也會一起捲動。標題列和標題欄可分別固定。"
+					"Data": " 後，視窗過窄時第一欄仍會隨表格捲動。跨越第一欄的合併儲存格也會一起捲動。"
 				}
 			]
 		},

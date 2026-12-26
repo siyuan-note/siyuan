@@ -6,7 +6,7 @@
 		"id": "20200924100635-ms0p9lb",
 		"title": "Bookmarks and tags",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -94,7 +94,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091414-qp10fn0",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -220,34 +220,11 @@
 			]
 		},
 		{
-			"ID": "20261124191611-a6d0w2k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261124191611-a6d0w2k",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On mobile, tap "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Add tag"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " at the top of a document to tag the whole document."
-				}
-			]
-		},
-		{
 			"ID": "20261226081200-5fywv8b",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-5fywv8b",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -312,7 +289,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ajg7lmv",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -371,7 +348,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) while clicking for the other action. Both actions are also available in the tag menu."
+					"Data": " on macOS) while clicking for the other action."
 				}
 			]
 		},
@@ -380,21 +357,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ei0rrko",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tag backlinks include existing tags and tags at the top of documents. Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Include subtags"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the filter menu to see nested tags too. Regular tags do not count as block references."
+					"Data": "Tag backlinks also include tags at the top of documents. Regular tags do not count as block references."
 				}
 			]
 		},
@@ -787,7 +755,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-5x06mo6",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -802,12 +770,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118205131-c06a361",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the tag panel, choose "
+					"Data": "Clear the tag filter before using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -825,7 +793,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reorder sibling tags by dragging their rows. On mobile, touch and hold a row before dragging it. The custom order is saved with your workspace data. If you delete a tag from the tag panel and later recreate it, it appears after sibling tags with a saved position. Clear the tag filter before reordering."
+					"Data": " to reorder sibling tags. On mobile, touch and hold a tag before dragging it. The order is saved with your workspace data. If you delete a tag and later recreate it, it appears after sibling tags with saved positions."
 				}
 			]
 		},
@@ -834,13 +802,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118220329-d6b4aaa",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the tag panel, choose "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -857,7 +821,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to order tags at each level by their latest addition to a document or content block. Tags with no recorded addition time appear last."
+					"Data": " orders tags at each level by when they were last added to a document or block. Tags with no recorded time appear last."
 				}
 			]
 		}

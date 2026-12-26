@@ -6,7 +6,7 @@
 		"id": "20230805230218-aea8icj",
 		"title": "搜索资源文件内容",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -14,13 +14,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818101510-yjc0r0h",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -28,7 +24,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中切换到 "
+					"Data": " 中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,16 +33,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，输入附件里的几个词。可按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "类型"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 缩小范围。以下文件支持正文搜索。"
+					"Data": " 支持以下文件的正文搜索。"
 				}
 			]
 		},

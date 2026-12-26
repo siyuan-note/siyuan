@@ -6,7 +6,7 @@
 		"id": "20230808120348-vaxi6eq",
 		"title": "微信提醒",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -138,7 +138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-n6646qy",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -155,7 +155,7 @@
 			},
 			"Properties": {
 				"id": "20230808120348-gwrvws3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -315,7 +315,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-fvenayo",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -323,7 +323,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-87fve0i",
-								"updated": "20261226081200"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -337,12 +337,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，指定未来的日期和时间。要取消提醒，请重新打开该块的提醒设置并选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "删除"
+									"Data": "，指定未来的日期和时间"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20200924101225-k254i8g",
 		"title": "Content block types",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1481,7 +1481,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-a55chyw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1557,26 +1557,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-d5t39y5",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Heading block"
-				}
-			]
-		},
-		{
-			"ID": "20210104091538-o0ti5xd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091538-o0ti5xd",
-				"updated": "20210104091538"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Headings have six levels. The heading above is an example."
 				}
 			]
 		},
@@ -1726,7 +1712,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-38bsz5r",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1834,7 +1820,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-wq0dl71",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1952,7 +1938,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-yoiiu2r",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1966,12 +1952,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-7s38p0k",
-				"updated": "20261128153026"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, long-press a cell and drag the corner handles to select a range. While editing, a long press selects text. Use the block menu on the keyboard toolbar to select cells instead."
+					"Data": "On mobile, long-press a cell to select a range. While editing, a long press selects text. Use the block menu on the keyboard toolbar to select cells."
 				}
 			]
 		},
@@ -1980,12 +1966,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-d2uc99x",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To select rows or columns that aren’t next to each other, enable "
+					"Data": "To select nonadjacent rows or columns, first enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1994,7 +1980,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on the table toolbar before selecting their handles."
+					"Data": " on the table toolbar."
 				}
 			]
 		},
@@ -2003,12 +1989,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-wrzqg7l",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With "
+					"Data": "Turning off "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2017,7 +2003,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on, the table follows the width of the editor. Turning it off restores your previous column widths."
+					"Data": " restores the previous column widths."
 				}
 			]
 		},
@@ -2718,7 +2704,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-wqiaxdu",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2732,7 +2718,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091538-lbf2al4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2748,7 +2734,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " you can reference or move to another list. The space between items is smaller than the gap between separate lists."
+					"Data": " you can reference or move to another list."
 				}
 			]
 		},
@@ -2842,7 +2828,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251209212515-3lib7cs",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2856,7 +2842,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20251209212525-2wk5uk3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"CalloutType": "IMPORTANT",
 			"CalloutTitle": "Important",
@@ -2867,12 +2853,15 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20251209212538-xc4i50d",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
-							"Type": "NodeText",
-							"Data": "Folding a callout hides all the blocks inside it. Only the icon and title remain visible."
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20251209212851-yo274kb",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Examples of the five callout types"
 						}
 					]
 				}
@@ -3041,7 +3030,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-lubwy1k",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3081,7 +3070,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260928225427-pmkcfru",
-				"updated": "20260928225427"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3093,7 +3082,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-4wel37x",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3101,21 +3090,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-yrq8l73",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Type "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and choose "
+									"Data": "To start a layout with empty blocks, use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3133,71 +3113,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " to start with two empty paragraphs side by side or one above the other. On mobile you can also use the insert panel on the keyboard toolbar"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260928225427-ldrjy5i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260928225427-ldrjy5i",
-						"updated": "20260928225427"
-					},
-					"Children": [
-						{
-							"ID": "20260928225427-6yzyax0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260928225427-6yzyax0",
-								"updated": "20260928225427"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To add a column on the far left or right, choose "
+									"Data": " in the "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Super block"
+									"TextMarkTextContent": "/"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Add a column to the beginning of the current super block"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Super block"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Add a column to the end of the current super block"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " from the block icon menu. In a vertical layout, the corresponding commands add a blank block at the top or bottom"
+									"Data": " menu. On mobile, use the insert panel on the keyboard toolbar"
 								}
 							]
 						}
@@ -3212,7 +3137,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-29pl5zd",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3220,12 +3145,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-9sn0h7t",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "To split just one row of a vertical super block into two columns, open that row’s block icon menu and choose "
+									"Data": "To split just one row of a vertical super block into columns, use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3243,7 +3168,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". A blank paragraph appears beside it. Other rows keep their layout"
+									"Data": " in that row’s block icon menu. The other rows keep their layout"
 								}
 							]
 						}
@@ -3257,7 +3182,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-clx67q4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3338,12 +3263,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-906zkkq",
-				"updated": "20261025133233"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "References inside a title belong to the document block. They appear in the target’s backlinks; opening a title backlink locates the title editor. Dynamic reference text follows its target. Cyclic references use stable local text so the title does not grow repeatedly."
+					"Data": "References in a title appear in the target block’s backlinks. Dynamic text follows the source. If two titles reference each other, SiYuan avoids repeating the same text."
 				}
 			]
 		},
@@ -3601,7 +3526,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-723tdyr",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3616,7 +3541,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261120112341-eqb95x7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3639,7 +3564,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on, the first column scrolls with the table in narrow windows. Merged cells spanning the first column scroll too. You can pin the header row and column independently."
+					"Data": " on, the first column scrolls with the table in narrow windows. Merged cells spanning the first column scroll too."
 				}
 			]
 		},

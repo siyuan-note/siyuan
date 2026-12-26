@@ -7,7 +7,7 @@
 		"id": "20210808180303-axh6q1d",
 		"title": "Customize the appearance",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-jvw42fo",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -64,12 +64,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ah16vru",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Adjust text size and layout in "
+					"Data": "The global font under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -96,7 +96,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The global font applies to the interface and text without a separate font. Editor fonts apply to body text and monospace fonts to code and line numbers. If a character is missing, add a font that supports it to the list."
+					"Data": " applies to the interface and text without a separate font. If a character is missing, add a font that supports it to the relevant list."
 				}
 			]
 		},
@@ -105,17 +105,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-hcpccl0",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Adaptive Width"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " lets the editor use the available width. On desktop, use "
+					"Data": "On desktop, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -133,16 +128,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in a document to override this setting. Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Default"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to follow the global setting again."
+					"Data": " overrides the width setting for the current document only."
 				}
 			]
 		},
@@ -152,7 +138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261013113128-1if2gvn",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -166,12 +152,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261013113128-l0hhnte",
-				"updated": "20261021001451"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable "
+					"Data": "On desktop and on tablets in desktop mode, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -207,7 +193,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reduce spacing in desktop toolbars, tabs, navigation lists, menus and dialogs, including when using the desktop interface in the tablet app. The change takes effect immediately and is off by default. Editor text size, document and database content, exports and the mobile interface are unchanged."
+					"Data": " reduces interface spacing without changing the editor font size, document or database layouts, or exports."
 				}
 			]
 		},
@@ -231,85 +217,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-55128df",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Docks, the status bar and pop-ups"
-				}
-			]
-		},
-		{
-			"ID": "20261105114500-5b60db9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105114500-5b60db9",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop, enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Hide bottom status bar"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Interface"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and turn on the hover option below it. Move the pointer to the lower-right corner of the window to see the status bar."
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-t7vk4jk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-t7vk4jk",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show floating dock bars"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the same section to reveal a hidden dock temporarily when you open a floating sidebar or move the pointer to the window edge."
+					"Data": "Block preview popovers"
 				}
 			]
 		},
@@ -318,7 +231,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-snzbmhl",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -377,7 +290,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) while hovering or turn hover previews off. For ordinary hover, you can adjust the delay."
+					"Data": " on macOS) while hovering."
 				}
 			]
 		}

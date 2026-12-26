@@ -6,7 +6,7 @@
 		"id": "20230304000829-9jwu3po",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-wwy3fg7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -104,7 +104,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920123707-8n0gvk2",
-				"updated": "20261023110951"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -120,7 +120,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 按同一標準給一批筆記分類、篩選或評分。可選 TypeSafe System One（Jev）或 OpenAI Decisions API。"
+					"Data": " 按同一標準給一批筆記分類、篩選或評分。"
 				}
 			]
 		},
@@ -421,7 +421,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-ffdgp2j",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -504,39 +504,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123193455-tn2qs49",
-				"updated": "20261128145920"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "智慧編輯"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可以調整思考強度。選「預設」時由模型決定。直接在結果面板中切換模型或思考強度，目前結果會重新生成。"
+					"Data": "直接在結果面板中切換模型或思考強度，目前結果會重新生成。"
 				}
 			]
 		},

@@ -8,7 +8,7 @@
 		"id": "20240530101000-hnu6o79",
 		"title": "エディタ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -212,7 +212,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091724-dfq9c2s",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -272,25 +272,11 @@
 			]
 		},
 		{
-			"ID": "20261024164212-qb4c8nq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-qb4c8nq",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "既定ではデスクトップでオン、モバイルでオフです。"
-				}
-			]
-		},
-		{
 			"ID": "20261024163013-4f7o94j",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-4f7o94j",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -305,12 +291,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-2wtv9yz",
-				"updated": "20261024161816"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "空のワークスペースの初回起動時に選択をスキップすると、完全プロファイルが使われます。項目を並べ替える前に検索欄を空にしてください。"
+					"Data": "空のワークスペースの初回起動時に選択をスキップすると、完全プロファイルが使われます。"
 				}
 			]
 		},
@@ -347,12 +333,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-430o9r7",
-				"updated": "20261024161816"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "検索欄を空にすると、特定の階層だけ、またはすべてのメニューの並び順をリセットできます。"
+					"Data": "メニュー項目を並べ替えたり、順序をリセットしたりする前に、検索欄を空にしてください。"
 				}
 			]
 		},
@@ -375,12 +361,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-utnpj15",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "別の端末でも同じ設定を使うには、カスタムプロファイルをエクスポートし、移行先でインポートして有効にします。インポートしても既存のプロファイルや選択は変わりません。"
+					"Data": "インポートしたプロファイルは手動で有効にします。既存のプロファイルや現在の選択は変わりません。"
 				}
 			]
 		},
@@ -610,7 +596,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-42frg5g",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -625,12 +611,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-y1fd8wx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "すべての文書の本文を既定でロックするには、"
+					"Data": "一つの文書の本文だけをロックするには、全体設定の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -666,7 +652,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をオンにします。個別にロックするにはこの設定をオフにして、対象の文書で "
+					"Data": " をオフにして、その文書で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -684,16 +670,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "有効"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。"
+					"Data": " を有効にします。"
 				}
 			]
 		},

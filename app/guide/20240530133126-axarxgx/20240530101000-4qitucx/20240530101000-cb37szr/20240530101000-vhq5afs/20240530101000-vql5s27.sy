@@ -7,7 +7,7 @@
 		"id": "20240530101000-vql5s27",
 		"title": "受信トレイ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-oyhlf5j",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -70,13 +70,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-rgld0o7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "項目ごとに新しいドキュメントを作るには、項目のメニューから "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -84,7 +80,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選び、保存先のノートブックまたは親ドキュメントを指定します。複数項目をまとめて移動できます。"
+					"Data": " を使うと、項目ごとに別のドキュメントが作成されます。"
 				}
 			]
 		},
@@ -93,13 +89,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-1dsf2s2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "複数の項目を 1 つのノートにまとめるには、編集可能なドキュメントを開いて "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -107,7 +99,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選びます。内容が順に末尾へ追加され、項目のタイトルはレベル 1 の見出しになります。"
+					"Data": " を使うと、選んだ項目が編集中のドキュメントの末尾に順番に追加されます。各項目のタイトルはレベル 1 の見出しになります。"
 				}
 			]
 		},

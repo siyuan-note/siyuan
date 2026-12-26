@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-x5qwass",
-				"updated": "20261201183337"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623200737-sx458du",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在專案計畫裡引用一項會議決議，點選引用就能回到會議紀錄的原文。引用中可以點選的文字叫「錨文字」。在電腦上，把滑鼠移到這段文字上就能預覽原文。"
+					"Data": "在專案計畫裡引用一項會議決議，以後就能從計畫回到會議記錄中的原文。引用中顯示的文字叫「錨文字」。"
 				}
 			]
 		},
@@ -181,7 +181,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-tfqr73e",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -295,7 +295,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-0bpqwd8",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -347,12 +347,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-bw9cx9v",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "遇到同名文件時，先依路徑選擇文件，再決定只轉換這一處、所選來源或全部來源。選取一個來源區塊會轉換其中所有同組預引用。若改在另一個一般筆記本中建立文件，預設只轉換這一處。"
+					"Data": "遇到同名文件時，先依路徑選擇文件。選取一個來源區塊會轉換其中所有同組預引用。若改在另一個一般筆記本中建立文件，預設只轉換這一處。"
 				}
 			]
 		},
@@ -361,7 +361,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-jun9eys",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -376,7 +376,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-85b2ofr",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -417,7 +417,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，刪除或剪下已被引用或繫結到資料庫的區塊時會收到提醒。檢查期間可取消操作。此項預設關閉。"
+					"Data": "，刪除或剪下已被引用或綁定到資料庫的區塊時會收到提醒。"
 				}
 			]
 		},
@@ -612,7 +612,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623200754-u00gfsg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -815,29 +815,6 @@
 			]
 		},
 		{
-			"ID": "20230420185856-hoesuce",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230420185856-hoesuce",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "插入引用時，選取文字和直接輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 的預設行為有所不同。"
-				}
-			]
-		},
-		{
 			"ID": "20230420185856-fpkt2wv",
 			"Type": "NodeList",
 			"ListData": {},
@@ -972,7 +949,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-dda0ilr",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -987,7 +964,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-4cro9g3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1002,7 +979,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261014130425-brzvwem",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1043,7 +1020,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，輸入 [[ 或 【【 時會自動補上右括號。繼續輸入兩個右括號可完成引用，按 Enter 也能選取候選項。括號裡沒有內容時，按退格鍵可一起刪除左右括號。此功能預設關閉。"
+					"Data": " 後，輸入 [[ 或 【【 時會自動補上右括號。繼續輸入兩個右括號可完成引用，按 Enter 也能選取候選項。括號裡沒有內容時，按退格鍵可一起刪除左右括號。"
 				}
 			]
 		},

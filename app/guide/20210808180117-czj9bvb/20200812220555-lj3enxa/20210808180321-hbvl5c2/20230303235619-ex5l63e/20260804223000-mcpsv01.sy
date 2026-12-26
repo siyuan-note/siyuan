@@ -6,7 +6,7 @@
 		"id": "20260804223000-mcpsv01",
 		"title": "MCP 服务",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -445,7 +445,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260926135700-06e5wr2",
-				"updated": "20261217152626"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -483,12 +483,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260926135700-oegwoa6",
-				"updated": "20261024164212"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OAuth 默认关闭。先设置锁屏密码或 OIDC 登录，再打开 "
+					"Data": "先设置锁屏密码或 OIDC 登录，再打开 "
 				},
 				{
 					"Type": "NodeTextMark",

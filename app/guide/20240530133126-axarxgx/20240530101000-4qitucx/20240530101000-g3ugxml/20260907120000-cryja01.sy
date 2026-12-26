@@ -6,7 +6,7 @@
 		"id": "20260907120000-cryja01",
 		"title": "暗号化ノートブック",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -250,7 +250,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00011",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -265,7 +265,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260907120000-ja00012",
-				"updated": "20260908150000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -293,7 +293,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開き、「暗号化ノートブックを有効化」をオンにします。マスターパスワードを設定して確認入力し、リスクに関する注意事項を確認してください。パスワードマネージャーを使い、英大文字、英小文字、数字、記号を組み合わせた 12 文字以上の強力なパスワードを生成して保存することを推奨します。"
+					"Data": " でマスターパスワードを設定するときは、リスクに関する注意事項を確認してください。パスワードマネージャーを使い、英大文字、英小文字、数字、記号を組み合わせた 12 文字以上の強力なパスワードを生成して保存することを推奨します。"
 				}
 			]
 		},
@@ -465,7 +465,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00022",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -736,35 +736,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260907120000-ja00030",
-				"updated": "20260908150000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "認証"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "暗号化ノートブック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で自動ロックまでのアイドル時間（分）を設定できます。現在のワークスペースでの画面操作は、ロック解除されているすべての暗号化ノートブックのタイマーを更新しますが、バックグラウンドの同期やインデックス作成などは自動更新しません。0 に設定すると自動ロックが無効になります。"
+					"Data": "現在のワークスペースで操作すると、ロックを解除したすべてのノートブックのアイドル時間がリセットされます。バックグラウンドでの同期やインデックス作成は計測に影響しません。時間を 0 に設定するとアイドル時の自動ロックが無効になります。"
 				}
 			]
 		},
@@ -970,54 +947,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00031",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "マスターパスワードとキーバックアップ"
-				}
-			]
-		},
-		{
-			"ID": "20260907120000-ja00041",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260907120000-ja00041",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "パスワードの変更とキーのエクスポートまたはインポートは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "認証"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "暗号化ノートブック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で行います。"
 				}
 			]
 		},

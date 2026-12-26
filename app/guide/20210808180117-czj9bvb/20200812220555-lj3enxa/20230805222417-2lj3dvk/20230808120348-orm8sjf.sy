@@ -7,7 +7,7 @@
 		"id": "20230808120348-orm8sjf",
 		"title": "云端服务",
 		"type": "doc",
-		"updated": "20240508000309"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -256,12 +256,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120348-xs75k05",
-				"updated": "20230805230314"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选择所在地区，查看价格和订阅方式。"
+					"Data": "价格与订阅方式"
 				}
 			]
 		},

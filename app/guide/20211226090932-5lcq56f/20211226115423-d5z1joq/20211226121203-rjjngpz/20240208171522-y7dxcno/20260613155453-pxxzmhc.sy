@@ -6,7 +6,7 @@
 		"id": "20260613155453-pxxzmhc",
 		"title": "欄位類型",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-5mfqt52",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -25,20 +25,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "依用途選擇欄位"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-jr9lf7s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-jr9lf7s",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "根據這一欄要記錄的內容選擇欄位類型。下表列出常見用途，以及各類型是否支援排序、篩選和欄底的表格計算。"
 				}
 			]
 		},
@@ -1339,7 +1325,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-d9zaouk",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1364,7 +1350,7 @@
 			},
 			"Properties": {
 				"id": "20260613155453-g7yj2mn",
-				"updated": "20261128162557"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1403,47 +1389,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "。只記一個名稱時，直接填寫主鍵文字即可"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-5cpcwje",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-5cpcwje",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-trv63fb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-trv63fb",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "任務只能有一個目前狀態，用"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "單選"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。一篇文章可以有多個標籤，用多選"
 								}
 							]
 						}
@@ -1649,7 +1594,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-veckkdg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1667,12 +1612,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111015242-sd8ib91",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "日期可以從日曆中選擇，也可以直接輸入，例如 2027-8-6、2027/8/6、2027.8.6、2027年8月6日或 20270806。時間框裡輸入 930 會補成 09:30。啟用結束日期時，結束時間初始值與開始時間相同。要修改哪一端，就先選取對應的輸入框。"
+					"Data": "日期可直接輸入 2027-8-6、2027/8/6、2027.8.6、2027年8月6日或 20270806。在時間框裡輸入 930 會補成 09:30。"
 				}
 			]
 		},
@@ -1681,12 +1626,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-q600z77",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "時間需填寫完整才能儲存。農曆日期可在同一面板中選擇。"
+					"Data": "時間需填寫完整才能儲存。"
 				}
 			]
 		},
@@ -1942,7 +1887,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261009034010-5oq6h7a",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1956,12 +1901,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261009034010-m2e4n60",
-				"updated": "20261012014859"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以只填地名，只填 WGS84 座標，或兩者都填。經緯度要成對填寫，用十進位制度數表示。經度範圍為 -180 到 180，緯度為 -90 到 90，都可以填 0。思源不會自動轉換座標。"
+					"Data": "位置欄位可以只儲存地名。填寫 WGS84 座標時，經緯度要成對輸入，單位為十進位度數。經度範圍為 -180 到 180，緯度為 -90 到 90，零也是有效值。思源不會自動轉換座標。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200817123136-in6y5m1",
-				"updated": "20261201183337"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090557-575kpbp",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在项目计划里引用一项会议决定，点击引用就能回到会议记录的原文。引用中可以点击的文字叫「锚文本」。在电脑上，把鼠标移到这段文字上就能预览原文。"
+					"Data": "在项目计划里引用一项会议决定，以后就能从计划回到会议记录中的原文。引用中显示的文字叫「锚文本」。"
 				}
 			]
 		},
@@ -185,7 +185,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-beybdpo",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -299,7 +299,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-s9tqckm",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -351,12 +351,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-hceamsf",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "遇到重名时，先按路径选文档，再决定只转换此处、所选来源或全部来源。选中一个来源块会转换其中所有同组预引用。如果改在另一个普通笔记本中新建文档，默认只转换此处。"
+					"Data": "遇到重名时，先按路径选文档。选中一个来源块会转换其中所有同组预引用。如果改在另一个普通笔记本中新建文档，默认只转换此处。"
 				}
 			]
 		},
@@ -365,7 +365,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-o8d029n",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -380,7 +380,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-1hr7zqn",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -421,7 +421,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，删除或剪切已被引用或绑定到数据库的块时会收到提醒。检查期间可以取消操作。此项默认关闭。"
+					"Data": "，删除或剪切已被引用或绑定到数据库的块时会收到提醒。"
 				}
 			]
 		},
@@ -630,7 +630,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623194755-30vtsr7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -833,29 +833,6 @@
 			]
 		},
 		{
-			"ID": "20230420185651-fqx6ww6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230420185651-fqx6ww6",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "插入引用时，选中文字和直接输入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 的默认行为有所不同。"
-				}
-			]
-		},
-		{
 			"ID": "20230420185742-g0vtyx7",
 			"Type": "NodeList",
 			"ListData": {},
@@ -990,7 +967,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-c783rdr",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1005,7 +982,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-kskidea",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1020,7 +997,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261014130425-cikkb9k",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1061,7 +1038,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，输入 [[ 或 【【 时会自动补上右括号。继续输入两个右括号可完成引用，按 Enter 也能选中候选项。括号里没有内容时，按退格键可一起删除左右括号。此功能默认关闭。"
+					"Data": " 后，输入 [[ 或 【【 时会自动补上右括号。继续输入两个右括号可完成引用，按 Enter 也能选中候选项。括号里没有内容时，按退格键可一起删除左右括号。"
 				}
 			]
 		},

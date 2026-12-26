@@ -7,7 +7,7 @@
 		"id": "20240530101000-35bbvcx",
 		"title": "コンテンツブロックの種類",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1572,7 +1572,7 @@
 			"Properties": {
 				"ID": "20240530101000-rjjxxn8",
 				"id": "20240530101000-p035stn",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1659,27 +1659,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-03pf2kg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "見出しブロック"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-t6yrrww",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-d18x0up",
-				"id": "20240530101000-t6yrrww",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "見出しには 6 段階あります。すぐ上の「見出しブロック」もその一つです。"
 				}
 			]
 		},
@@ -1814,7 +1799,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-riwihza",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1922,7 +1907,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-me0hnn9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2036,7 +2021,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-2g89sqb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2050,12 +2035,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-kll3m6b",
-				"updated": "20261128153026"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルではセルを長押しし、角をドラッグして範囲を選びます。編集中の長押しは文字選択になるため、セルの選択にはキーボードツールバーのブロックメニューを使います。"
+					"Data": "モバイルではセルを長押しして範囲を選択できます。編集中の長押しは文字選択になるため、セルの選択にはキーボードツールバーのブロックメニューを使います。"
 				}
 			]
 		},
@@ -2064,12 +2049,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-udb0p1z",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "離れた行や列を選ぶには、表のツールバーで "
+					"Data": "離れた行や列を選ぶには、先に表のツールバーで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2078,7 +2063,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にしてから、各行や列のハンドルを選びます。"
+					"Data": " を有効にします。"
 				}
 			]
 		},
@@ -2087,7 +2072,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-99sm3ym",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2097,7 +2082,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると表の幅が編集領域に合わせて変わります。無効にすると元の列幅に戻ります。"
+					"Data": " をオフにすると元の列幅に戻ります。"
 				}
 			]
 		},
@@ -2850,7 +2835,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-y5kx7kx",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2865,7 +2850,7 @@
 			"Properties": {
 				"ID": "20240530101000-kbfqli1",
 				"id": "20240530101000-1r5mv4q",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2881,7 +2866,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "で、個別に参照したり、別のリストに移動したりできます。項目同士の間隔は、別々のリストの間隔より狭くなります。"
+					"Data": "で、個別に参照したり、別のリストに移動したりできます。"
 				}
 			]
 		},
@@ -2984,7 +2969,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251209213140-klg8b5l",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2998,7 +2983,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20251209213158-l1k56n4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"CalloutType": "IMPORTANT",
 			"CalloutTitle": "Important",
@@ -3009,12 +2994,15 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20251209213259-uyrez9i",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
-							"Type": "NodeText",
-							"Data": "コールアウトを折りたたむと中のブロックはすべて隠れ、アイコンとタイトルだけが残ります。"
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20251209213443-j5jhozb",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "5 種類のコールアウトの使用例"
 						}
 					]
 				}
@@ -3183,7 +3171,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-cb0jgj8",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3224,7 +3212,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260928225427-067f59x",
-				"updated": "20260928225427"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3236,7 +3224,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-hbgeetu",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3244,9 +3232,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-e9kqvn5",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "空のブロックから配置を作るには、"
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -3254,7 +3246,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を入力して "
+									"Data": " メニューで "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3263,7 +3255,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " か "
+									"Data": " または "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3272,71 +3264,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を選ぶと、空の段落を 2 つ左右または上下に並べられます。モバイルではキーボードツールバーの挿入パネルからも選べます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260928225427-yj8hs5v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260928225427-yj8hs5v",
-						"updated": "20260928225427"
-					},
-					"Children": [
-						{
-							"ID": "20260928225427-o90dbbh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260928225427-o90dbbh",
-								"updated": "20260928225427"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "一番左か右に列を追加するには、ブロックアイコンのメニューで "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "スーパーブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "現在のスーパーブロックの先頭に列を追加"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " または "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "スーパーブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "現在のスーパーブロックの末尾に列を追加"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選びます。縦向きの場合は先頭または末尾に空のブロックを追加できます"
+									"Data": " を選びます。モバイルではキーボードツールバーの挿入パネルを使います"
 								}
 							]
 						}
@@ -3351,7 +3279,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-szdbffm",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3359,7 +3287,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-ddjfwhu",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
@@ -3382,7 +3310,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を選びます。横に空の段落が増え、他の行の配置は変わりません"
+									"Data": " を選びます。他の行の配置は変わりません"
 								}
 							]
 						}
@@ -3396,7 +3324,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-gtx9sbs",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3478,12 +3406,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-4i46nkg",
-				"updated": "20261025133233"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タイトル内の参照はドキュメントブロックに属し、参照先のバックリンクに表示されます。タイトルのバックリンクを開くとタイトルエディターに移動します。動的な参照テキストは参照先に合わせて更新されます。循環参照では安定したローカルテキストを使用し、タイトルが繰り返し長くなることを防ぎます。"
+					"Data": "タイトル内の参照も参照先ブロックのバックリンクに表示されます。動的なアンカーテキストは参照先に合わせて更新されます。タイトル同士が相互に参照している場合は、同じ文言が繰り返されないように表示されます。"
 				}
 			]
 		},
@@ -3750,7 +3678,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-4wzkd56",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3765,7 +3693,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261120112341-i1ns6br",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3784,7 +3712,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にしても、ウィンドウが狭い場合は先頭列が表と一緒にスクロールします。先頭列をまたぐ結合セルもスクロールします。見出し行と見出し列は個別に固定できます。"
+					"Data": " を有効にしても、ウィンドウが狭い場合は先頭列が表と一緒にスクロールします。先頭列をまたぐ結合セルもスクロールします。"
 				}
 			]
 		},

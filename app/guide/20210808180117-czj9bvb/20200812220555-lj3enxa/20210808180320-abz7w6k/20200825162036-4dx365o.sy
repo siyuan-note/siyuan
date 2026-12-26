@@ -8,7 +8,7 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1071,7 +1071,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210604182944-w4gwxvw",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1111,7 +1111,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171629-13627i6",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1143,7 +1143,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中，可设置嵌入块是否显示面包屑，以及是否包含文档上层路径。隐藏上层路径后，保留文档名和文档内部结构。"
+					"Data": " 中隐藏面包屑里的上层路径后，仍能看到文档名和文档内部的层级。"
 				}
 			]
 		},
@@ -1152,12 +1152,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171629-0mqjg6y",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想单独调整一个嵌入块，可以在它的块标菜单中设置 "
+					"Data": "块标菜单里 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1166,34 +1166,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入块面包屑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "面包屑显示文档上层路径"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。选「默认」即可跟随全局设置。"
+					"Data": " 的面包屑设置可以覆盖全局设置，只影响当前嵌入块。"
 				}
 			]
 		},
@@ -1203,7 +1176,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210604222535-cb4cjo9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1217,7 +1190,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-0p23zth",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1258,7 +1231,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再选择编号格式。只想调整当前文档，用 "
+					"Data": "。只想调整当前文档，用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3333,7 +3306,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128155719-kpr7y19",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3349,7 +3322,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091228-2nz4ows",
-				"updated": "20261128160200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3363,30 +3336,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018213321-q522rrs",
-				"updated": "20261018213321"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可拖动 Mermaid 块右侧的手柄调整宽度。缩小后，在块菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "布局"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "居中"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 将块居中显示。"
+					"Data": "Mermaid 流程图中的节点可以链接到思源文档、内容块或数据库条目。"
 				}
 			]
 		},
@@ -3395,12 +3350,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213152000-0sjcbk7",
-				"updated": "20261213152000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要让下图中的节点 a1 打开文档、块或数据库条目，在流程图源码末尾另起一行添加 "
+					"Data": "在下图源码末尾另起一行添加 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3409,7 +3364,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，将引号内的地址替换为从思源复制的完整链接。类图、状态图、甘特图和时序图也可按各自的 Mermaid 链接语法使用思源链接。"
+					"Data": "，点击节点 a1 就能跳回上一段。要指向别处，把引号内的地址换成从思源复制的完整链接。类图、状态图、甘特图和时序图也可按各自的 Mermaid 语法使用思源链接。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20261101145217-411811d",
 		"title": "獨立 Markdown 編輯器",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-7be9a0a",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -52,12 +52,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-da9759e",
-				"updated": "20261101153939"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 Android、iOS 或 HarmonyOS 的檔案管理員裡開啟 Markdown 檔案時，如果「開啟方式」裡有思源，就能用它直接編輯。有些應用程式只臨時授權，重新啟動後可能需要重新選擇檔案。"
+					"Data": "Android、iOS 和 HarmonyOS 可以從系統檔案管理員用思源編輯 Markdown 檔案。檔案存取權限可能僅暫時有效，重新啟動後需重新選擇檔案。"
 				}
 			]
 		},
@@ -141,12 +141,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-1ce9e3f",
-				"updated": "20261125133044"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Windows 的「開啟方式」中可選擇思源，安裝時不會更改預設應用程式。桌面版可用 "
+					"Data": "桌面版可用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -155,7 +155,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 直接開啟檔案，也可把檔案拖入編輯器。"
+					"Data": " 直接開啟檔案。安裝思源不會更改 Windows 開啟 Markdown 檔案的預設應用程式。"
 				}
 			]
 		},
@@ -427,7 +427,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-4e9344c",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -473,12 +473,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-ae29f9b",
-				"updated": "20261201155052"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本機圖片沒有顯示時，開啟 "
+					"Data": "本機圖片未顯示時，請在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -496,7 +496,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。桌面端會列出圖片所在的資料夾，只勾選這次允許預覽的目錄。授權僅對這次編輯有效，先前略過的目錄也可在這裡重新選取。"
+					"Data": " 中授權存取圖片所在的資料夾。桌面版的授權僅對本次編輯有效。"
 				}
 			]
 		},
@@ -528,12 +528,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-1550bce",
-				"updated": "20261211132203"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一般圖片使用 HTTP 或 HTTPS 連結時，編輯器可以直接顯示。Mermaid 和 Graphviz 圖表也可離線預覽，無法繪製時會顯示原始碼。點按一般網頁或電子郵件連結後，交由系統開啟。編輯器會封鎖指令碼、遠端圖表服務、影音及內嵌網頁。"
+					"Data": "一般圖片使用 HTTP 或 HTTPS 連結時，編輯器可以直接顯示。Mermaid 和 Graphviz 圖表也可離線預覽，無法繪製時會顯示原始碼。編輯器會封鎖指令碼、遠端圖表服務、影音及內嵌網頁。"
 				}
 			]
 		},
@@ -702,42 +702,27 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-3wxdlvj",
-				"updated": "20261128140431"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外觀與字型參考"
+					"Data": "外觀與字型"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128141055-9arqcxz",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-9arqcxz",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇設定來源"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261101145217-9c38084",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-9c38084",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外觀模式、字級和字型預設使用獨立設定。若 "
+					"Data": "如果 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -755,24 +740,9 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中有來源選項，也可以讓其中任意一項跟隨工作空間。"
+					"Data": " 中能選擇工作空間，外觀模式、字型大小和字型就能沿用該工作空間的設定。"
 				}
 			]
-		},
-		{
-			"ID": "20261128141055-huo6uve",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-huo6uve",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "來源或字型無法使用時"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261128141055-vwx97w1",
@@ -789,31 +759,16 @@
 			]
 		},
 		{
-			"ID": "20261128141055-cl957gu",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128141055-cl957gu",
-				"updated": "20261128141055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "字型與平台差異"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261128141055-n80c9ob",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141055-n80c9ob",
-				"updated": "20261128141055"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可分別為介面、編輯器和等寬文字設定字型的優先順序。手機上可用的字型和字重取決於系統和 WebView。"
+					"Data": "手機上可用的字型和字重取決於系統和 WebView。"
 				}
 			]
 		},
@@ -823,35 +778,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128091613-qv6bi30",
-				"updated": "20261128091613"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編輯與導覽參考"
-				}
-			]
-		},
-		{
-			"ID": "20261101154840-d20d136",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101154840-d20d136",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "檔案操作和顯示設定都在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 選單中。"
+					"Data": "編輯與導覽"
 				}
 			]
 		},
@@ -866,20 +798,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "輸入法一次確認的文字可以一次復原。"
-				}
-			]
-		},
-		{
-			"ID": "20261106132257-7ebfe57",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261106132257-7ebfe57",
-				"updated": "20261128171615"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "即時渲染和所見即所得模式中的程式碼區塊在編輯時也會顯示語法高亮。"
 				}
 			]
 		},

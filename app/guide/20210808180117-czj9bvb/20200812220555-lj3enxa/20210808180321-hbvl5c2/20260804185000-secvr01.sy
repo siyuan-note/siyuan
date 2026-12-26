@@ -6,7 +6,7 @@
 		"id": "20260804185000-secvr01",
 		"title": "密钥和变量",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -107,7 +107,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224003-seccn03",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -121,7 +121,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804224004-seccn04",
-				"updated": "20261016112115"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -144,7 +144,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中填写名称和值。名称建议只用英文字母、数字和下划线，首字符不要用数字。密钥还要指定允许的主机，例如 "
+					"Data": " 中，名称建议只用英文字母、数字和下划线，首字符不要用数字。密钥还要指定允许的主机，例如 "
 				},
 				{
 					"Type": "NodeTextMark",

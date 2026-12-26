@@ -7,7 +7,7 @@
 		"id": "20261122113000-r4qe8qg",
 		"title": "Мобильное приложение",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -54,7 +54,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-xvyw0g3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -69,39 +69,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-gm1rfis",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В редакторе смахните вправо для левой боковой панели или влево для правой. Настройки навигации находятся в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Внешний вид"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Управление"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "В редакторе смахните вправо для левой боковой панели или влево для правой."
 				}
 			]
 		},
@@ -110,7 +83,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-5nck83j",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -133,7 +106,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Хотя бы один способ должен оставаться включённым."
+					"Data": "."
 				}
 			]
 		},
@@ -185,7 +158,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-fvkts8s",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -200,7 +173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-5jjc35n",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -241,16 +214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". На телефоне или планшете приложение закроется, откройте его снова. В браузере страница обновится автоматически. Кнопка "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сбросить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " вернёт автоматический выбор интерфейса."
+					"Data": ". На телефоне или планшете приложение закроется, откройте его снова. В браузере страница обновится автоматически."
 				}
 			]
 		},
@@ -456,7 +420,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cwhcwyw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -611,7 +575,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-h2hrzl9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -625,12 +589,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rpjaca4",
-				"updated": "20261122113000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Выберите блокнот и путь в разделе "
+					"Data": "От настройки "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -666,7 +630,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " зависит, попадут ли заметки, перенесённые одновременно, в отдельные документы или в один общий."
 				}
 			]
 		},

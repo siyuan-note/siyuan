@@ -6,7 +6,7 @@
 		"id": "20261122113000-asl0p10",
 		"title": "Встроенные блоки контента",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-6z5d8u6",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-tcd7jmw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -110,30 +110,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-d8hwgqk",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если запрос нашёл заголовки, в меню блока выберите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Встраиваемый блок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Встроенный блок заголовка"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Можно показать заголовки, содержимое под ними или и то и другое. Режим по умолчанию задаётся в разделе "
+					"Data": "В разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -157,6 +139,24 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Встраиваемый блок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " задайте, включать ли во вставку текст под заголовком. Для отдельного блока измените этот параметр в меню "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Встраиваемый блок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Встроенный блок заголовка"
 				},
 				{
 					"Type": "NodeText",

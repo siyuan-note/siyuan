@@ -8,7 +8,7 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1066,7 +1066,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-ju18gnz",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1107,7 +1107,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171629-c82rywv",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1139,7 +1139,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中，可設定嵌入區塊是否顯示麵包屑，以及是否包含文件上層路徑。隱藏上層路徑後，保留文件名稱和文件內部結構。"
+					"Data": " 中隱藏麵包屑裡的上層路徑後，仍能看到文件名稱和文件內部的層級。"
 				}
 			]
 		},
@@ -1148,12 +1148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024171629-v4rxlyd",
-				"updated": "20261024171629"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想單獨調整一個嵌入區塊，可以在它的區塊圖示選單中設定 "
+					"Data": "區塊圖示選單中 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1162,34 +1162,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入區塊導覽路徑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "嵌入區塊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "麵包屑顯示文件上層路徑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。選「預設」即可跟隨全域設定。"
+					"Data": " 的導覽路徑設定可覆寫全域設定，只影響目前的嵌入區塊。"
 				}
 			]
 		},
@@ -1199,7 +1172,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-hsi1yp3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1213,7 +1186,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-7riihhd",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1254,7 +1227,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再選擇編號格式。若只想調整目前文件，可用 "
+					"Data": "。若只想調整目前文件，可用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3331,7 +3304,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128155719-mrhnwui",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3347,7 +3320,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122008-l775ci5",
-				"updated": "20261128160200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3361,30 +3334,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018213321-x7k2w2a",
-				"updated": "20261018213321"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可拖曳 Mermaid 區塊右側的控制柄調整寬度。縮小後，在區塊選單中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "佈局"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "置中"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 將區塊置中顯示。"
+					"Data": "Mermaid 流程圖中的節點可以連結到思源文件、內容區塊或資料庫項目。"
 				}
 			]
 		},
@@ -3393,12 +3348,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213152000-kynod4q",
-				"updated": "20261213152000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要讓下圖中的節點 a1 開啟文件、區塊或資料庫項目，請在流程圖原始碼末尾另起一行加入 "
+					"Data": "在下圖原始碼末尾另起一行加入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3407,7 +3362,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，將引號內的網址換成從思源複製的完整連結。類別圖、狀態圖、甘特圖和循序圖也可依各自的 Mermaid 連結語法使用思源連結。"
+					"Data": "，點選節點 a1 就能跳回上一段。若要指向其他位置，請將引號內的網址換成從思源複製的完整連結。類別圖、狀態圖、甘特圖和循序圖也可依各自的 Mermaid 語法使用思源連結。"
 				}
 			]
 		},

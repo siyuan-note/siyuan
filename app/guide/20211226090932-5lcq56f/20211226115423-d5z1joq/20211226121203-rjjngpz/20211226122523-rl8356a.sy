@@ -6,7 +6,7 @@
 		"id": "20211226122523-rl8356a",
 		"title": "在瀏覽器上使用",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -370,7 +370,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-ypdvi74",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -399,12 +399,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022093855-oc11gow",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定密碼或啟用 OIDC 登入後，可在 "
+					"Data": "設定鎖屏密碼或啟用 OIDC 登入後，才能使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -440,7 +440,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選擇內建圖片或上傳 JPEG、PNG、WebP 圖片。上傳的圖片不得超過 10 MiB 和 1600 萬像素。"
+					"Data": "。自訂圖片支援 JPEG、PNG 和 WebP，不得超過 10 MiB 和 1600 萬畫素。"
 				}
 			]
 		},

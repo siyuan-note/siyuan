@@ -6,7 +6,7 @@
 		"id": "20200813131152-0wk5akh",
 		"title": "在内容块中遨游",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -40,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428224949-wtjqkhb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			},
 			"Properties": {
 				"id": "20210428224957-oo7psl0",
-				"updated": "20260809232000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -108,7 +108,8 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210428225915-c8p6fu0"
+						"id": "20210428225915-c8p6fu0",
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -116,12 +117,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210428225915-fkvjyrr",
-								"updated": "20210428225925"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "编辑器顶部显示的路径叫「面包屑」。点其中的标题或文档名，就能回到相应位置"
+									"Data": "编辑器顶部的「面包屑」显示从文档到当前块的路径"
 								}
 							]
 						}
@@ -250,7 +251,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200920194146-psjundj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -400,7 +401,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260909204559-ycki0id",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -415,13 +416,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260909204559-glui8h0",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -429,7 +426,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中按日记或笔记本筛选，或排除当前文档、指定引用，结果只对当前面板临时生效。"
+					"Data": " 中的条件只对当前面板临时生效。"
 				}
 			]
 		},
@@ -462,7 +459,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261022133332-njjdkzb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -476,12 +473,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022133332-yn53f3z",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在侧栏或文档底部的反链面板打开 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -499,7 +496,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。选定数据库后，只会看到已绑定到这个库的来源块。还可以按字段进一步筛选。筛选结果不影响数据库视图或提及。"
+					"Data": " 中指定数据库后，反链面板只列出绑定到该库的来源块。筛选不影响数据库视图或提及。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20261122113000-uju9nzx",
 		"title": "Аннотации PDF",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -78,56 +78,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Текст ссылки на аннотацию в документе можно редактировать: нажмите правой кнопкой мыши, чтобы изменить отображаемый текст или преобразовать его в обычный текст."
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-olmj50g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-olmj50g",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При экспорте заметок в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Экспорт"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "PDF"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "PDF аннотация ссылка"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно выбрать, добавлять ли перед цитатой имя файла и номер страницы."
 				}
 			]
 		},

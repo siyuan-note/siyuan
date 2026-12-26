@@ -6,7 +6,7 @@
 		"id": "20200905090211-2vixtlf",
 		"title": "内容块类型",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -1525,7 +1525,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090624-9qgquxh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1600,26 +1600,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-zdi6qkg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "标题块"
-				}
-			]
-		},
-		{
-			"ID": "20210104090624-te2f8nt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104090624-te2f8nt",
-				"updated": "20210512154127"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "标题分为六级，上面的「标题块」就是一个例子。"
 				}
 			]
 		},
@@ -1773,7 +1759,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-erf17it",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1885,7 +1871,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-cosvme9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1989,7 +1975,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-fpdi3j2",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2003,12 +1989,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-4dbby6c",
-				"updated": "20261128153026"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手机上长按未编辑的单元格可选择区域，再拖动角点调整范围。编辑时长按会选中文字，要改选单元格请用键盘工具栏的块菜单。"
+					"Data": "手机上长按单元格可以选择区域。正在编辑时，长按会选中文字，要选单元格请用键盘工具栏的块菜单。"
 				}
 			]
 		},
@@ -2017,12 +2003,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-bcg68ni",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要同时选中不相邻的行或列，先在表格工具栏中启用 "
+					"Data": "选取不相邻的行或列时，需要先启用表格工具栏上的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2031,7 +2017,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再选择行或列的手柄。"
+					"Data": "。"
 				}
 			]
 		},
@@ -2040,12 +2026,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-oe1mo6v",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "启用 "
+					"Data": "关闭 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2054,7 +2040,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，表格会随编辑区宽度变化。关闭后，原先设置的列宽会恢复。"
+					"Data": " 后，表格会恢复原来的列宽。"
 				}
 			]
 		},
@@ -2765,7 +2751,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-n9anlgh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2783,7 +2769,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090624-wcbtwum",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2799,7 +2785,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可单独引用或移到另一份列表。相邻两项间的间距比两份列表之间小。"
+					"Data": "，可单独引用或移到另一份列表。"
 				}
 			]
 		},
@@ -2893,7 +2879,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251209210257-humk4pg",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2907,7 +2893,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20251209210358-zhy1l0k",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"CalloutType": "IMPORTANT",
 			"CalloutTitle": "Important",
@@ -2918,12 +2904,15 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20251209210421-yfm3py3",
-						"updated": "20261226081200"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
-							"Type": "NodeText",
-							"Data": "提示块折叠后只显示图标和标题，正文和里面的其他块都会隐藏。"
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20251209210844-rap5wy6",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "五种提示块的用法"
 						}
 					]
 				}
@@ -3092,7 +3081,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-jtebaer",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3132,7 +3121,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260928225427-nm9hbe6",
-				"updated": "20260928225427"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3144,7 +3133,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-k1dee87",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3152,12 +3141,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-04zhlj8",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "输入 "
+									"Data": "要从空白处开始分栏，在 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3166,89 +3155,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，搜索「分栏」，再选 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "横向超级块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "纵向超级块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，就能插入左右并排或上下排列的两个空段落。手机上也能从键盘工具栏的插入面板选择"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260928225427-duan8en",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260928225427-duan8en",
-						"updated": "20260928225427"
-					},
-					"Children": [
-						{
-							"ID": "20260928225427-5hnfex1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260928225427-5hnfex1",
-								"updated": "20260928225427"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "想在最左边或最右边加一栏，从块标菜单选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "超级块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在当前超级块开头添加分栏"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "超级块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在当前超级块末尾添加分栏"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。纵向排列时，相应的命令会在顶部或底部添加空块"
+									"Data": " 菜单中搜索「分栏」。手机上可用键盘工具栏的插入面板"
 								}
 							]
 						}
@@ -3263,7 +3170,7 @@
 					},
 					"Properties": {
 						"id": "20260928225427-eu2cjgj",
-						"updated": "20260928225427"
+						"updated": "20261226112200"
 					},
 					"Children": [
 						{
@@ -3271,30 +3178,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260928225427-f7s9zeg",
-								"updated": "20260928225427"
+								"updated": "20261226112200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "如果只想把纵向超级块中的一行分成两栏，打开这一行的块标菜单，选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在左侧创建局部分栏"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在右侧创建局部分栏"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。这一行旁边会多出一个空段落，其他行保持原样"
+									"Data": "要把纵向超级块中的一行分成两栏，在这一行的块标菜单里创建局部分栏。其他行的布局不变"
 								}
 							]
 						}
@@ -3308,7 +3197,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-5abfwla",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3389,12 +3278,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-qyd5yh8",
-				"updated": "20261025133233"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "标题里的引用也会出现在目标块的反链中，点这条反链就能跳回标题。动态锚文本随原文更新。两个标题互相引用时，思源会避免重复显示同一段文字。"
+					"Data": "标题里的引用也会出现在目标块的反链中。动态锚文本随原文更新。两个标题互相引用时，思源会避免重复显示同一段文字。"
 				}
 			]
 		},
@@ -3656,7 +3545,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-pgq6ot4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3671,7 +3560,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261120112341-u4q2n7v",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -3694,7 +3583,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，窗口过窄时第一列仍会随表格滚动。跨越第一列的合并单元格也会一起滚动。标题行和标题列可以分别固定。"
+					"Data": " 后，窗口过窄时第一列仍会随表格滚动。跨越第一列的合并单元格也会一起滚动。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20211226123302-akitvb1",
 		"title": "匯入和匯出",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223850-m1y2b2z",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -204,7 +204,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511185953-vjaca7x",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -370,7 +370,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-kc79w5u",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -385,7 +385,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261002211013-g6lzmsj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -399,7 +399,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）會轉成一個有序清單項目，多個段落也會放在一起。點選正文中的上標 "
+					"Data": "）會轉成一個有序清單項目，多個段落也會放在一起。內文裡的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -408,7 +408,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可跳到註腳，再從反向連結回到原文。找不到對應註腳、語法已跳脫或寫在程式碼中時，思源會保留原文。"
+					"Data": " 會轉為上標形式的區塊引用。找不到對應註腳、語法已跳脫或寫在程式碼中時，思源會保留原文。"
 				}
 			]
 		},
@@ -417,7 +417,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-cosdvv1",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -473,12 +473,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-f3mcetj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "確認匯入前，請檢查檔案數量、附件大小和連結提示。連結或嵌入有多個符合的目標時會採用第一個。找不到目標或不支援該語法時會保留原文。"
+					"Data": "連結或嵌入有多個符合的目標時會採用第一個。找不到目標或不支援該語法時會保留原文。"
 				}
 			]
 		},
@@ -502,7 +502,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220511185951-ewyusg9",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -673,12 +673,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020220502-6s2mbpe",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "確認前可以取消。開始寫入後便無法取消或關閉對話方塊。本機目前工作空間裡已儲存的"
+					"Data": "開始寫入後便無法取消或關閉對話方塊。本機目前工作空間裡已儲存的"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -859,7 +859,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223850-ar008cn",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -873,12 +873,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144007-4smniml",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "供他人閱讀可選 PDF 或圖片。若要在其他編輯器繼續修改，可用 Markdown、HTML 或 Word。分享前請先核對匯出範圍，尤其是子文件、關聯文件和附件。"
+					"Data": "分享匯出的檔案前，請先核對其中包含的子文件、關聯文件和附件。"
 				}
 			]
 		},
@@ -949,7 +949,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220317223850-k4b4s53",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1041,7 +1041,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-pe76plj",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1064,7 +1064,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 也提供 EPUB、OPML、ODT、RTF、Org-Mode、AsciiDoc、reStructuredText、Textile 和 MediaWiki。Word 等格式會用到 Pandoc。若要指定自己的 Pandoc，可在 "
+					"Data": " 提供 EPUB、OPML 等格式。匯出 Word 等格式需要 Pandoc。若要使用自行安裝的版本，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1091,7 +1091,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇執行檔。"
+					"Data": " 中指定執行檔。"
 				}
 			]
 		},
@@ -1100,7 +1100,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-mio1ssm",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1115,13 +1115,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261108001000-75f0e0f",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "複製或匯出 Markdown 時，預設省略標題自動編號。若要保留文件已啟用的編號，請在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1147,7 +1143,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中開啟 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1156,7 +1152,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。此選項不影響其他格式。"
+					"Data": " 同時影響複製和匯出 Markdown。只有文件已啟用的編號才會保留，其他格式不受影響。"
 				}
 			]
 		},
@@ -1165,12 +1161,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261015174914-be7kaig",
-				"updated": "20261015174914"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "匯出為圖片時，關閉「匯出封面圖」可省略封面圖，正文圖片照常保留。此設定也適用於「複製為 PNG」。"
+					"Data": "匯出圖片和「複製為 PNG」共用題頭圖設定。關閉「匯出題頭圖」不會影響內文圖片。"
 				}
 			]
 		},
@@ -1234,12 +1230,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111230000-bsppz8u",
-				"updated": "20261111230000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "匯出 PDF 時，可在桌面版預覽視窗或行動版列印設定中調整「區塊引用與區塊超連結」。如果只想保留引用名稱，可以選「僅錨文字」。預設沿用全域設定，在這裡改動只對本次匯出生效。"
+					"Data": "桌面版 PDF 預覽和行動版列印設定裡的「區塊引用與區塊超連結」只影響本次匯出，不會改變全域設定。"
 				}
 			]
 		},

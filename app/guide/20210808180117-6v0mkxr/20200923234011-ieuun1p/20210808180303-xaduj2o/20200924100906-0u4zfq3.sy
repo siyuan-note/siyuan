@@ -6,7 +6,7 @@
 		"id": "20200924100906-0u4zfq3",
 		"title": "Windows and tabs",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-fdf0e30",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-h0kcp98",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -84,16 +84,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". To prevent automatic splits when opening database entries, searches or PDFs, turn on "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Don't split the screen when opening tabs"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the same section."
+					"Data": "."
 				}
 			]
 		},
@@ -178,7 +169,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204526-tboolrb",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -224,12 +215,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110180000-f03f95e",
-				"updated": "20261128144607"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "By default, reopening a document takes you back to where you left off. To start at the top, turn off "
+					"Data": "For a single document, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Document opening position"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " overrides "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -265,24 +274,6 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". To choose a different setting for one document, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Document opening position"
-				},
-				{
-					"Type": "NodeText",
 					"Data": ". Your choice syncs with the document. Each device remembers its own reading position. Block links, search results, restored tabs and navigation history still take you to their specific locations."
 				}
 			]
@@ -293,7 +284,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-6df6960",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -307,21 +298,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809170000-d10393b",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the tab overview, press and hold a tab to pin it. Closing all tabs or all other tabs leaves pinned tabs open. To close a pinned tab, press and hold it and choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Close"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": "In the tab overview, press and hold a tab to pin it. Closing all tabs or all other tabs leaves pinned tabs open."
 				}
 			]
 		},
@@ -330,13 +312,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260613204604-9nmigbp",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Restore tabs at startup"
+					"Data": "Why did my tabs disappear?"
 				}
 			]
 		},
@@ -345,12 +327,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-eok22eq",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "If your tabs are missing after a restart, check "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -386,7 +368,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose whether to restore your previous tabs, restore them and show the start page, or close all tabs."
+					"Data": "."
 				}
 			]
 		},
@@ -419,7 +401,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260922155242-zq7j067",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -543,12 +525,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-q8e48jj",
-				"updated": "20260923114823"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose a layout under "
+					"Data": "When you restore a layout from "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -566,7 +548,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the main window. If that window is already open, SiYuan switches to it."
+					"Data": " in the main window, SiYuan switches to the matching window if it is already open."
 				}
 			]
 		},
@@ -575,30 +557,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-ikklk4b",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Main window layouts"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Use"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " restores the selected layout. "
+					"Data": "Choosing "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -607,7 +571,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " overwrites it with the current window’s layout."
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Main window layouts"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " overwrites the saved layout with the current window’s state."
 				}
 			]
 		},
@@ -631,7 +604,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-5l394sc",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -649,12 +622,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260930192450-jc5b7ix",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, enable "
+					"Data": "With "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -690,21 +663,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to keep editing a document while adjusting settings."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-nodswvz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-nodswvz",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Changes apply to other windows in this workspace. Editing pauses during bulk cleanup of assets or databases and while importing settings."
+					"Data": " enabled on desktop, changes still apply to other windows in this workspace. Editing pauses during bulk cleanup of assets or databases and while importing settings."
 				}
 			]
 		}

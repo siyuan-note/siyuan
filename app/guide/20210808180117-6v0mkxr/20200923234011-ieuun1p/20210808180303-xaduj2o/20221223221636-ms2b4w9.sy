@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226112200"
 	},
 	"Children": [
 		{
@@ -284,7 +284,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -564,12 +564,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-maofftw",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select at least two blocks for a question and answer card. The same block can also supply other card types. The flashcard icon next to it lists its sources."
+					"Data": "Select at least two blocks for a question and answer card. A two-way question creates two cards."
 				}
 			]
 		},
@@ -578,12 +578,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-d5200lc",
-				"updated": "20261128142554"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the mobile toolbar settings, enable "
+					"Data": "To create cards for the block at the cursor on mobile, enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -601,7 +601,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The button opens the card type menu for the editable block at the caret in an ordinary notebook. It is unavailable in encrypted notebooks."
+					"Data": " in the keyboard toolbar settings. This works only in editable content in ordinary notebooks."
 				}
 			]
 		},
@@ -610,7 +610,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-a2zcnv4",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -666,12 +666,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261215192049-p8bk6kg",
-				"updated": "20261215192049"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "By default, you reveal one point at a time and rate the whole card after the last point. Select the flashcard icon beside the question and edit the card source to add an existing block as a point, remove a point, or change the reveal order. Your notes stay in place and you keep your review progress."
+					"Data": "When revealing one point at a time, rate the whole card after the last point. Adding, removing or reordering points leaves the original blocks and review progress intact."
 				}
 			]
 		},
@@ -1106,7 +1106,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1120,12 +1120,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-l4z0cev",
-				"updated": "20261128173559"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the block menu to review or manage cards in the selected block and its descendants. A heading includes its section. On desktop, press Alt+F (⌥F on macOS) to start spaced review for the focused block and its descendants. In the regular document view, the shortcut reviews the whole document. Card management also has shortcuts for common review states."
+					"Data": "Starting a review from a block’s menu includes its descendants. For a heading, that means the whole section. On desktop, Alt+F (⌥F on macOS) normally reviews the whole document. When focused on a block, it reviews only that block and its descendants."
 				}
 			]
 		},
@@ -1134,12 +1134,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-eusuehc",
-				"updated": "20261211131818"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use Flashcards in the main menu to review your preferred deck, study all cards, or resume your last session. The mobile bottom bar resumes an unfinished session first, then opens the preferred deck. If there is no usable preferred deck, it reviews the whole library."
+					"Data": "The mobile bottom bar resumes an unfinished session first, then opens the preferred deck. If there is no usable preferred deck, it reviews the whole library."
 				}
 			]
 		},
@@ -1148,21 +1148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-cg6n9y3",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To restrict a session to the current document, clear "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Include blocks in child documents"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " under "
+					"Data": "In the document menu, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1180,7 +1171,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the document menu. Each mode remembers its own order. In spaced review, cards that become due again during the session take priority."
+					"Data": " remembers the card order for each review mode. Spaced review prioritizes cards studied in this session that are already due again."
 				}
 			]
 		},
@@ -1189,12 +1180,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206150000-7dc02cd",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use "
+					"Data": "When you use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1212,7 +1203,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to inspect the current queue. If you have yet to reveal the answer, the management view hides answers by default too. The new and existing card counts use the status of each card at the start of the session."
+					"Data": ", unrevealed answers stay hidden in the management view. Counts of new and existing cards reflect each card’s status at the start of the session."
 				}
 			]
 		},
@@ -1595,30 +1586,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205120000-1d24ce3",
-				"updated": "20261205120000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When only short-term learning cards are left in spaced review, the countdown continues by default. While waiting, you can open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Pending edits"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Practice weak cards again"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " when available, or select "
+					"Data": "When only short-term learning cards remain in spaced review, choosing "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1627,7 +1600,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to answer a short-term card from this session. The schedule uses the time you answer."
+					"Data": " before the countdown ends updates the schedule based on the time you actually answer."
 				}
 			]
 		},
@@ -1636,7 +1609,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1719,12 +1692,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205120000-7ba04c6",
-				"updated": "20261205120000"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A reinforcement practice session loads up to 500 matching cards and shows the number loaded and the total when the limit is reached."
+					"Data": "A reinforcement practice session loads up to 500 matching cards."
 				}
 			]
 		},
@@ -1733,12 +1706,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128173559-df5inet",
-				"updated": "20261128173559"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reinforcement practice can include suspended, buried or paused cards when starting from one deck, several decks or card management."
+					"Data": "Reinforcement practice started from decks or card management can also include suspended, buried, or paused cards."
 				}
 			]
 		},
@@ -1747,7 +1720,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1808,12 +1781,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103094358-8b81f5d",
-				"updated": "20261211131818"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, tap the breadcrumb to see where a card came from. If an edit fails to save during review, SiYuan keeps the current card and draft. Retry the operation when the connection is restored."
+					"Data": "If an edit fails to save during review, SiYuan keeps the current card and draft. Retry the operation when the connection is restored."
 				}
 			]
 		},
@@ -1878,7 +1851,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-1u8cbe6",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -1956,12 +1929,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-81s55ey",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "New presets count new and review cards separately by default. With "
+					"Data": "With "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2043,7 +2016,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-7btd5hr",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2058,39 +2031,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261208100000-c5d2b35",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Main Menu"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Flashcard"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Manage flashcards"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Deck order is local to this device and has no effect on scheduling. Clear the search field before reordering decks."
+					"Data": "Deck order is local to this device and has no effect on scheduling. Clear the search field before reordering decks."
 				}
 			]
 		},
@@ -2099,12 +2045,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-vjsb38a",
-				"updated": "20261212110700"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deck counts show the total cards in the deck. Counts beside statuses, flags, and tags cover the results loaded so far. A ≥ sign indicates more results are available. Turn off grouping by source to sort by creation time, priority, or review data. Use the generation-status filter to find deleted cards."
+					"Data": "Deck counts show the total. Counts beside statuses, flags and tags include only loaded cards. A ≥ sign indicates more results. Turn off grouping by source to sort the cards. To find deleted cards, filter by generation status."
 				}
 			]
 		},
@@ -2214,12 +2160,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261130171500-5874e9e",
-				"updated": "20261130171500"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In flashcard statistics, choose active cards, a deck, or the full review history including deleted cards. The added cards chart uses the date each card was created. The date range filters the review calendar and retention. Learning trends and the forecast have their own time controls."
+					"Data": "The full review history includes deleted cards. The added cards chart uses each card’s creation date."
 				}
 			]
 		},
@@ -2228,7 +2174,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-oqprs3i",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2289,30 +2235,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206150000-acab6c7",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Opening card management from a block icon includes child blocks by default. With multiple blocks selected, you manage or remove cards only for those blocks. The number on a shared flashcard badge counts blocks. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "View in card management"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " shows one source. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "View all in card management"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " shows every source represented by that badge."
+					"Data": "Opening card management from a block icon includes child blocks by default. With multiple blocks selected, you manage or remove cards only for those blocks. The number on a shared flashcard badge counts blocks."
 				}
 			]
 		},
@@ -2364,7 +2292,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-nhih0yh",
-				"updated": "20261226081200"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
@@ -2378,12 +2306,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-aoy16s7",
-				"updated": "20261203112606"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
+					"Data": "During review, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2392,7 +2320,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " during review. Choose "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2401,7 +2329,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to set this card aside for today. It becomes eligible for spaced review tomorrow. To choose when it returns, select "
+					"Data": " sets the current card aside until tomorrow’s spaced review. With "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2410,7 +2338,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Only this card is paused. The note, other cards, and past reviews are preserved."
+					"Data": ", you decide when to resume. The original note, other cards, and past reviews are preserved."
 				}
 			]
 		},
@@ -2419,12 +2347,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-nc5mjmg",
-				"updated": "20261203111349"
+				"updated": "20261226112200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To resume, filter by "
+					"Data": "To resume a suspended card, filter by "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2433,7 +2361,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", select the cards and choose "
+					"Data": " in card management and use "
 				},
 				{
 					"Type": "NodeTextMark",

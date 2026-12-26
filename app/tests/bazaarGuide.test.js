@@ -17,7 +17,7 @@ const guides = [
         file: "guide/20210808180117-6v0mkxr/20200923234011-ieuun1p/20210808180303-xaduj2o/20230506205948-yah52eb.sy",
         installationSection: "20230506210937-yel1yei",
         referenceSection: "20261128154110-ne4hl8i",
-        filterTerms: ["online list", "separately or together", "off by default", "each package type", "Downloaded and update lists are unaffected"],
+        filterTerms: ["online list", "a package is missing", "each package type", "Downloaded and update lists are unaffected"],
         releaseTerms: ["first listing time", "missing or invalid dates appear last"],
     },
     {
@@ -25,7 +25,7 @@ const guides = [
         file: "guide/20210808180117-czj9bvb/20200812220555-lj3enxa/20210808180321-hbvl5c2/20230506210010-houyyvy.sy",
         installationSection: "20230506210021-04aesus",
         referenceSection: "20261128154110-84rk3e5",
-        filterTerms: ["在线列表", "分别或同时", "默认不勾选", "按包类型保存", "不影响已下载和更新列表"],
+        filterTerms: ["在线列表", "找不到", "按包类型保存", "不影响已下载和更新列表"],
         releaseTerms: ["首次收录时间", "缺失或无效的时间排在末尾"],
     },
     {
@@ -33,7 +33,7 @@ const guides = [
         file: "guide/20211226090932-5lcq56f/20211226115423-d5z1joq/20211226121203-rjjngpz/20230506211210-1roopyo.sy",
         installationSection: "20230506211224-q293o5x",
         referenceSection: "20261128154110-4xs436q",
-        filterTerms: ["線上清單", "分別或同時", "預設不勾選", "按套件類型儲存", "不影響已下載和更新清單"],
+        filterTerms: ["線上清單", "找不到", "按套件類型儲存", "不影響已下載和更新清單"],
         releaseTerms: ["首次收錄時間", "缺失或無效的時間排在末尾"],
     },
     {
@@ -41,7 +41,7 @@ const guides = [
         file: "guide/20240530133126-axarxgx/20240530101000-4qitucx/20240530101000-g3ugxml/20240530101000-8m2dowc.sy",
         installationSection: "20240530101000-qt554cl",
         referenceSection: "20261128154110-gg0kaqr",
-        filterTerms: ["オンラインの一覧", "個別に、または同時に", "初期状態では無効", "パッケージの種類ごとに保存", "ダウンロード済み一覧と更新一覧には影響しません"],
+        filterTerms: ["オンラインの一覧", "見つからない", "パッケージの種類ごとに保存", "ダウンロード済み一覧と更新一覧には影響しません"],
         releaseTerms: ["初回掲載日時", "日時が欠けているか無効なパッケージは末尾"],
     },
     {
@@ -49,7 +49,7 @@ const guides = [
         file: "guide/20261122113000-kt3e4wz/20261122113000-m9xlls7/20261122113000-unyq5po/20261122113000-maoruzg.sy",
         installationSection: "20261122113000-15di5w4",
         referenceSection: "20261128154110-iigrfpu",
-        filterTerms: ["онлайн-списке", "по отдельности или вместе", "По умолчанию оба пункта не отмечены", "для каждого типа пакетов", "не затрагивая списки загруженных пакетов и обновлений"],
+        filterTerms: ["онлайн-списке", "пакет не виден", "для каждого типа пакетов", "не затрагивая списки загруженных пакетов и обновлений"],
         releaseTerms: ["времени первого добавления", "отсутствующей или некорректной датой размещаются в конце списка"],
     },
 ];

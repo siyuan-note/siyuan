@@ -21,9 +21,9 @@ test("locking the focused editor preserves shortcuts and clicking the document e
     const css = compile(join(__dirname, "../../assets/scss/protyle/_content.scss"), {logger: Logger.silent}).css;
     const result = await runBrowserCase(async (sources, styles) => {
         Object.assign(window, {siyuan: {mobile: {}, menus: {menu: {remove() {}}}}});
-        const disable = new Function("hideElements", "syncRelatedAVEditor", "refreshCalendarReadonly",
+        const disable = new Function("hideElements", "syncRelatedAVEditor", "refreshCalendarReadonly", "refreshTimelineReadonly",
             "hideTooltip", "updateMobileTitleReadonly", sources.disable + "\nreturn disabledProtyle;")(
-            () => {}, () => {}, () => {}, () => {}, () => {},
+            () => {}, () => {}, () => {}, () => {}, () => {}, () => {},
         );
         const style = document.createElement("style");
         document.head.append(style);

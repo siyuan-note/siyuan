@@ -8,6 +8,7 @@ const transactionActions: Record<IOperation["action"], true> = {
     "setAttrViewConditionalColors": true,
     "setAttrViewChart": true,
     "setAttrViewCalendar": true,
+    "setAttrViewTimeline": true,
     "updateAttrs": true,
     "create": true,
     "restoreCreatedDoc": true,

@@ -56,7 +56,7 @@ for (const enable of [false, true]) {
                 },
                 hideElements() {}, updateMobileTitleReadonly() {}, disabledWYSIWYG() {},
                 syncRelatedAVEditor: (id: string) => { assert.equal(id, protyle.id); relatedUpdates++; },
-                refreshCalendarReadonly() {}, hideTooltip() {}, isMobile: () => true,
+                refreshCalendarReadonly() {}, refreshTimelineReadonly() {}, hideTooltip() {}, isMobile: () => true,
                 isIPhone: () => false, isAndroid: () => true,
             });
             (enable ? exports.enable : exports.disable)();

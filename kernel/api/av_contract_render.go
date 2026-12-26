@@ -87,6 +87,27 @@ func renderAttrView(blockID, avID, viewID, query string, page, pageSize int, gro
 			av.FilterCalendarRows(calendar, calendar.CalendarRange, visibleTargetID)
 			data.Target = toContractAVAttributeViewRenderTarget(target)
 		}
+		if timeline, ok := view.(*av.Timeline); ok {
+			// 发布过滤后重新计算定位，避免返回不可访问条目的日期和行位置。
+			visibleTargetID := ""
+			if target != nil {
+				for index, row := range timeline.Rows {
+					if row.ID == target.ItemID {
+						visibleTargetID = row.ID
+						target.Index = index
+						target.Offset = 0
+						break
+					}
+				}
+				if visibleTargetID == "" {
+					target = &model.AttributeViewRenderTarget{Status: "itemNotFound", ItemID: target.ItemID}
+				}
+			}
+			if err = av.FilterTimelineRows(timeline, timeline.TimelineRange, visibleTargetID); nil != err {
+				return apicontract.Failure[apicontract.AVRenderResult](-1, err.Error())
+			}
+			data.Target = toContractAVAttributeViewRenderTarget(target)
+		}
 		data.View = avContractView(view)
 	}
 	if hideContext {

@@ -41,7 +41,7 @@ func (view *AttributeView) validateRecoveryStructure(id string) error {
 			if layout.Kanban == nil || layout.Kanban.BaseLayout == nil {
 				return errors.New("database recovery contains an invalid kanban")
 			}
-		case LayoutTypeCalendar, LayoutTypeList:
+		case LayoutTypeCalendar, LayoutTypeTimeline, LayoutTypeList:
 		default:
 			return errors.New("database recovery contains an unknown layout")
 		}

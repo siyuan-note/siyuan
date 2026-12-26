@@ -439,6 +439,7 @@ test("calendar edit-mode changes refresh controls and stale actions cannot creat
             "../richText": {renderAVRichTextElements() {}},
             "../locate": {finishAVLocate() {}},
             "../render/av/calendar/render": calendar,
+            "../render/av/timeline/render": {refreshTimelineReadonly() {}},
             "../../util/functions": {isMobile: () => mobile},
             "../ui/hideElements": {hideElements() {}},
             "./disabledWYSIWYG": {disabledWYSIWYG() {}},

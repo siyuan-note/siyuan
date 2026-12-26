@@ -1,5 +1,6 @@
 import {isAVSelectType} from "./capabilities";
 import {bindCalendarSettings, getCalendarSettingsHTML} from "./calendar/settings";
+import {bindTimelineSettings, getTimelineSettingsHTML} from "./timeline/settings";
 import {isTableLikeView} from "./viewType";
 import {isAVRenderData} from "./renderData";
 import {transaction} from "../../wysiwyg/transaction";
@@ -151,6 +152,11 @@ export const getLayoutHTML = (data: IAV) => {
                 <div class="fn__hr"></div>
                 <div>${window.siyuan.languages.calendarView}</div>
             </div>
+            <div data-type="set-layout" data-view-type="timeline" class="av__layout-item${data.viewType === "timeline" ? " av__layout-item--select" : ""}">
+                <svg><use xlink:href="#iconTimeline"></use></svg>
+                <div class="fn__hr"></div>
+                <div>${window.siyuan.languages.timelineView}</div>
+            </div>
         </div>
     </button>
     <label class="b3-menu__item">
@@ -190,6 +196,13 @@ export const getLayoutHTML = (data: IAV) => {
     <span class="fn__space fn__flex-1"></span>
     <input data-type="toggle-gallery-name" type="checkbox" class="b3-switch b3-switch--menu" ${(data.view as IAVTable).calendar.displayFieldName ? "checked" : ""}>
 </label>` + getCalendarSettingsHTML(data.view as IAVTable, true) + "</div>";
+    }
+    if (data.viewType === "timeline") {
+        return html + `<label class="b3-menu__item">
+    <span class="fn__flex-center">${window.siyuan.languages.displayFieldName}</span>
+    <span class="fn__space fn__flex-1"></span>
+    <input data-type="toggle-gallery-name" type="checkbox" class="b3-switch b3-switch--menu" ${(data.view as IAVTable).timeline.displayFieldName ? "checked" : ""}>
+</label>` + getTimelineSettingsHTML(data.view as IAVTable, true) + "</div>";
     }
     return html + `<button class="b3-menu__item" data-type="set-page-size" data-size="${view.pageSize}">
         <span class="fn__flex-center">${window.siyuan.languages.entryNum}</span>
@@ -329,6 +342,7 @@ export const bindLayoutEvent = (options: {
     toggleNameElement?.addEventListener("change", () => {
         const checked = toggleNameElement.checked;
         const view = options.data.viewType === "calendar" ? (options.data.view as IAVTable).calendar :
+            options.data.viewType === "timeline" ? (options.data.view as IAVTable).timeline :
             options.data.view as IAVGallery | IAVKanban;
         const previous = !!view.displayFieldName;
         transaction(options.protyle, [{
@@ -349,6 +363,10 @@ export const bindLayoutEvent = (options: {
     });
     if (options.data.viewType === "calendar") {
         bindCalendarSettings({...options, onChange: rerender});
+        return;
+    }
+    if (options.data.viewType === "timeline") {
+        bindTimelineSettings({...options, onChange: rerender});
         return;
     }
     if (isTableLikeView(options.data.viewType)) {

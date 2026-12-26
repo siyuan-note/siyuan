@@ -62,6 +62,9 @@ type Table struct {
 	Calendar           *CalendarSettings `json:"calendar,omitempty"`
 	CalendarRange      *CalendarRange    `json:"calendarRange,omitempty"`
 	CalendarTargetDate *int64            `json:"calendarTargetDate,omitempty"`
+	Timeline           *TimelineSettings `json:"timeline,omitempty"`
+	TimelineRange      *TimelineRange    `json:"timelineRange,omitempty"`
+	TimelineTargetDate *int64            `json:"timelineTargetDate,omitempty"`
 	Columns            []*TableColumn    `json:"columns"`  // 表格列
 	Rows               []*TableRow       `json:"rows"`     // 表格行
 	RowCount           int               `json:"rowCount"` // 表格总行数

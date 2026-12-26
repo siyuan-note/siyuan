@@ -70,12 +70,28 @@ type CreateAttributeViewItemDocsResult struct {
 
 // CreateAttributeViewItem 按指定模板创建一个数据库条目。templateID 为空时创建空白游离条目。
 func CreateAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID string, calendarDates ...*int64) (*CreateAttributeViewItemResult, error) {
-	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, nil, nil, nil, calendarDates...)
+	var calendarDate *int64
+	if len(calendarDates) > 0 {
+		calendarDate = calendarDates[0]
+	}
+	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, nil, nil, calendarDate, nil, nil, nil)
 }
 
 func CreateAttributeViewItemWithSelection(avID, blockID, viewID, templateID, previousID, groupID string,
 	calendarDate *int64, selection *DocumentSelection) (*CreateAttributeViewItemResult, error) {
-	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, nil, nil, selection, calendarDate)
+	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, nil, nil, calendarDate, nil, nil, selection)
+}
+
+// CreateAttributeViewItemWithDates 按指定模板创建条目，并可为日历或时间线视图指定新条目的全天日期。
+func CreateAttributeViewItemWithDates(avID, blockID, viewID, templateID, previousID, groupID string,
+	calendarDate, timelineDate *int64, selection *DocumentSelection) (*CreateAttributeViewItemResult, error) {
+	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, nil, nil, calendarDate, timelineDate, nil, selection)
+}
+
+// CreateAttributeViewItemWithRangeDates 在时间线视图按日期区间创建条目，结束日期包含当天。
+func CreateAttributeViewItemWithRangeDates(avID, blockID, viewID, templateID, previousID, groupID string,
+	calendarDate, timelineDate, timelineEndDate *int64, selection *DocumentSelection) (*CreateAttributeViewItemResult, error) {
+	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, nil, nil, calendarDate, timelineDate, timelineEndDate, selection)
 }
 
 // CreateAttributeViewItemWithMarkdown 按指定的文档类型模板创建数据库条目，并使用传入的 Markdown 创建绑定文档。
@@ -88,7 +104,7 @@ func CreateAttributeViewItemWithMarkdown(avID, blockID, viewID, templateID, prev
 	if len(selections) > 0 {
 		selection = selections[0]
 	}
-	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, document, nil, selection)
+	return createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID, document, nil, nil, nil, nil, selection)
 }
 
 type attributeViewItemCreationOptions struct {
@@ -102,7 +118,13 @@ type attributeViewItemCreationOptions struct {
 }
 
 func createAttributeViewItem(avID, blockID, viewID, templateID, previousID, groupID string,
-	document *CreateAttributeViewItemMarkdown, options *attributeViewItemCreationOptions, selection *DocumentSelection, calendarDates ...*int64) (*CreateAttributeViewItemResult, error) {
+	document *CreateAttributeViewItemMarkdown, options *attributeViewItemCreationOptions, calendarDate, timelineDate, timelineEndDate *int64, selection *DocumentSelection) (*CreateAttributeViewItemResult, error) {
+	if nil != calendarDate && nil != timelineDate {
+		return nil, errors.New("calendarDate and timelineDate cannot both be specified")
+	}
+	if nil != timelineEndDate && nil == timelineDate {
+		return nil, errors.New("timelineEndDate requires timelineDate")
+	}
 	var attrView *av.AttributeView
 	var err error
 	if options != nil && options.storageKnown {
@@ -208,8 +230,13 @@ func createAttributeViewItem(avID, blockID, viewID, templateID, previousID, grou
 	if nil != err {
 		return nil, err
 	}
-	if len(calendarDates) > 0 && nil != calendarDates[0] {
-		if err = setNewCalendarItemDate(attrView, blockID, viewID, *calendarDates[0], fieldValues); nil != err {
+	if nil != calendarDate {
+		if err = setNewCalendarItemDate(attrView, blockID, viewID, *calendarDate, fieldValues); nil != err {
+			return nil, err
+		}
+	}
+	if nil != timelineDate {
+		if err = setNewTimelineItemDateRange(attrView, blockID, viewID, *timelineDate, timelineEndDate, fieldValues); nil != err {
 			return nil, err
 		}
 	}

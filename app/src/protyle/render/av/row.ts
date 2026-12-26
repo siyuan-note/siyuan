@@ -968,14 +968,14 @@ export const deleteRow = (blockElement: HTMLElement, protyle: IProtyle,
     // 父子条目由内核按完整子树刷新，当前视图可能只显示部分后代。
     if (!getAVData(blockElement)?.subItems?.enabled) {
         const selectedIDs = new Set(blockIds);
-        blockElement.querySelectorAll<HTMLElement>(".av__row[data-id], .av__gallery-item[data-id], .av__calendar-item[data-id]").forEach(item => {
+        blockElement.querySelectorAll<HTMLElement>(".av__row[data-id], .av__gallery-item[data-id], .av__calendar-item[data-id], .av__timeline-item[data-id]").forEach(item => {
             if (selectedIDs.has(item.dataset.id)) {
                 item.remove();
             }
         });
     }
     clearSelect(["row", "galleryItem"], blockElement);
-    if (blockElement.dataset.avType !== "calendar") {
+    if (blockElement.dataset.avType !== "calendar" && blockElement.dataset.avType !== "timeline") {
         stickyRow(blockElement, protyle.contentElement, "all");
         updateHeader(blockElement.querySelector(".av__row"));
     }

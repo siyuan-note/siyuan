@@ -6,8 +6,10 @@ import {clearSubItemsViewportAnchor, getSubItemsRequest, prepareSubItemsViewport
 import {prepareSubItemsRefresh} from "./subItemsRefresh";
 import {locateRequests} from "./locateState";
 import {renderCalendar} from "./calendar/render";
+import {renderTimeline} from "./timeline/render";
 import {isFoldedRenderContent} from "../foldedContent";
 import {getCalendarRequestRange} from "./calendar/state";
+import {getTimelineRequestRange} from "./timeline/state";
 import {renderDatabaseChart} from "./chart";
 import {isTableLikeView} from "./viewType";
 import {isAVRenderData} from "./renderData";
@@ -757,6 +759,7 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
             const common = {
                 nested,
                 calendarRange: getCalendarRequestRange(e, locateParams?.viewID || undefined),
+                timelineRange: getTimelineRequestRange(e, locateParams?.viewID || undefined),
                 id: e.getAttribute("data-av-id"),
                 blockID: relationHost ? relationHost.sourceBlockID : standalone ? "" : e.getAttribute("data-node-id"),
                 viewID: relationHost ? relationHost.viewID : locateParams?.viewID || (window.siyuan.isPublish ? getPublishAVView(e) :
@@ -834,6 +837,10 @@ export const avRender = async (element: Element, protyle: IProtyle, cb?: (data: 
         }
         if (data.viewType === "calendar") {
             await renderCalendar(e, protyle, data, cb);
+            continue;
+        }
+        if (data.viewType === "timeline") {
+            await renderTimeline(e, protyle, data, cb);
             continue;
         }
         if (data.viewType === "gallery") {
@@ -1098,7 +1105,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
             if (data && isTableLikeView(data.viewType)) {
                 updateAVTableColumnPresentation(data.view as IAVTable, {align: operation.data as TAVAlign}, operation.id);
             }
-            item.querySelectorAll(`.av__cell[data-col-id="${operation.id}"], .av__calendar-field[data-col-id="${operation.id}"]`).forEach((cellElement: HTMLElement) => {
+            item.querySelectorAll(`.av__cell[data-col-id="${operation.id}"], .av__calendar-field[data-col-id="${operation.id}"], .av__timeline-field[data-col-id="${operation.id}"]`).forEach((cellElement: HTMLElement) => {
                 cellElement.dataset.align = operation.data;
             });
         });
@@ -1134,7 +1141,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
             if (data && isTableLikeView(data.viewType)) {
                 updateAVTableColumnPresentation(data.view as IAVTable, {wrap: operation.data});
             }
-            item.querySelectorAll(".av__cell, .av__calendar-field").forEach(fieldItem => {
+            item.querySelectorAll(".av__cell, .av__calendar-field, .av__timeline-field").forEach(fieldItem => {
                 fieldItem.setAttribute("data-wrap", operation.data.toString());
             });
             invalidateAVTableRowHeights(item);
@@ -1198,8 +1205,8 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
                 updateAVViewShowIcon(data.view, operation.data, relation);
             }
             const selector = relation
-                ? '.av__cell[data-dtype="relation"] .b3-menu__avemoji, .av__cell[data-dtype="rollup"] .b3-menu__avemoji, .av__calendar-field[data-dtype="relation"] .b3-menu__avemoji, .av__calendar-field[data-dtype="rollup"] .b3-menu__avemoji'
-                : '.av__cell[data-dtype="block"] .b3-menu__avemoji, .av__calendar-field[data-dtype="block"] .b3-menu__avemoji';
+                ? '.av__cell[data-dtype="relation"] .b3-menu__avemoji, .av__cell[data-dtype="rollup"] .b3-menu__avemoji, .av__calendar-field[data-dtype="relation"] .b3-menu__avemoji, .av__calendar-field[data-dtype="rollup"] .b3-menu__avemoji, .av__timeline-field[data-dtype="relation"] .b3-menu__avemoji, .av__timeline-field[data-dtype="rollup"] .b3-menu__avemoji'
+                : '.av__cell[data-dtype="block"] .b3-menu__avemoji, .av__calendar-field[data-dtype="block"] .b3-menu__avemoji, .av__timeline-field[data-dtype="block"] .b3-menu__avemoji';
             item.querySelectorAll(selector).forEach(icon => {
                 icon.classList.toggle("fn__none", !operation.data);
             });
@@ -1214,7 +1221,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
             if (data && isTableLikeView(data.viewType)) {
                 updateAVTableColumnPresentation(data.view as IAVTable, {wrap: operation.data}, operation.id);
             }
-            item.querySelectorAll(`.av__cell[data-col-id="${operation.id}"],.av__cell[data-field-id="${operation.id}"],.av__calendar-field[data-field-id="${operation.id}"]`).forEach(cellItem => {
+            item.querySelectorAll(`.av__cell[data-col-id="${operation.id}"],.av__cell[data-field-id="${operation.id}"],.av__calendar-field[data-field-id="${operation.id}"],.av__timeline-field[data-field-id="${operation.id}"]`).forEach(cellItem => {
                 cellItem.setAttribute("data-wrap", operation.data.toString());
             });
             invalidateAVTableRowHeights(item);
@@ -1270,7 +1277,7 @@ export const refreshAV = (protyle: IProtyle, operation: IOperation) => {
             item.removeAttribute("data-render");
             const subItemsRefresh = prepareSubItemsRefresh(item, protyle, operation);
             if (["setAttrViewCardSize", "setAttrViewCardWidth", "setAttrViewCardAspectRatio",
-                "setAttrViewConditionalColors", "setAttrViewChart", "setAttrViewCalendar", "setAttrViewCardAspectRatioValue", "setAttrViewCardLayout", "setAttrViewColFullRow",
+                "setAttrViewConditionalColors", "setAttrViewChart", "setAttrViewCalendar", "setAttrViewTimeline", "setAttrViewCardAspectRatioValue", "setAttrViewCardLayout", "setAttrViewColFullRow",
                 "setAttrViewDisplayFieldName"].includes(operation.action) &&
                 (!operation.viewID || getViewIDByAVElement(item) === operation.viewID)) {
                 // 卡片尺寸或字段布局变化后原虚拟滚动占位高度已失效，重渲时从首项重新初始化。

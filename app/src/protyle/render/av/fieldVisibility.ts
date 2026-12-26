@@ -12,6 +12,8 @@ const getViewIcon = (type: TAVView) => {
             return "iconChartColumnIncreasing";
         case "calendar":
             return "iconCalendar";
+        case "timeline":
+            return "iconTimeline";
         case "list":
             return "iconList";
         case "gallery":

@@ -28,7 +28,7 @@ const findItemCell = (view: IAVView, viewType: TAVView, itemID: string, fieldInd
         }
         return;
     }
-    const isTable = isTableLikeView(viewType) || viewType === "calendar";
+    const isTable = isTableLikeView(viewType) || viewType === "calendar" || viewType === "timeline";
     if (isTable) {
         const item = (view as IAVTable).rows?.find((currentItem) => currentItem.id === itemID);
         return item?.cells[fieldIndex];

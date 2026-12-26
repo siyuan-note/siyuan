@@ -10,6 +10,7 @@ export interface IDatabaseRowNavigation {
     query: string;
     groupID?: string;
     calendarRange?: IAVCalendarRange;
+    timelineRange?: IAVTimelineRange;
     temporarySort?: IAVSort;
 }
 
@@ -27,6 +28,7 @@ export const getDatabaseRowNavigation = (source: Partial<IProtyle>, data: IDatab
         query: block.querySelector('[data-type="av-search"]')?.textContent.trim() || "",
         groupID: block.querySelector(`[data-id="${data.itemID}"]`)?.closest<HTMLElement>(".av__body")?.dataset.groupId,
         calendarRange: (av.view as IAVTable).calendarRange,
+        timelineRange: (av.view as IAVTable).timelineRange,
         temporarySort: source.disabled ? getReadonlyAVSort(block, av.viewID) : undefined,
     };
 };
@@ -43,7 +45,7 @@ export const getDatabaseRowNeighbors = async (data: IDatabaseRowOpenData) => {
     }
     const request = {
         id: data.avID, blockID: data.databaseBlockID, viewID: navigation.viewID,
-        query: navigation.query, calendarRange: navigation.calendarRange, createIfNotExist: false,
+        query: navigation.query, calendarRange: navigation.calendarRange, timelineRange: navigation.timelineRange, createIfNotExist: false,
         temporarySort: navigation.temporarySort,
         page: 1, pageSize: 1,
     };

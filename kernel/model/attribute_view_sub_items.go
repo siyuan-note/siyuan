@@ -980,6 +980,9 @@ func newAttributeViewIdentityMap(source *av.AttributeView) map[string]string {
 		if view.Calendar != nil {
 			ids[view.Calendar.ID] = ast.NewNodeID()
 		}
+		if view.Timeline != nil {
+			ids[view.Timeline.ID] = ast.NewNodeID()
+		}
 		if view.Gallery != nil {
 			ids[view.Gallery.ID] = ast.NewNodeID()
 		}

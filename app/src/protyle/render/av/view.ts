@@ -321,7 +321,7 @@ export const getViewHTML = (data: IAV) => {
     <span class="b3-menu__accelerator">${view.sorts.length}</span>
     <svg class="b3-menu__icon b3-menu__icon--small"><use xlink:href="#iconRight"></use></svg>
 </button>
-<button class="b3-menu__item${data.viewType === "calendar" || data.viewType === "chart" ? " fn__none" : ""}" data-type="goGroups">
+<button class="b3-menu__item${data.viewType === "calendar" || data.viewType === "timeline" || data.viewType === "chart" ? " fn__none" : ""}" data-type="goGroups">
     <svg class="b3-menu__icon"><use xlink:href="#iconGroups"></use></svg>
     <span class="b3-menu__label">${window.siyuan.languages.group}</span>
     <span class="b3-menu__accelerator">${escapeHtml((data.view.group && data.view.group.field) ? fields.find((item: IAVColumn) => item.id === data.view.group.field)?.name || "" : "")}</span>
@@ -491,7 +491,7 @@ export const addView = (protyle: IProtyle, blockElement: Element) => {
         const menu = new Menu(undefined, () => header.classList.remove("av__views--show"));
         const lang = window.siyuan.languages;
         const layouts: Array<[TAVView, string]> = [["table", lang.table], ["list", lang.listView], ["gallery", lang.gallery],
-            ["kanban", lang.kanban], ["calendar", lang.calendarView], ["chart", lang.chart]];
+            ["kanban", lang.kanban], ["calendar", lang.calendarView], ["timeline", lang.timelineView], ["chart", lang.chart]];
         layouts.forEach(([layout, label]) => menu.addItem({
             icon: getViewIcon(layout), label, click: () => {
                 const id = Lute.NewNodeID();
@@ -520,6 +520,8 @@ export const getViewIcon = (type: string) => {
             return "iconChartColumnIncreasing";
         case "calendar":
             return "iconCalendar";
+        case "timeline":
+            return "iconTimeline";
         case "table":
             return "iconTable";
         case "list":
@@ -537,6 +539,8 @@ export const getViewName = (type: string) => {
             return window.siyuan.languages.chart;
         case "calendar":
             return window.siyuan.languages.calendarView;
+        case "timeline":
+            return window.siyuan.languages.timelineView;
         case "table":
             return window.siyuan.languages.table;
         case "list":
@@ -549,7 +553,7 @@ export const getViewName = (type: string) => {
 };
 
 export const getFieldsByData = (data: IAV) => {
-    return isTableLikeView(data.viewType) || data.viewType === "calendar" || data.viewType === "chart" ? (data.view as IAVTable).columns : (data.view as IAVGallery).fields;
+    return isTableLikeView(data.viewType) || data.viewType === "calendar" || data.viewType === "timeline" || data.viewType === "chart" ? (data.view as IAVTable).columns : (data.view as IAVGallery).fields;
 };
 
 export const dragoverTab = (event: DragEvent) => {

@@ -17,7 +17,8 @@ import (
 )
 
 const (
-	CurrentSpec   = 18
+	CurrentSpec   = 19
+	TimelineSpec  = 19
 	ChartSpec     = 18
 	TextImageSpec = 17
 	PlainTextSpec = 8
@@ -45,6 +46,9 @@ func UpgradeSpec(av *AttributeView) {
 	upgradeSpec10(av)
 	if av.Spec < ChartSpec && slices.ContainsFunc(av.Views, (*View).hasChart) {
 		av.Spec = ChartSpec
+	}
+	if av.Spec < TimelineSpec && slices.ContainsFunc(av.Views, (*View).hasTimeline) {
+		av.Spec = TimelineSpec
 	}
 	if av.Spec < LocationSpec && av.HasLocation() {
 		av.Spec = LocationSpec
@@ -84,6 +88,9 @@ func upgradeSpec10(av *AttributeView) {
 func CheckSpec(av *AttributeView) (err error) {
 	if av.Spec < ChartSpec && slices.ContainsFunc(av.Views, (*View).hasChart) {
 		return fmt.Errorf("database charts require format %d", ChartSpec)
+	}
+	if av.Spec < TimelineSpec && slices.ContainsFunc(av.Views, (*View).hasTimeline) {
+		return fmt.Errorf("database timelines require format %d", TimelineSpec)
 	}
 	if av.HasPrimaryBlockRich() && av.Spec < PrimaryBlockRichSpec {
 		return fmt.Errorf("primary block rich text requires format %d", PrimaryBlockRichSpec)

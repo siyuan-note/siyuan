@@ -332,7 +332,7 @@ for (const mode of ["success", "cancel", "previewError", "saveError"]) {
                 protyle: f.protyle,
                 document,
                 window: {siyuan: {mobile: {}, menus: {menu: {remove() {}}}}},
-                hideElements() {}, syncRelatedAVEditor() {}, refreshCalendarReadonly() {}, hideTooltip() {},
+                hideElements() {}, syncRelatedAVEditor() {}, refreshCalendarReadonly() {}, refreshTimelineReadonly() {}, hideTooltip() {},
                 updateMobileTitleReadonly() {},
                 disabledWYSIWYG: () => {
                     if (document.activeElement === f.protyle.wysiwyg.element) document.activeElement = {};

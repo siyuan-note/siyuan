@@ -42,6 +42,9 @@ func (attrView *AttributeView) validateLayouts(recovery bool) error {
 	if err := attrView.validateCalendarLayouts(recovery); err != nil {
 		return err
 	}
+	if err := attrView.validateTimelineLayouts(recovery); err != nil {
+		return err
+	}
 	for _, view := range attrView.Views {
 		if err := view.validateChartLayout(); err != nil {
 			return err
@@ -111,7 +114,7 @@ type BaseInstance struct {
 // 表格、列表和日历共用表格布局的基础设置。
 func (view *View) GetBaseLayout() *BaseLayout {
 	switch view.LayoutType {
-	case LayoutTypeTable, LayoutTypeList, LayoutTypeCalendar, LayoutTypeChart:
+	case LayoutTypeTable, LayoutTypeList, LayoutTypeCalendar, LayoutTypeTimeline, LayoutTypeChart:
 		if table := view.GetTableLayout(); nil != table {
 			return table.BaseLayout
 		}

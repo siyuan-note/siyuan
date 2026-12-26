@@ -23,7 +23,7 @@ test("locking a focusable search preview retains shortcut focus without stealing
             runInNewContext(code + "\ndisabledProtyle(protyle);", {
                 protyle, document,
                 window: {siyuan: {mobile: {}, menus: {menu: {remove() {}}}}},
-                hideElements() {}, syncRelatedAVEditor() {}, refreshCalendarReadonly() {}, hideTooltip() {},
+                hideElements() {}, syncRelatedAVEditor() {}, refreshCalendarReadonly() {}, refreshTimelineReadonly() {}, hideTooltip() {},
                 updateMobileTitleReadonly() {},
                 disabledWYSIWYG: () => { document.activeElement = body; },
             });

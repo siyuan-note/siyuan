@@ -359,8 +359,8 @@ func renderViewWithContext(attrView *av.AttributeView, view *av.View, query stri
 	renderedAttrViews[attrView.ID] = attrView
 	ret = renderView(attrView, view, query, &depth, renderedAttrViews, ignoreRows, deferTemplateValues, renderContext)
 
-	// 元数据、延迟模板和日历渲染不写入缓存，避免后续渲染读取已裁剪的条目。
-	if !ignoreRows && !deferTemplateValues && view.LayoutType != av.LayoutTypeCalendar && view.LayoutType != av.LayoutTypeChart {
+	// 元数据、延迟模板、日历和时间线渲染不写入缓存，避免后续渲染读取已裁剪的条目。
+	if !ignoreRows && !deferTemplateValues && view.LayoutType != av.LayoutTypeCalendar && view.LayoutType != av.LayoutTypeChart && view.LayoutType != av.LayoutTypeTimeline {
 		attrView.RenderedViewables[ret.GetID()] = ret
 	}
 	renderedAttrViews[attrView.ID] = attrView
@@ -389,6 +389,12 @@ func renderView(attrView *av.AttributeView, view *av.View, query string, depth *
 		table.Calendar = &settings
 		table.Group = nil
 		ret = &av.Calendar{Table: table}
+	case av.LayoutTypeTimeline:
+		table := renderAttributeViewTable(attrView, view, query, depth, cachedAttrViews, ignoreRows, deferTemplateValues, renderContext)
+		settings := view.Timeline.Settings
+		table.Timeline = &settings
+		table.Group = nil
+		ret = &av.Timeline{Table: table}
 	case av.LayoutTypeList:
 		ret = &av.List{Table: renderAttributeViewTable(attrView, view, query, depth, cachedAttrViews, ignoreRows, deferTemplateValues, renderContext)}
 	case av.LayoutTypeGallery:

@@ -753,7 +753,7 @@ func FilterViewByPublishAccess(c *gin.Context, publishAccess PublishAccess, view
 	ret = viewable
 
 	switch ret.GetType() {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeTimeline, av.LayoutTypeChart:
 		table := av.TableFromViewable(ret)
 		filteredRows := []*av.TableRow{}
 		for _, row := range table.Rows {
@@ -765,6 +765,19 @@ func FilterViewByPublishAccess(c *gin.Context, publishAccess PublishAccess, view
 		if ret.GetType() == av.LayoutTypeCalendar {
 			table.RowCount = len(filteredRows)
 			table.CalendarTargetDate = nil
+		}
+		if ret.GetType() == av.LayoutTypeTimeline {
+			table.RowCount = len(filteredRows)
+			table.TimelineTargetDate = nil
+			if timeline, ok := ret.(*av.Timeline); ok {
+				filteredUndated := []*av.TableRow{}
+				for _, row := range timeline.UndatedRows {
+					if checkAttributeViewItemAccessableByPublishAccess(c, publishAccess, row) {
+						filteredUndated = append(filteredUndated, row)
+					}
+				}
+				timeline.UndatedRows = filteredUndated
+			}
 		}
 		if table.Groups != nil {
 			for i, viewable := range table.Groups {
@@ -971,7 +984,7 @@ func (filter *attributeViewPublishAccessFilter) filterViewable(attrView *av.Attr
 	}
 
 	switch viewable.GetType() {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeTimeline, av.LayoutTypeChart:
 		table := av.TableFromViewable(viewable)
 		filter.filterGroupValue(attrView, table.BaseInstance)
 		for _, row := range table.Rows {

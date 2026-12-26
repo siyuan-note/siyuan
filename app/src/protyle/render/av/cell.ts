@@ -1687,7 +1687,7 @@ export const updateAttrViewCellInOtherElements = (protyle: IProtyle, avID: strin
         item.querySelectorAll<HTMLElement>(
             `.av__row[data-id="${rowID}"] .av__cell[data-col-id="${colID}"], ` +
             `.av__gallery-item[data-id="${rowID}"] .av__cell[data-field-id="${colID}"]` +
-            (value.type === "checkbox" ? `, .av__calendar-item[data-id="${rowID}"] .av__calendar-field[data-col-id="${colID}"]` : "")
+            (value.type === "checkbox" ? `, .av__calendar-item[data-id="${rowID}"] .av__calendar-field[data-col-id="${colID}"], .av__timeline-item[data-id="${rowID}"] .av__timeline-field[data-col-id="${colID}"]` : "")
         ).forEach(cellElement => {
             if (cellElement === sourceElement && sourceWasMounted) {
                 return;

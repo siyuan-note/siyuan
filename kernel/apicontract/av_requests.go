@@ -265,14 +265,21 @@ type CreateAttributeViewItemRequest struct {
 	// 覆盖模板中该字段的值，与模板其他字段及条目创建共用一个可撤销事务。
 	// 绑定 created、updated 或带显示模板的 date 字段时拒绝指定日期；省略或传 null 时沿用常规创建流程。
 	CalendarDate *int64 `json:"calendarDate" api:"optional,nullable"`
-	AvID         string `json:"avID"`
-	BlockID      string `json:"blockID"`
-	ViewID       string `json:"viewID" api:"optional,nullable"`
-	TemplateID   string `json:"templateID" api:"optional,nullable"`
-	PreviousID   string `json:"previousID" api:"optional,nullable"`
-	GroupID      string `json:"groupID" api:"optional,nullable"`
-	App          string `json:"app" api:"optional,nullable"`
-	Session      string `json:"session" api:"optional,nullable"`
+	// 时间线新条目的全天日期，单位为毫秒；仅支持绑定普通 date 字段的时间线视图。
+	// 覆盖模板中该字段的值，与模板其他字段及条目创建共用一个可撤销事务；不能与 CalendarDate 同时指定。
+	// 绑定 created、updated 或带显示模板的 date 字段时拒绝指定日期；省略或传 null 时沿用常规创建流程。
+	TimelineDate *int64 `json:"timelineDate" api:"optional,nullable"`
+	// 时间线新条目的全天结束日期（含当天），单位为毫秒；只可与 TimelineDate 同时指定，且不得早于开始日期。
+	// 绑定单个普通 date 字段时写入日期区间；绑定独立结束字段且可编辑时写入该字段，否则只写入开始日期。
+	TimelineEndDate *int64 `json:"timelineEndDate" api:"optional,nullable"`
+	AvID            string `json:"avID"`
+	BlockID         string `json:"blockID"`
+	ViewID          string `json:"viewID" api:"optional,nullable"`
+	TemplateID      string `json:"templateID" api:"optional,nullable"`
+	PreviousID      string `json:"previousID" api:"optional,nullable"`
+	GroupID         string `json:"groupID" api:"optional,nullable"`
+	App             string `json:"app" api:"optional,nullable"`
+	Session         string `json:"session" api:"optional,nullable"`
 }
 
 // 关联新建使用目标数据库的默认模板；未配置主键模板时以 keyword 作为名称。
@@ -362,6 +369,8 @@ type RenderSnapshotAttributeViewRequest struct {
 	Nested      *AVNestedRequest          `json:"nested" api:"optional,nullable"`
 	// 仅限制本次快照中的日历渲染范围，语义见 AVCalendarRange；不修改快照及共享视图。
 	CalendarRange *AVCalendarRange `json:"calendarRange" api:"optional,nullable"`
+	// 仅限制本次快照中的时间线渲染范围，语义见 AVTimelineRange；不修改快照及共享视图。
+	TimelineRange *AVTimelineRange `json:"timelineRange" api:"optional,nullable"`
 	Snapshot      string           `json:"snapshot"`
 	ID            string           `json:"id"`
 	BlockID       string           `json:"blockID" api:"optional,nullable,ignoretype"`
@@ -372,7 +381,9 @@ type RenderSnapshotAttributeViewRequest struct {
 type RenderHistoryAttributeViewRequest struct {
 	Nested *AVNestedRequest `json:"nested" api:"optional,nullable"`
 	// 仅限制本次历史版本中的日历渲染范围，语义见 AVCalendarRange；不修改历史及共享视图。
-	CalendarRange *AVCalendarRange          `json:"calendarRange" api:"optional,nullable"`
+	CalendarRange *AVCalendarRange `json:"calendarRange" api:"optional,nullable"`
+	// 仅限制本次历史版本中的时间线渲染范围，语义见 AVTimelineRange；不修改历史及共享视图。
+	TimelineRange *AVTimelineRange          `json:"timelineRange" api:"optional,nullable"`
 	ID            string                    `json:"id"`
 	Created       string                    `json:"created"`
 	BlockID       string                    `json:"blockID" api:"optional,nullable"`
@@ -400,7 +411,10 @@ type RenderAttributeViewRequest struct {
 	TemporarySort    *AVViewSort      `json:"temporarySort" api:"optional,nullable"`
 	// 仅限制本次日历渲染范围，语义见 AVCalendarRange；无效区间返回错误，不修改已存数据。
 	// 发布读取保留权限过滤；日期范围和定位参数不扩大条目访问权限。
-	CalendarRange    *AVCalendarRange          `json:"calendarRange" api:"optional,nullable"`
+	CalendarRange *AVCalendarRange `json:"calendarRange" api:"optional,nullable"`
+	// 仅限制本次时间线渲染范围，语义见 AVTimelineRange；无效区间返回错误，不修改已存数据。
+	// 发布读取保留权限过滤；日期范围和定位参数不扩大条目访问权限。
+	TimelineRange    *AVTimelineRange          `json:"timelineRange" api:"optional,nullable"`
 	ID               string                    `json:"id"`
 	BlockID          string                    `json:"blockID" api:"optional,nullable"`
 	ViewID           string                    `json:"viewID" api:"optional,nullable"`
@@ -440,6 +454,20 @@ type AVRelationItemsChange struct {
 // query 沿用当前视图搜索，search 仅匹配待安排条目的标题；页码从 1 开始，页大小默认 50，最大 100。
 // 端点仅供可编辑用户使用，并按 blockID 保持加密笔记本读取租约。
 type AVCalendarUndatedRequest struct {
+	ID       string   `json:"id"`
+	BlockID  string   `json:"blockID" api:"optional,nullable"`
+	ViewID   string   `json:"viewID"`
+	Query    string   `json:"query" api:"optional,nullable"`
+	Search   string   `json:"search" api:"optional,nullable"`
+	Page     *float64 `json:"page" api:"optional,nullable"`
+	PageSize *float64 `json:"pageSize" api:"optional,nullable"`
+}
+
+// AVTimelineUndatedRequest 只读取普通日期字段为空的条目，不修改视图或数据库。
+// 绑定带显示模板的日期字段时返回空列表，计算日期需要通过模板或来源字段调整。
+// query 沿用当前视图搜索，search 仅匹配待安排条目的标题；页码从 1 开始，页大小默认 50，最大 100。
+// 端点仅供可编辑用户使用，并按 blockID 保持加密笔记本读取租约。
+type AVTimelineUndatedRequest struct {
 	ID       string   `json:"id"`
 	BlockID  string   `json:"blockID" api:"optional,nullable"`
 	ViewID   string   `json:"viewID"`

@@ -15,6 +15,13 @@ type AVTable struct {
 	// 可访问且通过筛选的定位条目的开始时间，单位为毫秒；无有效定位日期时省略。
 	// 发布读取先过滤不可访问条目，再重新计算此日期、定位行索引及 rowCount。
 	CalendarTargetDate *int64 `json:"calendarTargetDate,omitempty" api:"optional"`
+	// 仅时间线布局返回字段绑定及显示设置；创建、更新系统时间作为只读日期源。
+	Timeline *AVTimelineSettings `json:"timeline,omitempty" api:"optional"`
+	// 回显本次请求的日期范围，省略范围的请求不返回此字段。
+	TimelineRange *AVTimelineRange `json:"timelineRange,omitempty" api:"optional"`
+	// 可访问且通过筛选的定位条目的开始时间，单位为毫秒；无有效定位日期时省略。
+	// 发布读取先过滤不可访问条目，再重新计算此日期、定位行索引及 rowCount。
+	TimelineTargetDate *int64 `json:"timelineTargetDate,omitempty" api:"optional"`
 	*AVBaseInstance
 	Columns  []*AVTableColumn `json:"columns" api:"optional,nullable"`
 	Rows     []*AVTableRow    `json:"rows" api:"optional,nullable"`
@@ -465,7 +472,7 @@ type AVViewData struct {
 	Name                    string `json:"name" api:"optional,nullable"`
 	Desc                    string `json:"desc" api:"optional,nullable"`
 	HideAttrViewName        bool   `json:"hideAttrViewName" api:"optional,nullable"`
-	Type                    string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
+	Type                    string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|timeline|chart"`
 	PageSize                int    `json:"pageSize" api:"optional,nullable"`
 }
 
@@ -543,10 +550,11 @@ type AVView struct {
 	Filters                 []*AVViewFilter           `json:"filters,omitempty" api:"optional,nullable"`
 	Sorts                   []*AVViewSort             `json:"sorts,omitempty" api:"optional,nullable"`
 	PageSize                int                       `json:"pageSize" api:"optional,nullable"`
-	LayoutType              string                    `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
+	LayoutType              string                    `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|timeline|chart"`
 	Table                   *AVLayoutTable            `json:"table,omitempty" api:"optional,nullable"`
 	Chart                   *AVChartSettings          `json:"chart,omitempty" api:"optional,nullable"`
 	Calendar                *AVLayoutCalendar         `json:"calendar,omitempty" api:"optional,nullable"`
+	Timeline                *AVLayoutTimeline         `json:"timeline,omitempty" api:"optional,nullable"`
 	List                    *AVLayoutTable            `json:"list,omitempty" api:"optional,nullable"`
 	Gallery                 *AVLayoutGallery          `json:"gallery,omitempty" api:"optional,nullable"`
 	Kanban                  *AVLayoutKanban           `json:"kanban,omitempty" api:"optional,nullable"`
@@ -640,7 +648,7 @@ type AVAttributeViewFieldView struct {
 	ID     string `json:"id" api:"optional,nullable"`
 	Icon   string `json:"icon" api:"optional,nullable"`
 	Name   string `json:"name" api:"optional,nullable"`
-	Type   string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|chart"`
+	Type   string `json:"type" api:"optional,nullable,enum=table|list|gallery|kanban|calendar|timeline|chart"`
 	Hidden bool   `json:"hidden" api:"optional,nullable"`
 }
 
@@ -649,7 +657,7 @@ type AVAvSearchResult struct {
 	AvName     string              `json:"avName" api:"optional,nullable"`
 	ViewName   string              `json:"viewName" api:"optional,nullable"`
 	ViewID     string              `json:"viewID" api:"optional,nullable"`
-	ViewLayout string              `json:"viewLayout" api:"optional,nullable,enum=|table|list|gallery|kanban|calendar|chart"`
+	ViewLayout string              `json:"viewLayout" api:"optional,nullable,enum=|table|list|gallery|kanban|calendar|timeline|chart"`
 	BlockID    string              `json:"blockID" api:"optional,nullable"`
 	HPath      string              `json:"hPath" api:"optional,nullable"`
 	Matched    bool                `json:"matched,omitempty" api:"optional,nullable"`

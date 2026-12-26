@@ -285,5 +285,5 @@ func createAttributeViewRelationItem(avID, blockID, keyID, keyword string, cells
 	if len(selections) > 0 {
 		selection = selections[0]
 	}
-	return createAttributeViewItem(target.ID, targetBlockID, "", preview.TemplateID, "", "", nil, options, selection)
+	return createAttributeViewItem(target.ID, targetBlockID, "", preview.TemplateID, "", "", nil, options, nil, nil, nil, selection)
 }

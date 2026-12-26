@@ -497,6 +497,7 @@ for (const mobile of [false, true]) {
             Constants: {CUSTOM_SY_READONLY: attr},
             ignoresProtyleEditLock: state.runtime.ignoresProtyleEditLock,
             hideElements() {}, syncRelatedAVEditor() {}, disabledWYSIWYG() {}, refreshCalendarReadonly() {},
+            refreshTimelineReadonly() {},
             hideTooltip() {}, updateMobileTitleReadonly() {}, isIPhone: () => false, isAndroid: () => false,
             isMobile: () => mobile,
         }) as typeof import("../util/onGet");

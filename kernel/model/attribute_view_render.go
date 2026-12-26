@@ -284,6 +284,8 @@ func getAttributeViewBaseInstance(viewable av.Viewable) (ret *av.BaseInstance) {
 		ret = instance.BaseInstance
 	case *av.Calendar:
 		ret = instance.BaseInstance
+	case *av.Timeline:
+		ret = instance.BaseInstance
 	case *av.List:
 		ret = instance.BaseInstance
 	case *av.Gallery:
@@ -514,6 +516,7 @@ type AttributeViewRenderOptions struct {
 	TargetItemAccess func(*av.AttributeView, string) bool
 	ReadOnly         bool
 	CalendarRange    *av.CalendarRange
+	TimelineRange    *av.TimelineRange
 	TemporarySort    *av.ViewSort
 }
 
@@ -542,6 +545,9 @@ func RenderAttributeViewWithTargetOptions(blockID, avID, viewID, query string, p
 		return
 	}
 	if _, err = options.CalendarRange.Location(); nil != err {
+		return
+	}
+	if _, err = options.TimelineRange.Location(); nil != err {
 		return
 	}
 
@@ -617,7 +623,7 @@ func newAttributeViewWithLayout(avID string, initialLayout av.LayoutType) (ret *
 	ret = av.NewAttributeView(avID)
 	applyAttributeViewIconDefaults(ret.Views[0])
 	switch initialLayout {
-	case av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeChart, av.LayoutTypeGallery, av.LayoutTypeKanban:
+	case av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeTimeline, av.LayoutTypeChart, av.LayoutTypeGallery, av.LayoutTypeKanban:
 	default:
 		return
 	}
@@ -754,6 +760,9 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	if calendar, ok := viewable.(*av.Calendar); ok {
 		calendar.CalendarRange = options.CalendarRange
 	}
+	if timeline, ok := viewable.(*av.Timeline); ok {
+		timeline.TimelineRange = options.TimelineRange
+	}
 	var groupRenderSource *sql.GroupViewRenderSource
 	timing.Stage("rows_groups")
 	if !ignoreRows && view.IsGroupView() {
@@ -788,7 +797,7 @@ func renderAttributeViewWithOptions(attrView *av.AttributeView, nodeID, viewID, 
 	}
 
 	// 渲染分组视图。当 ignoreRows 时若有已生成的分组则渲染元数据供面板使用，无分组则跳过（生成分组需要行数据）
-	if view.LayoutType != av.LayoutTypeCalendar && view.LayoutType != av.LayoutTypeChart && (!ignoreRows || len(view.Groups) > 0) {
+	if view.LayoutType != av.LayoutTypeCalendar && view.LayoutType != av.LayoutTypeChart && view.LayoutType != av.LayoutTypeTimeline && (!ignoreRows || len(view.Groups) > 0) {
 		err = renderAttributeViewGroups(viewable, attrView, view, query, page, pageSize, groupPaging, groupRenderSource,
 			ignoreRows, writable, target, targetGroupID, renderContext, rowRenderContext, filterContext)
 	}
@@ -955,7 +964,7 @@ func renderAttributeViewGroups(viewable av.Viewable, attrView *av.AttributeView,
 
 		// 将分组视图的分组字段清空，减少冗余（字段信息可以在总的视图 view 对象上获取到）
 		switch groupView.LayoutType {
-		case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+		case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeTimeline:
 			groupView.GetTableLayout().Columns = nil
 		case av.LayoutTypeGallery:
 			groupView.Gallery.CardFields = nil
@@ -1002,7 +1011,7 @@ func hideEmptyGroupViews(view *av.View, viewable av.Viewable) {
 
 	itemCount := 0
 	switch viewable.GetType() {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeTimeline:
 		itemCount = av.TableFromViewable(viewable).RowCount
 	case av.LayoutTypeGallery:
 		itemCount = viewable.(*av.Gallery).CardCount
@@ -1210,8 +1219,10 @@ func shouldDeferAttributeViewTemplateValues(attrView *av.AttributeView, view *av
 		return false
 	}
 	// 日历日期模板参与区间筛选和定位，必须在筛选条目之前完成计算。
-	if view.LayoutType == av.LayoutTypeCalendar && view.Calendar != nil &&
-		(renderTemplateKeyIDs[view.Calendar.Settings.DateKeyID] || renderTemplateKeyIDs[view.Calendar.Settings.EndDateKeyID]) {
+	if (view.LayoutType == av.LayoutTypeCalendar && view.Calendar != nil &&
+		(renderTemplateKeyIDs[view.Calendar.Settings.DateKeyID] || renderTemplateKeyIDs[view.Calendar.Settings.EndDateKeyID])) ||
+		(view.LayoutType == av.LayoutTypeTimeline && view.Timeline != nil &&
+			(renderTemplateKeyIDs[view.Timeline.Settings.DateKeyID] || renderTemplateKeyIDs[view.Timeline.Settings.EndDateKeyID])) {
 		return false
 	}
 
@@ -1248,7 +1259,7 @@ func shouldDeferAttributeViewTemplateValues(attrView *av.AttributeView, view *av
 		return templateKeyIDs[fieldID] && nil != calc && av.CalcOperatorNone != calc.Operator
 	}
 	switch view.LayoutType {
-	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar:
+	case av.LayoutTypeTable, av.LayoutTypeList, av.LayoutTypeCalendar, av.LayoutTypeTimeline:
 		for _, column := range view.GetTableLayout().Columns {
 			if nil != column && nil != column.BaseField && checkField(column.ID, column.Calc) {
 				return false
@@ -1354,6 +1365,12 @@ func renderViewableInstanceWithOrder(viewable av.Viewable, view *av.View, attrVi
 			return
 		}
 		targetIndex = findAttributeViewTargetIndex(targetItemID, len(calendar.Rows), func(index int) string { return calendar.Rows[index].ID })
+	case av.LayoutTypeTimeline:
+		timeline := viewable.(*av.Timeline)
+		if err = av.FilterTimelineRows(timeline, timeline.TimelineRange, targetItemID); nil != err {
+			return
+		}
+		targetIndex = findAttributeViewTargetIndex(targetItemID, len(timeline.Rows), func(index int) string { return timeline.Rows[index].ID })
 	case av.LayoutTypeTable, av.LayoutTypeList:
 		table := av.TableFromViewable(viewable)
 		targetIndex = findAttributeViewTargetIndex(targetItemID, len(table.Rows), func(index int) string { return table.Rows[index].ID })

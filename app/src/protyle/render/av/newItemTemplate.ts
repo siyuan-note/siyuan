@@ -2,6 +2,7 @@ import {isAVNewItemTemplateType, isAVSelectType} from "./capabilities";
 import {bindFieldDates, genFieldValue, getValueInputHTML, openFieldSelectMenu, getRelationOptions, renderRelationFieldValue, openFieldRelationMenu, openFieldLocationEditor} from "./fieldValueEditor";
 import {isAVLocationEmpty} from "./locationValue";
 import {getCalendarCreationDate} from "./calendar/state";
+import {getTimelineCreationDate} from "./timeline/state";
 import {Constants} from "../../../constants";
 import {AdaptiveDialog} from "../../../dialog/adaptiveDialog";
 import {showMessage} from "../../../dialog/message";
@@ -23,6 +24,8 @@ import {openDatabaseRowByData} from "./openDatabaseRow";
 
 interface ICreatePosition {
     calendarDate?: number;
+    timelineDate?: number;
+    timelineEndDate?: number;
     previousID?: string;
     groupID?: string;
 }
@@ -375,7 +378,7 @@ export const openNewItemTemplateDialog = (options: {
         listElement.innerHTML = `<li class="b3-list-item" data-role="add-template"><svg class="b3-list-item__graphic"><use xlink:href="#iconAdd"></use></svg><span class="b3-list-item__text">${window.siyuan.languages.newTemplate}</span></li><li class="b3-menu__separator"></li>` +
             templates.map((item, index) => `<li class="b3-list-item b3-list-item--hide-action${index === selectedIndex ? " b3-list-item--focus" : ""}" data-index="${index}" draggable="true"><svg class="b3-list-item__graphic fn__grab"><use xlink:href="#iconDrag"></use></svg><span class="b3-list-item__text">${escapeHtml(item.name)}</span>${item.id === defaultTemplateID ? `<span class="b3-list-item__meta">${window.siyuan.languages.default}</span>` : ""}<span class="b3-list-item__action ariaLabel" data-menu="true" data-position="4west" data-role="template-action" aria-label="${window.siyuan.languages.more}"><svg><use xlink:href="#iconMore"></use></svg></span></li>`).join("");
         fieldDates?.destroy();
-        hostElement.innerHTML = selectedIndex < 0 ? "" : getEditorHTML(templates[selectedIndex], primaryKey, fields, options.protyle.notebookId, options.blockElement.dataset.avType === "calendar");
+        hostElement.innerHTML = selectedIndex < 0 ? "" : getEditorHTML(templates[selectedIndex], primaryKey, fields, options.protyle.notebookId, options.blockElement.dataset.avType === "calendar" || options.blockElement.dataset.avType === "timeline");
         hostElement.querySelector<HTMLSelectElement>('[data-role="open-after-create"]')?.addEventListener("change", event => {
             (event.currentTarget as HTMLElement).dataset.changed = "true";
         });
@@ -645,14 +648,17 @@ export const createAttributeViewItem = (options: {
     templateID?: string;
     position?: ICreatePosition;
 }) => {
-    const isCalendar = options.blockElement.dataset.avType === "calendar";
+    const isCalendar = options.blockElement.dataset.avType === "calendar" || options.blockElement.dataset.avType === "timeline";
+    const isTimeline = options.blockElement.dataset.avType === "timeline";
     if (options.blockElement.dataset.creatingItem === "true") return;
     options.blockElement.dataset.creatingItem = "true";
     const rootID = options.protyle.block.rootID;
     const avID = options.blockElement.dataset.avId;
     const blockID = options.blockElement.dataset.nodeId;
     const request = {
-        calendarDate: options.position?.calendarDate ?? getCalendarCreationDate(options.blockElement),
+        calendarDate: isTimeline ? undefined : options.position?.calendarDate ?? getCalendarCreationDate(options.blockElement),
+        timelineDate: isTimeline ? options.position?.timelineDate ?? getTimelineCreationDate(options.blockElement) : undefined,
+        timelineEndDate: isTimeline ? options.position?.timelineEndDate : undefined,
         viewID: options.blockElement.getAttribute(Constants.CUSTOM_SY_AV_VIEW) || "",
         avID: options.blockElement.dataset.avId,
         blockID: options.blockElement.dataset.nodeId,

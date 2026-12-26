@@ -471,7 +471,7 @@ var createAttributeViewItem = contractHandler(apicontract.CreateAttributeViewIte
 	if err != nil {
 		return apicontract.Failure[apicontract.AVCreateItemResult](-1, err.Error())
 	}
-	value, err := model.CreateAttributeViewItemWithSelection(request.AvID, request.BlockID, request.ViewID, request.TemplateID, request.PreviousID, request.GroupID, request.CalendarDate, selection)
+	value, err := model.CreateAttributeViewItemWithRangeDates(request.AvID, request.BlockID, request.ViewID, request.TemplateID, request.PreviousID, request.GroupID, request.CalendarDate, request.TimelineDate, request.TimelineEndDate, selection)
 	return createAVItemResponse(c, value, err, request.App, request.Session)
 })
 
@@ -586,7 +586,7 @@ var renderSnapshotAttributeView = contractHandler(apicontract.RenderSnapshotAttr
 	if err = holdEncryptedBoxRequest(c, boxID); err != nil {
 		return apicontract.Failure[apicontract.AVArchiveRenderData](-1, model.Conf.Language(314))
 	}
-	view, attrView, err := model.RenderRepoSnapshotAttributeViewWithPagingOptions(request.Snapshot, request.ID, request.ViewID, request.CarrierViewID, request.Query, avPage(request.Page, 1), avPage(request.PageSize, -1), avGroupPaging(request.GroupPaging), model.AttributeViewRenderOptions{CalendarRange: fromContractAVCalendarRange(request.CalendarRange), Nested: fromContractAVNestedRequest(request.Nested)})
+	view, attrView, err := model.RenderRepoSnapshotAttributeViewWithPagingOptions(request.Snapshot, request.ID, request.ViewID, request.CarrierViewID, request.Query, avPage(request.Page, 1), avPage(request.PageSize, -1), avGroupPaging(request.GroupPaging), model.AttributeViewRenderOptions{CalendarRange: fromContractAVCalendarRange(request.CalendarRange), TimelineRange: fromContractAVTimelineRange(request.TimelineRange), Nested: fromContractAVNestedRequest(request.Nested)})
 	if err != nil {
 		return apicontract.Failure[apicontract.AVArchiveRenderData](-1, err.Error())
 	}
@@ -604,7 +604,7 @@ var renderHistoryAttributeView = contractHandler(apicontract.RenderHistoryAttrib
 	if err = holdEncryptedBoxRequest(c, boxID); err != nil {
 		return apicontract.Failure[apicontract.AVArchiveRenderData](-1, model.Conf.Language(314))
 	}
-	view, attrView, err := model.RenderHistoryAttributeViewWithOptions(request.ID, request.ViewID, request.CarrierViewID, request.Query, avPage(request.Page, 1), avPage(request.PageSize, -1), avGroupPaging(request.GroupPaging), request.Created, model.AttributeViewRenderOptions{CalendarRange: fromContractAVCalendarRange(request.CalendarRange), Nested: fromContractAVNestedRequest(request.Nested)})
+	view, attrView, err := model.RenderHistoryAttributeViewWithOptions(request.ID, request.ViewID, request.CarrierViewID, request.Query, avPage(request.Page, 1), avPage(request.PageSize, -1), avGroupPaging(request.GroupPaging), request.Created, model.AttributeViewRenderOptions{CalendarRange: fromContractAVCalendarRange(request.CalendarRange), TimelineRange: fromContractAVTimelineRange(request.TimelineRange), Nested: fromContractAVNestedRequest(request.Nested)})
 	if err != nil {
 		return apicontract.Failure[apicontract.AVArchiveRenderData](-1, err.Error())
 	}
@@ -649,7 +649,7 @@ var renderAttributeView = contractHandler(apicontract.RenderAttributeView, func(
 		RelationContext:  relationContext,
 		TemporaryFilters: avContractSlice(request.TemporaryFilters, fromContractAVViewFilter),
 		TargetItemAccess: targetItemAccess,
-		CalendarRange:    fromContractAVCalendarRange(request.CalendarRange), TemporarySort: fromContractAVViewSort(request.TemporarySort), Nested: fromContractAVNestedRequest(request.Nested),
+		CalendarRange:    fromContractAVCalendarRange(request.CalendarRange), TimelineRange: fromContractAVTimelineRange(request.TimelineRange), TemporarySort: fromContractAVViewSort(request.TemporarySort), Nested: fromContractAVNestedRequest(request.Nested),
 	}
 	if request.DeferHTTPTemplates && !readOnly {
 		options.HTTPPreview = &sql.HTTPTemplatePreview{}
@@ -696,6 +696,37 @@ var getAttributeViewCalendarUndated = contractHandler(apicontract.GetAttributeVi
 	total := len(rows)
 	rows = paginateAttributeViewRows(rows, avPage(request.Page, 1), avPage(request.PageSize, 50))
 	return apicontract.Success(apicontract.AVCalendarUndatedData{
+		Rows: avContractSlice(rows, toContractAVTableRow), Total: total,
+	})
+})
+
+var getAttributeViewTimelineUndated = contractHandler(apicontract.GetAttributeViewTimelineUndated, func(c *gin.Context, request apicontract.AVTimelineUndatedRequest) apicontract.Response[apicontract.AVTimelineUndatedData] {
+	if err := holdAttributeViewRequest(c, request.BlockID, request.ID); err != nil {
+		return apicontract.Failure[apicontract.AVTimelineUndatedData](-1, model.Conf.Language(314))
+	}
+	view, _, _, err := model.RenderAttributeViewWithTargetReadOnly(request.BlockID, request.ID, request.ViewID, request.Query,
+		1, -1, nil, "", false, false, "", "")
+	if err != nil {
+		return apicontract.Failure[apicontract.AVTimelineUndatedData](-1, err.Error())
+	}
+	timeline, ok := view.(*av.Timeline)
+	if !ok || timeline.Timeline == nil {
+		return apicontract.Failure[apicontract.AVTimelineUndatedData](-1, av.ErrViewNotFound.Error())
+	}
+	key := timeline.GetColumn(timeline.Timeline.DateKeyID)
+	if key == nil || key.Type != av.KeyTypeDate {
+		return apicontract.Success(apicontract.AVTimelineUndatedData{Rows: []*apicontract.AVTableRow{}})
+	}
+	search := strings.ToLower(strings.TrimSpace(request.Search))
+	rows := make([]*av.TableRow, 0, len(timeline.UndatedRows))
+	for _, row := range timeline.UndatedRows {
+		if attributeViewRowMatchesTitle(row, search) {
+			rows = append(rows, row)
+		}
+	}
+	total := len(rows)
+	rows = paginateAttributeViewRows(rows, avPage(request.Page, 1), avPage(request.PageSize, 50))
+	return apicontract.Success(apicontract.AVTimelineUndatedData{
 		Rows: avContractSlice(rows, toContractAVTableRow), Total: total,
 	})
 })

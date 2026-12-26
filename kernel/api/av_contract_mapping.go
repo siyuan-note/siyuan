@@ -43,6 +43,8 @@ func avContractView(value av.Viewable) apicontract.AVViewInstance {
 		return apicontract.NewAVTableInstance(table)
 	case *av.Calendar:
 		return apicontract.NewAVTableInstance(toContractAVTable(view.Table))
+	case *av.Timeline:
+		return apicontract.NewAVTableInstance(toContractAVTable(view.Table))
 	case *av.List:
 		return apicontract.NewAVTableInstance(toContractAVTable(view.Table))
 	case *av.Gallery:
@@ -71,6 +73,9 @@ func toContractAVTable(value *av.Table) *apicontract.AVTable {
 		Calendar:           toContractAVCalendarSettings(value.Calendar),
 		CalendarRange:      toContractAVCalendarRange(value.CalendarRange),
 		CalendarTargetDate: value.CalendarTargetDate,
+		Timeline:           toContractAVTimelineSettings(value.Timeline),
+		TimelineRange:      toContractAVTimelineRange(value.TimelineRange),
+		TimelineTargetDate: value.TimelineTargetDate,
 		Columns:            avContractSlice(value.Columns, func(value *av.TableColumn) *apicontract.AVTableColumn { return toContractAVTableColumn(value) }),
 		Rows:               avContractSlice(value.Rows, func(value *av.TableRow) *apicontract.AVTableRow { return toContractAVTableRow(value) }),
 		RowCount:           value.RowCount,
@@ -1098,6 +1103,7 @@ func toContractAVView(value *av.View) *apicontract.AVView {
 		List:                    toContractAVLayoutTable(value.List),
 		Chart:                   toContractAVChartSettings(value.Chart),
 		Calendar:                toContractAVLayoutCalendar(value.Calendar),
+		Timeline:                toContractAVLayoutTimeline(value.Timeline),
 		Gallery:                 toContractAVLayoutGallery(value.Gallery),
 		Kanban:                  toContractAVLayoutKanban(value.Kanban),
 		ItemIDs:                 value.ItemIDs,

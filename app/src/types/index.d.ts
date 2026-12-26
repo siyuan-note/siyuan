@@ -29,7 +29,7 @@ type TEventBus = "ws-main" | "sync-start" | "sync-end" | "sync-fail" |
     "kernel-plugin-state-change" |
     "before-show-tooltip" | "before-hide-tooltip" |
     "common-menu-open" | "common-menu-closed"
-type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar" | "chart";
+type TAVView = "table" | "list" | "gallery" | "kanban" | "calendar" | "timeline" | "chart";
 type TAVAlign = "" | "left" | "center" | "right"
 type TAVDateFormat = "" | "full" | "month-day-year" | "day-month-year" | "year-month-day" | "lunar"
 type TAVCol = import("./av").AVKeyType;
@@ -1368,7 +1368,29 @@ interface IAVCalendarRange {
     timeZone: string;
 }
 
-// 表格、列表和日历共用行列结构，布局由 viewType 区分。
+/** 时间线视图的持久化设置，也是 setAttrViewTimeline 事务的完整 data。缩放和浏览窗口由各编辑器独立维护。 */
+interface IAVTimelineSettings {
+    /** 绑定一个 date、created 或 updated 字段；系统时间不支持通过时间线拖动修改。 */
+    dateKeyID: string;
+    /** 可选结束字段；省略、空字符串或同一个字段时沿用开始字段单元格中的区间。 */
+    endDateKeyID?: string;
+    /** 可选单选字段，使用已有选项颜色；空字符串表示不使用字段颜色。 */
+    colorKeyID: string;
+    /** 在时间线条目中显示非主键字段的名称，默认关闭。 */
+    displayFieldName?: boolean;
+}
+
+/**
+ * renderAttributeView、renderHistoryAttributeView 和 renderSnapshotAttributeView 的可选 timelineRange。
+ * 范围为毫秒时间戳的半开区间 [start, end)，跨度不超过 3660 * 24 小时。
+ */
+interface IAVTimelineRange {
+    start: number;
+    end: number;
+    timeZone: string;
+}
+
+// 表格、列表、日历和时间线共用行列结构，布局由 viewType 区分。
 interface IAVChartSettings {
     type: "bar" | "line" | "pie";
     groupKeyID: string;
@@ -1391,6 +1413,12 @@ interface IAVTable extends IAVView {
      * 发布读取先过滤不可访问条目，再重新计算此日期、定位行索引及 rowCount。
      */
     calendarTargetDate?: number;
+    /** 仅时间线布局返回的持久化字段设置。 */
+    timeline?: IAVTimelineSettings;
+    /** 回显本次请求的日期范围，省略范围的请求不返回此字段。 */
+    timelineRange?: IAVTimelineRange;
+    /** 可访问且通过筛选的定位条目的开始时间，单位为毫秒；无有效定位日期时省略。 */
+    timelineTargetDate?: number;
     columns: IAVColumn[],
     rows: IAVRow[],
     rowCount: number,

@@ -528,7 +528,7 @@ export const avClick = (protyle: IProtyle, event: MouseEvent & { target: HTMLEle
             return true;
         } else if (type === "av-add-more" && !protyle.disabled) {
             const templateID = blockElement.querySelector<HTMLElement>(".av__header")?.dataset.defaultTemplateId;
-            if (templateID || viewType === "calendar") {
+            if (templateID || viewType === "calendar" || viewType === "timeline") {
                 createAttributeViewItem({blockElement, protyle, templateID});
             } else {
                 insertRows({
@@ -1397,7 +1397,7 @@ export const avContextmenu = (protyle: IProtyle, rowElement: HTMLElement | undef
                 });
             }
         });
-        if (selectedItemInfos.length === 1 && avType !== "calendar") {
+        if (selectedItemInfos.length === 1 && avType !== "calendar" && avType !== "timeline") {
             const selectedItem = selectedItemInfos[0].item;
             const parentID = "cells" in selectedItem ? selectedItem.hierarchy?.parentID : undefined;
             if (!primaryRows[0].isDetached) {

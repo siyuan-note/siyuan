@@ -36,6 +36,11 @@ func (view *View) EffectiveConditionalColors() []*ConditionalColorRule {
 			Filter: &ViewFilter{Column: view.Calendar.Settings.ColorKeyID, Operator: FilterOperatorIsNotEmpty,
 				Value: &Value{Type: KeyTypeSelect}}}}
 	}
+	if LayoutTypeTimeline == view.LayoutType && nil != view.Timeline && "" != view.Timeline.Settings.ColorKeyID {
+		return []*ConditionalColorRule{{ID: view.ID, Target: "item", MatchOption: true,
+			Filter: &ViewFilter{Column: view.Timeline.Settings.ColorKeyID, Operator: FilterOperatorIsNotEmpty,
+				Value: &Value{Type: KeyTypeSelect}}}}
+	}
 	return nil
 }
 

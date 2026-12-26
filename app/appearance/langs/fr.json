@@ -4466,6 +4466,7 @@
 		"506": "Une partie du contenu lu dans le dossier de synchronisation n’a pas passé la vérification",
 		"507": "La même entrée d’historique désigne des versions différentes du fichier dans l’espace de travail et dans le dossier de synchronisation",
 		"508": "Le document a été modifié. Relancez l’optimisation de la typographie",
-		"509": "Vérification des enregistrements de fichiers des versions précédentes %v/%v"
+		"509": "Vérification des enregistrements de fichiers des versions précédentes %v/%v",
+		"510": "Échec de la vérification des données de synchronisation"
 	}
 }

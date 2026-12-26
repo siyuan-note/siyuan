@@ -1052,6 +1052,7 @@ func formatRepoErrorMsg(err error) string {
 	if errors.Is(err, treenode.ErrSpecTooNew) {
 		return Conf.Language(275) + ": " + msg
 	}
+	provider := Conf.Sync.Load().Provider
 	if errors.Is(err, cloud.ErrCloudAuthFailed) {
 		msg = Conf.Language(31)
 	} else if errors.Is(err, cloud.ErrCloudObjectNotFound) {
@@ -1068,7 +1069,7 @@ func formatRepoErrorMsg(err error) string {
 	} else if errors.Is(err, dejavu.ErrCloudSyncChanged) {
 		msg = Conf.Language(478)
 	} else if errors.Is(err, dejavu.ErrRepoFatal) {
-		key, _ := repoFailureReason(err, Conf.Sync.Load().Provider)
+		key, _ := repoFailureReason(err, provider)
 		msg = Conf.Language(key)
 	} else if errors.Is(err, errSyncCheckoutBusy) {
 		msg = Conf.Language(239)
@@ -1084,7 +1085,11 @@ func formatRepoErrorMsg(err error) string {
 	} else if errors.Is(err, cloud.ErrDeprecatedVersion) {
 		msg = Conf.Language(212)
 	} else if errors.Is(err, cloud.ErrCloudCheckFailed) {
-		msg = Conf.Language(213)
+		if provider == conf.ProviderSiYuan {
+			msg = Conf.Language(213)
+		} else {
+			msg = Conf.Language(510)
+		}
 	} else if errors.Is(err, cloud.ErrCloudServiceUnavailable) {
 		msg = Conf.language(219)
 	} else if errors.Is(err, cloud.ErrCloudForbidden) {
@@ -1117,7 +1122,7 @@ func formatRepoErrorMsg(err error) string {
 			msg = Conf.Language(28)
 		}
 	}
-	msg += " (Provider: " + conf.ProviderToStr(Conf.Sync.Load().Provider) + ")"
+	msg += " (Provider: " + conf.ProviderToStr(provider) + ")"
 	return msg
 }
 

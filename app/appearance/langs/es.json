@@ -4466,6 +4466,7 @@
 		"506": "Parte del contenido leído de la carpeta de sincronización no superó la verificación",
 		"507": "La misma entrada del historial apunta a versiones distintas del archivo en el espacio de trabajo y en la carpeta de sincronización",
 		"508": "El documento ha cambiado. Vuelve a optimizar la tipografía",
-		"509": "Verificando registros de archivos de versiones anteriores %v/%v"
+		"509": "Verificando registros de archivos de versiones anteriores %v/%v",
+		"510": "No se pudieron verificar los datos de sincronización"
 	}
 }

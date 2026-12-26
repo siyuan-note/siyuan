@@ -4466,6 +4466,7 @@
 		"506": "Weryfikacja części zawartości plików odczytanych z folderu synchronizacji nie powiodła się",
 		"507": "Ten sam wpis historii wskazuje różne wersje pliku w obszarze roboczym i w folderze synchronizacji",
 		"508": "Dokument został zmieniony. Spróbuj ponownie zoptymalizować typografię",
-		"509": "Weryfikowanie wpisów plików z poprzednich wersji %v/%v"
+		"509": "Weryfikowanie wpisów plików z poprzednich wersji %v/%v",
+		"510": "Nie udało się zweryfikować danych synchronizacji"
 	}
 }

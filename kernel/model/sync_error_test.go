@@ -136,6 +136,34 @@ func TestFormatRepoCloudLockError(t *testing.T) {
 	}
 }
 
+func TestFormatSyncVerificationError(t *testing.T) {
+	previousConf, previousLangs := Conf, util.Langs
+	t.Cleanup(func() { Conf, util.Langs = previousConf, previousLangs })
+	util.Langs = map[string]map[int]string{"en": {
+		80: "Sync failed: %s", 129: "missing data", 213: "log in again", 510: "verification failed",
+	}}
+	missing := fmt.Errorf("%w: missing cloud file private-id: %w", cloud.ErrCloudCheckFailed, cloud.ErrCloudObjectNotFound)
+	for _, tc := range []struct {
+		provider int
+		want     string
+	}{
+		{conf.ProviderSiYuan, "log in again"},
+		{conf.ProviderS3, "verification failed"},
+		{conf.ProviderWebDAV, "verification failed"},
+		{conf.ProviderLocal, "verification failed"},
+	} {
+		Conf = &AppConf{Lang: "en", Sync: NewConfSection(&conf.Sync{Provider: tc.provider})}
+		suffix := " (Provider: " + conf.ProviderToStr(tc.provider) + ")"
+		if got, want := formatSyncRepoErrorMsg(missing), "Sync failed: missing data"+suffix; got != want {
+			t.Errorf("got %q, want %q", got, want)
+		}
+		err := fmt.Errorf("private details: %w", cloud.ErrCloudCheckFailed)
+		if got, want := formatSyncRepoErrorMsg(err), "Sync failed: "+tc.want+suffix; got != want {
+			t.Errorf("got %q, want %q", got, want)
+		}
+	}
+}
+
 func TestFormatRepoPermissionError(t *testing.T) {
 	previousConf, previousLangs := Conf, util.Langs
 	t.Cleanup(func() { Conf, util.Langs = previousConf, previousLangs })

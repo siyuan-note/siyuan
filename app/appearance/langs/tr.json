@@ -4466,6 +4466,7 @@
 		"506": "Eşitleme klasöründen okunan dosya içeriğinin bir kısmı doğrulanamadı",
 		"507": "Aynı geçmiş kaydı çalışma alanında ve eşitleme klasöründe farklı dosya sürümlerine işaret ediyor",
 		"508": "Belge değişti. Tipografiyi iyileştirmeyi tekrar deneyin",
-		"509": "Önceki sürümlerin dosya kayıtları doğrulanıyor %v/%v"
+		"509": "Önceki sürümlerin dosya kayıtları doğrulanıyor %v/%v",
+		"510": "Senkronizasyon verileri doğrulanamadı"
 	}
 }

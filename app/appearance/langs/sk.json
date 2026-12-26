@@ -4466,6 +4466,7 @@
 		"506": "Časť obsahu súborov načítaných z priečinka synchronizácie neprešla overením",
 		"507": "Rovnaká položka histórie odkazuje v pracovnom priestore a v priečinku synchronizácie na rôzne verzie súboru",
 		"508": "Dokument sa zmenil. Skúste znova optimalizovať typografiu",
-		"509": "Overujú sa záznamy súborov zo starších verzií %v/%v"
+		"509": "Overujú sa záznamy súborov zo starších verzií %v/%v",
+		"510": "Overenie údajov synchronizácie zlyhalo"
 	}
 }

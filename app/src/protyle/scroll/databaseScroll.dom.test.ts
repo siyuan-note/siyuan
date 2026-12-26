@@ -22,7 +22,8 @@ test("editor scroll updates visible databases and releases offscreen fixed bars 
         document.head.append(style);
         for (const entry of ["base", "mobile"]) {
             style.textContent = sources[entry] + ".fixture {width:500px;height:320px;overflow:auto}" +
-                ".fixture .protyle-wysiwyg{padding:0}.fixture .av__views{height:32px}";
+                ".fixture .protyle-wysiwyg{padding:0}.fixture .av__views{height:32.5px}" +
+                ".fixture .av__row--header{height:34.75px}";
             document.body.innerHTML = '<div class="protyle-content fixture"><div class="protyle-wysiwyg"></div></div>';
             const outer = document.body.firstElementChild as HTMLElement;
             const root = outer.firstElementChild as HTMLElement;
@@ -63,13 +64,31 @@ test("editor scroll updates visible databases and releases offscreen fixed bars 
                 check(sticky.join() === expected, `${entry} at ${top}: sticky ${sticky}`);
                 check(trimmed.join() === "a,b", `${entry} at ${top}: trim ${trimmed}`);
             };
+            const first = root.children[0];
+            const views = first.querySelector(".av__views");
+            const header = first.querySelector(".av__row--header");
+            const body = first.querySelector(".av__body");
+            const checkHeader = () => {
+                check(header.getBoundingClientRect().top === views.getBoundingClientRect().bottom,
+                    entry + " no gap between the toolbar and column headers");
+                check(first.querySelector(".av__views-placeholder").getBoundingClientRect().height === views.getBoundingClientRect().height,
+                    entry + " preserve the fractional toolbar height");
+                check(first.querySelector(".av__row--header-placeholder").getBoundingClientRect().height === header.getBoundingClientRect().height,
+                    entry + " preserve the fractional header height");
+            };
             move(100, "a");
+            checkHeader();
             check(scrollOnly === false, "remeasure frozen columns on the first scroll frame");
             move(150, "a");
+            checkHeader();
             check(scrollOnly, "reuse frozen column measurements while scrolling");
             check(getComputedStyle(outer).willChange === "scroll-position", "scroll hint during active scroll");
             const fixed = ".av__views--fixed, .av__row--header--fixed, .av__row--footer--fixed";
             check(root.children[0].querySelectorAll(fixed).length === 3, "first toolbar, header and totals are fixed");
+            const nearEnd = outer.scrollTop + body.getBoundingClientRect().bottom - views.getBoundingClientRect().bottom - 12;
+            move(nearEnd, "a,b");
+            check(header.getBoundingClientRect().bottom === body.getBoundingClientRect().bottom,
+                entry + " the outgoing header stays aligned with the end of the table");
             move(1050, "a,b");
             check(!root.children[0].querySelector(fixed), "release first table on jump");
             check(root.children[1].querySelectorAll(fixed).length === 3, "fix second table on jump");

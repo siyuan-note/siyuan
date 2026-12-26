@@ -6,7 +6,7 @@
 		"id": "20230805232920-5fdco36",
 		"title": "搜尋資源檔案內容",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -710,7 +710,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-0ibq8xn",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -725,12 +725,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ujspiqz",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先確認 PDF 裡有可選取的文字。掃描檔可能只有圖片。符合上述條件的檔案仍搜尋不到時，在資源檔案搜尋中選擇 "
+					"Data": "只有圖片的掃描檔無法搜尋內文。若符合上述條件的檔案仍搜尋不到，可在資源檔案搜尋中使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -748,7 +748,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，等索引建好後再試。"
+					"Data": "。"
 				}
 			]
 		}

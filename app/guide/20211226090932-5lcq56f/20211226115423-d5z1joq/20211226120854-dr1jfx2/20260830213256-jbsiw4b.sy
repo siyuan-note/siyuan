@@ -6,7 +6,7 @@
 		"id": "20260830213256-jbsiw4b",
 		"title": "選取和操作內容區塊",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"ID": "20260830213256-fqbt9c2",
 			"Properties": {
 				"id": "20260830213256-fqbt9c2",
-				"updated": "20260830213256"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在區塊選取模式下，可以用鍵盤連續選擇、移動或刪除整個區塊。淺色邊框表示目前區塊。要一起操作幾個區塊，需要先標記它們。"
+					"Data": "在區塊選取模式下，可以用鍵盤連續選擇、移動或刪除整個區塊。"
 				}
 			]
 		},
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-lp6qpp0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -102,7 +102,7 @@
 			"ID": "20260830213256-caiwuf1",
 			"Properties": {
 				"id": "20260830213256-caiwuf1",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -116,7 +116,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 回到區塊末尾，直接輸入文字也能繼續編輯。若要輸入字母 A 或 B，請先退出區塊選取模式。否則 "
+					"Data": " 回到區塊末尾，也可以直接輸入文字。請注意，區塊選取模式下 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -125,7 +125,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 會在目前區塊後方插入新區塊，"
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -134,7 +134,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 會在前方插入新區塊。"
+					"Data": " 會分別在目前區塊之後和之前插入新區塊。"
 				}
 			]
 		},
@@ -144,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-00a3xlr",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -158,12 +158,12 @@
 			"ID": "20260830213256-mw51eoh",
 			"Properties": {
 				"id": "20260830213256-mw51eoh",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -172,16 +172,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 標記目前區塊或取消標記。若要選取不相鄰的區塊，用方向鍵移到下一個目標，再按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "空白鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。連續選取請用 "
+					"Data": " 標記目前區塊或取消標記，可選取不相鄰的區塊。連續選取用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -241,7 +232,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-pi0f512",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -302,20 +293,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 功能將它們一起移到另一個文件。"
-				}
-			]
-		},
-		{
-			"Type": "NodeParagraph",
-			"ID": "20260830213256-6v240bs",
-			"Properties": {
-				"id": "20260830213256-6v240bs",
-				"updated": "20260830213256"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "刪除、剪下或移動區塊後，區塊選取模式會保持啟用，可以繼續選取和操作內容區塊。"
 				}
 			]
 		}

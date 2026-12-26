@@ -7,7 +7,7 @@
 		"id": "20221223221501-mops33i",
 		"title": "閃卡",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -133,12 +133,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-vy8tbsn",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "完成第一次複習"
+					"Data": "用標題製作第一張閃卡"
 				}
 			],
 			"HeadingLevel": 2
@@ -148,12 +148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-1prq8sj",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在一般筆記本中開啟一篇可以編輯的文件。用「中國的首都是哪裡？」做標題，在標題下另起一段寫「北京」。依照預設規則，標題是問題，下面的內容是答案。"
+					"Data": "在一般筆記本的可編輯文件中，用標題區塊寫問題，在標題下寫答案。例如，標題是「中國的首都是哪裡？」，下一段是「北京」。"
 				}
 			]
 		},
@@ -190,44 +190,12 @@
 			]
 		},
 		{
-			"ID": "20261128140431-tr1aitd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-tr1aitd",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在文件選單選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "閃卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "複習目前文件的閃卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。先回想答案，再揭曉並按記憶情況評分。"
-				}
-			]
-		},
-		{
 			"ID": "20261128033010-0bvb75c",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128033010-0bvb75c",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -255,12 +223,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-eugzzvb",
-				"updated": "20261128033010"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以把正向卡加入「地理」卡包，把反向卡加入「看答案想問題」，再把兩張卡都加入「考前複習」。同一張卡不論在哪個卡包裡複習，進度都相同。"
+					"Data": "正反兩張卡可以分屬不同的卡包。同一張卡在多個卡包中共用複習進度。"
 				}
 			]
 		},
@@ -269,12 +237,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-g6o9tax",
-				"updated": "20261128033010"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "閃卡和筆記各用一套標籤。給卡片來源加上「首都」，正反兩張卡就都有了這個標籤。只給反向卡加「易錯」，正向卡不受影響。篩選閃卡時，兩種標籤都能用。要編輯卡片來源標籤，點來源區塊旁的閃卡標記，選「卡源標籤」。"
+					"Data": "閃卡和筆記各用一套標籤。同一來源產生的卡片共用卡源標籤，也能有各自的標籤。兩種標籤都能用來篩選。卡源標籤可從來源區塊旁的閃卡標記編輯。"
 				}
 			]
 		},
@@ -284,7 +252,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194439-33ewrfo",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -614,7 +582,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-irsq0ry",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -670,12 +638,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261215192049-z7ymh61",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "逐項揭示時，等所有要點都顯示後，再為整張卡片評分。增減要點或調整揭示順序不會刪除或移動原文，也不會重設複習進度。"
+					"Data": "增減要點或調整揭示順序不會刪除或移動原文，也不會重設複習進度。"
 				}
 			]
 		},
@@ -684,7 +652,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261225201233-c5kszgj",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -716,7 +684,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 時，預設第一項正確。至少保留兩個選項，並在「調整」中核對正確答案。移除或重新排列選項不會刪除或移動原文區塊。"
+					"Data": " 時，至少需要兩個選項，第一項預設為正確答案。移除或重新排列選項不會移動或刪除原文區塊。"
 				}
 			]
 		},
@@ -739,7 +707,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-w9xjfjt",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -777,7 +745,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261204105418-9383904",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -800,7 +768,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）可建立分組挖空。段落中有多個挖空卡源時，請先選取要編輯的卡源。"
+					"Data": "）可建立分組挖空。"
 				}
 			]
 		},
@@ -809,12 +777,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211131818-me0wmbi",
-				"updated": "20261211132321"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果區塊閃卡或挖空卡只引用一個帶標記的段落或標題，可以在卡片來源選單中選擇 "
+					"Data": "區塊閃卡或挖空卡只引用一個帶標記的段落或標題時，可在卡片來源選單中用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -823,7 +791,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。你可以把所有標記放在一張卡上，也可以每個標記各做一張卡。確認前先核對哪些卡會保留、新增或停用。切回原方式後，與原題對應的卡片會恢復原排程和記錄。要按順序揭曉多個空，請在進階製卡中選「有序多空」。"
+					"Data": " 將標記合在一張卡上或拆成多張卡。切回原方式後，與原題對應的卡片會恢復原排程和記錄。若要依序揭曉多個空，可在進階製卡中選「有序多空」。"
 				}
 			]
 		},
@@ -832,7 +800,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-x53kbl9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -847,12 +815,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128115453-xwsfn5c",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要記住圖中的名稱，可從圖片選單開啟 "
+					"Data": "既有圖片可從圖片選單新增 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -861,7 +829,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，在答案上畫框。也可在空白段落輸入 "
+					"Data": "，新圖片可用空白段落中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -870,16 +838,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "圖片遮擋"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 後插入新圖。若要在既有遮擋裡再畫一個，請按住 "
+					"Data": " 選單製卡。按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -897,7 +856,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）開始繪製。"
+					"Data": "）可在既有遮擋內繪製新遮擋。"
 				}
 			]
 		},
@@ -906,12 +865,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-lybnvno",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選取遮擋後，可以填寫自我核對的答案。用 "
+					"Data": "每個遮擋都可以附上自我檢查的答案。用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -920,7 +879,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 從目前文件選擇解釋這張圖的段落，也可搜尋一般筆記本。揭開遮擋就能核對答案、查看解釋並跳至原文。揭開最後一個遮擋後再為整張卡評分。"
+					"Data": " 可從目前文件選取解說，也可以在一般筆記本中搜尋。"
 				}
 			]
 		},
@@ -929,12 +888,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-kz0fzg9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "數字相同的遮擋屬於同一組，依序揭開後一起評分。虛線框表示已暫停。只想複習局部時，設定的複習區域必須包含這一組的所有遮擋。"
+					"Data": "編號相同的遮擋屬於一組，虛線框表示已暫停。自訂複習區域須包含組內的所有遮擋。"
 				}
 			]
 		},
@@ -1034,12 +993,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-pf0dcce",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用 "
+					"Data": "新建圖片卡源會沿用上次儲存的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1048,7 +1007,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，仍可在複習時用 "
+					"Data": " 設定。複習時用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1057,7 +1016,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 暫時查看其他組的內容。目前這一組要另外揭曉才能評分。新建圖片卡源時會沿用上次儲存的隱藏設定。"
+					"Data": " 暫時查看其他組，不會變更這項設定。"
 				}
 			]
 		},
@@ -1110,7 +1069,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194439-dpit548",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1208,38 +1167,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 開啟本輪佇列時，尚未揭曉的答案在管理頁也會隱藏。新卡和舊卡的數量依本輪開始時的狀態統計。"
-				}
-			]
-		},
-		{
-			"ID": "20260614194439-vi1i5u5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614194439-vi1i5u5",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先回想答案，再按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "空白鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 揭曉。依回憶的難易程度評分，思源會據此安排下次複習。"
 				}
 			]
 		},
@@ -1558,13 +1485,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194439-mun0m8m",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "答案揭曉後，按 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1581,7 +1504,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 會觸發目前選取的按鈕。焦點在卡面上時會直接評為「良好」。評錯時，可以從最近一次開始復原本輪評分。"
+					"Data": " 可揭曉答案。答案已顯示時，同一按鍵會觸發焦點所在的按鈕。若焦點在卡片上，會直接評為「良好」。本輪評分可從最近一次開始復原。"
 				}
 			]
 		},
@@ -1613,7 +1536,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-17zzyja",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1628,66 +1551,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205120000-55ebf87",
-				"updated": "20261205120000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "強化練習只有兩種評級。「重來」（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "J"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "A"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）會讓卡片在本輪稍後再次出現，「良好」（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "3"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "L"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "D"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）才算通過。「困難」和「簡單」的快捷鍵在強化練習中停用。練習保留卡片的 FSRS 排程與暫停狀態。"
+					"Data": "評為「重來」的卡片會在本輪再次出現。強化練習會停用「困難」和「簡單」的快速鍵，保留卡片的 FSRS 排程和暫停狀態。"
 				}
 			]
 		},
@@ -1724,7 +1593,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-bpgt86c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1739,12 +1608,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141000-k0tcdjb",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "複習時發現答案有誤，可用 "
+					"Data": "複習時用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1753,7 +1622,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 修改原筆記。下次複習會顯示更正後的答案，原有進度不變。卡片上的作答欄只供本次作答。"
+					"Data": " 修改原筆記，複習進度不變。卡片上的作答欄只記錄本次作答。"
 				}
 			]
 		},
@@ -1762,12 +1631,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-447a8fl",
-				"updated": "20261203143242"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "單一來源區塊或單段挖空卡揭開全部答案後，在桌面版按一下內文，或在行動版連點兩下內文，即可原地編輯。修改後點選 "
+					"Data": "只有一個來源區塊的卡片和單段挖空卡，在答案完全顯示後可以原地編輯。桌面版按一下內文，行動版連點兩下內文。卡片來自多個區塊時，可按兩下其中一個區塊單獨修改，或用鉛筆按鈕一起編輯。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1776,7 +1645,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 儲存。卡片來自多個區塊時，用鉛筆一起編輯，或按兩下其中一個區塊單獨修改。"
+					"Data": " 會儲存修改。"
 				}
 			]
 		},
@@ -1785,12 +1654,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103094358-21afdb9",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "複習時若儲存失敗，畫面會保留目前的卡片和草稿。連線恢復後，再執行剛才的操作即可。"
+					"Data": "複習時若儲存失敗，畫面會保留目前的卡片和草稿。"
 				}
 			]
 		},
@@ -1799,13 +1668,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211131818-oqldmm9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "若想事後核對原文，可選 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1813,7 +1678,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，這張卡會暫時退出複習。在 "
+					"Data": " 會暫時將這張卡移出複習，同一來源的其他卡片不受影響。在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1822,7 +1687,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中改好原文後，選 "
+					"Data": " 中選 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1831,7 +1696,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 即可依原設定恢復。同一來源的其他卡片不受影響。若只想在本輪晚一點作答，可以移到隊尾，到期時間不變。"
+					"Data": " 可恢復原設定。移到隊尾只會改變本輪順序，到期時間不變。"
 				}
 			]
 		},
@@ -1840,12 +1705,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260918120000-fcouttw",
-				"updated": "20261128144607"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想檢視卡片在原文中的位置，開啟工作空間的大綱。電腦上可用大綱快速鍵，複習視窗和手機上可從「更多」開啟。點卡片裡可見的標題會跳到卡片內對應位置，點其他標題會開啟原文。未顯示或仍被遮住的標題只顯示序號。沒有大綱面板的獨立視窗不支援此功能。"
+					"Data": "複習時，大綱中的標題可以定位到卡片內對應的位置。尚未顯示或被遮住的標題只顯示序號，選取後會開啟原文。沒有大綱面板的獨立視窗不支援此功能。"
 				}
 			]
 		},
@@ -1855,7 +1720,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194439-dfoesdf",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1883,7 +1748,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206093000-bz5n3p1",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1924,7 +1789,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定目標記憶率與每日額度。使用同一預設的卡片共用額度，即使分屬不同卡包。某類卡片的額度為 0 時，當天不再分配這類卡片。"
+					"Data": " 中設定目標記憶率與每日額度。使用同一預設的卡片共用額度，即使分屬不同卡包。"
 				}
 			]
 		},
@@ -2020,7 +1885,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-ixbzajj",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2049,12 +1914,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-kk17qt0",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "卡包旁是卡片總數，狀態、旗標和標籤旁只統計已載入的卡片，≥ 表示還有更多。若要將卡片排序，請先關閉依卡片來源分組。尋找已刪除的卡片時，用「產生狀態」篩選。"
+					"Data": "卡包旁是卡片總數，狀態、旗標和標籤旁只統計已載入的卡片。若要將卡片排序，請先關閉依卡片來源分組。尋找已刪除的卡片時，用「產生狀態」篩選。"
 				}
 			]
 		},
@@ -2178,7 +2043,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-ared8xs",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2272,13 +2137,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-4jj864e",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "遇到版本衝突時，先在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -2286,7 +2147,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中比較再選擇要保留的版本。醒目提示只標出能辨識的欄位差異，可展開 JSON 核對完整內容。"
+					"Data": " 中的醒目提示只標出能辨識的欄位差異，可展開 JSON 核對完整內容。"
 				}
 			]
 		},
@@ -2296,7 +2157,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194439-b734a7s",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2433,12 +2294,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211132321-yxi20v4",
-				"updated": "20261211132321"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移除卡片來源會讓它產生的所有卡片退出複習。確認前請核對影響範圍。之後恢復來源時，卡片會沿用原有紀錄和排程。"
+					"Data": "移除卡片來源會讓它產生的所有卡片退出複習。之後恢復來源時，卡片會沿用原有紀錄和排程。"
 				}
 			]
 		},

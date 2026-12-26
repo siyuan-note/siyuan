@@ -6,7 +6,7 @@
 		"id": "20211226122459-08mi5cq",
 		"title": "Docker 伺服",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -118,7 +118,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122519-kdp3vo5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -200,12 +200,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122519-yggdi08",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟 "
+					"Data": "存取位址為 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -214,7 +214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，將 "
+					"Data": "，其中 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -223,7 +223,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 換成伺服器的 IP 位址，用剛才的密碼登入。如果無法啟動，請檢查容器日誌。"
+					"Data": " 是伺服器的 IP 位址。啟動失敗時請檢查容器日誌。"
 				}
 			]
 		},
@@ -251,7 +251,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145848-a0tg2zm",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -314,7 +314,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101194733-tx2lo8f",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -328,7 +328,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。若要從主機的 "
+					"Data": " 連接埠。若要透過主機的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -337,21 +337,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 連接埠存取，改用 "
+					"Data": " 連接埠存取，請使用 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "-p 8080:6806"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，並在瀏覽器網址中使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "8080"
 				},
 				{
 					"Type": "NodeText",

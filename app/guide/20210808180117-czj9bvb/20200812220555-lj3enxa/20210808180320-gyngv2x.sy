@@ -7,7 +7,7 @@
 		"id": "20210808180320-gyngv2x",
 		"title": "搜索进阶",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-kj7yc3f",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -108,20 +108,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 后，在全局搜索中查找识别出的文字。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-pva4gmm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-pva4gmm",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "只想搜索某个项目时，先把范围限定在对应的笔记本或文档，再决定是否包含子文档。使用 SQL 时，要把范围写进查询语句。"
 				}
 			]
 		},

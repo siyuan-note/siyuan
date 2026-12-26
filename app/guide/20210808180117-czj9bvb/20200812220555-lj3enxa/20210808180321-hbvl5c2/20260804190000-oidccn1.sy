@@ -6,7 +6,7 @@
 		"id": "20260804190000-oidccn1",
 		"title": "OIDC 登录",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -159,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804100011-cn0000c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -801,7 +801,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804100038-cn00013",
-				"updated": "20260820190627"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -815,21 +815,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804100039-cn00014",
-				"updated": "20260820190627"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "验证并保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，在系统浏览器中用允许的账号登录。只有登录成功并通过准入规则，新配置才会生效。验证失败时仍用原配置。修改 OIDC 配置后，已有 OIDC 会话会失效，需要重新登录。"
+					"Data": "只有在系统浏览器中成功登录并通过准入规则，新配置才会生效。验证失败时仍使用原配置。修改 OIDC 配置会使已有的 OIDC 会话失效。"
 				}
 			]
 		},
@@ -839,7 +830,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804100040-cn00015",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -854,7 +845,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804100041-cn00016",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -868,7 +859,7 @@
 					},
 					"Properties": {
 						"id": "20260804100044-cn00019",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -876,12 +867,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804100045-cn0001a",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "本机桌面端会打开系统浏览器。完成认证后，选择「打开思源」回到原窗口。桌面端"
+									"Data": "本机桌面端通过系统浏览器认证。桌面端"
 								},
 								{
 									"Type": "NodeTextMark",

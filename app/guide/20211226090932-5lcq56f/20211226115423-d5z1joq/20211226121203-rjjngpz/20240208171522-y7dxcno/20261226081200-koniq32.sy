@@ -7,7 +7,7 @@
 		"title": "資料庫檢視",
 		"type": "doc",
 		"id": "20261226081200-koniq32",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-ua2g4rk",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,12 +76,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261112174810-b48965e",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "隱藏欄位只會影響目前檢視。刪除欄位會從整個資料庫移除這一欄及其資料。表格、清單和日曆都要顯示主鍵。"
+					"Data": "隱藏欄位只影響目前檢視。只有看板和卡片檢視可以隱藏主鍵。刪除欄位會從整個資料庫移除這一欄及其資料。"
 				}
 			]
 		},
@@ -328,7 +328,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613164228-rrw0f53",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -342,26 +342,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613164228-tpydd1i",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "依單選或多選欄位分組時，在欄中新增卡片會自動選取對應選項。把任務從「待辦」拖到「已完成」也會改變任務狀態。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-4efi1s4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613164228-4efi1s4",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "若封面和主鍵內容重複，看板和卡片檢視可以隱藏主鍵。"
+					"Data": "依單選或多選欄位分組時，在看板欄中新增卡片或將卡片拖曳到另一欄，都會更新對應的欄位值。"
 				}
 			]
 		},
@@ -371,7 +357,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261203123101-dc7bojc",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -385,12 +371,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261203123101-sh44jx3",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要比較各狀態的任務數，可依狀態分組。想看每月完成量的變化，可依完成日期分組。圖表可依文字、單選、多選或日期欄位分組。"
+					"Data": "圖表可依文字、單選、多選或日期欄位分組。"
 				}
 			]
 		},
@@ -414,7 +400,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613171246-whfdkq8",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -519,7 +505,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613171246-pzgnfvu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -533,12 +519,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613171246-l0mk9kl",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先依日期遞減、再依標題遞增排序時，只有同一天的項目才會依標題排列。單選和多選依欄位中的選項順序排序。"
+					"Data": "單選和多選依欄位中的選項順序排序。"
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20240113110040-7sgw8kl",
 		"title": "Mobile app",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -54,7 +54,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-535lvyo",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -115,7 +115,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-86jmo2n",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -130,12 +130,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122171057-tf8e2cg",
-				"updated": "20261122171057"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When editing an inline memo, inline formula or render block source, swiping the panel down, going back or tapping outside saves your changes. To discard them, tap Cancel."
+					"Data": "When editing an inline memo, inline formula or render block source, swiping the panel down, going back or tapping outside saves your changes."
 				}
 			]
 		},
@@ -158,7 +158,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-nv0mbe3",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -223,26 +223,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261010114821-igdube1",
-				"updated": "20261024164212"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the desktop layout on Android, Back closes one overlay at a time."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-hm1vwrd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-hm1vwrd",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Once all overlays are closed, Back retraces your document history. At the start of the history, press Back again when prompted to return to the home screen."
+					"Data": "In the desktop layout on Android, Back closes overlays one at a time, then retraces your document history."
 				}
 			]
 		},
@@ -439,7 +425,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174243-53h143k",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -453,12 +439,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613174243-6npuum2",
-				"updated": "20260613174243"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use Shorthand to save text or links on your phone and organize them later. It works without a subscription."
+					"Data": "Shorthand saves notes temporarily on your phone without a subscription."
 				}
 			]
 		},
@@ -468,7 +454,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613174243-hwdpey5",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -508,7 +494,7 @@
 					},
 					"Properties": {
 						"id": "20260613174243-tk2xinl",
-						"updated": "20261128140431"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -516,12 +502,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-z6s3bhy",
-								"updated": "20261128140431"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "When SiYuan runs, it imports your notes into the selected notebook. If a note is missing, check that this notebook is open"
+									"Data": "While SiYuan is running, it automatically imports notes into the selected notebook"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20260830213256-ye4cos4",
 		"title": "选择和操作内容块",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"ID": "20260830213256-05q4uos",
 			"Properties": {
 				"id": "20260830213256-05q4uos",
-				"updated": "20260830213256"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在块选择模式下，可以用键盘连续选择、移动或删除整块内容。浅色边框表示当前块。要一起操作几个块，需要先标记它们。"
+					"Data": "在块选择模式下，可以用键盘连续选择、移动或删除整块内容。"
 				}
 			]
 		},
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-ub9wfgv",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -102,7 +102,7 @@
 			"ID": "20260830213256-pnwuo8h",
 			"Properties": {
 				"id": "20260830213256-pnwuo8h",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -116,7 +116,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 回到块末尾，直接输入文字也能继续编辑。要输入字母 A 或 B，请先退出块选择模式。否则 "
+					"Data": " 回到块末尾，也可以直接输入文字。注意，块选择模式下 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -125,7 +125,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 会在当前块后插入新块，"
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -134,7 +134,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 会在前面插入新块。"
+					"Data": " 会分别在当前块之后和之前插入新块。"
 				}
 			]
 		},
@@ -144,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-6elx6xx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -158,12 +158,12 @@
 			"ID": "20260830213256-ggq55pk",
 			"Properties": {
 				"id": "20260830213256-ggq55pk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -172,16 +172,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 标记当前块或取消标记。要选不相邻的块，用方向键移到下一个目标，再按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "空格"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。连续选择用 "
+					"Data": " 标记或取消标记当前块，可选中不相邻的块。连续选择用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -241,7 +232,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-sqt2kmg",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -302,20 +293,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 功能将它们一起移到另一个文档。"
-				}
-			]
-		},
-		{
-			"Type": "NodeParagraph",
-			"ID": "20260830213256-fe67bww",
-			"Properties": {
-				"id": "20260830213256-fe67bww",
-				"updated": "20260830213256"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "删除、剪切或移动块后，块选择模式会保持开启，可以继续选择和操作内容块。"
 				}
 			]
 		}

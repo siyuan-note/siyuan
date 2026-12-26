@@ -6,7 +6,7 @@
 		"id": "20260907120000-crytw01",
 		"title": "加密筆記本",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -461,7 +461,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-tw00022",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -477,7 +477,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-tw00023",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -489,7 +489,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-tw00024",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -497,7 +497,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-tw00025",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -544,10 +544,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "鎖定後仍在文件樹顯示"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。鎖定後位置可能會改變"
 								}
 							]
 						}
@@ -562,7 +558,7 @@
 					},
 					"Properties": {
 						"id": "20260908150000-twrev07",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -570,12 +566,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260908150000-twrev08",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "解鎖後，思源需要準備供搜尋使用的索引。筆記越多，等待時間可能越長。開啟附件時也需要解密，上傳大檔案會佔用較多記憶體"
+									"Data": "解鎖後，思源需要準備供搜尋使用的索引。開啟附件時也需要解密，上傳大檔案會佔用較多記憶體"
 								}
 							]
 						}
@@ -618,7 +614,7 @@
 					},
 					"Properties": {
 						"id": "20261220202648-5ieaorb",
-						"updated": "20261220202648"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -626,13 +622,9 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261220202648-x4fj4bm",
-								"updated": "20261220202648"
+								"updated": "20261226122605"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -667,7 +659,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中設定快速鍵，即可同時鎖定目前工作空間的所有加密筆記本，包括已展開或有文件開啟的筆記本"
+									"Data": " 的快速鍵也會鎖定目前工作空間中有文件開啟的加密筆記本"
 								}
 							]
 						}

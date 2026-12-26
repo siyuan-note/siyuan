@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-x5qwass",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -57,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-9fltrh3",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-qflzhzm",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -86,7 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再輸入會議決定裡的幾個關鍵詞，從候選列表中選取對應的段落。"
+					"Data": " 和會議決定裡的幾個關鍵詞，就能找到並引用那段話。"
 				}
 			]
 		},
@@ -181,7 +181,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-tfqr73e",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -295,7 +295,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-0bpqwd8",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -310,13 +310,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261220152315-8njfjow",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -324,7 +320,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 面板中，目標筆記本和標題相同的預引用會歸為一組。日記依目標日期分組。可以檢視每組的引用來源，將預引用指向現有區塊，或建立文件。加密筆記本中的預引用不會出現在這個面板裡。解鎖後，可在原文中處理，目標須在同一本筆記本內。"
+					"Data": " 面板依目標筆記本和標題分組，日記依目標筆記本和日期分組。每組預引用都可以關聯現有區塊或建立文件。加密筆記本中的預引用只能在解鎖後從原文處理，目標須在同一本筆記本內。"
 				}
 			]
 		},
@@ -427,7 +423,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-nfx8mlg",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -500,20 +496,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20211226120337-toyoo9f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226120337-toyoo9f",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想知道一段話和哪些筆記有關，可以從兩個地方檢視。"
 				}
 			]
 		},
@@ -612,26 +594,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623200754-u00gfsg",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "錨文字"
-				}
-			]
-		},
-		{
-			"ID": "20220623200754-gwc1rym",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220623200754-gwc1rym",
-				"updated": "20220623200754"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "原文改了，引用上顯示的文字要不要跟著變？這取決於錨文字的類型。"
 				}
 			]
 		},
@@ -820,7 +788,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230420185856-fpkt2wv",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -832,7 +800,7 @@
 					},
 					"Properties": {
 						"id": "20230420185856-4v3g6nz",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -840,12 +808,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185856-tnhsmet",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "輸入 "
+									"Data": "用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -854,16 +822,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 搜尋，點選候選項目或按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 會使用動態錨文字。按住 "
+									"Data": " 搜尋時預設使用動態錨文字。按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -949,7 +908,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-dda0ilr",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1230,7 +1189,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623200754-kdtvxt1",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1361,21 +1320,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623200859-x32n6yn",
-				"updated": "20220623200859"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "這套語法主要供外部工具和 API 使用。在編輯器裡，輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 搜尋就夠了。"
+					"Data": "這套語法主要供外部工具和 API 使用。"
 				}
 			]
 		}

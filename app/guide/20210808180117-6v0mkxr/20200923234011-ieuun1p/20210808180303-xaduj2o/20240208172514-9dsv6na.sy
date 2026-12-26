@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-405ue8g",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -55,12 +55,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-z7tuv33",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use "
+					"Data": "Insert a database with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -69,7 +69,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to insert a database. Enter book titles in the primary key column and add a single-select field called Reading status with two options, Unread and Read. Each book is one entry."
+					"Data": ". In a reading list, each book is an entry. Use the book title as the primary key and a single-select field called Reading status for Unread or Read."
 				}
 			]
 		},
@@ -78,12 +78,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20251224101749-zd1sdj7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Filter one view to show only unread books. In a second view, use a kanban board grouped by reading status. Move a book to Read and it disappears from the unread list. The book and its notes stay in the database. Views share entries and keep their own filters and sort order. See "
+					"Data": "Views share entries while keeping their own filters and sort order. Moving a book to Read on the board removes it from the Unread view, but keeps the entry and its notes. See "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -176,7 +176,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251224101749-zybcbjk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -204,7 +204,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20251224101749-b75ktu6",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -218,7 +218,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from its block menu. The primary key takes you back to the note."
+					"Data": " from its block menu."
 				}
 			]
 		},
@@ -302,7 +302,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110155812-vnwu8jk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -381,12 +381,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261109202618-42779dc",
-				"updated": "20261204204407"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a range in a table or list and press "
+					"Data": "Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -404,7 +404,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to fill it row by row, skipping unsupported fields. For text and unbound primary fields, press "
+					"Data": " with a range selected in a table or list to enter data row by row, skipping unsupported fields. For text and unbound primary keys, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -422,7 +422,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) or confirm on mobile to save and continue. In a single number, URL, email, phone or single-select cell, "
+					"Data": " on macOS) to advance. In a single number, URL, email, phone or single-select cell, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -500,7 +500,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261028100554-5uvtrxl",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -515,7 +515,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261028100554-vymrc6v",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -552,7 +552,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " applies both at the top of documents and in standalone entry panels. A two-column layout collapses to one in narrow spaces without changing the field order."
+					"Data": " applies both at the top of documents and in standalone entry panels."
 				}
 			]
 		},
@@ -667,7 +667,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208172555-hv2afdr",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -681,12 +681,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208172555-la22eum",
-				"updated": "20240208172713"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -695,7 +695,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " database, add a "
+					"Data": ", a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -704,7 +704,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " field called Works and link it to "
+					"Data": " field named Works links to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -713,7 +713,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". You can then list the books by each author."
+					"Data": " to list each author’s books."
 				}
 			]
 		},
@@ -771,7 +771,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208172751-izg8evh",
-				"updated": "20240208173355"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -785,7 +785,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", add a rollup called "
+					"Data": ", the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -794,16 +794,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Works"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " as the relation and "
+					"Data": " rollup counts each author’s books by applying "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -812,7 +803,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " as the calculation to count each author’s books."
+					"Data": " to the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Works"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " relation."
 				}
 			]
 		},
@@ -822,7 +822,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261103024717-p6dmwp4",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -836,12 +836,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103024717-lbrh01e",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable “Show related table” in a relation field’s configuration and use “Related database view” to select an existing table view in the related database. This field-level setting applies to every entry, including new entries. Disabling the display does not delete relations or target entries."
+					"Data": "To list books in an author’s details, set the relation field to display an existing table view from the books database. This setting applies to all entries. Hiding the table preserves the relations and target entries."
 				}
 			]
 		},
@@ -892,12 +892,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103024717-a6ld1fe",
-				"updated": "20261103024717"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "An empty relation displays an empty table. An invalid field or target view, or a locked database, displays an unavailable state instead of the unfiltered database. This feature initially supports tables and does not recursively expand further related tables inside them. History and snapshot previews do not expand live related views."
+					"Data": "A related table is unavailable if its field or target view is invalid or the database is locked. Related tables do not expand inside one another. History and snapshot previews do not load live related views."
 				}
 			]
 		},
@@ -906,7 +906,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261028142713-yv18520",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -921,12 +921,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261028142713-lyyg6cb",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "First check that every device accessing this database supports sub-items. Choose "
+					"Data": "All devices that use this database must support sub-items. On first use, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -944,7 +944,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the database settings to create the parent and child relation fields on first use. To reuse a pair of two-way relations, choose "
+					"Data": " creates parent and child relation fields. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -953,7 +953,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and check the hierarchy in the preview. The preview covers a sample of loaded items. Enabling the feature checks every relation."
+					"Data": " requires a pair of two-way relation fields. The preview covers a sample of loaded entries. Enabling the feature checks every relation."
 				}
 			]
 		},
@@ -1096,12 +1096,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261028142713-wvifawj",
-				"updated": "20261028142713"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Switching to a flat view or disabling sub-items keeps the relations and leaves the database format unchanged. Enabling sub-items again checks existing links. If the original fields were deleted or no longer link back to this database in both directions, automatic setup creates a new pair and keeps the other data. Resolve any cycles or multiple parents before saving. Locking or closing an encrypted notebook clears the expansion state."
+					"Data": "Switching to a flat view or disabling sub-items keeps the relations and leaves the database format unchanged. Enabling sub-items again checks existing links. If the original fields were deleted or no longer link back to this database in both directions, automatic setup creates a new pair and keeps the other data. Locking or closing an encrypted notebook clears the expansion state."
 				}
 			]
 		},

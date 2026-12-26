@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-2skrjys",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-j5aiqzx",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -90,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " followed by a few words from the decision. Select the matching paragraph."
+					"Data": " followed by a few words from the decision to find and reference that paragraph."
 				}
 			]
 		},
@@ -199,7 +199,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-uxc77yh",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -313,7 +313,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-jmapugl",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -328,7 +328,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261220152315-qr9caso",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -342,7 +342,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " panel groups links by destination notebook and title, or by notebook and date for daily notes. Review the sources in a group, then link them to an existing block or create a document. Pre-references in encrypted notebooks don’t appear in this panel. Unlock the notebook and work from the original text. The target must be in the same notebook."
+					"Data": " panel groups links by destination notebook and title, or by notebook and date for daily notes. Each group can link to an existing block or a new document. In encrypted notebooks, handle pre-references in the original text after unlocking the notebook. The target must be in the same notebook."
 				}
 			]
 		},
@@ -445,7 +445,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091542-v1yca4p",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -531,20 +531,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20210104091542-hbzfsn5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091542-hbzfsn5",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To see which notes are connected to a passage, use either of these views."
 				}
 			]
 		},
@@ -653,26 +639,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623201008-is3nn7u",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Anchor text"
-				}
-			]
-		},
-		{
-			"ID": "20220623201008-piboygr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220623201008-piboygr",
-				"updated": "20220623201008"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Whether the text of a reference changes when you edit the source depends on its anchor text type."
 				}
 			]
 		},
@@ -857,7 +829,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230420185940-z74ufig",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -869,7 +841,7 @@
 					},
 					"Properties": {
 						"id": "20230420185940-g8mpohi",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -877,12 +849,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185940-ro5d977",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Type "
+									"Data": "References inserted with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -891,16 +863,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " and select a result with a click or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " for dynamic text. Hold "
+									"Data": " use dynamic anchor text by default. Hold "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -918,7 +881,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " on macOS) while selecting to keep your search text as static text"
+									"Data": " on macOS) when selecting a result to keep the search text as static anchor text"
 								}
 							]
 						}
@@ -986,7 +949,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-hxn1y06",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1291,7 +1254,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623201008-0h3iwvb",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1418,21 +1381,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623201008-zjpwqy3",
-				"updated": "20220623201008"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This syntax is useful for external tools and API calls. In the editor, type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to search."
+					"Data": "This syntax is useful for external tools and API calls."
 				}
 			]
 		}

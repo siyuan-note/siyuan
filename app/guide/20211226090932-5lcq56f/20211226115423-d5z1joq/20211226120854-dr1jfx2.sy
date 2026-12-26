@@ -7,7 +7,7 @@
 		"id": "20211226120854-dr1jfx2",
 		"title": "編輯器",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -208,7 +208,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091724-sj0935a",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -222,12 +222,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-m2ossua",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在手機上使用斜線選單，需在 "
+					"Data": "手機上的斜線選單需要在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -263,7 +263,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 的自訂方案中開啟它，再啟用該方案。"
+					"Data": " 中透過自訂方案啟用。"
 				}
 			]
 		},
@@ -469,7 +469,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-rs6g7r1",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -484,7 +484,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-9t3nle6",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -500,7 +500,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "單獨檢視一節，或從大綱跳到其他標題。拖曳大綱中的標題會一併移動整節內容。"
+					"Data": "單獨檢視一節。拖曳大綱中的標題會一併移動整節內容。"
 				}
 			]
 		},

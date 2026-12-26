@@ -6,7 +6,7 @@
 		"id": "20230805230131-sn7obzb",
 		"title": "对接第三方云端存储",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -227,7 +227,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133043-5uv9pw2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -237,26 +237,12 @@
 			]
 		},
 		{
-			"ID": "20260614133043-adwzd3w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133043-adwzd3w",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同步前，请检查以下几项。"
-				}
-			]
-		},
-		{
 			"ID": "20260614133043-ld64eeg",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260614133043-ld64eeg",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -282,34 +268,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "各设备的系统时间相差不超过一分钟"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133043-o6j2its",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133043-o6j2its",
-						"updated": "20260614133043"
-					},
-					"Children": [
-						{
-							"ID": "20260614133043-ktx4s3h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133043-ktx4s3h",
-								"updated": "20260614133043"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "选择所有设备都能稳定访问的服务"
 								}
 							]
 						}
@@ -351,7 +309,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133043-h36hnh5",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -581,7 +539,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-73nlsya",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -615,12 +573,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-19hr4m5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 S3 时，把服务地址填在 "
+					"Data": "使用 S3 时，请勿在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -629,7 +587,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，桶名填在 "
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -638,7 +596,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。如果提示路径可能重复，检查是否在两处都写了桶名。已有同步数据时，先备份并确认原存储路径，再改地址，以免连接到空目录。"
+					"Data": " 中重复填写桶名。已有同步数据时，先备份并确认原存储路径，再改地址，以免连接到空目录。"
 				}
 			]
 		},
@@ -647,7 +605,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-r36eim2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -710,7 +668,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-c2a7a8y",
-				"updated": "20261217152626"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -726,7 +684,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。首次同步后，请在另一台设备上确认文档和附件都能打开。"
+					"Data": "。"
 				}
 			]
 		},

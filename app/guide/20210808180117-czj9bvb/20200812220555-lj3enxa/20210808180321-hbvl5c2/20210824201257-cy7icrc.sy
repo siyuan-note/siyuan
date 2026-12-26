@@ -6,7 +6,7 @@
 		"id": "20210824201257-cy7icrc",
 		"title": "挂件",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -28,12 +28,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210824201352-xhr1kmi",
-				"updated": "20261128154110"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "从 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -60,7 +60,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中安装挂件，然后在空段落输入 "
+					"Data": " 安装的挂件可在空段落中用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -69,7 +69,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，搜索并选择挂件。"
+					"Data": " 插入。"
 				}
 			]
 		},
@@ -104,7 +104,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211222095016-3jjm95h",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -118,7 +118,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-wnd840t",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -132,7 +132,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目录下。思源内核提供挂件文件，编辑器通过 iframe 显示挂件。"
+					"Data": " 目录下。"
 				}
 			]
 		},

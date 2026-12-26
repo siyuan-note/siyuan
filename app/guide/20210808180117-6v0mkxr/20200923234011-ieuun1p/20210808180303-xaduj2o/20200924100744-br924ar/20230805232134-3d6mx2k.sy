@@ -6,7 +6,7 @@
 		"id": "20230805232134-3d6mx2k",
 		"title": "Search inside attachments",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -714,7 +714,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-9y3m50l",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -729,12 +729,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-wc2hbt9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Check whether you can select text in the PDF. A scan may contain only images. If a supported file still does not appear, choose "
+					"Data": "PDF search requires a text layer. Image-only scans are not searchable. If a supported file is still missing, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -752,7 +752,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in asset search and try again when indexing finishes."
+					"Data": " in asset search."
 				}
 			]
 		}

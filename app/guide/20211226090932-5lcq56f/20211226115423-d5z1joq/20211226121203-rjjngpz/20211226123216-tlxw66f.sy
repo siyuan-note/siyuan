@@ -6,7 +6,7 @@
 		"id": "20211226123216-tlxw66f",
 		"title": "視窗和分頁",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -164,30 +164,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204619-dyapikx",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "瀏覽紀錄與閱讀位置"
-				}
-			]
-		},
-		{
-			"ID": "20260613204619-8jhdz0t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613204619-8jhdz0t",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "工具列的後退和前進會依瀏覽順序跳轉，與分頁排列順序無關"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		},

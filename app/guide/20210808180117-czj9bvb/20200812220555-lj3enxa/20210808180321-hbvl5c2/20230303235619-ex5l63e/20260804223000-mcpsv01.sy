@@ -6,7 +6,7 @@
 		"id": "20260804223000-mcpsv01",
 		"title": "MCP 服务",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -278,7 +278,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223003-mcpcn03",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -417,12 +417,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223007-mcpcn07",
-				"updated": "20260804230000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不同客户端的字段名和配置文件位置可能不同。对照客户端说明，填好 Streamable HTTP 地址和鉴权请求头。"
+					"Data": "不同 MCP 客户端的配置文件位置和字段名可能不同。关键配置是 Streamable HTTP 地址和鉴权请求头。"
 				}
 			]
 		},
@@ -431,12 +431,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-tbpv9kw",
-				"updated": "20261128151227"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次连接时，先查看工具列表，再请客户端读取一篇熟悉的笔记，确认连到了正确的工作空间。避免用删除或批量写入来测试。"
+					"Data": "首次连接时，可让客户端读取一篇熟悉的笔记来核对工作空间。避免用删除或批量写入来测试。"
 				}
 			]
 		},
@@ -445,7 +445,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260926135700-06e5wr2",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -538,12 +538,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260926135700-4s5iwp4",
-				"updated": "20260926135700"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注册时，填写客户端名称，原样复制 MCP 客户端显示的完整回调地址。请立即保存客户端 ID 和密钥，密钥只显示一次。在客户端的 OAuth 设置中填入这两项，连接 MCP 地址，登录思源并授权。思源不支持动态注册客户端。"
+					"Data": "思源不支持动态注册客户端。注册时请原样填写 MCP 客户端提供的完整回调地址。客户端 ID 和密钥用于配置客户端的 OAuth 连接，密钥只显示一次，请及时保存。"
 				}
 			]
 		},

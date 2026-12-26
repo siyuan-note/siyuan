@@ -7,7 +7,7 @@
 		"id": "20240530101000-78d5w10",
 		"title": "アセットホスティング",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -140,7 +140,7 @@
 			"Properties": {
 				"ID": "20240530101000-rd42um3",
 				"id": "20240530101000-5rrdfrz",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -150,130 +150,35 @@
 			]
 		},
 		{
-			"ID": "20240530101000-w9xuy3u",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ID": "20240530101000-yxeujy4",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-fcjevz0",
-				"id": "20240530101000-w9xuy3u",
-				"updated": "20261226081200"
+				"ID": "20240530101000-10mwf79",
+				"id": "20240530101000-yxeujy4",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"ID": "20240530101000-2g1xzbb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"ID": "20240530101000-iknrpyk",
-						"id": "20240530101000-2g1xzbb",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-yxeujy4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-10mwf79",
-								"id": "20240530101000-yxeujy4",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメント右上の "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アセットファイルをクラウドにアップロード"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選び、完了後に同じメニューから "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "プレビューモードに切り替える"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選びます"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "文書メニューの "
 				},
 				{
-					"ID": "20240530101000-ypn2358",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"ID": "20240530101000-tgsvla7",
-						"id": "20240530101000-ypn2358",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-uailv91",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-06asqct",
-								"id": "20240530101000-uailv91",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "WeChat MP にコピー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Zhihu にコピーする"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Yuque にコピーする"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " のいずれかを選び、投稿先のエディターに貼り付けます"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "︙"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アセットファイルをクラウドにアップロード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で画像をアップロードします。各サービス向けのコピーコマンドはエクスポートプレビューにあります。"
 				}
 			]
 		},

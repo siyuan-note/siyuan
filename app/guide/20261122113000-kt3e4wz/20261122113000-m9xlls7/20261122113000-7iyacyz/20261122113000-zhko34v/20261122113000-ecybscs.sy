@@ -6,7 +6,7 @@
 		"id": "20261122113000-ecybscs",
 		"title": "Входящие",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -133,7 +133,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-szk7zu3",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -150,7 +150,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-8u8pew9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -282,7 +282,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-5krn4ci",
-						"updated": "20261122113000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -290,12 +290,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-kcy2x09",
-								"updated": "20261122113000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "После подписки нажмите в правом нижнем углу, чтобы привязать аккаунт"
+									"Data": "Привяжите аккаунт через меню B3log в WeChat"
 								}
 							]
 						}

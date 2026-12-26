@@ -6,7 +6,7 @@
 		"id": "20211226120147-ib6yy3i",
 		"title": "內容區塊類型",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1521,7 +1521,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120227-esm6f20",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1743,7 +1743,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-fe8klj7",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1855,7 +1855,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-7bcss75",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2048,7 +2048,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-s8uujbw",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2062,12 +2062,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908091355-rch0003",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存格裡的段落和清單項目沒有獨立的區塊 ID，但可以引用其他區塊。貼上時可以保留圖片和文字樣式。如果內容裡含有不支援的區塊（如另一份表格、資料庫或影音），思源會提示具體類型，整次貼上都不會生效。要保留排版，請匯出為 HTML、PDF 或 Word。標準 Markdown 只保留行內內容。"
+					"Data": "儲存格裡的段落和清單項目沒有獨立的區塊 ID，但可以引用其他區塊。貼上時可以保留圖片和文字樣式。如果內容裡含有不支援的區塊（如另一份表格、資料庫或影音），整次貼上都不會生效。要保留排版，請匯出為 HTML、PDF 或 Word。標準 Markdown 只保留行內內容。"
 				}
 			]
 		},
@@ -2631,7 +2631,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260921215916-cfx2ewc",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2645,12 +2645,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921215248-a468zqd",
-				"updated": "20261116005812"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "心智圖區塊是獨立的區塊類型。可以將無序列表、有序列表或任務列表轉換為心智圖區塊，也可以轉換回列表。轉換會保留列表項內容、編號和任務狀態。以列表形式儲存的舊心智圖會在開啟文件進行編輯時升級。唯讀文件不會自動升級；如果提示轉換失敗，請重新開啟文件後重試。"
+					"Data": "可以將無序列表、有序列表或任務列表轉換為心智圖區塊，也可以轉換回列表。轉換會保留列表項內容、編號和任務狀態。以列表形式儲存的舊心智圖會在開啟文件進行編輯時升級。唯讀文件不會自動升級；如果提示轉換失敗，請重新開啟文件後重試。"
 				}
 			]
 		},
@@ -2775,7 +2775,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120227-7tg2ytf",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2793,7 +2793,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20211226120227-v86rn3p",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2805,12 +2805,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20211226120227-ujfxv1r",
-						"updated": "20261201155052"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "若要摘錄一段原話，在空段落開頭輸入 "
+							"Data": "在空白段落開頭輸入 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2819,7 +2819,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 和一個空格，再寫入引文。"
+							"Data": " 和一個空格可建立引述區塊。"
 						}
 					]
 				}
@@ -2875,7 +2875,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-371qsy7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -2890,12 +2890,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-n1gggna",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要將區塊拖曳到另一個頁籤，先在目標頁籤的標題上稍作停留，等頁籤切換後再放開。頁籤裡還能放入"
+					"Data": "跨頁籤拖曳區塊時，在目標頁籤的標題上稍作停留即可切換頁籤。頁籤裡還能放入"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3493,7 +3493,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-e68cjii",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3572,7 +3572,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022190543-6w6ibfu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3586,7 +3586,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。內容增加時列會自動增高。使用 "
+					"Data": "。使用 "
 				},
 				{
 					"Type": "NodeTextMark",

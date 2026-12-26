@@ -7,7 +7,7 @@
 		"id": "20200923234011-ieuun1p",
 		"title": "Getting started",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -61,7 +61,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225220954-keui8uy",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20201225220954-dlgzk1o",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -149,7 +149,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-ntnw50e",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -157,7 +157,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-98rvvcf",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -173,7 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " back to “Meeting notes”. The "
+									"Data": " to “Meeting notes” and use the "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -184,7 +184,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " panel shows where “Project plan” refers to this paragraph"
+									"Data": " panel to locate the passage in “Project plan”"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20221016204105-qx2aq0g",
 		"title": "Combine headings and lists",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221016204105-0gjlrz1",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A list item can hold a heading, paragraphs, and another list. The outline below shows how this looks. Items at the same indentation are peers. Indented items belong to the item above them."
+					"Data": "A list item can hold a heading, paragraphs, and another list."
 				}
 			]
 		},

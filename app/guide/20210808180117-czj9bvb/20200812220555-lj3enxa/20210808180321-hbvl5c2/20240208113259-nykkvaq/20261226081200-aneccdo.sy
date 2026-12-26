@@ -7,7 +7,7 @@
 		"title": "数据库视图",
 		"type": "doc",
 		"id": "20261226081200-aneccdo",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-8jwf2oj",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,12 +76,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261112174810-5cddef2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "隐藏字段只影响当前视图。删除字段会从整个数据库移除这一列及其数据。表格、列表和日历都要显示主键。"
+					"Data": "隐藏字段只影响当前视图。只有看板和卡片视图可以隐藏主键。删除字段会从整个数据库移除这一列及其数据。"
 				}
 			]
 		},
@@ -328,7 +328,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613162748-v93usth",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -342,26 +342,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613162748-6ibsqxo",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按单选或多选字段分组时，在列里新建卡片会自动选中对应选项。把任务从「待办」拖到「已完成」，也会改动任务的状态。"
-				}
-			]
-		},
-		{
-			"ID": "20260613162748-fuiujj7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613162748-fuiujj7",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果封面和主键内容重复，看板和卡片视图可以隐藏主键。"
+					"Data": "按单选或多选字段分组时，在看板列中新建卡片或把卡片拖到另一列，都会更新对应的字段值。"
 				}
 			]
 		},
@@ -371,7 +357,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261203123101-q1gyiy3",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -385,12 +371,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261203123101-ygtasg7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要比较各状态的任务数，按状态分组。想看每月完成量的变化，按完成日期分组。图表可按文本、单选、多选或日期字段分组。"
+					"Data": "图表可按文本、单选、多选或日期字段分组。"
 				}
 			]
 		},
@@ -414,7 +400,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613170258-y3mj135",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -519,7 +505,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613170258-kdajpht",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -533,12 +519,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613170258-cvnt3oa",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先按日期降序、再按标题升序时，只有同一天的条目才会按标题排列。单选和多选按字段中选项的排列顺序排序。"
+					"Data": "单选和多选按字段中选项的排列顺序排序。"
 				}
 			]
 		},

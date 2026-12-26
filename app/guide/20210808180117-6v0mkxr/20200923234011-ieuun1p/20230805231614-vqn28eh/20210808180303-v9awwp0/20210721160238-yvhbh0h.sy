@@ -6,7 +6,7 @@
 		"id": "20210721160238-yvhbh0h",
 		"title": "Asset hosting",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -132,7 +132,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721160254-4t8mham",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -142,129 +142,34 @@
 			]
 		},
 		{
-			"ID": "20210721160254-2ssi3ws",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ID": "20210721160254-ynqg7sy",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210721160254-2ssi3ws",
-				"updated": "20261226081200"
+				"id": "20210721160254-ynqg7sy",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"ID": "20210721160254-kqzcayi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20210721160254-kqzcayi",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20210721160254-ynqg7sy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210721160254-ynqg7sy",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Choose "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Upload asset files to cloud"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " at the top right of the document. When the upload finishes, choose "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Switch to Export Preview mode"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " from the same menu"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Upload images with "
 				},
 				{
-					"ID": "20210721160254-p8h304m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20210721160254-p8h304m",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20210721160254-5a7y91o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210721160254-5a7y91o",
-								"updated": "20210721160517"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Choose "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Copy to Wechat MP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Copy to Zhihu"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Copy to Yuque"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", then paste into that platform’s editor"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "︙"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Upload asset files to cloud"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the document menu. The export preview provides copy commands for each platform."
 				}
 			]
 		},

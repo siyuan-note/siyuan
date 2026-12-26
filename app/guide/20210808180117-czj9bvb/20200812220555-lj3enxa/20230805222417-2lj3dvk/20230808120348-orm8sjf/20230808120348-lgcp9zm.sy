@@ -6,7 +6,7 @@
 		"id": "20230808120348-lgcp9zm",
 		"title": "数据备份",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-jzidvij",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,7 +29,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120348-t1mk2y9",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -45,7 +45,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "上传到云端。需要找回时，再把快照下载到设备上。"
+					"Data": "上传到云端。"
 				}
 			]
 		},
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-zi8ct0p",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20230808120348-645onmt",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -207,36 +207,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20230808120348-jybz6et",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20230808120348-jybz6et",
-						"updated": "20261226112200"
-					},
-					"Children": [
-						{
-							"ID": "20230808120348-m0re4pa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120348-m0re4pa",
-								"updated": "20261226112200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在云端列表中确认快照已备份"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -366,7 +336,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20230808120348-ag2s56w",
-				"updated": "20261217152626"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -381,12 +351,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201173223-8yzp9qm",
-				"updated": "20261201173223"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "从 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -413,16 +383,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 的云端列表中找到要恢复的快照，选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "下载"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。下载后，先在本地列表中打开快照，核对内容。"
+					"Data": " 下载的云端快照，可以在本地列表中预览。"
 				}
 			]
 		},

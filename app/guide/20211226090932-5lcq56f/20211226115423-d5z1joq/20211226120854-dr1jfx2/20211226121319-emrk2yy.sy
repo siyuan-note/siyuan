@@ -8,7 +8,7 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -67,7 +67,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-i45akvs",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -82,7 +82,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226122008-1e014nh",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -399,7 +399,7 @@
 					},
 					"Properties": {
 						"id": "20211226122008-1i1080w",
-						"updated": "20261107150237"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -422,12 +422,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261107150237-rqbegzp",
-								"updated": "20261107150237"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "用左右方向鍵可以把游標移入或移出上下標。移出後，輸入或貼上的文字會恢復為普通格式"
+									"Data": "用左右方向鍵可以把游標移入或移出上下標"
 								}
 							]
 						}
@@ -2191,7 +2191,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251209211701-hu8m4pm",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2205,12 +2205,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206103200-9n2jm6w",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下方的會議通知用了五種提示區塊。新增提示區塊後，直接輸入即可取代預設標題，按 "
+					"Data": "提示區塊末尾有空白段落時，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2219,16 +2219,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 進入內文。在結尾的空白段落再按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，即可離開提示區塊。"
+					"Data": " 可離開提示區塊。"
 				}
 			]
 		},
@@ -3197,7 +3188,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928090424-g7ra222",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3211,7 +3202,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260928090424-testof8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3252,7 +3243,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，思源會跳過段首的數字、標點和表情，再根據文字判斷書寫方向。例如，阿拉伯語段落從右往左排，中文段落從左往右排。標題也遵循這條規則。"
+					"Data": " 後，思源會略過段落和標題開頭的數字、標點和表情，依第一個能判斷書寫方向的字元排版。"
 				}
 			]
 		},
@@ -3261,12 +3252,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-4c8086j",
-				"updated": "20261128160200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動設定的方向優先。每個清單項目依第一段內文的方向排列，編號、項目符號和核取方塊也會移到對應的一側。表格欄位的順序不變。預覽和匯出 HTML、PDF 時也會應用自動文字方向。"
+					"Data": "手動設定的方向優先。每個清單項目依第一段內文的方向排列，表格欄位的順序不變。預覽和匯出 HTML、PDF 時也會套用自動文字方向。"
 				}
 			]
 		},

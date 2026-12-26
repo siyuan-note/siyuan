@@ -7,7 +7,7 @@
 		"id": "20240530101000-vejnh1k",
 		"title": "クエリ構文",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -441,7 +441,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-ki0law7",
-				"updated": "20261128161308"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -607,21 +607,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-cby4sig",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-4hw0pz5",
-				"id": "20240530101000-cby4sig",
-				"updated": "20261128161308"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "引用符、特殊文字、隣接する語の一致が必要な場合は、以下の文字列とフレーズの規則を参照してください。"
 				}
 			]
 		},

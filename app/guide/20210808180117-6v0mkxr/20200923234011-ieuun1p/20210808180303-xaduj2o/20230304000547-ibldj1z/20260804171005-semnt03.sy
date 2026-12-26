@@ -6,7 +6,7 @@
 		"id": "20260804171005-semnt03",
 		"title": "Semantic search",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -299,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170142-y3lke9w",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -313,7 +313,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170143-b24yz44",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -336,7 +336,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and include the IDs of all parent documents. The first example excludes one document, the second a whole notebook. Choose the line you need and substitute your IDs."
+					"Data": " and include the IDs of all parent documents. The first example excludes one document, the second a whole notebook."
 				}
 			]
 		},
@@ -410,7 +410,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170132-b16r2xu",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -420,30 +420,16 @@
 			]
 		},
 		{
-			"ID": "20261128150301-xj5o45c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-xj5o45c",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Check the notebook, path, and block type filters before checking the index."
-				}
-			]
-		},
-		{
 			"ID": "20260804170137-jfn7qwf",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170137-jfn7qwf",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Building the first index can take time. Check progress in "
+					"Data": "Check progress in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,12 +465,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170159-vvzba62",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Blocks with less than 7 or more than 12,000 bytes of text in UTF-8 are skipped. Retrying failed blocks will not process them."
+					"Data": "Blocks with less than 7 or more than 12,000 bytes of text in UTF-8 are skipped."
 				}
 			]
 		},
@@ -493,12 +479,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170139-vxbv2b4",
-				"updated": "20260804180000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If failed blocks appear, check the embedding model configuration and network connection, then retry the failed blocks. Successfully indexed blocks are not processed again."
+					"Data": "Retrying from the indexing progress panel processes only failed blocks."
 				}
 			]
 		},

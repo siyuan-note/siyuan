@@ -6,7 +6,7 @@
 		"id": "20261101145217-402153c",
 		"title": "独立 Markdown 编辑器",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -324,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-d2748c2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -338,30 +338,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-60eadd7",
-				"updated": "20261103224054"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "停止输入后，编辑器会自动保存可写文件。新文档需先用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 选定保存位置。"
+					"Data": "暂停输入后，可写文件会自动保存。新文档需要先手动保存一次。"
 				}
 			]
 		},
@@ -427,7 +409,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-edb7eca",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -441,30 +423,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-821dacb",
-				"updated": "20261101145217"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先保存文档，再用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插入图片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 选择图片和副本的保存位置。副本须与文档在同一盘符下，不能覆盖已有文件。Android 上可能还需授权访问文档所在的文件夹。"
+					"Data": "插入图片前须先保存文档。图片副本必须与文档在同一盘符下，且不能覆盖已有文件。Android 上可能还需授权访问文档所在的文件夹。"
 				}
 			]
 		},
@@ -543,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-b275328",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -603,12 +567,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-97eb770",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "独立编辑器可以打开和保存不超过 8 MiB 的 UTF-8 文件。超过 256 KiB 时，当前文件会切换到源码模式并关闭预览；缩小到这个范围内后，可以重新使用富文本模式。"
+					"Data": "独立编辑器可以打开和保存不超过 8 MiB 的 UTF-8 文件。超过 256 KiB 时只支持源码模式，无法预览。"
 				}
 			]
 		},
@@ -617,12 +581,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-8u9kfew",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "恢复草稿另有上限：每篇 16 MiB，合计 256 MiB，最多 1024 条。草稿过大时可以先复制内容，或删减到 8 MiB 以内再写回文件。达到草稿上限会有提示，尚未恢复的草稿会保留，也不会自动过期。"
+					"Data": "恢复草稿另有上限：每篇 16 MiB，合计 256 MiB，最多 1024 条。草稿过大时可以先复制内容，或删减到 8 MiB 以内再写回文件。尚未恢复的草稿会保留，也不会自动过期。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260804190002-oidcen1",
 		"title": "OIDC login",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -159,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804160011-en0000c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -783,7 +783,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804160038-en00013",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -797,21 +797,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804160039-en00014",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After enabling OIDC, select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Verify and save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". SiYuan opens the system browser and activates the new configuration only after a real login satisfies the claim rules. The previous configuration remains active if verification fails. Changing the OIDC configuration invalidates existing OIDC sessions and requires users to sign in again."
+					"Data": "New settings take effect only after a successful login through the system browser that meets the claim rules. The previous settings stay active if verification fails. Changing the OIDC configuration invalidates existing OIDC sessions."
 				}
 			]
 		},
@@ -821,7 +812,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804160040-en00015",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -836,7 +827,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804160041-en00016",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -850,7 +841,7 @@
 					},
 					"Properties": {
 						"id": "20260804160044-en00019",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -858,12 +849,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804160045-en0001a",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The local desktop app opens your system browser. After signing in, choose “Open SiYuan” to return to the app. Desktop "
+									"Data": "Local desktop sign-in uses the system browser. Desktop "
 								},
 								{
 									"Type": "NodeTextMark",

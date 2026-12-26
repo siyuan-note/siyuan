@@ -6,7 +6,7 @@
 		"id": "20201204184532-3qm9l8n",
 		"title": "Template snippets",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -46,7 +46,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-7td9kf1",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -57,30 +57,16 @@
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261128144007-wpiyvin",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144007-wpiyvin",
-				"updated": "20261128144007"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Try making a meeting template. In an ordinary document, add the headings “Agenda”, “Discussion” and “Action items”, leaving space for notes under each."
-				}
-			]
-		},
-		{
 			"ID": "20261024161058-cs2bvgk",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-cs2bvgk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -98,7 +84,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the document menu. In a new document, type "
+					"Data": " in the document menu to save your meeting notes as a template. Insert it in a new document with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -107,7 +93,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and search for the template to insert it. If you change the original meeting notes, export them again to update the template."
+					"Data": ". Changes to the original take effect only after you export it again."
 				}
 			]
 		},
@@ -272,7 +258,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830143000-tplen01",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -290,9 +276,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260830143000-tplen02",
-				"updated": "20261128144607"
+				"updated": "20261226122605"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When you insert a template manually, "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -300,7 +290,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " runs only when a template is inserted manually in the editor. After rendering, SiYuan first shows the complete child document tree that will be created and creates it only after confirmation; canceling inserts no template content and creates no documents. A child is always created even when a sibling has the same title; existing documents are never reused or overwritten. A single undo removes both the inserted template content and every child document created by that insertion. A single plan can create at most 128 documents, and its declared child document tree can be at most 16 levels deep. The resulting absolute file tree depth is still subject to the “Allows creation of sub-documents deeper than 7 levels” setting."
+					"Data": " creates new subdocuments even if their titles already exist. Existing documents stay intact. A single undo removes the inserted content and all subdocuments created with it. Each insertion can create up to 128 documents nested up to 16 levels within the template. The final depth also depends on the “Allows creation of sub-documents deeper than 7 levels” setting."
 				}
 			]
 		},
@@ -2204,7 +2194,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261030003500-nv4y9r3",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2387,7 +2377,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-96zr1hp",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2422,20 +2412,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Template fields do not refresh on a timer. Changing an input, refreshing manually, or reopening the database recalculates their values. Editing an unrelated field usually keeps the previous result. Templates that read an entire row, other blocks, or a SQL query may need to run again."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-37fvm4u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-37fvm4u",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A template field may still be loading when the database opens. If you filter, group, calculate totals, or sort by its value, wait for it to finish before checking the results."
 				}
 			]
 		},

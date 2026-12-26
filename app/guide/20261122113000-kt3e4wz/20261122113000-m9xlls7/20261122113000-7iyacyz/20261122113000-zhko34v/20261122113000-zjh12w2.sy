@@ -6,7 +6,7 @@
 		"id": "20261122113000-zjh12w2",
 		"title": "Облачный хостинг ресурсов",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -132,7 +132,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ar4cnnj",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -142,125 +142,34 @@
 			]
 		},
 		{
-			"ID": "20261122113000-ax8yz0r",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ID": "20261122113000-yljbjxn",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-ax8yz0r",
-				"updated": "20261226081200"
+				"id": "20261122113000-yljbjxn",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-t01o1ha",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-t01o1ha",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-yljbjxn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-yljbjxn",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В правом верхнем углу документа выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Загрузить файлы ресурсов в облако"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". После загрузки выберите в том же меню "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Переключиться в режим предварительного просмотра экспорта"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Для загрузки изображений используйте "
 				},
 				{
-					"ID": "20261122113000-8jgx2l4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-8jgx2l4",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-6cqosw4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-6cqosw4",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Скопировать в Wechat MP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Скопировать в Zhihu"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " или "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Скопировать в Yuque"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и вставьте содержимое в редактор выбранной площадки"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "︙"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Загрузить файлы ресурсов в облако"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в меню документа. Команды копирования для разных площадок доступны в окне предварительного просмотра экспорта."
 				}
 			]
 		},

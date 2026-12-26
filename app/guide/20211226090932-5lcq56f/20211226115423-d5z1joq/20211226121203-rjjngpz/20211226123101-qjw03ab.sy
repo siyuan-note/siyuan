@@ -6,7 +6,7 @@
 		"id": "20211226123101-qjw03ab",
 		"title": "小工具",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -28,12 +28,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123118-4dtjsok",
-				"updated": "20261128154110"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "從 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -60,7 +60,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中安裝小工具，然後在空段落輸入 "
+					"Data": " 安裝的小工具可在空白段落中用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -69,7 +69,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，搜尋並選擇小工具。"
+					"Data": " 插入。"
 				}
 			]
 		},
@@ -104,7 +104,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123118-9luabq8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -118,7 +118,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-hmnp9a6",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -132,7 +132,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目錄下。思源核心提供小工具檔案，編輯器透過 iframe 顯示小工具。"
+					"Data": " 目錄下。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20261122113000-siqzy6l",
 		"title": "Напоминания в WeChat",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -140,7 +140,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-4ko1mkj",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -157,7 +157,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-bojrcug",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -285,7 +285,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-61x6dzb",
-						"updated": "20261122113000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -293,12 +293,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-6godx6n",
-								"updated": "20261122113000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "После подписки нажмите в правом нижнем углу, чтобы привязать аккаунт"
+									"Data": "Привяжите аккаунт через меню B3log в WeChat"
 								}
 							]
 						}
@@ -315,7 +315,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-udgqnqv",
-						"updated": "20261226112200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -323,12 +323,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-msbsq9o",
-								"updated": "20261226112200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В меню значка блока выберите "
+									"Data": "Настройте "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -337,7 +337,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " и укажите дату и время в будущем"
+									"Data": " в меню значка блока"
 								}
 							]
 						}

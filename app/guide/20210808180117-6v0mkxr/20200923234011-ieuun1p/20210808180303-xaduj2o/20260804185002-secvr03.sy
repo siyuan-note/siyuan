@@ -6,7 +6,7 @@
 		"id": "20260804185002-secvr03",
 		"title": "Secrets and variables",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -177,7 +177,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224105-secen05",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -241,12 +241,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804224107-secen07",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If a secret and variable have the same name, shorthand references resolve to the secret first where both stores are supported. Namespaced references select the intended store explicitly. If a name is not found, the placeholder remains unchanged so missing configuration is visible."
+					"Data": "Where both secrets and variables are supported, shorthand references prefer a secret with the same name. An unknown name leaves the placeholder unchanged."
 				}
 			]
 		},

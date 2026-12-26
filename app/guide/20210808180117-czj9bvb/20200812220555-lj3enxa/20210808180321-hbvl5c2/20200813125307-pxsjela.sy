@@ -6,7 +6,7 @@
 		"id": "20200813125307-pxsjela",
 		"title": "导入和导出",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201229120428-dgzkno8",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -79,7 +79,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-b74x6c9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -94,12 +94,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183305-1veyahh",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "只迁移偏好设置时，在原工作空间的 "
+					"Data": "可用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -126,7 +126,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中使用 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -135,7 +135,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再在目标工作空间导入设置包。确认后会覆盖对应的偏好，导入完成后请重新打开应用。"
+					"Data": " 迁移偏好设置。导入设置包会覆盖目标工作空间中对应的偏好，导入后请重新打开应用。"
 				}
 			]
 		},
@@ -751,7 +751,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614200806-k4r9npq",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -765,12 +765,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614200806-6qg8yqx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -779,7 +779,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -788,7 +788,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，思源会识别压缩包的类型。导入文档包时，选择一个已打开的目标笔记本。想把文档放到某篇文档下面，也可以直接从父文档菜单选择 "
+					"Data": " 导入文档包时，目标笔记本须已打开。导入到某篇文档下时，可从父文档菜单使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -859,7 +859,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201229120428-9k34lga",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -892,7 +892,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210120154937-u6g9q4l",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -924,30 +924,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223052-qrqe13g",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想保留导出后的排版，在编辑器右上角选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "切换为导出预览模式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，从预览里复制所需内容。"
+					"Data": "从导出预览中复制内容可以保留导出时的排版。"
 				}
 			]
 		},
@@ -1112,7 +1094,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-6nsoccj",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1201,21 +1183,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118183342-v5k8d3n",
-				"updated": "20261118183342"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要让章节从新的一页开始，在桌面端的 PDF 导出预览中开启 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "分页"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，再用 "
+					"Data": "桌面端的 PDF 导出预览中，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1224,7 +1197,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择标题级别。开启 "
+					"Data": " 仅在开启 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "分页"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后可用。同一篇文档中连续的标题会排在一起。启用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1233,7 +1215,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，符合条件的子文档标题也会另起一页。同一篇文档里，连续出现的标题会排在一起。"
+					"Data": " 后，符合所选级别的子文档标题仍会另起一页。"
 				}
 			]
 		},

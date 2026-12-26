@@ -6,7 +6,7 @@
 		"id": "20211226121332-irgblss",
 		"title": "資源檔案圖床",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -132,7 +132,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226121407-ka3cqan",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -142,124 +142,34 @@
 			]
 		},
 		{
-			"ID": "20211226121407-iocuon0",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ID": "20220407085934-94nitto",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226121407-iocuon0",
-				"updated": "20261226081200"
+				"id": "20220407085934-94nitto",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"ID": "20220407085934-xbaj5uv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20220407085934-xbaj5uv",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20220407085934-94nitto",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220407085934-94nitto",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在文件右上角選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "上傳資料檔到圖床"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。上傳完成後，在同一選單選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "切換為匯出預覽模式"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "在文件選單中用 "
 				},
 				{
-					"ID": "20211226121407-7vd7fyn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20211226121407-7vd7fyn",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20211226121407-fdf0unn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226121407-fdf0unn"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製到公眾號"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製到知乎"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "複製到語雀"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，再貼上到對應平臺的編輯器裡"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "︙"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "上傳資料檔到圖床"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 上傳圖片。各平台的複製指令在匯出預覽中。"
 				}
 			]
 		},

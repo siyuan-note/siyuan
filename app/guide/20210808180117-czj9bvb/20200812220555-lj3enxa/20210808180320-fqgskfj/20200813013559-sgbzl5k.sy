@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200817123136-in6y5m1",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-jmzh0ft",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-zqubvif",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -90,7 +90,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再输入会议决定里的几个关键词，从候选列表中选中对应的段落。"
+					"Data": " 和会议决定里的几个关键词，就能找到并引用那段话。"
 				}
 			]
 		},
@@ -185,7 +185,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-beybdpo",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -299,7 +299,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-s9tqckm",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -314,13 +314,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261220152315-bj6rk6e",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -328,7 +324,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 面板中，目标笔记本和标题相同的预引用会归为一组。日记按目标日期分组。可以查看每组的引用来源，并将预引用指向已有块，或新建文档。加密笔记本中的预引用不会出现在这个面板里。解锁后，可在原文中处理，目标须在同一笔记本内。"
+					"Data": " 面板按目标笔记本和标题分组，日记按目标笔记本和日期分组。每组预引用都可以关联已有块或新建文档。加密笔记本中的预引用只能在解锁后从原文处理，目标须在同一笔记本内。"
 				}
 			]
 		},
@@ -431,7 +427,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090557-841hf2w",
-				"updated": "20261024163828"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -520,20 +516,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20210104090557-gyj2den",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104090557-gyj2den",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想知道一段话和哪些笔记有关，可以从两个地方查看。"
 				}
 			]
 		},
@@ -630,26 +612,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623194755-30vtsr7",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "锚文本"
-				}
-			]
-		},
-		{
-			"ID": "20220623194759-un63o8s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220623194759-un63o8s",
-				"updated": "20220623195050"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "原文改了，引用上显示的文字要不要跟着变？这取决于锚文本的类型。"
 				}
 			]
 		},
@@ -838,7 +806,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230420185742-g0vtyx7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -850,7 +818,7 @@
 					},
 					"Properties": {
 						"id": "20230420185742-14djxj3",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -858,12 +826,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185742-brqgayg",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "输入 "
+									"Data": "用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -872,16 +840,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 搜索，点击候选项或按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 会使用动态锚文本。按住 "
+									"Data": " 搜索时默认使用动态锚文本。按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -967,7 +926,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-c783rdr",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1248,7 +1207,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220623194610-9i15h8j",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1379,21 +1338,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220623200140-527rg7n",
-				"updated": "20220623200426"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "这套语法主要供外部工具和 API 使用。在编辑器里，输入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 搜索就够了。"
+					"Data": "这套语法主要供外部工具和 API 使用。"
 				}
 			]
 		}

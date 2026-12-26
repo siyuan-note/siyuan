@@ -7,7 +7,7 @@
 		"id": "20240530101000-xc13cm6",
 		"title": "ブックマークとタグ",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -31,7 +31,7 @@
 			"Properties": {
 				"ID": "20240530101000-pvnwpym",
 				"id": "20240530101000-hprjkt6",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -46,12 +46,12 @@
 			"Properties": {
 				"ID": "20240530101000-pqnex1k",
 				"id": "20240530101000-lzmfgny",
-				"updated": "20240530101000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブロックアイコンのメニューから属性パネルを開き、ブックマーク名を入力します。"
+					"Data": "ブックマークはブロックメニューで設定できるブロック属性です。"
 				}
 			]
 		},
@@ -94,7 +94,7 @@
 			"Properties": {
 				"ID": "20240530101000-jxde0hd",
 				"id": "20240530101000-hm4v83l",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -159,13 +159,9 @@
 			"Properties": {
 				"ID": "20240530101000-qec15ab",
 				"id": "20240530101000-3km22xj",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "タグ名の前後に # を付けます。たとえば "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -173,7 +169,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " と入力すると、そのブロックに「読書」タグが付きます。"
+					"Data": " のように、タグ名の前後に # を付けます。"
 				}
 			]
 		},
@@ -215,7 +211,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-1n4imo5",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -230,12 +226,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-hyy7lip",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグパネルを開きます（"
+					"Data": "タグパネル（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -253,7 +249,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）。既定ではタグをクリックするとグローバル検索が開きます。"
+					"Data": "）で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -271,7 +267,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）を押しながら他のタグをクリックすると、組み合わせて検索できます。"
+					"Data": "）を押しながら複数のタグをクリックすると、組み合わせて検索できます。"
 				}
 			]
 		},

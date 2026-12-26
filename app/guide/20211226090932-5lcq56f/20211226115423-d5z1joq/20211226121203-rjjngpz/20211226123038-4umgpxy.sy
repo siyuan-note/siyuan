@@ -6,7 +6,7 @@
 		"id": "20211226123038-4umgpxy",
 		"title": "資源檔案",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -37,13 +37,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016111305-dy1rcih",
-				"updated": "20261223170307"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -51,7 +47,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中輸入 OCR 從圖片中辨識出的幾個字，就能找到圖片所在的區塊。要搜尋附件內文，請參考"
+					"Data": " 能透過 OCR 辨識出的文字找到圖片所在的區塊。搜尋附件內文請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1131,7 +1127,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230604120454-cxz64oc",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1227,12 +1223,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105133656-802e0oo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在文件或資料庫中預覽圖片時，選擇「複製圖片位址」可得到本機圖片的 "
+					"Data": "在文件或資料庫的圖片預覽中，「複製圖片位址」可取得本機圖片的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1241,7 +1237,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 路徑，用它可以搜尋引用這張圖片的位置。"
+					"Data": " 路徑。"
 				}
 			]
 		},
@@ -1323,7 +1319,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230117003901-ze4mbzz",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1448,7 +1444,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20230202231513-80u3j7f",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1713,12 +1709,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230117003901-j7r2o7f",
-				"updated": "20261001000112"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟自動辨識後，思源會處理還沒有辨識結果的圖片。之後搜尋圖片中的文字就能找到圖片。遇到暫時性錯誤，思源會在 10 分鐘後重試。圖片過大或格式不支援時會略過。更換圖片、調整設定或重新開啟自動辨識後，思源會再試一次。也可以隨時手動重試。"
+					"Data": "自動辨識只處理尚無辨識結果的圖片。遇到暫時性錯誤，思源會在 10 分鐘後重試。圖片過大或格式不支援時，思源會略過該圖片，直到更換圖片、調整設定或重新開啟自動辨識。也可隨時手動重試。"
 				}
 			]
 		},
@@ -1844,7 +1840,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230414203058-foirrwk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1858,12 +1854,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230414203058-td34ii9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從圖片選單編輯 OCR 文字，儲存後所有引用這張圖片的區塊都會更新，搜尋也會採用新文字。"
+					"Data": "修改圖片的 OCR 文字會一併更新所有引用這張圖片的區塊和搜尋結果。"
 				}
 			]
 		},

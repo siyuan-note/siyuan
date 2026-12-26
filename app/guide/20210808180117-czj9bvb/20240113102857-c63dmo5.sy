@@ -7,7 +7,7 @@
 		"id": "20240113102857-c63dmo5",
 		"title": "移动端 App",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -54,7 +54,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-ygn9gm0",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -115,7 +115,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-hobc39b",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -130,12 +130,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122171057-q5t3y7a",
-				"updated": "20261122171057"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "编辑行内备注、行内公式或渲染块源码时，下滑关闭面板、返回或点按面板外部都会保存修改。要放弃修改，请点「取消」。"
+					"Data": "编辑行内备注、行内公式或渲染块源码时，下滑关闭面板、返回或点按面板外部都会保存修改。"
 				}
 			]
 		},
@@ -158,7 +158,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-hva2eha",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -223,12 +223,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261010114821-9zssb7v",
-				"updated": "20261020133924"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Android 桌面布局下，返回键先逐层关闭弹窗，再按浏览历史返回。回到起点后，按提示再按一次即可回到系统桌面。"
+					"Data": "Android 桌面布局下，返回键先逐层关闭弹窗，再按浏览历史返回。"
 				}
 			]
 		},
@@ -420,7 +420,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174109-kf9rdvq",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -434,12 +434,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613174109-55ofcrn",
-				"updated": "20260613174109"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用闪念速记可以先记下文字或链接，稍后再整理。内容暂存在手机上，不需要订阅。"
+					"Data": "闪念速记暂存在手机上，无需订阅。"
 				}
 			]
 		},
@@ -449,7 +449,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613174109-6e5twqf",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -489,7 +489,7 @@
 					},
 					"Properties": {
 						"id": "20260613174109-wuyfmvn",
-						"updated": "20261128140431"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -497,12 +497,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-savprds",
-								"updated": "20261128140431"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "运行思源后，速记会自动转入指定的笔记本。如果找不到，先检查这个笔记本是否已打开"
+									"Data": "思源运行时会自动将速记转入指定的笔记本"
 								}
 							]
 						}

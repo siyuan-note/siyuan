@@ -7,7 +7,7 @@
 		"id": "20240530101000-uxno1yp",
 		"title": "コンテンツブロックの参照",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-3mutq27",
 				"id": "20240530101000-ggy8jav",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -60,7 +60,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-8mhlmac",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163828-rxliabj",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -89,7 +89,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " と決定事項の一部を入力し、候補から該当する段落を選びます。"
+					"Data": " と決定事項の一部を入力すると、該当の段落を探して参照できます。"
 				}
 			]
 		},
@@ -194,7 +194,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-w45pinl",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -308,7 +308,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-0uqbm5x",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -323,7 +323,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261220152315-h8c5v1c",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -333,7 +333,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " パネルでは、参照先のノートブックとタイトルが同じ項目がまとまります。デイリーノートの場合は日付ごとにまとまります。参照元を確認し、既存のブロックに関連付けるか、文書を作成します。暗号化ノートブックの事前参照はこのパネルには表示されません。ロックを解除し、元の文書で操作してください。参照先は同じノートブック内に限られます。"
+					"Data": " パネルでは、参照先のノートブックとタイトル、デイリーノートの場合はノートブックと日付でグループ化します。各グループを既存のブロックまたは新しい文書に関連付けられます。暗号化ノートブックの事前参照はロック解除後に元の文書で操作します。参照先は同じノートブック内に限られます。"
 				}
 			]
 		},
@@ -433,7 +433,7 @@
 			"Properties": {
 				"ID": "20240530101000-at31i2r",
 				"id": "20240530101000-avpxozm",
-				"updated": "20261024163828"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -521,21 +521,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-zxan094",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-g3aca9j",
-				"id": "20240530101000-zxan094",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "関連するノートを調べるには、次の二つの方法があります。"
 				}
 			]
 		},
@@ -632,27 +617,12 @@
 			"Properties": {
 				"ID": "20240530101000-j9s9jy7",
 				"id": "20240530101000-k5rp4xa",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "アンカーテキスト"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-xxnblmf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-6ierqnl",
-				"id": "20240530101000-xxnblmf",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参照先を編集したときに表示が変わるかどうかは、アンカーテキストの種類で決まります。"
 				}
 			]
 		},
@@ -862,7 +832,7 @@
 			"Properties": {
 				"ID": "20240530101000-h0tinst",
 				"id": "20240530101000-xyetie0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -875,7 +845,7 @@
 					"Properties": {
 						"ID": "20240530101000-egtzvuc",
 						"id": "20240530101000-3f0hj25",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -884,7 +854,7 @@
 							"Properties": {
 								"ID": "20240530101000-fy43wng",
 								"id": "20240530101000-sxtrak5",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -894,16 +864,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で検索し、クリックまたは "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で候補を選ぶと動的になります。"
+									"Data": " で検索した参照は既定で動的アンカーテキストになります。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -921,7 +882,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "）を押しながら選ぶと検索語が固定されます"
+									"Data": "）を押しながら選ぶと検索語が静的アンカーテキストとして残ります"
 								}
 							]
 						}
@@ -990,7 +951,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-bdb3cho",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1289,7 +1250,7 @@
 			"Properties": {
 				"ID": "20240530101000-jzo2uyn",
 				"id": "20240530101000-hczvgbx",
-				"updated": "20261128142011"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1427,21 +1388,12 @@
 			"Properties": {
 				"ID": "20240530101000-a8qlooq",
 				"id": "20240530101000-9i72maf",
-				"updated": "20240530101000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "この構文は外部ツールや API で使います。エディタでは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で検索できます。"
+					"Data": "この構文は外部ツールや API で使います。"
 				}
 			]
 		},

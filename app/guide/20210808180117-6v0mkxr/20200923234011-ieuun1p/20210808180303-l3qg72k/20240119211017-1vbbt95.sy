@@ -6,7 +6,7 @@
 		"id": "20240119211017-1vbbt95",
 		"title": "Exclude documents from the index",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211037-cjq7aer",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -247,12 +247,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105425-d8fq0vu",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After saving the file, choose "
+					"Data": "After adding, changing or removing rules, run "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -288,7 +288,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". To include a document in searches again, remove its rule, save the file, and rebuild the index."
+					"Data": " for the changes to take effect."
 				}
 			]
 		}

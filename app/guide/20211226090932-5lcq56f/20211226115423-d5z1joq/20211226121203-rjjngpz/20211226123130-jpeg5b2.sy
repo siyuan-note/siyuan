@@ -6,7 +6,7 @@
 		"id": "20211226123130-jpeg5b2",
 		"title": "書籤和標籤",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123145-atmx4pn",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -43,12 +43,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123145-786ipku",
-				"updated": "20260730184353"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從區塊圖示選單開啟屬性面板，輸入書籤名稱。"
+					"Data": "書籤是區塊屬性，可從區塊標選單設定。"
 				}
 			]
 		},
@@ -90,7 +90,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226123145-fgyfo0x",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -154,12 +154,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123145-nxlldt1",
-				"updated": "20260730184353"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在標籤名稱前後各加一個 "
+					"Data": "標籤名稱前後各加一個 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -168,7 +168,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。例如，輸入 "
+					"Data": "，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -177,7 +177,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，就能為這個區塊加上「閱讀」標籤。"
+					"Data": "。"
 				}
 			]
 		},
@@ -218,7 +218,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-rfgnvf2",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -233,12 +233,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123145-ucilhpd",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟標籤面板（"
+					"Data": "在標籤面板（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -256,7 +256,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）。點選標籤預設會開啟全域搜尋。按住 "
+					"Data": "）中，按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -274,7 +274,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）點選其他標籤可組合搜尋。"
+					"Data": "）點選多個標籤可組合搜尋。"
 				}
 			]
 		},

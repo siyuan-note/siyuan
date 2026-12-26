@@ -7,7 +7,7 @@
 		"id": "20240530101000-na9sys7",
 		"title": "サードパーティのクラウドストレージへの接続",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -228,7 +228,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133407-gprbtgk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -238,26 +238,12 @@
 			]
 		},
 		{
-			"ID": "20260614133407-99ykt0h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133407-99ykt0h",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同期を始める前に、次の点を確認してください。"
-				}
-			]
-		},
-		{
 			"ID": "20260614133407-glidlra",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260614133407-glidlra",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -283,34 +269,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "マルチデバイスのシステム時刻を一致させ、誤差は1分以内に抑える"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133407-uti060f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133407-uti060f",
-						"updated": "20260614133407"
-					},
-					"Children": [
-						{
-							"ID": "20260614133407-pnjld1p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133407-pnjld1p",
-								"updated": "20260614133407"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "すべての端末から安定して接続できるサービスを選ぶ"
 								}
 							]
 						}
@@ -352,7 +310,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133407-xkmhxuy",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -582,7 +540,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-8qt98hm",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -616,12 +574,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-nbqjgag",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "S3 では "
+					"Data": "S3 のバケット名は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -630,7 +588,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " にサービスのアドレス、"
+					"Data": " と "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -639,7 +597,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " にバケット名を入力します。パスの警告が出たら、バケット名を両方に入力していないか確認します。既に同期済みのデータがある場合は、空の別ディレクトリに接続しないよう、先にバックアップして元の保存先を確認してください。"
+					"Data": " に重複して入力しないでください。既に同期済みのデータがある場合は、空の別ディレクトリに接続しないよう、アドレスを変える前にバックアップして元の保存先を確認してください。"
 				}
 			]
 		},
@@ -648,7 +606,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-8b2zzjk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -707,7 +665,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-v2bt0lz",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -723,7 +681,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "をご覧ください。初回の同期後、別の端末でドキュメントと添付ファイルを開けることを確認してください。"
+					"Data": "をご覧ください。"
 				}
 			]
 		},

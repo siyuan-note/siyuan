@@ -6,7 +6,7 @@
 		"id": "20220415190432-r3xqn3r",
 		"title": "查询语法",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -404,7 +404,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-x9tbodd",
-				"updated": "20261128161308"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -547,20 +547,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20220415192934-mlqzc8m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415192934-mlqzc8m",
-				"updated": "20261128161308"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "需要处理引号、特殊字符或相邻词匹配时，查阅下面的字符串与短语规则。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260920123707-1cgsb12",
 		"title": "决策模型",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-dk1tbi0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -87,7 +87,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920122941-e5xvhrd",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -119,25 +119,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中配置服务。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 只保存当前提供商的设置，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存并使用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 让新请求使用这家提供商。切换或关闭后，两套配置和密钥都会保留。兼容聊天接口的服务未必支持 Decisions。"
+					"Data": " 中配置服务。切换或关闭后，两套配置和密钥都会保留。兼容聊天接口的服务未必支持 Decisions。"
 				}
 			]
 		},
@@ -146,12 +128,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-n7mm4em",
-				"updated": "20261128151248"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "连接测试使用你刚填写的设置和固定样例，不读取笔记，也不会保存设置或切换提供商。测试成功表示可以正常连接，评分是否可靠还需用实际资料核对。"
+					"Data": "连接测试使用你刚填写的设置和固定样例，不读取笔记，也不会保存设置或切换提供商。"
 				}
 			]
 		},

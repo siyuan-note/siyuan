@@ -6,7 +6,7 @@
 		"id": "20260804171001-semnt01",
 		"title": "语义搜索",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -299,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170142-l7xz360",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -313,7 +313,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170143-o5grfyt",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -336,7 +336,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目录算起，子文档的路径包含各级上级文档的 ID。下面两行分别排除一篇文档和整个笔记本。按需选一行，将 ID 换成自己的。"
+					"Data": " 目录算起，子文档的路径包含各级上级文档的 ID。下面两行分别排除一篇文档和整个笔记本。"
 				}
 			]
 		},
@@ -410,7 +410,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170132-55xn41q",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -420,30 +420,16 @@
 			]
 		},
 		{
-			"ID": "20261128150301-hewryov",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-hewryov",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先检查笔记本、路径和块类型等筛选条件，再查看嵌入索引。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170137-h4kqcpr",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170137-h4kqcpr",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次建立索引可能需要较长时间。可在 "
+					"Data": "可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,12 +465,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170159-vrkpb5k",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按 UTF-8 编码计算，正文少于 7 字节或超过 12,000 字节的内容块会被跳过。重试失败的块不会处理这些内容。"
+					"Data": "按 UTF-8 编码计算，正文少于 7 字节或超过 12,000 字节的内容块会被跳过。"
 				}
 			]
 		},
@@ -493,12 +479,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170139-hue5uqg",
-				"updated": "20260820190627"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果有块处理失败，请检查模型设置和网络连接，然后在索引进度中重试。思源只会重新处理失败的块。"
+					"Data": "索引进度中的重试只处理失败的块。"
 				}
 			]
 		},

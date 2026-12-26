@@ -6,7 +6,7 @@
 		"id": "20211226120422-bkzsd2e",
 		"title": "文件、標題與清單項目的轉換",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120500-amurrfx",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,79 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120500-fxo4qsr",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "整理筆記時，可以把一篇文件併入另一篇，也可以把其中一節拆出來。以下拖曳操作適用於桌面版。"
-				}
-			]
-		},
-		{
-			"ID": "20211226120500-dmh5qc5",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211226120500-dmh5qc5",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20211226120500-nqpzqkj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120500-nqpzqkj",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20211226120500-0mpwep1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120500-0mpwep1",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文件轉標題：將整篇文件併入另一篇文件"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226120500-m2w4s4p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120500-m2w4s4p",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20211226120500-49w8gdk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120500-49w8gdk",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "標題或列表項轉文件：將內容拆成獨立文件"
-								}
-							]
-						}
-					]
+					"Data": "在桌面端，拖曳文件或區塊就能合併或拆分文件。"
 				}
 			]
 		},
@@ -125,7 +58,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120500-5g12nsc",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -271,7 +204,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226120500-1sy4h8w",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -339,7 +272,7 @@
 					},
 					"Properties": {
 						"id": "20211226120500-10udt73",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -355,73 +288,6 @@
 									"Data": "其他標題會依相同幅度調整，最深為六級"
 								}
 							]
-						},
-						{
-							"ID": "20211226120500-c5jcwqx",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20211226120500-c5jcwqx",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"ID": "20211226120500-hbxwd0e",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20211226120500-hbxwd0e",
-										"updated": "20261226081200"
-									},
-									"Children": [
-										{
-											"ID": "20211226120500-dy8cskn",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20211226120500-dy8cskn",
-												"updated": "20261226081200"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "例如，原文用了二、三級標題。拖曳到二級標題處，文件標題會變成二級標題，原文的二、三級標題變成三、四級"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20211226120500-pc4ew58",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20211226120500-pc4ew58",
-										"updated": "20261226081200"
-									},
-									"Children": [
-										{
-											"ID": "20211226120500-v6evlqb",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20211226120500-v6evlqb",
-												"updated": "20261226081200"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "拖曳到該二級標題下的段落上，文件標題會變成三級標題，原文的二、三級標題變成四、五級"
-												}
-											]
-										}
-									]
-								}
-							]
 						}
 					]
 				}
@@ -433,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120500-hi5u5jt",
-				"updated": "20260730184353"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -462,7 +328,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240415092439-ffkmd1j",
-				"updated": "20241018105510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -502,7 +368,7 @@
 					},
 					"Properties": {
 						"id": "20240415092439-smqxbga",
-						"updated": "20241018105510"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -510,12 +376,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240415092439-t6bu4l9",
-								"updated": "20260730184353"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "新文件中，最外層的子標題變為二級標題，其餘標題依次調整。例如，原來的三、四、五級標題會變成二、三、四級"
+									"Data": "新文件中，最外層的子標題變為二級標題，其餘標題依序調整"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20260617124140-ttdzn7n",
 		"title": "表格計算",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617124141-vlyd6cy",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -86,12 +86,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617124141-l3gp9a2",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要統計一欄中有多少個數字大於 100，可以在計算欄選擇「範本」，輸入自己的公式。"
+					"Data": "計算欄中的「範本」支援自訂公式，例如統計一欄中大於 100 的數值個數。"
 				}
 			]
 		},

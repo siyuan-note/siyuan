@@ -6,7 +6,7 @@
 		"id": "20240119205543-hknwwrl",
 		"title": "忽略搜索",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -80,26 +80,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211553-6upakii",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "设置搜索过滤条件"
-				}
-			]
-		},
-		{
-			"ID": "20240119211747-xxv4fvc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240119211747-xxv4fvc",
-				"updated": "20240119211750"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "根据要隐藏的搜索结果，打开或新建对应的文本文件。"
 				}
 			]
 		},
@@ -184,12 +170,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119211847-akaulr6",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按想隐藏的范围选下面的一条规则，把示例路径或 ID 换成自己的，再把这一行粘贴到对应的配置文件。每行都是一条完整的 SQL 过滤条件；写入多行时，思源会用 "
+					"Data": "配置文件中每行写一条完整的 SQL 过滤条件。多条条件用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -198,7 +184,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 组合，所有规则都会生效。"
+					"Data": " 组合。"
 				}
 			]
 		},
@@ -399,12 +385,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105344-67d8k4w",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存后约 30 秒生效。要恢复显示，删除对应规则并保存。"
+					"Data": "保存后约 30 秒生效。"
 				}
 			]
 		}

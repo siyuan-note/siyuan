@@ -8,7 +8,7 @@
 		"id": "20240530101000-hnu6o79",
 		"title": "エディタ",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -212,7 +212,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091724-dfq9c2s",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -226,12 +226,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-exxixvw",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルでは "
+					"Data": "モバイルのスラッシュメニューは、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -267,7 +267,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でカスタムプロファイルのスラッシュメニューをオンにし、そのプロファイルを有効にします。"
+					"Data": " で使用中のカスタムプロファイルから有効にします。"
 				}
 			]
 		},
@@ -506,7 +506,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-rfj3hk1",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -521,7 +521,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-66wd41w",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -537,7 +537,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "します。アウトラインからほかの見出しに移動できます。見出しをドラッグすると、節全体が移動します。"
+					"Data": "します。アウトラインで見出しをドラッグすると、節全体が移動します。"
 				}
 			]
 		},

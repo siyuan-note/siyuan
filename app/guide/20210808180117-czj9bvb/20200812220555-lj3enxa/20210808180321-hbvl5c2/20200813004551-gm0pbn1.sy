@@ -7,7 +7,7 @@
 		"id": "20200813004551-gm0pbn1",
 		"title": "快捷键",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -71,7 +71,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240112150737-e41yt1y",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2274,7 +2274,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260928091724-ihwrgdf",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2288,12 +2288,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260928085827-161wwi2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端的页签切换菜单只列出当前分屏的页签，顺序与页签栏一致。可从命令面板打开，或在 "
+					"Data": "桌面端的页签切换菜单只列出当前分屏的页签。可从命令面板打开，或在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2728,7 +2728,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201227133317-rkh4bji",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -9355,7 +9355,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260921105011-hmrchvc",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -9370,12 +9370,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018163000-7w2zbxu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在画布上按 Esc 可回到阅读状态，继续用滚轮滚动文档。如果正在编辑节点、拖动关联线、多选或全屏查看，Esc 会先退出当前操作。"
+					"Data": "画布上的 Esc 会返回阅读状态。编辑节点、拖动关联线、多选或全屏查看时，Esc 优先退出当前操作。"
 				}
 			]
 		},
@@ -10340,12 +10340,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261001015635-hkwweog",
-				"updated": "20261001015635"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用键盘选中思维导图的尺寸手柄后，按方向键每次调整 10 px，按住 "
+					"Data": "思维导图的尺寸手柄获得焦点时，用方向键调整大小，按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10354,7 +10354,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 微调时每次调整 1 px。拖动手柄时按 "
+					"Data": " 可微调。拖动时按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10373,26 +10373,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201227133317-xpgtzbg",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "表格"
-				}
-			]
-		},
-		{
-			"ID": "20261010201951-6o053ma",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261010201951-6o053ma",
-				"updated": "20261010201951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在表格单元格的边界按方向键可进入相邻单元格；该方向没有单元格时，焦点移到表格外的相邻文档内容。到达文档边界时，焦点保持在单元格内。"
 				}
 			]
 		},
@@ -11337,7 +11323,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-avhukx7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -11352,12 +11338,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-w4xwhs9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "焦点在页签栏时，顶部页签用左右方向键切换焦点，左侧页签用上下方向键。上下方向键还能在相邻块、页签标题和正文之间移动。编辑标题时按 "
+					"Data": "上下方向键还能在相邻块、页签标题和正文之间移动。编辑标题时按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -15041,7 +15027,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-c07964a",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -15055,12 +15041,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-846dd06",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下表用于切换独立 Markdown 编辑器的模式。移动端接入外接键盘后，新建、打开、保存和另存为的组合键在 iOS 上用 "
+					"Data": "移动端接入外接键盘后，新建、打开、保存和另存为的组合键在 iOS 上用 "
 				},
 				{
 					"Type": "NodeTextMark",

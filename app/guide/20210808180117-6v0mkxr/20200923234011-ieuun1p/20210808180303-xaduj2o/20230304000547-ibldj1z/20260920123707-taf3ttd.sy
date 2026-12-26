@@ -6,7 +6,7 @@
 		"id": "20260920123707-taf3ttd",
 		"title": "Decision model",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -100,7 +100,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-gv610zn",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -115,7 +115,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920122941-omz7px3",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -147,25 +147,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " stores the provider’s settings. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Save and use"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " also selects it for new requests. Switching providers or disabling the feature keeps both configurations and keys. A chat-compatible service may lack Decisions support."
+					"Data": ". Switching providers or disabling the feature keeps both configurations and keys. A chat-compatible service may lack Decisions support."
 				}
 			]
 		},
@@ -174,12 +156,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-daiwg5v",
-				"updated": "20261128151248"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After enabling the feature, you can manually run a connection test using the complete draft settings and a fixed sample; it does not read notes. Testing does not save settings or change the active provider. A successful test checks the connection and basic protocol, not answer quality."
+					"Data": "After enabling the feature, you can manually run a connection test using the complete draft settings and a fixed sample; it does not read notes. Testing does not save settings or change the active provider."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20210612224500-ywcms1m",
 		"title": "内容块属性",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -252,7 +252,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613004117-1jnl9m0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -317,7 +317,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210613105627-xbzpkz0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -331,14 +331,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210613010047-clw1kra",
-				"updated": "20261226081200",
+				"updated": "20261226122605",
 				"custom-progress": "30",
 				"custom-priority": "2"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "这一段设了 "
+					"Data": "下面的 SQL 会找到同时设有 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -356,7 +356,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 两个属性。用下面的 SQL 搜索，同时满足这两个条件的段落就会出现在结果里，包括这一段。"
+					"Data": " 的内容块，包括这一段。"
 				}
 			]
 		},

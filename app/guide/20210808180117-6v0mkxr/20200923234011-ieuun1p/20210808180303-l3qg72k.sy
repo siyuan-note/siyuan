@@ -7,7 +7,7 @@
 		"id": "20210808180303-l3qg72k",
 		"title": "Advanced search",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-vsb6coz",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -108,20 +108,6 @@
 				{
 					"Type": "NodeText",
 					"Data": ", search for its recognized text in global search."
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-sthp1oo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-sthp1oo",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To search a project, select its notebook or document and decide whether to include subdocuments. In SQL mode, set the scope in the query itself."
 				}
 			]
 		},

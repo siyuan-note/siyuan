@@ -9,7 +9,7 @@
 		"title": "書式要素",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -69,7 +69,7 @@
 			"Properties": {
 				"ID": "20240530101000-tfcp9du",
 				"id": "20240530101000-e1tndfu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -85,7 +85,7 @@
 			"Properties": {
 				"ID": "20240530101000-8o1a9my",
 				"id": "20240530101000-wlqefeq",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -426,7 +426,7 @@
 					"Properties": {
 						"ID": "20240530101000-qo4uspz",
 						"id": "20240530101000-m73dncp",
-						"updated": "20261107150237"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -450,12 +450,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261107150237-a4yktvg",
-								"updated": "20261107150237"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "左右の矢印キーで上付き文字や下付き文字の範囲に入ったり、抜けたりできます。範囲外で入力または貼り付けた文字は通常の書式になります"
+									"Data": "左右の矢印キーで上付き文字や下付き文字の範囲に入ったり、抜けたりできます"
 								}
 							]
 						}
@@ -2317,7 +2317,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251209213443-j5jhozb",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2331,12 +2331,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206103200-b3f8hg2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "次の会議案内では 5 種類のコールアウトを使っています。挿入時には既定のタイトルが選択されるので、そのまま入力して置き換えられます。"
+					"Data": "コールアウトの末尾の空の段落で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2345,16 +2345,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で本文に移り、末尾の空の段落で再び "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押すとコールアウトを抜けます。"
+					"Data": " を押すと、コールアウトを抜けます。"
 				}
 			]
 		},
@@ -3366,7 +3357,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928090424-7oo5lua",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3426,12 +3417,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-bi9k9ze",
-				"updated": "20261128160201"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手動で指定したブロック単位とインラインの方向が優先されます。入れ子の項目を含む各リスト項目は、自身の最初の本文ブロックの方向に個別に従います。チェックボックス、箇条書き記号、番号、インデントも対応する側に移動し、手動で指定したリストの方向が優先されます。表の列順序は従来の設定を維持します。プレビューおよび HTML・PDF エクスポートにも自動判定が適用されます。"
+					"Data": "手動の設定が優先されます。各リスト項目はその中の最初の本文ブロックの方向に従います。表の列順は変わりません。プレビューや HTML・PDF へのエクスポートでも書字方向が自動判定されます。"
 				}
 			]
 		},

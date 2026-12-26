@@ -6,7 +6,7 @@
 		"id": "20230808120347-mw3qrwy",
 		"title": "资源文件图床",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -132,7 +132,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120347-soszgko",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -142,125 +142,34 @@
 			]
 		},
 		{
-			"ID": "20230808120347-7xqohup",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ID": "20230808120347-syf4oz0",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230808120347-7xqohup",
-				"updated": "20261226081200"
+				"id": "20230808120347-syf4oz0",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"ID": "20230808120347-x7ay8gk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20230808120347-x7ay8gk",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-syf4oz0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-syf4oz0",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在文档右上角选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "上传资源文件到图床"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。上传完成后，在同一菜单选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "切换为导出预览模式"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "在文档菜单中用 "
 				},
 				{
-					"ID": "20230808120347-gjbpriz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20230808120347-gjbpriz",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-3falfpg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-3falfpg",
-								"updated": "20210721155046"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制到公众号"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制到知乎"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制到语雀"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，再粘贴到对应平台的编辑器里"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "︙"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "上传资源文件到图床"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 上传图片。各平台的复制命令在导出预览中。"
 				}
 			]
 		},

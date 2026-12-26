@@ -8,7 +8,7 @@
 		"title": "Элементы форматирования",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -67,7 +67,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-z51j6df",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -82,7 +82,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-65khumy",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -407,7 +407,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-at3dusx",
-						"updated": "20261122113000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -430,12 +430,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-6dz105h",
-								"updated": "20261122113000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Стрелками влево и вправо можно перемещать курсор в область верхнего или нижнего индекса и обратно. За её пределами текст вводится и вставляется в обычном формате"
+									"Data": "Стрелками влево и вправо можно перемещать курсор в область верхнего или нижнего индекса и обратно"
 								}
 							]
 						}
@@ -2246,7 +2246,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-44yckwk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2260,12 +2260,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206103200-5c2q9jb",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В объявлении о встрече ниже показаны все пять видов выносок. При вставке выноски заголовок уже выделен, и его можно сразу заменить. Нажмите "
+					"Data": "Нажмите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2274,16 +2274,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", чтобы перейти к тексту, и ещё раз "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в последнем пустом абзаце, чтобы выйти из выноски."
+					"Data": " в пустом абзаце в конце выноски, чтобы выйти из неё."
 				}
 			]
 		},
@@ -3255,7 +3246,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-twdisc7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3319,16 +3310,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-tkr5s5t",
-				"updated": "20261128155719"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Вручную заданное направление блока и строки имеет приоритет. Элементы списков следуют направлению своего первого текстового блока."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Начальные цифры, знаки препинания и эмодзи не определяют направление. Порядок столбцов таблицы не меняется; автоматическое направление применяется также в предпросмотре и экспорте HTML/PDF."
+					"Data": "Ручные настройки имеют приоритет. Направление каждого пункта списка задаёт его первый текстовый блок. Порядок столбцов таблицы не меняется. Направление текста определяется автоматически и при предпросмотре, и при экспорте в HTML и PDF."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20230808120348-hynr7og",
 		"title": "收集箱",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -129,7 +129,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-jx88s8k",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -146,7 +146,7 @@
 			},
 			"Properties": {
 				"id": "20230808120348-36js739",
-				"updated": "20260809232000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -281,19 +281,21 @@
 						"Num": 3
 					},
 					"Properties": {
-						"id": "20230808120348-369kixi"
+						"id": "20230808120348-369kixi",
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
 							"ID": "20230808120348-i0k95p5",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230808120348-i0k95p5"
+								"id": "20230808120348-i0k95p5",
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在公众号右下角绑定账号"
+									"Data": "在公众号菜单中绑定账号"
 								}
 							]
 						}

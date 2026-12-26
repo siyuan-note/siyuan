@@ -7,7 +7,7 @@
 		"id": "20261122113000-m9xlls7",
 		"title": "Начните здесь",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -61,7 +61,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-y9o8njj",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-r6uxnfh",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -149,7 +149,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-51u2ufl",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -157,7 +157,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-juxrdxm",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -173,7 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " в «Итоги встречи». На панели "
+									"Data": " в «Итоги встречи» и найдите на панели "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -184,7 +184,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " видно, где в «Плане проекта» упоминается этот абзац"
+									"Data": " место ссылки в «Плане проекта»"
 								}
 							]
 						}

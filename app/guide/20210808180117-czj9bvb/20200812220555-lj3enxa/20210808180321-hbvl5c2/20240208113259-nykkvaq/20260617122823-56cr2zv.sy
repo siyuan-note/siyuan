@@ -6,7 +6,7 @@
 		"id": "20260617122823-56cr2zv",
 		"title": "表格计算",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617123133-yfcvt0u",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -86,12 +86,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617123133-utx342v",
-				"updated": "20260617123133"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要统计一列中有多少个数大于 100，可以在计算栏中选择「模板」，输入自己的公式。"
+					"Data": "计算栏中的「模板」支持自定义公式，例如统计一列中大于 100 的数值个数。"
 				}
 			]
 		},

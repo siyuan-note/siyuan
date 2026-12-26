@@ -6,7 +6,7 @@
 		"id": "20200905090211-2vixtlf",
 		"title": "内容块类型",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1525,7 +1525,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090624-9qgquxh",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1759,7 +1759,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-erf17it",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1871,7 +1871,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-cosvme9",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2064,7 +2064,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-shbz546",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2078,12 +2078,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908091355-rch0006",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "单元格里的段落和列表项没有独立的块 ID，但可以引用其他块。粘贴时可以保留图片和文字样式。如果内容里含有不支持的块（如另一张表格、数据库或音视频），思源会提示具体类型，整次粘贴都不会生效。要保留排版，请导出为 HTML、PDF 或 Word。标准 Markdown 只保留行内内容。"
+					"Data": "单元格里的段落和列表项没有独立的块 ID，但可以引用其他块。粘贴时可以保留图片和文字样式。如果内容里含有不支持的块（如另一张表格、数据库或音视频），整次粘贴都不会生效。要保留排版，请导出为 HTML、PDF 或 Word。标准 Markdown 只保留行内内容。"
 				}
 			]
 		},
@@ -2683,7 +2683,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260921215916-j34ty5i",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2697,12 +2697,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921215248-f1u8uzo",
-				"updated": "20261116005812"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思维导图块是独立的块类型。可以将无序列表、有序列表或任务列表转换为思维导图块，也可以转换回列表。转换会保留列表项内容、编号和任务状态。以列表形式保存的旧思维导图会在打开文档进行编辑时升级。只读文档不会自动升级；如果提示转换失败，请重新打开文档后重试。"
+					"Data": "可以将无序列表、有序列表或任务列表转换为思维导图块，也可以转换回列表。转换会保留列表项内容、编号和任务状态。以列表形式保存的旧思维导图会在打开文档进行编辑时升级。只读文档不会自动升级；如果提示转换失败，请重新打开文档后重试。"
 				}
 			]
 		},
@@ -2827,7 +2827,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090624-37f19ny",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2841,7 +2841,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20210104090624-dqp8efw",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2853,12 +2853,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20210104090624-o0wtf6v",
-						"updated": "20261201155052"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "要摘录一段原话，在空段落开头输入 "
+							"Data": "在空段落开头输入 "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2867,7 +2867,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " 和一个空格，然后写入引文。"
+							"Data": " 和一个空格可创建引述块。"
 						}
 					]
 				}
@@ -2923,7 +2923,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-9etkynq",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -2938,12 +2938,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-6mc5n1n",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要把块拖到另一个页签，先在目标页签的标题上稍作停留，等页签切换后再放下。页签里还可以嵌套"
+					"Data": "跨页签拖动块时，在目标页签的标题上稍作停留即可切换页签。页签里还可以嵌套"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3545,7 +3545,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-pgq6ot4",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3624,7 +3624,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022190543-t8zgv8r",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3638,7 +3638,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。内容变多时行会自动增高。用 "
+					"Data": "。用 "
 				},
 				{
 					"Type": "NodeTextMark",

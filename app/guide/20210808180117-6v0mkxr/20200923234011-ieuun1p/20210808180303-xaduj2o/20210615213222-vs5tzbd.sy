@@ -6,7 +6,7 @@
 		"id": "20210615213222-vs5tzbd",
 		"title": "Data history",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ywhppg3",
-				"updated": "20261201174003"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -320,12 +320,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ceheg3j",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Find an older version by document name in "
+					"Data": "To recover one passage and keep later edits, copy the passage from the preview in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -343,7 +343,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Copy the missing paragraph from the preview into your current document to keep your newer edits."
+					"Data": "."
 				}
 			]
 		},
@@ -352,12 +352,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-d0ee4ky",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the passage is missing from the preview, try an earlier version. Before restoring a whole document or snapshot, save a separate copy of newer work you want to keep."
+					"Data": "Before restoring a whole document or snapshot, save a separate copy of newer work you want to keep."
 				}
 			]
 		},
@@ -366,12 +366,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ro2xflc",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Unlock the original notebook before restoring an encrypted document. If the notebook was deleted, check the master password and key backups described below. After recovery, open the documents and attachments to check their contents."
+					"Data": "Unlock the original notebook before restoring an encrypted document. If the notebook was deleted, check the master password and key backups described below."
 				}
 			]
 		},
@@ -520,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120326-oxyzckb",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -887,7 +887,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220501135308-2rn9rgb",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -902,7 +902,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220501135308-3azjqzh",
-				"updated": "20261016111431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -914,7 +914,7 @@
 					},
 					"Properties": {
 						"id": "20220501135308-itmzgsj",
-						"updated": "20261016111431"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -922,7 +922,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135308-yvsiton",
-								"updated": "20261016111431"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -936,7 +936,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " from the toolbar or press "
+									"Data": " with "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -954,7 +954,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", then select "
+									"Data": ". If "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -963,7 +963,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". If the list is empty, try "
+									"Data": " shows no records, try "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1516,7 +1516,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615120602-drz9hwc",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1718,7 +1718,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-wp2lnbq",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1773,12 +1773,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024203645-1uu50u4",
-				"updated": "20261024203645"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If an external program changes content while preserving both file size and modification time, use "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1805,7 +1805,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", enter a memo, and confirm. The check reads all local files included in snapshots and creates a snapshot when changes are found. Resources that have not been downloaded retain their existing versions and are not downloaded for the check. Large workspaces may take longer."
+					"Data": " if another program changes a file without changing its size or modification time. SiYuan reads all local files in the snapshot scope and creates a snapshot if it finds changes. Assets that haven’t been downloaded keep their previous versions."
 				}
 			]
 		},
@@ -1815,7 +1815,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-nzrp6gt",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1829,12 +1829,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260914101605-ihg861m",
-				"updated": "20260914101605"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The preview shows the title and text at the time of the snapshot. Outside batch mode, select two local snapshots to compare them."
+					"Data": "Outside batch mode, select two local snapshots to compare them."
 				}
 			]
 		},
@@ -2021,7 +2021,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615120602-cikdh3o",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2035,13 +2035,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615120602-zusc5xs",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Save any recent changes you want to keep elsewhere. Open the local snapshot and check its time and files. Confirming "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -2049,7 +2045,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " overwrites the current data covered by the snapshot. Don’t copy repository files directly into "
+					"Data": " overwrites the current data covered by the snapshot. Save any recent work you want to keep separately and verify the snapshot’s time and files. Don’t copy repository files directly into "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2067,12 +2063,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102161000-d285b6d",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Rolling back a snapshot pauses sync and keeps a backup of the previous state. If it fails and sync remains paused, check your documents and attachments before following the prompt to resume sync."
+					"Data": "Rolling back a snapshot pauses sync and keeps a backup of the previous state. If it fails and sync remains paused, check your documents and attachments before resuming sync."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20230808120347-3cob0nb",
 		"title": "数据同步",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-5iofl2z",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-n31ig33",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先在笔记最完整的设备上备份笔记。第一次同步时，从同步按钮打开向导，"
+					"Data": "从笔记最完整的设备开始。先备份笔记，再通过同步向导"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -45,7 +45,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，选好存储服务和同步目录，等首次同步完成。"
+					"Data": "，指定存储服务和同步目录。"
 				}
 			]
 		},
@@ -68,12 +68,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-s527lql",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想检查同步结果，可以在一台设备上写一篇带图片的笔记。两台设备依次同步后，在另一台上打开这篇笔记。开启「按需下载」时，图片可能要等到打开笔记时才会下载。遇到问题请先排查原因，别急着清空数据或重置密钥。"
+					"Data": "启用按需下载时，图片可能要到打开笔记时才会下载。遇到同步异常，请先排查原因，避免清空数据或重置密钥。"
 				}
 			]
 		},
@@ -83,7 +83,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120347-wx5cr4v",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -134,7 +134,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120347-qytpdxh",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -150,7 +150,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。开始同步前请留意以下事项。"
+					"Data": "。"
 				}
 			]
 		},
@@ -266,7 +266,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120347-qbr56bx",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -333,7 +333,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-be59rg9",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -361,12 +361,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020224352-ftr760i",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "填好 WebDAV 地址后，在 "
+					"Data": "WebDAV 目录未列出时，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -375,7 +375,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中刷新列表，选择目录。"
+					"Data": " 中刷新列表。"
 				}
 			]
 		},
@@ -505,7 +505,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-u6a71f8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -534,12 +534,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-5u1skg2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "普通云朵表示还不知道上次同步的结果。错误标记可能表示上次同步失败，也可能是自动同步已暂停。桌面端把鼠标移到图标上可查看上次成功的时间。"
+					"Data": "普通云朵表示还不知道上次同步的结果。错误标记可能表示上次同步失败，也可能是自动同步已暂停。"
 				}
 			]
 		},
@@ -548,12 +548,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020231029-obrohrp",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果提示等待窗口保存超时，把该窗口切回前台，手动同步或等五分钟后自动重试。空间不足时，请先腾出空间。"
+					"Data": "如果提示等待窗口保存超时，把该窗口切回前台，手动同步或等五分钟后自动重试。"
 				}
 			]
 		},
@@ -591,7 +591,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260905184908-5o1vhpi",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -679,12 +679,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-k9wkzqk",
-				"updated": "20260905191024"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "离线时打不开尚未下载的资源文件。按需下载时，本地快照可能依赖云端，不能当作完整的离线备份。下载完整快照、导出或恢复数据时，如果无法取回所需文件，思源会提示错误。"
+					"Data": "启用按需下载后，本地快照可能依赖云端，不能当作完整的离线备份。下载完整快照、导出或恢复数据时，思源需要能访问相应的资源文件。"
 				}
 			]
 		},
@@ -1302,7 +1302,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120347-w8dfrmf",
-				"updated": "20261016111431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1316,115 +1316,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120347-92sa9pr",
-				"updated": "20261016111431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "即使开了同步感知和局域网加速，同时在两台设备上改同一篇笔记，仍可能发生冲突。"
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-dec0dhv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20230808120347-dec0dhv",
-				"updated": "20261016111431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "换设备前后怎样同步？"
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-0t8dl3b",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20230808120347-0t8dl3b",
-				"updated": "20261016111431"
-			},
-			"Children": [
-				{
-					"ID": "20230808120347-hoyv0c6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20230808120347-hoyv0c6",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-pnaqfwp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-pnaqfwp",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在电脑上写完后，等同步成功再合上电脑"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-f6n68f0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20230808120347-f6n68f0",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-r17i3kh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-r17i3kh",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "换到手机上，先同步，看到电脑上的最新修改后再接着写。换回电脑时也一样"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-2ir9q3j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20230808120347-2ir9q3j",
-				"updated": "20261202233240"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "两边都改了怎么办？"
+					"Data": "换设备继续写同一篇笔记时，先在原设备完成同步，再同步新设备。即使开启同步感知和局域网加速，两端同时编辑也可能产生冲突。"
 				}
 			]
 		},
@@ -1439,109 +1336,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "如果上次同步后只有一台设备改过文件，即使文件的修改时间较早，也会保留这次编辑。"
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-7b58yr8",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20230808120347-7b58yr8",
-				"updated": "20261202233240"
-			},
-			"Children": [
-				{
-					"ID": "20230808120347-8zop0b9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20230808120347-8zop0b9",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-mhivq6o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-mhivq6o",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "你在电脑上修改了笔记，已同步到云端"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-drznd8r",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20230808120347-drznd8r",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-s36sg66",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-s36sg66",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "手机还没收到这次修改，你就在旧版笔记上接着写，然后从手机发起同步"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-msh8db8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20230808120347-msh8db8",
-						"updated": "20261202233240"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-vbx3gpm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-vbx3gpm",
-								"updated": "20261202233240"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果发生冲突，可以在手机的「数据历史」里找到另一版，把要保留的内容补回当前笔记"
-								}
-							]
-						}
-					]
 				}
 			]
 		},

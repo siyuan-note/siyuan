@@ -6,7 +6,7 @@
 		"id": "20211226122943-st7fpcj",
 		"title": "PDF 標注",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-3ty572v",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中開啟以"
+					"Data": "在思源中閱讀 PDF "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -30,7 +30,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "插入的 PDF。醒目提示一段文字時，思源會自動複製標註引用。將引用貼到閱讀筆記中，日後就能從筆記跳回原文。"
+					"Data": "時，醒目標示文字會自動複製指向原文的標註引用。"
 				}
 			]
 		},
@@ -134,7 +134,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261201183337-ussyrnl",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -189,12 +189,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261027103930-cfww159",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在多處開啟同一份 PDF 時，對不同標註的修改會自動合併。若另一處已修改或刪除同一則標註，思源會停止儲存。請先複製要保留的內容，再依提示重新開啟 PDF。"
+					"Data": "在多處開啟同一份 PDF 時，對不同標註的修改會自動合併。若另一處已修改或刪除同一則標註，思源會停止儲存。請先複製要保留的內容，再重新開啟 PDF。"
 				}
 			]
 		}

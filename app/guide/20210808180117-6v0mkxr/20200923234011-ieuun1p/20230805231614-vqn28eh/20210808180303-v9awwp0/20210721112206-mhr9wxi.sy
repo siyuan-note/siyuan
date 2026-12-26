@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ulx7ax3",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-lm9h041",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Start on the device with the most complete set of notes and back it up. Use the sync button to open the setup wizard. "
+					"Data": "Start by backing up the device with the most complete set of notes. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -45,7 +45,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose a storage service and directory, then let the first sync finish."
+					"Data": " in the sync wizard and specify the storage service and sync directory."
 				}
 			]
 		},
@@ -68,12 +68,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ru8ubrs",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To check the setup, write a note with an image. Sync the first device, then the second, and open the note there. With “Download on demand”, the image may download only when you open the note. If something goes wrong, investigate before clearing data or resetting the key."
+					"Data": "With download on demand, an image may download only when you open the note. If something goes wrong, investigate before clearing data or resetting the key."
 				}
 			]
 		},
@@ -83,7 +83,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-8no39l4",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -134,7 +134,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220831004158-x62olku",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -150,7 +150,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Before syncing, check the following points."
+					"Data": "."
 				}
 			]
 		},
@@ -266,7 +266,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-77frbcy",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -333,7 +333,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261011151543-4pvea6y",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -375,12 +375,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020224352-z87gp3i",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter the WebDAV address, refresh the list under "
+					"Data": "If WebDAV directories are missing, refresh the list under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -389,7 +389,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", and choose a directory."
+					"Data": "."
 				}
 			]
 		},
@@ -519,7 +519,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-vpmlr9w",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -548,12 +548,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-fm1y55t",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A plain cloud means the last sync result is unknown. An error mark can mean the last sync failed or automatic sync is paused. On desktop, hover over the icon to see when sync last succeeded."
+					"Data": "A plain cloud means the last sync result is unknown. An error mark can mean the last sync failed or automatic sync is paused."
 				}
 			]
 		},
@@ -562,12 +562,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020231029-kuhlekv",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If a window times out before it can confirm that edits are saved, bring it to the foreground. Sync manually or allow five minutes for an automatic retry. If storage is full, free up space first."
+					"Data": "If a window times out before it can confirm that edits are saved, bring it to the foreground. Sync manually or allow five minutes for an automatic retry."
 				}
 			]
 		},
@@ -605,7 +605,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260905184908-022q2es",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -697,12 +697,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905184908-bb2w63n",
-				"updated": "20260905191024"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You need a connection to open assets that are still in the cloud. Local snapshots may rely on the cloud, so keep a separate offline backup. If SiYuan cannot retrieve a required asset when downloading a full snapshot, exporting, or restoring data, it reports an error."
+					"Data": "With download on demand, local snapshots may depend on the cloud and are unsuitable as complete offline backups. To download a full snapshot, export or restore data, SiYuan needs access to all required assets."
 				}
 			]
 		},
@@ -1331,7 +1331,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220307095105-is2jz8h",
-				"updated": "20261016111431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1345,115 +1345,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220307095105-pdveh7f",
-				"updated": "20261016111431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Editing a note on two devices at once can cause a conflict even with sync perception and LAN acceleration enabled."
-				}
-			]
-		},
-		{
-			"ID": "20220307095105-xr4ht8a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20220307095105-xr4ht8a",
-				"updated": "20261016111431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When to sync"
-				}
-			]
-		},
-		{
-			"ID": "20220307095105-z02ucyo",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20220307095105-z02ucyo",
-				"updated": "20261016111431"
-			},
-			"Children": [
-				{
-					"ID": "20220307095105-hbj4ovp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20220307095105-hbj4ovp",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20220307095105-i864hxu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220307095105-i864hxu",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "After writing on your laptop, wait for sync to finish before closing the lid"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220307095105-q12j7j7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20220307095105-q12j7j7",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20220307095105-l0xxcoe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220307095105-l0xxcoe",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Sync your phone and check that your latest edits are there before continuing. Do the same when you switch back"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220703232421-8zpzkw4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20220703232421-8zpzkw4",
-				"updated": "20261202233240"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "What if both copies changed?"
+					"Data": "Before continuing on another device, sync your edits from the first device and then sync the second. Editing the same note on two devices at once can cause a conflict even with sync perception and LAN acceleration enabled."
 				}
 			]
 		},
@@ -1468,109 +1365,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "If only one device has changed a file since the last sync, its edit is kept even if the file has an older modification time."
-				}
-			]
-		},
-		{
-			"ID": "20220703232421-gmxxahn",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20220703232421-gmxxahn",
-				"updated": "20261202233240"
-			},
-			"Children": [
-				{
-					"ID": "20220703232421-tfvngal",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20220703232421-tfvngal",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20220703232421-vhp8oio",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220703232421-vhp8oio",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "You edit a note on your laptop and sync it to the cloud"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220703232421-wfhhavr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20220703232421-wfhhavr",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20220703232421-2wl7eyb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220703232421-2wl7eyb",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "You continue editing the old copy on your phone before it receives those changes, then sync the phone"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220703232421-axvmpcs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20220703232421-axvmpcs",
-						"updated": "20261202233240"
-					},
-					"Children": [
-						{
-							"ID": "20220703232421-r4nw5op",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220703232421-r4nw5op",
-								"updated": "20261202233240"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If the edits conflict, open Data history on your phone to find the other version. Copy anything you want to keep into the current note"
-								}
-							]
-						}
-					]
 				}
 			]
 		},

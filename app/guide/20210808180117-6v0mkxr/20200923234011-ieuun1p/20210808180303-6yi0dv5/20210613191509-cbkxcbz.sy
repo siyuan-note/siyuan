@@ -6,7 +6,7 @@
 		"id": "20210613191509-cbkxcbz",
 		"title": "Content block attributes",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -252,7 +252,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613191548-65gd8yo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -317,7 +317,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210613191548-ihlwok9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -331,14 +331,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210613191548-h0zl261",
-				"updated": "20261226081200",
+				"updated": "20261226122605",
 				"custom-progress": "30",
 				"custom-priority": "2"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This paragraph has two attributes, "
+					"Data": "The SQL query below finds blocks with both "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -356,7 +356,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Run the SQL query below to find blocks with both values, including this paragraph."
+					"Data": ", including this one."
 				}
 			]
 		},

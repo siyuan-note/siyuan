@@ -6,7 +6,7 @@
 		"id": "20201210233038-3xr19g5",
 		"title": "Convert between documents, headings and list items",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091550-oyzs64s",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,93 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091550-stqtr5k",
-				"updated": "20261128144007"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, you can drag a document into another one or turn part of a note into a separate document."
-				}
-			]
-		},
-		{
-			"ID": "20210104091550-c9m7yo3",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20210104091550-c9m7yo3",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20210104091550-kfphjkv",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104091550-kfphjkv",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20210302223904-ak8zul2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223904-ak8zul2",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document to heading: merge a whole document into another document"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210104091550-cod7uyo",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104091550-cod7uyo",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20210302223904-3rbkt5r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223904-3rbkt5r",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Heading or list item to document: move content into a separate document"
-								}
-							]
-						}
-					]
+					"Data": "On desktop, drag documents or blocks to merge or split documents."
 				}
 			]
 		},
@@ -138,7 +57,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091550-5sh49go",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -307,7 +226,7 @@
 			},
 			"Properties": {
 				"id": "20210104091550-zq0ph0f",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -386,7 +305,7 @@
 					},
 					"Properties": {
 						"id": "20210104091550-cumad9i",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -402,87 +321,6 @@
 									"Data": "Other headings shift by the same amount, up to level six"
 								}
 							]
-						},
-						{
-							"ID": "20210104091550-rbvitpg",
-							"Type": "NodeList",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 42,
-								"Padding": 2,
-								"Marker": "Kg==",
-								"Num": -1
-							},
-							"Properties": {
-								"id": "20210104091550-rbvitpg",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"ID": "20210104091550-q8xxl8s",
-									"Type": "NodeListItem",
-									"Data": "*",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 42,
-										"Padding": 2,
-										"Marker": "Kg==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20210104091550-q8xxl8s",
-										"updated": "20261226081200"
-									},
-									"Children": [
-										{
-											"ID": "20210302223904-z5rbkfi",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20210302223904-z5rbkfi",
-												"updated": "20261226081200"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "For example, drop a document with level 2 and 3 headings at a level 2 heading. Its title becomes a level 2 heading, and its original headings become levels 3 and 4"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20210104091550-ks1lqvh",
-									"Type": "NodeListItem",
-									"Data": "*",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 42,
-										"Padding": 2,
-										"Marker": "Kg==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20210104091550-ks1lqvh",
-										"updated": "20261226081200"
-									},
-									"Children": [
-										{
-											"ID": "20210302223904-hwh19uj",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20210302223904-hwh19uj",
-												"updated": "20261226081200"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Drop the same document on a paragraph under that heading, and its title becomes level 3. Its original headings become levels 4 and 5"
-												}
-											]
-										}
-									]
-								}
-							]
 						}
 					]
 				}
@@ -494,7 +332,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091550-fualfrs",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -523,7 +361,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240415092450-z9g5u00",
-				"updated": "20261016202856"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -563,7 +401,7 @@
 					},
 					"Properties": {
 						"id": "20240415092513-f6xngjx",
-						"updated": "20261016202856"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -571,12 +409,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240415092513-gteta4u",
-								"updated": "20261016202856"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The outermost subheadings become level 2. Other levels shift with them, so levels 3, 4 and 5 would become 2, 3 and 4"
+									"Data": "The outermost subheadings become level 2, and the other levels shift accordingly"
 								}
 							]
 						}

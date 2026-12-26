@@ -6,7 +6,7 @@
 		"id": "20260830213256-fgl32qu",
 		"title": "Select and work with blocks",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"ID": "20260830213256-c2i118b",
 			"Properties": {
 				"id": "20260830213256-c2i118b",
-				"updated": "20260830213256"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In block selection mode, the keyboard lets you select, move or delete whole blocks in succession. A faint outline shows the current block. Mark the blocks you want to act on together."
+					"Data": "In block selection mode, the keyboard lets you select, move or delete whole blocks in succession."
 				}
 			]
 		},
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-5do6z3r",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -102,7 +102,7 @@
 			"ID": "20260830213256-03duw1y",
 			"Properties": {
 				"id": "20260830213256-03duw1y",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -116,7 +116,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to return to the end of the block or start typing to resume editing. Exit block selection first if you want to type A or B. In this mode, "
+					"Data": " to return to the end or start typing to resume editing. In block selection mode, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -125,7 +125,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " inserts a block after the current block and "
+					"Data": " inserts a new block after the current block and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -144,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-9z618x3",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -158,12 +158,12 @@
 			"ID": "20260830213256-fuhxdnf",
 			"Properties": {
 				"id": "20260830213256-fuhxdnf",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Press "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -172,16 +172,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to mark or unmark the current block. To mark blocks that are apart, use the arrow keys to reach the next block and press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Space"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " again. Use "
+					"Data": " to mark or unmark individual blocks, even when they are not adjacent. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -241,7 +232,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-7sdato5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -302,20 +293,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " can move them together to another document."
-				}
-			]
-		},
-		{
-			"Type": "NodeParagraph",
-			"ID": "20260830213256-9bb0mci",
-			"Properties": {
-				"id": "20260830213256-9bb0mci",
-				"updated": "20260830213256"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Block selection mode remains active after deleting, cutting, or moving blocks so you can continue selecting and operating blocks."
 				}
 			]
 		}

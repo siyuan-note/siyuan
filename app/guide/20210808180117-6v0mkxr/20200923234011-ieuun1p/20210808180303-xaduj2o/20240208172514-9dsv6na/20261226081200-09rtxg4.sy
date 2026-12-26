@@ -7,7 +7,7 @@
 		"title": "Database automations",
 		"type": "doc",
 		"id": "20261226081200-09rtxg4",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-narckt9",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -62,12 +62,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016113125-e9334a5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For example, add a date field called Finished to your reading list. Watch Reading status. If it changes to Read and Finished is empty, set Finished to "
+					"Data": "To record the first time you finish a book, watch Reading status. When it changes to Read, set Finished to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -76,7 +76,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This keeps the first date even if you reread the book. To add notes tagged “To read” to the list, see "
+					"Data": " only if the date is empty. This preserves the first date on rereading. To include notes tagged “To read”, see "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -271,7 +271,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-wiw3yku",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -286,12 +286,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016165601-kcsjytv",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose Template as the value source to edit a "
+					"Data": "A template written as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -300,7 +300,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " template inline. Editing a template pauses the rule; enable it again after editing. Every editable field supports templates; computed fields such as creation time, update time, row number, rollup, and template fields cannot be assigned. Primary fields retain their existing binding."
+					"Data": " can set any editable field. Computed fields such as creation time, update time, row number, rollups and template fields cannot be assigned. Editing the template pauses the rule until you enable it again."
 				}
 			]
 		},
@@ -465,7 +465,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261108182000-cjr8luh",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -480,12 +480,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261108182000-ggfyqb8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
+					"Data": "For a rule that uses the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -494,7 +494,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", add an edit-field action targeting an ordinary field, choose "
+					"Data": " trigger and a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -503,7 +503,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", and enable the rule. Press "
+					"Data": " to set an ordinary field, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -512,7 +512,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to process all saved rows matching the rule conditions. Results remain available offline and reopening the database does not fetch them again. Scheduled execution is not provided."
+					"Data": " processes every saved entry that matches the conditions. Results remain available offline. Reopening the database does not fetch the data again. Scheduled execution is unavailable."
 				}
 			]
 		},
@@ -737,7 +737,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261016174753-qsam7m8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1056,7 +1056,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016174753-dmprrcl",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1070,7 +1070,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " as written. For select and multi-select fields, use option names that already exist in the destination field. Where a preview is available, check the result before enabling the rule."
+					"Data": " as written. For select and multi-select fields, use option names that already exist in the destination field."
 				}
 			]
 		},

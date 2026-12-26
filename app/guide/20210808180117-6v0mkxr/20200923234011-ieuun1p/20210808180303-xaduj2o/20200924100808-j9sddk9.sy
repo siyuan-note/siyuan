@@ -6,7 +6,7 @@
 		"id": "20200924100808-j9sddk9",
 		"title": "Import and export",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223639-oaxmz7d",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -79,7 +79,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-b043ppo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -94,21 +94,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183305-1h3kvdw",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To transfer preferences, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Export settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " under "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -135,7 +126,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the original workspace. Import the archive in the destination workspace. Confirming replaces the corresponding preferences. Reopen the app after import."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Export settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to transfer preferences. Importing the archive overwrites the corresponding preferences in the destination workspace. Reopen the app after import."
 				}
 			]
 		},
@@ -752,7 +752,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614201131-zgav44f",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -766,21 +766,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614201131-kkxt385",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "SiYuan .sy.zip"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in "
+					"Data": "To import a document archive with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -789,7 +780,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". SiYuan detects the archive type. For a document archive, select an open destination notebook. To import beneath a particular document, choose "
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "SiYuan .sy.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", the destination notebook must be open. To import beneath a document, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -807,7 +807,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in that document’s menu."
+					"Data": " in the parent document’s menu."
 				}
 			]
 		},
@@ -860,7 +860,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220317223639-0fnf9vp",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -889,7 +889,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220317223639-g5061h8",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -917,30 +917,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220317223639-w6wj4mq",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To copy the exported layout, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Switch to Export Preview mode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " at the top right of the editor. Copy the passage from the preview."
+					"Data": "Copy from the export preview to keep the exported layout."
 				}
 			]
 		},
@@ -1105,7 +1087,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-tw78l65",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1194,21 +1176,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118183342-p6h9v2m",
-				"updated": "20261118183342"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the desktop PDF export preview, enable "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Paged"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and select levels under "
+					"Data": "In the desktop PDF export preview, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1217,7 +1190,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". When "
+					"Data": " requires "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Paged"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Consecutive headings in one document stay together. With "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1226,7 +1208,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " is enabled, a subdocument starts on a new page if its title matches a selected level, even when the previous document ends with a heading. Consecutive headings in the same document stay together if there is no body content between them."
+					"Data": " enabled, a subdocument whose title matches a selected heading level still starts on a new page."
 				}
 			]
 		},

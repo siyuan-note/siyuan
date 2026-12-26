@@ -6,7 +6,7 @@
 		"id": "20260907120000-crycn01",
 		"title": "加密笔记本",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -461,7 +461,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-cn00022",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -477,7 +477,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-cn00023",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -489,7 +489,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-cn00024",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -497,7 +497,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-cn00025",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -544,10 +544,6 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "锁定后仍在文档树显示"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。锁定后位置可能会变"
 								}
 							]
 						}
@@ -562,7 +558,7 @@
 					},
 					"Properties": {
 						"id": "20260908150000-cnrev07",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -570,12 +566,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260908150000-cnrev08",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "解锁后，思源需要准备好供搜索使用的索引。笔记越多，等待时间可能越长。打开附件时也需要解密，上传大文件会占用更多内存"
+									"Data": "解锁后，思源需要准备好供搜索使用的索引。打开附件时也需要解密，上传大文件会占用更多内存"
 								}
 							]
 						}
@@ -618,7 +614,7 @@
 					},
 					"Properties": {
 						"id": "20261220202648-6wo2beo",
-						"updated": "20261220202648"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -626,13 +622,9 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261220202648-h5n5ytw",
-								"updated": "20261220202648"
+								"updated": "20261226122605"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -667,7 +659,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中绑定快捷键，即可同时锁定当前工作空间的所有加密笔记本，包括已展开或有文档打开的笔记本"
+									"Data": " 的快捷键也会锁定当前工作空间中有文档打开的加密笔记本"
 								}
 							]
 						}

@@ -7,7 +7,7 @@
 		"id": "20210808180320-abz7w6k",
 		"title": "编辑器",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -208,7 +208,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928091724-31ks0a6",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -222,12 +222,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260927164841-yjk81pw",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在手机上使用斜杠菜单，需要在 "
+					"Data": "手机上的斜杠菜单需要在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -263,7 +263,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 的自定义方案中打开它，再启用该方案。"
+					"Data": " 中通过自定义方案启用。"
 				}
 			]
 		},
@@ -488,7 +488,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-imgv5o2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -503,7 +503,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-yp6ynk5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -519,7 +519,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "单独查看一节，或从大纲跳到其他标题。拖动大纲里的标题会把整节内容一起移走。"
+					"Data": "单独查看一节。拖动大纲里的标题会移动整节内容。"
 				}
 			]
 		},

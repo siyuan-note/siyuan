@@ -6,7 +6,7 @@
 		"id": "20200813131152-0wk5akh",
 		"title": "在内容块中遨游",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -40,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428224949-wtjqkhb",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			},
 			"Properties": {
 				"id": "20210428224957-oo7psl0",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -77,7 +77,7 @@
 					},
 					"Properties": {
 						"id": "20210428225914-90sbntd",
-						"updated": "20260809232000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -85,12 +85,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210428225914-t100jk1",
-								"updated": "20260809232000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "想单独查看一个块，在块标菜单中选择「聚焦」。选中嵌入的内容时，顶部路径只显示到嵌入块。你可以聚焦到这个嵌入块，也可以打开原文"
+									"Data": "用块标菜单中的「聚焦」单独查看一个块"
 								}
 							]
 						}
@@ -109,7 +109,7 @@
 					},
 					"Properties": {
 						"id": "20210428225915-c8p6fu0",
-						"updated": "20261226112200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -117,12 +117,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210428225915-fkvjyrr",
-								"updated": "20261226112200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "编辑器顶部的「面包屑」显示从文档到当前块的路径"
+									"Data": "选中嵌入的内容时，面包屑只显示到嵌入块。要聚焦其中的某个块，请打开原文"
 								}
 							]
 						}
@@ -251,7 +251,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200920194146-psjundj",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -351,12 +351,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020212341-af4kmxc",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "开启 "
+					"Data": "启用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -392,7 +392,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，文末会同时列出反链和提及。两者都没有时，面板会自动隐藏。"
+					"Data": " 后，只有存在反链或提及时，文末才会出现面板。"
 				}
 			]
 		},
@@ -459,7 +459,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261022133332-njjdkzb",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -505,12 +505,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022133332-p6btymk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在数据库菜单中选择 "
+					"Data": "数据库菜单中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -519,7 +519,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可清除数据库条件，其他来源筛选保持不变。"
+					"Data": " 只清除数据库条件，其他来源筛选保持不变。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260804223001-mcpsv02",
 		"title": "MCP 服務",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -278,7 +278,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223203-mcptw03",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -417,12 +417,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223207-mcptw07",
-				"updated": "20260804230000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不同用戶端的欄位名稱和設定檔位置可能不同。請參閱用戶端說明，填寫 Streamable HTTP 位址和驗證請求標頭。"
+					"Data": "不同 MCP 用戶端的設定檔位置和欄位名稱可能不同。關鍵設定是 Streamable HTTP 位址和驗證請求標頭。"
 				}
 			]
 		},
@@ -431,12 +431,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-7dfkv6v",
-				"updated": "20261128151227"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次連線時，先查看工具清單，再請用戶端讀取一篇熟悉的筆記，確認連到正確的工作空間。請避免用刪除或批次寫入來測試。"
+					"Data": "首次連線時，可讓用戶端讀取一篇熟悉的筆記來核對工作空間。避免用刪除或批次寫入來測試。"
 				}
 			]
 		},
@@ -445,7 +445,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260926135700-8fdatrx",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -538,12 +538,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260926135700-81unhnf",
-				"updated": "20260926135700"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "註冊時填寫用戶端名稱，並完整複製 MCP 用戶端顯示的回呼網址。請立即儲存「用戶端 ID」和「用戶端密鑰」；密鑰只顯示一次。在用戶端的 OAuth 設定中填入這兩項，連上 MCP 網址，登入思源並授權。思源不支援動態註冊用戶端。"
+					"Data": "思源不支援動態註冊用戶端。註冊時請完整填入 MCP 用戶端提供的回呼位址。用戶端 ID 和密鑰用於設定用戶端的 OAuth 連線，密鑰只顯示一次，請立即儲存。"
 				}
 			]
 		},

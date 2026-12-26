@@ -8,7 +8,7 @@
 		"title": "Formatting elements",
 		"title-img": "background-color:#269;background-image: linear-gradient(white 2px, transparent 2px),linear-gradient(90deg, white 2px, transparent 2px),linear-gradient(rgba(255,255,255,.3) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.3) 1px, transparent 1px);background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;background-position:-2px -2px, -2px -2px, -1px -1px, -1px -1px;",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -67,7 +67,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091509-sg4pt12",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -82,7 +82,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210104091509-8csaq4j",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -401,7 +401,7 @@
 					},
 					"Properties": {
 						"id": "20210604224541-bgxj0zh",
-						"updated": "20261107150237"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -424,12 +424,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261107150237-u2e8pfi",
-								"updated": "20261107150237"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use the left and right arrow keys to move in and out of superscript or subscript. Once outside, you can type or paste normal text"
+									"Data": "Use the left and right arrow keys to move in and out of superscript or subscript"
 								}
 							]
 						}
@@ -2191,7 +2191,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251209212851-yo274kb",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2205,12 +2205,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206103200-8p3r2nv",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The meeting notice below uses all five callout types. When you insert a callout, type to replace its selected title. Press "
+					"Data": "Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2219,16 +2219,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to start the body and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " again in an empty final paragraph to leave the callout."
+					"Data": " in an empty paragraph at the end of a callout to leave it."
 				}
 			]
 		},
@@ -3205,7 +3196,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928090424-08cios0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3269,12 +3260,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-sdzy54w",
-				"updated": "20261128160200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manual block and inline directions take priority. Each list item, including nested items, independently follows the direction of its own first text block: checkboxes, bullets, numbers, and indentation move to the corresponding side. Manual list directions take priority. Table column order keeps its existing setting. Preview and HTML/PDF export also use automatic text direction."
+					"Data": "Manual settings take priority. Each list item follows the direction of its first text block. Table columns keep their order. Automatic text direction also applies to previews and HTML and PDF exports."
 				}
 			]
 		},

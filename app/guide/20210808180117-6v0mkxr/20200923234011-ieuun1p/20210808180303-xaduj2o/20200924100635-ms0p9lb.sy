@@ -6,7 +6,7 @@
 		"id": "20200924100635-ms0p9lb",
 		"title": "Bookmarks and tags",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091414-c8862yg",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -47,12 +47,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091414-5n6da7j",
-				"updated": "20210702231509"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the properties panel from the block icon menu and enter a bookmark name."
+					"Data": "A bookmark is a block attribute you can set from the block menu."
 				}
 			]
 		},
@@ -94,7 +94,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091414-qp10fn0",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -161,12 +161,13 @@
 			"ID": "20210104091414-x7yerg6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091414-x7yerg6"
+				"id": "20210104091414-x7yerg6",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Put a "
+					"Data": "Enclose the tag name in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -175,7 +176,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on each side of the tag name. For example, type "
+					"Data": ", as in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -184,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to add the Reading tag to a block."
+					"Data": "."
 				}
 			]
 		},
@@ -224,7 +225,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-5fywv8b",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -239,12 +240,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091414-s3vdbdu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the tags panel with "
+					"Data": "In the tags panel ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -253,7 +254,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " ("
+					"Data": ", or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -262,7 +263,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS). Selecting a tag opens global search by default. Hold "
+					"Data": " on macOS), hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -280,7 +281,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) and click more tags to combine them in one search."
+					"Data": " on macOS) and click several tags to combine them in one search."
 				}
 			]
 		},

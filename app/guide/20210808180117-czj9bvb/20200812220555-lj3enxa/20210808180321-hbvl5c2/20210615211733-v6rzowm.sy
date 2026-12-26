@@ -6,7 +6,7 @@
 		"id": "20210615211733-v6rzowm",
 		"title": "数据历史",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-m7o1ewt",
-				"updated": "20261201174003"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -320,12 +320,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-9l0hjbx",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "只想找回一段文字时，可以从 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -343,7 +343,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中按文档名找到旧版本，从预览中复制需要的段落，粘贴到当前文档。这样可以保留后来的修改。"
+					"Data": " 的预览中复制这段内容，保留文档后来的修改。"
 				}
 			]
 		},
@@ -352,12 +352,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-hpy3v3k",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果预览里没有这段文字，换一条更早的记录。恢复整篇文档或整个快照前，请先另存需要保留的新内容。"
+					"Data": "恢复整篇文档或整个快照前，请先另存需要保留的新内容。"
 				}
 			]
 		},
@@ -366,12 +366,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-c57farv",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "恢复加密文档前，请先解锁原笔记本。如果笔记本已被删除，请先核对下文列出的主密码和密钥备份。恢复后，打开文档和附件检查内容。"
+					"Data": "恢复加密文档前，请先解锁原笔记本。如果笔记本已被删除，请先核对下文列出的主密码和密钥备份。"
 				}
 			]
 		},
@@ -520,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615111435-ownalnb",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -879,7 +879,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104090742-f9nkimo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -894,7 +894,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210104090742-8rmcz3i",
-				"updated": "20250115153518"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -906,7 +906,7 @@
 					},
 					"Properties": {
 						"id": "20220501135052-k47n4ms",
-						"updated": "20250115153518"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -914,21 +914,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220501135052-o3r30jj",
-								"updated": "20260720201253"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "从工具栏打开 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据历史"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，或按 "
+									"Data": "用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -946,7 +937,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，再切换到 "
+									"Data": " 打开 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "数据历史"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。若 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -955,7 +955,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "。如果看不到记录，可以试试 "
+									"Data": " 中没有记录，可尝试 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1508,7 +1508,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220615112531-5yos96d",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1710,7 +1710,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615112535-k8n73hd",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1765,12 +1765,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024203645-jje7alu",
-				"updated": "20261024203645"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果用外部程序改过文件，但大小和修改时间都没变，可以在 "
+					"Data": "外部程序改了文件内容，却没改变文件大小和修改时间时，可用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1797,7 +1797,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中填写备注并确认。思源会逐一读取快照范围内的本地文件，发现变化就创建快照。尚未下载的资源会沿用原版本。工作空间较大时，校验可能需要一些时间。"
+					"Data": " 检测。思源会读取快照范围内的所有本地文件，发现变化就创建快照。尚未下载的资源沿用原版本。"
 				}
 			]
 		},
@@ -1807,7 +1807,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615114301-099icf4",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1821,12 +1821,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260914101605-18n2jmp",
-				"updated": "20260914101605"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "预览显示的是创建快照时的文档标题和正文。退出批量管理后，可选两个本地快照进行比较。"
+					"Data": "退出批量管理后，可选两个本地快照进行比较。"
 				}
 			]
 		},
@@ -1999,7 +1999,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220615115212-kjebrv4",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2013,13 +2013,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220615115227-oxdlcxq",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先另存要保留的新内容，再从本地快照列表打开目标快照，核对时间和文件内容。点 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -2027,7 +2023,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 并确认后，快照范围内的当前数据会被覆盖。不要直接把仓库中的文件复制到 "
+					"Data": " 会覆盖快照范围内的当前数据。请先另存要保留的新内容，并核对快照时间和文件。不要直接把仓库中的文件复制到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2045,12 +2041,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102161000-033bee9",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "回滚快照会暂停同步，并保留回滚前的备份快照。回滚失败后，如果同步仍暂停，请先检查文档和附件，再按提示恢复同步。"
+					"Data": "回滚快照会暂停同步，并保留回滚前的备份快照。若回滚失败且同步仍暂停，恢复同步前请先检查文档和附件。"
 				}
 			]
 		},

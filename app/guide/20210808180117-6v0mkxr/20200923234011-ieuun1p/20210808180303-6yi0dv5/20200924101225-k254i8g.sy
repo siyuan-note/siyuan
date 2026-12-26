@@ -6,7 +6,7 @@
 		"id": "20200924101225-k254i8g",
 		"title": "Content block types",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1481,7 +1481,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-a55chyw",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1712,7 +1712,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-38bsz5r",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1820,7 +1820,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-wq0dl71",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2027,7 +2027,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-dplgymu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2055,12 +2055,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-4j6syup",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the content includes an unsupported block, such as another table, a database, audio or video, SiYuan names the type and cancels the entire paste. Export to HTML, PDF or Word to keep the layout. Standard Markdown keeps only inline content."
+					"Data": "If the content includes an unsupported block, such as another table, a database, audio or video, SiYuan cancels the entire paste. Export to HTML, PDF or Word to keep the layout. Standard Markdown keeps only inline content."
 				}
 			]
 		},
@@ -2636,7 +2636,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260921215916-r1kfene",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2650,12 +2650,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921215248-t2cedml",
-				"updated": "20261116005812"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A mind map block is a dedicated block type. You can convert an unordered, ordered, or task list into a mind map block and convert it back to a list. Conversion preserves item content, numbering, and task states. Existing mind maps stored as lists are upgraded when their documents are opened for editing. Read-only documents are not upgraded automatically. If conversion fails, reopen the document and try again."
+					"Data": "You can convert an unordered, ordered, or task list into a mind map block and convert it back to a list. Conversion preserves item content, numbering, and task states. Existing mind maps stored as lists are upgraded when their documents are opened for editing. Read-only documents are not upgraded automatically. If conversion fails, reopen the document and try again."
 				}
 			]
 		},
@@ -2776,7 +2776,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-w91ot9s",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2790,7 +2790,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20210104091538-jl60vah",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2802,12 +2802,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20210104091538-osgy8b0",
-						"updated": "20261201155052"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "To quote a passage, start an empty paragraph with "
+							"Data": "Type "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -2816,7 +2816,7 @@
 						},
 						{
 							"Type": "NodeText",
-							"Data": " followed by a space, then type the quotation."
+							"Data": " followed by a space at the start of an empty paragraph to create a blockquote."
 						}
 					]
 				}
@@ -2872,7 +2872,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-wbxn79t",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -2887,12 +2887,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-dak8rh5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To move a block to another tab, drag it over the tab title and wait for the tab to open before dropping it. You can also "
+					"Data": "Pause over a tab title while dragging a block to switch tabs. You can also "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3526,7 +3526,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-723tdyr",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3605,7 +3605,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022190543-c7n71wx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -3619,7 +3619,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". The row grows to fit more content. Use "
+					"Data": ". Use "
 				},
 				{
 					"Type": "NodeTextMark",

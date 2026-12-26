@@ -6,7 +6,7 @@
 		"id": "20200910201551-h4twhas",
 		"title": "书签和标签",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091316-ltmnzg9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -47,12 +47,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091316-lz5jshd",
-				"updated": "20210702231322"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从块标菜单打开属性面板，填入书签名称。"
+					"Data": "书签是块属性，可从块标菜单设置。"
 				}
 			]
 		},
@@ -94,7 +94,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091316-zxotarc",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -161,12 +161,13 @@
 			"ID": "20210104091316-2w9o7q2",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091316-2w9o7q2"
+				"id": "20210104091316-2w9o7q2",
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在标签名前后各加一个 "
+					"Data": "标签名前后各加一个 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -175,7 +176,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。例如，输入 "
+					"Data": "，例如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -184,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，就能给这个块加上「阅读」标签。"
+					"Data": "。"
 				}
 			]
 		},
@@ -224,7 +225,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-h88c189",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -239,12 +240,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091316-gt0utcz",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开标签面板（"
+					"Data": "在标签面板（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -262,7 +263,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）。点击标签默认打开全局搜索。按住 "
+					"Data": "）中，按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -280,7 +281,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）点击其他标签可组合搜索。"
+					"Data": "）点击多个标签可组合搜索。"
 				}
 			]
 		},

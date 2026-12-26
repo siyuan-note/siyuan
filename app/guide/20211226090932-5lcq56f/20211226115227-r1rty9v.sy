@@ -7,7 +7,7 @@
 		"id": "20211226115227-r1rty9v",
 		"title": "常見問題",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1206,7 +1206,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220501231338-vlg2lgm",
-				"updated": "20261018005815"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1220,12 +1220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017212429-ke3nbw0",
-				"updated": "20261018005815"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源預設會簡化區塊標的顯示。例如，清單項目中第一個段落的區塊標可能會隱藏。開啟 "
+					"Data": "思源預設會隱藏部分區塊標，例如清單項目中第一個段落的區塊標。若要顯示這些區塊標，可開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1261,7 +1261,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，就能用對應的區塊標開啟選單或拖曳區塊。"
+					"Data": "。"
 				}
 			]
 		},
@@ -1339,7 +1339,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115356-hp36u1f",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1353,7 +1353,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115356-fcwiy36",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1378,7 +1378,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目錄下。各個資料夾的用途如下。"
+					"Data": " 目錄下。"
 				}
 			]
 		},

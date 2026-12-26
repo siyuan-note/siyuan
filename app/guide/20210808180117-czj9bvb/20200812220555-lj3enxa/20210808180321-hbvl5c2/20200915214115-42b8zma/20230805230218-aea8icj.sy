@@ -6,7 +6,7 @@
 		"id": "20230805230218-aea8icj",
 		"title": "搜索资源文件内容",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -710,7 +710,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-ml6hxzr",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -725,12 +725,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-a5gs2im",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先确认 PDF 里有可选取的文字。扫描件可能只有图片。符合上述条件的文件仍搜不到时，在资源文件搜索中选择 "
+					"Data": "只含图片的扫描件无法搜索正文。符合上述条件的文件仍搜不到时，可在资源文件搜索中使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -748,7 +748,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，等索引建好后再试。"
+					"Data": "。"
 				}
 			]
 		}

@@ -6,7 +6,7 @@
 		"id": "20210505164949-c085p1d",
 		"title": "Web clipping",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210505165011-6extglt",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you paste content from a web page, images may still load from the original site. For offline reading, choose "
+					"Data": "Images pasted from a web page may still load from the original site. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the document and check for images that failed to download."
+					"Data": " in the document to save them for offline reading."
 				}
 			]
 		},
@@ -70,12 +70,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211019235143-bsm6wqx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter SiYuan’s API token in the extension options. You’ll find it under "
+					"Data": "The extension needs the token from "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -111,7 +111,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Keep it private, as it grants read and write access to your notes. To clip a passage, use the context menu to copy the selection to SiYuan, then paste it into your note. To save the whole article, send it directly from the extension."
+					"Data": ". Keep it private, as it grants read and write access to your notes. Copy a selection from the context menu or send a whole article directly from the extension."
 				}
 			]
 		},

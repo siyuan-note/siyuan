@@ -7,7 +7,7 @@
 		"title": "Notebooks and documents",
 		"type": "doc",
 		"id": "20261226081200-jb1m11r",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -173,7 +173,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-fseszau",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -188,12 +188,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-uavx58w",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Moving a parent also moves its children. As you drag, a highlighted row makes the document a child of that row. A line between rows places it at the same level as those rows."
+					"Data": "Moving a parent also moves its children."
 				}
 			]
 		},
@@ -284,7 +284,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-nnfe8xe",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -313,17 +313,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-uuokocs",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "Check the drop indicator."
+					"Type": "NodeText",
+					"Data": "Reordering the top level of the pinned section moves only shortcuts. "
 				},
 				{
-					"Type": "NodeText",
-					"Data": " Reordering the top level of the pinned section moves only shortcuts. Dropping between children of a pin or onto a highlighted document changes the order or location of the original documents."
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Dropping between the children of a pinned document or onto a document changes the order or location of the original documents."
 				}
 			]
 		},
@@ -346,7 +346,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-d44afx7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -384,12 +384,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026142807-7llb7wr",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The document tree loads documents as needed. Keep scrolling to browse all accessible documents. Adjust the amount loaded at a time in "
+					"Data": "Adjust the amount loaded at a time in "
 				},
 				{
 					"Type": "NodeTextMark",

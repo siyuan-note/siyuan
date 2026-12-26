@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -133,12 +133,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-vvoa7v8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Complete your first review"
+					"Data": "Make your first flashcard from a heading"
 				}
 			],
 			"HeadingLevel": 2
@@ -148,12 +148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-z5x2v44",
-				"updated": "20261128140431"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open an editable document in a regular notebook. Add the heading “What is the capital of China?” and type “Beijing” in the paragraph below. By default, the heading becomes the question and the text below it becomes the answer."
+					"Data": "In an editable document in a regular notebook, use a heading for the question and the text below it for the answer. For example, write “What is the capital of China?” as the heading and “Beijing” in the paragraph below."
 				}
 			]
 		},
@@ -190,44 +190,12 @@
 			]
 		},
 		{
-			"ID": "20261128140431-o2t7qn6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-o2t7qn6",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the document menu, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Flashcard"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Review cards in this document"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Try to recall the answer, then reveal it and rate how well you remembered it."
-				}
-			]
-		},
-		{
 			"ID": "20261128033010-iplf6fd",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128033010-iplf6fd",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -255,12 +223,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-jijq653",
-				"updated": "20261128033010"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A deck contains individual cards, not card sources. Put the forward card in “Geography,” the reverse card in “Recall the question,” or both in “Exam review.” A card in more than one deck still shares the same review progress across decks."
+					"Data": "The forward and reverse cards can belong to different decks. Each card keeps the same review progress across all its decks."
 				}
 			]
 		},
@@ -269,12 +237,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-bw1q2g2",
-				"updated": "20261128033010"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Flashcard tags are separate from note tags. Tag the source “Capital cities” and both cards inherit it. Tag only the reverse card “Easy to miss” and the forward card is unaffected. When filtering flashcards by tag, both inherited and directly added tags count. Open the flashcard badge beside the source block and choose “Card source tags”."
+					"Data": "Flashcard tags are separate from note tags. Filters match tags added to individual cards as well as tags that all cards inherit from their source. To edit “Card source tags”, use the flashcard badge beside the source block."
 				}
 			]
 		},
@@ -284,7 +252,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-cejt9yo",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -610,7 +578,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-a2zcnv4",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -666,12 +634,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261215192049-p8bk6kg",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When revealing one point at a time, rate the whole card after the last point. Adding, removing or reordering points leaves the original blocks and review progress intact."
+					"Data": "Adding, removing or reordering points leaves the original blocks and review progress intact."
 				}
 			]
 		},
@@ -680,12 +648,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261225201233-fjt2snt",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you create a question with "
+					"Data": "Questions created with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -694,7 +662,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and "
+					"Data": " as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -712,7 +680,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", the first option is marked correct by default. Keep at least two choices and check the answer key in the source editor. Removing or reordering choices leaves the original blocks in place."
+					"Data": " require at least two choices. The first is marked correct by default. Removing or reordering choices leaves the original blocks in place."
 				}
 			]
 		},
@@ -735,7 +703,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-mjvablk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -773,7 +741,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261204105418-9e1a7d7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -796,7 +764,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) to group cloze deletions. If the paragraph has several cloze sources, choose the one to edit first."
+					"Data": " on macOS) to group cloze deletions."
 				}
 			]
 		},
@@ -805,7 +773,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211131818-rmajenm",
-				"updated": "20261211132321"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -819,7 +787,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the source menu to use one card for all marks or one card per mark. Before confirming, check which cards will be kept, created, or deactivated. Switching back restores the schedule and history for cards that still match their original questions. Ordered cloze is a card type you choose during advanced authoring."
+					"Data": " in the source menu to use one card for all marks or one card per mark. Switching back restores the schedule and history for cards that still match their original questions. Ordered cloze is a card type you choose during advanced authoring."
 				}
 			]
 		},
@@ -828,7 +796,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-n5diofb",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -843,12 +811,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128115453-k7aeopi",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To memorize labels in a diagram, choose "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -857,7 +825,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the image menu and draw masks over the answers. For a new image, type "
+					"Data": " from an existing image’s menu or from the "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -866,16 +834,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in an empty paragraph and choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Image occlusion"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Hold "
+					"Data": " menu in an empty paragraph for a new image. Hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -893,7 +852,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) to start drawing inside an existing mask."
+					"Data": " on macOS) to draw a mask inside an existing one."
 				}
 			]
 		},
@@ -902,12 +861,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-2bk2vpb",
-				"updated": "20261201172039"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a mask to add an optional answer. Use "
+					"Data": "Each mask can have an answer for self-checking. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -916,7 +875,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to choose an explanation from this document or search regular notebooks. Revealing a mask lets you check your answer, see the explanation, and open its source. Rate the card after revealing its last mask."
+					"Data": " to link an explanation from the current document or search regular notebooks for one."
 				}
 			]
 		},
@@ -925,12 +884,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-t6jkabu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Masks with the same number form a group. Reveal them in order and grade the group once. A dashed outline marks a suspended mask. A custom review area must contain every mask in the group."
+					"Data": "Masks with the same number form a group. A dashed outline marks a suspended mask. A custom review area must contain every mask in the group."
 				}
 			]
 		},
@@ -1030,12 +989,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-3jasaaz",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With "
+					"Data": "New image sources inherit the last saved setting for "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1044,7 +1003,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " enabled, use "
+					"Data": ". Using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1053,7 +1012,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for a temporary hint. Reveal the current group separately before grading. New image sources inherit the last saved visibility setting."
+					"Data": " during review leaves that setting unchanged."
 				}
 			]
 		},
@@ -1106,7 +1065,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-emze915",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1204,38 +1163,6 @@
 				{
 					"Type": "NodeText",
 					"Data": ", unrevealed answers stay hidden in the management view. Counts of new and existing cards reflect each card’s status at the start of the session."
-				}
-			]
-		},
-		{
-			"ID": "20260614194307-b74gu9u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614194307-b74gu9u",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Try to recall the answer, then press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Space"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to reveal it. Grade how easily you recalled it to schedule the next review."
 				}
 			]
 		},
@@ -1554,13 +1481,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194307-s247j6d",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Once the answer is visible, "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1577,7 +1500,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " activates the focused button. If the card itself has focus, it scores Good. You can undo grades from this session, starting with the most recent."
+					"Data": " reveals the answer. Once it’s visible, the same key activates the focused button or rates the card Good if the card itself has focus. You can undo ratings from this session, starting with the most recent."
 				}
 			]
 		},
@@ -1609,7 +1532,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-ce6xy98",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1624,66 +1547,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205120000-a6a2ed8",
-				"updated": "20261205120000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reinforcement practice offers two ratings. “Again” ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "J"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "A"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ") brings the card back later in this session. “Good” ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "3"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "L"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " / "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "D"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ") completes it. The shortcuts for “Hard” and “Easy” are disabled. Practice leaves the normal FSRS schedule and suspension state intact."
+					"Data": "Cards rated “Again” return later in the same session. Practice disables the shortcuts for “Hard” and “Easy” and preserves each card’s FSRS schedule and suspension status."
 				}
 			]
 		},
@@ -1720,7 +1589,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-vtb34uk",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1735,12 +1604,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141000-ewxvj31",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use "
+					"Data": "Using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1749,7 +1618,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to correct the original note during review. The card shows the new answer next time and keeps its review history. The answer field on the card is for your response to this review."
+					"Data": " to correct the original note preserves review progress. The answer field only records your response for this review."
 				}
 			]
 		},
@@ -1758,12 +1627,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201172039-sjii2f0",
-				"updated": "20261203143242"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After revealing all answers on a single-block card or a single-paragraph cloze, click the text on desktop or double-tap it on mobile to edit it in place. Choose "
+					"Data": "Single-block cards and single-paragraph cloze cards support in-place editing once all answers are visible. Click the text on desktop or double-tap it on mobile. For cards with multiple blocks, double-click one to edit it separately or use the pencil to edit them together. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1772,7 +1641,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to save. For multiple source blocks, use the pencil to edit them together or double-click one to edit it separately."
+					"Data": " saves the changes."
 				}
 			]
 		},
@@ -1781,12 +1650,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261103094358-8b81f5d",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If an edit fails to save during review, SiYuan keeps the current card and draft. Retry the operation when the connection is restored."
+					"Data": "If an edit fails to save during review, SiYuan keeps the current card and draft."
 				}
 			]
 		},
@@ -1795,13 +1664,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211131818-0mn23js",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1809,16 +1674,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to hold just this card out of review. Correct the note in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Pending edits"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", then choose "
+					"Data": " temporarily removes only this card from review, leaving other cards from the same source unaffected. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1827,7 +1683,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to resume with the same settings. Other cards from the same source are unaffected. To answer later in this session, move the card to the end of the queue. Its due date stays the same."
+					"Data": " in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pending edits"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to restore its original settings. Moving a card to the end of the queue changes its position in this session without changing its due date."
 				}
 			]
 		},
@@ -1836,12 +1701,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260918120000-fcouten",
-				"updated": "20261128144607"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To see a card in context, open the workspace outline using its shortcut or choose More in the review dialog or on mobile. Select a visible heading to jump within the card. Other headings open the source document. Hidden headings appear as numbers to avoid giving away answers. This requires a window with an outline panel."
+					"Data": "During review, outline headings visible on the card link to their positions within it. Other headings appear as numbers and open the source document. This requires a window with an outline panel."
 				}
 			]
 		},
@@ -1851,7 +1716,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-1u8cbe6",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1879,7 +1744,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206093000-bz5n3p2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1920,7 +1785,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Cards using the same preset share its limits across decks. A zero daily limit leaves no places for that type of card that day."
+					"Data": ". Cards using the same preset share its limits across decks."
 				}
 			]
 		},
@@ -2016,7 +1881,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-7btd5hr",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2045,12 +1910,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-vjsb38a",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Deck counts show the total. Counts beside statuses, flags and tags include only loaded cards. A ≥ sign indicates more results. Turn off grouping by source to sort the cards. To find deleted cards, filter by generation status."
+					"Data": "Deck counts show the total. Counts beside statuses, flags and tags include only loaded cards. Turn off grouping by source to sort the cards. To find deleted cards, filter by generation status."
 				}
 			]
 		},
@@ -2174,7 +2039,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128165216-oqprs3i",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2268,13 +2133,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128165216-eebatlj",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If versions conflict, open "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -2282,7 +2143,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to compare them before choosing one to keep. Only recognized fields are highlighted. Expand the JSON to check all differences."
+					"Data": " highlights differences only in recognized fields. Expand the JSON to compare the full versions."
 				}
 			]
 		},
@@ -2292,7 +2153,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194307-nhih0yh",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2429,12 +2290,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211132321-eh2uoio",
-				"updated": "20261211132321"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Removing a source takes all its cards out of review. Check which cards are affected before confirming. Restoring the source brings back their history and schedules."
+					"Data": "Removing a source takes all its cards out of review. Restoring the source brings back their history and schedules."
 				}
 			]
 		},

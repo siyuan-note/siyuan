@@ -6,7 +6,7 @@
 		"id": "20240119212000-qkldbjm",
 		"title": "忽略搜尋",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -80,26 +80,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212033-a0oemkx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "設定搜尋篩選條件"
-				}
-			]
-		},
-		{
-			"ID": "20240119212033-si92v9w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240119212033-si92v9w",
-				"updated": "20240119212033"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "根據要隱藏的搜尋結果，開啟或新增對應的文字檔案。"
 				}
 			]
 		},
@@ -185,12 +171,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212033-ju37jxr",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "依想隱藏的範圍選擇下方一條規則，把範例路徑或 ID 換成自己的，再將該行貼到對應的設定檔。每行都是完整的 SQL 篩選條件。若填入多行，思源會用 "
+					"Data": "設定檔中每行寫一條完整的 SQL 篩選條件。多條條件以 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -199,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 組合，所有規則都會生效。"
+					"Data": " 組合。"
 				}
 			]
 		},
@@ -399,12 +385,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105512-12u06gl",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存後約 30 秒生效。要還原顯示，刪除對應規則並儲存。"
+					"Data": "儲存後約 30 秒生效。"
 				}
 			]
 		}

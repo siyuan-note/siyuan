@@ -7,7 +7,7 @@
 		"id": "20200813093015-u6bopdt",
 		"title": "常见问题",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1205,7 +1205,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220501230739-whydmx1",
-				"updated": "20261018005815"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1219,12 +1219,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017212429-ssbwd82",
-				"updated": "20261018005815"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源默认精简显示块标。比如，列表项里第一个段落的块标可能会隐藏。开启 "
+					"Data": "思源默认隐藏部分块标，例如列表项中第一个段落的块标。要显示这些块标，可开启 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1260,7 +1260,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，就能用相应的块标打开菜单或拖动这个块。"
+					"Data": "。"
 				}
 			]
 		},
@@ -1338,7 +1338,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428213311-2hv9zwx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1356,7 +1356,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210428213320-fwferhb",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1381,7 +1381,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目录下。各个文件夹的用途如下。"
+					"Data": " 目录下。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20220415232129-shpzg6r",
 		"title": "查詢語法",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -404,7 +404,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-w6zd3gm",
-				"updated": "20261128161308"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -547,20 +547,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20220415232130-rvoj3hc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220415232130-rvoj3hc",
-				"updated": "20261128161308"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "需要處理引號、特殊字元或相鄰詞匹配時，查閱下方的字串與短語規則。"
 				}
 			]
 		},

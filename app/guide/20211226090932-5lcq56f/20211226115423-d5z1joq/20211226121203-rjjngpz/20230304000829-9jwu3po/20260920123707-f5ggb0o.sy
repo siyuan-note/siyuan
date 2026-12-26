@@ -6,7 +6,7 @@
 		"id": "20260920123707-f5ggb0o",
 		"title": "決策模型",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -72,7 +72,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-z1tozow",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -87,7 +87,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920122941-2h90hjs",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -119,25 +119,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 設定服務。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "儲存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 只儲存目前提供商的設定，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "儲存並使用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 會讓新請求使用這家提供商。切換或關閉後，兩套設定和密鑰都會保留。相容聊天介面的服務未必支援 Decisions。"
+					"Data": " 設定服務。切換或關閉後，兩套設定和密鑰都會保留。相容聊天介面的服務未必支援 Decisions。"
 				}
 			]
 		},
@@ -146,12 +128,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-m99jfu0",
-				"updated": "20261128151248"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "連線測試使用你剛填寫的設定和固定範例，不讀取筆記，也不會儲存設定或切換提供商。測試成功表示可以正常連線，評分是否可靠還需用實際資料核對。"
+					"Data": "連線測試使用你剛填寫的設定和固定範例，不讀取筆記，也不會儲存設定或切換提供商。"
 				}
 			]
 		},

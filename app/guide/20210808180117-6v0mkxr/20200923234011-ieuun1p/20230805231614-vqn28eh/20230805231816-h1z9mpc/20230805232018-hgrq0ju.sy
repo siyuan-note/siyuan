@@ -6,7 +6,7 @@
 		"id": "20230805232018-hgrq0ju",
 		"title": "Connect to third-party cloud storage",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -227,7 +227,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-xub7fhv",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -237,26 +237,12 @@
 			]
 		},
 		{
-			"ID": "20260614133312-lmoq2rm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133312-lmoq2rm",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Check the following before syncing."
-				}
-			]
-		},
-		{
 			"ID": "20260614133312-3en7m5c",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260614133312-3en7m5c",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -282,34 +268,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Multi-device system time is consistent, with an error within one minute"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133312-5wos8bo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133312-5wos8bo",
-						"updated": "20260614133312"
-					},
-					"Children": [
-						{
-							"ID": "20260614133312-crzjx3r",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133312-crzjx3r",
-								"updated": "20260614133312"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Choose a service that all your devices can reach reliably"
 								}
 							]
 						}
@@ -351,7 +309,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-7558xic",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -585,7 +543,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-2aibxui",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -619,12 +577,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-omql81b",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For S3, enter the service address in "
+					"Data": "For S3, avoid including the bucket name in both "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -633,7 +591,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and the bucket name in "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -642,7 +600,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". If you see a path warning, check whether you entered the bucket name twice. If the bucket already contains synced data, back up and verify its original path before changing the address. A different path may look empty."
+					"Data": ". If the bucket already contains synced data, back up and verify its original path before changing the address. A different path may lead to an empty directory."
 				}
 			]
 		},
@@ -651,7 +609,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-klclwrz",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -714,7 +672,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-n5uwv8z",
-				"updated": "20261128161308"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -730,7 +688,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". After the first sync, check that you can open your documents and attachments on another device."
+					"Data": "."
 				}
 			]
 		}

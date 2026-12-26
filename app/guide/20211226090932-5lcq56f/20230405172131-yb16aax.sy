@@ -7,52 +7,9 @@
 		"id": "20230405172131-yb16aax",
 		"title": "效能最佳化",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
-		{
-			"ID": "20230405172204-a2fpv2e",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230405172204-a2fpv2e",
-				"updated": "20261128160511"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20230405172204-vw3kp1u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230405172204-vw3kp1u",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "遇到卡頓時，先看看是整個應用都慢，還是只有搜尋、編輯某篇文件或遠端存取時才慢。"
-				}
-			]
-		},
-		{
-			"ID": "20261128160510-j1wdips",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128160510-j1wdips",
-				"updated": "20261128160510"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每次只改一項設定，在同一篇文件裡重複剛才的操作。沒有改善就恢復原設定。"
-				}
-			]
-		},
 		{
 			"ID": "20230405172204-rp9750k",
 			"Type": "NodeHeading",
@@ -215,7 +172,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230405172204-kitngfu",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -230,7 +187,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172204-ncmh788",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -242,7 +199,7 @@
 					},
 					"Properties": {
 						"id": "20230405172204-xnp4cms",
-						"updated": "20261201155052"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -250,12 +207,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172204-hniz9rz",
-								"updated": "20261201155052"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "編輯很長的段落時若出現卡頓，可在話題轉換處按 Enter 另起一段。Shift+Enter 只在原段內換行，整段仍屬於同一個區塊"
+									"Data": "編輯長段落時若出現卡頓，可用 Enter 把它拆成幾個區塊。Shift+Enter 只在同一個區塊內換行"
 								}
 							]
 						}
@@ -421,7 +378,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114815-of1bnnd",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -435,7 +392,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114815-ck2ln4u",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -481,7 +438,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。資料多時需要等候。"
+					"Data": "。"
 				}
 			]
 		},
@@ -526,7 +483,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-yi44ynq",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -632,7 +589,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-azwbakm",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -648,7 +605,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230405172204-rwrw4h5",
-				"updated": "20261128160511"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -688,7 +645,7 @@
 					},
 					"Properties": {
 						"id": "20230405172204-3o54nkp",
-						"updated": "20231014100319"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -696,12 +653,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172204-klp5sm8",
-								"updated": "20231014100319"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "公式、圖片和圖表很多時，試著摺疊暫時不看的章節，比較編輯是否更流暢"
+									"Data": "公式、圖片和圖表很多時，試著摺疊暫時不看的章節"
 								}
 							]
 						}

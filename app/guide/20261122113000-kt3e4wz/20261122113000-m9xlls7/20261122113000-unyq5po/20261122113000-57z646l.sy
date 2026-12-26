@@ -6,7 +6,7 @@
 		"id": "20261122113000-57z646l",
 		"title": "Сервер Docker",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -118,7 +118,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-6ksx2t9",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -204,12 +204,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-m6bw6jp",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте "
+					"Data": "Для доступа используйте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -227,7 +227,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " на IP-адрес сервера, и введите заданный пароль. При ошибке запуска проверьте журналы контейнера."
+					"Data": " IP-адресом сервера. При ошибке запуска проверьте журнал контейнера."
 				}
 			]
 		},
@@ -255,7 +255,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145848-t8bxb68",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -322,12 +322,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-sbqfsev",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Внутри контейнера SiYuan всегда использует порт "
+					"Data": "В контейнере SiYuan всегда использует порт "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -336,7 +336,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Чтобы подключаться к порту "
+					"Data": ". Для доступа через порт "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -345,7 +345,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " на хосте, задайте "
+					"Data": " на хосте укажите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -354,16 +354,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и укажите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "8080"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в адресе браузера."
+					"Data": "."
 				}
 			]
 		},

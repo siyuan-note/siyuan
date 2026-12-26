@@ -6,7 +6,7 @@
 		"id": "20260612192417-fb4ueux",
 		"title": "コマンドラインインターフェース",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1348,7 +1348,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123956-poyqeb5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14316,7 +14316,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-d538472",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14331,12 +14331,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-s9gw4f0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先に復習セットとカードの ID を確認します。書き込みごとに "
+					"Data": "書き込みごとに "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -6,7 +6,7 @@
 		"id": "20211226120349-rbkmozu",
 		"title": "在內容區塊中遨遊",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -40,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120415-oalx1x3",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -56,7 +56,7 @@
 			"Properties": {
 				"fold": "0",
 				"id": "20211226120415-x0dza6r",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -68,7 +68,7 @@
 					},
 					"Properties": {
 						"id": "20211226120415-o9zkmbm",
-						"updated": "20260809232000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -76,12 +76,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120415-kqz15j6",
-								"updated": "20260809232000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "想單獨檢視一個區塊，在區塊圖示選單中選擇「聚焦」。選取嵌入的內容時，頂部路徑只顯示到嵌入區塊。你可以聚焦到這個嵌入區塊，也可以開啟原文"
+									"Data": "用區塊標選單中的「聚焦」單獨檢視一個區塊"
 								}
 							]
 						}
@@ -96,7 +96,7 @@
 					},
 					"Properties": {
 						"id": "20211226120415-miu5l7s",
-						"updated": "20261226112200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -104,12 +104,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120415-0ailfby",
-								"updated": "20261226112200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "編輯器頂部的「導覽路徑」顯示從文件到目前區塊的層級"
+									"Data": "選取嵌入的內容時，導覽路徑只顯示到嵌入區塊。若要聚焦其中的某個區塊，請開啟原文"
 								}
 							]
 						}
@@ -234,7 +234,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120415-p3ajlx2",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -330,7 +330,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020212341-jm2bq0l",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -371,7 +371,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，文件末尾會同時列出反向連結和提及。兩者都沒有時，面板會自動隱藏。"
+					"Data": " 後，只有存在反向連結或提及時，文件底部才會顯示面板。"
 				}
 			]
 		},
@@ -438,7 +438,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261022133332-ng7mw26",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -484,12 +484,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022133332-ws4lowq",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在資料庫選單中選擇 "
+					"Data": "資料庫選單中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -498,7 +498,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可清除資料庫條件，其他來源篩選保持不變。"
+					"Data": " 只清除資料庫條件，其他來源篩選保持不變。"
 				}
 			]
 		},

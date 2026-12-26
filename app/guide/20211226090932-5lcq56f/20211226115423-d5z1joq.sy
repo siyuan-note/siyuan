@@ -7,7 +7,7 @@
 		"id": "20211226115423-d5z1joq",
 		"title": "請從這裡開始",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -61,7 +61,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115745-zr6pkjl",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226115745-f8vrixq",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -149,7 +149,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-wgb851n",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -157,7 +157,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-r3f141f",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
@@ -173,7 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "回到「會議紀錄」。在"
+									"Data": "回到「會議紀錄」，從"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -184,7 +184,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "面板裡，可以看到「專案計畫」中引用這段話的位置"
+									"Data": "面板查看「專案計畫」中引用這段話的位置"
 								}
 							]
 						}
@@ -201,7 +201,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-6ki0aoj",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -320,7 +320,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-dnbp27q",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -361,7 +361,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，輸入功能名稱。若選單或按鈕被隱藏，可"
+					"Data": "。若選單或按鈕被隱藏，可"
 				},
 				{
 					"Type": "NodeTextMark",

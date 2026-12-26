@@ -7,7 +7,7 @@
 		"title": "Database views",
 		"type": "doc",
 		"id": "20261226081200-g3bth29",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-v4cp9kf",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -80,12 +80,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261112174810-27e8617",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hiding a field affects just this view. Deleting it removes the field and its values from the entire database. Tables, lists, and calendars always show the primary key."
+					"Data": "Hiding a field affects only the current view. Only kanban and gallery views can hide the primary key. Deleting a field removes the column and its data from the entire database."
 				}
 			]
 		},
@@ -332,7 +332,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613162855-cdeorum",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -346,26 +346,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613162855-3g52lzy",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you group by a select or multi-select field, new cards take the column’s option. Dragging a task from To do to Done changes its status."
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-0c304fq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613162855-0c304fq",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In kanban and gallery views, you can hide the primary key if the cover already shows the same information."
+					"Data": "When a board is grouped by a select or multi-select field, creating a card in a column or moving it to another column updates the field value."
 				}
 			]
 		},
@@ -375,7 +361,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261203123101-f8u72q8",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -389,12 +375,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261203123101-yshw0eo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Group by status to compare task counts, or by completion date to track monthly totals. Charts can group entries by text, single-select, multi-select, or date fields."
+					"Data": "Charts can group entries by text, single-select, multi-select, or date fields."
 				}
 			]
 		},
@@ -418,7 +404,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613171129-edm1pru",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -523,7 +509,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613171129-vqc74gs",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -537,12 +523,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613171129-rv2bk0b",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you sort by date descending, then by title ascending, the title orders only entries with the same date. Select and multi-select fields use the order of options in the field settings."
+					"Data": "Select and multi-select fields use the order of options in the field settings."
 				}
 			]
 		},

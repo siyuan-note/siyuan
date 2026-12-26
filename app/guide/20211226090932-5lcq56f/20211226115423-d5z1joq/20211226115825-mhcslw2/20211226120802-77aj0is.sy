@@ -6,7 +6,7 @@
 		"id": "20211226120802-77aj0is",
 		"title": "內容區塊屬性",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -253,7 +253,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120833-347kbz5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -318,7 +318,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120833-srr6kys",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -332,14 +332,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120833-t1kekw6",
-				"updated": "20261226081200",
+				"updated": "20261226122605",
 				"custom-progress": "30",
 				"custom-priority": "2"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "這一段設定了 "
+					"Data": "下方的 SQL 會找到同時設有 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -357,7 +357,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 兩個屬性。用下方的 SQL 搜尋，同時符合這兩個條件的段落就會出現在結果裡，包括這一段。"
+					"Data": " 的區塊，包括這一段。"
 				}
 			]
 		},

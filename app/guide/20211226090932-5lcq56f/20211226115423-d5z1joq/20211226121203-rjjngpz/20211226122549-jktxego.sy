@@ -7,7 +7,7 @@
 		"id": "20211226122549-jktxego",
 		"title": "快捷鍵",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -71,7 +71,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122652-0t4c1qf",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2268,7 +2268,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260928091724-tm781zq",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2282,12 +2282,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260928085827-6l4hbie",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面版的分頁切換選單只列出目前分割畫面的分頁，順序和分頁列一致。可從指令面板開啟，或在 "
+					"Data": "桌面版的分頁切換選單只列出目前分割區的分頁。可從命令面板開啟，或在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2323,7 +2323,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 設定快速鍵。"
+					"Data": " 綁定快速鍵。"
 				}
 			]
 		},
@@ -2722,7 +2722,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122652-htptsmh",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -9393,7 +9393,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260921105011-z0oyw36",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -9408,12 +9408,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018163000-e1khci4",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在畫布上按 Esc 可回到閱讀狀態，繼續用滾輪滾動文件。如果正在編輯節點、拖曳關聯線、多選或全螢幕檢視，Esc 會先取消目前操作。"
+					"Data": "在畫布上按 Esc 會回到閱讀狀態。編輯節點、拖曳關聯線、多選或全螢幕檢視時，Esc 會先退出目前的操作。"
 				}
 			]
 		},
@@ -10290,12 +10290,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261001015635-nxedhhs",
-				"updated": "20261001015635"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用鍵盤選取心智圖的尺寸手柄後，按方向鍵每次調整 10 px，按住 "
+					"Data": "心智圖的尺寸手柄取得焦點時，用方向鍵調整大小，按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10304,7 +10304,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 微調時每次調整 1 px。拖曳手柄時按 "
+					"Data": " 可微調。拖曳時按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10323,26 +10323,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122652-x2dmpab",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "表格"
-				}
-			]
-		},
-		{
-			"ID": "20261010201951-dvpf2e5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261010201951-dvpf2e5",
-				"updated": "20261010201951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在表格儲存格的邊界按方向鍵可進入相鄰儲存格；該方向沒有儲存格時，焦點移到表格外的相鄰文件內容。到達文件邊界時，焦點維持在儲存格內。"
 				}
 			]
 		},
@@ -11287,7 +11273,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-degzfbw",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -11302,12 +11288,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-z6l8pda",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "焦點在分頁列時，頂部分頁用左右方向鍵切換焦點，左側分頁用上下方向鍵。上下方向鍵也能在相鄰區塊、分頁標題和內文之間移動。編輯標題時按 "
+					"Data": "上下方向鍵也能在相鄰區塊、分頁標題和內文之間移動。編輯標題時按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -15024,7 +15010,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-db4b837",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -15038,12 +15024,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-368d18a",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下表用於切換獨立 Markdown 編輯器的模式。行動裝置接上外接鍵盤後，新增、開啟、儲存和另存新檔的組合鍵在 iOS 上用 "
+					"Data": "行動裝置接上外接鍵盤後，新增、開啟、儲存和另存新檔的組合鍵在 iOS 上用 "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -6,7 +6,7 @@
 		"id": "20230805232903-erdoerp",
 		"title": "對接第三方雲端儲存",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -227,7 +227,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-rbjxue8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -237,26 +237,12 @@
 			]
 		},
 		{
-			"ID": "20260614133445-sz38qml",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614133445-sz38qml",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同步前，請檢查以下幾項。"
-				}
-			]
-		},
-		{
 			"ID": "20260614133445-l4ui3pr",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260614133445-l4ui3pr",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -282,34 +268,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "各裝置的系統時間相差不超過一分鐘"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614133445-mxodbwy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614133445-mxodbwy",
-						"updated": "20260614133445"
-					},
-					"Children": [
-						{
-							"ID": "20260614133445-qupfkjd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614133445-qupfkjd",
-								"updated": "20260614133445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選擇所有裝置都能穩定存取的服務"
 								}
 							]
 						}
@@ -351,7 +309,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-cca54fs",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -581,7 +539,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-2n2t5a9",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -615,12 +573,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ip62gfj",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用 S3 時，在 "
+					"Data": "使用 S3 時，請勿在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -629,7 +587,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 填入服務位址，在 "
+					"Data": " 和 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -638,7 +596,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 填入儲存貯體名稱。若提示路徑可能重複，請檢查是否在兩處都填了儲存貯體名稱。若已有同步資料，請先備份並確認原儲存路徑，再更改位址，以免連到空目錄。"
+					"Data": " 中重複填入儲存桶名稱。已有同步資料時，請先備份並確認原儲存路徑，再修改位址，以免連到空目錄。"
 				}
 			]
 		},
@@ -647,7 +605,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-l8edk61",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -710,7 +668,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128161308-w6jx66l",
-				"updated": "20261217152626"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -726,7 +684,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。首次同步後，請在另一台裝置上確認文件和附件都能開啟。"
+					"Data": "。"
 				}
 			]
 		}

@@ -7,7 +7,7 @@
 		"id": "20240530101000-5gi76ax",
 		"title": "ウィジェット",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -31,7 +31,7 @@
 			"Properties": {
 				"ID": "20240530101000-fu57jks",
 				"id": "20240530101000-r9kvt7c",
-				"updated": "20261128154110"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -59,7 +59,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でウィジェットをインストールし、空の段落で "
+					"Data": " でインストールしたウィジェットは、空の段落で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -68,7 +68,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を入力して名前を検索します。"
+					"Data": " を入力して挿入できます。"
 				}
 			]
 		},
@@ -105,7 +105,7 @@
 			"Properties": {
 				"ID": "20240530101000-s7dbm5x",
 				"id": "20240530101000-v1ifwqn",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -119,12 +119,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-8vnlacr",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ウィジェットのファイルは workspace/data/widgets/ にインストールされます。SiYuan カーネルが配信し、エディター内の iframe に表示します。"
+					"Data": "ウィジェットのファイルは workspace/data/widgets/ にインストールされます。"
 				}
 			]
 		},

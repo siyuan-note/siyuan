@@ -7,7 +7,7 @@
 		"title": "筆記本和文件",
 		"type": "doc",
 		"id": "20261226081200-6uluru1",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -182,7 +182,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-ozawm4w",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -197,12 +197,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-inq48qr",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移動父文件時，子文件會一起移動。拖曳時請留意放置位置，目標列反白表示移入該文件，列與列之間出現插入線表示放在同一層級。"
+					"Data": "移動父文件時，子文件會一起移動。"
 				}
 			]
 		},
@@ -293,7 +293,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-0ls17uq",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -322,17 +322,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-p5srhbm",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "拖曳前請看清插入線的位置。"
+					"Type": "NodeText",
+					"Data": "在置頂區頂層拖曳文件只會調整入口順序。展開置頂文件後，"
 				},
 				{
-					"Type": "NodeText",
-					"Data": "在置頂區頂層調整順序只會移動入口。展開置頂文件後，在子文件之間拖曳或拖到某一列上，會改變原始文件的順序或位置。"
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "在子文件之間拖曳或拖到文件上會改變原始文件的順序或位置。"
 				}
 			]
 		},
@@ -355,7 +355,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-dmmxtvk",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -393,13 +393,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026142807-0pp1wdu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文件樹會隨滾動繼續載入。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",

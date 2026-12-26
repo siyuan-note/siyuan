@@ -6,7 +6,7 @@
 		"id": "20260612191214-ymtlxn2",
 		"title": "命令列",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1331,7 +1331,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618123823-higd400",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14494,7 +14494,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-hstf8yd",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14509,12 +14509,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-1rwm8ae",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先查詢複習集和卡片 ID。每次寫入都要為 "
+					"Data": "每次寫入都要為 "
 				},
 				{
 					"Type": "NodeTextMark",

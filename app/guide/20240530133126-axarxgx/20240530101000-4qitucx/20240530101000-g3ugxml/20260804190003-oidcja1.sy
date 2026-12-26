@@ -6,7 +6,7 @@
 		"id": "20260804190003-oidcja1",
 		"title": "OIDC ログイン",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -159,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804190011-ja0000c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -779,7 +779,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804190038-ja00013",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -793,21 +793,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804190039-ja00014",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "OIDC を有効にした後、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "検証して保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選択します。システムブラウザで実際のログインを完了し、クレームルールを満たした場合にのみ新しい設定が有効になります。検証に失敗した場合は以前の設定が維持されます。OIDC 設定を変更すると既存の OIDC セッションは無効になり、再ログインが必要です。"
+					"Data": "システムブラウザーでのログインに成功し、クレームルールを満たした場合にのみ新しい設定が有効になります。検証に失敗した場合は以前の設定が維持されます。OIDC 設定を変更すると既存の OIDC セッションは無効になります。"
 				}
 			]
 		},
@@ -817,7 +808,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804190040-ja00015",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -832,7 +823,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804190041-ja00016",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -846,7 +837,7 @@
 					},
 					"Properties": {
 						"id": "20260804190044-ja00019",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -854,12 +845,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804190045-ja0001a",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ローカルのデスクトップ版では、システムブラウザーで認証を済ませ、「SiYuan を開く」を選んで元のウィンドウに戻ります。"
+									"Data": "ローカルのデスクトップ版はシステムブラウザーで認証します。"
 								},
 								{
 									"Type": "NodeTextMark",

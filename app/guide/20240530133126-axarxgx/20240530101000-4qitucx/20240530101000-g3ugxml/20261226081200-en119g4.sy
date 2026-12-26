@@ -7,7 +7,7 @@
 		"title": "ノートブックとドキュメント",
 		"type": "doc",
 		"id": "20261226081200-en119g4",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -173,7 +173,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-o4ov788",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -188,12 +188,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-7ch8my5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "親文書を移動すると子文書も一緒に移動します。ドラッグ中に行が強調されたらその文書の下に、行間に線が出たら同じ階層に移動します。"
+					"Data": "親文書を移動すると子文書も一緒に移動します。"
 				}
 			]
 		},
@@ -280,7 +280,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-jyo7e3c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -309,17 +309,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-h04ca4l",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "ドロップ位置に注意してください。"
+					"Type": "NodeText",
+					"Data": "ピン留め欄の最上位ではショートカットの順序だけが変わります。"
 				},
 				{
-					"Type": "NodeText",
-					"Data": " ピン留め欄の最上位ではショートカットの順序だけが変わります。展開した子文書の間や強調された文書の上にドロップすると、元の文書の順序や場所が変わります。"
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "展開した子文書の間や文書の上にドロップすると、元の文書の順序や場所が変わります。"
 				}
 			]
 		},
@@ -342,7 +342,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-t0g3985",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -380,13 +380,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026142807-v29wp07",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ドキュメントツリーは必要に応じて読み込まれます。スクロールを続けると、アクセス可能なすべてのドキュメントを参照できます。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",

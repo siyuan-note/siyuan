@@ -7,7 +7,7 @@
 		"id": "20200923234731-h3zkwm2",
 		"title": "FAQ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1206,7 +1206,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220501231348-sx3l5qp",
-				"updated": "20261018005815"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1220,12 +1220,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017212429-ykfqzzo",
-				"updated": "20261018005815"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan simplifies block icons by default. For example, the first paragraph inside a list item may have no visible icon. Turn on "
+					"Data": "SiYuan hides some block icons by default, such as the icon for the first paragraph in a list item. To show them, enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1261,7 +1261,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open the menu for that paragraph or drag it by its icon."
+					"Data": "."
 				}
 			]
 		},
@@ -1339,7 +1339,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428222532-nfvnq4d",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1357,7 +1357,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210428222603-g1752n7",
-				"updated": "20261128162557"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1382,7 +1382,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Here are the main folders inside it."
+					"Data": "."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260613155453-sgecaav",
 		"title": "Field types",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1598,7 +1598,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-tvixbm7",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1622,20 +1622,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "You can type a date as 2027-8-6, 2027/8/6, 2027.8.6 or 20270806. Typing 930 in the time field gives 09:30."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-ldg4afw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-ldg4afw",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enter a complete time before saving."
 				}
 			]
 		},
@@ -1844,7 +1830,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-lridmci",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1876,12 +1862,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613155453-mux3rk0",
-				"updated": "20261016191345"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Rows are numbered from 1 in the current view. You can’t edit, sort or filter by this field. Sorting, filtering or deleting entries can change row numbers. Use another field for a permanent identifier."
+					"Data": "Row numbers follow the current view’s sort order and filters. You can’t edit, sort or filter by row number. Use a separate field for a permanent identifier."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20261122113000-9p4zt5b",
 		"title": "Резервное копирование данных",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lmd80hk",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,7 +29,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-xz251wv",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -45,7 +45,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в облако. Когда он понадобится, скачайте его на устройство."
+					"Data": " в облако."
 				}
 			]
 		},
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-u71zttg",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-jozitev",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -207,36 +207,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20261122113000-x5in3os",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-x5in3os",
-						"updated": "20261226112200"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-txtlceg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-txtlceg",
-								"updated": "20261226112200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Убедитесь, что снимок появился в списке облачных копий"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -362,7 +332,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-48l5kun",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -377,12 +347,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201173238-fqjg1cv",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте "
+					"Data": "Облачные снимки, скачанные из раздела "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -400,7 +370,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и переключитесь на "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -409,16 +379,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Найдите нужную метку в облачном списке и нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Скачать"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в её строке. После скачивания откройте снимок в локальном списке и проверьте содержимое."
+					"Data": ", можно просмотреть в списке локальных снимков."
 				}
 			]
 		},

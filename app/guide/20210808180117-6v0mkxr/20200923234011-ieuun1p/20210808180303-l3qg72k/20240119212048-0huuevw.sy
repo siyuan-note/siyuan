@@ -6,7 +6,7 @@
 		"id": "20240119212048-0huuevw",
 		"title": "Exclude content from search",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -80,26 +80,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212104-9fehl3c",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Set search filters"
-				}
-			]
-		},
-		{
-			"ID": "20240119212104-dx5x8bt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240119212104-dx5x8bt",
-				"updated": "20240119212108"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open or create the file for the search results you want to filter."
 				}
 			]
 		},
@@ -185,12 +171,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119212104-w5aqumm",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose the rule for the scope you want to hide. Replace the example path or ID with your own and paste that line into the appropriate file. Each line is a complete SQL filter condition. If you add several lines, SiYuan combines them with "
+					"Data": "Write one complete SQL filter condition per line in the configuration file. SiYuan combines the conditions with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -199,7 +185,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and applies all of them."
+					"Data": "."
 				}
 			]
 		},
@@ -399,12 +385,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105459-q4d3ttn",
-				"updated": "20261201183337"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Changes take effect about 30 seconds after saving. To show the results again, remove the rule and save."
+					"Data": "Changes take effect about 30 seconds after saving."
 				}
 			]
 		}

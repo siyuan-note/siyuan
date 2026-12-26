@@ -6,7 +6,7 @@
 		"id": "20260804171004-aiagt03",
 		"title": "AI agent",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -502,7 +502,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170109-sbl6g5j",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -516,12 +516,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170110-f3ewu2w",
-				"updated": "20261128151248"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before asking the agent to change notes, initialize your local data repository key. You don’t need a cloud account. Without a key, you can still read and search. SiYuan creates a snapshot before the first write in each turn. If that fails, it blocks the write. Fix the problem, select Restore draft on the error card and check the message, references and attachments before resending. To roll back, use the snapshot notice in the conversation."
+					"Data": "Before the agent can change notes, initialize the local data repository key. No cloud account is needed. Without a key, the agent can still read and search. SiYuan takes a snapshot before the first write in each turn so you can roll back that turn from the conversation. If the snapshot fails, writes stop and you can recover the draft from the error card."
 				}
 			]
 		},
@@ -559,7 +559,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170039-x813t3f",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -601,12 +601,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261115062149-nb4deva",
-				"updated": "20261128151248"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When the app loses focus or is hidden, pending approvals, unanswered questions, and normally completed replies can trigger system notifications. Delivery depends on the client and system notification permissions. Actions that require the original client may fail if it disconnects. If the outcome is unclear, check whether the action took effect before trying again. Existing timeouts still apply. Tasks do not resume automatically after a kernel restart."
+					"Data": "When SiYuan is in the background, system notifications can alert you to pending approvals, questions or completed replies. Actions that need the original client may fail if it disconnects. Check the outcome before retrying. Time limits still apply, and tasks do not resume after a kernel restart."
 				}
 			]
 		},
@@ -615,12 +615,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261115103438-l8lubnb",
-				"updated": "20261128151248"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "While SiYuan is running on Windows, click a pending approval notification to return to the conversation. Opening it neither approves the action nor sends your draft."
+					"Data": "On Windows, opening an approval notification returns to the session without approving the action or sending the draft."
 				}
 			]
 		},
@@ -643,12 +643,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111083018-6202b92",
-				"updated": "20261128151248"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you see an interruption notice or reach the tool limit, check what the agent has already changed before continuing. Completed actions stay in effect."
+					"Data": "Completed changes remain in effect if a task is interrupted or reaches the tool call limit."
 				}
 			]
 		},
@@ -658,7 +658,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170044-lg8yc4o",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -672,12 +672,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170045-hc1s8m8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After syncing, you can review messages, references, tool calls and results on other devices. If the session has changed elsewhere when you send a message, the agent tries to reload the saved conversation. Review your draft before sending it again."
+					"Data": "After syncing, you can review messages, references, tool calls and results on other devices. If the session has changed elsewhere when you send a message, the agent tries to reload the saved conversation."
 				}
 			]
 		},
@@ -1527,7 +1527,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170054-1c4wqjk",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1650,12 +1650,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026182137-wjxw9c7",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The agent loads tools from external MCP services as a task needs them. Name a service in your message to request it. Tool selection starts afresh with each message. Disabled tools stay unavailable, and actions that require confirmation still prompt you."
+					"Data": "The agent chooses external MCP tools for each message. To request a specific service, name it in the message."
 				}
 			]
 		},

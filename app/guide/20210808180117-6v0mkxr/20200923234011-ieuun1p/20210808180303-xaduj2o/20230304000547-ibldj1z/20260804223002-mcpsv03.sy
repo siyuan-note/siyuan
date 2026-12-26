@@ -6,7 +6,7 @@
 		"id": "20260804223002-mcpsv03",
 		"title": "MCP service",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -278,7 +278,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223103-mcpen03",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -417,12 +417,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223107-mcpen07",
-				"updated": "20260804230000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This is a generic configuration example. Configuration file locations and field names vary among MCP clients, so follow the client documentation. The essential settings are the Streamable HTTP URL and the authentication header."
+					"Data": "MCP clients vary in file location and field names. The essential settings are the Streamable HTTP URL and the authentication header."
 				}
 			]
 		},
@@ -431,12 +431,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-jbqxho1",
-				"updated": "20261128151227"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "After connecting, check that the client lists SiYuan tools, then request a known note and verify its content and workspace. Do not use deletion or bulk writes as the first connection test."
+					"Data": "To verify the workspace on the first connection, ask the client to read a familiar note. Avoid testing with deletions or bulk writes."
 				}
 			]
 		},
@@ -445,7 +445,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260926135700-qwphgrd",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -515,12 +515,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260926135700-qek3gz7",
-				"updated": "20260926135700"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Register a client using its name and the exact callback URL shown by the MCP client, such as ChatGPT. Save the client ID and secret immediately; the secret is displayed only once. Enter both in the client’s OAuth connection settings, connect to the MCP address, sign in to SiYuan and confirm authorization. Dynamic client registration is not supported."
+					"Data": "SiYuan does not support dynamic client registration. Register the exact callback URL provided by the MCP client. Use the client ID and secret in its OAuth settings. Save the secret immediately because it is shown only once."
 				}
 			]
 		},

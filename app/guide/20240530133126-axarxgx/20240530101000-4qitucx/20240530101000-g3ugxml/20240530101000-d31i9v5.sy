@@ -7,7 +7,7 @@
 		"id": "20240530101000-d31i9v5",
 		"title": "インポートとエクスポート",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-058gztf",
 				"id": "20240530101000-ouqp9ym",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -81,7 +81,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-cuv9a2y",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -96,12 +96,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183305-ccj4o8n",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定だけを移す場合は、移行元の "
+					"Data": "設定の移行には "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -128,7 +128,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -137,7 +137,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を使い、移行先でアーカイブを読み込みます。確定すると該当する設定が上書きされます。完了後にアプリを開き直してください。"
+					"Data": " を使います。アーカイブを読み込むと、移行先のワークスペースの該当する設定が上書きされます。読み込み後にアプリを開き直してください。"
 				}
 			]
 		},
@@ -743,7 +743,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614201218-j16bj6l",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -757,7 +757,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614201218-7jwr68y",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -767,7 +767,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -776,7 +776,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選ぶと、アーカイブの種類が判別されます。文書の場合は開いているノートブックを選びます。特定の文書の下に取り込むには、親文書のメニューから "
+					"Data": " で文書のアーカイブを取り込むには、取り込み先のノートブックを開いておきます。特定の文書の下に取り込む場合は、親文書のメニューの "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -794,7 +794,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選びます。"
+					"Data": " を使います。"
 				}
 			]
 		},
@@ -848,7 +848,7 @@
 			"Properties": {
 				"ID": "20240530101000-muh0lww",
 				"id": "20240530101000-jiji166",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -878,7 +878,7 @@
 			"Properties": {
 				"ID": "20240530101000-j0qj7jj",
 				"id": "20240530101000-76aygoj",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -907,30 +907,12 @@
 			"Properties": {
 				"ID": "20240530101000-v8rvgoz",
 				"id": "20240530101000-lft59vs",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エクスポート時のレイアウトをコピーするには、エディター右上の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "プレビューモードに切り替える"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選び、プレビューから必要な部分をコピーします。"
+					"Data": "エクスポート時のレイアウトを保つには、エクスポートプレビューからコピーします。"
 				}
 			]
 		},
@@ -1093,7 +1075,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-c29roy8",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1182,21 +1164,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261118183342-w3t8s5f",
-				"updated": "20261118183342"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップの PDF エクスポートプレビューで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ページ分割"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " をオンにし、"
+					"Data": "デスクトップの PDF エクスポートプレビューでは、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1205,7 +1178,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で見出しレベルを選択します。"
+					"Data": " には "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ページ分割"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が必要です。同じ文書内で連続する見出しは同じページにまとまります。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1214,7 +1196,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると、直前のドキュメントが見出しで終わる場合でも、タイトルが選択したレベルに該当するサブドキュメントは新しいページから始まります。同じドキュメント内で本文を挟まない連続した見出しは同じページに配置されます。"
+					"Data": " が有効な場合、指定したレベルに該当するサブドキュメントのタイトルは新しいページから始まります。"
 				}
 			]
 		},

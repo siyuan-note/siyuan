@@ -6,7 +6,7 @@
 		"id": "20210127202655-2334vvv",
 		"title": "PDF 标注",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-y03qfjw",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源中打开作为"
+					"Data": "在思源中阅读 PDF "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -30,7 +30,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "插入的 PDF。高亮一段文字时，思源会自动复制标注引用。把它粘贴到读书笔记里，日后就能从笔记跳回原文。"
+					"Data": "时，给文字加上高亮会自动复制指向原文的标注引用。"
 				}
 			]
 		},
@@ -134,7 +134,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261201183337-jwxbo0r",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -189,12 +189,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261027103930-yptymdx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一份 PDF 在多处打开时，对不同标注的修改会自动合并。如果另一处已修改或删除同一条标注，思源会停止保存。请先复制要保留的内容，再按提示重新打开 PDF。"
+					"Data": "同一份 PDF 在多处打开时，对不同标注的修改会自动合并。如果另一处已修改或删除同一条标注，思源会停止保存。请先复制要保留的内容，再重新打开 PDF。"
 				}
 			]
 		}

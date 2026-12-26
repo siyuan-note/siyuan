@@ -6,7 +6,7 @@
 		"id": "20261101145217-38d4623",
 		"title": "Standalone Markdown editor",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -324,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-73f343e",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -338,30 +338,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-d4abb18",
-				"updated": "20261103224054"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The editor saves writable files when you pause typing. For a new document, set a location with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " first."
+					"Data": "The editor saves writable files when you pause typing. Autosave starts after the first manual save for a new document."
 				}
 			]
 		},
@@ -427,7 +409,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-94c2a68",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -441,30 +423,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-4cb46a7",
-				"updated": "20261101145217"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Save the document first. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Insert image"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose an image and a location for its copy. Use the same drive as the document and a new filename. Android may ask for access to the document’s folder."
+					"Data": "Save the document before inserting images. Image copies must be on the same drive as the document and cannot overwrite existing files. Android may require access to the document’s folder."
 				}
 			]
 		},
@@ -543,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-881e5bd",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -603,12 +567,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-945689a",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The standalone editor can open and save UTF-8 files up to 8 MiB. Files over 256 KiB open in source mode without a preview. Reduce the file to 256 KiB or less to use rich-text mode again."
+					"Data": "The standalone editor opens and saves UTF-8 files up to 8 MiB. Files over 256 KiB are limited to source mode without a preview."
 				}
 			]
 		},
@@ -617,12 +581,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-9qwv731",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Recovery drafts have separate limits of 16 MiB per draft, 256 MiB in total, and 1,024 drafts. If a draft exceeds the file limit, copy its contents elsewhere or shorten it to 8 MiB or less before saving it back. Reaching a draft limit shows an error. Existing drafts are kept and do not expire."
+					"Data": "Recovery drafts have separate limits of 16 MiB per draft, 256 MiB in total, and 1,024 drafts. If a draft exceeds the file limit, copy its contents elsewhere or shorten it to 8 MiB or less before saving it back. Existing drafts are kept and do not expire."
 				}
 			]
 		},

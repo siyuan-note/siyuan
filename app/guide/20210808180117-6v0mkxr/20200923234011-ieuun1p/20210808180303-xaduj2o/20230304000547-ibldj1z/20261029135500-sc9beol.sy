@@ -6,7 +6,7 @@
 		"id": "20261029135500-sc9beol",
 		"title": "Long-term memory",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-o6zwzu7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029135500-3w6vu14",
-				"updated": "20261029135500"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Long-term memory lets the agent remember preferences and decisions across chats in the same workspace. For example, tell it once how you like your weekly reports structured. Memory keeps selected details, so it cannot serve as a backup of your chats or notes."
+					"Data": "Long-term memory lets the agent remember preferences and decisions across chats in the same workspace. Memory keeps selected details, so it cannot serve as a backup of your chats or notes."
 				}
 			]
 		},
@@ -254,7 +254,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-w46deg2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -269,21 +269,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029051700-mlne86v",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Memory summary"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", describe what to add or correct, choose "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -292,7 +283,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", and check the overview. It shows a selection of verified information. You cannot browse individual records here."
+					"Data": " in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Memory summary"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to add or correct memories. The overview shows only a selection of verified information."
 				}
 			]
 		},
@@ -315,12 +315,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029051700-jksxqku",
-				"updated": "20261128151918"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Closing the manager leaves the task running until it finishes or times out. The manager checks for the result automatically. A failed status check won’t repeat a paid request. Resubmit only if the task can’t be recovered. If the model is unavailable, check its settings. The overview may still show the previous result."
+					"Data": "Closing the manager leaves the task running until it finishes or times out. A failed status check won’t repeat a paid request. Resubmit only if the task can’t be recovered. If the model is unavailable, the overview may still show the previous result."
 				}
 			]
 		},
@@ -329,7 +329,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-i0ahy0t",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -344,12 +344,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029051700-2hw0xe9",
-				"updated": "20261128151227"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To forget a specific memory, submit a separate direct request in Memory summary, for example “Forget my preference for starting project reports with conclusions.” Do not combine forgetting with additions. Quoted, ambiguous or clear-all requests do not authorize deletion. The selected model checks the target again, which may incur additional charges; review the result rather than assuming every request succeeds."
+					"Data": "To forget a specific memory, submit a separate direct request in Memory summary, for example “Forget my preference for starting project reports with conclusions.” Do not combine forgetting with additions. Quoted, ambiguous or clear-all requests do not authorize deletion. The selected model checks the target again, which may incur additional charges."
 				}
 			]
 		},
@@ -358,12 +358,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-nexpdgt",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the target is unclear, try again with a more specific request. Forgetting “Put conclusions first” keeps other preferences from the same source and does not create a new preference for putting conclusions last."
+					"Data": "Forgetting “Put conclusions first” keeps other preferences from the same source and does not create a new preference for putting conclusions last."
 				}
 			]
 		},
@@ -386,7 +386,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-ciqz2lr",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -401,7 +401,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261031130026-rmaubcg",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -415,7 +415,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", choose "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -424,7 +424,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". After confirmation, SiYuan stops writing memories and removes the records and summary. Source notes, conversations, backups, and withdrawal markers remain. Clearing memory makes no model calls. If cleanup is incomplete, memory stays off and you can retry."
+					"Data": " also removes the summary. Source notes, conversations, backups, and withdrawal markers are kept. Clearing memory makes no model calls. If cleanup is incomplete, memory stays off and you can retry."
 				}
 			]
 		},

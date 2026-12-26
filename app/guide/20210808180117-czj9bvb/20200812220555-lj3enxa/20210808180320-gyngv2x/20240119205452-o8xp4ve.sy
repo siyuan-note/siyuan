@@ -6,7 +6,7 @@
 		"id": "20240119205452-o8xp4ve",
 		"title": "忽略索引",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119205942-35rq58s",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -247,12 +247,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240202105353-qaj8ahd",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存配置文件后，打开 "
+					"Data": "添加、修改或删除忽略规则后，需执行 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -288,7 +288,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。要让文档重新参与搜索，请移除对应规则，保存文件，再重建一次索引。"
+					"Data": " 才能生效。"
 				}
 			]
 		}

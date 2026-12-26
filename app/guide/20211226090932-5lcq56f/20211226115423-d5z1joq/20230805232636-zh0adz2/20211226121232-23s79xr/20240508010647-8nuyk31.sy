@@ -6,7 +6,7 @@
 		"id": "20240508010647-8nuyk31",
 		"title": "收件箱",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -129,7 +129,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240508010825-saua2mg",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -146,7 +146,7 @@
 			},
 			"Properties": {
 				"id": "20240508010825-zwyfsd0",
-				"updated": "20260809232000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -286,7 +286,7 @@
 					},
 					"Properties": {
 						"id": "20240508010825-vct5bio",
-						"updated": "20240508010825"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -294,12 +294,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508010825-v2yx4o9",
-								"updated": "20240508010825"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在公眾號右下角綁定帳號"
+									"Data": "在公眾號選單中綁定帳號"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20260804171003-semnt02",
 		"title": "語意搜尋",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -299,7 +299,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170142-5q0v08u",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -313,7 +313,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170143-zw7lm5z",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -336,7 +336,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 目錄算起，子文件的路徑包含各層父文件的 ID。下方兩行分別排除一篇文件和整個筆記本。請選擇需要的一行，換成自己的 ID。"
+					"Data": " 目錄算起，子文件的路徑包含各層父文件的 ID。下方兩行分別排除一篇文件和整個筆記本。"
 				}
 			]
 		},
@@ -410,7 +410,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170132-sxaeb6u",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -420,30 +420,16 @@
 			]
 		},
 		{
-			"ID": "20261128150301-icxqzos",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-icxqzos",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先檢查筆記本、路徑和區塊類型等篩選條件，再查看嵌入索引。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170137-ocxpd0x",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170137-ocxpd0x",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次建立索引可能需要較長時間。可在 "
+					"Data": "可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,12 +465,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170159-bpjyo41",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以 UTF-8 編碼計算，內文少於 7 位元組或超過 12,000 位元組的區塊會被略過。重試失敗的區塊時，不會處理這些內容。"
+					"Data": "以 UTF-8 編碼計算，內文少於 7 位元組或超過 12,000 位元組的區塊會被略過。"
 				}
 			]
 		},
@@ -493,12 +479,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170139-kgq6d7b",
-				"updated": "20260804180000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果有區塊處理失敗，請檢查模型設定和網路連線，再到索引進度中重試。思源只會重新處理失敗的區塊。"
+					"Data": "索引進度中的重試只處理失敗的區塊。"
 				}
 			]
 		},

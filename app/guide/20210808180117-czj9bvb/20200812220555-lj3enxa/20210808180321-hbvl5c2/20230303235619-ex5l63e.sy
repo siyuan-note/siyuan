@@ -6,7 +6,7 @@
 		"id": "20230303235619-ex5l63e",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-jvxb09n",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -79,7 +79,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170014-dyy6uax",
-				"updated": "20260804180000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -95,7 +95,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。比如，搜「项目推迟了」，也能找到写着「交付日期后移」的笔记。"
+					"Data": "。"
 				}
 			]
 		},
@@ -421,7 +421,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-f53lzwu",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -435,12 +435,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170010-nnv0eos",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从划选工具栏或块标菜单打开 "
+					"Data": "从划选工具栏或块标菜单使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -449,7 +449,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，例如请模型「用一句话概括这段内容」。模型会收到来源块 ID，处理选中文字时还会收到上下文。核对结果后再插入笔记。"
+					"Data": " 时，模型会收到来源块 ID。处理选中文字时，还会发送上下文。"
 				}
 			]
 		},
@@ -481,12 +481,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170003-o25pazf",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "输入的指令只执行一次。常用指令可以存到 "
+					"Data": "常用指令可以存到 "
 				},
 				{
 					"Type": "NodeTextMark",

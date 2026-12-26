@@ -6,7 +6,7 @@
 		"id": "20230304000547-ibldj1z",
 		"title": "Artificial intelligence",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-qss2syl",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -79,7 +79,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170014-l77yxmp",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -95,7 +95,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " when you remember the idea but not the wording. Searching for “the project was delayed” can find a note saying “delivery was pushed back”."
+					"Data": " when you remember the idea but not the wording."
 				}
 			]
 		},
@@ -426,7 +426,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-24z0hpx",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -440,12 +440,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170010-wxcjvxu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
+					"Data": "Using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -454,7 +454,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the selection toolbar or block menu. Try “Summarize this passage in one sentence.” The model receives the source block ID and, for selected text, the surrounding context. Check the result before inserting it into your note."
+					"Data": " from the selection toolbar or block menu sends the source block ID to the model. For selected text, the model also receives the surrounding context."
 				}
 			]
 		},
@@ -477,12 +477,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170003-yv7k3qb",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "An instruction you type runs once. Save recurring instructions under "
+					"Data": "Save recurring instructions under "
 				},
 				{
 					"Type": "NodeTextMark",

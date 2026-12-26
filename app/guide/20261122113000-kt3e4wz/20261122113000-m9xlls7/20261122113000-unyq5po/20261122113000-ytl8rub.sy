@@ -6,7 +6,7 @@
 		"id": "20261122113000-ytl8rub",
 		"title": "Интерфейс командной строки",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1344,7 +1344,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-thj625c",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14348,7 +14348,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-8jsbwq7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14363,12 +14363,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-kmvec8x",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Сначала найдите ID набора и карточек. Для каждой записи задайте уникальный "
+					"Data": "Для каждой записи задайте уникальный "
 				},
 				{
 					"Type": "NodeTextMark",

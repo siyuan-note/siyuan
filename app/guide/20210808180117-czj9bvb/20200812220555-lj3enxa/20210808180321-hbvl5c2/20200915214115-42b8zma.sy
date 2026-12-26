@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -37,13 +37,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016111305-abzr9w1",
-				"updated": "20261223170307"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -51,7 +47,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中输入 OCR 从图片中识别出的几个字，就能找到图片所在的块。要搜索附件正文，请参考"
+					"Data": " 能通过 OCR 识别出的文字找到图片所在的块。搜索附件正文请参阅"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1149,7 +1145,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230604115545-plxx5iu",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1245,12 +1241,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105133656-ue5qny7",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在文档或数据库中预览图片时，选择「复制图片地址」可得到本地图片的 "
+					"Data": "在文档或数据库的图片预览中，「复制图片地址」可取得本地图片的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1259,7 +1255,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 路径，用它可以搜索引用这张图片的位置。"
+					"Data": " 路径。"
 				}
 			]
 		},
@@ -1341,7 +1337,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230117002036-vmc0mx4",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1466,7 +1462,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20230202231304-22lvszc",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1731,12 +1727,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230117002511-ex9qrjy",
-				"updated": "20261001000112"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "开启自动识别后，思源会处理还没有识别结果的图片。之后搜图片里的文字就能找到图片。遇到临时错误，思源会在 10 分钟后重试。图片过大或格式不受支持时会跳过。更换图片、调整设置或重新开启自动识别后，思源会再试一次。也可以随时手动重试。"
+					"Data": "自动识别只处理尚无识别结果的图片。临时错误会在 10 分钟后重试。图片过大或格式不受支持时，思源会跳过该图片，直到更换图片、调整设置或重新开启自动识别。也可随时手动重试。"
 				}
 			]
 		},
@@ -1862,7 +1858,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230414202710-a51lo76",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1876,12 +1872,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230117003118-da7wjvx",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从图片菜单编辑 OCR 文本，保存后所有引用这张图片的块都会更新，搜索也会采用新文字。"
+					"Data": "修改图片的 OCR 文本会同时更新所有引用这张图片的块和搜索结果。"
 				}
 			]
 		},

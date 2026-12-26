@@ -6,7 +6,7 @@
 		"id": "20260804190001-oidctw1",
 		"title": "OIDC 登入",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -159,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804130011-tw0000c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -801,7 +801,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804130038-tw00013",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -815,21 +815,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804130039-tw00014",
-				"updated": "20260804193000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "驗證並儲存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，在系統瀏覽器中用允許的帳號登入。只有登入成功並透過准入規則，新設定才會生效。驗證失敗時仍用原設定。修改 OIDC 設定後，已有 OIDC 會話會失效，需要重新登入。"
+					"Data": "只有在系統瀏覽器中成功登入並通過准入規則，新設定才會生效。驗證失敗時仍使用原設定。修改 OIDC 設定會讓現有的 OIDC 工作階段失效。"
 				}
 			]
 		},
@@ -839,7 +830,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804130040-tw00015",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -854,7 +845,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804130041-tw00016",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -868,7 +859,7 @@
 					},
 					"Properties": {
 						"id": "20260804130044-tw00019",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -876,12 +867,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804130045-tw0001a",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "本機桌面版會開啟系統瀏覽器。完成驗證後，選擇「開啟思源」回到原視窗。桌面版"
+									"Data": "本機桌面版透過系統瀏覽器驗證。桌面版"
 								},
 								{
 									"Type": "NodeTextMark",

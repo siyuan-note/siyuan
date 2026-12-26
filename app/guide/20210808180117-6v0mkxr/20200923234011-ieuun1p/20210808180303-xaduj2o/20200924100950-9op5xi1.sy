@@ -7,7 +7,7 @@
 		"id": "20200924100950-9op5xi1",
 		"title": "Shortcuts",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -71,7 +71,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201227133532-44ubczo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2276,7 +2276,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260928091724-k4kqt58",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -2290,12 +2290,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260928085827-jxtln5i",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On desktop, the tab switcher lists the tabs in the active pane in tab bar order. Open it from the command panel or assign a shortcut under "
+					"Data": "On desktop, the tab switcher lists only tabs in the active pane. Open it from the command palette or assign a shortcut under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2730,7 +2730,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210106154056-koo4wdj",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -9342,7 +9342,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260921105011-4zeuyl4",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -9357,12 +9357,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261018163000-tgvsr1a",
-				"updated": "20261022132341"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Press Esc on the canvas to return to reading and let the document receive wheel input. If a node editor or relationship-line drag is active, Esc first finishes or cancels that operation. Esc also leaves multi-select mode. In full screen, Esc exits full screen."
+					"Data": "Esc returns the canvas to reading mode. It first exits node editing, relationship-line dragging, multiple selection or full screen if active."
 				}
 			]
 		},
@@ -10239,12 +10239,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261001015635-5eooc5g",
-				"updated": "20261001015635"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When a mind map resize handle has keyboard focus, use the arrow keys to adjust its width or height by 10 px, or hold "
+					"Data": "When a mind map resize handle has focus, use the arrow keys to resize it. Hold "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10253,7 +10253,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " with an arrow key for 1 px steps. These keys apply only to the focused resize handle. Press "
+					"Data": " for finer adjustments or press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10262,7 +10262,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " during a drag to cancel resizing."
+					"Data": " to cancel a drag."
 				}
 			]
 		},
@@ -10272,26 +10272,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210106154319-jeh8w1g",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Tables"
-				}
-			]
-		},
-		{
-			"ID": "20261010201951-9uwktyc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261010201951-9uwktyc",
-				"updated": "20261010201951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "At a table cell boundary, arrow keys move to the adjacent cell. If there is no cell in that direction, they move to the surrounding document content; at a document boundary, the cell remains focused."
 				}
 			]
 		},
@@ -11236,7 +11222,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-pfrny4c",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -11251,12 +11237,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-dh6bex8",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use Left and Right to move focus along a top tab bar, or Up and Down for a tab bar on the left. Up and Down can also move between adjacent blocks, the tab title and its body. Press "
+					"Data": "Up and Down can also move between adjacent blocks, the tab title and its body. Press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -14985,7 +14971,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-d3b5f19",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14999,12 +14985,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101153939-e623b7d",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "These shortcuts switch modes in the standalone Markdown editor. With a mobile device and an external keyboard, use "
+					"Data": "With a mobile device and an external keyboard, use "
 				},
 				{
 					"Type": "NodeTextMark",

@@ -6,7 +6,7 @@
 		"id": "20260903150000-s4hctea",
 		"title": "Connect to a remote kernel",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -71,7 +71,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908100358-97gqv2l",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -118,12 +118,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100358-67icxqc",
-				"updated": "20261128145920"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Switching connections saves and safely closes the open workspaces, then automatically restarts the desktop client with the selected connection. It does not stop or restart remote kernels. Wait for saving and shutdown to finish."
+					"Data": "Switching connections saves and safely closes the open workspaces, then automatically restarts the desktop client with the selected connection. It does not stop or restart remote kernels."
 				}
 			]
 		},

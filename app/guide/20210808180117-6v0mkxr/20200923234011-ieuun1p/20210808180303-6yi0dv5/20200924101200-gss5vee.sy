@@ -6,7 +6,7 @@
 		"id": "20200924101200-gss5vee",
 		"title": "Navigate between content blocks",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -40,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428225947-bkizd86",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -61,7 +61,7 @@
 			},
 			"Properties": {
 				"id": "20210428225949-bxqb5mb",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -77,7 +77,7 @@
 					},
 					"Properties": {
 						"id": "20210428225949-q8mwfo8",
-						"updated": "20260809232000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -85,12 +85,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210428225949-m2e7vgq",
-								"updated": "20260809232000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "To work on one block at a time, choose Focus from its block menu. For embedded content the path ends at the embed. You can focus on the embed or open the source document"
+									"Data": "Choose Focus from the block menu to work on a single block"
 								}
 							]
 						}
@@ -109,7 +109,7 @@
 					},
 					"Properties": {
 						"id": "20210428225949-em0qjd7",
-						"updated": "20261226112200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -117,12 +117,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210428225949-vmw0m2j",
-								"updated": "20261226112200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The breadcrumb trail at the top of the editor shows the path from the document to the current block"
+									"Data": "For embedded content, the breadcrumb trail ends at the embed block. To focus on an individual block inside it, open the source document"
 								}
 							]
 						}
@@ -251,7 +251,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101210-3qfiiat",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -351,7 +351,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020212341-idextig",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -392,7 +392,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " enabled, the panel below the document lists both backlinks and mentions. It hides automatically when both lists are empty."
+					"Data": " enabled, the panel appears only when there are backlinks or mentions."
 				}
 			]
 		},
@@ -463,7 +463,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261022133332-4f7jodf",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -523,13 +523,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022133332-hnpzneg",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To clear only the database conditions, choose "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -537,7 +533,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the database menu. Other source filters remain active."
+					"Data": " in the database menu clears only the database conditions. Other source filters stay active."
 				}
 			]
 		},

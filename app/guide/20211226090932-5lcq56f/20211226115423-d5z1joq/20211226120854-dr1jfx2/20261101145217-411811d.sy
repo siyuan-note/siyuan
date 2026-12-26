@@ -6,7 +6,7 @@
 		"id": "20261101145217-411811d",
 		"title": "獨立 Markdown 編輯器",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -324,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-6f04100",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -338,30 +338,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-fee4d83",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "停止輸入後，編輯器會自動儲存可寫檔案。新文件需先用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "儲存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 選定儲存位置。"
+					"Data": "暫停輸入後，可寫入的檔案會自動儲存。新文件需要先手動儲存一次。"
 				}
 			]
 		},
@@ -427,7 +409,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-4e9344c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -441,30 +423,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-257c32d",
-				"updated": "20261101145217"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先儲存文件，再用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插入圖片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 選擇圖片和副本的儲存位置。副本須與文件在同一磁碟機下，不能覆蓋已有檔案。Android 上可能還需授權存取文件所在的資料夾。"
+					"Data": "插入圖片前須先儲存文件。圖片副本必須與文件在同一磁碟機，且不能覆寫現有檔案。Android 上可能還需授權存取文件所在的資料夾。"
 				}
 			]
 		},
@@ -543,7 +507,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-40822f6",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -603,12 +567,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-27cf85a",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "獨立編輯器可開啟及儲存不超過 8 MiB 的 UTF-8 檔案。超過 256 KiB 時，目前檔案會切換為原始碼模式並關閉預覽；縮小到此範圍後，可重新使用富文字模式。"
+					"Data": "獨立編輯器可以開啟及儲存不超過 8 MiB 的 UTF-8 檔案。超過 256 KiB 時只支援原始碼模式，無法預覽。"
 				}
 			]
 		},
@@ -617,12 +581,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-gwh9i0u",
-				"updated": "20261201155052"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "復原草稿另有上限：每篇 16 MiB，合計 256 MiB，最多 1024 筆。草稿太大時，可先複製內容，或縮減至 8 MiB 以內再存回檔案。達到草稿上限時會收到提示，尚未復原的草稿會保留，也不會自動過期。"
+					"Data": "復原草稿另有上限：每篇 16 MiB，合計 256 MiB，最多 1024 筆。草稿太大時，可先複製內容，或縮減至 8 MiB 以內再存回檔案。尚未復原的草稿會保留，也不會自動過期。"
 				}
 			]
 		},

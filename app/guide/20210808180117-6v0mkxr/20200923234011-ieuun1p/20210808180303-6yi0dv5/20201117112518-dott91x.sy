@@ -6,7 +6,7 @@
 		"id": "20201117112518-dott91x",
 		"title": "Embed content blocks",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120448-6jnrawi",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -33,12 +33,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210111230452-5lclhuo",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To see tasks from several notes in one place, add an embedded block. Enter a query, and SiYuan displays the matching blocks there."
+					"Data": "To see tasks from several notes in one place, add an embedded block."
 				}
 			]
 		},
@@ -864,7 +864,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260612202529-iytdii0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1527,7 +1527,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202529-f1btjt3",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1544,7 +1544,7 @@
 			},
 			"Properties": {
 				"id": "20260612202529-xxa1lw6",
-				"updated": "20261016111305"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -1657,7 +1657,7 @@
 					},
 					"Properties": {
 						"id": "20260612202529-2ju81sc",
-						"updated": "20261016111305"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -1665,12 +1665,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260612202529-itlebo8",
-								"updated": "20261016111305"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If the array has no blocks to display, you’ll see a message that no blocks were found. If the script returns something other than an array, SiYuan keeps the content the script created. Script errors appear in the embed block"
+									"Data": "If the script returns something other than an array, SiYuan keeps the content the script created"
 								}
 							]
 						}

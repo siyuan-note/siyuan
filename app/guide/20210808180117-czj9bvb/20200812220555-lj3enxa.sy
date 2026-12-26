@@ -7,7 +7,7 @@
 		"id": "20200812220555-lj3enxa",
 		"title": "请从这里开始",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -61,7 +61,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225220955-f8lsff2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20201225220955-l154bn4",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -149,7 +149,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-4726dvh",
-						"updated": "20261226081200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -157,12 +157,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-hutf28a",
-								"updated": "20261226081200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "沿着"
+									"Data": "沿"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -173,7 +173,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "回到「会议记录」。在"
+									"Data": "回到「会议记录」，从"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -184,7 +184,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "面板里，可以看到「项目计划」中引用这段话的位置"
+									"Data": "面板查看「项目计划」中引用这段话的位置"
 								}
 							]
 						}
@@ -201,7 +201,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-5wi5wi0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -320,7 +320,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-t5xto3f",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -361,7 +361,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，输入功能名称。菜单或按钮被隐藏时，可以"
+					"Data": "。菜单或按钮被隐藏时，可以"
 				},
 				{
 					"Type": "NodeTextMark",

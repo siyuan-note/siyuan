@@ -6,7 +6,7 @@
 		"id": "20240530101000-ei5t6tt",
 		"title": "人工知能",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-bsl73zy",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170014-lqjf1yr",
-				"updated": "20260804180000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -91,7 +91,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を使います。「プロジェクトが遅れた」で「納期を延期した」と書いたノートも探せます。"
+					"Data": " を使います。"
 				}
 			]
 		},
@@ -418,7 +418,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170002-b4z0hyu",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -432,12 +432,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170010-5uzk823",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "選択ツールバーやブロックメニューの "
+					"Data": "選択ツールバーやブロックメニューで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -446,7 +446,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から「この文章を一文で要約して」と頼んでみてください。モデルには元のブロック ID が渡り、一部を選択した場合は前後の文章も送られます。ノートに挿入する前に結果を確認してください。"
+					"Data": " を使うと、元のブロック ID がモデルに送信されます。選択したテキストを処理する場合は前後の文脈も送信されます。"
 				}
 			]
 		},
@@ -469,12 +469,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170003-20kw3md",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "入力した指示は一度だけ実行されます。よく使う指示は "
+					"Data": "よく使う指示は "
 				},
 				{
 					"Type": "NodeTextMark",

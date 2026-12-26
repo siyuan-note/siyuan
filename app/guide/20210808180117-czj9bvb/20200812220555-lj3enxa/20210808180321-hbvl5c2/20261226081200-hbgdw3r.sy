@@ -7,7 +7,7 @@
 		"title": "笔记本和文档",
 		"type": "doc",
 		"id": "20261226081200-hbgdw3r",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -182,7 +182,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-6scmd02",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -197,12 +197,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-fd93vdv",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动父文档时，子文档会一起移动。拖到高亮的文档行上会成为它的子文档，拖到两行之间的插入线处则与它们同级。"
+					"Data": "移动父文档时，子文档会一起移动。"
 				}
 			]
 		},
@@ -293,7 +293,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-nrp8dxz",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -322,17 +322,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-5mvqnzt",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "拖动前看清插入线的位置。"
+					"Type": "NodeText",
+					"Data": "在置顶区顶层拖动文档只会调整入口顺序。展开置顶文档后，"
 				},
 				{
-					"Type": "NodeText",
-					"Data": "在置顶区顶层调整顺序只会移动入口。展开置顶文档后，在子文档之间拖动或拖到某一行上，会改变原文档的顺序或位置。"
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "在子文档之间拖动或拖到文档上会改变原文档的顺序或位置。"
 				}
 			]
 		},
@@ -355,7 +355,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-yv5nu7n",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -393,13 +393,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261026142807-hsk7yl5",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文档树会随滚动继续加载。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",

@@ -6,7 +6,7 @@
 		"id": "20210505163537-oo97zov",
 		"title": "剪藏",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210505163537-f04zpvo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "直接复制网页内容粘贴到思源时，图片可能仍指向原网站。要离线查看，在文档的 "
+					"Data": "粘贴的网页图片可能仍指向原网站。离线查看前，可用文档菜单中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 菜单中选择 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再检查是否有下载失败的图片。"
+					"Data": " 保存图片。"
 				}
 			]
 		},
@@ -70,12 +70,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211019234857-y3dcex1",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先在扩展选项中填写思源的 API token，可在 "
+					"Data": "扩展需要 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -111,7 +111,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中查看。令牌允许读写笔记，请勿泄露。剪藏片段时，用右键菜单将选区复制到思源，再粘贴到笔记里。要保存整篇文章，从扩展直接发送即可。"
+					"Data": " 中的令牌。令牌允许读写笔记，请勿泄露。可从右键菜单复制选中的内容，整篇文章可从扩展直接发送。"
 				}
 			]
 		},

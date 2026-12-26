@@ -7,7 +7,7 @@
 		"id": "20240530101000-gc0tuyd",
 		"title": "データバックアップ",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240530101000-1071qb0",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -30,7 +30,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614145039-oghhabl",
-				"updated": "20261211132203"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -46,7 +46,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "をクラウドにアップロードします。必要になったら、端末にダウンロードできます。"
+					"Data": "をクラウドにアップロードします。"
 				}
 			]
 		},
@@ -57,7 +57,7 @@
 			"Properties": {
 				"ID": "20240530101000-8fowrbc",
 				"id": "20240530101000-k3k2ztd",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 			"Properties": {
 				"ID": "20240530101000-0xlt5lu",
 				"id": "20240530101000-t8xga8c",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -208,38 +208,6 @@
 								{
 									"Type": "NodeText",
 									"Data": " を選びます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-w0h8rba",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"ID": "20240530101000-mbwy12q",
-						"id": "20240530101000-w0h8rba",
-						"updated": "20261226112200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-tdiqm45",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-07hv5ac",
-								"id": "20240530101000-tdiqm45",
-								"updated": "20261226112200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "クラウドの一覧にスナップショットがあることを確認します"
 								}
 							]
 						}
@@ -379,7 +347,7 @@
 			"Properties": {
 				"ID": "20240530101000-xwfcabo",
 				"id": "20240530101000-jmxnm5t",
-				"updated": "20261217152720"
+				"updated": "20261226122605"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -394,7 +362,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201173238-lc2rkmw",
-				"updated": "20261201173238"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -413,7 +381,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開き、"
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -422,16 +390,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に切り替えます。クラウド側の一覧で該当するタグを探し、その行の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ダウンロード"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。完了したらローカルの一覧でスナップショットを開き、内容を確認します。"
+					"Data": " でダウンロードしたクラウドのスナップショットは、ローカルの一覧でプレビューできます。"
 				}
 			]
 		},

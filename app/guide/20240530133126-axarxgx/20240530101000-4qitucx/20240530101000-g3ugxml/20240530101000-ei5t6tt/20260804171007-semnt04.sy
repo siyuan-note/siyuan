@@ -6,7 +6,7 @@
 		"id": "20260804171007-semnt04",
 		"title": "意味検索",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -295,7 +295,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170142-zvvrgcn",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -309,7 +309,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170143-8vgqo3h",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -332,7 +332,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " からの相対パスで、親文書の ID を各階層に含めます。1 行目は文書 1 件、2 行目はノートブック全体を除外します。必要な行を選び、実際の ID に置き換えてください。"
+					"Data": " からの相対パスで、親文書の ID を各階層に含めます。1 行目は文書 1 件、2 行目はノートブック全体を除外します。"
 				}
 			]
 		},
@@ -406,7 +406,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170132-t2kahtl",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -416,31 +416,13 @@
 			]
 		},
 		{
-			"ID": "20261128150301-b4nylpe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-b4nylpe",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "まずノートブック、パス、ブロックの種類などの絞り込み条件を確かめてから、インデックスを確認してください。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170137-hmmujnk",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170137-hmmujnk",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "初回のインデックス作成には時間がかかる場合があります。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -475,12 +457,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170159-llclpib",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本文が UTF-8 で 7 バイト未満または 12,000 バイトを超えるブロックは除外されます。失敗したブロックを再試行しても、これらは処理されません。"
+					"Data": "本文が UTF-8 で 7 バイト未満または 12,000 バイトを超えるブロックは除外されます。"
 				}
 			]
 		},
@@ -489,12 +471,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170139-oxczp6f",
-				"updated": "20260804180000"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "失敗したブロックがある場合は、埋め込みモデルの設定とネットワーク接続を確認してから再試行します。正常にベクトルが生成されたブロックは再処理されません。"
+					"Data": "進捗画面での再試行は、インデックス作成に失敗したブロックだけが対象です。"
 				}
 			]
 		},

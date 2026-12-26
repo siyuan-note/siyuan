@@ -7,7 +7,7 @@
 		"id": "20240530101000-f16hpct",
 		"title": "Docker サーバー",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -119,7 +119,7 @@
 			"Properties": {
 				"ID": "20240530101000-hmjllir",
 				"id": "20240530101000-e245wms",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -202,7 +202,7 @@
 			"Properties": {
 				"ID": "20240530101000-k8rte7r",
 				"id": "20240530101000-b8tylhp",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -221,7 +221,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " をサーバーの IP アドレスに置き換えて開き、先ほどのパスワードでログインします。起動しない場合はコンテナのログを確認してください。"
+					"Data": " をサーバーの IP アドレスに置き換えてアクセスします。起動しない場合はコンテナのログを確認してください。"
 				}
 			]
 		},
@@ -249,7 +249,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145848-zrffkrp",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -313,7 +313,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101194733-8p6nsl2",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -327,7 +327,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で待ち受けます。ホスト側で "
+					"Data": " で待ち受けます。ホスト側のポート "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -336,7 +336,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を使用するには "
+					"Data": " でアクセスするには "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -345,16 +345,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " とし、ブラウザーのアドレスにも "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "8080"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を指定します。"
+					"Data": " を使います。"
 				}
 			]
 		},

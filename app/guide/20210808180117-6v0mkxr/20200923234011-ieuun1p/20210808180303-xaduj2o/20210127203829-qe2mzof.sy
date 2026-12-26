@@ -6,7 +6,7 @@
 		"id": "20210127203829-qe2mzof",
 		"title": "PDF annotations",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112546-rvdkkuo",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open a PDF stored as an "
+					"Data": "Highlighting text in a PDF stored as an "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -30,7 +30,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in SiYuan. Highlighting a passage automatically copies a reference to the annotation. Paste it into your notes to jump back to the passage later."
+					"Data": " automatically copies an annotation reference that links back to the passage."
 				}
 			]
 		},
@@ -134,7 +134,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261201183337-7e4a40n",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -189,12 +189,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261027103930-m3bd0w0",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the same PDF is open in several places, SiYuan merges edits to different annotations. If someone edits or deletes the same annotation elsewhere, saving stops. Copy any unsaved work before reopening the PDF as prompted."
+					"Data": "If the same PDF is open in several places, SiYuan merges edits to different annotations. If someone edits or deletes the same annotation elsewhere, saving stops. Copy any unsaved work before reopening the PDF."
 				}
 			]
 		}

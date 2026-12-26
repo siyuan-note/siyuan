@@ -6,7 +6,7 @@
 		"id": "20260612192252-sgw2paw",
 		"title": "Command line interface",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -1330,7 +1330,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-5xyayt6",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14338,7 +14338,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261226081200-sabwirs",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -14353,12 +14353,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-qs5urkz",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Look up review set and card IDs first. Give each write a unique "
+					"Data": "Give each write a unique "
 				},
 				{
 					"Type": "NodeTextMark",

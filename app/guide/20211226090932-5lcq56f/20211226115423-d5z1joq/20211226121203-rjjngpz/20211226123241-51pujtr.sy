@@ -6,7 +6,7 @@
 		"id": "20211226123241-51pujtr",
 		"title": "剪藏",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -14,12 +14,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123253-7n22kwr",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "直接將網頁內容複製貼到思源時，圖片可能仍指向原網站。若要離線查看，請在文件的 "
+					"Data": "貼上的網頁圖片可能仍指向原網站。離線檢視前，可用文件選單中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -28,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 選單中選擇 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再檢查是否有下載失敗的圖片。"
+					"Data": " 儲存圖片。"
 				}
 			]
 		},
@@ -70,12 +70,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123253-79os888",
-				"updated": "20261226081200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先在擴充功能的選項中填入思源的 API token，可在 "
+					"Data": "擴充功能需要 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -111,7 +111,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中查看。權杖允許讀寫筆記，請勿外洩。擷取片段時，用右鍵選單將選取範圍複製到思源，再貼到筆記裡。若要儲存整篇文章，可從擴充功能直接傳送。"
+					"Data": " 中的權杖。權杖允許讀寫筆記，請勿洩漏。可從右鍵選單複製選取的內容，整篇文章可從擴充功能直接傳送。"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20230808120348-vaxi6eq",
 		"title": "微信提醒",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
 		{
@@ -138,7 +138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-n6646qy",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -155,7 +155,7 @@
 			},
 			"Properties": {
 				"id": "20230808120348-gwrvws3",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -286,19 +286,21 @@
 						"Num": 3
 					},
 					"Properties": {
-						"id": "20230808120348-qw6digo"
+						"id": "20230808120348-qw6digo",
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
 							"ID": "20230808120348-9be9mwr",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20230808120348-9be9mwr"
+								"id": "20230808120348-9be9mwr",
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在公众号右下角绑定账号"
+									"Data": "在公众号菜单中绑定账号"
 								}
 							]
 						}
@@ -315,7 +317,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-fvenayo",
-						"updated": "20261226112200"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -323,21 +325,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-87fve0i",
-								"updated": "20261226112200"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在块标菜单中选择 "
+									"Data": "从块标菜单设置 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "微信提醒"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，指定未来的日期和时间"
 								}
 							]
 						}

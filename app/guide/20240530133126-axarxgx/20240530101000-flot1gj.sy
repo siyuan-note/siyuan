@@ -8,54 +8,9 @@
 		"id": "20240530101000-flot1gj",
 		"title": "パフォーマンスの最適化",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226122605"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-33iniao",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-rdwwuy5",
-				"id": "20240530101000-33iniao",
-				"updated": "20261128160511"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-5lretw9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-welsm8e",
-				"id": "20240530101000-5lretw9",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アプリ全体が遅いのか、検索、特定のドキュメントの編集、リモート接続などの操作だけが遅いのかを確認します。"
-				}
-			]
-		},
-		{
-			"ID": "20261128160510-bgvqj87",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128160510-bgvqj87",
-				"updated": "20261128160510"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定は 1 つずつ変え、同じドキュメントで同じ操作を試します。改善しなければ設定を元に戻します。"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-1ht2qc6",
 			"Type": "NodeHeading",
@@ -232,7 +187,7 @@
 			"Properties": {
 				"ID": "20240530101000-utjkzhs",
 				"id": "20240530101000-9doivgv",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -248,7 +203,7 @@
 			"Properties": {
 				"ID": "20240530101000-a31p89i",
 				"id": "20240530101000-1jefsa2",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -261,7 +216,7 @@
 					"Properties": {
 						"ID": "20240530101000-hc7uin5",
 						"id": "20240530101000-1bhwsgl",
-						"updated": "20261201155052"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -269,12 +224,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-vtehvyh",
-								"updated": "20261201155052"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "長い段落で入力が遅くなったら、話題の切れ目で Enter を押して段落を分けてください。Shift+Enter は同じ段落内の改行なので、ブロックは分かれません"
+									"Data": "長い段落で入力が遅くなる場合は、Enter で段落を複数のブロックに分けてください。Shift+Enter は同じブロック内で改行します"
 								}
 							]
 						}
@@ -434,7 +389,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114907-tkuwv3h",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -448,7 +403,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114907-av6973u",
-				"updated": "20261226112200"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -494,7 +449,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を試してください。データが多いと時間がかかります。"
+					"Data": " を試してください。"
 				}
 			]
 		},
@@ -539,7 +494,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-0zsaip4",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -646,7 +601,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160510-nor65j5",
-				"updated": "20261128160510"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -663,7 +618,7 @@
 			"Properties": {
 				"ID": "20240530101000-gudv8d6",
 				"id": "20240530101000-s0zwc5n",
-				"updated": "20261128160511"
+				"updated": "20261226122605"
 			},
 			"Children": [
 				{
@@ -706,7 +661,7 @@
 					"Properties": {
 						"ID": "20240530101000-ozmjx95",
 						"id": "20240530101000-zarkcr6",
-						"updated": "20240530101000"
+						"updated": "20261226122605"
 					},
 					"Children": [
 						{
@@ -715,12 +670,12 @@
 							"Properties": {
 								"ID": "20240530101000-cy48pvn",
 								"id": "20240530101000-4i9b3fh",
-								"updated": "20240530101000"
+								"updated": "20261226122605"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "数式や画像、グラフが多ければ、いま必要のない部分を折りたたんで編集しやすくなるか試してください"
+									"Data": "数式や画像、グラフが多ければ、いま必要のない部分を折りたたんでみてください"
 								}
 							]
 						}

@@ -2097,7 +2097,7 @@
 	"obsidianUnreadableFiles": "Onleesbare bestanden: ${count}; deze bestanden zonder verwijzingen konden niet worden gelezen en worden niet geïmporteerd",
 	"obsidianStatsSeparator": " · ",
 	"importFromMoreApps": "Importeren uit andere indelingen of apps",
-	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Footnote: ${footnote} · %%comment%%: ${comment}",
+	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Voetnoot: ${footnote} · %%comment%%: ${comment}",
 	"obsidianBasicStats": "Markdown: ${markdown} · ${assets}: ${count} (${size})",
 	"obsidianMissingTargets": "Ontbrekende doelen: ${count}; het bestand of blok waarnaar een link of insluiting verwijst is niet gevonden, daarom blijft de oorspronkelijke tekst behouden",
 	"obsidianAmbiguousTargets": "Onduidelijke doelen: ${count}; meerdere doelen komen overeen, daarom wordt de eerste overeenkomst gebruikt",

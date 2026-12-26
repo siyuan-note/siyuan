@@ -2097,7 +2097,7 @@
 	"obsidianUnreadableFiles": "अपठनीय फ़ाइलें: ${count}; इन असंदर्भित फ़ाइलों को पढ़ा नहीं जा सका और इन्हें आयात नहीं किया जाएगा",
 	"obsidianStatsSeparator": " · ",
 	"importFromMoreApps": "अन्य फ़ॉर्मेट या ऐप से आयात करें",
-	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Footnote: ${footnote} · %%comment%%: ${comment}",
+	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · पादटिप्पणी: ${footnote} · %%comment%%: ${comment}",
 	"obsidianBasicStats": "Markdown: ${markdown} · ${assets}: ${count} (${size})",
 	"obsidianMissingTargets": "अनुपलब्ध लक्ष्य: ${count}; लिंक या एम्बेड द्वारा संदर्भित फ़ाइल या ब्लॉक नहीं मिला, इसलिए मूल पाठ सुरक्षित रखा जाएगा",
 	"obsidianAmbiguousTargets": "अस्पष्ट लक्ष्य: ${count}; कई लक्ष्य मेल खाते हैं, इसलिए पहले मेल का उपयोग किया जाएगा",

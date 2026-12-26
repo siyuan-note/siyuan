@@ -2097,7 +2097,7 @@
 	"obsidianUnreadableFiles": "읽을 수 없는 파일: ${count}; 참조되지 않은 이 파일들은 읽을 수 없어 가져오지 않습니다",
 	"obsidianStatsSeparator": " · ",
 	"importFromMoreApps": "다른 형식 또는 앱에서 가져오기",
-	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Footnote: ${footnote} · %%comment%%: ${comment}",
+	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · 각주: ${footnote} · %%comment%%: ${comment}",
 	"obsidianBasicStats": "Markdown: ${markdown} · ${assets}: ${count} (${size})",
 	"obsidianMissingTargets": "누락된 대상: ${count}; 링크 또는 임베드가 참조하는 파일이나 블록을 찾을 수 없어 원문을 유지합니다",
 	"obsidianAmbiguousTargets": "모호한 대상: ${count}; 여러 대상이 일치하면 첫 번째 일치 항목을 사용합니다",

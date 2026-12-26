@@ -2097,7 +2097,7 @@
 	"obsidianUnreadableFiles": "読み取れないファイル：${count}。これらの参照されていないファイルは読み取れないため、インポートされません",
 	"obsidianStatsSeparator": " · ",
 	"importFromMoreApps": "その他の形式またはアプリからインポート",
-	"obsidianSyntaxStats": "WikiLink：${wikiLink} · ![[Embed]]：${embed} · ^block-id：${blockID} · Footnote：${footnote} · %%comment%%：${comment}",
+	"obsidianSyntaxStats": "WikiLink：${wikiLink} · ![[Embed]]：${embed} · ^block-id：${blockID} · 脚注：${footnote} · %%comment%%：${comment}",
 	"obsidianBasicStats": "Markdown：${markdown} · ${assets}：${count}（${size}）",
 	"obsidianMissingTargets": "見つからない対象：${count}、リンクまたは埋め込みの参照先ファイルやブロックが見つからないため、原文を保持します",
 	"obsidianAmbiguousTargets": "曖昧な対象：${count}、複数の対象が一致した場合は最初の一致を使用します",

@@ -2097,7 +2097,7 @@
 	"obsidianUnreadableFiles": "Okunamayan dosyalar: ${count}; başvurulmayan bu dosyalar okunamadı ve içe aktarılmayacak",
 	"obsidianStatsSeparator": " · ",
 	"importFromMoreApps": "Diğer biçimlerden veya uygulamalardan içe aktar",
-	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Footnote: ${footnote} · %%comment%%: ${comment}",
+	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Dipnot: ${footnote} · %%comment%%: ${comment}",
 	"obsidianBasicStats": "Markdown: ${markdown} · ${assets}: ${count} (${size})",
 	"obsidianMissingTargets": "Eksik hedefler: ${count}; bağlantı veya gömmenin başvurduğu dosya ya da blok bulunamadığından özgün metin korunacak",
 	"obsidianAmbiguousTargets": "Belirsiz hedefler: ${count}; birden fazla hedef eşleştiği için ilk eşleşme kullanılacak",

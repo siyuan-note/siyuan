@@ -2097,7 +2097,7 @@
 	"obsidianUnreadableFiles": "Arquivos ilegíveis: ${count}; não foi possível ler estes arquivos sem referência e eles não serão importados",
 	"obsidianStatsSeparator": " · ",
 	"importFromMoreApps": "Importar de outros formatos ou aplicativos",
-	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Footnote: ${footnote} · %%comment%%: ${comment}",
+	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Nota de rodapé: ${footnote} · %%comment%%: ${comment}",
 	"obsidianBasicStats": "Markdown: ${markdown} · ${assets}: ${count} (${size})",
 	"obsidianMissingTargets": "Destinos ausentes: ${count}; o arquivo ou bloco referenciado por um link ou uma incorporação não foi encontrado, portanto o texto original será preservado",
 	"obsidianAmbiguousTargets": "Destinos ambíguos: ${count}; vários destinos correspondem, portanto a primeira correspondência será usada",

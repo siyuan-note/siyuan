@@ -2097,7 +2097,7 @@
 	"obsidianUnreadableFiles": "Нечитаемые файлы: ${count}; эти файлы без ссылок не удалось прочитать, поэтому они не будут импортированы",
 	"obsidianStatsSeparator": " · ",
 	"importFromMoreApps": "Импортировать из других форматов или приложений",
-	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Footnote: ${footnote} · %%comment%%: ${comment}",
+	"obsidianSyntaxStats": "WikiLink: ${wikiLink} · ![[Embed]]: ${embed} · ^block-id: ${blockID} · Сноска: ${footnote} · %%comment%%: ${comment}",
 	"obsidianBasicStats": "Markdown: ${markdown} · ${assets}: ${count} (${size})",
 	"obsidianMissingTargets": "Отсутствующие цели: ${count}; файл или блок, указанный ссылкой либо встраиванием, не найден, поэтому исходный текст будет сохранён",
 	"obsidianAmbiguousTargets": "Неоднозначные цели: ${count}; найдено несколько совпадающих целей, поэтому будет использовано первое совпадение",

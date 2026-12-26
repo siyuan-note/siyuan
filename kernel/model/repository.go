@@ -2205,7 +2205,7 @@ func syncRepoUploadWithDecision(decisions []SyncSourceDecision) (err error) {
 
 var isBootSyncing = atomic.Bool{}
 
-func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
+func bootSyncRepo(complete func(bool, error)) (scheduled bool, err error) {
 	if err = checkDataImportRecovery(); err != nil {
 		return
 	}
@@ -2283,9 +2283,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 		if err == nil && local.ID == cloudLatest.ID {
 			upToDate, err = syncCloudAlreadyApplied(repo.Path, local.ID)
 			if err == nil && upToDate {
-				var changed bool
-				changed, err = repo.SyncSourceChanged()
-				upToDate = !changed
+				upToDate, err = repo.SyncHeadVerified(local.ID)
 			}
 		}
 	}
@@ -2318,14 +2316,15 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 			defer logging.Recover()
 			// 预取结束后不再用文件标记阻塞初始化，实际应用由 checkout 的保存确认和写保护负责。
 			if waitErr := waitForSyncUI(context.Background(), false, true); waitErr != nil {
-				complete(waitErr)
+				complete(false, waitErr)
 				return
 			}
 
 			lockSync()
 			defer unlockSync()
 			syncErr := errSyncRemoteRequestSkipped
-			defer func() { complete(syncErr) }()
+			var cloudPublished bool
+			defer func() { complete(cloudPublished, syncErr) }()
 			if !checkSync(true, false, false) {
 				return
 			}
@@ -2348,7 +2347,7 @@ func bootSyncRepo(complete func(error)) (scheduled bool, err error) {
 			_, syncErr = indexRepoBeforeCloudSync(context.Background(), repo, nil)
 			indexElapsed := time.Since(indexStart)
 			if nil == syncErr {
-				syncErr = syncIndexedRepoAfterBootWithDNSRetry(repo, syncStart, indexElapsed, prefetchTraffic)
+				cloudPublished, syncErr = syncIndexedRepoAfterBootWithDNSRetry(repo, syncStart, indexElapsed, prefetchTraffic)
 			}
 			if syncErr != nil {
 				logging.LogErrorf("boot background sync repo failed: %s", syncErr)
@@ -2497,13 +2496,13 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 	return
 }
 
-func syncIndexedRepoAfterBootWithDNSRetry(repo *dejavu.Repo, start time.Time, indexElapsed time.Duration, prefetchTraffic *dejavu.DownloadTrafficStat) (err error) {
+func syncIndexedRepoAfterBootWithDNSRetry(repo *dejavu.Repo, start time.Time, indexElapsed time.Duration, prefetchTraffic *dejavu.DownloadTrafficStat) (cloudPublished bool, err error) {
 	// 启动同步已经读取过云端索引并预取了文件，锁内同步会再次校验最新版本。
 	syncContext := newSyncContext()
 	syncContext["skipCloudPreflight"] = true
-	_, err = syncIndexedRepo(repo, false, false, start, indexElapsed, syncContext, prefetchTraffic)
+	cloudPublished, err = syncIndexedRepo(repo, false, false, start, indexElapsed, syncContext, prefetchTraffic)
 	if nil != err && flushAndRetryOnDNSError(err) {
-		_, err = syncRepo(false, false)
+		cloudPublished, err = syncRepo(false, false)
 	}
 	return
 }

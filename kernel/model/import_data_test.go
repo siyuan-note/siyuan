@@ -927,7 +927,7 @@ func TestDataImportFailedRollbackQuarantinesWritesUntilRecovery(t *testing.T) {
 	}
 	for _, syncAttempt := range []func() error{
 		func() error { return syncDataLocked(false, false) }, syncRepoDownload, syncRepoUpload,
-		func() error { _, err := bootSyncRepo(func(error) {}); return err },
+		func() error { _, err := bootSyncRepo(func(bool, error) {}); return err },
 		func() error { _, err := syncRepo(false, false); return err },
 	} {
 		if err = syncAttempt(); err == nil {

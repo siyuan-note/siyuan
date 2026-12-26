@@ -216,8 +216,8 @@ func bootSyncData() {
 		cloudPublished, err = syncRepoWithDNSRetry(false, false)
 	} else {
 		var scheduled bool
-		scheduled, err = bootSyncRepoWithDNSRetry(func(err error) {
-			finishBootSync(revision, false, err)
+		scheduled, err = bootSyncRepoWithDNSRetry(func(published bool, err error) {
+			finishBootSync(revision, published, err)
 		})
 		if scheduled {
 			return
@@ -1204,7 +1204,7 @@ func syncRepoUploadWithDNSRetry(decisions ...SyncSourceDecision) (err error) {
 	return
 }
 
-func bootSyncRepoWithDNSRetry(complete func(error)) (scheduled bool, err error) {
+func bootSyncRepoWithDNSRetry(complete func(bool, error)) (scheduled bool, err error) {
 	scheduled, err = bootSyncRepo(complete)
 	if nil != err && flushAndRetryOnDNSError(err) {
 		scheduled, err = bootSyncRepo(complete)

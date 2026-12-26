@@ -380,22 +380,37 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 }
 
 func TestIOSBootSyncPerception(t *testing.T) {
+	testBootSyncPerception(t, false)
+}
+
+func TestHeadlessBootSyncPerception(t *testing.T) {
+	testBootSyncPerception(t, true)
+}
+
+func testBootSyncPerception(t *testing.T, headless bool) {
 	// 启动状态和同步后的后台任务属于进程状态，使用子进程隔离其他测试。
-	const childEnv = "SIYUAN_TEST_IOS_BOOT_SYNC"
+	const childEnv = "SIYUAN_TEST_BOOT_SYNC_PERCEPTION"
 	if os.Getenv(childEnv) == "" {
-		cmd := exec.Command(os.Args[0], "-test.run=^TestIOSBootSyncPerception$", "-test.timeout=60s")
+		cmd := exec.Command(os.Args[0], "-test.run=^"+t.Name()+"$", "-test.timeout=90s")
 		cmd.Env = append(os.Environ(), childEnv+"=1")
 		if output, err := cmd.CombinedOutput(); err != nil {
-			t.Fatalf("iOS boot sync subprocess failed: %v\n%s", err, output)
+			t.Fatalf("boot sync subprocess failed: %v\n%s", err, output)
 		}
 		return
 	}
 
 	full, _, _ := prepareAssetDownloadRepoTest(t)
-	util.Container = util.ContainerIOS
-	util.SetBooted()
-	util.IsUILoaded.Store(true)
-	acknowledgeBootSyncClient(t, "ios-ready")
+	if headless {
+		Conf.NotebookCrypto = conf.NewNotebookCrypto()
+		util.AttachUI = false
+		Conf.Sync.Load().Enabled = true
+		Conf.Sync.Load().Mode = 1
+	} else {
+		util.Container = util.ContainerIOS
+		util.SetBooted()
+		util.IsUILoaded.Store(true)
+		acknowledgeBootSyncClient(t, "ios-ready")
+	}
 	lastAutoPurgeRepo = time.Now()
 	Conf.Sync.Load().Perception = true
 	getPetals()
@@ -483,6 +498,23 @@ func TestIOSBootSyncPerception(t *testing.T) {
 		if err != nil || string(data) != name {
 			t.Fatalf("local edit was not published: %q %v", data, err)
 		}
+	}
+
+	if headless {
+		writeLocal("headless-upload.txt")
+		BootSyncData()
+		assertResult(-1)
+		util.SetBooted()
+		deadline := time.Now().Add(45 * time.Second)
+		for BootSyncSucc.Load() == -1 && time.Now().Before(deadline) {
+			time.Sleep(20 * time.Millisecond)
+		}
+		lockSync()
+		unlockSync()
+		assertResult(0)
+		assertPublished("headless-upload.txt")
+		assertNotifications(1)
+		return
 	}
 
 	writeLocal("ios-local-edit.txt")

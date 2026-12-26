@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "表示フィールドを設定",
 	"flashcardManageTags": "カードのタグを管理",
 	"flashcardTag": "タグ",
-	"flashcardAnkiFields": "カードの表示フィールド",
+	"flashcardAnkiFields": "テンプレートのフィールド設定",
 	"flashcardAnkiFieldsTip": "この端末で同じテンプレートを使うすべてのカードに選択したフィールドを表示します。ノートは変更されません。表面のフィールドを少なくとも 1 つ選択してください",
 	"flashcardDeleteDecksTip": "一覧のデッキのみを削除します。カード、復習の進捗、ノートは保持されます",
 	"flashcardSearchDecks": "デッキを検索",

@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "设置显示字段",
 	"flashcardManageTags": "管理闪卡标签",
 	"flashcardTag": "标签",
-	"flashcardAnkiFields": "卡面字段",
+	"flashcardAnkiFields": "模板字段设置",
 	"flashcardAnkiFieldsTip": "本机使用此模板的所有卡片只显示勾选的字段，笔记原文不变。请至少保留一个题面字段",
 	"flashcardDeleteDecksTip": "仅删除下列卡包，保留闪卡、复习进度和笔记",
 	"flashcardSearchDecks": "搜索卡包",

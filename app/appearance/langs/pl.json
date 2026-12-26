@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Wybierz widoczne pola",
 	"flashcardManageTags": "Zarządzaj tagami fiszek",
 	"flashcardTag": "Tag",
-	"flashcardAnkiFields": "Pola fiszki",
+	"flashcardAnkiFields": "Ustawienia pól szablonu",
 	"flashcardAnkiFieldsTip": "Wybór dotyczy wszystkich fiszek z tym szablonem na tym urządzeniu. Notatki pozostaną bez zmian. Zachowaj co najmniej jedno pole z przodu",
 	"flashcardDeleteDecksTip": "Usunięte zostaną tylko wymienione talie. Fiszki, postępy powtórek i notatki zostaną zachowane",
 	"flashcardSearchDecks": "Szukaj talii",

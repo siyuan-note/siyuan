@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Escolher campos visíveis",
 	"flashcardManageTags": "Gerenciar etiquetas de cartões",
 	"flashcardTag": "Etiqueta",
-	"flashcardAnkiFields": "Campos do cartão",
+	"flashcardAnkiFields": "Configurações dos campos do modelo",
 	"flashcardAnkiFieldsTip": "A seleção vale para todos os cartões deste modelo neste dispositivo e não altera as notas. Mantenha pelo menos um campo na frente",
 	"flashcardDeleteDecksTip": "Apenas os baralhos listados serão excluídos. Os cartões, o progresso das revisões e as notas serão mantidos",
 	"flashcardSearchDecks": "Pesquisar baralhos",

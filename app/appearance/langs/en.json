@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Choose fields to display",
 	"flashcardManageTags": "Manage card tags",
 	"flashcardTag": "Tag",
-	"flashcardAnkiFields": "Card fields",
+	"flashcardAnkiFields": "Template field settings",
 	"flashcardAnkiFieldsTip": "Show the selected fields on all cards using this template on this device. Notes stay unchanged. Keep at least one field on the front",
 	"flashcardDeleteDecksTip": "Only the listed decks will be deleted. Cards, review progress and notes will be kept",
 	"flashcardSearchDecks": "Search decks",

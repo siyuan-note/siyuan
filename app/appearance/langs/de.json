@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Angezeigte Felder auswählen",
 	"flashcardManageTags": "Karten-Tags verwalten",
 	"flashcardTag": "Tag",
-	"flashcardAnkiFields": "Kartenfelder",
+	"flashcardAnkiFields": "Vorlagenfelder konfigurieren",
 	"flashcardAnkiFieldsTip": "Die Auswahl gilt auf diesem Gerät für alle Karten dieser Vorlage. Notizen bleiben unverändert. Wähle mindestens ein Feld für die Vorderseite aus",
 	"flashcardDeleteDecksTip": "Nur die aufgeführten Stapel werden gelöscht. Karten, Lernfortschritt und Notizen bleiben erhalten",
 	"flashcardSearchDecks": "Stapel durchsuchen",

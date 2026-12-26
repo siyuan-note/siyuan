@@ -159,7 +159,7 @@ test("source badge uses its own card source for review, management and new advan
         flashcardDirectionReverse: "Reverse", flashcardDirectionBidirectional: "Both", flashcardResumeReview: "Resume",
         flashcardReviewSuspend: "Suspend", flashcardReviewSuspendTip: "Suspend reviewing this card until manually resumed",
         flashcardLoadFailed: "Load failed", flashcardSourcePreset: "Source preset", flashcardSourceTags: "Source tags",
-        flashcardCurrentCardDecks: "Current decks",
+        flashcardCurrentCardDecks: "Current decks", flashcardAnkiFields: "Template field settings",
         flashcardRemoveSource: "Remove source", flashcardViewInManagement: "View in management",
         flashcardViewAllInManagement: "View all in management"};
     const list = result("list-card", "forward", "active", "list");
@@ -168,15 +168,26 @@ test("source badge uses its own card source for review, management and new advan
     list.card.sourceID = "list-source";
     const listQA = result("list-qa-card", "forward", "active", "list");
     listQA.card.sourceID = "list-qa-source";
+    const fieldCards: string[] = [];
+    const anki = (id: string, templateID: string) => {
+        const data = result(id, id);
+        return {...data, sourceType: "anki", card: {...data.card, templateID}};
+    };
     const getItems = runInNewContext(code, {
         window: {siyuan: {languages: lang, config: {readonly: false}}, matchMedia: () => ({matches: false})},
-        fetchFlashcardV2Data: async (_url: string, {query}: {query: {root: {field: string, value: string}}}) => {
+        openFlashcardAnkiFields: (id: string) => fieldCards.push(id),
+        fetchFlashcardV2Data: async (url: string, {query, cardID}: {query: {root: {field: string, value: string}}, cardID?: string}) => {
+            if (url === "/api/flashcard/getRenderModel") {
+                return {template: {name: cardID === "back" ? "Reverse" : "Forward"}};
+            }
             assert.equal(query.root.field, "blockID");
             const blockID = query.root.value;
             requests.push(blockID);
             if (blockID === "unavailable") {
                 return;
             }
+            if (blockID === "anki") { return {cards: [anki("front", "one")]}; }
+            if (blockID === "templates") { return {cards: [anki("front", "one"), anki("cloze", "one"), anki("back", "two")]}; }
             if (blockID === "both") { return {cards: [result("f", "forward"), result("r", "reverse")]}; }
             return {cards: blockID === "list" ? [list, listQA] :
                 [result("f", "forward"), result("r", "reverse", "disabledByTemplate")]};
@@ -211,6 +222,19 @@ test("source badge uses its own card source for review, management and new advan
             }
         },
     });
+    const fields = async (id: string, writable: boolean) => {
+        const options: IMenu[] = await getItems(new Map([[id, {}]]), writable, isCurrent);
+        return options.find(item => item.label === lang.flashcardAnkiFields);
+    };
+    assert.equal(await fields("anki", false), undefined);
+    const single = await fields("anki", true);
+    assert.equal(single.submenu, undefined);
+    single.click(null, null);
+    const multiple = await fields("templates", true);
+    assert.deepEqual(Array.from(multiple.submenu, item => item.label), ["Forward", "Reverse"]);
+    multiple.submenu[1].click(null, null);
+    assert.deepEqual(fieldCards, ["front", "back"]);
+    requests.length = 0;
     const question = new Map([["origin", {}]]);
     items.push(...await getItems(question, true, isCurrent));
     assert.deepEqual(items.map(item => item.label), ["New", "Preview", "View in management", "Direction", "Resume",

@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Elegir campos visibles",
 	"flashcardManageTags": "Gestionar etiquetas de tarjetas",
 	"flashcardTag": "Etiquetas",
-	"flashcardAnkiFields": "Campos de la tarjeta",
+	"flashcardAnkiFields": "Configuración de campos de plantilla",
 	"flashcardAnkiFieldsTip": "La selección se aplica a todas las tarjetas de esta plantilla en este dispositivo sin modificar las notas. Conserva al menos un campo en el anverso",
 	"flashcardDeleteDecksTip": "Solo se eliminarán los mazos de la lista. Se conservarán las tarjetas, el progreso de repaso y las notas",
 	"flashcardSearchDecks": "Buscar mazos",

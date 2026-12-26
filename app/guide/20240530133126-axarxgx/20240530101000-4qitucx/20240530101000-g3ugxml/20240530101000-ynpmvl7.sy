@@ -2625,7 +2625,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "カードの表示フィールド"
+					"TextMarkTextContent": "テンプレートのフィールド設定"
 				},
 				{
 					"Type": "NodeText",

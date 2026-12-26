@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Вибрати видимі поля",
 	"flashcardManageTags": "Керування тегами карток",
 	"flashcardTag": "Тег",
-	"flashcardAnkiFields": "Поля картки",
+	"flashcardAnkiFields": "Налаштування полів шаблону",
 	"flashcardAnkiFieldsTip": "Вибір діє для всіх карток із цим шаблоном на цьому пристрої. Нотатки не зміняться. Залиште хоча б одне поле на лицьовому боці",
 	"flashcardDeleteDecksTip": "Буде видалено лише перелічені колоди. Картки, прогрес повторення та нотатки збережуться",
 	"flashcardSearchDecks": "Пошук колод",

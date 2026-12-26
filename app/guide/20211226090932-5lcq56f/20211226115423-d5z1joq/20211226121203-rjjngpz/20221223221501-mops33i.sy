@@ -2660,7 +2660,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "卡面欄位"
+					"TextMarkTextContent": "模板欄位設定"
 				},
 				{
 					"Type": "NodeText",

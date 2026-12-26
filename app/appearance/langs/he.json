@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "בחירת שדות להצגה",
 	"flashcardManageTags": "ניהול תגיות כרטיסיות",
 	"flashcardTag": "תגית",
-	"flashcardAnkiFields": "שדות בכרטיס",
+	"flashcardAnkiFields": "הגדרות שדות התבנית",
 	"flashcardAnkiFieldsTip": "הבחירה חלה על כל הכרטיסים בתבנית זו במכשיר הנוכחי בלי לשנות את ההערות. יש להשאיר לפחות שדה אחד בצד הקדמי",
 	"flashcardDeleteDecksTip": "רק החפיסות שברשימה יימחקו. הכרטיסים, התקדמות החזרה וההערות יישמרו",
 	"flashcardSearchDecks": "חיפוש חפיסות",

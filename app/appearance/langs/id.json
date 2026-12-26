@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Pilih bidang yang ditampilkan",
 	"flashcardManageTags": "Kelola label kartu",
 	"flashcardTag": "Label",
-	"flashcardAnkiFields": "Bidang kartu",
+	"flashcardAnkiFields": "Pengaturan bidang templat",
 	"flashcardAnkiFieldsTip": "Pilihan berlaku untuk semua kartu dengan templat ini di perangkat ini tanpa mengubah catatan. Sisakan setidaknya satu bidang di sisi depan",
 	"flashcardDeleteDecksTip": "Hanya dek dalam daftar yang akan dihapus. Kartu, kemajuan ulasan, dan catatan akan tetap tersimpan",
 	"flashcardSearchDecks": "Cari dek",

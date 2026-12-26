@@ -2660,7 +2660,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поля карточки"
+					"TextMarkTextContent": "Настройки полей шаблона"
 				},
 				{
 					"Type": "NodeText",

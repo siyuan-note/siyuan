@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Vybrať viditeľné polia",
 	"flashcardManageTags": "Spravovať tagy kartičiek",
 	"flashcardTag": "Tag",
-	"flashcardAnkiFields": "Polia kartičky",
+	"flashcardAnkiFields": "Nastavenia polí šablóny",
 	"flashcardAnkiFieldsTip": "Výber sa na tomto zariadení vzťahuje na všetky kartičky s touto šablónou. Poznámky sa nezmenia. Na prednej strane ponechajte aspoň jedno pole",
 	"flashcardDeleteDecksTip": "Odstránia sa iba uvedené balíčky. Kartičky, priebeh opakovania a poznámky zostanú zachované",
 	"flashcardSearchDecks": "Hľadať balíčky",

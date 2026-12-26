@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Choisir les champs à afficher",
 	"flashcardManageTags": "Gérer les étiquettes des cartes",
 	"flashcardTag": "Étiquette",
-	"flashcardAnkiFields": "Champs de la carte",
+	"flashcardAnkiFields": "Paramètres des champs du modèle",
 	"flashcardAnkiFieldsTip": "La sélection s’applique à toutes les cartes de ce modèle sur cet appareil sans modifier les notes. Gardez au moins un champ au recto",
 	"flashcardDeleteDecksTip": "Seuls les paquets de la liste seront supprimés. Les cartes, la progression des révisions et les notes seront conservées",
 	"flashcardSearchDecks": "Rechercher des paquets",

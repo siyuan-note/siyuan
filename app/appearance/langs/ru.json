@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Выбрать видимые поля",
 	"flashcardManageTags": "Управление тегами карточек",
 	"flashcardTag": "Тег",
-	"flashcardAnkiFields": "Поля карточки",
+	"flashcardAnkiFields": "Настройки полей шаблона",
 	"flashcardAnkiFieldsTip": "Выбор применяется ко всем карточкам с этим шаблоном на данном устройстве. Заметки не изменятся. Оставьте хотя бы одно поле на лицевой стороне",
 	"flashcardDeleteDecksTip": "Будут удалены только перечисленные колоды. Карточки, прогресс повторения и заметки сохранятся",
 	"flashcardSearchDecks": "Поиск колод",

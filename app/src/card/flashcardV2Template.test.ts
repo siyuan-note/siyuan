@@ -18,7 +18,7 @@ test("read-only template dialog preserves declarations and unknown fields withou
     const expression = `(async()=>{
         const assert=(value,message)=>{if(!value)throw new Error(message)};
         const dialogs=[],pending=[],calls=[];let plugins=0;
-        window.siyuan={languages:new Proxy({},{get:(_target,key)=>String(key)}),ws:{app:{plugins:[{render:()=>plugins++}]}}};
+        window.siyuan={config:{readonly:false},languages:new Proxy({},{get:(_target,key)=>String(key)}),ws:{app:{plugins:[{render:()=>plugins++}]}}};
         class Dialog{constructor(options){this.options=options;this.element=document.createElement('section');this.element.innerHTML=options.content;document.body.append(this.element);dialogs.push(this)}destroy(){if(this.element.isConnected){this.element.remove();this.options.destroyCallback?.()}}}
         const modules={'../dialog':{Dialog},'../util/functions':{isMobile:()=>false},
             '../util/fetch':{fetchPost:(url,data,cb,_headers,fail,signal,timeout)=>{calls.push(url);return new Promise(resolve=>pending.push({url,data,cb,fail,signal,timeout,resolve}))}}};
@@ -54,11 +54,26 @@ test("read-only template dialog preserves declarations and unknown fields withou
         assert(!first.element.textContent.includes('DO_NOT_SHOW'),'unrelated source or state leaked');
         assert(!first.element.querySelector('img,script,style,iframe'),'template content mounted');
         assert(!window.executed&&plugins===0,'template executed');
+        const action='[data-action="ankiFields"]';
+        assert(!first.element.querySelector(action),'plugin template exposed field settings');
         first.element.querySelector('[data-action="close"]').click();
+        const anki=payload();anki.source.sourceType='anki';let selected;
+        open('card',data=>{selected=data});const viewer=dialogs.at(-1);
+        await finish(pending.shift(),{code:0,data:anki});
+        viewer.element.querySelector(action).click();
+        assert(selected===anki,'settings did not use the inspected template');
+        window.siyuan.config.readonly=true;selected=null;
+        viewer.element.querySelector(action).click();
+        assert(!selected,'read-only state ignored on click');
+        viewer.element.querySelector('[data-action="refresh"]').click();
+        assert(!viewer.element.querySelector(action),'stale settings button during refresh');
+        await finish(pending.shift(),{code:0,data:anki});
+        assert(!viewer.element.querySelector(action),'settings available in read-only mode');
+        viewer.element.querySelector('[data-action="close"]').click();
         open('card');const late=dialogs.at(-1);const lateRequest=pending.shift();late.element.querySelector('[data-action="close"]').click();
         assert(lateRequest.signal.aborted,'close did not abort');await finish(lateRequest,{code:0,data:model});
         assert(!late.element.isConnected&&late.element.querySelector('[data-role="details"]').childNodes.length===0,'late response resurrected details');
-        assert(calls.length===3&&calls.every(url=>url==='/api/flashcard/getRenderModel'),'write or extra API called');
+        assert(calls.length===5&&calls.every(url=>url==='/api/flashcard/getRenderModel'),'write or extra API called');
         return {passed:true,plugins,calls:calls.length};
     })()`;
     const script = join(directory, "test.cjs");
@@ -75,7 +90,7 @@ test("read-only template dialog preserves declarations and unknown fields withou
         const {stdout} = await promisify(execFile)(require("electron"), [script], {env, windowsHide: true, timeout: 30000});
         const match = stdout.match(/TEMPLATE_RESULT=(.*)/);
         assert.ok(match, stdout);
-        assert.deepEqual(JSON.parse(match[1]), {passed: true, plugins: 0, calls: 3, requests: 0});
+        assert.deepEqual(JSON.parse(match[1]), {passed: true, plugins: 0, calls: 5, requests: 0});
     } finally {
         rmSync(directory, {recursive: true, force: true});
     }

@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Изабери поља за приказ",
 	"flashcardManageTags": "Управљање ознакама картица",
 	"flashcardTag": "Ознака",
-	"flashcardAnkiFields": "Поља картице",
+	"flashcardAnkiFields": "Подешавања поља шаблона",
 	"flashcardAnkiFieldsTip": "Избор важи за све картице овог шаблона на овом уређају. Белешке се не мењају. Оставите бар једно поље на предњој страни",
 	"flashcardDeleteDecksTip": "Биће обрисани само наведени шпилови. Картице, напредак понављања и белешке ће бити сачувани",
 	"flashcardSearchDecks": "Претражи шпилове",

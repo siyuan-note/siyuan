@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Välj fält att visa",
 	"flashcardManageTags": "Hantera korttaggar",
 	"flashcardTag": "Tagg",
-	"flashcardAnkiFields": "Kortfält",
+	"flashcardAnkiFields": "Inställningar för mallfält",
 	"flashcardAnkiFieldsTip": "Valet gäller alla kort med den här mallen på den här enheten. Anteckningarna ändras inte. Behåll minst ett fält på framsidan",
 	"flashcardDeleteDecksTip": "Endast kortlekarna i listan tas bort. Korten, repetitionsframstegen och anteckningarna sparas",
 	"flashcardSearchDecks": "Sök kortlekar",

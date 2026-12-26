@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Gösterilecek alanları seç",
 	"flashcardManageTags": "Kart etiketlerini yönet",
 	"flashcardTag": "Etiket",
-	"flashcardAnkiFields": "Kart alanları",
+	"flashcardAnkiFields": "Şablon alanı ayarları",
 	"flashcardAnkiFieldsTip": "Seçim bu cihazda bu şablonu kullanan tüm kartlara uygulanır. Notlar değişmez. Ön yüzde en az bir alan bırakın",
 	"flashcardDeleteDecksTip": "Yalnızca listelenen desteler silinecek. Kartlar, tekrar ilerlemesi ve notlar korunacak",
 	"flashcardSearchDecks": "Destelerde ara",

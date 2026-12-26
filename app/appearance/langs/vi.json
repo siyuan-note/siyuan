@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "Chọn trường hiển thị",
 	"flashcardManageTags": "Quản lý thẻ gắn cho thẻ ghi nhớ",
 	"flashcardTag": "Thẻ gắn",
-	"flashcardAnkiFields": "Trường hiển thị trên thẻ",
+	"flashcardAnkiFields": "Cài đặt trường của mẫu",
 	"flashcardAnkiFieldsTip": "Lựa chọn áp dụng cho mọi thẻ dùng mẫu này trên thiết bị này và không thay đổi ghi chú. Giữ lại ít nhất một trường ở mặt trước",
 	"flashcardDeleteDecksTip": "Chỉ các bộ thẻ trong danh sách sẽ bị xóa. Thẻ, tiến độ ôn tập và ghi chú sẽ được giữ lại",
 	"flashcardSearchDecks": "Tìm bộ thẻ",

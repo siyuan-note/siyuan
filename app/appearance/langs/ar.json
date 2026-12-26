@@ -1,7 +1,8 @@
 {
+	"flashcardSetDisplayFields": "اختيار الحقول المعروضة",
 	"flashcardManageTags": "إدارة وسوم البطاقات",
 	"flashcardTag": "وسم",
-	"flashcardAnkiFields": "حقول البطاقة",
+	"flashcardAnkiFields": "إعدادات حقول القالب",
 	"flashcardAnkiFieldsTip": "يسري هذا الاختيار على كل البطاقات التي تستخدم هذا القالب على هذا الجهاز دون تغيير الملاحظات. أبقِ حقلًا واحدًا على الأقل في الوجه الأمامي",
 	"flashcardDeleteDecksTip": "سيتم حذف الرزم المدرجة فقط. ستبقى البطاقات وتقدّم المراجعة والملاحظات",
 	"flashcardSearchDecks": "البحث في مجموعات البطاقات",

@@ -60,7 +60,7 @@ export const bindFieldMenus = (protyle: IProtyle, avID: string, field: IAVColumn
             icon: "iconFormat", label: window.siyuan.languages.format,
             accelerator: getLabelByNumberFormat(oldFormat),
             submenu: ["", "commas", "percent", "USD", "CNY", "EUR", "GBP", "JPY", "RUB", "INR", "KRW",
-                "TRY", "CAD", "CHF", "THB", "AUD", "HKD", "TWD", "MOP", "SGD", "NZD", "ILS"].map(format => ({
+                "TRY", "CAD", "CHF", "THB", "AUD", "HKD", "TWD", "MOP", "SGD", "NZD", "ILS", "PLN"].map(format => ({
                 label: getLabelByNumberFormat(format), iconHTML: "", checked: format === oldFormat,
                 click: () => {
                     if (format !== oldFormat) {

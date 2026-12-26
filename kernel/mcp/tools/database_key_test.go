@@ -75,6 +75,7 @@ func TestDatabaseKeyUpdateScalarSettings(t *testing.T) {
 		{"icon", av.KeyTypeText, "1f600", "icon"},
 		{"desc", av.KeyTypeText, "字段说明", "desc"},
 		{"numberFormat", av.KeyTypeNumber, "percent", "numberFormat"},
+		{"numberFormat", av.KeyTypeNumber, "PLN", "numberFormat"},
 		{"dateFormat", av.KeyTypeDate, "year-month-day", "dateFormat"},
 		{"dateFormat", av.KeyTypeCreated, "full", "dateFormat"},
 		{"dateFormat", av.KeyTypeUpdated, "month-day-year", "dateFormat"},

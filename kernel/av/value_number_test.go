@@ -29,6 +29,9 @@ func TestFormattedValueNumberPrecision(t *testing.T) {
 		{"currency franc negative", -1234567.5, NumberFormatCHF, "-1'234'567.50\u00a0CHF"},
 		{"currency franc legacy format", 1234.5, "franc", "1'234.50\u00a0CHF"},
 		{"currency franc zero", 0, NumberFormatCHF, "0.00\u00a0CHF"},
+		{"currency zloty", 12345.5678, NumberFormatPLN, "12\u00a0345,57\u00a0zł"},
+		{"currency zloty negative", -42.5, NumberFormatPLN, "-42,50\u00a0zł"},
+		{"currency zloty zero", 0, NumberFormatPLN, "0,00\u00a0zł"},
 		{"currency koruna", 1234.5678, NumberFormatSKK, "1\u00a0234,57\u00a0SKK"},
 		{"currency lira", 1234.5678, NumberFormatTRY, "₺1.234,57"},
 	} {

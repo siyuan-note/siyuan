@@ -1,0 +1,1166 @@
+{
+	"ID": "20261226081200-nzez1gm",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "2699",
+		"title": "資料庫自動化",
+		"type": "doc",
+		"id": "20261226081200-nzez1gm",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261024163013-jmpp4dt",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-jmpp4dt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定規則"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-zvqappp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-zvqappp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在資料庫檢視的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可讓思源在新增項目或欄位變動時自動執行操作。所有檢視和鏡像共用規則。新規則預設停用，請設定觸發條件與動作後再啟用。"
+				}
+			]
+		},
+		{
+			"ID": "20261016113125-eee5a44",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016113125-eee5a44",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，在閱讀清單新增日期欄位「讀完日期」，監聽「閱讀狀態」的變動。當狀態為「已讀」且日期為空白時，將「讀完日期」設為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "觸發時間"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。日後重讀這本書，第一次讀完的日期也會保留。若要將有「待讀」標籤的筆記自動加入清單，請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-bmyv5a6",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "自動收集區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-nagxmh3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-nagxmh3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若規則引用的欄位遭刪除、類型改變或目標資料庫遭刪除，下次寫入時會儲存這次編輯，停用受影響的規則並說明原因。修正後請重新啟用。不連網的自動規則遇到資料庫鎖定、驗證失敗、資料損毀或寫入失敗時，編輯和自動操作會一併復原。"
+				}
+			]
+		},
+		{
+			"ID": "20261017202044-5hl3pi0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017202044-5hl3pi0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "成功通知只統計實際新增、更新或收集的項目。同一項目一次修改多個欄位只計一次。關閉通知後規則照常執行，發生錯誤時仍會提示。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-plejkd4",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-plejkd4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "觸發條件"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-81zsovc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-81zsovc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選擇「新增項目」或「欄位變化」。可以只監聽某一欄位，也可以監聽所有可編輯欄位。重複填入相同的值不會觸發規則。設定了條件時，思源會用修改後的值來判斷是否執行動作。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-orbe5gh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-orbe5gh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "動作與賦值"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-c2n63q5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-c2n63q5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一條規則可以按順序執行多個動作。選擇要修改的物件，可以是觸發規則的項目、與它關聯的項目，或指定資料庫中的項目。動作裡的條件決定要修改其中哪些項目。留空時會修改所選範圍內的全部項目。也可以在目前或其他資料庫中新增未綁定的項目。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-vi6feb3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-vi6feb3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要填入的值可以是固定值、類型相容的其他欄位值或範本計算結果。日期可以用觸發時間。關聯欄位如果指向來源資料庫，還能直接關聯觸發這條規則的項目。修改主鍵文字會保留綁定關係和圖示。"
+				}
+			]
+		},
+		{
+			"ID": "20261222091251-plfde9z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-plfde9z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主鍵圖示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 預設只影響未綁定的項目。啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同時修改綁定文件和區塊的圖示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，原文件或區塊的圖示也會改變，所有綁定它的資料庫都會顯示新圖示。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-biqvd4n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-biqvd4n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分次記錄任務耗時"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-8iufzoy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-8iufzoy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要記錄每次處理任務花了多久，先給任務庫和計時庫建雙向關聯。任務變為「進行中」時，在計時庫新增一條記錄，關聯這條任務，把開始時間設為觸發時間。任務完成時，只更新關聯記錄中結束時間為空的那些，把結束時間設為觸發時間。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-7ehaqdc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-7ehaqdc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用範本賦值"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261016165601-zk0dnna",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-zk0dnna",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "把賦值方式設為「範本」，就可以編寫 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{...}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。修改範本會暫停規則，改好後記得重新啟用。可編輯的欄位都能用範本賦值。建立時間、更新時間、行號、彙總和範本欄位等由系統計算的欄位無法賦值。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-ay013u0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-ay013u0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，完成澆花任務時，可以自動新增下一次任務，並把日期設為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。這裡的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 是本次觸發時間，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate 0 0 7"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 表示往後推七天。首次使用範本時，規則會記住目前裝置的時區，換裝置後仍按這個時區計算。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-zvjhh4u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-zvjhh4u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "field \"欄位ID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 讀取原欄位值，改名後仍能讀到。日期可直接用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 計算。要同時調整起止日期並保留時間設定，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "value \"欄位ID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 讀取完整的日期資料，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 輸出 JSON。例如，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"間隔欄位ID\")) (value \"欄位ID\"))}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 按「間隔」欄位中的天數順延整個日期範圍。天數只取整數部分，7.5 按 7 天算。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-meihq9p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-meihq9p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文字、連結、郵箱和電話填文字，數字填有限數值，核取方塊用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。日期可用 ISO 日期、日期時間或日期欄位的 JSON。單選填已有選項名，多選用名稱或選項組成的 JSON 陣列。關聯用已有項目的 ID 陣列，資源和位置沿用原欄位的 JSON 格式。範本不會自動建立選項、關聯項目或資源。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-6akhx0e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-6akhx0e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "展開「預覽使用的資料」，選一條已有記錄，試著改動日期或引用的欄位。預覽不會改動實際項目。正式執行時，範本輸出為空會清空欄位。對於不連網的自動規則，如果變數缺失、源日期為空、類型或引用有誤，原編輯和所有自動操作都會撤回。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-c9mzs9w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-c9mzs9w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "規則觸發時才會寫入結果，重做時沿用第一次的結果。範本不支援 SQL、檔案、迴圈或遞迴。範本原始碼上限為 8 KiB，單一欄位的輸入和輸出各不超過 64 KiB。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-glsiyob",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261108182000-glsiyob",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手動執行"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261108182000-1ul4n1x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-1ul4n1x",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要自己決定何時更新資料，請選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "手動"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 觸發器。新增一個寫入普通欄位的動作，把賦值方式設為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "範本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再啟用規則。選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "立即執行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會處理所有符合條件的已儲存項目。結果可離線檢視，重新開啟資料庫時不會再請求資料。目前不支援定時執行。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-whgwxfd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-whgwxfd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在手動規則的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{...}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可以用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 請求資料，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fromJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 解析。下面的範本把返回的幻燈片標題寫入文字欄位。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-cpbv0q1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-cpbv0q1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{$r := httpGet \"https://httpbingo.org/json\"}.action{(fromJson $r.body).slideshow.title}"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-50aoyyj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-50aoyyj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "連網需要在目前視窗授權。長期許可只適用於儲存時的規則版本，隨時可在自動化面板撤銷。每個項目的動作使用同一份資料，一起成功或一起失敗，其他項目不受影響。取得資料期間若相關資料庫有變化，思源會丟棄過期結果。撤銷和重做不會再次連網。各批次共用範本 HTTP 限額，每輪最多寫入欄位和新增項目共 1,000 次。手動範本不支援欄位預覽。"
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-dzbzzx8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-dzbzzx8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "執行時可以檢視成功、失敗、待處理和跳過的數量。達到限額、拒絕授權或關閉面板會停止後續處理，已儲存的結果會保留。選擇「重試失敗及未完成項目」會重新計算限額，跳過已成功的項目，避免重複新增。進度只在目前主視窗保留 15 分鐘，鎖定筆記本時會清除。如果中途斷線，先檢視進度。進度已過期時，請先核對儲存的結果再重新執行。"
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-e44fiy0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-e44fiy0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以把核取方塊當成重新整理開關。讓規則在勾選時取得並儲存資料，成功後自動取消勾選。失敗時原有結果和勾選狀態都會保留，取消勾選再勾選即可重試。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-91ltnmy",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261109002000-91ltnmy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自動連線和格式化函數"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261109002000-3l1cmtj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-3l1cmtj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果由新增項目或欄位變化觸發的規則用到了 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，整條規則會在編輯儲存後執行。同一資料庫的連續編輯會合併處理。連網時請在目前視窗確認。失敗時，剛才的編輯和原有結果都會保留。等待期間相關資料有變動，思源會丟棄過期結果。第一次撤銷只撤回連網結果，再撤銷才還原輸入。重做不會重複連網。透過 API 寫入且沒有視窗可供確認時，只儲存編輯。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-9vm1k37",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-9vm1k37",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自動化範本支援 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "urlquery"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toString"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fromJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 支援常用格式符，寬度和精度有限制，不能用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "*"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 動態指定寬度或按索引取引數。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 需成對傳入鍵和值，鍵必須是字串。每個函式最多接受 64 個引數，序列化後的輸入和字串輸出各不超過 64 KiB。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-i3qzcm3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-i3qzcm3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，下面的範本用源欄位的值生成網址。請把 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "FIELD_ID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 換成實際的欄位 ID。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-aefjd6y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-aefjd6y",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{printf \"https://example.com?q=%s\" (urlquery (field \"FIELD_ID\"))}"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-ir30l97",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261016174753-ir30l97",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "模板範例"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-bfygs5z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-bfygs5z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用下面的範本時，請把 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "FIELD_ID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 換成觸發項目所在資料庫的來源欄位 ID。複製欄位值時，來源與目標欄位的類型要相同。複製關聯時，兩個欄位還須指向同一資料庫。"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-8mlxif2",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20261016174753-8mlxif2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "用途"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "模板內容"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期：觸發當天"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{now | date \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期：觸發七天後"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期：來源日期或範圍順延七天，保留時間設定"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"FIELD_ID\"))}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文字、主鍵、連結、電子郵件或電話：複製來源欄位"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文字或主鍵：在來源文字後加上後綴"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"}（下次）"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "數字：來源數字加一，支援小數"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{addf (field \"FIELD_ID\") 1}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "核取方塊：取來源欄位的相反值"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{not (field \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "單選：設定為既有選項"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "已完成"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "多選：設定兩個既有選項"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "[\"工作\",\"重要\"]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期、多選、關聯、資源或位置：複製同類型來源欄位"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (value \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-m04acgg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-m04acgg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "2006-01-02"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 是日期格式，請原樣保留。單選和多選的選項名稱要換成目標欄位中已有的名稱。可以預覽的範本，請先核對結果再啟用。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-qtdig2q",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-qtdig2q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "執行、復原與相容性"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-chibw3w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-chibw3w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "不連網的自動操作與原編輯一起撤銷和重做，失敗時也一起撤回。重做會保留第一次的項目 ID 和時間。連網規則先儲存編輯，結果可單獨撤銷。自動操作不會觸發其他規則。匯入、同步、恢復歷史和撤銷重做也不會觸發規則。普通 API 寫入會觸發規則，但不能在編輯器中撤銷。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-af4txwz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-af4txwz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "加密資料庫只能操作同一加密筆記本內的資料庫。請先解鎖筆記本。目標資料庫或欄位不可用時，請修正規則或將它停用。複製資料庫會保留規則並暫停執行，檢查目標和關聯欄位後再啟用。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-l0jot8i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-l0jot8i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "多部裝置共用資料庫時，請先在各裝置上更新思源，再儲存使用新功能的規則。新版能讀取舊規則。舊版遇到不支援的規則格式時，無法開啟資料庫，原有資料會保留。"
+				}
+			]
+		}
+	]
+}

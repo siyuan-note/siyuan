@@ -7,7 +7,7 @@
 		"id": "20211226115825-mhcslw2",
 		"title": "內容區塊",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -119,7 +119,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508002615-ev6zjy7",
-				"updated": "20260730184353"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -127,7 +127,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226120422-bkzsd2e",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "文件區塊和標題區塊的轉換"
+					"TextMarkTextContent": "文件、標題與清單項目的轉換"
 				}
 			]
 		},

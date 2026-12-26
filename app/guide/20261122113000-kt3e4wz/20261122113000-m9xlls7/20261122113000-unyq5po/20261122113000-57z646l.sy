@@ -6,7 +6,7 @@
 		"id": "20261122113000-57z646l",
 		"title": "Сервер Docker",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cemvsog",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Обзор"
+					"Data": "Подготовка рабочего пространства"
 				}
 			]
 		},
@@ -29,86 +29,22 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-shcwzh3",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Запустив SiYuan в Docker на сервере, вы сможете открывать его рабочее пространство в браузере. Перед запуском контейнера подготовьте каталог рабочего пространства на хосте и пароль доступа."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-h3w7v6e",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-h3w7v6e",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-eo6l0ue",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-eo6l0ue",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-k6hwjv6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-k6hwjv6",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Имя образа "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "b3log/siyuan"
-								}
-							]
-						}
-					]
+					"Data": "Запустите SiYuan на сервере из образа "
 				},
 				{
-					"ID": "20261122113000-zeglbx1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-zeglbx1",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-dqdcqwb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-dqdcqwb",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://hub.docker.com/r/b3log/siyuan",
-									"TextMarkTextContent": "Адрес образа"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://hub.docker.com/r/b3log/siyuan",
+					"TextMarkTextContent": "b3log/siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы открывать одно и то же рабочее пространство в браузере."
 				}
 			]
 		},
@@ -127,154 +63,34 @@
 			]
 		},
 		{
-			"ID": "20261122113000-nhx5h1y",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-nhx5h1y",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-hnzjw4s",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-hnzjw4s",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-r559iol",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-r559iol",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-o81nl4q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-o81nl4q",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Обязательно проверьте корректность примонтированных томов, иначе после удаления контейнера данные будут потеряны"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-822b7g9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-822b7g9",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-l5c65tp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-l5c65tp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Не используйте переадресацию через перезапись URL (URL rewrite), так как это может нарушить аутентификацию; рекомендуется настроить обратный прокси"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4cqw917",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-4cqw917",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Права пользователя"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-9mot9r9",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-9mot9r9",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Скрипту точки входа требуются права на создание или повторное использование пользователя и группы, а также на рекурсивную установку владельца для "
+					"Data": "Укажите в "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "/opt/siyuan"
+					"TextMarkTextContent": "PUID"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", "
+					"Data": " и "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "/home/siyuan"
+					"TextMarkTextContent": "PGID"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и рабочего пространства, после чего он запускает ядро через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "su-exec"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " от имени "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "PUID:PGID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", причём оба идентификатора по умолчанию равны "
+					"Data": " числовые идентификаторы пользователя и группы на хосте, которым должны принадлежать файлы. По умолчанию оба равны "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -283,16 +99,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Чтобы сопоставить владельца с хостом, можно передать "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "-e PUID=1000 -e PGID=1000"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", заменив их на соответствующие числовые ID. Не добавляйте "
+					"Data": ". Не задавайте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -301,7 +108,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", иначе скрипт точки входа не сможет настроить права. Изменение владельца также затрагивает примонтированный каталог хоста."
+					"Data": ", иначе скрипту запуска может не хватить прав на подготовку каталогов."
 				}
 			]
 		},
@@ -311,7 +118,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-6ksx2t9",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -320,7 +127,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Точка входа"
+					"Data": "Запуск контейнера"
 				}
 			]
 		},
@@ -329,32 +136,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-l92bz58",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Перед запуском создайте каталог рабочего пространства на хосте и настройте аутентификацию. В следующем примере надёжный пароль блокировки экрана считывается из экспортированной на хосте переменной окружения "
+					"Data": "Создайте на хосте каталог "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
+					"TextMarkTextContent": "/siyuan/workspace"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "; новое рабочее пространство Docker откажется запускаться без пароля или корректной настройки "
+					"Data": ". По умолчанию для запуска в Docker нужен пароль блокировки экрана или действующая настройка "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-8q8xgxj",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "Вход через OIDC"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Например, вы можете конфиденциально ввести выбранный пароль в Bash, как показано ниже. Не записывайте реальные пароли в общие файлы или историю команд; пользователи с правами просмотра окружения контейнера всё равно смогут прочитать это значение."
+					"Data": ". В примере для Bash пароль вводится по запросу и не попадает в историю команд. Его по-прежнему может прочитать любой, у кого есть доступ к переменным окружения контейнера."
 				}
 			]
 		},
@@ -363,7 +170,7 @@
 			"Type": "NodeCodeBlock",
 			"Properties": {
 				"id": "20261122113000-40qj7gr",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"IsFencedCodeBlock": true,
 			"CodeBlockFenceChar": 96,
@@ -383,7 +190,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "read -r -s -p \"Пароль блокировки: \" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?Задайте непустой пароль блокировки}\"\n"
+					"Data": "read -r -s -p \"Пароль блокировки: \" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?Задайте непустой пароль блокировки}\"\n\ndocker run -d \\\n  -v /siyuan/workspace:/siyuan/workspace \\\n  -p 6806:6806 \\\n  -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 \\\n  b3log/siyuan serve --workspace=/siyuan/workspace\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -397,30 +204,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-m6bw6jp",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Например, создайте на хосте каталог "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", а затем выполните "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Пути на хосте и внутри контейнера могут различаться. После запуска откройте "
+					"Data": "Откройте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -429,7 +218,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и войдите с заданным ранее паролем; при сбое запуска проверьте журналы контейнера."
+					"Data": ", заменив "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server-ip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " на IP-адрес сервера, и введите заданный пароль. При ошибке запуска проверьте журналы контейнера."
 				}
 			]
 		},
@@ -438,12 +236,177 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145848-gff9n7g",
-				"updated": "20261128145848"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Войдите, создайте пробную заметку и заново откройте страницу. Убедитесь, что заметка сохранилась, а в подключённой папке на хосте появились файлы. До проверки не удаляйте контейнер."
+					"Data": "Создайте тестовую заметку и убедитесь, что в подключённом каталоге на хосте появились данные. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "При удалении контейнера данные, сохранённые только внутри него, будут потеряны."
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-t8bxb68",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145848-t8bxb68",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Изменение путей и портов"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-7q1cduh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-7q1cduh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В значении "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-v"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " слева от двоеточия укажите каталог на хосте, справа — каталог в контейнере. Второй путь должен совпадать с "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Аргументы после имени образа заменяют команду по умолчанию, поэтому при передаче "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-9thjz6g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "параметров ядра"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " оставьте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-sbqfsev",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-sbqfsev",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Внутри контейнера SiYuan всегда использует порт "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Чтобы подключаться к порту "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " на хосте, задайте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 8080:6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и укажите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в адресе браузера."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ycxjemd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ycxjemd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-pppdnqf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "службы публикации"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " назначьте отдельный фиксированный порт, например "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Не задавайте порт публикации "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "0"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -453,12 +416,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-2n30cbi",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Скрытие порта"
+					"Data": "Настройка обратного прокси NGINX"
 				}
 			]
 		},
@@ -467,12 +430,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-buhj1xf",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Порт 6806 можно скрыть с помощью обратного прокси NGINX. Обратите внимание на следующее:"
+					"Data": "Для доступа к SiYuan по доменному имени используйте обратный прокси. Перенаправление с перезаписью URL может нарушить аутентификацию."
 				}
 			]
 		},
@@ -667,7 +630,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ggfg75u",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -743,495 +706,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Экспорт в форматы PDF, Word и аналогичные не поддерживается"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261128145848-t8bxb68",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128145848-t8bxb68",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справка: параметры запуска и каталоги контейнера"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-7q1cduh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-7q1cduh",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Точка входа образа — "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", а команда по умолчанию — "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "CMD [\"serve\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Аргументы, переданные после имени образа, заменяют команду по умолчанию, поэтому при передаче параметров ядра необходимо явно указывать "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-sbqfsev",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-sbqfsev",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если основной сервис использует порт, отличный от 6806, SiYuan также запускает обратный прокси на порту 6806 (когда он свободен), чтобы расширения браузера могли подключаться по фиксированному адресу. Если в команду "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " добавить флаг "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", этот дополнительный обратный прокси будет отключён; значение по умолчанию — "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Основной сервис по-прежнему прослушивает порт, указанный в "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " (включая 6806), и сервис публикации также не затрагивается. После отключения клиенты, подключавшиеся через этот обратный прокси, должны переключиться на фактический порт основного сервиса. Чтобы вернуть обратный прокси, удалите этот параметр или задайте ему значение true и перезапустите ядро."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-52un5ie",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-52un5ie",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-sdkcme3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-sdkcme3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-o9ez2wi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-o9ez2wi",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " задаёт путь к папке рабочего пространства, которая на хосте с помощью флага "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-v"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " монтируется внутрь контейнера"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ycxjemd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ycxjemd",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Другие параметры описаны в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-9thjz6g",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Параметры ядра"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Если пути на хосте и в контейнере различаются, используйте команду вида "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Для публикации добавьте проброс порта, например "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "-p 6808:6808"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Слева от двоеточия укажите порт хоста для подключения, справа — порт публикации в контейнере. Задайте фиксированный порт публикации, отличный от 0."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-8ztrm6c",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-8ztrm6c",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-y454qln",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-y454qln",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-elxawdt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-elxawdt",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_host"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": путь к папке рабочего пространства на хосте"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ham88py",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-ham88py",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-91bueq6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-91bueq6",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_container"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": путь к папке рабочего пространства внутри контейнера (укажите таким же, как далее в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ")"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-5oqpz41",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-5oqpz41",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Структура файлов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-d1rf5wn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-d1rf5wn",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Файлы приложения находятся в "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/opt/siyuan/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и распределены по следующим каталогам."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-vadyojp",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-vadyojp",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-t3x7opb",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-t3x7opb",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-4bhxxcu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-4bhxxcu",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "appearance: иконки, темы, локализации"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-p0wnrai",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-p0wnrai",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-yhb3nhv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-yhb3nhv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "guide: справочная документация"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-pe8on34",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-pe8on34",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ug002dy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ug002dy",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "stage: интерфейс и статические ресурсы"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-eclohef",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-eclohef",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-rvvst0j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-rvvst0j",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "kernel: программа ядра"
 								}
 							]
 						}

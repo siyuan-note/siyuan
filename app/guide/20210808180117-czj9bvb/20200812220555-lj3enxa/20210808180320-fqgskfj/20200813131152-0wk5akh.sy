@@ -6,125 +6,31 @@
 		"id": "20200813131152-0wk5akh",
 		"title": "在内容块中遨游",
 		"type": "doc",
-		"updated": "20261128151639"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210104090757-ig8gk5o",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104090757-ig8gk5o",
-				"updated": "20260809160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "链接"
-				}
-			]
-		},
 		{
 			"ID": "20210104090757-ajr6umn",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104090757-ajr6umn"
+				"id": "20210104090757-ajr6umn",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "写笔记时，可以链接到网页，也可以引用另一段笔记。"
-				}
-			]
-		},
-		{
-			"ID": "20210104090757-w6to47w",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20210104090757-w6to47w",
-				"updated": "20221105215950"
-			},
-			"Children": [
-				{
-					"ID": "20210104090757-27h302w",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104090757-27h302w"
-					},
-					"Children": [
-						{
-							"ID": "20210205172718-c7l1vxg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210205172718-c7l1vxg",
-								"updated": "20210428224645"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "网页链接通常在浏览器中打开"
-								}
-							]
-						}
-					]
+					"Data": "从一条"
 				},
 				{
-					"ID": "20210104090757-z6d1fdd",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104090757-z6d1fdd",
-						"updated": "20221105215950"
-					},
-					"Children": [
-						{
-							"ID": "20210205172718-uuj8gsc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210205172718-uuj8gsc",
-								"updated": "20221105215950"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在笔记里插入"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20200813013559-sgbzl5k",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "引用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "后，可以跳到原文，也能从原文的反链找到这篇笔记"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200813013559-sgbzl5k",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "块引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "可以跳到原文。想知道还有哪些笔记引用了这段话，可以在原文查看反链。"
 				}
 			]
 		},
@@ -134,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428224949-wtjqkhb",
-				"updated": "20261128151654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -224,31 +130,16 @@
 			]
 		},
 		{
-			"ID": "20261105154152-l3bqa4t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261105154152-l3bqa4t",
-				"updated": "20261128151654"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "全局面包屑"
-				}
-			]
-		},
-		{
 			"ID": "20261105154152-9iki5ux",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105154152-9iki5ux",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "要从当前块沿路径回到上级文档或笔记本，在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,21 +175,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可在当前文档和块路径前显示笔记本及父文档。此设置默认关闭；桌面顶部路径和移动端面包屑菜单显示相同层级。"
-				}
-			]
-		},
-		{
-			"ID": "20261105154152-gvz6mus",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105154152-gvz6mus",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端点击父文档可打开它，旁边的箭头可选择子文档。移动端点击父文档先显示子文档，选择“打开”才打开父文档本身；没有子文档时直接打开。"
+					"Data": "。在手机上，点有子文档的上级文档会先显示子文档列表，选择「打开」可查看上级文档本身。"
 				}
 			]
 		},
@@ -308,7 +185,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090757-xwom8ia",
-				"updated": "20261024160716"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -340,16 +217,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210428225151-3kj13k3",
-				"updated": "20261024160716"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点击节点可打开对应内容块；按住 "
+					"Data": "桌面端按住 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Ctrl"
 				},
 				{
@@ -358,12 +235,12 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Command"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）点击可打开浮窗预览。"
+					"Data": "）点击关系图节点，可在浮窗中预览对应的块。"
 				}
 			]
 		},
@@ -373,7 +250,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200920194146-psjundj",
-				"updated": "20261030083650"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -437,102 +314,84 @@
 			]
 		},
 		{
-			"ID": "20210106201308-l8nlq6w",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20230429114837-ohe6zol",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210106201308-l8nlq6w",
-				"updated": "20260820190627"
+				"id": "20230429114837-ohe6zol",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Type": "NodeText",
+					"Data": "在桌面端的反链面板中，按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "链接"
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）点击块标，可打开原文查看上下文。"
 				}
 			]
 		},
 		{
-			"ID": "20210104090757-g5onw59",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
+			"ID": "20261020212341-af4kmxc",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104090757-g5onw59",
-				"updated": "20260820190627"
+				"id": "20261020212341-af4kmxc",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20210104090757-pb550rg",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104090757-pb550rg",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20210205172718-90wokcr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210205172718-90wokcr",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "将鼠标悬浮在反链列表的来源文档或反链内容的块标上可进行预览"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "开启 "
 				},
 				{
-					"ID": "20210104090757-91fwrlj",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210104090757-91fwrlj",
-						"updated": "20260820190627"
-					},
-					"Children": [
-						{
-							"ID": "20210205172718-s191x9n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210205172718-s191x9n",
-								"updated": "20260820190627"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "点击来源文档可展开上下文，再点击上下文中的引用块进行跳转"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双向链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在文档底部显示反链面板"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，文末会同时列出反链和提及。两者都没有时，面板会自动隐藏。"
 				}
 			]
 		},
@@ -541,7 +400,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260909204559-ycki0id",
-				"updated": "20260909204559"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -552,16 +411,16 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20260909204559-jqwxd2l",
+			"ID": "20260909204559-glui8h0",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260909204559-jqwxd2l",
-				"updated": "20260909204559"
+				"id": "20260909204559-glui8h0",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在底部反链或侧栏反链中，打开 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -570,21 +429,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可以筛选来源或按块类型折叠条目。这两类设置的保存方式不同。"
-				}
-			]
-		},
-		{
-			"ID": "20260909204559-glui8h0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260909204559-glui8h0",
-				"updated": "20260909204559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按日记或笔记本筛选、排除当前文档的反链或排除引用，都只对当前面板临时生效。"
+					"Data": " 中按日记或笔记本筛选，或排除当前文档、指定引用，结果只对当前面板临时生效。"
 				}
 			]
 		},
@@ -612,12 +457,82 @@
 			]
 		},
 		{
+			"ID": "20261022133332-njjdkzb",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-njjdkzb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按数据库字段筛选反链"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-yn53f3z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-yn53f3z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在侧栏或文档底部的反链面板打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "筛选反链来源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据库字段"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。选定数据库后，只会看到已绑定到这个库的来源块。还可以按字段进一步筛选。筛选结果不影响数据库视图或提及。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-p6btymk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-p6btymk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在数据库菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可清除数据库条件，其他来源筛选保持不变。"
+				}
+			]
+		},
+		{
 			"ID": "20210106201736-oyu11fw",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210106201736-oyu11fw",
-				"updated": "20261030083650"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -691,31 +606,16 @@
 			]
 		},
 		{
-			"ID": "20261128151639-sgh410d",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151639-sgh410d",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：路径图标"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128151639-nj9sz95",
+			"ID": "20261226081200-oykyusm",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128151639-nj9sz95",
-				"updated": "20261128151639"
+				"id": "20261226081200-oykyusm",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "启用 "
+					"Data": "某个标题或别名带来太多无关结果时，将它加入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -738,7 +638,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "行为"
+					"TextMarkTextContent": "双向链接"
 				},
 				{
 					"Type": "NodeText",
@@ -747,11 +647,29 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "隐藏面包屑图标"
+					"TextMarkTextContent": "反链提及关键字排除列表"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，路径中带文字的项目只显示文字。只有图标的项目和展开箭头会保留。电脑上仍可把鼠标移到路径上预览文档或块。"
+					"Data": "。每行写一个完整的关键词，也可用英文逗号分隔。正则表达式写在两个 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 之间，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/^[0-9]+$/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可排除纯数字。"
 				}
 			]
 		}

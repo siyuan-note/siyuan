@@ -7,7 +7,7 @@
 		"id": "20240530101000-vejnh1k",
 		"title": "クエリ構文",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -65,7 +65,7 @@
 			"Properties": {
 				"ID": "20240530101000-twrdids",
 				"id": "20240530101000-afrxy9q",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -279,21 +279,44 @@
 			"Properties": {
 				"ID": "20240530101000-ek2292x",
 				"id": "20240530101000-5k9v3md",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "先に評価する条件を半角の丸括弧 "
+					"Data": " は "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
+					"TextMarkTextContent": "OR"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で囲みます。次の二つの例で結果を比べてみましょう。"
+					"Data": " より優先されます。半角の丸括弧で条件をまとめられます。次の 2 行を個別に試してみてください。1 行目は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を含むブロックをすべて除き、2 行目は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を含むブロックをすべて残します。"
 				}
 			]
 		},
@@ -304,7 +327,7 @@
 			"Properties": {
 				"ID": "20240530101000-tc5p4t0",
 				"id": "20240530101000-4fbhmqz",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -313,11 +336,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "-- NOT は OR より優先されます。括弧でグループを明示してください。\n-- \"one\" または \"two\" のいずれかひとつを含み、\"three\" を含まないドキュメントにマッチします\n'(one OR two) NOT three'\n\n-- \"one\" を含むすべてのドキュメント、または \"two\" を含み \"three\" を含まないドキュメントにマッチします\n'one OR (two NOT three)'\n"
+					"Data": "(one OR two) NOT three\none OR (two NOT three)\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -331,12 +354,12 @@
 			"Properties": {
 				"ID": "20240530101000-fj0ul93",
 				"id": "20240530101000-bdet9ju",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "スペースで区切られた複数のフレーズはデフォルトで "
+					"Data": "語句の間の空白は通常 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -345,7 +368,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ で結合されます:"
+					"Data": " を意味します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one two three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one AND two AND three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と同じです。括弧と隣の語の間には演算子が必要です。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(one OR two) three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " や "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "func(one two)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は使えません。次の例では 2 行ずつが同じ意味です。"
 				}
 			]
 		},
@@ -356,7 +415,7 @@
 			"Properties": {
 				"ID": "20240530101000-bfjv9cg",
 				"id": "20240530101000-zkldc3i",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -365,11 +424,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'NEAR(one two) three'   -- 'NEAR(one two) AND three'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- 構文エラー！ (括弧の後には明示的な AND が必要です)\n'func(one two)'         -- 構文エラー！ (func 関数はサポートされていません)\n"
+					"Data": "three \"one two\"\nthree AND \"one two\"\n\nNEAR(one two) three\nNEAR(one two) AND three\n\none OR two three\none OR two AND three\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -997,7 +1056,7 @@
 			"Properties": {
 				"ID": "20240530101000-lk1pndp",
 				"id": "20240530101000-xs3ijea",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1093,12 +1152,30 @@
 			"Properties": {
 				"ID": "20240530101000-h7zhl0n",
 				"id": "20240530101000-4dce4ah",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "次の例は全文索引を検索し、一致したブロックを文書に埋め込みます。"
+					"Data": "次の埋め込みクエリは全文インデックスを使い、この文書の冒頭にある "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の使用例を探します。自分の文書では検索語と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "root_id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を置き換えてください。"
 				}
 			]
 		},
@@ -1108,7 +1185,7 @@
 			"Properties": {
 				"id": "20240530101000-iwnf92m",
 				"style": "height: 90px;",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1119,7 +1196,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks_fts WHERE blocks_fts MATCH 'content:クエリ構文' AND root_id = '20240530101000-vejnh1k' LIMIT 1"
+					"Data": "SELECT * FROM blocks WHERE root_id = '20240530101000-vejnh1k' AND type = 'p' AND id IN (SELECT id FROM blocks_fts WHERE blocks_fts MATCH 'content:\"議事録\"') ORDER BY created LIMIT 1"
 				},
 				{
 					"Type": "NodeCloseBrace"

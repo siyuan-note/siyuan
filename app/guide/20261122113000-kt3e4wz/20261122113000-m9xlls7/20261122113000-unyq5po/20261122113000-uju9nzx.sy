@@ -6,223 +6,128 @@
 		"id": "20261122113000-uju9nzx",
 		"title": "Аннотации PDF",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-9nokj8p",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-9nokj8p",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-fmz3lw3",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-fmz3lw3",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При чтении PDF можно выделить фрагмент текста или область с иллюстрацией и скопировать ссылку на пометку в свои заметки. Нажав на неё позже, вы вернётесь к этому месту в PDF."
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-zvbe5fg",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-zvbe5fg",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Как сослаться в заметке на фразу из PDF"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-x9ebc0p",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Delimiter": 46,
-				"Start": 1
-			},
-			"Properties": {
-				"id": "20261201183337-x9ebc0p",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"ID": "20261201183337-d2bgngc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 1,
-						"Marker": "MS4="
-					},
-					"Properties": {
-						"id": "20261201183337-d2bgngc",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-c3if90a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-c3if90a",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Откройте PDF, прикреплённый к документу SiYuan"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-lxl1ou3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 2,
-						"Marker": "Mi4="
-					},
-					"Properties": {
-						"id": "20261201183337-lxl1ou3",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-ghsa5b9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-ghsa5b9",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделите предложение и выберите цвет на появившейся панели. SiYuan подсветит текст и скопирует ссылку на аннотацию"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-rgeabm7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 3,
-						"Marker": "My4="
-					},
-					"Properties": {
-						"id": "20261201183337-rgeabm7",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-2dt94wy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-2dt94wy",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейдите в заметку о прочитанном и вставьте ссылку в нужном месте"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-li77cwa",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 4,
-						"Marker": "NC4="
-					},
-					"Properties": {
-						"id": "20261201183337-li77cwa",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-i0dfujx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-i0dfujx",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Нажмите на ссылку в заметке, чтобы вернуться к выделенному предложению в PDF"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-o9brlaj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-o9brlaj",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вставка PDF-ресурсов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9h69zi0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-9h69zi0",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Когда вы загружаете PDF в редакторе, SiYuan сохраняет его в папке assets и вставляет в документ ссылку вида "
+					"Data": "Откройте в SiYuan PDF, добавленный как "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[filename](assets/filename.pdf)"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-mg7cuep",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ресурс"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Нажмите на неё, чтобы открыть PDF."
+					"Data": ". При выделении текста цветом ссылка на аннотацию автоматически копируется в буфер обмена. Вставьте её в заметку, чтобы вернуться к исходному фрагменту."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-szzexgu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-szzexgu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если текст на диаграмме или отсканированной странице не выделяется, обведите нужную область прямоугольником. При копировании ссылки на такую аннотацию к ней добавляется снимок области."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-cpixoj1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-cpixoj1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Выберите аннотацию в PDF, чтобы найти заметки, которые на неё ссылаются. Можно также связать её с существующим блоком по его ID. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "При удалении аннотации все ссылки на неё перестанут работать."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ow6vuee",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ow6vuee",
+				"updated": "20261126195512"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Текст ссылки на аннотацию в документе можно редактировать: нажмите правой кнопкой мыши, чтобы изменить отображаемый текст или преобразовать его в обычный текст."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-olmj50g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-olmj50g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При экспорте заметок в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Экспорт"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF аннотация ссылка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно выбрать, добавлять ли перед цитатой имя файла и номер страницы."
 				}
 			]
 		},
@@ -232,12 +137,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-fdo742q",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Переход к странице по гиперссылке"
+					"Data": "Ссылка на страницу"
 				}
 			]
 		},
@@ -246,7 +151,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-46zhul6",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -274,113 +179,17 @@
 			]
 		},
 		{
-			"ID": "20261122113000-7kwwd50",
+			"ID": "20261201183337-ont3b2l",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261122113000-7kwwd50",
-				"updated": "20261201183337"
+				"id": "20261201183337-ont3b2l",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Аннотирование"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-szzexgu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-szzexgu",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Выделяйте текст, который можно выбрать. Для диаграммы, скана страницы или фрагмента, где текст не выделяется, используйте пометку области."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-e9hze5a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-e9hze5a",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Создание аннотаций"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-wtnoano",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-wtnoano",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-5wtwdr3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-5wtwdr3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-y6o1y0g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-y6o1y0g",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделите текст и выберите цвет. SiYuan автоматически скопирует ссылку на аннотацию"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-x7oxkfd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-x7oxkfd",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-6d7wis6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-6d7wis6",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы отметить область, выберите инструмент аннотации области на панели PDF и обведите её прямоугольником"
-								}
-							]
-						}
-					]
+					"Data": "Сохранение аннотаций и разрешение конфликтов"
 				}
 			]
 		},
@@ -389,12 +198,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-bjflek3",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Аннотации поддерживают 7 предустановленных цветов, а данные аннотаций автоматически сохраняются в файл "
+					"Data": "Аннотации хранятся в отдельном файле "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -403,349 +212,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ с тем же именем, что и PDF, в той же директории."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-tlsdczi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-tlsdczi",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Операции с аннотациями"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-cpixoj1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-cpixoj1",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Нажмите на аннотацию в PDF, чтобы открыть меню доступных действий."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-jxbygd2",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-jxbygd2",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-hsyf12q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-hsyf12q",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-bj9dsnl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-bj9dsnl",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Изменить цвет аннотации"
-								}
-							]
-						}
-					]
+					"Data": " рядом с PDF. При ручном резервном копировании "
 				},
 				{
-					"ID": "20261122113000-xybbqh3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-xybbqh3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-okkk8r8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-okkk8r8",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переключиться между заливкой и рамкой для выделенной области"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf"
 				},
-				{
-					"ID": "20261122113000-joudqis",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-joudqis",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-5e79e96",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-5e79e96",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Удалить аннотацию"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-qdc7ej2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-qdc7ej2",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ysfn75q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ysfn75q",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Снова скопировать ссылку на аннотацию"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-muxafhi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-muxafhi",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-h2thqld",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-h2thqld",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Связать аннотацию с существующим блоком по его ID"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-mg74tjw",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-mg74tjw",
-				"updated": "20261201183337"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ссылки на аннотации"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-pchvfg7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-pchvfg7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "По ссылке на аннотацию можно переходить от заметки к PDF и обратно."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-18gxp5z",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-18gxp5z",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-inf9izv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-inf9izv",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-i863k2o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-i863k2o",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставьте скопированную ссылку, например "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&lt;&lt;assets/xxx.pdf/ID_аннотации \"Выделенный текст\"&gt;&gt;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", в заметку. При копировании аннотации области к ссылке добавится снимок выделенного фрагмента"
-								}
-							]
-						}
-					]
+					"Data": " сохраните и "
 				},
 				{
-					"ID": "20261122113000-rjeeiic",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-rjeeiic",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-n67kbdi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-n67kbdi",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Нажмите на ссылку в заметке. PDF откроется на нужной странице, и аннотация мигнёт"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf.sya"
 				},
 				{
-					"ID": "20261122113000-t5y4kk3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-t5y4kk3",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-s4zk9de",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-s4zk9de",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Наведите указатель на аннотацию или нажмите на неё, чтобы увидеть список ссылающихся на неё блоков"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ow6vuee",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ow6vuee",
-				"updated": "20261126195512"
-			},
-			"Children": [
-				{
 					"Type": "NodeText",
-					"Data": "Текст ссылки на аннотацию в документе можно редактировать: нажмите правой кнопкой мыши, чтобы изменить отображаемый текст или преобразовать его в обычный текст."
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-ont3b2l",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-ont3b2l",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Что делать, если SiYuan просит заново открыть PDF?"
+					"Data": " из той же папки."
 				}
 			]
 		},
@@ -754,22 +239,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-0gdcs1j",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Скопируйте нужные несохранённые изменения, затем заново откройте PDF и продолжите работу. Если файл открыт в нескольких окнах, изменения разных аннотаций объединяются при сохранении. Если в другом окне уже изменили или удалили ту же аннотацию, SiYuan остановит сохранение."
+					"Data": "Если один PDF открыт в нескольких местах, изменения разных аннотаций объединяются автоматически. Если та же аннотация уже изменена или удалена в другом месте, SiYuan остановит сохранение. Скопируйте несохранённый текст, прежде чем заново открыть PDF по запросу приложения."
 				}
 			]
-		},
-		{
-			"ID": "20261122113000-lwulei7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-lwulei7",
-				"updated": "20261122113000"
-			}
 		}
 	]
 }

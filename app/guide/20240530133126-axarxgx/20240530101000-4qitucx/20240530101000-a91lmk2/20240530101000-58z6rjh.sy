@@ -7,7 +7,7 @@
 		"id": "20240530101000-58z6rjh",
 		"title": "SQL インデックステーブル",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -136,7 +136,7 @@
 			"Properties": {
 				"ID": "20240530101000-vygoylv",
 				"id": "20240530101000-dgjyf1m",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -161,7 +161,7 @@
 				"ID": "20240530101000-56ov1cd",
 				"colgroup": "|",
 				"id": "20240530101000-nfyqf19",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -353,7 +353,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "コンテンツブロックが存在するドキュメントのパス"
+									"Data": "ノートブック内のパス。各階層の文書 ID と拡張子 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".sy"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を含む"
 								}
 							]
 						}
@@ -380,7 +389,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "人間が読める形式のコンテンツブロックがあるドキュメントのパス"
+									"Data": "各階層の文書タイトルを使ったパス。同名の文書では重複することがある"
 								}
 							]
 						}
@@ -478,6 +487,42 @@
 							"Children": [
 								{
 									"Type": "NodeText",
+									"Data": "tag"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "空白で区切ったタグ（例："
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "#読書# #読書/小説#"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）。文書ブロックには文書のタグのみを記録"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"TableCellAlign": 3,
+							"Children": [
+								{
+									"Type": "NodeText",
 									"Data": "content"
 								}
 							]
@@ -488,7 +533,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Markdown マーカーを除いたテキスト"
+									"Data": "Markdown 記法を除いた本文。文書ブロックではタイトルのみ"
 								}
 							]
 						}
@@ -515,7 +560,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "最初の子ブロックから Markdown マーカーを除いたテキスト"
+									"Data": "コンテナ内の最初の末端ブロックのテキスト。文書の場合はタイトル。その他は空欄"
 								}
 							]
 						}
@@ -542,7 +587,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "完全な Markdown マーカーを含んだテキスト"
+									"Data": "Markdown 記法を含むブロックの内容。文書ブロックでは空欄"
 								}
 							]
 						}
@@ -792,7 +837,7 @@
 			"Properties": {
 				"ID": "20240530101000-hotqrms",
 				"id": "20240530101000-214gvio",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -813,7 +858,7 @@
 			"Properties": {
 				"ID": "20240530101000-e9bmqha",
 				"id": "20240530101000-4hc7zl9",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -899,7 +944,7 @@
 					"Properties": {
 						"ID": "20240530101000-rsk9w3i",
 						"id": "20240530101000-7pu1enh",
-						"updated": "20251219205212"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -931,7 +976,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20240530101000-8rv3wzu",
-								"updated": "20251219205212"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1231,6 +1276,39 @@
 									]
 								},
 								{
+									"ID": "20261226081200-stloxko",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-stloxko",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-iqxmqy2",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-iqxmqy2",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "マインドマップとその項目 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "20"
+												}
+											]
+										}
+									]
+								},
+								{
 									"ID": "20240530101000-szwjkk8",
 									"Type": "NodeListItem",
 									"ListData": {
@@ -1410,6 +1488,39 @@
 												{
 													"Type": "NodeText",
 													"Data": "​"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-9zbt81a",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-9zbt81a",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-ljhdoj7",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-ljhdoj7",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "その他のブロック "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "100"
 												}
 											]
 										}

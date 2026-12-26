@@ -6,7 +6,7 @@
 		"id": "20260804171007-semnt04",
 		"title": "意味検索",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170124-c8e8pdp",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170150-exvr4wl",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -163,27 +163,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170126-emdywyo",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定方法"
-				}
-			]
-		},
-		{
-			"ID": "20260804170127-50f1cex",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170127-50f1cex",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "埋め込みモデル"
+					"Data": "設定と検索"
 				}
 			]
 		},
@@ -192,7 +177,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170128-o0m387c",
-				"updated": "20260804180000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -220,7 +205,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で "
+					"Data": " でモデルを設定し、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -229,7 +214,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にし、API ベース URL、API キー、モデル、ベクトル次元、タイムアウトを設定します。接続テストでモデルが利用できることを確認してください。"
+					"Data": " を有効にします。初回のインデックス作成で送信したくない文書がある場合は、先に"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170142-zvvrgcn",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "除外ルール"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を設定してください。"
 				}
 			]
 		},
@@ -248,21 +244,6 @@
 			]
 		},
 		{
-			"ID": "20260804170134-0fq3luk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170134-0fq3luk",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "埋め込みインデックス"
-				}
-			]
-		},
-		{
 			"ID": "20260804170135-i61b30z",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -277,17 +258,174 @@
 			]
 		},
 		{
-			"ID": "20260804170136-18c3kbx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20260804170133-g0xn3ei",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170136-18c3kbx",
-				"updated": "20260804180000"
+				"id": "20260804170133-g0xn3ei",
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "インデックス作成状況を確認する"
+					"Data": "全文検索を開き、検索メニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "検索方法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "意味検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。覚えている内容を自分の言葉で入力してください。ノートブック、パス、ブロックの種類で絞り込むこともできます。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170142-zvvrgcn",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170142-zvvrgcn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "意味検索から文書を除外する"
+				}
+			]
+		},
+		{
+			"ID": "20260804170143-8vgqo3h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170143-8vgqo3h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ワークスペースの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/.siyuan/embeddingignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に gitignore 構文で 1 行に 1 つずつ記述します。パスは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " からの相対パスで、親文書の ID を各階層に含めます。1 行目は文書 1 件、2 行目はノートブック全体を除外します。必要な行を選び、実際の ID に置き換えてください。"
+				}
+			]
+		},
+		{
+			"ID": "20260809160000-e9f4024",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20260809160000-e9f4024",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy\n20210808180117-6v0mkxr/**/*"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20260804170149-kvdqvm5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170149-kvdqvm5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "既存のインデックスがある場合、ルールを変更した後に"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170140-103ntvb",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "埋め込みインデックスを再構築"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "してください。設定は意味検索だけに適用されます。通常の全文検索のインデックスから除外するには"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-mrlr6e9",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "インデックスから除外"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "をご覧ください。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170132-t2kahtl",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170132-t2kahtl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートが見つからないとき"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-b4nylpe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-b4nylpe",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "まずノートブック、パス、ブロックの種類などの絞り込み条件を確かめてから、インデックスを確認してください。"
 				}
 			]
 		},
@@ -329,78 +467,16 @@
 			]
 		},
 		{
-			"ID": "20260804170132-t2kahtl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170132-t2kahtl",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使い方"
-				}
-			]
-		},
-		{
-			"ID": "20260804170133-g0xn3ei",
+			"ID": "20260804170159-llclpib",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170133-g0xn3ei",
-				"updated": "20261128150307"
+				"id": "20260804170159-llclpib",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "全文検索を開き、検索メニューで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "検索方法"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "意味検索"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。覚えている内容を自分の言葉で入力してください。ノートブック、パス、ブロックの種類で絞り込むこともできます。"
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-b4nylpe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-b4nylpe",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ノートが見つからない場合は、絞り込み条件、インデックス作成の進み具合、失敗したブロック数を確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170138-vqsocu3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170138-vqsocu3",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "失敗したブロックを再試行する"
+					"Data": "本文が UTF-8 で 7 バイト未満または 12,000 バイトを超えるブロックは除外されます。失敗したブロックを再試行しても、これらは処理されません。"
 				}
 			]
 		},
@@ -424,12 +500,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170140-103ntvb",
-				"updated": "20260804180000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "埋め込みインデックスを再構築する"
+					"Data": "モデルの変更後に再構築が必要な理由"
+				}
+			]
+		},
+		{
+			"ID": "20260804170129-zepo081",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170129-zepo081",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "サービスのアドレス、モデル、次元数の設定、実際のベクトルの長さが検索時と一致するベクトルだけを使います。一致しないものや生成元が不明なものは保存されますが、検索対象から外れます。設定の変更やアップグレード後に索引は自動で再構築されません。手動で再構築するとモデルを再度呼び出すため、料金が発生することがあります。"
 				}
 			]
 		},
@@ -457,215 +547,12 @@
 			]
 		},
 		{
-			"ID": "20260804170142-zvvrgcn",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170142-zvvrgcn",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "コンテンツを除外する"
-				}
-			]
-		},
-		{
-			"ID": "20260804170143-8vgqo3h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170143-8vgqo3h",
-				"updated": "20260809160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ドキュメントを除外するには、ファイルシステム上で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/.siyuan/embeddingignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を作成または編集します。gitignore 構文で 1 行に 1 つの除外パスを記述します。例："
-				}
-			]
-		},
-		{
-			"ID": "20260809160000-e9f4024",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260809160000-e9f4024",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy\n20210808180117-6v0mkxr/**/*"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20260804170144-xzrz8av",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170144-xzrz8av",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170145-41bzhfa",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170145-41bzhfa",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170146-2no7zvq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170146-2no7zvq",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：指定したノートブック内の 1 つのドキュメントを除外します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170147-820a9zo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170147-820a9zo",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170148-m5a8mfb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170148-m5a8mfb",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：指定したノートブック内のすべてのドキュメントを除外します"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260804170149-kvdqvm5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170149-kvdqvm5",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ファイルを保存した後、埋め込みインデックスを再構築してください。このファイルは埋め込みベクトルだけに影響し、コンテンツは通常の全文インデックスには残ります。通常のインデックスから完全に除外する方法については "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "インデックスから除外",
-					"TextMarkBlockRefID": "20240530101000-mrlr6e9",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を参照してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-t1p4csf",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128150301-t1p4csf",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "モデルを変更したら検索結果が減ったのはなぜですか？"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260804170129-zepo081",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170129-zepo081",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "サービスのアドレス、モデル、次元数の設定、実際のベクトルの長さが検索時と一致するベクトルだけを使います。一致しないものや生成元が不明なものは保存されますが、検索対象から外れます。設定の変更やアップグレード後に索引は自動で再構築されません。手動で再構築するとモデルを再度呼び出すため、料金が発生することがあります。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170130-aiyeaxg",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170130-aiyeaxg",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -679,87 +566,55 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170131-19vozgg",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "探しているノートが下位に表示されがちな場合は、リランキングモデルを有効にしてみてください。検索結果を関連度順に並べ直します。候補を増やすと精度が上がることがありますが、時間と費用もかかります。"
+					"Data": "目的のノートが下位に出る場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "リランキングモデル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でリランキングを有効にします。検索語と候補ブロックの本文がモデルに送信されます。候補を増やすと順位が改善することがありますが、待ち時間や費用も増えます。"
 				}
 			]
 		},
 		{
-			"ID": "20261128150301-pffk7ib",
-			"Type": "NodeList",
+			"ID": "20260804170201-719t8tm",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128150301-pffk7ib",
-				"updated": "20261128150301"
+				"id": "20260804170201-719t8tm",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260804170158-9opcrm9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170158-9opcrm9",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20260804170159-llclpib",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170159-llclpib",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "UTF-8 エンコード後に 7 バイト未満または 12000 バイトを超えるブロックには埋め込みベクトルが生成されません"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170200-4k329p7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170200-4k329p7",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20260804170201-719t8tm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170201-719t8tm",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "リランキングに失敗した場合、結果はベクトル類似度の順序に戻ります"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "リランキングに失敗すると、ベクトルの類似度順で表示されます。"
 				}
-			],
-			"ListData": {}
+			]
 		}
 	]
 }

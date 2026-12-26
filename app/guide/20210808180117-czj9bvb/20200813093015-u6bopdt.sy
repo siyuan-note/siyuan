@@ -7,9 +7,147 @@
 		"id": "20200813093015-u6bopdt",
 		"title": "常见问题",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-vt7msv7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-vt7msv7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更换主题或启用插件后界面异常怎么办？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-9xhcyw6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9xhcyw6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果仍能操作，先停用最近启用的插件或代码片段，或切回内置主题，再选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "应用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "维护"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "刷新界面"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-h3ou5kq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-h3ou5kq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "本机桌面端还可以选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "关于"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重启并进入安全模式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。先保存所有工作空间的修改。这会关闭全部工作空间，只重新打开当前工作空间。若无法进入设置，完全退出应用后，可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 参数启动桌面端。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-y6qhol8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-y6qhol8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "安全模式会停用插件、CSS 和 JS 片段、主题脚本，并恢复默认主题和图标。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "这些设置会保留"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。正常重启后，逐项恢复需要的设置，就能排查是哪一项引起异常。"
+				}
+			]
+		},
 		{
 			"ID": "20261002224424-luj4eko",
 			"Type": "NodeHeading",
@@ -660,7 +798,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261111211629-8fe9e15",
-				"updated": "20261111211629"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -674,21 +812,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111211629-7dc19d7",
-				"updated": "20261111211629"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在异常提示窗口中选择 "
+					"Data": "异常提示窗口中的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "导出日志"
+					"TextMarkTextContent": "导出系统日志"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可以把日志保存为 ZIP 文件。也可以从 "
+					"Data": " 会把日志保存为 ZIP 文件。也可以从 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -734,7 +872,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220909095627-1vhq1bl",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -749,7 +887,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220909100235-t30d1wi",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -833,33 +971,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20220909100659-fbfsm0k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220909100659-fbfsm0k"
-					},
-					"Children": [
-						{
-							"ID": "20220909100659-bd8dtiv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220909100659-bd8dtiv",
-								"updated": "20220909100741"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "手动更新时，请下载对应系统的新版安装包"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -924,6 +1035,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-zs9t7gu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zs9t7gu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "关于"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中有 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更新通道"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，日常使用可选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "正式版"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。Beta 通道还接收 Beta 和 RC，Alpha 通道接收所有版本。检查测试版本时需要能访问 GitHub。"
+				}
+			]
+		},
+		{
 			"ID": "20261109130054-ip43hy3",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -943,7 +1104,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210918114843-6xo7hmr",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -982,92 +1143,45 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221112210416-e7d4nd2",
-				"updated": "20261128162031"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果只想把笔记转移到另一台设备，可以手动导出和导入 Data。导入前请先备份目标工作空间。具体步骤见「导入导出」。"
-				}
-			]
-		},
-		{
-			"ID": "20220619171630-l6d80j9",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220619171630-l6d80j9",
-				"updated": "20261016191102"
-			},
-			"Children": [
+					"Data": "如果只是换设备，可以先备份目标工作空间，再通过"
+				},
 				{
-					"ID": "20220619171640-j9yl9en",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220619171640-j9yl9en",
-						"updated": "20261016191102"
-					},
-					"Children": [
-						{
-							"ID": "20220619171640-gqfe61q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220619171640-gqfe61q",
-								"updated": "20261016191102"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "桌面端和移动端都可以在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "应用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导出 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "导入 Data"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220511184340-6w8o7kg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "导出和导入 Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "迁移笔记。要一起保留文件历史、设置和本地快照，请备份整个"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230106101434-e6g4av3",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "工作空间"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，详见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210117211155-56n4odu",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "数据安全"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1224,7 +1338,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428213311-2hv9zwx",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1277,7 +1391,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210428213927-rbcfx2y",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1519,7 +1633,7 @@
 					},
 					"Properties": {
 						"id": "20230512170429-itokqka",
-						"updated": "20230622164013"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1527,7 +1641,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230512170429-dzajfaa",
-								"updated": "20230622164013"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1753,7 +1867,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211129190023-eezo4zh",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1767,12 +1881,22 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220526112824-pwyh65i",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源是开源软件，完整源代码可以在 GitHub 上查看。"
+					"Data": "思源是开源软件，你可以在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "GitHub",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 上查看完整源代码。"
 				}
 			]
 		},

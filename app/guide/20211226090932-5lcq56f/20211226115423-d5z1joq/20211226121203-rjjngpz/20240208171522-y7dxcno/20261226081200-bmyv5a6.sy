@@ -1,0 +1,709 @@
+{
+	"ID": "20261226081200-bmyv5a6",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f5c2",
+		"title": "自動收集區塊",
+		"type": "doc",
+		"id": "20261226081200-bmyv5a6",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261015141042-155k3zl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-155k3zl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要將不同筆記中標上「待讀」的段落集中到一份清單，在目標資料庫的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 新增規則，觸發條件選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一般區塊符合條件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。符合條件的段落會綁定到資料庫，原文保留在原處。要加入以前寫的段落，請用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261024163013-8328hha",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "補收。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-n6h5527",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-n6h5527",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "監聽範圍與條件"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024164212-j3xt0go",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-j3xt0go",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每條規則最多監聽 32 個筆記本或文件。區塊只要落在任一範圍內，就會依規則檢查。以上例來說，將區塊類型設為段落，標籤設為「待讀」，收集對象選「標籤所在區塊」，再啟用規則。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-kqfhcqh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-kqfhcqh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "區塊類型、標籤和自訂屬性可以一起用，指定的各類條件都要符合。區塊類型符合任一種即可。標籤和屬性預設各自要「全部滿足」，也可以分別改成「任一滿足」。標籤前後的空格和重複的標籤會被忽略。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-d3nc2s9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-d3nc2s9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "子文件的範圍"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261020211145-9wvol2h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020211145-9wvol2h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "預設會檢查選取的文件及其所有子文件。若只想收集直屬子文件中的區塊，請將 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "子文件深度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 限為 1 層，再關閉 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含所選文件本身"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。設為 2 層就會再往下找一層。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-62wz44n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-62wz44n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同一條規則中的所有文件共用深度和是否包含本身的設定。直接選取的筆記本不受這兩項設定影響。"
+				}
+			]
+		},
+		{
+			"ID": "20261022092813-rlh1kqo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022092813-rlh1kqo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "僅目前文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 又排除文件本身時，這個範圍內沒有可收集的區塊。若還選取了這份文件所在的筆記本，裡面的區塊仍在筆記本的收集範圍內。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-v0ob59t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-v0ob59t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "變更範圍只影響後續收集。要補收既有內容或移出不再符合條件的項目，請使用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261024163013-8328hha",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0fs66es",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-0fs66es",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "收集引用指定筆記的區塊"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261026103001-covc0xz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026103001-covc0xz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想收集引用某篇筆記的區塊時，可以把筆記的區塊 ID 或區塊連結貼上到引用目標中，或選「目前文件」。所有鏡像共用儲存時的目標 ID。引用文件內部的區塊也算，引用子文件不算。只收集正文裡的區塊引用，普通連結、嵌入區塊和資料庫富文字欄位裡的引用不在範圍內。"
+				}
+			]
+		},
+		{
+			"ID": "20261026103001-jv2ou95",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026103001-jv2ou95",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用來源沿用反向連結的合併規則。例如，清單項目、引述區塊、提示區塊或超級區塊中的引用，可能會收集整個容器。文件或標題下的首段若只有區塊引用，可能會收集該文件或標題。類型和屬性以合併後的區塊為準，標籤則以寫有引用的區塊為準。指定引用目標後，「收集對象」暫時失效，清空目標即可恢復。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-yul6izf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-yul6izf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依自訂屬性篩選"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261021135332-36rh1ee",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021135332-36rh1ee",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依名稱篩選時，「等於」需要完整名稱，如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-state"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。「包含」可省略 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dailynote"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 能比對到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-dailynote-20261021"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。正規表示式採用 Go 語法，比對完整名稱，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "^custom-dailynote-[0-9]{8}$"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-umd4qhc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-umd4qhc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "屬性名稱預設以「等於」比對，規則最長 256 位元組，無效的正規表示式無法儲存。屬性值可要求相等或包含指定文字。名稱和值都區分大小寫，兩項條件必須在同一個自訂屬性上同時成立。「存在」和「不存在」只檢查有沒有符合的屬性名稱。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-ecomado",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-ecomado",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選擇收集對象"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017204817-t0qt0db",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017204817-t0qt0db",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，「待讀」標籤在清單項目的第一個內容區塊中。如果清單項目的類型和屬性符合條件，預設收集整個清單項目。否則，思源會檢查標籤所在區塊是否符合條件。即使同時選了段落和清單項目，也只收集一次。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-7ivkkz3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-7ivkkz3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只想收集帶標籤的區塊，請選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標籤所在區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "容器區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會往上找最近且類型和屬性都符合條件的容器。多個區塊指向同一容器時只收集一次。要把文件當成容器，請明確選取文件類型。"
+				}
+			]
+		},
+		{
+			"ID": "20261017195341-h2pn2cd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017195341-h2pn2cd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "區塊類型留空時不限制類型。選取主類型會取代已選的子類型，例如選「標題」會包含 H1 到 H6。清單和清單項目須分別指定，也能細分為有序、無序或任務。提示區塊可依內建或自訂類型篩選。"
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-yui12an",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-yui12an",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要求「全部滿足」時，所有標籤都要出現在同一個區塊。清單項目依首段的標籤判斷，只有明確選取段落類型時，首段才會單獨參與比對。未指定標籤時，「收集對象」不生效。可在預覽中確認最後會收集哪個區塊。"
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-2s5d204",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-2s5d204",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "首次符合條件時，思源會新增項目。欄位初始值可用固定值或範本，日期也可以用觸發時間。之後修改原文、移出監聽範圍、更改收集對象、停用或刪除規則，既有項目的繫結和欄位值都會保留。再次符合條件時仍沿用原項目。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-l0926fz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-l0926fz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "刪除標籤或區塊引用時"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261102195537-6j7poh9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102195537-6j7poh9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "刪除標籤或正文中的區塊引用時，如果有自動收集的項目因此不再符合規則，思源會列出受影響的資料庫和項目數，預設勾選這些資料庫。手動新增或仍符合條件的項目會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-qy9fv6j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-qy9fv6j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移出項目會一起刪除它的欄位值，原筆記仍在。想保留全部項目，就只刪除標籤或引用。想同時移出部分項目，請取消勾選要保留項目的資料庫，再確認「同時移出所選條目」。取消會放棄整個操作，撤銷可一起恢復標籤或引用、項目和欄位值。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-8328hha",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-8328hha",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "補收既有內容和清理項目"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261015141042-8hkobl6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-8hkobl6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟用或修改規則時，思源不會自動收集既有內容。請在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "規則匹配"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中預覽已啟用的規則。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收集本頁符合的區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只新增目前頁面上尚未收集的區塊。每頁最多 100 個，要填入的初始欄位較多時可能更少。"
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-3djfm18",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-3djfm18",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中選擇「資料庫條目」，可以檢查手動新增和自動收集的項目。符合任一已啟用的普通區塊收集規則就算匹配。結果分為「符合規則」「不符合規則」和「無法判斷」，首次開啟時優先顯示不符合規則的項目。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-fqn1t6d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-fqn1t6d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移出本頁不相符項目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會重新核對目前這一頁，批次移出確認不再符合條件的項目。「無法判斷」會列出原因，只能逐一移出。讀取或驗證失敗時，原始資料會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wuw8fkv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wuw8fkv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移出項目會刪除它的欄位值，原文仍在。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "復原移出操作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "可還原原來的項目、欄位值和順序，但無法重建已遺失的來源區塊。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "重新收集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "會建立新項目，原本的欄位值不會還原。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-sjqqhj7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-sjqqhj7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "何時觸發收集？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261015141042-jl5ybhg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-jl5ybhg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新增或複製區塊、修改內文或屬性、套用內容範本、全域取代，或把區塊和文件移入監聽範圍時，都會觸發檢查。移動或複製文件時，也會檢查子文件。匯入 Markdown 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".sy"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、同步、還原歷史、復原和重做不會觸發收集。自動操作也不會觸發其他規則。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-cfgtqp7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cfgtqp7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "暫時關閉筆記本不影響規則。刪除筆記本後，思源會在下次檢查時停用相關規則。調整範圍後可重新啟用。加密筆記本中的區塊只能收集到同一筆記本內的資料庫，預覽或編輯規則前請先解鎖。"
+				}
+			]
+		},
+		{
+			"ID": "20261110124116-e6d8bf8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110124116-e6d8bf8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只要還有一個鏡像，自動收集就會繼續。刪除最後一個資料庫區塊或它所在的文件後，收集停止，資料庫和規則仍會保留。撤銷刪除後，從下一次編輯開始恢復收集，中間漏掉的內容需要手動補收。"
+				}
+			]
+		}
+	]
+}

@@ -6,7 +6,7 @@
 		"id": "20260804171003-semnt02",
 		"title": "語意搜尋",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170124-lsx5zup",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170150-jzf9x5u",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -163,27 +163,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170126-8749zd5",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定方式"
-				}
-			]
-		},
-		{
-			"ID": "20260804170127-a8c9zop",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170127-a8c9zop",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "嵌入模型"
+					"Data": "啟用與搜尋"
 				}
 			]
 		},
@@ -192,7 +177,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170128-ing3tl6",
-				"updated": "20260804180000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -224,7 +209,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用 "
+					"Data": " 設定嵌入模型並啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,7 +218,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。填寫 API 基礎位址、金鑰和模型名稱，視需要調整向量維度和逾時時間。可用連線測試檢查設定。"
+					"Data": "。若要排除部分文件，請先設定"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170142-5q0v08u",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "忽略規則"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，避免首次建立索引時傳送這些內容。"
 				}
 			]
 		},
@@ -252,21 +248,6 @@
 			]
 		},
 		{
-			"ID": "20260804170134-7c8jjnb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170134-7c8jjnb",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "嵌入索引"
-				}
-			]
-		},
-		{
 			"ID": "20260804170135-wf9t67n",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -281,17 +262,174 @@
 			]
 		},
 		{
-			"ID": "20260804170136-katy0i0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20260804170133-d2hod00",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170136-katy0i0",
-				"updated": "20260804180000"
+				"id": "20260804170133-d2hod00",
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "檢視索引進度"
+					"Data": "開啟全文搜尋，在搜尋選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜尋方式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "語意搜尋"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，用自己的話描述想找的內容。仍可按筆記本、路徑或區塊類型篩選。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170142-5q0v08u",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170142-5q0v08u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排除不參與語意搜尋的文件"
+				}
+			]
+		},
+		{
+			"ID": "20260804170143-zw7lm5z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170143-zw7lm5z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在工作空間的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/.siyuan/embeddingignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中依 gitignore 語法每行寫一條規則。路徑從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目錄算起，子文件的路徑包含各層父文件的 ID。下方兩行分別排除一篇文件和整個筆記本。請選擇需要的一行，換成自己的 ID。"
+				}
+			]
+		},
+		{
+			"ID": "20260809160000-8ad33a4",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20260809160000-8ad33a4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy\n20210808180117-6v0mkxr/**/*"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20260804170149-4zz5cii",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170149-4zz5cii",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "已有索引時，修改規則後請"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170140-2vyn82x",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "重建嵌入索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。這些規則只影響語意搜尋。若要從一般全文索引排除文件，請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119210914-a2tm8c4",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "忽略索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170132-sxaeb6u",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170132-sxaeb6u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "找不到筆記時"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-icxqzos",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-icxqzos",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先檢查筆記本、路徑和區塊類型等篩選條件，再查看嵌入索引。"
 				}
 			]
 		},
@@ -337,78 +475,16 @@
 			]
 		},
 		{
-			"ID": "20260804170132-sxaeb6u",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170132-sxaeb6u",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20260804170133-d2hod00",
+			"ID": "20260804170159-bpjyo41",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170133-d2hod00",
-				"updated": "20261128150307"
+				"id": "20260804170159-bpjyo41",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開啟全文搜尋，在搜尋選單中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜尋方式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "語意搜尋"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，用自己的話描述想找的內容。仍可按筆記本、路徑或區塊類型篩選。"
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-icxqzos",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-icxqzos",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "找不到筆記時，先檢查篩選條件，再看索引是否完成、有沒有失敗的內容區塊。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170138-xjlg79l",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170138-xjlg79l",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "重試失敗的區塊"
+					"Data": "以 UTF-8 編碼計算，內文少於 7 位元組或超過 12,000 位元組的區塊會被略過。重試失敗的區塊時，不會處理這些內容。"
 				}
 			]
 		},
@@ -432,12 +508,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170140-2vyn82x",
-				"updated": "20260804180000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "重建嵌入索引"
+					"Data": "更換模型後為什麼需要重建索引？"
+				}
+			]
+		},
+		{
+			"ID": "20260804170129-7fit0vr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170129-7fit0vr",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "語意搜尋只會使用服務位址、模型、維度設定和實際向量長度都與本次查詢匹配的向量。舊向量如果不匹配或來源不明，思源會保留它們，搜尋時會跳過。修改設定或升級思源後，索引不會自動重建。手動重建會再次呼叫模型，可能產生費用。"
 				}
 			]
 		},
@@ -465,215 +555,12 @@
 			]
 		},
 		{
-			"ID": "20260804170142-5q0v08u",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170142-5q0v08u",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "忽略內容"
-				}
-			]
-		},
-		{
-			"ID": "20260804170143-zw7lm5z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170143-zw7lm5z",
-				"updated": "20260809160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如需排除部分文件，可在檔案系統上建立或編輯 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空間/data/.siyuan/embeddingignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 文字檔案。每行填寫一個忽略路徑，支援 gitignore 語法。例如："
-				}
-			]
-		},
-		{
-			"ID": "20260809160000-8ad33a4",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260809160000-8ad33a4",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy\n20210808180117-6v0mkxr/**/*"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20260804170144-e17ryvz",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170144-e17ryvz",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170145-tah5i1k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170145-tah5i1k",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170146-f6aztcn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170146-f6aztcn",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：忽略指定筆記本下的指定文件"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170147-fetrcgd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170147-fetrcgd",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170148-9avnqdx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170148-9avnqdx",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：忽略指定筆記本下的所有文件"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260804170149-4zz5cii",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170149-4zz5cii",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "儲存後請重建嵌入索引。這裡排除的內容仍能在普通全文搜尋中找到。要讓全文搜尋也跳過這些內容，請參閱"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "忽略索引",
-					"TextMarkBlockRefID": "20240119210914-a2tm8c4",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-hg48jqb",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128150301-hg48jqb",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "為什麼更換模型後搜不到原來的筆記？"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260804170129-7fit0vr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170129-7fit0vr",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "語意搜尋只會使用服務位址、模型、維度設定和實際向量長度都與本次查詢匹配的向量。舊向量如果不匹配或來源不明，思源會保留它們，搜尋時會跳過。修改設定或升級思源後，索引不會自動重建。手動重建會再次呼叫模型，可能產生費用。"
-				}
-			]
-		},
-		{
 			"ID": "20260804170130-wwn24t7",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170130-wwn24t7",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -687,87 +574,55 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170131-2bkcw7d",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果最相關的筆記經常排在後面，可以啟用重排模型，讓它按相關性重新排列初步結果。參與重排的結果越多，排序通常越準確，等待時間和費用也會增加。"
+					"Data": "如果相關筆記經常排在後面，可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重排模型"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 啟用重排。查詢文字和候選區塊的內文會傳送給重排模型重新評分。增加候選數量可能改善排序，也會增加等待時間和費用。"
 				}
 			]
 		},
 		{
-			"ID": "20261128150301-mvbe1zp",
-			"Type": "NodeList",
+			"ID": "20260804170201-hz1x39q",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128150301-mvbe1zp",
-				"updated": "20261128150301"
+				"id": "20260804170201-hz1x39q",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260804170158-4y9az7z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170158-4y9az7z",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20260804170159-bpjyo41",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170159-bpjyo41",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "UTF-8 編碼後少於 7 個位元組或超過 12000 個位元組的區塊不會產生嵌入向量"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170200-ibk2dyg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170200-ibk2dyg",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20260804170201-hz1x39q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170201-hz1x39q",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "重排模型呼叫失敗時，結果會回退為依向量相似度排序"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "重排失敗時，搜尋結果仍依向量相似度排列。"
 				}
-			],
-			"ListData": {}
+			]
 		}
 	]
 }

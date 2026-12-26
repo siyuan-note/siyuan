@@ -6,7 +6,7 @@
 		"id": "20261122113000-9p4zt5b",
 		"title": "Резервное копирование данных",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-u71zttg",
-				"updated": "20261201173238"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -290,7 +290,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-12pyiow",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -302,7 +302,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-nokd4m8",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -310,15 +310,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-t73vg0x",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Снимки не включают файлы, исключённые по "
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-0bkxtqb",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "игнорируемые файлы"
+									"TextMarkTextContent": "правилам"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". При загрузке по запросу также проверьте "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-beiukhh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "состояние загрузки ресурсов"
 								}
 							]
 						}
@@ -333,7 +348,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-bggyibp",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -341,12 +356,19 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-8ph8ije",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В облаке поддерживается хранение до 12 снимков данных"
+									"Data": "В облаке SiYuan можно хранить до 12 загруженных вручную резервных снимков. См. также "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-8pl0wuu",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Ограничения"
 								}
 							]
 						}

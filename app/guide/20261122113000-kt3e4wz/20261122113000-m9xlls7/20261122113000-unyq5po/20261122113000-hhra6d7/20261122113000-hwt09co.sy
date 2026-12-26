@@ -6,7 +6,7 @@
 		"id": "20261122113000-hwt09co",
 		"title": "Вычисления в таблице",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-3rrt9sm",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Обзор"
+					"Data": "Расчёт по столбцу"
 				}
 			]
 		},
@@ -29,217 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-2gfmxd9",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы сложить числа в столбце, нажмите на поле расчёта под ним и выберите сумму. Доступные расчёты зависят от типа поля. В столбце с номерами строк поля расчёта нет."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-urbgckx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-urbgckx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Встроенные способы вычисления"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4yna85e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-4yna85e",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Доступные способы вычисления отображаются автоматически в зависимости от типа поля:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-c8amj8y",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-c8amj8y",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-53omq68",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-53omq68",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-n2vmix3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-n2vmix3",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Подсчёт"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": всего, непустые, уникальные"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-o7fmkp9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-o7fmkp9",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wo8od1q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wo8od1q",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Проценты"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": доля пустых, доля непустых"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-xk4wcdg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-xk4wcdg",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-1bwkui0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-1bwkui0",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Числовая статистика"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": сумма, среднее, медиана, минимум, максимум, размах"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-iuke96i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-iuke96i",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-umlrf2d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-umlrf2d",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Флажок"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": количество отмеченных, неотмеченных и их доли"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-haasbmm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-haasbmm",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-4h68p0w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-4h68p0w",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Дата"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": самое раннее, самое позднее"
-								}
-							]
-						}
-					]
+					"Data": "Расчёты внизу столбца зависят от типа поля. Например, можно сложить расходы, найти самую раннюю дату или определить долю отмеченных флажков. Для номеров строк расчёты недоступны."
 				}
 			]
 		},
@@ -277,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-nufi737",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -320,7 +115,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-9vspyuo",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -696,7 +491,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-kuxxksq",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -708,17 +503,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-qx8jae7",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": ".values"
-						},
-						{
 							"Type": "NodeText",
-							"Data": " пропускает пустые ячейки. Число или текст в ячейке считается одним значением. В полях множественного выбора и ресурсов каждый вариант или файл учитывается отдельно. Три тега в одной ячейке дают три значения."
+							"Data": "Пустые ячейки пропускаются, числовой ноль учитывается. Если значений нет, результат остаётся пустым. Каждый выбранный вариант или файл учитывается отдельно, поэтому три тега в одной ячейке дают три значения. В сводках учитывается каждое значение результата."
 						}
 					]
 				},
@@ -767,7 +557,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-5fp9rce",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -781,12 +571,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-a4jfj4m",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Вычисления по шаблону используют тот же синтаксис шаблонов Go, что и «Фрагменты шаблонов», с разделителями "
+					"Data": "Формулы используют синтаксис шаблонов Go, описанный в разделе «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-9f33l0j",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Фрагменты шаблонов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "». Запишите выражение между "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -795,7 +596,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ "
+					"Data": " и "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -804,24 +605,13 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​; функции соответствуют спецификации "
+					"Data": ". Доступны функции "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
-					"TextMarkTextContent": "sprig"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", подробнее см. в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-9f33l0j",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Фрагменты шаблонов"
+					"TextMarkAHref": "https://masterminds.github.io/sprig/",
+					"TextMarkTextContent": "Sprig"
 				},
 				{
 					"Type": "NodeText",
@@ -835,26 +625,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-e7l1mfq",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Пример"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-0896ypa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-0896ypa",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Ниже приведены сценарии, которые невозможно напрямую реализовать встроенными способами вычисления:"
 				}
 			]
 		},

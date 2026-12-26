@@ -7,9 +7,147 @@
 		"id": "20261122113000-2zeo2e3",
 		"title": "Частые вопросы",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-vlhrlpj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-vlhrlpj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Что делать, если после смены темы или включения плагина интерфейс работает неправильно?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-yx4xij3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-yx4xij3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если интерфейс реагирует, отключите недавно включённый плагин или фрагмент кода либо верните встроенную тему. Затем выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Приложение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обслуживание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обновить интерфейс"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wkvhiw4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wkvhiw4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В настольном приложении с локальным ядром можно выбрать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "О программе"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Перезапустить в безопасном режиме"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Сохраните изменения во всех рабочих пространствах. Они закроются, и снова откроется только текущее. Если настройки недоступны, полностью закройте приложение и запустите его с параметром "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-44m61xr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-44m61xr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Безопасный режим отключает плагины, фрагменты CSS и JS и скрипты тем, а также возвращает стандартные темы и значки. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Эти изменения сохраняются."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " После обычного перезапуска возвращайте настройки по одной, чтобы найти причину неполадки."
+				}
+			]
+		},
 		{
 			"ID": "20261122113000-ql4slpl",
 			"Type": "NodeHeading",
@@ -660,7 +798,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ab9mrrj",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -674,12 +812,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rbeicta",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В левом нижнем углу всплывающего окна с сообщением об ошибке нажмите "
+					"Data": "В окне ошибки выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -688,7 +826,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", чтобы сохранить ZIP-архив. Также журнал можно экспортировать в "
+					"Data": ", чтобы сохранить журнал в ZIP-архиве. Его также можно выгрузить из раздела "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -734,7 +872,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-tsyat7y",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -749,7 +887,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-ymbx0el",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -834,34 +972,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20261122113000-lxhue6s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-lxhue6s",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wgt5fh2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wgt5fh2",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для обновления вручную скачайте последнюю версию для своей системы"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -926,6 +1036,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-k6j1mgj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-k6j1mgj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "О программе"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " есть пункт "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Канал обновлений"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", для обычной работы можно выбрать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Стабильный"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Канал Beta также включает версии Beta и RC, канал Alpha — все версии. Для проверки предварительных выпусков нужен доступ к GitHub."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-q14y59b",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -945,7 +1105,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-setrdpe",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -984,92 +1144,45 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-lnfdpyd",
-				"updated": "20261128162031"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для разового переноса заметок экспортируйте Data на одном устройстве и импортируйте на другом. Сначала сохраните резервную копию целевого рабочего пространства. Подробности — в разделе об импорте и экспорте."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ymz0zjy",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-ymz0zjy",
-				"updated": "20261126150544"
-			},
-			"Children": [
+					"Data": "Для переноса заметок на другое устройство сначала создайте резервную копию целевого рабочего пространства, затем выполните "
+				},
 				{
-					"ID": "20261122113000-eom2hn9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-eom2hn9",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9ufyxps",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9ufyxps",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "На компьютере и телефоне откройте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Экспорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " или "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Импорт Data"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-gcojo87",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "экспорт и импорт Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Чтобы сохранить историю файлов, настройки и локальные снимки, сделайте копию "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-vc9iauc",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "всего рабочего пространства"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", как описано в разделе «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-je17os0",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Безопасность данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
 				}
 			]
 		},
@@ -1226,7 +1339,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-l20nrtk",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1279,7 +1392,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-6cd0d4h",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1545,7 +1658,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-tqble6a",
-						"updated": "20261126155724"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1553,7 +1666,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-jl2gkas",
-								"updated": "20261126155724"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1691,7 +1804,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lbor1zm",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1723,7 +1836,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-m04qrer",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1735,7 +1848,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-7iyacyz",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Привилегии подписки"
+					"TextMarkTextContent": "Подписка и разовая покупка"
 				},
 				{
 					"Type": "NodeText",
@@ -1783,7 +1896,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-s8vcyr3",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1797,12 +1910,22 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-umdner6",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan — полностью открытое программное обеспечение; полный исходный код доступен на GitHub."
+					"Data": "Да. Полный исходный код SiYuan доступен на "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "GitHub",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

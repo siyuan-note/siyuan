@@ -6,7 +6,7 @@
 		"id": "20230805232903-erdoerp",
 		"title": "對接第三方雲端儲存",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -227,17 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-rbjxue8",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "連線前的準備"
 				}
 			]
 		},
@@ -356,12 +351,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133445-cca54fs",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "選擇儲存服務"
 				}
 			]
 		},
@@ -582,6 +577,114 @@
 				{
 					"Type": "NodeText",
 					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-2n2t5a9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-2n2t5a9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "測試連線"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-cw1dhol",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cw1dhol",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "填好連線資訊後，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "測試連線"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。測試會在目標位置寫入少量暫存資料，檢查能否列出或讀回，再嘗試刪除。測試不會儲存設定或啟用同步。確認無誤後請儲存並選好雲端同步目錄。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ip62gfj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ip62gfj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用 S3 時，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 填入服務位址，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 填入儲存貯體名稱。若提示路徑可能重複，請檢查是否在兩處都填了儲存貯體名稱。若已有同步資料，請先備份並確認原儲存路徑，再更改位址，以免連到空目錄。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-l8edk61",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-l8edk61",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在另一台裝置沿用連線"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-ebd3eui",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ebd3eui",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料遷移"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中分別匯出或匯入 S3、WebDAV 設定。壓縮檔包含連線憑證，請妥善保管。匯入後仍需核對雲端目錄，並使用與原裝置相同的資料倉庫金鑰。"
 				}
 			]
 		},

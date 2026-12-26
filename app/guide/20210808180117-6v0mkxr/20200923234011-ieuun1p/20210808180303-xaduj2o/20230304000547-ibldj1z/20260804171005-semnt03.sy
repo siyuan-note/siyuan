@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260804171005-semnt03",
-		"title": "Semantic Search",
+		"title": "Semantic search",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170124-fq78c5k",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170150-wvw9ksq",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -163,27 +163,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170126-6x70vu9",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configuration"
-				}
-			]
-		},
-		{
-			"ID": "20260804170127-3fpyace",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170127-3fpyace",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Embedding model"
+					"Data": "Set up and search"
 				}
 			]
 		},
@@ -192,12 +177,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170128-jeg9t7v",
-				"updated": "20260804180000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable "
+					"Data": "Set up your embedding model and enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -206,7 +191,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in "
+					"Data": " under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,7 +218,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", then configure the API base URL, API key, model, vector dimensions, and timeout. Use the connection test to verify the model."
+					"Data": ". To exclude documents, set up "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170142-y3lke9w",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ignore rules"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " first so their contents aren’t sent during initial indexing."
 				}
 			]
 		},
@@ -252,21 +248,6 @@
 			]
 		},
 		{
-			"ID": "20260804170134-hmpxo2z",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170134-hmpxo2z",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Embedding index"
-				}
-			]
-		},
-		{
 			"ID": "20260804170135-ebuv3e8",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -281,17 +262,174 @@
 			]
 		},
 		{
-			"ID": "20260804170136-m922dhz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20260804170133-5hntadu",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170136-m922dhz",
-				"updated": "20260804180000"
+				"id": "20260804170133-5hntadu",
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "View indexing progress"
+					"Data": "Open full-text search and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Search Method"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Semantic Search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the search menu. Describe what you remember in your own words. You can still filter by notebook, path or block type."
+				}
+			]
+		},
+		{
+			"ID": "20260804170142-y3lke9w",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170142-y3lke9w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Exclude documents from semantic search"
+				}
+			]
+		},
+		{
+			"ID": "20260804170143-b24yz44",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170143-b24yz44",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Write one gitignore-style rule per line in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/.siyuan/embeddingignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in your workspace. Paths are relative to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and include the IDs of all parent documents. The first example excludes one document, the second a whole notebook. Choose the line you need and substitute your IDs."
+				}
+			]
+		},
+		{
+			"ID": "20260809160000-bb1738e",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20260809160000-bb1738e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy\n20210808180117-6v0mkxr/**/*"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20260804170149-ng2ljkf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170149-ng2ljkf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If an index already exists, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170140-cxca235",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "rebuild the embedding index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " after changing the rules. These rules affect only semantic search. To exclude documents from the regular full-text index, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119211017-1vbbt95",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Exclude documents from the index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260804170132-b16r2xu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170132-b16r2xu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a note is missing"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-xj5o45c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-xj5o45c",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Check the notebook, path, and block type filters before checking the index."
 				}
 			]
 		},
@@ -337,78 +475,16 @@
 			]
 		},
 		{
-			"ID": "20260804170132-b16r2xu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170132-b16r2xu",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "How to use"
-				}
-			]
-		},
-		{
-			"ID": "20260804170133-5hntadu",
+			"ID": "20260804170159-vvzba62",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170133-5hntadu",
-				"updated": "20261128150307"
+				"id": "20260804170159-vvzba62",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open full-text search and choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Search Method"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Semantic Search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " from the search menu. Describe what you remember in your own words. You can still filter by notebook, path or block type."
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-xj5o45c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-xj5o45c",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If a note is missing, check the filters, indexing progress and failed block count."
-				}
-			]
-		},
-		{
-			"ID": "20260804170138-dctalg4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170138-dctalg4",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Retry failed blocks"
+					"Data": "Blocks with less than 7 or more than 12,000 bytes of text in UTF-8 are skipped. Retrying failed blocks will not process them."
 				}
 			]
 		},
@@ -432,12 +508,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170140-cxca235",
-				"updated": "20260804180000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Rebuild the embedding index"
+					"Data": "Why rebuild after changing models?"
+				}
+			]
+		},
+		{
+			"ID": "20260804170129-j6gqedu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170129-j6gqedu",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Semantic search uses vectors only when the service address, model, dimension setting and actual vector length match the query. SiYuan keeps older vectors but skips those that are incompatible or whose source is unknown. Changing settings or upgrading SiYuan leaves the index as it is. Rebuilding it calls the model again and may incur charges."
 				}
 			]
 		},
@@ -465,215 +555,12 @@
 			]
 		},
 		{
-			"ID": "20260804170142-y3lke9w",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804170142-y3lke9w",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Ignore content"
-				}
-			]
-		},
-		{
-			"ID": "20260804170143-b24yz44",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170143-b24yz44",
-				"updated": "20260809160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To exclude documents, create or edit "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/.siyuan/embeddingignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on the file system. Enter one ignored path per line using gitignore syntax. For example:"
-				}
-			]
-		},
-		{
-			"ID": "20260809160000-bb1738e",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260809160000-bb1738e",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy\n20210808180117-6v0mkxr/**/*"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20260804170144-y672jlt",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260804170144-y672jlt",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"ID": "20260804170145-xkbllii",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170145-xkbllii",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170146-8c2yg7i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170146-8c2yg7i",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/20200923234011-ieuun1p.sy"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ignore one document in the specified notebook"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170147-hamvupb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170147-hamvupb",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170148-nmib51y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170148-nmib51y",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ignore all documents in the specified notebook"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260804170149-ng2ljkf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170149-ng2ljkf",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rebuild the embedding index after saving the file. This file affects only embedding vectors; the content remains in the regular full-text index. To exclude content from the regular index entirely, see "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "Ignore indexing",
-					"TextMarkBlockRefID": "20240119211017-1vbbt95",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-h80926i",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128150301-h80926i",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Why are some results missing after a model change?"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260804170129-j6gqedu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170129-j6gqedu",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Semantic search uses vectors only when the service address, model, dimension setting and actual vector length match the query. SiYuan keeps older vectors but skips those that are incompatible or whose source is unknown. Changing settings or upgrading SiYuan leaves the index as it is. Rebuilding it calls the model again and may incur charges."
-				}
-			]
-		},
-		{
 			"ID": "20260804170130-y6xqvqi",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170130-y6xqvqi",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -687,87 +574,55 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170131-56r9zeg",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If the most relevant notes often appear too far down the list, try a reranking model. It reviews the initial matches and orders them by relevance. Including more matches can improve the order but also increases latency and cost."
+					"Data": "If the best matches often appear too far down the list, enable reranking under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rerank Model"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The reranking model receives your query and the text of candidate blocks. More candidates may improve the order and increase the wait and cost."
 				}
 			]
 		},
 		{
-			"ID": "20261128150301-trwzskv",
-			"Type": "NodeList",
+			"ID": "20260804170201-9ac1zff",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128150301-trwzskv",
-				"updated": "20261128150301"
+				"id": "20260804170201-9ac1zff",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260804170158-o82u7dm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170158-o82u7dm",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20260804170159-vvzba62",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170159-vvzba62",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Blocks shorter than 7 bytes or longer than 12000 bytes after UTF-8 encoding are not embedded"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170200-w0ctfbf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804170200-w0ctfbf",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20260804170201-9ac1zff",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170201-9ac1zff",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If reranking fails, results fall back to vector-similarity order"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "If reranking fails, results stay in vector similarity order."
 				}
-			],
-			"ListData": {}
+			]
 		}
 	]
 }

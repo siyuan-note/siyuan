@@ -1,0 +1,524 @@
+{
+	"ID": "20261226081200-6pvizn3",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4c2",
+		"title": "Блокноты и документы",
+		"type": "doc",
+		"id": "20261226081200-6pvizn3",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261226081200-96s3s4g",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-96s3s4g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Где искать новые документы?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-uc72501",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-uc72501",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Документы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Новый документ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно выбрать разные места для обычных документов и документов, создаваемых по ссылке на блок. Чтобы задать путь или шаблон для одного блокнота, откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в его меню. Для пустых полей пути и шаблона нового документа действуют общие настройки."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-n0uh5ga",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-n0uh5ga",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Путь с начальным "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " отсчитывается от корня выбранного блокнота. Без "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " путь в том же блокноте отсчитывается от текущего документа. В другом блокноте он всегда начинается от корня. Путь для "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-hh13dzg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "дневника"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " задаётся отдельно в настройках блокнота."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-vzuebew",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-vzuebew",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы поместить оглавление или введение на страницу самого блокнота, включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Документы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Прочее"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Включить документы блокнота верхнего уровня"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В меню блокнота выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Открыть документ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zc5trwf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-zc5trwf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перемещение, сортировка и копирование"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-kiqhdyx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-kiqhdyx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Дочерние документы перемещаются вместе с родительским. Если при перетаскивании подсвечивается строка, документ попадёт внутрь неё. Линия между строками означает вставку на том же уровне."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-fwnzq1a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fwnzq1a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Пункт "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Сортировать"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в меню блокнота или документа задаёт порядок документов на следующем уровне. Если место вставки противоречит правилу сортировки, выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Индивидуальная сортировка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы сохранить новый порядок. При переносе в другой раздел вариант "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Только переместить документы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " сохраняет правило сортировки в нём, поэтому документ может оказаться в другой части списка."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1d3q5x0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-1d3q5x0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При выборе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Копировать"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Дублировать с дочерними документами"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ссылки между скопированными документами будут вести к копиям блоков. Ссылки за пределы этой группы не изменятся. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Базы данных остаются общими с оригиналом"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", а их записи сохраняют привязку к исходным блокам. Флеш-карточки не переносятся в копии."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9nmh1hh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-9nmh1hh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Как закрепить нужные документы"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-9br8uyh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9br8uyh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Порядок закреплённых документов синхронизируется вместе с данными. Если открепить родительский документ, отдельно закреплённые дочерние документы останутся на месте. Документы из зашифрованных блокнотов закреплять нельзя."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-iclrr4t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-iclrr4t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Следите за местом вставки."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " На верхнем уровне закреплённой области меняется только порядок ярлыков. Если перетащить документ между дочерними документами или на подсвеченную строку, изменится порядок или расположение самих документов."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-la2lpt9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-la2lpt9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Настройка раскрытия списка одним щелчком и открытия родительского документа двойным действует и в дереве, и в закреплённых документах. Повторное нажатие на стрелку во время загрузки отменяет раскрытие."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nc8elhw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-nc8elhw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Что делать, если документа нет в дереве?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-c0suq5x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-c0suq5x",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Файлы закрытого блокнота остаются в рабочем пространстве. Открыть блокнот снова можно в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Закрытые блокноты"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-d8qgh97",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-d8qgh97",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Дерево документов загружается по мере необходимости; продолжайте прокрутку, чтобы просмотреть все доступные документы. В "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Документы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Управление файлами"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Размер порции загрузки дерева документов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно настроить объём одной загрузки — это не ограничивает общее число доступных для просмотра документов. Максимальное количество элементов в списке по-прежнему ограничивает список тегов и объединённый экспорт с поддокументами."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jzv2e3v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jzv2e3v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В шаблоне записи базы данных может быть включён параметр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Скрыть в дереве документов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Откройте документ из записи и удалите атрибут "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hidden"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " со значением "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " из "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-7frwcu2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "пользовательских атрибутов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " документа. Он снова появится в дереве. Ссылки на скрытые документы продолжают работать."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1zub8dr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-1zub8dr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "При удалении документа удаляются и все его дочерние документы."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Перед удалением блокнота сделайте резервную копию. Если вы удалили что-то по ошибке, проверьте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "историю данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", пока не истёк срок хранения."
+				}
+			]
+		}
+	]
+}

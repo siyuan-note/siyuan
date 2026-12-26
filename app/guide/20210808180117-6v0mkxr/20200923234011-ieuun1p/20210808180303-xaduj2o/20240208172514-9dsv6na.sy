@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261211131818"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-405ue8g",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -55,55 +55,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-z7tuv33",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Type / in the editor and choose Database to create a table view. Add two entries using the blank row at the bottom or the plus button, and enter a book title in each."
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-d7f6aet",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-d7f6aet",
-				"updated": "20261128140431"
-			},
-			"Children": [
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Add a single-select field named “Reading status”, with “Unread” and “Read” as options. Give the two entries different statuses."
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-m2rex0i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-m2rex0i",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filter Reading status to show unread books. Clear the filter to see the books you’ve already read as well."
-				}
-			]
-		},
-		{
-			"ID": "20251224101749-fnv59m7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20251224101749-fnv59m7",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": " to insert a database. Enter book titles in the primary key column and add a single-select field called Reading status with two options, Unread and Read. Each book is one entry."
 				}
 			]
 		},
@@ -112,12 +78,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20251224101749-zd1sdj7",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each book in the reading list is an entry. Its title and reading status are fields. Table, list, calendar, kanban, gallery and chart views share those entries. Correct a title once and it changes in every view. Each view can have its own filters and sort order."
+					"Data": "Filter one view to show only unread books. In a second view, use a kanban board grouped by reading status. Move a book to Read and it disappears from the unread list. The book and its notes stay in the database. Views share entries and keep their own filters and sort order. See "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-g3bth29",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Database views"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -158,3011 +135,104 @@
 			]
 		},
 		{
+			"ID": "20261226081200-cxodwtg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cxodwtg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To record the date when you finish a book, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-09rtxg4",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Database automations"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To gather paragraphs tagged “To read” from your notes, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-0ur3d1q",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Collect blocks automatically"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20251224101749-zybcbjk",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251224101749-zybcbjk",
-				"updated": "20261121231653"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Create a database"
+					"Data": "Link entries to notes"
 				}
 			]
 		},
 		{
-			"ID": "20251224101749-2wip2q0",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20251224101749-2wip2q0",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20251224101749-uwmt93g",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101749-uwmt93g",
-						"updated": "20251224102024"
-					},
-					"Children": [
-						{
-							"ID": "20251224101749-3kfa3pl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101749-3kfa3pl",
-								"updated": "20251224102024"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Type "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/Database"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to start with a table. Use Layout to switch views"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251224101749-8kvjim8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101749-8kvjim8",
-						"updated": "20260613160453"
-					},
-					"Children": [
-						{
-							"ID": "20251224101749-9lhbaoa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101749-9lhbaoa",
-								"updated": "20260613160453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Add a "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260613155453-sgecaav",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "field"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " for each detail you want to record"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016191345-7g1gwxq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261016191345-7g1gwxq",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20261016191345-wyplf76",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016191345-wyplf76",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "For column totals and other statistics, set up "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260617123409-cmygnqa",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Table Calculation"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251224101749-84xl4iu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101749-84xl4iu",
-						"updated": "20251224101758"
-					},
-					"Children": [
-						{
-							"ID": "20251224101749-5q162y6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101749-5q162y6",
-								"updated": "20251224101749"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Add an entry on its own or link it to an existing note"
-								}
-							]
-						},
-						{
-							"ID": "20251224101752-lliid56",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20251224101752-lliid56",
-								"updated": "20251224101758"
-							},
-							"Children": [
-								{
-									"ID": "20251224101749-um93vvj",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20251224101749-um93vvj",
-										"updated": "20251224101757"
-									},
-									"Children": [
-										{
-											"ID": "20251224101749-swzbe1k",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20251224101749-swzbe1k",
-												"updated": "20251224101757"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "For a book title alone, add an unbound entry in the view"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20251224101749-ruv39ej",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20251224101749-ruv39ej",
-										"updated": "20251224101758"
-									},
-									"Children": [
-										{
-											"ID": "20251224101749-b75ktu6",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20251224101749-b75ktu6",
-												"updated": "20251224101758"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "If you have reading notes, drag a block into the view or choose "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "Add to Database"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " from its block icon menu"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261121231653-f9e7b2w",
+			"ID": "20251224101749-swzbe1k",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261121231653-f9e7b2w",
-				"updated": "20261121231653"
+				"id": "20251224101749-swzbe1k",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On mobile, tap the current database view name to open the view switcher. While editing is locked, selecting a view switches to it temporarily. Unlock editing to change view settings."
+					"Data": "If you only have a title, create an unbound entry. You can bind it to a note later in the entry panel. To change an existing binding, use the entry menu in the database view."
 				}
 			]
 		},
 		{
-			"ID": "20261024161058-v4cp9kf",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161058-v4cp9kf",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "View layouts"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261123215221-fe33ce8",
+			"ID": "20251224101749-b75ktu6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261123215221-fe33ce8",
-				"updated": "20261123215221"
+				"id": "20251224101749-b75ktu6",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hiding the current view’s tab switches to a nearby visible view. Undo returns you to the original view."
-				}
-			]
-		},
-		{
-			"ID": "20261110134234-mano130",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110134234-mano130",
-				"updated": "20261110134234"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
+					"Data": "If you already have reading notes, drag the block into the view or choose "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
+					"TextMarkTextContent": "Add to Database"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Database"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", configure "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show primary key entry icons"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show relation and rollup entry icons"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Both are enabled by default and apply only when creating databases and views; changing these defaults does not affect existing views."
+					"Data": " from its block menu. The primary key takes you back to the note."
 				}
 			]
 		},
 		{
-			"ID": "20261110134234-18z72oi",
+			"ID": "20261110155812-s0dfq3p",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261110134234-18z72oi",
-				"updated": "20261110134234"
+				"id": "20261110155812-s0dfq3p",
+				"updated": "20261110155812"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the current view’s "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Layout"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " menu, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show primary key entry icons"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show relation and rollup entry icons"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to control the two kinds of icons independently. Duplicating a view or changing its layout preserves both settings."
-				}
-			]
-		},
-		{
-			"ID": "20261112174810-27e8617",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261112174810-27e8617",
-				"updated": "20261112174810"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Fields"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", drag fields to reorder them or move them between the visible and hidden groups. The primary field stays visible in tables, lists and calendars."
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-gkemixn",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613162855-gkemixn",
-				"updated": "20261122174056"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Table View"
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-6ui96ya",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613162855-6ui96ya",
-				"updated": "20261122174056"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A table shows one entry per row and one field per column, making it useful for bulk edits. On desktop, a wide table has a horizontal scrollbar at the bottom of the visible area, even when the last row is out of sight."
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-kpg6f6m",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613162855-kpg6f6m",
-				"updated": "20260613162855"
-			},
-			"Children": [
-				{
-					"ID": "20260613162855-0qrf9g2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613162855-0qrf9g2",
-						"updated": "20260613162855"
-					},
-					"Children": [
-						{
-							"ID": "20260613162855-dtea0lo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613162855-dtea0lo",
-								"updated": "20260613162855"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Column Management"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Each column represents a field. Drag to resize columns and reorder them. Right-click the column header to edit, delete, or hide the field. Undo restores the previous width after resizing and restores each affected view's previous width after applying a width to other views"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613162855-h17gbv5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613162855-h17gbv5",
-						"updated": "20260613162855"
-					},
-					"Children": [
-						{
-							"ID": "20260613162855-02kyd5u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613162855-02kyd5u",
-								"updated": "20260613162855"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Row Operations"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click the row start to expand row details. Drag rows to reorder. Right-click a row to delete, duplicate, or move to another database"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-xgbteah",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260920084445-xgbteah",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "List View"
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-92ydsjz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920084445-92ydsjz",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Displays each entry on one line, without column headers or a table grid. A newly created list view shows only the primary key field; all other fields are hidden by default."
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-56ro8a2",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260920084445-56ro8a2",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"ID": "20260920084445-bjzjg8s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-bjzjg8s",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-25ekao7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-25ekao7",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Switching: Open the view settings and select "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Layout"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "List"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", or insert a database list view from the slash menu"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920084445-39ih6ur",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-39ih6ur",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-i33u60f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-i33u60f",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Fields: Open "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Fields"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to show the fields you need. Visible fields appear alongside the primary key on the same line, and their values can be edited"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920084445-4dpfqq3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-4dpfqq3",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-38pz053",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-38pz053",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "View settings: Duplicating a list view or switching back to its list layout preserves the field visibility you configured"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-tz8a00o",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260920225154-tz8a00o",
-				"updated": "20261025011205"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Calendar View"
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-vz01ydx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920225154-vz01ydx",
-				"updated": "20260923103343"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The calendar shows dated entries by month or week. A new editor opens on today’s date in the last mode you used."
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-qqxdh7e",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260920225154-qqxdh7e",
-				"updated": "20261025011205"
-			},
-			"Children": [
-				{
-					"ID": "20260920225154-hengjf1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-hengjf1",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-j4v2piu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-j4v2piu",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Switching: Open the view settings and select "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Layout"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Calendar"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", or insert a database calendar view from the slash menu"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-mk883o7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-mk883o7",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-5g31u7h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-5g31u7h",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Choose a date field, creation time or update time. By default, both ends of a range use the same field. To store them separately, choose another column for the end date. If only one date is set, the entry appears on that day"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260929122307-2ixnrxo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260929122307-2ixnrxo",
-						"updated": "20260929123717"
-					},
-					"Children": [
-						{
-							"ID": "20260929122307-ftq006m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260929122307-ftq006m",
-								"updated": "20260929123717"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Template dates: When a date field has a display template, the calendar places entries on the calculated date without changing the stored date. Output a plain text date in YYYY-MM-DD, the field's selected numeric date format, or the current language's local date format (such as October 2, 2026). An optional HH:mm or HH:mm:ss time can follow a space or T. Dates use the current device's local time zone; slash-separated dates follow the field format without guessing the month/day order. Empty results, invalid dates, and other formats appear neither on the calendar nor in the undated list. Calculated dates cannot be dragged, cleared, or assigned when creating an entry on a day; change the source field or template to adjust the date. Use YYYY-MM-DD for templates shared across languages"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-vblms0p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-vblms0p",
-						"updated": "20260923095432"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-4wsrq3z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-4wsrq3z",
-								"updated": "20260923095432"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Jump to a date or ISO week. In month view, use More to expand a crowded week. The Thursday in each row determines its week number"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-ronkl9y",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-ronkl9y",
-						"updated": "20260924110133"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-3lkyx9g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-3lkyx9g",
-								"updated": "20260924110133"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "With a regular date field, drag an entry to move the whole range or drag one end to change only that date. Select an undated entry and tap a day to schedule it for the full day. Clear the date to return it to the undated list"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-uqgqpna",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-uqgqpna",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-ql3yigi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-ql3yigi",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "System times: Created time and updated time follow the original entry or bound block. They cannot be changed by dragging, and their calendar has no per-day creation button"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-lnjbogg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-lnjbogg",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-l8by5pi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-l8by5pi",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Date ranges: All-day ranges include the ending day. A timed range ending at midnight stops on the previous day. An entry with only one endpoint is shown on that date; a reversed range is marked without changing the stored value"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-3w6c98i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-3w6c98i",
-						"updated": "20260927113016"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-8p9e3ov",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-8p9e3ov",
-								"updated": "20260927113016"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The row limit applies only to month view. Week view shows all entries. Calendars ignore grouping but keep the settings for other layouts"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261025011205-dbums56",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261025011205-dbums56",
-						"updated": "20261025011205"
-					},
-					"Children": [
-						{
-							"ID": "20261025011205-5ibctn0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261025011205-5ibctn0",
-								"updated": "20261025011205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Enable "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Layout"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Display field name"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to label values while keeping the primary field as the title"
-								}
-							]
-						}
-					],
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					}
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-cdeorum",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613162855-cdeorum",
-				"updated": "20261111211629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Kanban View"
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-3g52lzy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613162855-3g52lzy",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Each kanban column holds a group of cards. For example, group tasks into To do, In progress and Done. When you group by a select or multi-select field, dragging a card between columns changes its selected option."
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-y67hk0x",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613162855-y67hk0x",
-				"updated": "20261111211629"
-			},
-			"Children": [
-				{
-					"ID": "20260613162855-p5m98a8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613162855-p5m98a8",
-						"updated": "20261024161058"
-					},
-					"Children": [
-						{
-							"ID": "20260613162855-0ztjqmf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613162855-0ztjqmf",
-								"updated": "20261024161058"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Switch to Kanban under Layout, then choose a field and grouping method under Group"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613162855-i1ifv63",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613162855-i1ifv63",
-						"updated": "20261111211629"
-					},
-					"Children": [
-						{
-							"ID": "20260613162855-q8b0pyo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613162855-q8b0pyo",
-								"updated": "20261111211629"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Enable "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Layout"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Display field name"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to label the values on each card. If the cover repeats the primary field, hide that field in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Fields"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to keep just the cover"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613162855-mzor8if",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613162855-mzor8if",
-						"updated": "20260613162855"
-					},
-					"Children": [
-						{
-							"ID": "20260613162855-4hcaclz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613162855-4hcaclz",
-								"updated": "20260613162855"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Adding Entries"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click the plus button at the bottom of a column to directly add a new card to that column. The new card's field value is automatically set to the option corresponding to that column"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-sxaxx5x",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613162855-sxaxx5x",
-				"updated": "20261025011511"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Gallery View"
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-kj9ia0w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613162855-kj9ia0w",
-				"updated": "20260613162855"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose Gallery in Layout to browse images, reading notes and other entries as a grid of previews."
-				}
-			]
-		},
-		{
-			"ID": "20260613162855-9yfcx0f",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613162855-9yfcx0f",
-				"updated": "20261025011511"
-			},
-			"Children": [
-				{
-					"ID": "20260613162855-39vgry3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613162855-39vgry3",
-						"updated": "20261025011511"
-					},
-					"Children": [
-						{
-							"ID": "20260613162855-0c304fq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613162855-0c304fq",
-								"updated": "20261025011511"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Each card shows a preview of the block linked to the primary field and the fields you selected. Enable "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Layout"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Display field name"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to label the values"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613162855-bfitjv2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613162855-bfitjv2",
-						"updated": "20260613162855"
-					},
-					"Children": [
-						{
-							"ID": "20260613162855-u6e5usf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613162855-u6e5usf",
-								"updated": "20260613162855"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Card Operations"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click a card to expand details or open the bound content block. Right-click menu supports delete, duplicate, and other operations"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-f8u72q8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261203123101-f8u72q8",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Chart View"
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-yshw0eo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261203123101-yshw0eo",
-				"updated": "20261203123101"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Add View"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Chart"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to add a chart to this database. Choose a bar, line, or pie chart, then group by a text, single-select, multi-select, or date field. For example, count tasks by status, or group their completion dates by month to see a trend."
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-fzjizyc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261203123101-fzjizyc",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A chart includes all entries that match its filters and updates when the data changes. Count entries, or sum or average a number field. Blank values are skipped, and zero is counted. When grouping by a multi-select field, an entry can appear in several groups. Expand the statistics table for the full results."
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-dmce6cp",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260927112821-dmce6cp",
-				"updated": "20261012014930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Conditional colors"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-u18f0d0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-u18f0d0",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To highlight completed tasks in green, add a rule under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Conditional colors"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the view settings. Set Status to equal Done, choose a green background and apply it to the entire entry. Changes take effect immediately and support undo and redo."
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-xoxibjc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-xoxibjc",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rules belong to the current view. Table, list, calendar, kanban, and gallery views support entry backgrounds. Table views also support coloring the property used by the condition. Property rules remain stored but do not apply in other layouts."
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-7hfkus2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-7hfkus2",
-				"updated": "20260927123058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Each rule evaluates its own single-field condition; rules are not combined with AND. Drag a rule by its handle to change priority, including on touch screens. The first matching rule for each property wins. A matching entry rule colors the remaining area and stops evaluation; earlier property colors are retained. Default background also counts as a match."
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-qw0iuyn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-qw0iuyn",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Suppose the first rule colors the Priority cell blue for high-priority tasks, and the second makes completed rows green. When a high-priority task is complete, Priority stays blue and the rest turns green. Put the whole-row rule first and the entire row turns green."
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-e6uldts",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-e6uldts",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For select and multi-select fields, Match first option uses the first selected option in the entry, including its default color; it does not use the order of option definitions. You can also choose a fixed built-in or custom color. Conditions use the existing filter operators and can use rendered values when available."
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-ks3ham9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-ks3ham9",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Colors do not change field values or filter out entries. Hidden fields can still drive rules. Incomplete conditions and rules referring to deleted fields do not apply. Copying a view copies its rules; editing one view does not change the other. Existing calendar option colors remain available as a compatible rule, and deleting all rules clears the colors."
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-edm1pru",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613171129-edm1pru",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filtering, sorting, and grouping"
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-n8nqdp1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171129-n8nqdp1",
-				"updated": "20260613171129"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In one view of your reading list, show only unread books. In another, sort by the date you finished each book. Each view keeps its own settings."
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-5zjv62o",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171129-5zjv62o",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filter"
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-odxe19h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171129-odxe19h",
-				"updated": "20260613171129"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filters hide entries that don’t match. Clear the filters to show them again."
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-438l9c3",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171129-438l9c3",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171129-8i8xjqh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-8i8xjqh",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-o03i9eu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-o03i9eu",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "On the view toolbar, choose "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Filter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Add filter condition"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and select a field"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-vx8jgo5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-vx8jgo5",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-3xqjlvb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-3xqjlvb",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Available conditions by field type"
-								}
-							]
-						},
-						{
-							"ID": "20260613171129-qfkf7fo",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171129-qfkf7fo",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"ID": "20260613171129-lpul6o4",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-lpul6o4",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-4rxayxm",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-4rxayxm",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Text/URL/Email/Phone: =, ≠, Contains, Does not contain, Starts with, Ends with, Is empty, Is not empty"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-6nopxt2",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-6nopxt2",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-p744is2",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-p744is2",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Number: =, ≠, >, ≥, <, ≤, Is empty, Is not empty"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-2uvd04w",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-2uvd04w",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-pg2yhw0",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-pg2yhw0",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Date/Created Time/Updated Time: =, Is after, Is on or after, Is before, Is on or before, Is between, Is empty, Is not empty"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-87rcjl2",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-87rcjl2",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-31aekkf",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-31aekkf",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Select: =, ≠, Is empty, Is not empty"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-mcs5d60",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-mcs5d60",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-qlm3qyv",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-qlm3qyv",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Multi-Select: Contains, Does not contain, Is empty, Is not empty"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-zejk6wn",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-zejk6wn",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-1dx172r",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-1dx172r",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Checkbox: Is true, Is false"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-cec2cnj",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-cec2cnj",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-qha5qwg",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-qha5qwg",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Relation: Contains, Does not contain, Is empty, Is not empty"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260904022100-t3p2t45",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260904022100-t3p2t45",
-						"updated": "20261012014859"
-					},
-					"Children": [
-						{
-							"ID": "20261012014537-jjsv2yc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261012014537-jjsv2yc",
-								"updated": "20261012014859"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Rollup: When targeting a Relation field with Show original values or Show unique values, ordinary filters support Contains any item and Does not contain any item: search and select items from the final related database to match the entire rolled-up item set. Items with identical names are distinguished by item ID. Existing keyword filters and their Any, All, and None quantifiers keep their existing behavior"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-4a6yi6q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-4a6yi6q",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-5e9n0cc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-5e9n0cc",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Multiple Conditions"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Conditions can target multiple fields. They use AND by default (all must match), can switch to OR (any can match), and can be organized into nested groups"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-3i7tz32",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-3i7tz32",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-e7q5y43",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-e7q5y43",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Removing Filters"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Delete a condition from its More menu on the right. On a phone, this menu is beside the field name. To clear all conditions, use the button at the bottom of the filter panel"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-mddd4p3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-mddd4p3",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-uzsqjre",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-uzsqjre",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Note"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Line number fields do not support filtering"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261012014537-jtpgxzc",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-jtpgxzc",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Context filter"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20260904022100-h1drat7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260904022100-h1drat7",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To show only entries related to the open document, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Context filter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on the database block toolbar and select a relation field. A rollup of a relation also works if it uses Show original values or Show unique values. Choose one field at a time. Select it again to turn the filter off."
-				}
-			]
-		},
-		{
-			"ID": "20261012014737-oo845s9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261012014737-oo845s9",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Every view in this database block adds “Contains any item - Current document”. Entries must also match the filters already set for that view."
-				}
-			]
-		},
-		{
-			"ID": "20261012014737-507hutv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261012014737-507hutv",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "First bind the document to an entry in the final related database. Otherwise, this block shows no matches and you can’t add entries here. With a relation filter, new entries link to the document automatically. With a rollup, creating an entry leaves the intermediate relations and the calculated field untouched, so the new entry may be hidden."
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-vqc74gs",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171129-vqc74gs",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Sort"
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-rv2bk0b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171129-rv2bk0b",
-				"updated": "20260613171129"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Used to sort entries in the view by a specified field."
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-kv1oshm",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171129-kv1oshm",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171129-pk1i8aq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-pk1i8aq",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-ni6a51l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-ni6a51l",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Entry"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click the view toolbar menu, go to \"Sort\", add sort conditions, select the sort field and direction"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-fm4oe28",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-fm4oe28",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-e0pgqts",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-e0pgqts",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Sort Direction"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Ascending or descending; click to toggle"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-eiia4g2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-eiia4g2",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-jfe3fnv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-jfe3fnv",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Multiple Sorts"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Multiple sort conditions can be added. The system applies them in the order they were added. For example, sort by \"Date\" descending first, then by \"Title\" ascending"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-lcbzv8u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-lcbzv8u",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-1xbifzm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-1xbifzm",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Removing Sorts"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click the delete button on the right of a sort condition to remove it individually; use the sort menu to clear all"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-ow0duo1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-ow0duo1",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-duodkkv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-duodkkv",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Field Type Differences"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ":"
-								}
-							]
-						},
-						{
-							"ID": "20260613171129-ev59rmw",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171129-ev59rmw",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"ID": "20260613171129-cimltyd",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-cimltyd",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-05qycd6",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-05qycd6",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Text: Sorted by pinyin or Unicode code points"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-a2vpswv",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-a2vpswv",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-vfjl05y",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-vfjl05y",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Number: Sorted by numeric value"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-dwzguu0",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-dwzguu0",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-bide2v2",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-bide2v2",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Date/Created Time/Updated Time: Sorted chronologically"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-yb9vqon",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-yb9vqon",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-sk2ir8l",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-sk2ir8l",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Select/Multi-Select: Sorted by option order in the list"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-zd4rtkw",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-zd4rtkw",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-off6rp9",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-off6rp9",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Checkbox: Sorted by checked/unchecked state"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-ly3kjo0",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-ly3kjo0",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-rgfnfxy",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-rgfnfxy",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Rollup: Sorted by calculated result"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-jxnni38",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-jxnni38",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-4x3ktft",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-4x3ktft",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Note"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ":"
-								}
-							]
-						},
-						{
-							"ID": "20260613171129-42i5mjn",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171129-42i5mjn",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"ID": "20260613171129-3pxl42s",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-3pxl42s",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-k09kddz",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-k09kddz",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Line number fields do not support sorting"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-bkk8gir",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-bkk8gir",
-										"updated": "20261016191345"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-wfww2an",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-wfww2an",
-												"updated": "20261016191345"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Unmodified rows are placed last and retain their manual order; entries with equal sort values also retain their manual order"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261016130603-ca75uwv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016130603-ca75uwv",
-				"updated": "20261016130603"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "While editing is locked, click the sort icon in the database toolbar and choose a field and ascending or descending order. This temporary sort applies only to the current database block and view in this window, without changing the saved sort rules. Choose Restore default sorting, unlock editing, or close the document to restore the saved rules."
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-y8inb0t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171129-y8inb0t",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Group"
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-su3q9ar",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171129-su3q9ar",
-				"updated": "20260613171129"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use a field as the grouping basis to categorize and display entries by their group values."
-				}
-			]
-		},
-		{
-			"ID": "20260613171129-y221wzt",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171129-y221wzt",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171129-p25yb2l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-p25yb2l",
-						"updated": "20260613171129"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-685xb50",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-685xb50",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Entry"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Click the view toolbar menu, go to \"Group\", select the group field and grouping method"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-ifu1208",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-ifu1208",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-hjdzw4d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-hjdzw4d",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Supported Fields"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Rollup, line number, and location fields do not support grouping. Other types do; asset fields require a display template and are grouped by its result. Grouping methods vary by field type:"
-								}
-							]
-						},
-						{
-							"ID": "20260613171129-y35s1no",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171129-y35s1no",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"ID": "20260613171129-lgdc1gn",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-lgdc1gn",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-j32himq",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-j32himq",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Text/Select/Multi-Select/URL/Email/Phone/Checkbox/Relation/Template: Group by value, each distinct value forms its own group"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-haw3elk",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-haw3elk",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-kyvkeoi",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-kyvkeoi",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Number: Group by number range"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-8d175xx",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-8d175xx",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-moxjh46",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-moxjh46",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Date/Created Time/Updated Time: Group by relative date"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-ravjist",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-ravjist",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-iazsgfg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-iazsgfg",
-								"updated": "20260613171129"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "View Differences"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ":"
-								}
-							]
-						},
-						{
-							"ID": "20260613171129-qfcbary",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171129-qfcbary",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"ID": "20260613171129-e2s3vqd",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-e2s3vqd",
-										"updated": "20260920084445"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-wrv369s",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-wrv369s",
-												"updated": "20260920084445"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Table and List Views: Rows are categorized by group, each group can be collapsed/expanded"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-62qg6gl",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-62qg6gl",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-6g5d5of",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-6g5d5of",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Gallery View: Cards are categorized by group"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171129-fq2jz7u",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171129-fq2jz7u",
-										"updated": "20260613171129"
-									},
-									"Children": [
-										{
-											"ID": "20260613171129-3c7sfh9",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171129-3c7sfh9",
-												"updated": "20260613171129"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Each kanban column is a group. When grouping by a select or multi-select field, dragging a card to a different column changes its selected option"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171129-ksd0v5v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171129-ksd0v5v",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260613171129-l092i7g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171129-l092i7g",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Removing Groups"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": In table, list, and gallery views, select \"None\" to remove grouping; kanban view cannot remove grouping"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-5uvtrxl",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028100554-5uvtrxl",
-				"updated": "20261028120132"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Database panel layout and sorting"
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-vymrc6v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028100554-vymrc6v",
-				"updated": "20261028120132"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Database"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", set Database panel field layout to one or two columns. The default is Two columns (by row). The panel at the top of a document and the standalone entry panel use the same layout. Both switch to one column in narrow spaces and keep the field order. You can bind an entry in the panel. If database properties are visible, this opens the bound block’s editor. To rebind it, use the database view."
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-o8rd07g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028100554-o8rd07g",
-				"updated": "20261028110235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Row order runs left to right. Column order fills the left column first. Drag the handle beside a field to reorder it."
-				}
-			]
-		},
-		{
-			"ID": "20260930175958-jgqkczm",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260930175958-jgqkczm",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Database panel field visibility"
-				}
-			]
-		},
-		{
-			"ID": "20260930175958-sqtxjcl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930175958-sqtxjcl",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In a database attribute panel at the top of a document, on a database entry page, or in a block attribute dialog, click a field name to set Database panel field visibility to Always show, Hide when empty, or Always hide."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-45csjom",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-45csjom",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Default preserves the panel's existing display settings; the panel at the top of a document follows the global setting for hiding empty fields. Rules apply to attribute panels of that database and do not change field visibility in its views."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-go3brhp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-go3brhp",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Click the panel's edit button to temporarily reveal hidden fields and edit their values or visibility rules."
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-jav2qb7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260929105001-jav2qb7",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Entry icons"
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-d3q9qik",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260929105001-d3q9qik",
-				"updated": "20260930140000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Unbound entries can have their own icons. Click the icon beside the primary-key value, in the entry details, or in a relation field to change or remove it. Item templates can preset icons for both unbound and document entries. Unbound entries without a custom icon show a short horizontal line, and the view's icon visibility setting still applies."
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-pdids8d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260929105001-pdids8d",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When binding or rebinding to a regular block without a custom icon, the block inherits the entry's icon. If the block already has an icon, or is an existing document, its own icon is used. A document created during binding inherits the entry's custom icon; if none is set, the document template's icon is used."
+					"Data": "Editing a bound primary key changes only the text shown in the database. Clear it to follow the original title or paragraph again, including supported inline formatting. Binding, rebinding and unbinding keep the same entry ID. SiYuan rejects unsupported block structures and keeps your draft if saving fails."
 				}
 			]
 		},
@@ -3171,12 +241,332 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-6ekhv2t",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Bound entries share icons with their bound blocks. Unbinding preserves the last displayed icon, which can then be changed independently."
+					"Data": "An entry shares its icon with the bound block. Existing documents and blocks with an icon keep their own. A regular block without one inherits the entry icon. A document created during binding uses the entry icon if available, then the document template’s icon. Unbinding leaves the last displayed icon on the entry."
+				}
+			]
+		},
+		{
+			"ID": "20240208172555-x0jaxkf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20240208172555-x0jaxkf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Mirrors and independent copies"
+				}
+			]
+		},
+		{
+			"ID": "20240208172555-0t0kfx3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240208172555-0t0kfx3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Copy the database block to another document to create a mirror. Changes to entries appear in every mirror. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Copy view mirror"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to show just the selected view when you paste. To keep two independent reading lists, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Create complete copy"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the database block menu."
+				}
+			]
+		},
+		{
+			"ID": "20261110155812-vnwu8jk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261110155812-vnwu8jk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Rich text and batch entry"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110155812-jqq7g2f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110155812-jqq7g2f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Primary keys and text fields can contain headings, lists, quotes, code, math, images, and block references. Search, filters, sorting, and plain-text copies use only the text. You can expand text cells in tables and lists even in read-only mode."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-et2zg1h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-et2zg1h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When editing these fields on desktop, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " starts a new paragraph or list item. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for a line break and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) to save and finish editing."
+				}
+			]
+		},
+		{
+			"ID": "20261109202618-42779dc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109202618-42779dc",
+				"updated": "20261204204407"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Select a range in a table or list and press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Space"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to fill it row by row, skipping unsupported fields. For text and unbound primary fields, press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) or confirm on mobile to save and continue. In a single number, URL, email, phone or single-select cell, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " moves down within the group without adding a row at the end."
+				}
+			]
+		},
+		{
+			"ID": "20261207115404-82e4249",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261207115404-82e4249",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Insert 1 above"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Insert 1 below"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " shortcuts you assign to regular tables also work in database table and list views. Each new row is inserted at the same level as the selected row or cell."
+				}
+			]
+		},
+		{
+			"ID": "20261110155812-zuuix8w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110155812-zuuix8w",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before using these features across devices, back up the workspace and check that every device supports the required database format. Saving a rich primary key upgrades that database to format 16. Saving an inline image in a text field for the first time upgrades it to format 17. Opening an existing database alone does not trigger either upgrade."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-a4z61oy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-a4z61oy",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Older clients cannot open formats beyond those they support. To go back, restore a complete snapshot from before the upgrade. Images and references in fields are subject to the access rules of their notebook."
+				}
+			]
+		},
+		{
+			"ID": "20261028100554-5uvtrxl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028100554-5uvtrxl",
+				"updated": "20261226081200"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Fields in the entry panel"
+				}
+			]
+		},
+		{
+			"ID": "20261028100554-vymrc6v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028100554-vymrc6v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Database"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Database panel field layout"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " applies both at the top of documents and in standalone entry panels. A two-column layout collapses to one in narrow spaces without changing the field order."
+				}
+			]
+		},
+		{
+			"ID": "20260930175958-sqtxjcl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930175958-sqtxjcl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Visibility rules set on a field name apply to the property panels of this database. The panel at the top of a document follows the global setting for hiding empty fields by default. Edit the panel to reveal hidden fields temporarily. Each database view keeps its own visible columns."
 				}
 			]
 		},
@@ -3185,7 +575,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-chl2v5q",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3200,26 +590,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-7oa1v25",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the dropdown beside the new-entry button and choose New template. Preset the entry type, icon, primary-key content, and field values. Document entries can also have a save location, content template, and document-tree visibility setting."
-				}
-			]
-		},
-		{
-			"ID": "20261024161058-6pyggzm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-6pyggzm",
-				"updated": "20261024161058"
-			},
-			"Children": [
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "New template"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Choose a template from the same menu to create an entry with those settings. Its More menu lets you edit it, make it the default, or delete it. Normal creation uses the default template; you can also choose an empty entry. Changes to a template do not update entries already created."
+					"Data": " in the new entry menu to preset the entry type, icon, primary key, and fields. For document entries, you can also set the location, content template, and visibility in the document tree. If you create a subdocument, its parent is the document containing the mirror you used."
 				}
 			]
 		},
@@ -3228,12 +613,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-evrw9nh",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Entry templates fill content at creation time. Template fields calculate values for existing entries when a view is rendered. Date fields in an entry template can use a fixed time or the current time at creation."
+					"Data": "An entry template sets values once, when you create the entry. A date can be fixed or set to the creation time. You can still create a blank entry with a default template in place. Editing a template leaves existing entries unchanged. For a value that follows changes to other fields, use a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260613155453-o7g7a51",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "template field"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -3242,13 +638,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025205717-wu88xyc",
-				"updated": "20261106090000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In an entry template, choose "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -3256,7 +648,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to select Do not open (default), Open in the current pane, or Split Right. Bound and unbound entries are supported. Bound documents focus the editable title when available; other entries focus the primary key. Mobile uses the existing page or dialog for both opening options."
+					"Data": " is off by default. Splitting to the right opens a new pane on desktop. Mobile opens the entry in the current page or dialog. Focus goes to the document title if editable, otherwise to the primary key."
 				}
 			]
 		},
@@ -3265,41 +657,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025205717-d3xd5xk",
-				"updated": "20261106090000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Existing templates retain their opening behavior until you change this selection. Empty creation without a template follows the view’s behavior; use a default empty unbound-entry template to configure it."
-				}
-			]
-		},
-		{
-			"ID": "20240208172555-x0jaxkf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240208172555-x0jaxkf",
-				"updated": "20240208172555"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Mirror database"
-				}
-			]
-		},
-		{
-			"ID": "20240208172555-0t0kfx3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240208172555-0t0kfx3",
-				"updated": "20240208172556"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Copy the reading list’s database block into another document to create a mirror. Mark a book as read in either place and the change appears in every mirror."
+					"Data": "Blank entries created without a template follow the view setting. To override it, set an empty, unbound entry template as the default."
 				}
 			]
 		},
@@ -3309,12 +672,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208172555-hv2afdr",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Relation and Rollup"
+					"Data": "Relations and rollups"
 				}
 			]
 		},
@@ -3464,7 +827,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261103024717-p6dmwp4",
-				"updated": "20261103024717"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3544,17 +907,239 @@
 			]
 		},
 		{
+			"ID": "20261028142713-yv18520",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028142713-yv18520",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Sub-items"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261028142713-lyyg6cb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-lyyg6cb",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "First check that every device accessing this database supports sub-items. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sub-items"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enable sub-items"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the database settings to create the parent and child relation fields on first use. To reuse a pair of two-way relations, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Use existing relation fields"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and check the hierarchy in the preview. If parents and children are swapped, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reverse direction"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The preview covers a sample of loaded items. Enabling the feature checks every relation."
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-73q7plg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-73q7plg",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "An item has at most one parent and can contain multiple levels of children. An item cannot use itself or a descendant as its parent. All database views and mirrors share the relations, which do not change the document or block hierarchy."
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-sb1l5ya",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-sb1l5ya",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Tables and lists support "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Nested display"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Flat display"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Cards, boards and calendars always show a flat list. You can still change parent relationships in entry properties."
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-rbsadma",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-rbsadma",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In a nested view, inserting an entry above or below another creates a sibling. Moving a parent moves all its descendants, preserving status, dates, and other fields. Automatic sorting orders siblings within each branch."
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-1vm606a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-1vm606a",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "By default, when a filter matches a child, its ancestor path remains visible as context, while nonmatching siblings are hidden. Nested groups follow the root item, but children retain their own group-field values. Flat views group each item by its own values."
+				}
+			]
+		},
+		{
+			"ID": "20261215164008-2g1er39",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215164008-2g1er39",
+				"updated": "20261215164008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To keep completed subtasks visible in a nested table or list, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sub-items"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Filter scope"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Top-level items only"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". A matching top-level item keeps all its descendants in the view and in statistics. If it no longer matches, the whole tree disappears. Search still checks individual items within the remaining trees."
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-rlnm22x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-rlnm22x",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Nested views page root items and load children on expansion, with previous and next page controls for long child lists. Collapsing does not change statistics, and ancestors shown only for context do not count as filter matches. Pasting multiple rows writes to the current page's visible items, including context ancestors; excess rows create top-level items without overwriting collapsed items or items on other pages."
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-977oeu1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-977oeu1",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Deleting a parent removes all its descendants from the database, including collapsed or filtered-out entries. Bound documents and blocks are kept. To keep a child entry in the database, move it out of the parent before deleting the parent. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-wvifawj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-wvifawj",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Switching to a flat view or disabling sub-items keeps the relations and leaves the database format unchanged. Enabling sub-items again checks existing links. If the original fields were deleted or no longer link back to this database in both directions, automatic setup creates a new pair and keeps the other data. Resolve any cycles or multiple parents before saving. Locking or closing an encrypted notebook clears the expansion state."
+				}
+			]
+		},
+		{
 			"ID": "20240208173416-t51ome2",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208173416-t51ome2",
-				"updated": "20261030030559"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Template"
+					"Data": "Template fields and display templates"
 				}
 			]
 		},
@@ -3563,403 +1148,34 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208173416-hk4z3px",
-				"updated": "20240208173511"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Templates can access, calculate and render the values of other fields in the same piece of data through the syntax introduced in "
+					"Data": "To calculate a new value from other fields in the same row, add a template field. See "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201204184532-3qm9l8n",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Template snippet"
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Template snippets"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ":"
-				}
-			]
-		},
-		{
-			"ID": "20260612204637-zuxizmd",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260612204637-zuxizmd",
-				"updated": "20260612204637"
-			},
-			"Children": [
-				{
-					"ID": "20260612204637-ir2ljyp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-ir2ljyp",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-2nfxrpr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-2nfxrpr",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{.FieldName}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access view fields"
-								}
-							]
-						}
-					]
+					"Data": " for the syntax and "
 				},
 				{
-					"ID": "20260612204637-mw0wyhv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-mw0wyhv",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-3s9o22k",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-3s9o22k",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{index . \"custom-xxx\"}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access block custom attributes"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128162031-xu9s39w",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "template variables"
 				},
 				{
-					"ID": "20260612204637-61131hy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-61131hy",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-22nlmu6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-22nlmu6",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{.FieldName_end}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access the end date of a date field, the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_end"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ suffix is only valid for date types"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204637-v2aj5t4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-v2aj5t4",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-tt6duly",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-tt6duly",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{.FieldName_str}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access the formatted string of a multi-select field, the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_str"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ suffix is only valid for multi-select types"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204637-0lcf589",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-0lcf589",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-wqpjeb3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-wqpjeb3",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{.FieldName_created}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access the creation time of a block field's bound block, the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_created"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ suffix is only valid for block types"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204637-v93528j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-v93528j",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-be2i7wz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-be2i7wz",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{.FieldName_raw}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access the raw value object of a field, the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_raw"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ suffix is valid for all field types"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204637-dpjmn80",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-dpjmn80",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-v3hacsg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-v3hacsg",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{index .id_mod \"FieldID\"}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access the formatted value by field ID"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204637-exg7cb8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-exg7cb8",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-0tg3s54",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-0tg3s54",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{index . \"entryCreated\"}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access the creation time of the row's bound block"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204637-zbjwwjx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204637-zbjwwjx",
-						"updated": "20260612204637"
-					},
-					"Children": [
-						{
-							"ID": "20260612204637-6zx4x2v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204637-6zx4x2v",
-								"updated": "20260612204637"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{index . \"entryUpdated\"}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ to access the update time of the row's bound block"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " for the available values."
 				}
 			]
 		},
@@ -3968,48 +1184,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208173416-r12kam0",
-				"updated": "20240208173710"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "For example, the following "
+					"Data": "In the Bills database below, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "Bills"
+					"TextMarkTextContent": ".action{ addf .Food .Clothing }"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ database "
+					"Data": " adds each member’s food and clothing expenses. Use "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "Template"
+					"TextMarkTextContent": ".action{ toPrettyJson . }"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ field demonstrates the sum of "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Food"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Clothing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
+					"Data": " to see the variables and values available in that row."
 				}
 			]
 		},
@@ -4063,7 +1261,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260830120000-a1dspen",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4193,2228 +1391,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Clear the display template to restore the field's original display. Relation fields follow the display template of the target database's primary key, including empty results, while preserving the original primary key value and relation."
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-n5wvv5s",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261002224707-n5wvv5s",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automations"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-narckt9",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-narckt9",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Configure a rule"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-5by05dc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-5by05dc",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In a database view, open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Automations"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to add a rule. Changes are saved automatically; text is saved when the field loses focus or Enter is pressed. New rules are disabled by default. Incomplete rules are automatically disabled and show what is missing; enable them manually after completing the configuration."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-343hmt7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-343hmt7",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rules are shared by the entire database and can be triggered by item changes in any view or mirror"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". If a referenced field is deleted or its type changes, or a target database is deleted, the next item write automatically pauses the affected rule and identifies the rule and missing reference."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-qox2ysv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-qox2ysv",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The source edit is saved and the rule configuration is retained; repair it and enable the rule manually. For automatic rules without HTTP, locked databases, authentication failures, corrupt data, and write failures roll back the edit and automatic actions."
-				}
-			]
-		},
-		{
-			"ID": "20261017202044-s3bkzez",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017202044-s3bkzez",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Notify on success reports only additions, updates and collections that actually changed data. Updating several fields in one entry counts once."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-c61ag21",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-c61ag21",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Turning off notifications keeps the rule running and errors visible."
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-y4ij593",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-y4ij593",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Triggers"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-ayryj7q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-ayryj7q",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose an event, such as adding an entry or changing a field. Watch a specific field or any editable field. Writing the same value again does not trigger the rule. If you set conditions, SiYuan checks them against the entry after the change."
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-29a3zep",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-29a3zep",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Actions and values"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-hrqksxn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-hrqksxn",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Each rule can run several actions in order. Choose the operation and its target, then add the fields to set and their value sources. Editing supports the triggering item, related items, or items matching filters in a selected database."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-og3pxc9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-og3pxc9",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Conditions inside an action filter the items to modify, not the triggering item; empty target conditions match all items in that target. Adding creates an unbound item in this or another database."
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-x0qa1o9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-x0qa1o9",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Action values can use a fixed value, a source field of a compatible type, the trigger time, a relation to the triggering item, or a calculated template. Trigger time applies to date fields; triggering-item relations require a relation field pointing to the source database. Editing primary text preserves the existing binding and icon."
-				}
-			]
-		},
-		{
-			"ID": "20261222091251-1dlw7bs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261222091251-1dlw7bs",
-				"updated": "20261222091251"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Add field to set"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Primary key icon"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and select an emoji or a custom icon. To clear the icon when the rule runs, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Remove"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the picker. By default, only unbound entries change. To also update the original document or block when you add it to a database, turn on the switch under the icon in the Edit fields action. The new icon appears in every database linked to that source. All devices that open the database need automation format 11 for icon assignments and format 12 for this switch."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-aksjfz7",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-aksjfz7",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rule examples"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016113125-e9334a5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016113125-e9334a5",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To record when a task was first completed, watch Status. Require Status to be Done and Completion time to be empty. Set the task’s Completion time to Trigger time. Checking for an empty value preserves the first date if someone reopens and completes the task again."
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-s9ne4gk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-s9ne4gk",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, create a two-way relation between a task database and a time-log database. When a task status changes to In progress, add a log with its start date set to the trigger time and its relation set to the triggering task. When the status changes to Done, edit related logs whose end date is empty and set that date to the trigger time."
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-wiw3yku",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-wiw3yku",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Set values with templates"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016165601-kcsjytv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-kcsjytv",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose Template as the value source to edit a "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{...}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " template inline. Editing a template pauses the rule; enable it again after editing. Every editable field supports templates; computed fields such as creation time, update time, row number, rollup, and template fields cannot be assigned. Primary fields retain their existing binding."
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-v82xurl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-v82xurl",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, when a watering task is completed, add the next task and set its date to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "now"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " is fixed to the trigger time, and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AddDate 0 0 7"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " advances seven calendar days. The rule saves the frontend time zone when templates are first used and keeps that zone across devices."
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-r1dfdx7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-r1dfdx7",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "field \"fieldID\""
-				},
-				{
-					"Type": "NodeText",
-					"Data": " reads a source item's stored value; dates support "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AddDate"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Renaming a field does not change its ID reference. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "value \"fieldID\""
-				},
-				{
-					"Type": "NodeText",
-					"Data": " reads a structured payload, and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "toJson"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " outputs JSON. For example, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"intervalFieldID\")) (value \"fieldID\"))}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " advances both ends of a date range while preserving its date-only or specific-time setting. The number field supplies the interval in days. The conversion drops the fractional part, so 7.5 advances the range by 7 days."
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-l1uq6e6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-l1uq6e6",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Text, URL, email, and phone fields use text. Numbers must be finite, and checkboxes use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Dates accept ISO dates, date-times, or date payload JSON. Select uses an existing option name; multi-select uses a JSON array of names or option objects. Relations use existing item ID arrays; assets and locations use their existing payload JSON. Templates do not create options, related items, or assets."
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-tphvdoa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-tphvdoa",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Expand Data used for preview, select an actual example entry, and adjust the preview date or referenced fields before viewing the result. These inputs do not modify entries. Empty output clears the field; in automatic rules without HTTP, missing variables, empty source dates, invalid types, or invalid references roll back the triggering edit and all actions."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-coesny2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-coesny2",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The rule writes the result when it runs. Redo uses the saved result. Templates cannot use SQL, files, loops or recursion. Source is limited to 8 KiB. Each field’s input and output are limited to 64 KiB each. Saving a template requires automation format 2. Before using the database on other devices, make sure each supports the formats your rules need. Newer clients can read older formats. Older clients leave unsupported databases unopened and unchanged."
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-kueu1ko",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-kueu1ko",
-				"updated": "20261109112907"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the template editor, select a source field by name and click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Insert field reference"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to insert a stable field ID reference at the cursor. Renaming the field keeps the reference valid. Click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Copy ID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to copy the selected field ID. The picker also works on mobile."
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-cjr8luh",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261108182000-cjr8luh",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Manual execution"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261108182000-ggfyqb8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-ggfyqb8",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Manual"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", add an edit-field action targeting an ordinary field, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and enable the rule. Press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Run now"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to process all saved rows matching the rule conditions. Results remain available offline and reopening the database does not fetch them again. Scheduled execution is not provided."
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-w2cs6vs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-w2cs6vs",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A manual rule can use httpGet and fromJson in .action{...} expressions. For example, this writes the returned slideshow title to a text field:"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-362kkdg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-362kkdg",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{$r := httpGet \"https://httpbingo.org/json\"}.action{(fromJson $r.body).slideshow.title}"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-i0uewmx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-i0uewmx",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Approve network access in the current window. A lasting permission applies to the saved version of the rule and can be revoked in Automations. All actions for one entry use the same data and either succeed together or leave that entry unchanged. Other entries are unaffected. SiYuan discards stale results if a database changes during a request. Undo and redo reuse the saved results. Batches share the template HTTP limits and a combined limit of 1,000 field updates and new entries per run. Manual templates have no field preview. Manual rules require automation format 9."
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-hyg3j9f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-hyg3j9f",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Execution displays saved, failed, remaining and skipped counts, with an expandable failure list. Retry failed and remaining entries continues only those entries; it does not repeat successful additions. Batches share request, response-size, elapsed-time and write limits. Reaching a limit, denying permission or closing the panel stops further work and preserves committed results. Explicit retry starts a new budget round. A lost response is checked through progress before any further writes. Progress is bound to the current main window for fifteen minutes and is cleared when notebooks begin locking. Check saved values before restarting after progress expires."
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-pq3tbas",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-pq3tbas",
-				"updated": "20261109112907"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A checkbox can serve as a refresh switch: watch its changes, require it to be checked, and save HTTP results together with clearing the checkbox. A successful result does not trigger another automation. On failure the checkbox and old results remain unchanged; uncheck and check it again to trigger another attempt."
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-ys4550m",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261109002000-ys4550m",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automatic HTTP and formatting functions"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261109002000-xsz4h51",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-xsz4h51",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For item-added and field-changed triggers, a rule containing httpGet runs all its actions after the edit is saved. Continuous edits in one database are combined, and the current window handles network confirmation. Failure preserves the saved edit and previous results; changes to a database used by the execution discard stale results. Results are saved together as a separate undo step. Undoing the result keeps the input edit; undoing again reverts that edit. Redo reuses saved results without HTTP, and result writes do not trigger other automations. Without an interactive window, API writes save their edits without running rules that contain HTTP. Scheduled execution is not provided."
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-o3lyz6m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-o3lyz6m",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automation templates support "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "printf"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "urlquery"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dict"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "toString"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fromJson"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". With "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "printf"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", use common format verbs and fixed widths and precision within the allowed limits. Dynamic width ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "*"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ") and argument indexes are unsupported. Pass "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dict"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " complete pairs with string keys. Each helper accepts up to 64 arguments. Serialized input and string output are each limited to 64 KiB. The formatting helpers and automatic HTTP rules require automation format 10."
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-jr9ehz4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-jr9ehz4",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, construct a URL from a source field (replace FIELD_ID with its field ID):"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-0vr0465",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-0vr0465",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{printf \"https://example.com?q=%s\" (urlquery (field \"FIELD_ID\"))}"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-qsam7m8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261016174753-qsam7m8",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Template examples"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-9j350k4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016174753-9j350k4",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Copy a complete example into the template editor. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "FIELD_ID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " is a placeholder: replace it with the source field ID in the triggering item's database, not the field name. When copying a field, use matching source and target types. When copying relations, both relation fields must also point to the same database."
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-knf2f34",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
-			"Properties": {
-				"id": "20261016174753-knf2f34",
-				"updated": "20261016174753"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Use"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "Template content"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Date: trigger day"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{now | date \"2006-01-02\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Date: seven days after the trigger"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Date: move a source date or range forward seven days, preserving time settings"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"FIELD_ID\"))}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Text, primary, URL, email, or phone: copy a source field"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{field \"FIELD_ID\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Text or primary: append a suffix to source text"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{field \"FIELD_ID\"} (next)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Number: add one to the source number, including decimals"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{addf (field \"FIELD_ID\") 1}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Checkbox: invert the source value"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{not (field \"FIELD_ID\")}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Select: use an existing option"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Done"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Multi-select: use two existing options"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "[\"Work\",\"Important\"]"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Date, multi-select, relation, asset, or location: copy a source field of the same type"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{toJson (value \"FIELD_ID\")}"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-dmprrcl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016174753-dmprrcl",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": ""
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "2006-01-02"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " is a fixed date format layout; do not replace it with the current date. The option names in the select and multi-select examples must already exist in the target field; replace them as needed. Check the preview before enabling the rule."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-dnilvbf",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-dnilvbf",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Execution, undo, and compatibility"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-ri3sf0d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-ri3sf0d",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automatic actions without HTTP and the original edit are undone and redone together, and both roll back if execution fails. Redo retains the original item IDs and timestamps. Automatic actions do not trigger other rules. Imports, sync, history restoration, and undo replay do not trigger rules again; ordinary API writes trigger rules but do not create editor undo entries."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " Rules containing HTTP run after the edit is saved and create a separate undo step; failure preserves the saved edit. See “Automatic HTTP and formatting functions”."
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-cvkf5jx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-cvkf5jx",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Encrypted databases can only act on databases in the same encrypted notebook. Unlock the notebook first. If a target database or field is unavailable, correct or pause the rule. Copying a database preserves its rules in a paused state; check their targets and relation fields before enabling them."
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-fm4qoja",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261015141042-fm4qoja",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Collect ordinary blocks"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-6bomil1",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-6bomil1",
-				"updated": "20261106090000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Watch scope and conditions"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261015141042-nrq3k5z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-nrq3k5z",
-				"updated": "20261027120633"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose Block matches conditions and set the watch scope to up to 32 notebooks or documents. Blocks in any of these locations are eligible."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-3zxzd6e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-3zxzd6e",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filter by block type, tag and custom attributes. For example, collect only paragraphs tagged “To read”."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-xefugwl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-xefugwl",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tags are trimmed and deduplicated. Block types use OR. Tags and custom attributes each default to Match all; choose Match any separately when needed. The three groups still use AND, and an empty group adds no restriction."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-6ipky6d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-6ipky6d",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Custom attributes support equality, contains, exists, and does not exist; the last two do not need a value. Match any requires automation format 3, while existing rules keep their Match all behavior."
-				}
-			]
-		},
-		{
-			"ID": "20261020211145-1vqtmd6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020211145-1vqtmd6",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When document scopes are selected, Subdocument depth appears below Watch scope. Unlimited is the default and includes all descendant documents. Current document only includes each selected document itself. With Limit depth, enter a positive integer: 1 includes the selected document and its direct children, 2 also includes grandchildren, and so on."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-m178sgi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-m178sgi",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "This setting is shared by all document scopes in the rule and does not limit notebook scopes; overlapping scopes are combined. Changing depth preserves existing entries and fields and does not collect existing content automatically."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-b0gk3r7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-b0gk3r7",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use collection management to preview and collect matches or review and remove unmatched entries. Limited depth requires automation format 5; older clients reject it without rewriting the database."
-				}
-			]
-		},
-		{
-			"ID": "20261022092813-uxiousu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022092813-uxiousu",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Include selected documents themselves is enabled by default. Disable it to skip each selected document and all blocks inside it while continuing to watch descendant documents up to the configured depth. For example, disable this option and set depth to 1 to watch only direct child documents; combined with Current document only, each document scope is empty."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-8sdv6tq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-8sdv6tq",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "This option is shared by the rule’s document scopes. Notebook scopes and other overlapping document scopes can still include the document because scopes are combined by union. Changing this option preserves existing entries and fields and does not backfill or remove entries automatically; use collection management to preview, collect, or review and remove entries."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-8buyzmu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-8buyzmu",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Excluding selected documents requires automation format 7; existing formats 1–6 remain readable, and older clients reject format 7 without rewriting the database."
-				}
-			]
-		},
-		{
-			"ID": "20261026103001-3cdya4m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026103001-3cdya4m",
-				"updated": "20261026103001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To collect block references, select a reference target and paste its block ID or block link, or choose Current document. The target is saved as a fixed block ID shared by all database mirrors. A document target includes references to its internal content blocks, but not its child documents. Only body block references are included; ordinary links, embeds and references in database rich-text fields are excluded."
-				}
-			]
-		},
-		{
-			"ID": "20261026103001-47dxurt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026103001-47dxurt",
-				"updated": "20261106090000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Reference sources use the same grouping rules as backlinks, including list items, blockquotes, super blocks, callouts, and document or heading propagation from a first paragraph containing only block references. Type and attribute conditions apply to the final grouped block; tag conditions apply to the reference source. The tag collection target option does not apply while a reference target is set. Clear the reference target to return to ordinary collection. Deleting body block references can also remove automatically collected entries after confirmation, as described below. Preview collection management to collect older matches. Reference targets require automation format 8; formats 1–7 remain readable, and older clients reject format 8 without rewriting the database."
-				}
-			]
-		},
-		{
-			"ID": "20261021135332-1brkvpw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021135332-1brkvpw",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Attribute name supports Equals (the default), Contains, and Regex, independently of the attribute value condition. Equals uses the full name, such as custom-state. Contains accepts a literal substring without the custom- prefix: dailynote matches custom-dailynote-20261021. Regex uses Go syntax against the full name, for example ^custom-dailynote-[0-9]{8}$."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-vktvb75",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-vktvb75",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Only custom attributes are checked. Names and values are case-sensitive and must match the same attribute; Exists requires any matching name, while Does not exist requires none and ignores the value. Invalid regular expressions cannot be saved, and patterns are limited to 256 bytes."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-b68s8sa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-b68s8sa",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Contains and Regex require automation format 6; existing formats 1–5 remain readable, while older clients reject format 6 without rewriting the database."
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-jv7dnxb",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-jv7dnxb",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Choose what to collect"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261017204817-jfdo45b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017204817-jfdo45b",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The Collect menu above Block types offers Default, Block containing the tag, and Container block. Default prefers the enclosing list item when its first content block contains the tags and it meets the type and attribute conditions; otherwise it uses the eligible tagged block. Selecting both paragraph and list-item types still produces only one target for the same tag source."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-pnx07n4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-pnx07n4",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Block containing the tag filters and collects the actual tagged block by its type and attributes. Container block collects the nearest container meeting the selected type and attribute conditions, deduplicating by block ID; documents are eligible only when explicitly selected. All required tags must occur in the same source block, rather than being combined across children."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-aai6uo3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-aai6uo3",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "With no tag conditions, this option has no effect. Preview shows the final collection targets. Changing this option preserves existing entries and fields without converting their bound blocks. The two explicit modes require automation format 4; older formats remain readable, and older clients reject format 4 without rewriting the database."
-				}
-			]
-		},
-		{
-			"ID": "20261017195341-czg1ilm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017195341-czg1ilm",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A main block type includes all its subtypes. You can instead select heading levels H1-H6, unordered/ordered/task lists or list items, and built-in or custom callout types. Lists and list items match independently; multiple choices use OR, and an empty selection allows every type."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-r662vjh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-r662vjh",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Selecting a main type replaces its selected subtypes. Changing a block subtype uses the same matching logic for automatic collection, cleanup review, and preview. Subtype filters require automation format 3; existing format 1 and 2 rules remain readable, and older clients reject format 3 without rewriting the database."
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-dmlyxmz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-dmlyxmz",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tags match the block itself, without collecting all ancestor containers. A list item uses the tags in its first paragraph; that paragraph is collected separately only when paragraph blocks are explicitly selected."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-hlq64ez",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-hlq64ez",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Collection binds the original block to the database and leaves it in place. Initialize fields with fixed values or templates. For dates, you can also use the trigger time."
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-4gexoxe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-4gexoxe",
-				"updated": "20261018000619"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When a block first matches, a new entry is added. Automatic collection only adds entries. Source changes, moving out of scope, changing conditions or collection targets, and disabling or deleting rules preserve existing entries and their field values. Matching again preserves the same entry and manually edited fields."
-				}
-			]
-		},
-		{
-			"ID": "20261102195537-zlurrk5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102195537-zlurrk5",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Deleting a tag or a block reference in the text may leave automatically collected entries outside the collection rules. SiYuan lists the affected databases and entry counts, with those databases selected by default. Manually added entries and entries that still match a rule are kept."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-zytqyyl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-zytqyyl",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To keep all entries and field values, choose to delete only the tags or references. To remove entries too, clear any databases whose entries you want to keep, then confirm removal of the selected entries. Their field values are removed with them, while the original notes remain. Cancel dismisses the entire operation. Undo restores the tags or references, entries, and field values together."
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-4bgb3is",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-4bgb3is",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Manage and collect existing blocks"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261015141042-u9c28d4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-u9c28d4",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Automations"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Collection management"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and select Database entries to check all existing entries against the union of enabled block collection rules. Manual and automatically collected entries are checked alike. Matches rules, Does not match rules, and Cannot determine have separate counts and pages; the first opening prioritizes entries that do not match."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-zd3a5h8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-zd3a5h8",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Unknown entries explain why they cannot be classified. Remove unmatched entries on this page confirms the count and rechecks rules, sources, and bindings before removing only entries still confirmed unmatched. Nonmatching and unknown entries also offer individual removal. Removal keeps source blocks and supports undo and redo of the original entry IDs, fields, and ordering."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-qq30r0i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-qq30r0i",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Missing source blocks are not recreated; read or authentication failures preserve the data and return an error. A later new match creates an initialized entry rather than recovering removed field values."
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-1ymbtr0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-1ymbtr0",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Enabling or editing a rule does not collect existing blocks. In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Automations"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Collection management"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " select Rule matches and choose an enabled collection rule to inspect matching source blocks and their collected or uncollected status."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-sjgygho",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-sjgygho",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Collect matches on this page adds only the displayed uncollected matches. The page controls show the current page number. Each preview page contains at most 100 blocks and may be smaller when many fields are initialized."
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-cael6rr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-cael6rr",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Collection is evaluated after user creation, copying, content or attribute edits, content template application, global find and replace, and block or document moves into a watched scope. Document tree copies and moves include descendant documents. Existing rows keep their field values. If a watched notebook has been deleted, the next edit that checks the rule saves normally and pauses the rule. Adjust its scope before enabling it again. Temporarily closing a notebook leaves the rule enabled. Markdown and .sy imports, sync, history restoration, undo, and redo do not trigger new collection; use the preview to collect existing content explicitly."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-vg7p0z4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-vg7p0z4",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Automatic actions do not chain into other rules. Sources and the target database must remain within the same encryption boundary; unlock an encrypted notebook before previewing or editing its rules."
-				}
-			]
-		},
-		{
-			"ID": "20261110124116-90b25e6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110124116-90b25e6",
-				"updated": "20261110124116"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Deleting the last database block, including by deleting its document, stops automatic block collection. Other mirrors keep collection active. Undoing the deletion restores collection for subsequent edits without collecting existing content automatically. Database data and rule settings are preserved."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-yv18520",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028142713-yv18520",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Sub-items"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261028142713-lyyg6cb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-lyyg6cb",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "First check that every device accessing this database supports sub-items. Choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sub-items"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enable sub-items"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the database settings to create the parent and child relation fields on first use. To reuse a pair of two-way relations, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Use existing relation fields"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and check the hierarchy in the preview. If parents and children are swapped, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Reverse direction"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". The preview covers a sample of loaded items. Enabling the feature checks every relation."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-73q7plg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-73q7plg",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "An item has at most one parent and can contain multiple levels of children. An item cannot use itself or a descendant as its parent. All database views and mirrors share the relations, which do not change the document or block hierarchy."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-sb1l5ya",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-sb1l5ya",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tables and lists support "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Nested display"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Flat display"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Cards, boards and calendars always show a flat list. You can still change parent relationships in entry properties."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-rbsadma",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-rbsadma",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the nested view, hover over an item with no visible children and click the plus sign on the left to add a sub-item. Expand a parent to add more sub-items at the end of its list. The item menu provides "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Add sub-item"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Change parent"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Promote one level"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Moving a parent also moves its descendants. Reparenting does not automatically change child statuses, dates, or other fields. With automatic sorting enabled, sort rules determine sibling order. In tree display, inserting entries above or below an entry creates siblings with the same parent."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-1vm606a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-1vm606a",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "By default, when a filter matches a child, its ancestor path remains visible as context, while nonmatching siblings are hidden. Nested groups follow the root item, but children retain their own group-field values. Flat views group each item by its own values."
-				}
-			]
-		},
-		{
-			"ID": "20261215164008-2g1er39",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261215164008-2g1er39",
-				"updated": "20261215164008"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To keep completed subtasks visible in a nested table or list, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sub-items"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Filter scope"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Top-level items only"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". A matching top-level item keeps all its descendants in the view and in statistics. If it no longer matches, the whole tree disappears. Search still checks individual items within the remaining trees."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-rlnm22x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-rlnm22x",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Nested views page root items and load children on expansion, with previous and next page controls for long child lists. Collapsing does not change statistics, and ancestors shown only for context do not count as filter matches. Pasting multiple rows writes to the current page's visible items, including context ancestors; excess rows create top-level items without overwriting collapsed items or items on other pages."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-977oeu1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-977oeu1",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Deleting a parent removes all its descendants from the database, including collapsed or filtered-out entries. Bound documents and blocks are kept. To keep a child entry in the database, move it out of the parent before deleting the parent. Duplicating a parent copies its entire subtree, including collapsed or filtered-out descendants. Copies receive new item identities; a copy of a bound item is unbound and does not duplicate its body. Structural operations support undo and redo."
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-wvifawj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-wvifawj",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Switching to a flat view or disabling sub-items keeps the relations and leaves the database format unchanged. Enabling sub-items again checks existing links. If the original fields were deleted or no longer link back to this database in both directions, automatic setup creates a new pair and keeps the other data. Resolve any cycles or multiple parents before saving. Locking or closing an encrypted notebook clears the expansion state."
-				}
-			]
-		},
-		{
-			"ID": "20240818174922-r0eubvc",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240818174922-r0eubvc",
-				"updated": "20261207115404"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20240818175612-1oygtbw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240818175612-1oygtbw",
-				"updated": "20260803171606"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If you need to wrap a line in a database cell, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​."
-				}
-			]
-		},
-		{
-			"ID": "20261109202618-42779dc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109202618-42779dc",
-				"updated": "20261204204407"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Select a range in a table or list and press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Space"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to fill it row by row, skipping unsupported fields. For text and unbound primary fields, press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on macOS) or confirm on mobile to save and continue. In a single number, URL, email, phone or single-select cell, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " moves down within the group without adding a row at the end."
-				}
-			]
-		},
-		{
-			"ID": "20261207115404-82e4249",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261207115404-82e4249",
-				"updated": "20261207115404"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Keymap"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", search for “Insert 1 above” and “Insert 1 below” to assign the table shortcuts. In a database table or list view, they insert a row at the same level as the selected row or cell."
-				}
-			]
-		},
-		{
-			"ID": "20260613194213-n2rytff",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613194213-n2rytff",
-				"updated": "20260613194213"
-			}
-		},
-		{
-			"ID": "20261110155812-vnwu8jk",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261110155812-vnwu8jk",
-				"updated": "20261207233911"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rich primary keys"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261110155812-jqq7g2f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-jqq7g2f",
-				"updated": "20261207233911"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Primary keys and text fields can hold formatted content, including paragraphs, headings, lists, quotations, code, formulas, images, and block references. Views, entry details, relations, and rollups display the formatting. Search, filters, sorting, and plain-text copying use the text itself. In a read-only document, click a non-empty text cell in a table or list view to read its full contents, whether it contains plain or formatted text."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-et2zg1h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-et2zg1h",
-				"updated": "20261203142941"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In a desktop table or list, select a primary key or text cell and start typing. Enter starts a paragraph or list item. Shift+Enter inserts a line break. Press Ctrl+Enter (Cmd+Enter on macOS) to save and close, or to move to the next cell when entering a range. Double-click an image in the field to preview it and browse the other images in that field. To change a heading back to a paragraph, select some text in that heading and click its block icon on the floating toolbar. On mobile, place the caret in the heading and tap its block icon on the keyboard toolbar. Choose the paragraph block type."
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-s0dfq3p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-s0dfq3p",
-				"updated": "20261110155812"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Editing a bound primary key changes only the text shown in the database. Clear it to follow the original title or paragraph again, including supported inline formatting. Binding, rebinding and unbinding keep the same entry ID. SiYuan rejects unsupported block structures and keeps your draft if saving fails."
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-zuuix8w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-zuuix8w",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before using these features across devices, back up the workspace and check that every device supports the required database format. Saving a rich primary key upgrades that database to format 16. Saving an inline image in a text field for the first time upgrades it to format 17. Opening an existing database alone does not trigger either upgrade."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-a4z61oy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-a4z61oy",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Older clients cannot open formats beyond those they support. To go back, restore a complete snapshot from before the upgrade. Images and references in fields are subject to the access rules of their notebook."
 				}
 			]
 		}

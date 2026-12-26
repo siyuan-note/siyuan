@@ -1,0 +1,524 @@
+{
+	"ID": "20261226081200-6uluru1",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4c2",
+		"title": "筆記本和文件",
+		"type": "doc",
+		"id": "20261226081200-6uluru1",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261226081200-6pjsnwi",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-6pjsnwi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新文件會存在哪裡？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-tz73u91",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tz73u91",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新建文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可以分別指定一般新增文件和透過區塊引用新增文件的存放位置。若要為某本筆記本指定路徑或範本，請開啟該筆記本選單中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。路徑或新增文件範本留空時會沿用全域設定。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-36u3mlb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-36u3mlb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "路徑以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開頭時，從目標筆記本的根目錄算起。在同一本筆記本中，省略開頭的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 就從目前文件算起。跨筆記本時一律從目標筆記本的根目錄算起。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226123154-fd5e001",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "日記"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "的路徑在筆記本中另行設定。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-qyca4n5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qyca4n5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要在筆記本首頁撰寫目錄或說明，可啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "其他"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "啟用頂層筆記本文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再從筆記本選單選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "開啟文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ozawm4w",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-ozawm4w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移動、排序和複製"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-inq48qr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-inq48qr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移動父文件時，子文件會一起移動。拖曳時請留意放置位置，目標列反白表示移入該文件，列與列之間出現插入線表示放在同一層級。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-axcamks",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-axcamks",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在筆記本或父文件選單中用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 設定下一層的排列方式。拖放位置與排序規則衝突時，可切換為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自訂排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 保留拖放順序。跨目錄移動時，選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "僅移動文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可保留目標清單的排序規則，文件可能出現在其他位置。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zi4jmxf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zi4jmxf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複製"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "連同子文件複製為副本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 複製一組文件時，組內的區塊引用和區塊超連結會指向副本，指向組外的連結維持不變。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "副本中的資料庫與原件共用資料"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，項目仍繫結原來的區塊。副本中的區塊不會繼承閃卡。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0ls17uq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-0ls17uq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "置頂常用文件"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-wrtw3nn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wrtw3nn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "置頂順序隨資料同步。取消父文件的置頂後，單獨置頂的子文件仍會保留。加密筆記本中的文件無法置頂。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-p5srhbm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-p5srhbm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "拖曳前請看清插入線的位置。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "在置頂區頂層調整順序只會移動入口。展開置頂文件後，在子文件之間拖曳或拖到某一列上，會改變原始文件的順序或位置。"
+				}
+			]
+		},
+		{
+			"ID": "20260922150640-nft4e80",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260922150640-nft4e80",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文件樹和釘選區共用按一下展開、按兩下開啟上層文件的設定。載入子文件時，再點一次箭頭可取消展開。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-dmmxtvk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-dmmxtvk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文件樹裡找不到文件怎麼辦？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-zg6clzn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zg6clzn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "關閉筆記本後，檔案仍保留在工作空間裡，可以從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "已關閉的筆記本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 重新開啟。"
+				}
+			]
+		},
+		{
+			"ID": "20261026142807-0pp1wdu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026142807-0pp1wdu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文件樹會隨滾動繼續載入。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "檔案管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件樹單次載入數量"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只決定每次載入多少篇文件。「最大列出數量」仍會限制標籤清單和合併匯出時列出的子文件數量。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-szz8suk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-szz8suk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從資料庫條目範本新增的文件可能啟用了 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在文件樹中隱藏"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。從條目開啟文件，在文件的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120802-77aj0is",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "自訂屬性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中刪除值為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hidden"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 屬性即可恢復顯示。隱藏的文件仍可透過連結開啟。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zs6lbc7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zs6lbc7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "刪除父文件也會刪除它的子文件。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "刪除筆記本前請先備份。誤刪後請儘快查看"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122707-8cr09co",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "資料歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，歷史紀錄只在保留期限內可用。"
+				}
+			]
+		}
+	]
+}

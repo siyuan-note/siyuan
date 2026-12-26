@@ -8,7 +8,7 @@
 		"id": "20240530101000-flot1gj",
 		"title": "パフォーマンスの最適化",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -434,12 +434,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114907-tkuwv3h",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "インデックスの最適化"
+					"Data": "インデックスの最適化と再構築の違い"
 				}
 			]
 		},
@@ -448,13 +448,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114907-av6973u",
-				"updated": "20261016191102"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "定期的に "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -480,7 +476,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " を開きます。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -489,7 +485,52 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を実行できます。"
+					"Data": " は既存のインデックスを点検し、空き容量を増やします。検索結果が足りない場合は、まず検索範囲、ブロックの種類、除外ルールを確認します。文書があるのに検索できない場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "インデックスの再構築"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を試してください。データが多いと時間がかかります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-18lragh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-18lragh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "添付ファイルの本文とファイル履歴には個別のインデックスがあります。その結果だけが見つからない場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-5k5d5i3",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "アセットの内容検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-txrc7z1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "データ履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の手順で該当するインデックスを再構築します。"
 				}
 			]
 		},

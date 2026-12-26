@@ -6,7 +6,7 @@
 		"id": "20261122113000-3om2jpu",
 		"title": "Семантический поиск",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-nkyy4g0",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lq5zwnk",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -163,27 +163,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-98nhtrf",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Настройка"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-5ao36dp",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-5ao36dp",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Модель эмбеддингов"
+					"Data": "Настройка и поиск"
 				}
 			]
 		},
@@ -192,12 +177,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-2rlwebx",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В "
+					"Data": "Настройте модель и включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Семантический поиск"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -224,16 +218,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " включите "
+					"Data": ". Сначала задайте "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Семантический поиск"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-artt630",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "правила исключения"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и настройте базовый адрес API, API-ключ, модель, размерность вектора и тайм-аут. После настройки можно использовать тест подключения, чтобы убедиться в доступности модели."
+					"Data": " для документов, содержимое которых не следует отправлять при первой индексации."
 				}
 			]
 		},
@@ -252,21 +248,6 @@
 			]
 		},
 		{
-			"ID": "20261122113000-6nk4a5d",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-6nk4a5d",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Индекс эмбеддингов"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-n80rwj5",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -281,17 +262,174 @@
 			]
 		},
 		{
-			"ID": "20261122113000-uekd88a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20261122113000-87on4dy",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-uekd88a",
-				"updated": "20261122113000"
+				"id": "20261122113000-87on4dy",
+				"updated": "20261128150307"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Просмотр прогресса индексации"
+					"Data": "Откройте полнотекстовый поиск, выберите в меню поиска "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Метод поиска"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Семантический поиск"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и опишите своими словами, что хотите найти. По-прежнему можно ограничить поиск блокнотом, путём или типом блока."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-artt630",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-artt630",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Исключение документов из семантического поиска"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ena1v2a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ena1v2a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В файле "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/.siyuan/embeddingignore"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " рабочего пространства задайте по одному правилу gitignore на строку. Пути задаются относительно "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и содержат ID всех родительских документов. Первая строка исключает один документ, вторая — весь блокнот. Выберите нужную строку и подставьте свои ID."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-8mio0ps",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20261122113000-8mio0ps",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker"
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": "20261122113000-tymtpbe/20261122113000-u3pmciy.sy\n20261122113000-tymtpbe/**/*"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```",
+					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-xw5skvm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-xw5skvm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если индекс уже создан, после изменения правил "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-pyn75y9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "перестройте индекс встраиваний"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Правила действуют только на семантический поиск. Об исключении документов из обычного полнотекстового индекса см. «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-grd1b2k",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Игнорирование индексации"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-v49fihx",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-v49fihx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если заметка не находится"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-40w9zhz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-40w9zhz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Сначала проверьте фильтры по блокноту, пути и типу блока, затем состояние индекса."
 				}
 			]
 		},
@@ -337,78 +475,16 @@
 			]
 		},
 		{
-			"ID": "20261122113000-v49fihx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-v49fihx",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Способ использования"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-87on4dy",
+			"ID": "20261122113000-go7pytp",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-87on4dy",
-				"updated": "20261128150307"
+				"id": "20261122113000-go7pytp",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте полнотекстовый поиск, выберите в меню поиска "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Метод поиска"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Семантический поиск"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и опишите своими словами, что хотите найти. По-прежнему можно ограничить поиск блокнотом, путём или типом блока."
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-40w9zhz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-40w9zhz",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если заметка не нашлась, проверьте фильтры, ход индексации и количество блоков с ошибками."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-15gpi74",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-15gpi74",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Повторить для блоков с ошибкой"
+					"Data": "Блоки с текстом короче 7 или длиннее 12 000 байт в UTF-8 пропускаются. Повторная обработка блоков с ошибками их не затрагивает."
 				}
 			]
 		},
@@ -432,12 +508,26 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-pyn75y9",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Перестроить индекс эмбеддингов"
+					"Data": "Зачем перестраивать индекс при смене модели?"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-5jqcv4f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-5jqcv4f",
+				"updated": "20261128150307"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Поиск использует только векторы, у которых адрес сервиса, модель, заданная размерность и фактическая длина вектора совпадают с параметрами запроса. Несовместимые векторы и векторы с неизвестным источником сохраняются, но пропускаются при поиске. После изменения настроек или обновления SiYuan индекс нужно перестроить вручную. Повторный вызов модели может быть платным."
 				}
 			]
 		},
@@ -465,215 +555,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-artt630",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-artt630",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Игнорирование содержимого"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ena1v2a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ena1v2a",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы исключить часть документов, создайте или отредактируйте в файловой системе текстовый файл "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Рабочее_пространство/data/.siyuan/embeddingignore"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". В каждой строке укажите путь для игнорирования с поддержкой синтаксиса gitignore. Например:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-8mio0ps",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20261122113000-8mio0ps",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker"
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "20261122113000-tymtpbe/20261122113000-u3pmciy.sy\n20261122113000-tymtpbe/**/*"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```",
-					"CodeBlockFenceLen": 3
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7r0aas5",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-7r0aas5",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-a1yvmcg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-a1yvmcg",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-rmckiff",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-rmckiff",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20261122113000-tymtpbe/20261122113000-u3pmciy.sy"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": игнорировать указанный документ в указанном блокноте"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ef0n4zl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-ef0n4zl",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-liaj39x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-liaj39x",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "20261122113000-tymtpbe/**/*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": игнорировать все документы в указанном блокноте"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-xw5skvm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-xw5skvm",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "После сохранения файла конфигурации необходимо перестроить индекс эмбеддингов. Этот файл влияет только на векторы эмбеддингов — содержимое по-прежнему индексируется обычным полнотекстовым поиском; чтобы полностью исключить из обычного полнотекстового индекса, см. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "Игнорирование индексации",
-					"TextMarkBlockRefID": "20261122113000-grd1b2k",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-nobslxr",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128150301-nobslxr",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Почему после смены модели пропали результаты?"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-5jqcv4f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-5jqcv4f",
-				"updated": "20261128150307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Поиск использует только векторы, у которых адрес сервиса, модель, заданная размерность и фактическая длина вектора совпадают с параметрами запроса. Несовместимые векторы и векторы с неизвестным источником сохраняются, но пропускаются при поиске. После изменения настроек или обновления SiYuan индекс нужно перестроить вручную. Повторный вызов модели может быть платным."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-9dctm0l",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-9dctm0l",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -687,87 +574,55 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-7uf0pzp",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если нужные заметки часто оказываются в конце списка, попробуйте модель переранжирования. Она заново оценивает найденные заметки и упорядочивает их по релевантности. Чем больше результатов она проверяет, тем точнее обычно порядок, но тем дольше и дороже поиск."
+					"Data": "Если нужные заметки часто оказываются внизу, включите переранжирование в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Искусственный интеллект"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Модель переранжирования"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Модель получает запрос и текст блоков-кандидатов. Увеличение их числа может улучшить порядок результатов, а также увеличить задержку и стоимость."
 				}
 			]
 		},
 		{
-			"ID": "20261128150301-5cac7i0",
-			"Type": "NodeList",
+			"ID": "20261122113000-qypzoh6",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128150301-5cac7i0",
-				"updated": "20261128150301"
+				"id": "20261122113000-qypzoh6",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-bso08uh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-bso08uh",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-go7pytp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-go7pytp",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Блоки содержимого размером менее 7 байт или более 12000 байт в кодировке UTF-8 не получают векторы эмбеддингов"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-pm43sow",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-pm43sow",
-						"updated": "20261128150307"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-qypzoh6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-qypzoh6",
-								"updated": "20261128150307"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "При сбое вызова модели переранжирования результаты возвращаются к сортировке по векторному сходству"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Если переранжирование не удалось, результаты остаются в порядке сходства векторов."
 				}
-			],
-			"ListData": {}
+			]
 		}
 	]
 }

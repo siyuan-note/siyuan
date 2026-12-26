@@ -1,0 +1,507 @@
+{
+	"ID": "20261226081200-en119g4",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4c2",
+		"title": "ノートブックとドキュメント",
+		"type": "doc",
+		"id": "20261226081200-en119g4",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261226081200-vn8m5xj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-vn8m5xj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新しい文書の保存先"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-lfxd1wy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-lfxd1wy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新規ドキュメント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では、通常の新規作成とブロック参照からの新規作成で保存先を分けられます。ノートブックごとに変更するには、そのメニューから "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開きます。パスや新規文書のテンプレートが空欄の場合は全体の設定が使われます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0ntufp2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-0ntufp2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先頭に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を付けると保存先のノートブックの直下から、同じノートブック内で省くと現在の文書からの相対パスになります。別のノートブックを選んだ場合は必ずその直下から始まります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-scr2p21",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "デイリーノート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "のパスはノートブックの設定で別に指定します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-px2c9uw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-px2c9uw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートブック自体に目次や説明を書くには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "その他"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "最上位のノートブック文書を有効にする"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をオンにし、ノートブックのメニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文書を開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-o4ov788",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-o4ov788",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移動、並べ替え、複製"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-7ch8my5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-7ch8my5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "親文書を移動すると子文書も一緒に移動します。ドラッグ中に行が強調されたらその文書の下に、行間に線が出たら同じ階層に移動します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-q35k5k6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-q35k5k6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートブックや親文書の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "並べ替え"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で直下の文書の順序を指定します。並び順とドロップ位置が合わない場合、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カスタムソート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に切り替えるとドラッグした順序を保てます。別の場所に移すときに "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメントの移動のみ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、移動先の並べ替え規則が優先され、挿入位置が変わることがあります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-heyet05",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-heyet05",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "コピー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "子ドキュメントを含めて複製"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では、複製した文書間のブロック参照とブロックリンクが複製先を指すようになります。範囲外へのリンクは変わりません。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "データベースは元の文書と共有され"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、項目は元のブロックに紐付いたままです。フラッシュカードは引き継がれません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jyo7e3c",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-jyo7e3c",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "よく使う文書をピン留めする"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-l3t7oau",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-l3t7oau",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ピン留めの順序はデータと一緒に同期されます。親文書のピン留めを解除しても、個別にピン留めした子文書は残ります。暗号化ノートブック内の文書はピン留めできません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-h04ca4l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-h04ca4l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "ドロップ位置に注意してください。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ピン留め欄の最上位ではショートカットの順序だけが変わります。展開した子文書の間や強調された文書の上にドロップすると、元の文書の順序や場所が変わります。"
+				}
+			]
+		},
+		{
+			"ID": "20260922150640-g5u649a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260922150640-g5u649a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クリックで展開し、ダブルクリックで親文書を開く設定は、文書ツリーとピン留め欄で共通です。子文書の読み込み中に矢印をもう一度押すと展開を中止できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-t0g3985",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-t0g3985",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文書がツリーに見当たらないとき"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-tn9d12p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tn9d12p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートブックを閉じても、ファイルはワークスペースに残ります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "閉じたノートブック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から開き直せます。"
+				}
+			]
+		},
+		{
+			"ID": "20261026142807-v29wp07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026142807-v29wp07",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ドキュメントツリーは必要に応じて読み込まれます。スクロールを続けると、アクセス可能なすべてのドキュメントを参照できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ファイル管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメントツリーの読み込み件数"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で一度に読み込む件数を変更できますが、参照できるドキュメントの総数は制限されません。最大表示件数は、引き続きタグ一覧と結合エクスポートに含めるサブドキュメントの件数を制限します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-l3jgtx0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-l3jgtx0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースの項目テンプレートで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメントツリーで非表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " がオンになっている場合があります。項目から文書を開き、文書の"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-875snki",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "カスタム属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "から値が "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hidden"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を削除すると再び表示されます。非表示でもリンクからは開けます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-juhpm78",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-juhpm78",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "親文書を削除すると子文書も削除されます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ノートブックを削除する前にバックアップを取ってください。誤って削除した場合は、保存期間が過ぎる前に「"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-txrc7z1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "データ履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "」を確認してください。"
+				}
+			]
+		}
+	]
+}

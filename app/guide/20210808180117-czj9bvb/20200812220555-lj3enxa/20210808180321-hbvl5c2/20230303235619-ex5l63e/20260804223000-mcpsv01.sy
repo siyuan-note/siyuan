@@ -6,7 +6,7 @@
 		"id": "20260804223000-mcpsv01",
 		"title": "MCP 服务",
 		"type": "doc",
-		"updated": "20261220143910"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223001-mcpcn01",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "选择连接方式"
 				}
 			]
 		},
@@ -29,26 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223002-mcpcn02",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要在其他应用中查找、阅读或修改思源笔记，可以让应用作为 MCP 客户端连接思源内置的 MCP 服务。要让思源智能体调用其他应用的工具，请在智能体中添加外部 MCP 服务。"
-				}
-			]
-		},
-		{
-			"ID": "20261211172001-4l1syqf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211172001-4l1syqf",
-				"updated": "20261211172000"
-			},
-			"Children": [
+					"Data": "想让其他应用搜索、读取或修改思源笔记，可以连接思源内置的 MCP 服务。客户端能直接访问思源时，可用 API token 或自行配置 OAuth。无法直连时，订阅会员还可以使用思源云端 MCP。要让思源智能体使用其他应用的工具，见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170054-w5eqebc",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "连接外部 MCP 服务"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "例如，你可以让客户端查找闪卡、查看复习集和统计，或向已有复习集添加闪卡。问答以纯文本块保存在 AI Flashcards 笔记本中，修改时请编辑源块。工具会逐张返回结果，向同一复习集重复添加完全相同的问答只会生成一张正向卡。重试请沿用原操作 ID 和参数。删除卡片会保留源块和复习记录。"
+					"Data": "。"
 				}
 			]
 		},
@@ -58,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223010-mcpcn10",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -100,12 +97,66 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-afu7x4z",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "根据客户端支持的方式，选择 API token 或 OAuth。两种方式都能调用管理工具。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能体"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "能力"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "MCP 对外提供"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择要开放的工具。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能体使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 单独控制思源智能体能用的工具。限制 MCP 工具不会缩小 API token 对其他接口的权限。"
 				}
 			]
 		},
@@ -115,7 +166,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219202026-jwlsu17",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -143,7 +194,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219202026-tsxovkv",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -175,7 +226,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中启用服务并复制地址。在 ChatGPT、Claude、OpenCode 等客户端中添加远程 MCP 服务，粘贴地址并选择 OAuth，客户端注册方式保留默认值。授权前请核对回调地址。使用本机回调时，名称和图标仅供参考，无法证明客户端身份。在浏览器中登录与目标工作空间相同的思源账号，选择设备和工作空间，然后在所选设备的思源弹窗中确认授权。关闭弹窗后，请求到期前仍可在上述设置的待确认列表中处理。"
+					"Data": " 中启用服务。将这里的地址添加到客户端，选择远程 MCP 和 OAuth，保留默认的客户端注册方式。请核对回调地址。本机回调显示的名称和图标无法证明客户端身份。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-j1jn914",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-j1jn914",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在浏览器中登录目标工作空间使用的思源账号，选择设备和工作空间，再到那台设备上确认授权。如果关掉了确认窗口，可以在请求到期前回到云端 MCP 设置中处理待确认的请求。"
 				}
 			]
 		},
@@ -213,7 +278,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223003-mcpcn03",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -376,81 +441,6 @@
 			]
 		},
 		{
-			"ID": "20260804223008-mcpcn08",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804223008-mcpcn08",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "工具能力"
-				}
-			]
-		},
-		{
-			"ID": "20260804223009-mcpcn09",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804223009-mcpcn09",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在客户端查看可用的工具。它们可以搜索笔记，处理文档、块、笔记本、数据库和资源文件，查看历史，导入、导出或同步数据。具体有哪些工具取决于思源版本和运行环境。使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "file"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 时，路径要相对于工作空间，例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "temp/siyuan.log"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。不能使用绝对路径、带盘符的路径或指向工作空间外的路径。复制和重命名时，源路径和目标路径都要遵守这一限制。"
-				}
-			]
-		},
-		{
-			"ID": "20261210151500-mde1k8p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210151500-mde1k8p",
-				"updated": "20261210151500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通过 export 工具的 md 操作导出 Markdown 时，可设置 refMode 为 3，仅保留块引用的锚文本。embedMode 可设为 1，将嵌入块导出为引述块。将 yfm 设为 false 可省略 YAML 前置元数据。省略这些参数时，默认使用文档内锚点和跨文档脚注、保留嵌入块的原始内容，并添加 YAML 前置元数据。"
-				}
-			]
-		},
-		{
-			"ID": "20261206093000-az5n3p0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261206093000-az5n3p0",
-				"updated": "20261206093000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "数据库工具支持父子项。使用条目 ID 指定父项，可以直接添加子项、移动已有条目或移回根层级。开启树形显示后，读取表格或列表时可展开指定的父项。"
-				}
-			]
-		},
-		{
 			"ID": "20260926135700-06e5wr2",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -590,34 +580,123 @@
 			]
 		},
 		{
-			"ID": "20260804223013-mcpcn13",
-			"Type": "NodeParagraph",
+			"ID": "20260804223008-mcpcn08",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804223013-mcpcn13",
-				"updated": "20261217152626"
+				"id": "20260804223008-mcpcn08",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要直接发送 HTTP 请求，请参阅"
+					"Data": "工具能力"
+				}
+			]
+		},
+		{
+			"ID": "20260804223009-mcpcn09",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223009-mcpcn09",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在客户端查看可用的工具。它们可以搜索笔记，处理文档、块、笔记本、数据库和资源文件，查看历史，导入、导出或同步数据。具体有哪些工具取决于思源版本和运行环境。使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 时，路径要相对于工作空间，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "temp/siyuan.log"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。不能使用绝对路径、带盘符的路径或指向工作空间外的路径。复制和重命名时，源路径和目标路径都要遵守这一限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261211172001-4l1syqf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211172001-4l1syqf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，你可以让客户端查找闪卡、查看复习集和统计，或向已有复习集添加闪卡。问答以纯文本块保存在 AI Flashcards 笔记本中，修改时请编辑源块。工具会逐张返回结果，向同一复习集重复添加完全相同的问答只会生成一张正向卡。重试请沿用原操作 ID 和参数。删除卡片会保留源块和复习记录。"
+				}
+			]
+		},
+		{
+			"ID": "20261210151500-mde1k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde1k8p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通过 export 工具的 md 操作导出 Markdown 时，可设置 refMode 为 3，仅保留块引用的锚文本。embedMode 可设为 1，将嵌入块导出为引述块。将 yfm 设为 false 可省略 YAML 前置元数据。省略这些参数时，默认使用文档内锚点和跨文档脚注、保留嵌入块的原始内容，并添加 YAML 前置元数据。"
+				}
+			]
+		},
+		{
+			"ID": "20261206093000-az5n3p0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-az5n3p0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数据库工具支持父子项。使用条目 ID 指定父项，可以直接添加子项、移动已有条目或移回根层级。开启树形显示后，读取表格或列表时可展开指定的父项。"
+				}
+			]
+		},
+		{
+			"ID": "20260804223013-mcpcn13",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223013-mcpcn13",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通过 HTTP 直接调用接口，见"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201227194925-7ipoiv6",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "内核 API"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。要让思源连接外部 MCP 服务，请参阅"
+					"Data": "。使用适配特定应用的连接器，见"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804171000-aiagt01",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "AI 智能体"
+					"TextMarkBlockRefID": "20261126135802-quhjq75",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部连接"
 				},
 				{
 					"Type": "NodeText",

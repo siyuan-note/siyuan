@@ -6,7 +6,7 @@
 		"id": "20260920123707-taf3ttd",
 		"title": "Decision model",
 		"type": "doc",
-		"updated": "20261128151227"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -100,12 +100,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-gv610zn",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configuration"
+					"Data": "Choose and test a provider"
 				}
 			],
 			"HeadingLevel": 2
@@ -115,12 +115,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920122941-omz7px3",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Configure the service under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -147,7 +147,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", first turn on the global switch, then open a provider card to edit its API endpoint, API key, model name and request timeout. Opening a card does not change the active provider. Save keeps that provider’s settings; Save and use also selects it for new requests."
+					"Data": ". "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Save"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " stores the provider’s settings. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Save and use"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " also selects it for new requests. Switching providers or disabling the feature keeps both configurations and keys. A chat-compatible service may lack Decisions support."
 				}
 			]
 		},
@@ -170,12 +188,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-yk3j0rj",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Try a classification or rating"
+					"Data": "Classify notes"
 				}
 			],
 			"HeadingLevel": 2
@@ -199,7 +217,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-nuj8zg2",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -238,62 +256,19 @@
 			]
 		},
 		{
-			"ID": "20261128151227-fk0fb4p",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-fk0fb4p",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Reference: provider settings, input limits, and usage"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261024161816-1u39xqw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-1u39xqw",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The decision model is off by default. Switching providers or turning it off keeps both configurations and keys. When you turn it back on, the same provider is selected."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-bgj99vl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-bgj99vl",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "TypeSafe defaults to https://api.typesafe.ai/v1/systemone with jev-latest; OpenAI defaults to https://api.openai.com/v1/decisions with gpt-6-luna. Both default to a 30-second timeout. A chat-compatible endpoint does not necessarily support Decisions. Existing TypeSafe settings are retained after upgrading."
-				}
-			]
-		},
-		{
 			"ID": "20261023110951-npg7ag9",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261023110951-npg7ag9",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Inputs and limits"
+					"Data": "Input limits and usage"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261023110951-2reof0v",

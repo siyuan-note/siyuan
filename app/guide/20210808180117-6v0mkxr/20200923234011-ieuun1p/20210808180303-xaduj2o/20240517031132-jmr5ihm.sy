@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20240517031132-jmr5ihm",
-		"title": "Publish service",
+		"title": "Publishing service",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260315160303-zox2zes",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260315160303-zox2zes",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20260315160303-oj2v1y6",
 			"Type": "NodeParagraph",
@@ -39,61 +24,21 @@
 			]
 		},
 		{
-			"ID": "20260315160303-piyz4rj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"ID": "20260315160303-z9g657o",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260315160303-piyz4rj",
-				"updated": "20261128154408"
+				"id": "20260315160303-z9g657o",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Ordinary notebooks are public by default."
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260315160303-b2t92la",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260315160303-b2t92la",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"ID": "20260315160303-zlheijx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-zlheijx",
-						"updated": "20261128154408"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-z9g657o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-z9g657o",
-								"updated": "20261128154110"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Check access control below before enabling the service. Ordinary notebooks without restrictions are public by default. Hidden only removes an item from the directory; anyone with its link can still access it. Encrypted notebooks are not published, even when unlocked"
-								}
-							]
-						}
-					]
+					"Data": " Review access rules before enabling the service. Hiding an item removes it from the directory, but anyone with the link can still open it. Encrypted notebooks stay unpublished even when unlocked."
 				}
 			]
 		},
@@ -103,12 +48,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613195415-pbh6hjr",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Access Control"
+					"Data": "Access control"
 				}
 			]
 		},
@@ -127,286 +72,199 @@
 			]
 		},
 		{
-			"ID": "20260613195415-996cb6x",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260613195415-w7v2huz",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613195415-996cb6x",
-				"updated": "20261016191345"
+				"id": "20260613195415-w7v2huz",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613195415-p3v5ud8",
+					"Type": "NodeText",
+					"Data": "In the document tree, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Publish Access Control"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on a notebook or document to set its access level."
+				}
+			]
+		},
+		{
+			"ID": "20260613195415-hhd0fgl",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260613195415-hhd0fgl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"ID": "20260613195415-p2c99ql",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195415-p3v5ud8",
+						"id": "20260613195415-p2c99ql",
 						"updated": "20260613195415"
 					},
 					"Children": [
 						{
-							"ID": "20260613195415-w7v2huz",
+							"ID": "20260613195415-3m1b9b8",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195415-w7v2huz",
+								"id": "20260613195415-3m1b9b8",
 								"updated": "20260613195415"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Choose Publish Access Control from the document tree’s More menu"
+									"Data": "🌐 Public items appear in the directory and need no separate password"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613195415-24ltn76",
+					"ID": "20260613195415-lq5e4xa",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195415-24ltn76",
+						"id": "20260613195415-lq5e4xa",
 						"updated": "20260613195415"
 					},
 					"Children": [
 						{
-							"ID": "20260613195415-rs1gj90",
+							"ID": "20260613195415-3mkteud",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195415-rs1gj90",
+								"id": "20260613195415-3mkteud",
 								"updated": "20260613195415"
 							},
 							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Access Levels"
-								},
 								{
 									"Type": "NodeText",
-									"Data": ":"
-								}
-							]
-						},
-						{
-							"ID": "20260613195415-hhd0fgl",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613195415-hhd0fgl",
-								"updated": "20260613195415"
-							},
-							"Children": [
-								{
-									"ID": "20260613195415-p2c99ql",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195415-p2c99ql",
-										"updated": "20260613195415"
-									},
-									"Children": [
-										{
-											"ID": "20260613195415-3m1b9b8",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195415-3m1b9b8",
-												"updated": "20260613195415"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🌐 Public items appear in the directory and need no separate password"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195415-lq5e4xa",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195415-lq5e4xa",
-										"updated": "20260613195415"
-									},
-									"Children": [
-										{
-											"ID": "20260613195415-3mkteud",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195415-3mkteud",
-												"updated": "20260613195415"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🔒 Protected items appear in the directory and require a password"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195415-52l6mpd",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195415-52l6mpd",
-										"updated": "20260613195415"
-									},
-									"Children": [
-										{
-											"ID": "20260613195415-52pyp21",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195415-52pyp21",
-												"updated": "20260613195415"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "👻 Hidden items stay out of the directory but are accessible by link"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195415-vtq214e",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195415-vtq214e",
-										"updated": "20260613195415"
-									},
-									"Children": [
-										{
-											"ID": "20260613195415-ggwavup",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195415-ggwavup",
-												"updated": "20260613195415"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🤫 Private items stay out of the directory and require both a link and a password"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195415-fqhy7iv",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195415-fqhy7iv",
-										"updated": "20260613195415"
-									},
-									"Children": [
-										{
-											"ID": "20260613195415-0n9df0x",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195415-0n9df0x",
-												"updated": "20260613195415"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🚫 Forbidden items stay unpublished, even if someone has the link"
-												}
-											]
-										}
-									]
+									"Data": "🔒 Protected items appear in the directory and require a password"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613195415-5yx1ff3",
+					"ID": "20260613195415-52l6mpd",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195415-5yx1ff3",
+						"id": "20260613195415-52l6mpd",
 						"updated": "20260613195415"
 					},
 					"Children": [
 						{
-							"ID": "20260613195415-grp1vwh",
+							"ID": "20260613195415-52pyp21",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195415-grp1vwh",
+								"id": "20260613195415-52pyp21",
 								"updated": "20260613195415"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Password"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": When selecting an access level that requires a password, set the password in the popup dialog"
+									"Data": "👻 Hidden items stay out of the directory but are accessible by link"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613195415-7uieb9g",
+					"ID": "20260613195415-vtq214e",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195415-7uieb9g",
-						"updated": "20261016191345"
+						"id": "20260613195415-vtq214e",
+						"updated": "20260613195415"
 					},
 					"Children": [
 						{
-							"ID": "20260613195415-k9sglmf",
+							"ID": "20260613195415-ggwavup",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195415-k9sglmf",
-								"updated": "20261016191345"
+								"id": "20260613195415-ggwavup",
+								"updated": "20260613195415"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Documents also inherit applicable password, visibility and publishing restrictions from parent documents and notebooks. Check those settings too"
+									"Data": "🤫 Private items stay out of the directory and require both a link and a password"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20260613195415-fqhy7iv",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613195415-fqhy7iv",
+						"updated": "20260613195415"
+					},
+					"Children": [
+						{
+							"ID": "20260613195415-0n9df0x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613195415-0n9df0x",
+								"updated": "20260613195415"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "🚫 Forbidden items stay unpublished, even if someone has the link"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260613195415-k9sglmf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613195415-k9sglmf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Set a password for protected or private content. A document also inherits password, visibility and publication restrictions from its parents and notebook."
 				}
 			]
 		},
@@ -416,275 +274,133 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260315160303-vbqukj8",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Usage"
+					"Data": "Publishing port and site password"
 				}
 			]
 		},
 		{
-			"ID": "20260315160303-5spvi7o",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260315160303-mosilo4",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260315160303-5spvi7o",
-				"updated": "20261128154408"
+				"id": "20260315160303-mosilo4",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260315160303-g9yfha5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-g9yfha5",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-mosilo4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-mosilo4",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Open "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Authentication"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Publish"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Configure publishing under "
 				},
 				{
-					"ID": "20260315160303-zqg7nqj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-zqg7nqj",
-						"updated": "20260315160303"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-ecemvi6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-ecemvi6",
-								"updated": "20260315160327"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Check the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Service port"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
 				},
 				{
-					"ID": "20260315160303-27cpoh4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-27cpoh4",
-						"updated": "20260918190000"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-pber85t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-pber85t",
-								"updated": "20260918190000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The default port is "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". With Docker, map a fixed publishing port in addition to the main server port. For example, add "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-p 6808:6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " when creating the container. Visitors use the host port on the left. The port on the right must match the publishing port inside the container"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
-					"ID": "20260315160303-1tk6z1l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-1tk6z1l",
-						"updated": "20260315160303"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-c0lep91",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-c0lep91",
-								"updated": "20260315160329"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "A value of "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "0"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " selects a random port. Avoid it when Docker needs a fixed port mapping"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Authentication"
 				},
 				{
-					"ID": "20260315160303-u4zmpim",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-u4zmpim",
-						"updated": "20261128154408"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-o4t761o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-o4t761o",
-								"updated": "20260613195413"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To require a site password, enable "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Service basic authentication"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and add accounts under "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Authenticated accounts"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Visitors sign in with a username and password using "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
-									"TextMarkTextContent": "Basic authentication scheme"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
-					"ID": "20260315160303-d2xmsd9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160303-d2xmsd9",
-						"updated": "20260315160303"
-					},
-					"Children": [
-						{
-							"ID": "20260315160303-gibkmda",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160303-gibkmda",
-								"updated": "20260315160329"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Turn on "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Publish service"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Publish"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The default port is "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Enter "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "0"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to use a random port. In Docker, use a fixed port and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128145848-8umw6xr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "map it separately"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", for example "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260315160303-o4t761o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260315160303-o4t761o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To require a site password, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Service basic authentication"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and add accounts under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Authenticated accounts"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Visitors sign in with a username and password using "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
+					"TextMarkTextContent": "Basic authentication scheme"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -707,12 +423,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-jqe0qby",
-				"updated": "20261211131818"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: published display and search"
+					"Data": "What can readers see?"
 				}
 			],
 			"HeadingLevel": 2

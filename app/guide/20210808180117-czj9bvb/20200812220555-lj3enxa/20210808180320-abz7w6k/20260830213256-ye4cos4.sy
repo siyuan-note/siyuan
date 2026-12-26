@@ -6,7 +6,7 @@
 		"id": "20260830213256-ye4cos4",
 		"title": "选择和操作内容块",
 		"type": "doc",
-		"updated": "20260903165745"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-ub9wfgv",
-				"updated": "20260903165745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -102,12 +102,12 @@
 			"ID": "20260830213256-pnwuo8h",
 			"Properties": {
 				"id": "20260830213256-pnwuo8h",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按 "
+					"Data": "在可编辑的块里，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -116,7 +116,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 回到当前块末尾继续写。注意，块选择模式下按 "
+					"Data": " 回到块末尾，直接输入文字也能继续编辑。要输入字母 A 或 B，请先退出块选择模式。否则 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -125,7 +125,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 会在当前块后插入新块，按 "
+					"Data": " 会在当前块后插入新块，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -134,7 +134,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 则插在前面。要输入这两个字母，请先退出块选择模式。其他文字可以直接输入。"
+					"Data": " 会在前面插入新块。"
 				}
 			]
 		},
@@ -144,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-6elx6xx",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -158,7 +158,7 @@
 			"ID": "20260830213256-ggq55pk",
 			"Properties": {
 				"id": "20260830213256-ggq55pk",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -172,7 +172,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可以标记当前块，再按一次就取消。要选不相邻的块，用方向键移动到下一个目标，再按 "
+					"Data": " 标记当前块或取消标记。要选不相邻的块，用方向键移到下一个目标，再按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -181,7 +181,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。要连续选择，用 "
+					"Data": "。连续选择用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -241,7 +241,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-sqt2kmg",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -255,12 +255,12 @@
 			"ID": "20260830213256-lm5qtwk",
 			"Properties": {
 				"id": "20260830213256-lm5qtwk",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用 "
+					"Data": "如果删除了当前块，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -269,7 +269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 或 "
+					"Data": " 会优先选中下一块，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -278,25 +278,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 删除已标记的块。没有标记时删除当前块。当前块被删除后，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Delete"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 优先选中下一块，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Backspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 优先选中上一块。"
+					"Data": " 会优先选中上一块。"
 				}
 			]
 		},

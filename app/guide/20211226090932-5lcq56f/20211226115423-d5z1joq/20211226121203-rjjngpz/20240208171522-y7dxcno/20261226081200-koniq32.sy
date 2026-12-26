@@ -1,0 +1,706 @@
+{
+	"ID": "20261226081200-koniq32",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4ca",
+		"title": "資料庫檢視",
+		"type": "doc",
+		"id": "20261226081200-koniq32",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261024161058-ua2g4rk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161058-ua2g4rk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "檢視版面配置"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110134234-au9vwem",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110134234-au9vwem",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料庫"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的圖示設定只影響新增的資料庫和檢視。現有檢視可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "佈局"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中分別設定是否顯示主鍵、關聯和匯總項目的圖示。複製檢視或切換佈局會保留這兩項設定。"
+				}
+			]
+		},
+		{
+			"ID": "20261112174810-b48965e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261112174810-b48965e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "隱藏欄位只會影響目前檢視。刪除欄位會從整個資料庫移除這一欄及其資料。表格、清單和日曆都要顯示主鍵。"
+				}
+			]
+		},
+		{
+			"ID": "20261121231653-cx82u4n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261121231653-cx82u4n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鎖定編輯器後仍可暫時切換檢視。在行動版，點目前的檢視名稱就能看到其他檢視。"
+				}
+			]
+		},
+		{
+			"ID": "20260613164228-p5ektpr",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613164228-p5ektpr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表格與清單"
+				}
+			]
+		},
+		{
+			"ID": "20260613164228-hx1c01m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613164228-hx1c01m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表格適合"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261110155812-micb6gi",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "批次輸入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。各檢視的欄寬可以不同。使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "套用欄寬到其他檢視"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，復原一次即可還原各檢視原本的欄寬。"
+				}
+			]
+		},
+		{
+			"ID": "20260920084445-smyd92u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920084445-smyd92u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新增清單時只顯示主鍵。選取的其他欄位可直接在主鍵旁編輯，切換至其他佈局再切回來時仍會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-xknvq29",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260920225154-xknvq29",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日曆檢視"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-z9ga0hb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-z9ga0hb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新開啟日曆時，會從今天開始顯示，保留上次選用的月檢視或週檢視。每日顯示筆數上限只適用於月檢視。依 ISO 週數跳轉時，週數以每列的星期四為準。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-6aj594a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-6aj594a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日期範圍預設取自同一個日期欄位，也可將結束日期放在另一欄。只填了一端時，項目會顯示在已填的那一天。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-wxzch42",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-wxzch42",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一般日期欄位可直接改期。拖曳項目會移動整個日期範圍，拖曳一端只會更改該日期。先選取「無日期」中的項目再選日期，會排為全天項目。清空日期可放回「無日期」。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-z6bn57l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-z6bn57l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依建立時間或更新時間顯示時，日曆使用項目或綁定區塊的實際時間，無法拖曳改期，也無法在日期格中新增項目。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-embq9da",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-embq9da",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全天項目包含結束當天。含時間的項目若在午夜結束，只顯示到前一天。結束早於開始時，日曆會標示異常並保留原值。"
+				}
+			]
+		},
+		{
+			"ID": "20260929122307-s1kwa3w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260929122307-s1kwa3w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日期用了"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260830120200-a1dsptw",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "顯示範本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "時，日曆依計算結果安排項目，原日期不變。請透過原欄位或範本改期，無法拖曳、清空或依日期新增。結果為空或格式無效時，項目既不在日曆上，也不在「無日期」裡。"
+				}
+			]
+		},
+		{
+			"ID": "20260920225154-t9xok0u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260920225154-t9xok0u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "範本應輸出純文字日期。跨語言使用時建議用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "YYYY-MM-DD"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也可用欄位指定的數字格式或目前語言的日期格式。附加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "HH:mm"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "HH:mm:ss"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時請用空格或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "T"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 分隔。時間依裝置時區解讀，以斜線分隔的月、日依欄位格式判斷。"
+				}
+			]
+		},
+		{
+			"ID": "20260613164228-rrw0f53",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613164228-rrw0f53",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "看板與卡片"
+				}
+			]
+		},
+		{
+			"ID": "20260613164228-tpydd1i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613164228-tpydd1i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "看板中每欄是一組。依單選或多選欄位分組時，在欄中新增卡片會自動選取對應選項。把任務從「待辦」拖到「已完成」也會改變任務狀態。"
+				}
+			]
+		},
+		{
+			"ID": "20260613164228-4efi1s4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613164228-4efi1s4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "卡片檢視可預覽綁定區塊的內容。若看板和卡片的封面與主鍵重複，可隱藏主鍵，只保留封面。"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-dc7bojc",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261203123101-dc7bojc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "圖表檢視"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-sh44jx3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-sh44jx3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要比較各狀態的任務數，可依狀態分組。想看每月完成量的變化，可依完成日期分組。圖表可依文字、單選、多選或日期欄位分組。"
+				}
+			]
+		},
+		{
+			"ID": "20261203123101-q2uhl3o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203123101-q2uhl3o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "圖表會統計所有符合篩選條件的條目，並隨資料更新。可以比較條目數量，也可以對數字欄位加總或取平均值。空值會略過，零會納入統計。依多選欄位分組時，一筆紀錄可計入多個組別。展開統計表可查看完整結果。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-whfdkq8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260613171246-whfdkq8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "篩選、排序和分組"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-8hb6p7s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171246-8hb6p7s",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "預設情況下，項目要符合所有條件。要找出「未讀且屬於歷史或傳記」的書，可將兩種類別放入同一個「或」條件群組，再與「未讀」條件組合。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-q4cjhuu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014537-q4cjhuu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "匯總關聯項目時，若計算方式為「顯示原始值」或「顯示唯一值」，可用「包含任一項」或「不包含任一項」比對整組項目。直接選取目標資料庫的項目時，思源會依 ID 區分同名項目。依關鍵字篩選時，可選「任一」「所有」或「沒有」。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-260z7cx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261012014537-260z7cx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "情境篩選"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20260904022100-ivb080o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260904022100-ivb080o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果只想看與目前文件關聯的項目，在資料庫區塊工具列開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "情境篩選"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，選擇一個關聯欄位。也可以選匯總關聯項目的欄位，前提是計算方式為「顯示原始值」或「顯示唯一值」。一次只能選一個欄位，再選一次即可關閉。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014737-cveo3jo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014737-cveo3jo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "這個資料庫區塊的所有檢視都會加上「包含任一項 - 目前文件」條件。每個檢視原本的篩選條件也要同時符合。"
+				}
+			]
+		},
+		{
+			"ID": "20261012014737-tqi9o1j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014737-tqi9o1j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請先把目前文件綁定到最終關聯的資料庫。否則這裡會是空的，也無法新增項目。依關聯欄位篩選時，新項目會自動關聯目前文件。依匯總欄位篩選時，新增項目不會變動中間資料庫的關聯，也不會填入匯總值，因此剛建立的項目可能會被隱藏。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-pzgnfvu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613171246-pzgnfvu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排序"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-l0mk9kl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171246-l0mk9kl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先依日期遞減、再依標題遞增排序時，只有同一天的項目才會依標題排列。單選和多選依欄位中的選項順序排序。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-st49k5h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171246-st49k5h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排序條件都相同時，項目保留手動順序。未編輯過的列排在最後，也保留手動順序。列號不能用於排序或篩選。"
+				}
+			]
+		},
+		{
+			"ID": "20261016130603-aubknch",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016130603-aubknch",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鎖定編輯後，仍可用資料庫工具列上的排序圖示臨時排序。只有目前視窗中這個資料庫區塊的目前檢視會改變。恢復預設排序、解鎖編輯器或關閉文件後，都會回到儲存的順序。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-35o76s9",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20260613171246-35o76s9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分組"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-ia0a4eb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171246-ia0a4eb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "數值可依區間分組，日期可依相對時間分組，例如「今天」和「昨天」。資源欄位須先設定顯示範本，才能依範本結果分組。匯總、列號和位置欄位無法分組。"
+				}
+			]
+		},
+		{
+			"ID": "20260613171246-510h6ik",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613171246-510h6ik",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "看板一律分組。日曆不套用分組，切回原佈局時會恢復原本的分組。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-431ln3h",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260927112821-431ln3h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "條件顏色"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-s0848z1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-s0848z1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每個檢視單獨儲存規則。表格、清單、日曆、看板和卡片都可以給整個項目著色。表格還可以只給判斷條件所在的儲存格著色。切換到其他佈局時，這類規則會保留，切回表格後才生效。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-er6zp67",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-er6zp67",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每條規則只判斷一個欄位，按從上到下的順序生效。拖曳左側手柄可以改變順序。每個欄位採用第一條符合條件的規則的顏色，預設背景色也算。遇到符合條件的整條著色規則時，思源給剩餘區域著色，跳過後面的規則。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-qzdsdet",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-qzdsdet",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，先把高優先順序任務的「優先順序」儲存格設為藍色，再把已完成的任務整列設為綠色。高優先順序的任務完成後，「優先順序」仍是藍色，其餘部分變綠。如果把整列變綠的規則移到最前面，整列都會變綠。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-bocp51w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-bocp51w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "單選和多選欄位可以沿用第一個選項的顏色，包括預設顏色。這裡看的是項目裡已選選項的先後順序，與欄位設定中的排列順序無關。也可以指定內建顏色或自訂顏色。條件與過濾時相同，部分欄位還可以按顯示範本的結果判斷。"
+				}
+			]
+		},
+		{
+			"ID": "20260927112821-66iv1yc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260927112821-66iv1yc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "著色不改變欄位值，也不會過濾項目。隱藏欄位可以用作條件。不完整的規則或用到了已刪除欄位的規則不會生效。複製檢視後，兩份規則可以分別修改。原來按選項著色的日曆會保留一條對應的規則，刪除所有規則即可清除顏色。"
+				}
+			]
+		}
+	]
+}

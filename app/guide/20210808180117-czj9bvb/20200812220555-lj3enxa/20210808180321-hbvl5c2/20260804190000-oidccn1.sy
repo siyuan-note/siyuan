@@ -6,24 +6,9 @@
 		"id": "20260804190000-oidccn1",
 		"title": "OIDC 登录",
 		"type": "doc",
-		"updated": "20260926170202"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260804100000-cn00001",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804100000-cn00001",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20260804100001-cn00002",
 			"Type": "NodeParagraph",
@@ -174,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804100011-cn0000c",
-				"updated": "20260926170202"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -188,7 +173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804100012-cn0000d",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -208,6 +193,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "鉴权"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登录与令牌"
 				},
 				{
 					"Type": "NodeText",
@@ -845,12 +839,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804100040-cn00015",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各客户端登录"
+					"Data": "桌面端和移动端回调"
 				}
 			]
 		},
@@ -860,39 +854,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804100041-cn00016",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20260804100042-cn00017",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804100042-cn00017",
-						"updated": "20260804193000"
-					},
-					"Children": [
-						{
-							"ID": "20260804100043-cn00018",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804100043-cn00018",
-								"updated": "20260804193000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在浏览器登录页选择 OIDC 登录，认证后回到原页面"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260804100044-cn00019",
 					"Type": "NodeListItem",
@@ -904,7 +868,7 @@
 					},
 					"Properties": {
 						"id": "20260804100044-cn00019",
-						"updated": "20260804193000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -912,12 +876,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804100045-cn0001a",
-								"updated": "20260804193000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在桌面端发起登录时，先在系统浏览器中完成认证，再选择「打开思源」回到原窗口"
+									"Data": "本机桌面端会打开系统浏览器。完成认证后，选择「打开思源」回到原窗口。桌面端"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260903150000-u4065fm",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "连接远程内核"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "时只能使用锁屏密码"
 								}
 							]
 						}
@@ -970,7 +945,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804100048-cn0001d",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -984,12 +959,86 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804100049-cn0001e",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Docker 部署可以通过以下环境变量覆盖工作空间中的 OIDC 配置。至少需要启用 OIDC、选择提供商并配置客户端 ID；其他变量按提供商、回调地址和准入策略填写。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201227173504-847cs1q",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Docker 伺服"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可用以下环境变量覆盖工作空间中的 OIDC 设置。将 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ENABLED"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 设为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_PROVIDER"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "google"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "microsoft"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "github"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再按提供商的要求填写客户端 ID、密钥和回调地址。"
 				}
 			]
 		},
@@ -1024,6 +1073,52 @@
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```",
 					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-z534u9u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-z534u9u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_SCOPES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 用空格或逗号分隔。要按准入规则限制登录，将 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ALLOW_ALL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 设为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，并在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_CLAIM_RULES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中填写上文示例那样的 JSON 数组。"
 				}
 			]
 		},
@@ -1198,7 +1293,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804100102-cn0001r",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1213,7 +1308,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804100103-cn0001s",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1315,36 +1410,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "客户端密钥属于敏感信息，不要写入公开文档、日志或可公开读取的部署文件"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804100110-cn0001z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804100110-cn0001z",
-						"updated": "20260804193000"
-					},
-					"Children": [
-						{
-							"ID": "20260804100111-cn00020",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804100111-cn00020",
-								"updated": "20260804193000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "OIDC 只负责身份认证；通过认证的用户拥有管理员权限，不能用它实现不同用户的数据隔离"
 								}
 							]
 						}

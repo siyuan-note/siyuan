@@ -7,7 +7,7 @@
 		"id": "20230405155631-leo4vc6",
 		"title": "性能优化",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -420,12 +420,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114421-fq73tbi",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "优化索引"
+					"Data": "优化还是重建索引？"
 				}
 			]
 		},
@@ -434,12 +434,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114436-jm8dekc",
-				"updated": "20261016191102"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以定期在 "
+					"Data": "打开 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -466,7 +466,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -475,7 +475,52 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中优化索引。"
+					"Data": " 会检查并整理现有索引，释放占用的空间。搜索结果缺漏时，先检查搜索范围、块类型和忽略规则。确认文档仍在但查不到时，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重建索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 重新建立索引。数据较多时需要等待。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-k0kbgk7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-k0kbgk7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "附件正文和文件历史分别有自己的索引。只有这两类结果缺失时，请按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230805230218-aea8icj",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "搜索资源文件内容"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615211733-v6rzowm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的方法单独重建。"
 				}
 			]
 		},

@@ -6,24 +6,9 @@
 		"id": "20260903150000-hpfmx4t",
 		"title": "リモートカーネルへの接続",
 		"type": "doc",
-		"updated": "20261128145745"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260903150000-ekjy0ld",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260903150000-ekjy0ld",
-				"updated": "20260903150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20260903150000-0adfpc3",
 			"Type": "NodeParagraph",
@@ -86,56 +71,27 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908100358-365wfm2",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "接続方法"
+					"Data": "サーバーへの接続"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260908104736-r99lh8j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260908104736-r99lh8j",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "グラフィカルインターフェース"
-				}
-			]
-		},
-		{
-			"ID": "20260908100358-z5xdi86",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908100358-z5xdi86",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "接続を切り替えると、開いているワークスペースを保存して安全に終了した後、デスクトップクライアントが自動的に再起動し、選択した接続先を開きます。リモートカーネルは停止も再起動もしません。保存と終了が完了するまでお待ちください。"
-				}
-			]
 		},
 		{
 			"ID": "20260908100358-0tb3jc9",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100358-0tb3jc9",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップのワークスペースメニューで "
+					"Data": "デスクトップ版で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -153,7 +109,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選択し、リモートサーバーの HTTPS アドレスを入力して接続します。アドレスにパス、クエリ、ユーザー名、パスワードは含められません。クライアントはカーネルのバージョンとログイン状態を確認し、認証が必要な場合はロック画面パスワードの入力欄を表示します。ログイン状態を記憶することもできます。"
+					"Data": " を選び、ホストと必要なポートだけを含む HTTPS アドレスを入力します。パス、クエリ、認証情報は含めません。ログインが必要な場合は画面ロックパスワードを使います。リモートモードでは OIDC ログインは利用できません。"
+				}
+			]
+		},
+		{
+			"ID": "20260908100358-z5xdi86",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908100358-z5xdi86",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "接続を切り替えると、開いているワークスペースを保存して安全に終了した後、デスクトップクライアントが自動的に再起動し、選択した接続先を開きます。リモートカーネルは停止も再起動もしません。保存と終了が完了するまでお待ちください。"
 				}
 			]
 		},
@@ -176,30 +146,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100358-4piqgjo",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "初回起動時や前回のワークスペースが見つからないときは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "リモートカーネル"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " の行で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "接続"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選択します。リモート起動待機画面と認証画面からもリモート接続を開けます。接続に失敗すると接続ウィンドウが開き、アドレスの変更、再試行、別のリモート接続の選択ができます。確認中の処理はキャンセルできます。リモート接続履歴はクライアントに保存され、ロック画面パスワードを平文の設定として保存することはありません。画面からの接続では、リモート拡張機能への信頼は既定で無効です。"
+					"Data": "初回起動時や前回のワークスペースが見つからない場合、リモートログインに失敗した場合も、起動画面やログイン画面から接続できます。履歴はこの端末に保存されます。ログイン状態を保持しても、画面ロックパスワードが平文で設定に保存されることはありません。"
 				}
 			]
 		},
@@ -222,42 +174,47 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908082237-zf9x3va",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "リモート拡張機能を信頼する"
+					"Data": "リモートコンテンツに許可する操作"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260908082237-843e8r9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908082237-843e8r9",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "有効にすると、リモートワークスペースのプラグイン、テーマスクリプト、アイコンスクリプト、JavaScript コードスニペットがローカルのデスクトップ環境で実行されます。これらは Node.js を使ってローカルファイルの読み書きやプログラムの実行ができます。サーバーと、今後の更新を含めてサーバーが提供する拡張機能のコードを信頼できる場合にのみ使用してください。"
-				}
-			]
 		},
 		{
 			"ID": "20260908110648-wbcbara",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908110648-wbcbara",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "接続画面で "
+					"Data": "以下の 3 つの権限はそれぞれ独立しており、既定では無効です。信頼できるサーバーやドキュメントに限り、必要な権限を許可してください。接続に成功すると HTTPS アドレスとポートごとにこの端末に保存されます。接続画面や履歴での変更は"
 				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "再接続後に反映されます"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260908082237-843e8r9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908082237-843e8r9",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -265,90 +222,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選択すると、そのサーバーの拡張機能を読み込めます。新しいアドレスと旧バージョンの履歴では既定でオフです。接続に成功すると、ポートを含む HTTPS アドレスごとに設定がローカルに保存され、次回グラフィカルインターフェースから同じアドレスに接続するときに復元されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-gthogj6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-gthogj6",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "履歴から直接変更することもできます。チェックを外して再接続すると、クライアントが再起動し、そのサーバーのリモート拡張機能を読み込まなくなります。設定の変更だけでは、現在の接続の権限はすぐには変わりません。"
-				}
-			]
-		},
-		{
-			"ID": "20260908082237-qepobrf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908082237-qepobrf",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "コマンドラインを使う場合は、デスクトップクライアントを完全に終了してから、"
+					"Data": "（"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "--remote=https://host[:port] --trust-remote-extensions"
+					"TextMarkTextContent": "--trust-remote-extensions"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を指定して起動します。このコマンドラインオプションは今回指定したサーバーのみを信頼し、画面で保存した信頼設定を変更せず、ログイン時の自動起動引数にも自動では追加されません。"
-				}
-			]
-		},
-		{
-			"ID": "20261213163000-t824hkp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261213163000-t824hkp",
-				"updated": "20261213163000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リモート文書の内容を信頼できる場合に限り、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "JavaScript クエリ埋め込みブロックの実行を許可"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選択するか、起動引数に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--trust-remote-js-embeds"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を追加してください。クエリスクリプトはこの端末で実行されます。この設定は既定で無効で、プラグインの許可とは独立しています。変更後は再接続してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-qtxtlmz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-qtxtlmz",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "コマンドライン起動では画面の信頼設定を読み取りません。別のインスタンスを起動しても、実行中のインスタンスの信頼状態は変わりません。信頼を取り消すには、完全に終了してからこのオプションを外して起動してください。"
+					"Data": "）を有効にすると、リモートのプラグイン、テーマやアイコンのスクリプト、JavaScript スニペットがこの端末で実行されます。Node.js を通じてローカルファイルの読み書きやプログラムの実行が可能になり、今後の更新にも同じ権限が適用されます。"
 				}
 			]
 		},
@@ -381,17 +264,52 @@
 			]
 		},
 		{
+			"ID": "20261213163000-t824hkp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213163000-t824hkp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "JavaScript クエリ埋め込みブロックの実行を許可"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-js-embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を有効にすると、リモートドキュメントの"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-1vvnhju",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "クエリスクリプト"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "がこの端末で実行されます。"
+				}
+			]
+		},
+		{
 			"ID": "20261218203453-4n4qk51",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261218203453-4n4qk51",
-				"updated": "20261218203453"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リモート文書の内容を信頼できる場合に限り、接続画面または履歴で "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -399,7 +317,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選択するか、起動引数に "
+					"Data": "（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -408,7 +326,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を追加してください。この設定は既定で無効で、プラグインやスクリプトの許可とは独立しています。接続画面での選択はサーバーのアドレスとポートごとに保存されます。変更後は再接続してください。リンクをクリックするか、開くためのショートカットキーを使うと、この端末にインストールされている Zotero、VS Code、VS Code Insiders、Obsidian にリンクが渡されます。"
+					"Data": "）を有効にすると、リモートドキュメントのリンクから、この端末の Zotero、VS Code、VS Code Insiders、Obsidian を開けます。"
 				}
 			]
 		},
@@ -461,26 +379,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260903150000-uo7ekyt",
-				"updated": "20260929104942"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "機能制限"
-				}
-			]
-		},
-		{
-			"ID": "20260903150000-zbe0bfm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260903150000-zbe0bfm",
-				"updated": "20260903205342"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リモートモードでは、次の機能を利用できません。ローカルモードには影響しません。"
+					"Data": "リモートモードの制限"
 				}
 			]
 		},
@@ -490,7 +394,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260903150000-8orlk9f",
-				"updated": "20260929104942"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -502,7 +406,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-b5xb7ub",
-						"updated": "20260929104942"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -510,12 +414,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-t5961l9",
-								"updated": "20260929104942"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Markdown ファイルやフォルダー、Obsidian 保管庫の直接インポート、Word と PDF のエクスポート、全データ・設定・バックアップのインポートとエクスポート"
+									"Data": "Markdown ファイル、フォルダー、Obsidian Vault の直接インポートや Word、PDF へのエクスポートはできません。全データ、設定、バックアップのインポートやエクスポートはローカルモードで行います"
 								}
 							]
 						}
@@ -530,7 +434,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-xoz3jw0",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -538,12 +442,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-rme1xbh",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ファイルのクリップボード操作"
+									"Data": "クリップボードを介したファイルの受け渡しとウィジェットは利用できません"
 								}
 							]
 						}
@@ -558,7 +462,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-3s8fcw7",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -566,40 +470,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-p1m4g9q",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "クライアントのローカルパスまたはサーバーの絶対パスに依存する操作（ファイルマネージャーでの表示や、パスを使ったファイルのドラッグ＆ドロップまたはオープンなど）。ファイル選択ダイアログからの通常のアセットアップロードは引き続き利用できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260903150000-j3snjto",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903150000-j3snjto",
-						"updated": "20260908082237"
-					},
-					"Children": [
-						{
-							"ID": "20260903150000-adyybel",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903150000-adyybel",
-								"updated": "20260908082237"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "デスクトッププラグイン、マーケットプレイス、カスタム外観は既定では無効です。上記の信頼オプションでリモートのプラグイン、マーケットプレイス、カスタムテーマ、アイコン、フォント、コードスニペットを有効にできますが、ウィジェットは引き続き利用できません"
+									"Data": "ローカルパスやサーバーの絶対パスを使ったファイルのドラッグ、オープン、保存場所の表示はできません。ファイル選択画面からアセットをアップロードすることはできます"
 								}
 							]
 						}
@@ -614,7 +490,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-x0al0du",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -622,40 +498,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-di7qo01",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML／SVG ブロックとデータベーステンプレート内のスクリプトは実行されません。iframe ブロックは利用できません。チャート、ダイアグラム、数式などのレンダリング結果は安全のためサニタイズされます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260903150000-mmdrbxv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903150000-mmdrbxv",
-						"updated": "20260914195107"
-					},
-					"Children": [
-						{
-							"ID": "20260903150000-nkf4jkp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903150000-nkf4jkp",
-								"updated": "20260914195107"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ロック画面パスワードによるログインのみをサポートし、OIDC ログインには対応していません"
+									"Data": "HTML ブロック、SVG ブロック、データベーステンプレートのスクリプトは実行されません。iframe ブロックは利用できません。グラフ、図、数式の描画結果から安全でない内容が取り除かれます"
 								}
 							]
 						}
@@ -697,7 +545,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-4v4ttk9",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -706,21 +554,6 @@
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260903150000-c8khz3k",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260903150000-c8khz3k",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "サーバーアドレスを指定する"
-				}
-			]
 		},
 		{
 			"ID": "20260903150000-bqc7crd",
@@ -742,6 +575,20 @@
 				{
 					"Type": "NodeText",
 					"Data": " を付けて起動します。実行中に再度起動しても接続先は変わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20260908082237-qepobrf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908082237-qepobrf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "コマンドラインの権限は今回の起動で指定したサーバーにのみ適用されます。画面で保存した権限とは独立しており、自動起動の引数には追加されません。取り消すにはデスクトップ版を完全に終了し、該当の引数を外して起動します。"
 				}
 			]
 		}

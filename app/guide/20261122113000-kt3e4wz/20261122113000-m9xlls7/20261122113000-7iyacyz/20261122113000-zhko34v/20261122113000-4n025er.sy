@@ -6,24 +6,9 @@
 		"id": "20261122113000-4n025er",
 		"title": "Хранилище",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-sxwi8aa",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-sxwi8aa",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-al5r9n7",
 			"Type": "NodeParagraph",
@@ -85,7 +70,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-nyyg5ku",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -109,32 +94,17 @@
 			]
 		},
 		{
-			"ID": "20261122113000-g0320te",
+			"ID": "20261122113000-l2yn0m5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261122113000-g0320te",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Частые вопросы"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-l2yn0m5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
 				"id": "20261122113000-l2yn0m5",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Могут ли разработчики расшифровать мои данные синхронизации и резервные копии?"
+					"Data": "Могут ли разработчики расшифровать данные синхронизации и резервные копии?"
 				}
 			]
 		},
@@ -143,22 +113,33 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-juvmlzc",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Нет. Если вы потеряете ключ репозитория, даже разработчики не смогут восстановить данные из облака."
+					"Data": "Нет. Если вы потеряете ключ репозитория, разработчики не смогут восстановить ваши облачные данные. Сохраните отдельную копию "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-k065dzo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ключа репозитория"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
 			"ID": "20261122113000-n2y4uug",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-n2y4uug",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{

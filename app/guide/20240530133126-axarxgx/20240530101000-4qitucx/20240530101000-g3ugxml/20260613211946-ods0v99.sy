@@ -6,50 +6,21 @@
 		"id": "20260613211946-ods0v99",
 		"title": "コンテンツ統計",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613212017-hxtimtq",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613212017-hxtimtq",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
-		{
-			"ID": "20260613212017-iyml10t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613212017-iyml10t",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップでは、ドキュメントを開くと、エディタ下部のステータスバーとドキュメント詳細メニューで統計情報を確認できます。"
-				}
-			]
-		},
 		{
 			"ID": "20260613212017-4f7aqex",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212017-4f7aqex",
-				"updated": "20260613212017"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ステータスバー統計"
+					"Data": "集計範囲"
 				}
 			]
 		},
@@ -58,59 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613212017-nvocn34",
-				"updated": "20260613212017"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタ下部のステータスバーには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "文字"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "数と"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "単語"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "数のほか、リンク、画像、参照、ブロックの数が表示されます。テキストや複数のブロックを選ぶと、その範囲だけが集計されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613212017-6xc2pah",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613212017-6xc2pah",
-				"updated": "20260803160439"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ドキュメント詳細統計"
-				}
-			]
-		},
-		{
-			"ID": "20260613212017-hiyv7rq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613212017-hiyv7rq",
-				"updated": "20260803160439"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ドキュメントタイトル右側の "
+					"Data": "デスクトップ版のステータスバーにはドキュメント全体の集計が表示されます。テキストや複数のブロックを選択すると、選択範囲だけが集計されます。選択中もタイトル右側の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -119,7 +43,62 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ ボタンをクリックすると、ポップアップメニューで完全な統計情報を確認できます。"
+					"Data": " メニューで全体の集計を確認できます。"
+				}
+			]
+		},
+		{
+			"ID": "20260613212017-hiyv7rq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613212017-hiyv7rq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ドキュメント全体の集計では、ステータスバーの画像数や参照数から該当するブロックに移動できます。選択範囲の集計や公開ページでは移動できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-sk3nfcy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-sk3nfcy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常の文字数と単語数に埋め込みクエリの結果は含まれません。ドキュメント全体の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文字数"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "単語数"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にポインターを合わせると、結果を含む合計が表示されます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "≈"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は一部を集計できなかったことを示します。JavaScript クエリや循環する埋め込み、クエリの上限などが原因です。"
 				}
 			]
 		},
@@ -129,35 +108,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212017-1aa4lai",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "統計項目の説明"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-19nun0s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201183337-19nun0s",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例えば "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源 PDF"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は 5 文字、3 語です。「思」と「源」はそれぞれ 1 語、PDF はまとめて 1 語と数え、空白は数えません。"
+					"Data": "文字数と単語数の違い"
 				}
 			]
 		},
@@ -171,7 +127,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613212017-qjcmlo1",
-				"updated": "20261128171300"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -226,7 +182,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ドキュメントの集計対象テキストに含まれる Unicode 文字数。漢字、英字、数字、句読点を含み、スペースや改行などの空白文字は含まない"
+									"Data": "漢字、英字、数字、句読点などを Unicode の 1 文字ずつ数えます。スペースや改行などの空白文字は除きます"
 								}
 							]
 						}
@@ -252,111 +208,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "単語数：連続する ASCII 文字は 1 語、ASCII 以外の文字は 1 文字ずつ 1 語として数えます。空白で区切ります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "リンク"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメント内のハイパーリンクの総数"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "画像"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメント内の画像の総数"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "参照"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメント内のブロック参照の総数"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ブロック"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメント内のコンテンツブロックの総数"
+									"Data": "空白を除く連続した ASCII 文字はまとめて 1 語、その他の空白以外の文字は 1 文字につき 1 語として数えます"
 								}
 							]
 						}
@@ -365,12 +217,27 @@
 			]
 		},
 		{
-			"ID": "20260613212017-op0fjq4",
+			"ID": "20261201183337-19nun0s",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613212017-op0fjq4",
-				"updated": "20260613212017"
-			}
+				"id": "20261201183337-19nun0s",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例えば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は 5 文字、3 語です。「思」と「源」はそれぞれ 1 語、PDF はまとめて 1 語と数え、空白は数えません。"
+				}
+			]
 		}
 	]
 }

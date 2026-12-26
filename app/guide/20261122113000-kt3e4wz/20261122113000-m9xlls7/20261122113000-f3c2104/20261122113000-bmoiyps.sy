@@ -6,7 +6,7 @@
 		"id": "20261122113000-bmoiyps",
 		"title": "Синтаксис запросов",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -62,7 +62,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-75i3x35",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -245,21 +245,44 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-roqep4b",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "Заключите в скобки "
+					"Data": " имеет приоритет перед "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
+					"TextMarkTextContent": "OR"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " условия, которые нужно проверить первыми. Сравните два примера ниже."
+					"Data": ". Круглые скобки задают порядок проверки условий. Попробуйте запросы по очереди. Первый исключает все блоки со словом "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", второй сохраняет все блоки со словом "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -269,7 +292,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261122113000-smlw4xh",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -278,11 +301,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "-- Приоритет NOT выше, чем у OR; используйте скобки для явной группировки.\n-- Находит блоки, содержащие \"one\" или \"two\", но не содержащие \"three\"\n'(one OR two) NOT three'\n\n-- Находит блоки, содержащие \"one\", либо содержащие \"two\" и не содержащие \"three\"\n'one OR (two NOT three)'\n"
+					"Data": "(one OR two) NOT three\none OR (two NOT three)\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -295,12 +318,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-gb5373m",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Несколько фраз, разделённых пробелом, по умолчанию объединяются через "
+					"Data": "Пробел обычно означает "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -309,7 +332,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", например:"
+					"Data": ". Например, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one two three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " равнозначно "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one AND two AND three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Между группой в скобках и соседним словом нужен явный оператор. Запросы "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(one OR two) three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "func(one two)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " неверны. В каждой паре ниже запросы равнозначны."
 				}
 			]
 		},
@@ -319,7 +378,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261122113000-d7uvtc2",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -328,11 +387,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- Синтаксическая ошибка!\n'func(one two)'         -- Синтаксическая ошибка!\n"
+					"Data": "three \"one two\"\nthree AND \"one two\"\n\nNEAR(one two) three\nNEAR(one two) AND three\n\none OR two three\none OR two AND three\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -910,7 +969,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-oqjtswk",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1007,12 +1066,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-7iiponk",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В этом примере поиск по полнотекстовому индексу находит блок и вставляет его в документ."
+					"Data": "Запрос использует полнотекстовый индекс, чтобы найти первый пример "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " на этой странице. Для поиска в своих заметках замените слово и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "root_id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1021,7 +1098,7 @@
 			"Type": "NodeBlockQueryEmbed",
 			"Properties": {
 				"id": "20261122113000-72putsr",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1032,7 +1109,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks_fts WHERE blocks_fts MATCH 'content:Синтаксис запросов' AND root_id = '20261122113000-bmoiyps' LIMIT 1"
+					"Data": "SELECT * FROM blocks WHERE root_id = '20261122113000-bmoiyps' AND type = 'p' AND id IN (SELECT id FROM blocks_fts WHERE blocks_fts MATCH 'content:\"протокол\"') ORDER BY created LIMIT 1"
 				},
 				{
 					"Type": "NodeCloseBrace"

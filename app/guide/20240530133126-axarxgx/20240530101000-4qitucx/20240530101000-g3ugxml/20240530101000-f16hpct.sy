@@ -7,7 +7,7 @@
 		"id": "20240530101000-f16hpct",
 		"title": "Docker サーバー",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -17,12 +17,12 @@
 			"Properties": {
 				"ID": "20240530101000-1jekhdk",
 				"id": "20240530101000-dgbnyxq",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概要"
+					"Data": "ワークスペースの準備"
 				}
 			]
 		},
@@ -32,95 +32,22 @@
 			"Properties": {
 				"ID": "20240530101000-mxui09n",
 				"id": "20240530101000-8uif808",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Docker でサーバー上に SiYuan を起動すると、ブラウザーからそのワークスペースを開けます。コンテナを起動する前に、ホスト側のワークスペース用ディレクトリとアクセス用パスワードを用意してください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-on8v2fw",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-7ha8vu9",
-				"id": "20240530101000-on8v2fw",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-zci3cmi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-i3mh6et",
-						"id": "20240530101000-zci3cmi",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-css5wvn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-0c7jnjg",
-								"id": "20240530101000-css5wvn",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "イメージ名: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "b3log/siyuan"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Data": "サーバー上で "
 				},
 				{
-					"ID": "20240530101000-020fgnn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-7u6qk1h",
-						"id": "20240530101000-020fgnn",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-opiry7u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-n23ulue",
-								"id": "20240530101000-opiry7u",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://hub.docker.com/r/b3log/siyuan",
-									"TextMarkTextContent": "イメージ URL"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://hub.docker.com/r/b3log/siyuan",
+					"TextMarkTextContent": "b3log/siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " イメージを使って SiYuan を起動すると、ブラウザーから同じワークスペースにアクセスできます。"
 				}
 			]
 		},
@@ -139,166 +66,31 @@
 			]
 		},
 		{
-			"ID": "20240530101000-om4wois",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-sf44jpo",
-				"id": "20240530101000-om4wois",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-n1mwi3q",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-9hja6gh",
-				"id": "20240530101000-n1mwi3q",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-d0u5fih",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-99t3pcl",
-						"id": "20240530101000-d0u5fih",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-trhccty",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-n96m7rr",
-								"id": "20240530101000-trhccty",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "マウントボリュームが正しいことを確認してください。そうしないと、コンテナが削除されたときにデータが失われます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-51bvrvp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-7ifc0lu",
-						"id": "20240530101000-51bvrvp",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-1k967vf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-ghb8fta",
-								"id": "20240530101000-1k967vf",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "認証に問題が発生する可能性があるため URL の書き換えによるリダイレクトは使用せず、リバースプロキシを設定することをお勧めします"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-cifxjjw",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-elwalz1",
-				"id": "20240530101000-cifxjjw",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ユーザーパーミッション"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-os9yh35",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-hsf648s",
 				"id": "20240530101000-os9yh35",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "PUID"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "入口スクリプトは、ユーザーとグループの作成または再利用、および "
+					"Data": " と "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "/opt/siyuan"
+					"TextMarkTextContent": "PGID"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/home/siyuan"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、ワークスペースの所有権の再帰的な設定に必要な権限で起動します。その後 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "su-exec"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "PUID:PGID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " としてカーネルを実行します。両方のデフォルトは "
+					"Data": " には、ファイルの所有者にするホスト側のユーザー ID とグループ ID を数値で指定します。既定値はどちらも "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -307,16 +99,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " です。ホストの所有者に合わせるには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "-e PUID=1000 -e PGID=1000"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " の数値を適切な ID に置き換えて指定します。"
+					"Data": " です。起動スクリプトがディレクトリを準備できなくなるため、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -325,7 +108,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を付けると入口スクリプトが権限を準備できなくなるため、付けないでください。所有権の変更はマウントしたホストディレクトリにも反映されます。"
+					"Data": " は指定しないでください。"
 				}
 			]
 		},
@@ -336,12 +119,12 @@
 			"Properties": {
 				"ID": "20240530101000-hmjllir",
 				"id": "20240530101000-e245wms",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エントリポイント"
+					"Data": "コンテナの起動"
 				}
 			]
 		},
@@ -350,32 +133,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016112115-xr14c1k",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "起動前にホスト側のワークスペースディレクトリを作成し、認証を設定してください。以下の例は、ホストでエクスポートした "
+					"Data": "ホストに "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "SIYUAN_ACCESS_AUTH_CODE"
+					"TextMarkTextContent": "/siyuan/workspace"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 環境変数から強力な画面ロックパスワードを受け取ります。新しい Docker ワークスペースは、パスワードまたは有効な"
+					"Data": " を作成します。Docker では既定で画面ロックパスワードまたは有効な "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804190003-oidcja1",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "OIDC ログイン"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "がなければ起動を拒否します。たとえば、Bash では次の手順で自分で選んだパスワードを非表示で入力できます。実際のパスワードを共有ファイルやコマンド履歴に残さないでください。コンテナ環境を検査できる人は、この値を読み取れます。"
+					"Data": " の設定が必要です。次の Bash の例ではパスワードを対話式で読み取るため、コマンド履歴に残りません。ただし、コンテナの環境変数を参照できる人にはパスワードが見えます。"
 				}
 			]
 		},
@@ -384,7 +167,7 @@
 			"Type": "NodeCodeBlock",
 			"Properties": {
 				"id": "20261016112115-xqmnr5v",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"IsFencedCodeBlock": true,
 			"CodeBlockFenceChar": 96,
@@ -404,7 +187,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "read -r -s -p \"画面ロックパスワード：\" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?空でない画面ロックパスワードを設定してください}\"\n"
+					"Data": "read -r -s -p \"画面ロックパスワード：\" SIYUAN_ACCESS_AUTH_CODE\nprintf '\\n'\nexport SIYUAN_ACCESS_AUTH_CODE\n: \"${SIYUAN_ACCESS_AUTH_CODE:?空でない画面ロックパスワードを設定してください}\"\n\ndocker run -d \\\n  -v /siyuan/workspace:/siyuan/workspace \\\n  -p 6806:6806 \\\n  -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 \\\n  b3log/siyuan serve --workspace=/siyuan/workspace\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -419,31 +202,9 @@
 			"Properties": {
 				"ID": "20240530101000-k8rte7r",
 				"id": "20240530101000-b8tylhp",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "たとえば、ホストに "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を作成してから "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v /siyuan/workspace:/siyuan/workspace -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE -e PUID=1000 -e PGID=1000 b3log/siyuan serve --workspace=/siyuan/workspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を実行します。ホストとコンテナのパスは異なっていても構いません。起動後に "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -451,7 +212,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開き、入力したパスワードでログインします。起動に失敗した場合はコンテナログを確認してください。"
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "server-ip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をサーバーの IP アドレスに置き換えて開き、先ほどのパスワードでログインします。起動しない場合はコンテナのログを確認してください。"
 				}
 			]
 		},
@@ -460,12 +230,171 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128145848-wjqnpcx",
-				"updated": "20261128145848"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ログイン後にテスト用のノートを作り、ページを開き直して読めるか確かめます。ホストのマウント先にもデータがあるか確認します。確認するまでコンテナを削除しないでください。"
+					"Data": "テスト用のノートを作成し、ホストのマウント元にデータが書き込まれたことを確認します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "コンテナ内だけに保存されたデータは、コンテナを削除すると失われます。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145848-zrffkrp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128145848-zrffkrp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "パスとポートの変更"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-5xcd2gc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-tv9g19f",
+				"id": "20240530101000-5xcd2gc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-v"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のコロンの左側にホストのディレクトリ、右側にコンテナ内のディレクトリを指定します。右側は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と同じパスにします。イメージ名以降の引数は既定のコマンドを置き換えるため、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-xq26o73",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "カーネルパラメータ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を指定する場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を残してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261101194733-8p6nsl2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261101194733-8p6nsl2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "コンテナ内の SiYuan は常に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で待ち受けます。ホスト側で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使用するには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 8080:6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " とし、ブラウザーのアドレスにも "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を指定します。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-tusg4ak",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-cld3snp",
+				"id": "20240530101000-tusg4ak",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240610233601-ylh1mvk",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "サービスを公開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "も使う場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のように固定ポートを別に割り当てます。公開ポートを "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "0"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にしないでください。"
 				}
 			]
 		},
@@ -476,12 +405,12 @@
 			"Properties": {
 				"ID": "20240530101000-8reh0fr",
 				"id": "20240530101000-8viay1g",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ポートの隠蔽"
+					"Data": "NGINX リバースプロキシの設定"
 				}
 			]
 		},
@@ -491,12 +420,12 @@
 			"Properties": {
 				"ID": "20240530101000-67tr7gd",
 				"id": "20240530101000-ofdv8r6",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "NGINX リバースプロキシを使用してポート 6806 を隠すことができます。以下の点に注意してください:"
+					"Data": "独自ドメインで SiYuan にアクセスする場合は、リバースプロキシを使います。URL の書き換えでリダイレクトすると、認証に失敗することがあります。"
 				}
 			]
 		},
@@ -695,7 +624,7 @@
 			"Properties": {
 				"ID": "20240530101000-8bjgcwz",
 				"id": "20240530101000-av0hc90",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -779,560 +708,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "PDF や Word などの形式へのエクスポートはサポートされていません"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261128145848-zrffkrp",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128145848-zrffkrp",
-				"updated": "20261128145848"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：起動パラメーターとコンテナ内のフォルダ"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20240530101000-5xcd2gc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-tv9g19f",
-				"id": "20240530101000-5xcd2gc",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "イメージの入口は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "ENTRYPOINT [\"/opt/siyuan/entrypoint.sh\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、デフォルトコマンドは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "CMD [\"serve\"]"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " です。イメージ名の後の引数はデフォルトコマンド全体を置き換えるため、カーネル引数を指定するときは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を明示してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261101194733-8p6nsl2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101194733-8p6nsl2",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "メインサービスのポートが 6806 以外の場合、SiYuan は 6806 が使用可能であればプロキシも起動し、ブラウザー拡張機能が固定アドレスで接続できるようにします。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "serve"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " コマンドに "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を追加すると、この追加プロキシを無効にできます。デフォルトは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " です。メインサービスは引き続き "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で指定したポートで待ち受けます。6806 を指定した場合も同様で、公開サービスにも影響しません。無効にした後は、このプロキシを利用していたクライアントの接続先をメインサービスの実際のポートに変更してください。このオプションを削除するか true に設定してカーネルを再起動すると、プロキシを再び有効にできます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-2hkopvx",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-78ygqh7",
-				"id": "20240530101000-2hkopvx",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-gj0apkj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-8by8qen",
-						"id": "20240530101000-gj0apkj",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-3hej98c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-z9fmnae",
-								"id": "20240530101000-3hej98c",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でワークスペースディレクトリのパスを指定し、ホストマシンから "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-v"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でコンテナにマウントします"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-tusg4ak",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-cld3snp",
-				"id": "20240530101000-tusg4ak",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "その他の指定は"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-xq26o73",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "カーネルパラメータ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "を参照してください。ホストとコンテナでパスが異なる場合の例は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "docker run -d -v workspace_dir_host:workspace_dir_container -p 6806:6806 -e SIYUAN_ACCESS_AUTH_CODE b3log/siyuan serve --workspace=workspace_dir_container"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " です。公開サービスも使う場合は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "-p 6808:6808"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " などのポートマッピングを追加します。コロンの左は接続先のホスト側ポート、右はコンテナ内の公開サービスのポートです。公開ポートには 0 以外の固定値を指定してください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-7s32tna",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"ID": "20240530101000-admib22",
-				"id": "20240530101000-7s32tna",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-jk0l9et",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-2cb3ghi",
-						"id": "20240530101000-jk0l9et",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-ylijl9m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-t128l0b",
-								"id": "20240530101000-ylijl9m",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_host"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: ホストマシン上のワークスペースディレクトリのパス"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-06ru7rr",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-l3habl6",
-						"id": "20240530101000-06ru7rr",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-7cjkkb8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-njhazzb",
-								"id": "20240530101000-7cjkkb8",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace_dir_container"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: コンテナ内のワークスペースディレクトリのパス。後述の "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ で指定するものと同じです"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-k4fph6q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"ID": "20240530101000-o0nb3k5",
-				"id": "20240530101000-k4fph6q",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ファイル構造"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ilotcny",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-rwz1zbi",
-				"id": "20240530101000-ilotcny",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "プログラムは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/opt/siyuan/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " にあり、次のフォルダに分かれています。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-o6gxq24",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"ID": "20240530101000-kut6x52",
-				"id": "20240530101000-o6gxq24",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-5nud24y",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-na8h9vq",
-						"id": "20240530101000-5nud24y",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-qxzuudb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-bdp625y",
-								"id": "20240530101000-qxzuudb",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "appearance"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: アイコン、テーマ、言語"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-6pagfcx",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-dgqs7pt",
-						"id": "20240530101000-6pagfcx",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-tcw7hjd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-lmix8q0",
-								"id": "20240530101000-tcw7hjd",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "guide"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: ユーザーガイド"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-8iwhx1k",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-e0w300u",
-						"id": "20240530101000-8iwhx1k",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-afdg28u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-gozyknj",
-								"id": "20240530101000-afdg28u",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "stage"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: インターフェースと静的リソース"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-y4nds70",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"ID": "20240530101000-5ustaxb",
-						"id": "20240530101000-y4nds70",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-fycrjaz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-lytludw",
-								"id": "20240530101000-fycrjaz",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "kernel"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: カーネルプログラム"
 								}
 							]
 						}

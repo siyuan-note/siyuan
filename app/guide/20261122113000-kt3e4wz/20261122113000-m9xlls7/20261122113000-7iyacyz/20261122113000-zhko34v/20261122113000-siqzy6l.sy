@@ -6,24 +6,9 @@
 		"id": "20261122113000-siqzy6l",
 		"title": "Напоминания в WeChat",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-t6c5cwi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-t6c5cwi",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-9qo4vsb",
 			"Type": "NodeParagraph",
@@ -155,7 +140,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-4ko1mkj",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -172,7 +157,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-bojrcug",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -226,7 +211,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-otpmzpq",
-						"updated": "20261126172446"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -234,7 +219,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-x0yz3ad",
-								"updated": "20261126172446"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -244,7 +229,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "B3log Open Source"
+									"TextMarkTextContent": "B3log开源"
 								}
 							]
 						},
@@ -330,7 +315,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-udgqnqv",
-						"updated": "20261201155052"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -338,12 +323,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-msbsq9o",
-								"updated": "20261201155052"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Откройте меню значка нужного блока, выберите "
+									"Data": "В меню значка блока выберите "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -352,7 +337,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", задайте дату и время в будущем и подтвердите. Чтобы отменить напоминание, снова откройте это окно и выберите "
+									"Data": " и укажите дату и время в будущем. Для отмены снова откройте напоминание блока и выберите "
 								},
 								{
 									"Type": "NodeTextMark",

@@ -6,7 +6,7 @@
 		"id": "20260920123707-1cgsb12",
 		"title": "决策模型",
 		"type": "doc",
-		"updated": "20261128151227"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -72,12 +72,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-dk1tbi0",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "配置方式"
+					"Data": "选择和测试提供商"
 				}
 			],
 			"HeadingLevel": 2
@@ -87,7 +87,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920122941-e5xvhrd",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -119,7 +119,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中启用决策模型，选择提供商，填写接口地址、API 密钥、模型名称和超时时间。「保存」只更新设置。「保存并使用」还会让新请求改用这家提供商。切换提供商会保留各自的设置和密钥。"
+					"Data": " 中配置服务。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保存"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只保存当前提供商的设置，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保存并使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 让新请求使用这家提供商。切换或关闭后，两套配置和密钥都会保留。兼容聊天接口的服务未必支持 Decisions。"
 				}
 			]
 		},
@@ -142,12 +160,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-t466m1p",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "完成一次分类或评分"
+					"Data": "给笔记分类"
 				}
 			],
 			"HeadingLevel": 2
@@ -171,7 +189,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-b3dug8y",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -210,48 +228,19 @@
 			]
 		},
 		{
-			"ID": "20261128151227-woslitb",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-woslitb",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：服务配置、输入上限与用量"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261024161816-cduyl3v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-cduyl3v",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "决策模型默认关闭。关闭后无法调用，已选的提供商和两套配置、密钥都会保留。TypeSafe 默认使用 https://api.typesafe.ai/v1/systemone 和 jev-latest，OpenAI 默认使用 https://api.openai.com/v1/decisions 和 gpt-6-luna。两者默认超时时间都是 30 秒。兼容聊天接口的服务未必支持 Decisions。"
-				}
-			]
-		},
-		{
 			"ID": "20261023110951-z4n2v6n",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261023110951-z4n2v6n",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "输入与限制"
+					"Data": "输入限制与用量"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261023110951-bqkm5a6",

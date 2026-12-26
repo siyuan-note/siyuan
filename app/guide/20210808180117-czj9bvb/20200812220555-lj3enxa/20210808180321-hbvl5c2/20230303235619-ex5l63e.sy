@@ -6,7 +6,7 @@
 		"id": "20230303235619-ex5l63e",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261211131818"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-jvxb09n",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "按任务选择 AI 功能"
 				}
 			]
 		},
@@ -29,114 +29,159 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170001-pabfo75",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要改写、翻译或续写一段文字，用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170002-f53lzwu",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "智能编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。处理多篇笔记、查找资料或调用其他工具时，可以用下面的功能。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170012-tstullx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170012-tstullx",
 				"updated": "20260804180000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想润色一段文字，可以用智能编辑。需要查找、整理多篇笔记时，可以让智能体帮忙。使用前请按用途配置提供商和模型。官方服务商的 API 基础地址不能修改，使用模型聚合平台、本地服务或自定义提供商时可以自行填写。"
-				}
-			]
-		},
-		{
-			"ID": "20261205212628-2f17fe1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261205212628-2f17fe1",
-				"updated": "20261211131818"
-			},
-			"Children": [
+					"Data": "你可以让 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "AI 智能体",
+					"TextMarkBlockRefID": "20260804171000-aiagt01",
+					"TextMarkBlockRefSubtype": "s"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "使用思源 DeepSeek"
+					"Data": " 结合当前文档查找相关笔记，把几次会议的决定整理到项目计划里。"
 				}
 			]
 		},
 		{
-			"ID": "20261205212628-13616e3",
+			"ID": "20260804170014-dyy6uax",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205212628-13616e3",
-				"updated": "20261211131818"
+				"id": "20260804170014-dyy6uax",
+				"updated": "20260804180000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "开通思源 DeepSeek 后，在 "
+					"Data": "只记得大意时，可以用 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "语义搜索",
+					"TextMarkBlockRefID": "20260804171001-semnt01",
+					"TextMarkBlockRefSubtype": "s"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "API 提供商"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中查看余额、价格、用量和账单。通常在链滴充值，原生 iOS 版请通过 App 内购买充值。"
+					"Data": "。比如，搜「项目推迟了」，也能找到写着「交付日期后移」的笔记。"
 				}
 			]
 		},
 		{
-			"ID": "20261205212628-b6a939a",
+			"ID": "20260920123707-h982ktj",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205212628-b6a939a",
-				"updated": "20261211131818"
+				"id": "20260920123707-h982ktj",
+				"updated": "20261023110951"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在模型选择器中选 siyuan-dsf。智能体会把消息和相关会话内容发送给 DeepSeek，智能编辑会发送本次材料和相关编辑内容。按实际用量计费，先扣赠额。自动整理记忆或自动识图前，需要同意后台发送的范围。"
+					"Data": "让智能体用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "决策模型",
+					"TextMarkBlockRefID": "20260920123707-1cgsb12",
+					"TextMarkBlockRefSubtype": "s"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 按同一标准给一批笔记分类、筛选或评分。可选 TypeSafe System One（Jev）或 OpenAI Decisions API。"
 				}
 			]
 		},
 		{
-			"ID": "20261205215444-cb42e46",
+			"ID": "20261029135500-l46jymy",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205215444-cb42e46",
-				"updated": "20261205215444"
+				"id": "20261029135500-l46jymy",
+				"updated": "20261029135500"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如需自动识图，在 "
+					"Data": "希望智能体在新对话里也记得你的写作偏好，可以开启 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "长期记忆",
+					"TextMarkBlockRefID": "20261029135500-4d2w42o",
+					"TextMarkBlockRefSubtype": "s"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "。启用前请了解哪些内容会发给模型。"
+				}
+			]
+		},
+		{
+			"ID": "20260804233201-mcpcnp1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804233201-mcpcnp1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "其他应用可以通过 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804223000-mcpsv01",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "MCP 服务"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择 AI 提供商和思源按量计费模型，开启自动识别并确认允许在后台发送哪些内容。"
+					"Data": " 搜索、读取或修改笔记。使用专用连接器时，见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261126135802-quhjq75",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部连接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -146,12 +191,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170015-59cmve6",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注意"
+					"Data": "使用前请确认"
 				}
 			]
 		},
@@ -274,508 +319,31 @@
 			]
 		},
 		{
-			"ID": "20260804170002-f53lzwu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170002-f53lzwu",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI 编辑"
-				}
-			]
-		},
-		{
-			"ID": "20260804170004-q7ds60m",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260804170004-q7ds60m",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20260804170005-rl7fo99",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260804170005-rl7fo99",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170006-0vuoz2n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170006-0vuoz2n",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "人工智能"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "API 提供商"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中选择并启用提供商和模型"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170007-55vwdmj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 2,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260804170007-55vwdmj",
-						"updated": "20261128145920"
-					},
-					"Children": [
-						{
-							"ID": "20260804170008-xspixak",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170008-xspixak",
-								"updated": "20261128145745"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "人工智能"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "智能编辑"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中选择默认模型"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170009-gz98pxs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 3,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20260804170009-gz98pxs",
-						"updated": "20261128145920"
-					},
-					"Children": [
-						{
-							"ID": "20260804170010-nnv0eos",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170010-nnv0eos",
-								"updated": "20261128145745"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "选中一段可以发给服务商的文字，从划选工具栏或块标菜单打开 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "智能编辑"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。输入「用一句话概括这段内容」，选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "使用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。核对结果后，可以复制或插入原块下方。模型会收到来源块 ID，处理选中文字时还会收到上下文"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261128145745-pp9n7qw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128145745-pp9n7qw",
-				"updated": "20261128145745"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要从空白处开始写，输入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/AI 编写"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 打开编写对话框。"
-				}
-			]
-		},
-		{
-			"ID": "20261128145745-9x0lqc8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128145745-9x0lqc8",
-				"updated": "20261128145745"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要继续修改结果，选择“在智能体中继续”。新会话会带上原指令、原文和已有结果；原编辑器仍打开时，可将后续回复插回原处。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170011-mjyk3se",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170011-mjyk3se",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI 智能体"
-				}
-			]
-		},
-		{
-			"ID": "20260804170012-tstullx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170012-tstullx",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "你可以让 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "AI 智能体",
-					"TextMarkBlockRefID": "20260804171000-aiagt01",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 结合当前文档查找相关笔记，把几次会议的决定整理到项目计划里。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170013-h18g1s2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170013-h18g1s2",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "语义搜索"
-				}
-			]
-		},
-		{
-			"ID": "20260804170014-dyy6uax",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170014-dyy6uax",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "只记得大意时，可以用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "语义搜索",
-					"TextMarkBlockRefID": "20260804171001-semnt01",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。比如，搜「项目推迟了」，也能找到写着「交付日期后移」的笔记。"
-				}
-			]
-		},
-		{
-			"ID": "20260920123707-u8b0czt",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260920123707-u8b0czt",
-				"updated": "20261023110951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "决策模型"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260920123707-h982ktj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920123707-h982ktj",
-				"updated": "20261023110951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "让智能体用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "决策模型",
-					"TextMarkBlockRefID": "20260920123707-1cgsb12",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 按同一标准给一批笔记分类、筛选或评分。可选 TypeSafe System One（Jev）或 OpenAI Decisions API。"
-				}
-			]
-		},
-		{
-			"ID": "20260804233200-mcpchn1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804233200-mcpchn1",
-				"updated": "20260804233000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "MCP 服务"
-				}
-			]
-		},
-		{
-			"ID": "20260804233201-mcpcnp1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804233201-mcpcnp1",
-				"updated": "20260804233000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "其他应用可以通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "MCP 服务",
-					"TextMarkBlockRefID": "20260804223000-mcpsv01",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 搜索、读取或修改思源里的笔记。连接前请先了解授权范围。"
-				}
-			]
-		},
-		{
-			"ID": "20261029051700-uuq2yxs",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261029051700-uuq2yxs",
-				"updated": "20261029135500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "长期记忆"
-				}
-			]
-		},
-		{
-			"ID": "20261029135500-l46jymy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029135500-l46jymy",
-				"updated": "20261029135500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "希望智能体在新对话里也记得你的写作偏好，可以开启 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "长期记忆",
-					"TextMarkBlockRefID": "20261029135500-4d2w42o",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。启用前请了解哪些内容会发给模型。"
-				}
-			]
-		},
-		{
 			"ID": "20261128145745-cjnk49p",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-cjnk49p",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：重复操作、模型与账号"
+					"Data": "配置提供商和模型"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20260804170003-o25pazf",
+			"ID": "20260804170006-0vuoz2n",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170003-o25pazf",
-				"updated": "20261128145920"
+				"id": "20260804170006-0vuoz2n",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "顶部输入框里的指令只执行一次。常用的指令可以在「自定义操作...」中保存，以后用搜索框查找。桌面端按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 执行，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 换行。移动端点「使用」执行，结果面板的标题栏会标出「AI 生成」。"
-				}
-			]
-		},
-		{
-			"ID": "20261123193455-yyv2k8s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261123193455-yyv2k8s",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "先在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -798,11 +366,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "智能编辑"
+					"TextMarkTextContent": "API 提供商"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中可以调整思考强度。选「默认」时由模型决定。直接在结果面板中切换模型或思考强度，当前结果会重新生成。"
+					"Data": " 启用提供商和模型，再分别为智能编辑和智能体选择默认模型。官方提供商的 API 基础地址固定。使用本地服务、聚合平台或自定义提供商时，可以填写自己的地址。"
 				}
 			]
 		},
@@ -848,12 +416,276 @@
 			]
 		},
 		{
+			"ID": "20260804170002-f53lzwu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170002-f53lzwu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能编辑"
+				}
+			]
+		},
+		{
+			"ID": "20260804170010-nnv0eos",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170010-nnv0eos",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从划选工具栏或块标菜单打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，例如请模型「用一句话概括这段内容」。模型会收到来源块 ID，处理选中文字时还会收到上下文。核对结果后再插入笔记。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-pp9n7qw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-pp9n7qw",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要从空白处开始写，输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/AI 编写"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 打开编写对话框。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170003-o25pazf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170003-o25pazf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入的指令只执行一次。常用指令可以存到 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义操作..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也能在智能体的快捷短语中复用。"
+				}
+			]
+		},
+		{
+			"ID": "20261123193455-yyv2k8s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261123193455-yyv2k8s",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以调整思考强度。选「默认」时由模型决定。直接在结果面板中切换模型或思考强度，当前结果会重新生成。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-9x0lqc8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-9x0lqc8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在智能体中继续"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，新会话会带上原指令、原文和已有结果。原编辑器仍打开时，可以把后续回复插回原处。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-2f17fe1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261205212628-2f17fe1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用思源 DeepSeek"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-13616e3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-13616e3",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开通思源 DeepSeek 后，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API 提供商"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中查看余额、价格、用量和账单。通常在链滴充值，原生 iOS 版请通过 App 内购买充值。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-b6a939a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-b6a939a",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在模型选择器中选 siyuan-dsf。智能体会把消息和相关会话内容发送给 DeepSeek，智能编辑会发送本次材料和相关编辑内容。按实际用量计费，先扣赠额。自动整理记忆或自动识图前，需要同意后台发送的范围。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-2m6omrl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-2m6omrl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动生成会话标题和压缩上下文也可能单独计费。"
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-cb42e46",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-cb42e46",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如需自动识图，在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择 AI 提供商和思源按量计费模型，开启自动识别并确认允许在后台发送哪些内容。"
+				}
+			]
+		},
+		{
 			"ID": "20261204105418-749c133",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261204105418-749c133",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -900,7 +732,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-c8a4a99",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -953,12 +785,10 @@
 		{
 			"ID": "20261204105418-fa78ac0",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ListData": {},
 			"Properties": {
 				"id": "20261204105418-fa78ac0",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1059,7 +889,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-b019265",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1071,12 +901,10 @@
 		{
 			"ID": "20261204105418-b888576",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ListData": {},
 			"Properties": {
 				"id": "20261204105418-b888576",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1231,7 +1059,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-ab66446",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{

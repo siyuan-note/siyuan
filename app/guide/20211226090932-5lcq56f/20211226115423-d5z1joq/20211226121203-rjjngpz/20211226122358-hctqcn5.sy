@@ -4,32 +4,29 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226122358-hctqcn5",
-		"title": "Kernel 參數",
+		"title": "核心參數",
 		"type": "doc",
-		"updated": "20261219111244"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
 			"ID": "20211226122447-mz36qeo",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122447-mz36qeo",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--workspace"
 				}
@@ -120,26 +117,46 @@
 			]
 		},
 		{
+			"ID": "20261226081200-p6hj62i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-p6hj62i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請先建立指定的目錄。若路徑不存在或指向檔案，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會改用預設目錄。啟動後若看不到原本的筆記，請先檢查實際開啟的工作空間。"
+				}
+			]
+		},
+		{
 			"ID": "20211226122447-zfdaq9r",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122447-zfdaq9r",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--wd"
 				}
@@ -189,24 +206,21 @@
 		{
 			"ID": "20211226122447-bs6e25j",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122447-bs6e25j",
-				"updated": "20211226011025"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--readonly"
 				}
@@ -241,24 +255,21 @@
 		{
 			"ID": "20211226122447-k8827y1",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122447-k8827y1",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--accessAuthCode"
 				}
@@ -269,7 +280,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122447-5lookgq",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -282,7 +293,7 @@
 						"id": ""
 					},
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226122545-lsv6dhu",
+					"TextMarkBlockRefID": "20211226122545-psqbx03",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "鎖屏密碼"
 				},
@@ -331,24 +342,21 @@
 		{
 			"ID": "20211226122447-0c1fqp7",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122447-0c1fqp7",
-				"updated": "20211226011025"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--ssl"
 				}
@@ -383,24 +391,21 @@
 		{
 			"ID": "20220517144220-400hbxb",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220517144220-400hbxb",
-				"updated": "20260914011526"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### ",
+					"Data": "## ",
 					"Properties": {
 						"id": ""
 					}
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--lang"
 				}
@@ -411,13 +416,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220517144220-5dryt3i",
-				"updated": "20261219111244"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -425,17 +426,27 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 後將使用簡體中文初始化外觀語言。未指定時使用已儲存的語言；首次初始化時比對系統語言，無法比對則回退至 "
+					"Data": " 會將介面語言固定為簡體中文。省略時先讀取 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "en"
+					"TextMarkTextContent": "SIYUAN_LANG"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​。目前可選值："
-				},
+					"Data": "。兩者皆為空白時，沿用工作空間的語言設定。首次啟動時比對系統語言，無法比對則使用英文。支援下列語言代碼。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-kk2xjx3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-kk2xjx3",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -443,7 +454,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -452,7 +463,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -461,7 +472,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -470,7 +481,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,7 +490,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -488,7 +499,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -497,7 +508,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -506,7 +517,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -515,7 +526,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -524,7 +535,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -533,7 +544,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -542,7 +553,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -551,7 +562,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -560,7 +571,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -569,7 +580,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -578,7 +589,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -587,7 +598,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -596,7 +607,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -605,7 +616,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -614,7 +625,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -623,7 +634,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -632,26 +643,22 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 和 "
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "zh-TW"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​。"
 				}
 			]
 		},
 		{
 			"ID": "20220601091152-z1gdkxi",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220601091152-z1gdkxi",
-				"updated": "20260917190844"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -666,17 +673,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220601091152-fx2ojfv",
-				"updated": "20220601091200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--mode=dev"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " 啟用開發模式，"
+					"Data": "對外提供服務時請使用預設的正式環境模式 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -685,16 +687,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 啟用生產模式。預設值為 "
+					"Data": "。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "prod"
+					"TextMarkTextContent": "--mode=dev"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 僅供本機開發。"
 				}
 			]
 		},
@@ -751,20 +753,16 @@
 		{
 			"ID": "20221025095644-g0ka4wv",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20221025095644-g0ka4wv",
-				"updated": "20221025095644"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				}
 			]
 		},
@@ -773,88 +771,144 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025095644-7uijx77",
-				"updated": "20221025095644"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用於指定偵聽埠，不指定時："
+					"Data": "桌面端預設隨機分配連接埠。單獨啟動核心時可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve --port=8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定主服務連接埠。行動端和 Docker 容器內固定使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。若要變更主機的對外連接埠，請調整 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122459-08mi5cq",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Docker 伺服"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的連接埠對應。"
 				}
 			]
 		},
 		{
-			"ID": "20221025095644-yxap136",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261226081200-7bo2j29",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20221025095644-yxap136",
-				"updated": "20221025095721"
+				"id": "20261226081200-7bo2j29",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20221025095644-4yq1w95",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20221025095644-4yq1w95",
-						"updated": "20221025095644"
-					},
-					"Children": [
-						{
-							"ID": "20221025095644-rf1ldjb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20221025095644-rf1ldjb",
-								"updated": "20221025095644"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "桌面端使用隨機埠"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-wamvl5p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wamvl5p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "當主服務使用其他連接埠且 "
 				},
 				{
-					"ID": "20221025095644-weqayss",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20221025095644-weqayss",
-						"updated": "20221025095721"
-					},
-					"Children": [
-						{
-							"ID": "20221025095644-uhgv2bx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20221025095644-uhgv2bx",
-								"updated": "20221025095721"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Docker/移動端使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6806"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可用時，核心預設會在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 啟動代理，方便瀏覽器擴充功能連線。加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，擴充功能需改連主服務的連接埠。此參數不影響主服務和發佈服務的連接埠。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-bkm2jp2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-bkm2jp2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-p7gy1u0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-p7gy1u0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可用來排查擴充功能引起的介面異常。它會停用外掛和程式碼片段，還原預設主題和圖示。正常重新啟動後仍會保留這些變更，詳見"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-b3p3x01",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "安全模式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		}

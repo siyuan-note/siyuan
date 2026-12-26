@@ -6,107 +6,29 @@
 		"id": "20220628204444-9n0y9h2",
 		"title": "优化排版",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20220628204444-yil2u2m",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220628204444-yil2u2m",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## ",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeText",
-					"Data": "概述",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
 		{
 			"ID": "20220628204604-qom7yyl",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220628204604-qom7yyl",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "优化排版会为行级元素前后以及中文与西文之间补充空格，统一文档中的间距。表格富文本单元格中的文字也会参与排版。"
-				}
-			]
-		},
-		{
-			"ID": "20220628205215-z3whiwr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220628205215-z3whiwr",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "优化排版会直接修改正文。如果特意保留了某些空格，请留意排版后的变化。"
-				}
-			]
-		},
-		{
-			"ID": "20220628205558-6krkd89",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220628205558-6krkd89",
-				"updated": "20260613191839"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## ",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeText",
-					"Data": "使用方式",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20220628205611-ikc5gy0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220628205611-ikc5gy0",
-				"updated": "20250115151317"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "打开编辑器右上角的 "
+					"Data": "编辑器的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
+					"TextMarkTextContent": "更多"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 菜单，选择 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -115,88 +37,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。思源会在下列元素前后各加一个空格。"
-				}
-			]
-		},
-		{
-			"ID": "20220628205832-odovge3",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220628205832-odovge3",
-				"updated": "20240506230250"
-			},
-			"Children": [
-				{
-					"ID": "20220628205833-kmfuhsp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220628205833-kmfuhsp",
-						"updated": "20240506230250"
-					},
-					"Children": [
-						{
-							"ID": "20220628205833-iu4yxrq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220628205833-iu4yxrq",
-								"updated": "20240506230250"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行级代码："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Code"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Data": " 会直接修改"
 				},
 				{
-					"ID": "20220628205855-jp2ks1q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220628205855-jp2ks1q",
-						"updated": "20240506230242"
-					},
-					"Children": [
-						{
-							"ID": "20220628205855-1gfuu51",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220628205855-1gfuu51",
-								"updated": "20240506230242"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行级公式："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "inline-math",
-									"TextMarkInlineMathContent": "a^2 + b^2 = \\color{red}c^2"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "整篇文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "的空格，连表格的富文本单元格也会一起处理。即使只聚焦在一节，其他章节也会改变。"
 				}
 			]
 		},
@@ -205,226 +55,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220628210000-ives8vm",
-				"updated": "20220630211006"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "另外，如下元素中的中西文间也会自动插入一个空格："
-				}
-			]
-		},
-		{
-			"ID": "20220630211006-svizyw7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220630211006-svizyw7",
-				"updated": "20240506230814"
-			},
-			"Children": [
-				{
-					"ID": "20220630211033-fnlmuvi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211033-fnlmuvi",
-						"updated": "20240506230814"
-					},
-					"Children": [
-						{
-							"ID": "20220630211033-b7xfx2z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211033-b7xfx2z",
-								"updated": "20240506230814"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "mark",
-									"TextMarkTextContent": "标记"
-								}
-							]
-						}
-					]
+					"Data": "例如，"
 				},
 				{
-					"ID": "20220630211037-mntb5y9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211037-mntb5y9",
-						"updated": "20240506225731"
-					},
-					"Children": [
-						{
-							"ID": "20220630211037-lftq994",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211037-lftq994",
-								"updated": "20240506225731"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "s",
-									"TextMarkTextContent": "删除线"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "用SiYuan记笔记"
 				},
-				{
-					"ID": "20220630211045-4ve578l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211045-4ve578l",
-						"updated": "20240506230028"
-					},
-					"Children": [
-						{
-							"ID": "20220630211045-58vch5e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211045-58vch5e",
-								"updated": "20240506230028"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com",
-									"TextMarkTextContent": "超链接锚文本"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220630211054-5om39qm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211054-5om39qm",
-						"updated": "20220630211054"
-					},
-					"Children": [
-						{
-							"ID": "20220630211054-tx41ceb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211054-tx41ceb",
-								"updated": "20220630211101"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "普通文本"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220630211101-1txhfqw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211101-1txhfqw",
-						"updated": "20240506225743"
-					},
-					"Children": [
-						{
-							"ID": "20220630211101-zcj15cy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211101-zcj15cy",
-								"updated": "20240506225743"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "em",
-									"TextMarkTextContent": "倾斜"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220630211108-356v085",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211108-356v085",
-						"updated": "20240506225745"
-					},
-					"Children": [
-						{
-							"ID": "20220630211108-wlwci62",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211108-wlwci62",
-								"updated": "20240506225745"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "加粗"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613191839-szs8gqt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613191839-szs8gqt",
-				"updated": "20260613191839"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "优化排版仅处理当前打开的文档，不支持批量处理多个文档。"
-				}
-			]
-		},
-		{
-			"ID": "20220628210321-x8cf0vr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220628210321-x8cf0vr",
-				"updated": "20261217152626"
-			},
-			"Children": [
+					"Data": " 会变成 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "用 SiYuan 记笔记"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "自动备份"
+					"Data": "。中西文之间会自动补空格，加粗、斜体、标记、删除线和链接文字也一样。行级代码和行级公式前后也会补空格。"
 				}
 			]
 		},

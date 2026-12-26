@@ -6,7 +6,7 @@
 		"id": "20220708103401-mgydrfg",
 		"title": "Data backup",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708103921-qto3e6p",
-				"updated": "20261201173238"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -294,7 +294,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220708103921-1h033iu",
-				"updated": "20220708104516"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -306,7 +306,7 @@
 					},
 					"Properties": {
 						"id": "20220708103921-adae5k6",
-						"updated": "20220708104516"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -314,15 +314,34 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708103921-r8fkd7j",
-								"updated": "20220708104516"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Snapshots omit files excluded by "
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210928101257-l27t5uo",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Ignore files"
+									"TextMarkTextContent": "ignore rules"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". If you use on-demand downloads, check the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260905184908-022q2es",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "asset download status"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " too"
 								}
 							]
 						}
@@ -337,7 +356,7 @@
 					},
 					"Properties": {
 						"id": "20220708103921-suugdiz",
-						"updated": "20220708103921"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -345,12 +364,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708103921-9tyiwtp",
-								"updated": "20220708103921"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The cloud supports saving up to 12 data snapshots"
+									"Data": "SiYuan Cloud holds up to 12 manually uploaded backup snapshots. See "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220105101227-n5zpr1a",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Cloud service limits"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " for other limits"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261219162727"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -178,15 +178,15 @@
 		{
 			"ID": "20261219162727-tfqr73e",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-tfqr73e",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
@@ -199,12 +199,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219162727-mdz5r3d",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想先寫下「機會成本」，之後再建立文件？輸入 "
+					"Data": "想先記下「機會成本」，以後再建立文件，可以輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -213,39 +213,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，在補全清單中選擇「預引用」。也可以選取同一區塊內的文字，點選工具列的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "引用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，再選擇「預引用」。修改搜尋詞即可指定其他標題，內文仍保留選取的文字。再次引用時輸入部分標題即可重用。桌面端將游標移到預引用上可查看所有來源，點擊來源可跳轉到原文。點選預引用會開啟下拉式選單，行動裝置則會開啟底部抽屜。可在這裡新增文件、新增子文件或選擇位置新增文件。"
-				}
-			]
-		},
-		{
-			"ID": "20261220152315-8njfjow",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261220152315-8njfjow",
-				"updated": "20261220152315"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想集中查看還沒轉換的預引用嗎？桌面端點選右側停駐列中 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "反向連結"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 下方的 "
+					"Data": "，選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -254,21 +222,39 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 圖示，行動裝置從右側欄開啟。所有預引用平鋪顯示在同一份清單中，每列顯示標題或日期、目標筆記本和引用次數。點選一列可查看來源、建立文件或引用已有區塊。加密筆記本中的預引用僅能在原筆記本內查看。"
+					"Data": "。再次輸入部分標題就能重複使用這筆預引用。"
 				}
 			]
 		},
 		{
-			"ID": "20261219162727-ujb7759",
+			"ID": "20261226081200-gfilws8",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261219162727-ujb7759",
-				"updated": "20261219162727"
+				"id": "20261226081200-gfilws8",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在目標筆記本中建立唯一一份同名文件後，其他文件裡的同組預引用會自動變為區塊引用。目標文件裡的同名預引用會保留。點選預引用即可檢視來源，來源較多時可在清單內捲動。點選鉛筆可修改目標或錨文字。有同名文件時，先依路徑選擇文件，再確認只轉換此處、所選來源或全部來源。勾選一個來源區塊會轉換區塊內所有同組預引用。改在另一個普通筆記本建立文件時，預設只轉換此處。"
+					"Data": "也可以選取同一區塊內的文字，在工具列中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。修改搜尋詞可指定不同的目標標題，內文仍顯示選取的文字。"
 				}
 			]
 		},
@@ -277,12 +263,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219162727-jtg5vdz",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "輸入 "
+					"Data": "要預先引用明天的日記，輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -291,7 +277,82 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，選擇帶有日曆圖示的「預引用」即可提前引用明天的日記。日期在插入時確定，到了當天也不會自動建立日記。加密筆記本解鎖後，只能在該筆記本內使用預引用。"
+					"Data": "，選擇帶有日曆圖示的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。日期在插入時決定。到了這一天，仍需自行建立日記。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0bpqwd8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-0bpqwd8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查看來源並建立文件"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261220152315-8njfjow",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-8njfjow",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "預引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 面板中，目標筆記本和標題相同的預引用會歸為一組。日記依目標日期分組。可以檢視每組的引用來源，將預引用指向現有區塊，或建立文件。加密筆記本中的預引用不會出現在這個面板裡。解鎖後，可在原文中處理，目標須在同一本筆記本內。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-ujb7759",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-ujb7759",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "目標筆記本中出現唯一一份同名文件時，其他文件裡的同組預引用會自動轉為區塊引用。目標文件本身的同名預引用會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-bw9cx9v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-bw9cx9v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "遇到同名文件時，先依路徑選擇文件，再決定只轉換這一處、所選來源或全部來源。選取一個來源區塊會轉換其中所有同組預引用。若改在另一個一般筆記本中建立文件，預設只轉換這一處。"
 				}
 			]
 		},
@@ -300,7 +361,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-jun9eys",
-				"updated": "20261128041434"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -308,19 +369,55 @@
 					"Data": "刪除或剪下前檢查"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261123123905-85b2ofr",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-85b2ofr",
-				"updated": "20261128041434"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在編輯器設定中開啟「刪除或剪下前檢查區塊引用」後，如果要刪除或剪下的區塊已被引用或綁定到資料庫，思源會先提醒你。檢查期間點「取消」可中止這次操作。預設不檢查。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雙向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "刪除或剪下前檢查區塊引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，刪除或剪下已被引用或繫結到資料庫的區塊時會收到提醒。檢查期間可取消操作。此項預設關閉。"
 				}
 			]
 		},
@@ -330,7 +427,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-nfx8mlg",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -426,7 +523,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226120337-ugzfcwd",
-				"updated": "20211227210423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -438,7 +535,7 @@
 					},
 					"Properties": {
 						"id": "20211226120337-063naya",
-						"updated": "20211227210417"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -446,7 +543,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120337-eq78a5a",
-								"updated": "20260730184353"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -458,7 +555,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226120415-akhb2fd",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "關系圖"
+									"TextMarkTextContent": "關係圖"
 								},
 								{
 									"Type": "NodeText",
@@ -515,7 +612,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623200754-u00gfsg",
-				"updated": "20250311195912"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -544,7 +641,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220623200754-doe075z",
-				"updated": "20220623200754"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -584,7 +681,7 @@
 					},
 					"Properties": {
 						"id": "20220623200754-aiiq7z3",
-						"updated": "20220623200754"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -592,7 +689,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220623200754-4srcm5t",
-								"updated": "20260730184353"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -612,6 +709,15 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "編輯器"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "雙向連結"
 								},
 								{
 									"Type": "NodeText",
@@ -642,26 +748,12 @@
 			]
 		},
 		{
-			"ID": "20220623200754-epcli9r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220623200754-epcli9r",
-				"updated": "20220623200754"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "已經插入的引用也可以調整。"
-				}
-			]
-		},
-		{
 			"ID": "20220623200754-0dmv2ty",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20220623200754-0dmv2ty",
-				"updated": "20220623200754"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -687,34 +779,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "直接編輯引用中的文字，就會改用靜態錨文字"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220623200754-w895rvz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220623200754-w895rvz",
-						"updated": "20220623200754"
-					},
-					"Children": [
-						{
-							"ID": "20220623200754-3muj6kg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220623200754-3muj6kg",
-								"updated": "20220623200754"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "也可以右鍵點選引用，在選單中指定固定的文字"
 								}
 							]
 						}
@@ -755,12 +819,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230420185856-hoesuce",
-				"updated": "20230420185856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "插入引用時，選取文字和直接輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -769,7 +833,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 搜尋結果列表中："
+					"Data": " 的預設行為有所不同。"
 				}
 			]
 		},
@@ -779,7 +843,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230420185856-fpkt2wv",
-				"updated": "20250311195912"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -791,7 +855,7 @@
 					},
 					"Properties": {
 						"id": "20230420185856-4v3g6nz",
-						"updated": "20250311195908"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -799,30 +863,48 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185856-tnhsmet",
-								"updated": "20250311195908"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "直接 "
+									"Data": "輸入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "(("
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 搜尋，點選候選項目或按 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "回車"
+									"TextMarkTextContent": "Enter"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 或者 "
+									"Data": " 會使用動態錨文字。按住 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "點擊"
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 將使用動態錨文字"
+									"Data": "（macOS 為 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）選取，可將搜尋詞保留為靜態錨文字"
 								}
 							]
 						}
@@ -837,7 +919,7 @@
 					},
 					"Properties": {
 						"id": "20230420185856-jg6anpy",
-						"updated": "20250311195912"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -845,12 +927,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185856-nh72xao",
-								"updated": "20250311195912"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "按住 "
+									"Data": "選取文字後使用工具列的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "引用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，預設會保留選取的文字。桌面版按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -859,34 +950,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "（macOS 為 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "回車"
+									"TextMarkTextContent": "⌘"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 或者 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "點擊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 將使用靜態錨文字"
+									"Data": "）選取現有區塊，可改用動態錨文字"
 								}
 							]
 						}
@@ -899,7 +972,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-dda0ilr",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -914,7 +987,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-4cro9g3",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1007,87 +1080,17 @@
 			]
 		},
 		{
-			"ID": "20261022133332-ng7mw26",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261022133332-ng7mw26",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "依資料庫欄位篩選反向連結"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-9qfgdrg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-9qfgdrg",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在側欄或文件底部的反向連結面板開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "篩選反向連結來源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資料庫欄位"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。選取資料庫後，只會看到已繫結至該資料庫的來源區塊。還可以依欄位篩選。篩選結果不影響資料庫檢視或提及。"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-ws4lowq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-ws4lowq",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在資料庫選單中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可清除資料庫條件，其他來源篩選保持不變。"
-				}
-			]
-		},
-		{
 			"ID": "20230420123224-22gd6st",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230420123224-22gd6st",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "篩選"
+					"Data": "限定引用搜尋範圍"
 				}
 			]
 		},
@@ -1096,7 +1099,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230518100654-6zhp6jh",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1119,6 +1122,15 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雙向連結"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " 中啟用 "
 				},
 				{
@@ -1128,7 +1140,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 後："
+					"Data": " 後，這兩種輸入方式的搜尋範圍如下。"
 				}
 			]
 		},

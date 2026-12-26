@@ -7,7 +7,7 @@
 		"id": "20240530101000-h0cp5vx",
 		"title": "検索から除外",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-eud1jvp",
 				"id": "20240530101000-r8fnyhr",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -42,18 +42,54 @@
 			]
 		},
 		{
+			"ID": "20261226081200-l43opyo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-l43opyo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ここでのルールは検索結果にだけ適用されます。索引から外す場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-mrlr6e9",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "インデックスから除外"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、ノートへのアクセスを制限する場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cryja01",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "暗号化ノートブック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参照してください。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-62fpa7t",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-r7bkwtd",
 				"id": "20240530101000-62fpa7t",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使い方"
+					"Data": "検索の除外条件を設定する"
 				}
 			]
 		},

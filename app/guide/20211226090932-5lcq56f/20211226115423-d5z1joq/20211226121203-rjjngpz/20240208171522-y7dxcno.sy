@@ -7,7 +7,7 @@
 		"id": "20240208171522-y7dxcno",
 		"title": "資料庫",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-inanuoq",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -55,12 +55,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-dlppni5",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在正文輸入 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -69,50 +69,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，選擇「資料庫」。在表格底部的空白列或加號處新增兩筆記錄，每列填一本書的書名。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-itsg1k5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-itsg1k5",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新增一個名為「閱讀狀態」的單選欄位，設好「未讀」和「已讀」兩個選項。把一本書標為「未讀」，另一本標為「已讀」。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-zx54dj8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-zx54dj8",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "依「閱讀狀態」篩選出「未讀」的書。已讀的書仍在資料庫裡，取消篩選就能看到。"
-				}
-			]
-		},
-		{
-			"ID": "20251224101729-y8gjlt8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20251224101729-y8gjlt8",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
+					"Data": " 插入資料庫，在主鍵欄填入書名，再新增單選欄位「閱讀狀態」，選項設為「未讀」和「已讀」。每本書是一個項目。"
 				}
 			]
 		},
@@ -121,12 +78,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20251224101729-3lny7un",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "上面清單裡的每本書都是一個項目，書名和閱讀狀態是它的欄位。表格、清單、日曆、看板、卡片和圖表檢視用的是同一批項目。修改書名，所有檢視都會更新。各檢視可以分別設定篩選和排序。"
+					"Data": "建立一個只顯示「未讀」的檢視，再建立一個依閱讀狀態分組的看板。把書移到「已讀」欄後，這本書就會從未讀清單消失，書和筆記仍會保留。兩個檢視共用資料，各自保留篩選和排序。詳見"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-koniq32",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "資料庫檢視"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -167,2912 +135,104 @@
 			]
 		},
 		{
+			"ID": "20261226081200-65z2lec",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-65z2lec",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想在讀完一本書時自動記下日期，見"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-nzez1gm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "資料庫自動化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。想把筆記中標上「待讀」的段落集中到清單裡，見"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-bmyv5a6",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "自動收集區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
 			"ID": "20251224101729-yhz5zrt",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251224101729-yhz5zrt",
-				"updated": "20261121231653"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "建立資料庫"
+					"Data": "項目與筆記的綁定"
 				}
 			]
 		},
 		{
-			"ID": "20251224101729-lwgcyhc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20251224101729-lwgcyhc",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20251224101729-n23jrss",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101729-n23jrss",
-						"updated": "20251224101729"
-					},
-					"Children": [
-						{
-							"ID": "20251224101729-t3zkp0p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101729-t3zkp0p",
-								"updated": "20251224101729"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "輸入 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/資料庫"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 即可新增表格檢視。在「佈局」裡可以換成其他檢視"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251224101729-4bf1fkr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101729-4bf1fkr",
-						"updated": "20260613160512"
-					},
-					"Children": [
-						{
-							"ID": "20251224101729-24c0xqx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101729-24c0xqx",
-								"updated": "20260613160512"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "每一欄對應一個"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260613155453-pxxzmhc",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "欄位"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，例如書名或閱讀狀態"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016191345-3oz6ehx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261016191345-3oz6ehx",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20261016191345-0seu7cf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016191345-0seu7cf",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果想知道讀了幾本書，可以用"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260617124140-ttdzn7n",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "表格計算"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251224101729-2jw2x1q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101729-2jw2x1q",
-						"updated": "20251224101729"
-					},
-					"Children": [
-						{
-							"ID": "20251224101729-cebzpvt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101729-cebzpvt",
-								"updated": "20251224101729"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可以直接新增項目，也可以把筆記裡的區塊加入資料庫"
-								}
-							]
-						},
-						{
-							"ID": "20251224101731-wtymkf7",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20251224101731-wtymkf7",
-								"updated": "20251224101731"
-							},
-							"Children": [
-								{
-									"ID": "20251224101729-ennq3b4",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20251224101729-ennq3b4",
-										"updated": "20251224101729"
-									},
-									"Children": [
-										{
-											"ID": "20251224101729-ynq0s7b",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20251224101729-ynq0s7b",
-												"updated": "20260730184353"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "只需記錄書名時，直接在檢視中新增未綁定的項目"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20251224101729-v5y9dgy",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20251224101729-v5y9dgy",
-										"updated": "20251224101729"
-									},
-									"Children": [
-										{
-											"ID": "20251224101729-g39ct0p",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20251224101729-g39ct0p",
-												"updated": "20260730184353"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "已經寫過讀書筆記時，把對應的區塊拖進檢視，或在區塊圖示選單中選擇 "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "新增至資料庫"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261121231653-cx82u4n",
+			"ID": "20251224101729-ynq0s7b",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261121231653-cx82u4n",
-				"updated": "20261121231653"
+				"id": "20251224101729-ynq0s7b",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在行動版，點檢視名稱可以切換檢視。編輯器鎖定時只能臨時切換，要改設定請先解鎖。"
+					"Data": "只想記下書名時，可以先建立未綁定的項目，之後再從項目面板綁定筆記。要改綁其他區塊，請回到資料庫檢視。"
 				}
 			]
 		},
 		{
-			"ID": "20261024161058-ua2g4rk",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161058-ua2g4rk",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "檢視版面配置"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261123215221-4c17f37",
+			"ID": "20251224101729-g39ct0p",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261123215221-4c17f37",
-				"updated": "20261123215221"
+				"id": "20251224101729-g39ct0p",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "隱藏目前檢視的分頁後，資料庫會切換到相鄰的可見檢視。復原即可回到原檢視。"
-				}
-			]
-		},
-		{
-			"ID": "20261110134234-au9vwem",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110134234-au9vwem",
-				"updated": "20261110134234"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
+					"Data": "已有閱讀筆記時，可以把對應的區塊拖入檢視，或在區塊標選單中選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
+					"TextMarkTextContent": "新增至資料庫"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資料庫"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "顯示主鍵條目圖示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "顯示關聯和匯總條目圖示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 預設開啟。這裡的設定只影響以後新增的資料庫和檢視。"
+					"Data": "。從項目的主鍵就能回到原文。"
 				}
 			]
 		},
 		{
-			"ID": "20261110134234-w9u97w6",
+			"ID": "20261110155812-xay406g",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261110134234-w9u97w6",
-				"updated": "20261110134234"
+				"id": "20261110155812-xay406g",
+				"updated": "20261110155812"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要調整已有檢視，在它的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "佈局"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 選單裡設定 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "顯示主鍵條目圖示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "顯示關聯和匯總條目圖示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。複製檢視或切換佈局都會保留這兩項設定。"
-				}
-			]
-		},
-		{
-			"ID": "20261112174810-b48965e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261112174810-b48965e",
-				"updated": "20261112174810"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "欄位"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 選單中拖曳欄位可調整順序，也可以在「隱藏欄位」和「顯示欄位」之間移動。表格、清單和日曆檢視的主鍵無法隱藏。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-p5ektpr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613164228-p5ektpr",
-				"updated": "20261122174056"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "表格檢視"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-hx1c01m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613164228-hx1c01m",
-				"updated": "20261122174056"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "表格裡每列是一個項目，每欄是一個欄位，適合批次輸入和編輯。桌面版遇到寬表格時，拖曳可見區域底部的水平捲軸即可查看右側的欄位。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-rcbjy2u",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613164228-rcbjy2u",
-				"updated": "20260613164228"
-			},
-			"Children": [
-				{
-					"ID": "20260613164228-1gfscd6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164228-1gfscd6",
-						"updated": "20260613164228"
-					},
-					"Children": [
-						{
-							"ID": "20260613164228-5byqii8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164228-5byqii8",
-								"updated": "20260613164228"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "拖曳欄標題可調整順序，拖曳欄邊界可調整寬度。在欄標題上按右鍵可編輯、隱藏或刪除欄位。同步欄寬後，復原一次就能恢復各檢視原本的欄寬"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164228-muk3ej7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164228-muk3ej7",
-						"updated": "20260613164228"
-					},
-					"Children": [
-						{
-							"ID": "20260613164228-3xwjx5z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164228-3xwjx5z",
-								"updated": "20260613164228"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "點選列首查看詳細資料。拖曳可調整順序，右鍵選單中可以複製、刪除或移到其他資料庫"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-j00bcic",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260920084445-j00bcic",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "列表檢視"
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-smyd92u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920084445-smyd92u",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "清單中每個項目佔一行，沒有表頭和網格線。新增清單時只顯示主鍵。"
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-8tidkbr",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260920084445-8tidkbr",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"ID": "20260920084445-x1l8sd3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-x1l8sd3",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-derir4d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-derir4d",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在檢視設定中選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "佈局"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "列表"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，也可以用斜線選單直接插入清單檢視"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920084445-m4ql9o3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-m4ql9o3",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-25af675",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-25af675",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "欄位"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中選出要顯示的欄位，就能在主鍵旁直接編輯這些欄位"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920084445-n3ijykx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-n3ijykx",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-k2g10dv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-k2g10dv",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "複製檢視或切換到其他佈局再切回來，都會保留已選的欄位"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-xknvq29",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260920225154-xknvq29",
-				"updated": "20261025011205"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "日曆檢視"
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-z9ga0hb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920225154-z9ga0hb",
-				"updated": "20260923103343"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "日曆按月或週顯示有日期的項目。重新開啟時會保留上次選擇的月檢視或週檢視，從今天開始顯示。"
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-mpwyzfe",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260920225154-mpwyzfe",
-				"updated": "20261025011205"
-			},
-			"Children": [
-				{
-					"ID": "20260920225154-6a8qyqe",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-6a8qyqe",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-r1vw5b7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-r1vw5b7",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在檢視設定中選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "佈局"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "日曆"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，也可以用斜線選單直接插入日曆檢視"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-nvf2ccc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-nvf2ccc",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-6aj594a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-6aj594a",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選一個日期、建立時間或更新時間欄位。開始和結束日期預設取自同一欄位，也可以在「結束日期欄位」另選一列。只填了一端時，項目顯示在已填的那一天"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260929122307-ltcytyu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260929122307-ltcytyu",
-						"updated": "20260929123717"
-					},
-					"Children": [
-						{
-							"ID": "20260929122307-s1kwa3w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260929122307-s1kwa3w",
-								"updated": "20260929123717"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日期欄位用了顯示範本時，日曆按範本算出的日期顯示項目，原日期不變。要調整日期，請修改原欄位或範本。計算日期不支援拖曳、清空或按日期新增。範本應輸出純文字日期，跨語言時建議用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "YYYY-MM-DD"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。也可用欄位選定的數字格式或目前語言的日期格式，例如 2026年10月2日。附加 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "HH:mm"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "HH:mm:ss"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 時，用空格或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 分隔。思源按裝置時區解釋日期，遇到斜線按欄位設定區分月和日。結果為空或格式無效的項目既不在日曆上顯示，也不在「無日期」清單裡"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-aibikc5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-aibikc5",
-						"updated": "20260923095432"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-t9xok0u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-t9xok0u",
-								"updated": "20260923095432"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可依日期或 ISO 週數跳轉。在月檢視中點「更多」可展開該週的所有項目。週數以每列的星期四為準"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-8jo2ad8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-8jo2ad8",
-						"updated": "20260924110133"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-wxzch42",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-wxzch42",
-								"updated": "20260924110133"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用一般日期欄位時，拖曳項目可移動整個日期範圍，拖曳一端只會改變開始或結束日期。在「無日期」清單中選取項目，再點日期格即可排為全天。清空日期後，項目會回到清單"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-xpzcvxc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-xpzcvxc",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-z6bn57l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-z6bn57l",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選擇建立時間或更新時間後，日曆使用項目或綁定區塊的實際時間。無法拖曳改期，也不能在日期格中直接新增"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-csqj5ki",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-csqj5ki",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-embq9da",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-embq9da",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "全天項目會顯示到結束當天。帶時間的項目如果在午夜結束，會顯示到前一天。結束早於開始時，思源會標出異常並保留原值"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-0na3b4b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-0na3b4b",
-						"updated": "20260927112821"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-dp0msus",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-dp0msus",
-								"updated": "20260927112821"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "月檢視中可限制每天顯示的項目數，週檢視則顯示全部。日曆不套用分組，切換回其他版面配置時會保留原分組"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261025011205-hpy47l0",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261025011205-hpy47l0",
-						"updated": "20261025011205"
-					},
-					"Children": [
-						{
-							"ID": "20261025011205-9vepwg6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261025011205-9vepwg6",
-								"updated": "20261025011205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "啟用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "佈局"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "顯示欄位名稱"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 後，主鍵仍用作標題，其他欄位會在值旁顯示名稱"
-								}
-							]
-						}
-					],
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					}
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-rrw0f53",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613164228-rrw0f53",
-				"updated": "20261111211629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "看板檢視"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-tpydd1i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613164228-tpydd1i",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "看板每欄是一組卡片。例如，依任務狀態分成「待辦」「進行中」「已完成」三欄。用單選或多選欄位分組時，把卡片拖到另一欄就能變更選項。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-hqf3wj5",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613164228-hqf3wj5",
-				"updated": "20261111211629"
-			},
-			"Children": [
-				{
-					"ID": "20260613164228-64hvnh2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164228-64hvnh2",
-						"updated": "20261024161058"
-					},
-					"Children": [
-						{
-							"ID": "20260613164228-or0dma4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164228-or0dma4",
-								"updated": "20261024161058"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在「佈局」中切換到看板，再到「分組」中選擇欄位和分組方式"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164228-yv431bq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164228-yv431bq",
-						"updated": "20261111211629"
-					},
-					"Children": [
-						{
-							"ID": "20260613164228-cosafjo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164228-cosafjo",
-								"updated": "20261111211629"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "啟用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "佈局"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "顯示欄位名稱"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 後，卡片上會顯示欄位名稱。封面與主鍵內容重複時，可在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "欄位"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中隱藏主鍵，保留封面"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164228-cmb9sgl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164228-cmb9sgl",
-						"updated": "20260613164228"
-					},
-					"Children": [
-						{
-							"ID": "20260613164228-xhycr6u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164228-xhycr6u",
-								"updated": "20260613164228"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在欄底點加號新增卡片，新卡片會自動選取該欄對應的選項"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-jqu76ou",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613164228-jqu76ou",
-				"updated": "20261025011511"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "卡片檢視"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-8lv8vm8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613164228-8lv8vm8",
-				"updated": "20260613164228"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "切換到卡片佈局，能在網格中預覽圖片、讀書筆記等內容。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164228-cgmduwb",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613164228-cgmduwb",
-				"updated": "20261025011511"
-			},
-			"Children": [
-				{
-					"ID": "20260613164228-imp49ba",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164228-imp49ba",
-						"updated": "20261025011511"
-					},
-					"Children": [
-						{
-							"ID": "20260613164228-4efi1s4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164228-4efi1s4",
-								"updated": "20261025011511"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "每張卡片顯示主鍵所綁定區塊的摘要和選取的欄位。啟用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "佈局"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "顯示欄位名稱"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 可在欄位值旁顯示名稱"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164228-7p1ohb0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164228-7p1ohb0",
-						"updated": "20260613164228"
-					},
-					"Children": [
-						{
-							"ID": "20260613164228-ak126dh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164228-ak126dh",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "開啟卡片可以檢視詳情或跳到綁定區塊。右鍵選單中可以複製或刪除卡片"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-dc7bojc",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261203123101-dc7bojc",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "圖表檢視"
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-sh44jx3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261203123101-sh44jx3",
-				"updated": "20261203123101"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新增檢視"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "圖表"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，即可為目前的資料庫新增一張圖表。選擇長條圖、折線圖或圓餅圖，再依文字、單選、多選或日期欄位分組。例如，依狀態統計任務數量，或依完成日期逐月查看趨勢。"
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-q2uhl3o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261203123101-q2uhl3o",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "圖表會統計所有符合篩選條件的條目，並隨資料更新。可以比較條目數量，也可以對數字欄位加總或取平均值。空值會略過，零會納入統計。依多選欄位分組時，一筆紀錄可計入多個組別。展開統計表可查看完整結果。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-431ln3h",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260927112821-431ln3h",
-				"updated": "20261012014930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "條件顏色"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-rxehtxz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-rxehtxz",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，想把已完成的任務標成綠色，可以在檢視設定的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "條件顏色"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中新增規則。選擇「狀態」欄位，條件設為等於「已完成」，背景選綠色，應用到整個項目。修改立即生效，可以撤銷或重做。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-s0848z1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-s0848z1",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每個檢視單獨儲存規則。表格、清單、日曆、看板和卡片都可以給整個項目著色。表格還可以只給判斷條件所在的儲存格著色。切換到其他佈局時，這類規則會保留，切回表格後才生效。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-er6zp67",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-er6zp67",
-				"updated": "20260927123058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "每條規則只判斷一個欄位，按從上到下的順序生效。拖曳左側手柄可以改變順序。每個欄位採用第一條符合條件的規則的顏色，預設背景色也算。遇到符合條件的整條著色規則時，思源給剩餘區域著色，跳過後面的規則。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-qzdsdet",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-qzdsdet",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，先把高優先順序任務的「優先順序」儲存格設為藍色，再把已完成的任務整列設為綠色。高優先順序的任務完成後，「優先順序」仍是藍色，其餘部分變綠。如果把整列變綠的規則移到最前面，整列都會變綠。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-bocp51w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-bocp51w",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "單選和多選欄位可以沿用第一個選項的顏色，包括預設顏色。這裡看的是項目裡已選選項的先後順序，與欄位設定中的排列順序無關。也可以指定內建顏色或自訂顏色。條件與過濾時相同，部分欄位還可以按顯示範本的結果判斷。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-66iv1yc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-66iv1yc",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "著色不改變欄位值，也不會過濾項目。隱藏欄位可以用作條件。不完整的規則或用到了已刪除欄位的規則不會生效。複製檢視後，兩份規則可以分別修改。原來按選項著色的日曆會保留一條對應的規則，刪除所有規則即可清除顏色。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-whfdkq8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613171246-whfdkq8",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "篩選、排序和分組"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-wkrnl57",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171246-wkrnl57",
-				"updated": "20260613171246"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同一份讀書清單，可以在一個檢視裡只看未讀的書，在另一個檢視裡按讀完的日期排序。各檢視的設定互不影響。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-qovn46w",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171246-qovn46w",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "篩選"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-29zdh44",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171246-29zdh44",
-				"updated": "20260613171246"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "篩選只會暫時隱藏不符合條件的項目。清除條件後，這些項目會重新顯示。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-frygk48",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171246-frygk48",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171246-2f6qd75",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-2f6qd75",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-22k265q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-22k265q",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在檢視工具列中選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "篩選"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "添加篩選條件"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，再選擇欄位"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-6dyogfl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-6dyogfl",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-s7ro5ya",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-s7ro5ya",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "各類欄位可用的條件"
-								}
-							]
-						},
-						{
-							"ID": "20260613171246-349bjfz",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171246-349bjfz",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"ID": "20260613171246-tkrrc1q",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-tkrrc1q",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-4zdhh6q",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-4zdhh6q",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "文本/網址/郵箱/電話：等於、不等於、包含、不包含、開頭是、結尾是、為空、不為空"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-u59y93l",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-u59y93l",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-cvu3yly",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-cvu3yly",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "數字：等於、不等於、大於、大於等於、小於、小於等於、為空、不為空"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-eb2qnsf",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-eb2qnsf",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-s8jjj5j",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-s8jjj5j",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "日期/建立時間/更新時間：等於、早於、早於或等於、晚於、晚於或等於、區間、為空、不為空"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-74f2pmx",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-74f2pmx",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-d7k1m0z",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-d7k1m0z",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "單選：等於、不等於、為空、不為空"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-3l68n88",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-3l68n88",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-6c18vdi",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-6c18vdi",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "多選：包含、不包含、為空、不為空"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-iza3229",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-iza3229",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-8fwn2yf",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-8fwn2yf",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "覈取方塊：已勾選、未勾選"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-32z2c92",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-32z2c92",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-g060a3j",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-g060a3j",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "關聯：包含、不包含、為空、不為空"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260904022100-5x68nm2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260904022100-5x68nm2",
-						"updated": "20261012014859"
-					},
-					"Children": [
-						{
-							"ID": "20261012014537-q4cjhuu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261012014537-q4cjhuu",
-								"updated": "20261012014859"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "匯總關聯項目時，若計算方式為「顯示原始值」或「顯示唯一值」，可用「包含任一項」或「不包含任一項」篩選。搜尋並選取目標資料庫中的項目，思源會檢查整組匯總結果，依項目 ID 區分同名項。依關鍵字篩選仍可選「任一」「所有」或「沒有」"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-7d13uv1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-7d13uv1",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-8hb6p7s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-8hb6p7s",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "預設要滿足所有條件。切換到「或」後，滿足任意一條即可。兩種方式需要一起用時，可以在條件群組中加入另一組條件"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-l23khwe",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-l23khwe",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-4z4y9q3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-4z4y9q3",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要刪除一個條件，開啟它右側的更多選單。手機上的選單位於欄位名旁。篩選面板底部可以清空所有條件"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-t0vxhaq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-t0vxhaq",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-ahtb95q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-ahtb95q",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "行號不能用來篩選"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261012014537-260z7cx",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-260z7cx",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "情境篩選"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20260904022100-ivb080o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260904022100-ivb080o",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果只想看與目前文件關聯的項目，在資料庫區塊工具列開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "情境篩選"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，選擇一個關聯欄位。也可以選匯總關聯項目的欄位，前提是計算方式為「顯示原始值」或「顯示唯一值」。一次只能選一個欄位，再選一次即可關閉。"
-				}
-			]
-		},
-		{
-			"ID": "20261012014737-cveo3jo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261012014737-cveo3jo",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "這個資料庫區塊的所有檢視都會加上「包含任一項 - 目前文件」條件。每個檢視原本的篩選條件也要同時符合。"
-				}
-			]
-		},
-		{
-			"ID": "20261012014737-tqi9o1j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261012014737-tqi9o1j",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "請先把目前文件綁定到最終關聯的資料庫。否則這裡會是空的，也無法新增項目。依關聯欄位篩選時，新項目會自動關聯目前文件。依匯總欄位篩選時，新增項目不會變動中間資料庫的關聯，也不會填入匯總值，因此剛建立的項目可能會被隱藏。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-pzgnfvu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171246-pzgnfvu",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "排序"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-l0mk9kl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171246-l0mk9kl",
-				"updated": "20260613171246"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "多個欄位都要排序時，先設最重要的一個。只有這個欄位的值相同時，才會用下一個欄位排序。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-2i0wjrk",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171246-2i0wjrk",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171246-sbfhizr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-sbfhizr",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-75ynvoe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-75ynvoe",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在檢視工具列的「排序」選單中新增條件，選擇要排序的欄位"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-kt10cxp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-kt10cxp",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-9lou3l1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-9lou3l1",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "每個欄位都可以單獨選升序或降序"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-fcxegow",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-fcxegow",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-hvk6o7k",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-hvk6o7k",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "例如，先按「日期」降序，再按「標題」升序。最新的記錄排在最前面，同一天的記錄按標題排列"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-8xphhsb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-8xphhsb",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-tx8c6p1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-tx8c6p1",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可以刪除單一條件，也可以在排序選單中清空所有條件"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-9ir1pow",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-9ir1pow",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-qtfts0k",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-qtfts0k",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不同欄位的排序依據"
-								}
-							]
-						},
-						{
-							"ID": "20260613171246-z591w2q",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171246-z591w2q",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"ID": "20260613171246-v0na8xp",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-v0na8xp",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-85tdmy0",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-85tdmy0",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "文本：按拼音或 Unicode 碼點排序"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-40038dy",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-40038dy",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-wumwuoo",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-wumwuoo",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "數字：按數值大小排序"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-1ubn1gg",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-1ubn1gg",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-lugov2x",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-lugov2x",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "日期/建立時間/更新時間：按時間先後排序"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-wy3sgok",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-wy3sgok",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-hgpt33o",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-hgpt33o",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "單選/多選：按選項在列表中的排列順序排序"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-kbxx1va",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-kbxx1va",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-nnul8va",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-nnul8va",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "覈取方塊：按勾選/未勾選狀態排序"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-c0f0r4q",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-c0f0r4q",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-41l1vxl",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-41l1vxl",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "彙總：按計算結果排序"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-b3x0cmn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-b3x0cmn",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-b02vhus",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-b02vhus",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "還需注意兩點"
-								}
-							]
-						},
-						{
-							"ID": "20260613171246-qvc4bzw",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171246-qvc4bzw",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"ID": "20260613171246-klhqi3n",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-klhqi3n",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-g9sv41o",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-g9sv41o",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "行號欄位不支援排序"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-noigz1s",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-noigz1s",
-										"updated": "20261016191345"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-st49k5h",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-st49k5h",
-												"updated": "20261016191345"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "尚未編輯過的列排在最後，並保留手動排列的順序。所有排序條件都相同的項目也保留手動順序"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261016130603-aubknch",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016130603-aubknch",
-				"updated": "20261016130603"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "鎖定編輯後，仍可用資料庫工具列上的排序圖示臨時排序。只有目前視窗中這個資料庫區塊的目前檢視會改變。恢復預設排序、解鎖編輯器或關閉文件後，都會回到儲存的順序。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-35o76s9",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171246-35o76s9",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分組"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-1vtfl8j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171246-1vtfl8j",
-				"updated": "20260613171246"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，按閱讀狀態分組，就能在同一個檢視裡分別檢視已讀和未讀的書。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171246-7c32wem",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171246-7c32wem",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171246-n9r98pg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-n9r98pg",
-						"updated": "20260613171246"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-rfo5yxt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-rfo5yxt",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在檢視工具列的「分組」中選擇欄位和分組方式"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-8q8bqa6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-8q8bqa6",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-ia0a4eb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-ia0a4eb",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "匯總、行號和位置欄位不能分組。資源欄位需先設定顯示範本，再依範本結果分組。其他欄位可以這樣分組"
-								}
-							]
-						},
-						{
-							"ID": "20260613171246-xhkgzaq",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171246-xhkgzaq",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"ID": "20260613171246-i9nrsft",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-i9nrsft",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-p9ity34",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-p9ity34",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "文本/單選/多選/網址/郵箱/電話/覈取方塊/關聯/範本：按值分組，每個不同值獨立成組"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-z01976a",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-z01976a",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-lvib5ou",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-lvib5ou",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "數字：按數字範圍分組"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-57wsp35",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-57wsp35",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-3madenh",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-3madenh",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "日期/建立時間/更新時間：按相對日期分組"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-3rb2k71",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-3rb2k71",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-l4ron5z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-l4ron5z",
-								"updated": "20260613171246"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "各檢視如何顯示分組"
-								}
-							]
-						},
-						{
-							"ID": "20260613171246-gfghf2c",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171246-gfghf2c",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"ID": "20260613171246-5qgzfeh",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-5qgzfeh",
-										"updated": "20260920084445"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-b6yc0id",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-b6yc0id",
-												"updated": "20260920084445"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "表格和清單中的每一組都能單獨摺疊或展開"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-scmcrzb",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-scmcrzb",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-b8o3n49",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-b8o3n49",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "卡片檢視把同一組的卡片放在一起"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171246-knaaco9",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171246-knaaco9",
-										"updated": "20260613171246"
-									},
-									"Children": [
-										{
-											"ID": "20260613171246-b52831b",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171246-b52831b",
-												"updated": "20260613171246"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "看板每欄對應一組。依單選或多選欄位分組時，把卡片拖到另一欄會變更選項"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171246-2v29lph",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171246-2v29lph",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260613171246-510h6ik",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171246-510h6ik",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選「無」可以取消表格、清單和卡片檢視的分組。看板始終分組"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-7lm3pcm",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028100554-7lm3pcm",
-				"updated": "20261028120132"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "資料庫面板佈局與排序"
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-7r40o96",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028100554-7r40o96",
-				"updated": "20261028120132"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "資料庫"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 的「資料庫面板欄位佈局」中選擇單欄或雙欄。預設為「雙欄（按行）」。文件頂端和獨立項目面板都會使用這個佈局，寬度不夠時自動切成單欄。切換佈局不改變欄位順序。未綁定的項目可直接在面板中綁定。開啟資料庫屬性顯示後，綁定完成會開啟對應區塊的編輯器。要換綁請回到資料庫檢視。"
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-tchwmuu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028100554-tchwmuu",
-				"updated": "20261028110235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按列排列時，欄位由左至右顯示。按欄排列時，先排滿左欄，再排右欄。拖曳欄位左側的控點可調整順序。"
-				}
-			]
-		},
-		{
-			"ID": "20260930175958-lm4h64b",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260930175958-lm4h64b",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "資料庫面板欄位可見性"
-				}
-			]
-		},
-		{
-			"ID": "20260930175958-m98nd8z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930175958-m98nd8z",
-				"updated": "20261001060000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在文件頂部、項目頁或區塊屬性對話方塊的資料庫面板中點欄位名，就能選擇「始終顯示」「空白時隱藏」或「始終隱藏」。選「預設」會沿用面板設定，文件頂部的面板則遵循全域隱藏空欄位設定。這裡的選擇不會改變資料庫檢視。想臨時檢視隱藏欄位，點面板的編輯按鈕，還能修改欄位值和顯示規則。"
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-ao0pcy0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260929105001-ao0pcy0",
-				"updated": "20260929105001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "條目圖示"
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-6i0c6yq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260929105001-6i0c6yq",
-				"updated": "20260930140000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "未綁定的項目也能設定圖示。在主鍵旁、項目詳情或關聯欄位中點圖示，可以更換或清除它。沒設定圖示時顯示短橫線。項目範本可為未綁定項目和文件項目預設圖示。是否顯示圖示由目前檢視決定。"
+					"Data": "編輯已綁定的主鍵，只會改動資料庫裡的顯示文字，原文不變。清空這些文字後，主鍵會重新跟隨原文件標題或段落更新，包括支援的行內格式。綁定、換綁或取消綁定都不會改變項目 ID。遇到不支援的區塊結構或儲存失敗時，草稿會保留。"
 				}
 			]
 		},
@@ -3081,12 +241,332 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260929105001-jnlk4z8",
-				"updated": "20260930140000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "綁定後，項目和區塊共用圖示。普通區塊已有圖示時沿用它的圖示，否則繼承項目的圖示。綁定已有文件時用文件自己的圖示。綁定時新增文件，優先用項目的圖示，沒有才用文件範本的圖示。取消綁定後，項目保留最後顯示的圖示，可以單獨修改。"
+					"Data": "項目和綁定的區塊共用圖示。綁定現有文件或有圖示的一般區塊時，沿用原圖示。一般區塊沒有圖示時，會繼承項目圖示。綁定時新建的文件優先使用項目圖示，其次是文件範本的圖示。取消綁定後，項目保留最後顯示的圖示。"
+				}
+			]
+		},
+		{
+			"ID": "20240208171620-kdmsvx8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20240208171620-kdmsvx8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "鏡像與完整副本"
+				}
+			]
+		},
+		{
+			"ID": "20240208171620-3oc3qf5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240208171620-3oc3qf5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "把閱讀清單的資料庫區塊複製到另一篇文件，就會得到鏡像。在任何一處修改項目，所有鏡像都會更新。用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複製檢視鏡像"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可以讓貼上的鏡像只顯示指定檢視。若要讓兩份清單各自記錄資料，請在資料庫區塊的區塊標選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "建立完整副本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261110155812-micb6gi",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261110155812-micb6gi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "富文字與批次輸入"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110155812-a3bf28j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110155812-a3bf28j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "主鍵和文字欄位會保留標題、清單、引述、程式碼、公式、圖片和區塊引用等格式。搜尋、篩選、排序和複製純文字時，只取其中的文字。唯讀時，仍可展開表格和清單中的文字儲存格閱讀全文。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-vyrmpbv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-vyrmpbv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在桌面版編輯這些欄位時，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會新增段落或清單項目，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 在段落內換行，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）儲存並結束編輯。"
+				}
+			]
+		},
+		{
+			"ID": "20261109202806-f206cea",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109202806-f206cea",
+				"updated": "20261204204407"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在表格或清單中選取一組儲存格，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "空格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可由左到右逐列填寫。不支援的欄位會自動略過。編輯文字或未綁定的主鍵時，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）儲存並繼續，手機上點確認。單獨編輯數字、網址、電子郵件、電話或單選欄位時，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會移到同組的下一列，到最後一列會停下。"
+				}
+			]
+		},
+		{
+			"ID": "20261207115404-82beaa7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261207115404-82beaa7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一般表格的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在上方插入一列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在下方插入一列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 快速鍵也適用於資料庫的表格和清單檢視。新列與選取的列或儲存格位於同一層級。"
+				}
+			]
+		},
+		{
+			"ID": "20261110155812-zi8wb82",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110155812-zi8wb82",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "跨裝置使用前，請先備份工作空間，並確認各裝置上的思源都支援所需格式。儲存帶格式的主鍵會將該資料庫升級到格式 16；首次在文字欄位儲存行內圖片會升級到格式 17。只開啟舊資料庫不會因此升級。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-vw1bdac",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-vw1bdac",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "舊版用戶端無法開啟超出其支援範圍的格式。若要退回舊版，須還原升級前的完整快照。欄位內的圖片與引用仍受所在筆記本的存取限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261028100554-7lm3pcm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028100554-7lm3pcm",
+				"updated": "20261226081200"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "項目面板中的欄位"
+				}
+			]
+		},
+		{
+			"ID": "20261028100554-7r40o96",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028100554-7r40o96",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料庫"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料庫面板欄位佈局"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 同時影響文件頂部和獨立項目面板。雙欄寬度不足時會自動改為單欄，欄位順序不變。"
+				}
+			]
+		},
+		{
+			"ID": "20260930175958-m98nd8z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930175958-m98nd8z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在面板的欄位名稱上設定顯示規則，只會影響這個資料庫的屬性面板。文件頂部的面板預設沿用全域隱藏空白欄位的設定。進入編輯狀態即可暫時查看隱藏欄位。各檢視仍可單獨設定顯示哪些欄。"
 				}
 			]
 		},
@@ -3095,7 +575,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-24pg7al",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3110,26 +590,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-eygwfsh",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在新增項目按鈕旁的下拉選單中選擇「新增範本」，預先填好項目類型、圖示、主鍵和欄位值。文件項目還可以指定儲存位置、內容範本，以及是否在文件樹中隱藏。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161058-w91d0ki",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-w91d0ki",
-				"updated": "20261024161058"
-			},
-			"Children": [
+					"Data": "在新增項目的選單用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新增範本"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "下次從同一選單選範本就能新增項目。在範本的更多選單中可以編輯、刪除或設為預設。設為預設後，直接新增就會套用這個範本，仍可手動選擇空白項目。修改範本不影響以前建好的項目。"
+					"Data": " 預設項目類型、圖示、主鍵和欄位值。文件項目還可指定儲存位置、內容範本和是否在文件樹中隱藏。儲存為子文件時，父文件取決於在哪個鏡像新增項目。"
 				}
 			]
 		},
@@ -3138,12 +613,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-f4utwdn",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "項目範本在新增時填入初始值，日期可用固定時間或新增時的時間。要根據其他欄位持續計算結果，請用範本欄位。"
+					"Data": "項目範本只在新增時填入初始值。日期可以固定，也可以取新增時的時間。設為預設後仍可建立空白項目。修改範本不會更新現有項目。如需隨其他欄位變動重新計算，請用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260613155453-shwhovg",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "範本欄位"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -3152,13 +638,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025205717-hk9622e",
-				"updated": "20261106090000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在範本的 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -3166,7 +648,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇「不開啟」（預設）、「開啟」或「向右並排顯示」。後兩項在桌面版分別在目前分割視窗或右側開啟，在行動版都使用目前頁面或彈層。綁定文件會優先定位到可編輯的標題，其他項目則定位到主鍵。"
+					"Data": " 預設關閉。選擇向右分割時，桌面版會在右側開啟，行動版仍使用目前頁面或彈出視窗。文件項目會優先定位到可編輯的標題，其他項目則定位到主鍵。"
 				}
 			]
 		},
@@ -3175,41 +657,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025205717-tlxui8k",
-				"updated": "20261106090000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "已有範本沿用原先的開啟方式。新增空白項目時，預設按檢視設定開啟。要指定開啟方式，可以建立一個空白的未綁定項目範本，設為預設。"
-				}
-			]
-		},
-		{
-			"ID": "20240208171620-kdmsvx8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240208171620-kdmsvx8",
-				"updated": "20241018105418"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "鏡像資料庫"
-				}
-			]
-		},
-		{
-			"ID": "20240208171620-3oc3qf5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240208171620-3oc3qf5",
-				"updated": "20260730184353"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "把讀書清單的資料庫區塊複製到另一篇文件，就得到了它的鏡像。在任意一處把書標為「已讀」，其他鏡像也會一起更新。"
+					"Data": "未套用範本的空白項目會依檢視設定開啟。若要指定開啟方式，可將空白的未綁定項目範本設為預設。"
 				}
 			]
 		},
@@ -3219,7 +672,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208171620-5ek5rxs",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3360,7 +813,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261103024717-td2pcbf",
-				"updated": "20261103024717"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3440,17 +893,239 @@
 			]
 		},
 		{
+			"ID": "20261028142713-43ejq28",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028142713-43ejq28",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "父子條目"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261028142713-hifua3k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-hifua3k",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先確認每台裝置上的思源都支援父子項目。在資料庫設定中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "父子條目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "啟用父子條目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，首次啟用會自動建立父項和子項關聯欄位。要沿用已有關係，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用現有關聯欄位"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，指定一對雙向關聯欄位，檢查預覽中的上下級。方向顛倒時選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "反轉方向"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。預覽只顯示已載入的部分項目，啟用時會檢查全部關係。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-0o36gge",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-0o36gge",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一個項目只能有一個父項，可以有多層子項。不能把自己或自己的下級項目設為父項。各檢視和鏡像共享這套層級，原文件和區塊的層級不變。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-tdkilch",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-tdkilch",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表格與清單可選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "樹狀顯示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "平鋪顯示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。卡片、看板與日曆一律平鋪，仍可在條目屬性中修改父子關係。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-oc3lgae",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-oc3lgae",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "樹狀顯示時，在項目上方或下方插入的新項目與它同層。移動父項會一併移動各層子項，狀態、日期等欄位不變。自動排序只調整同層項目的順序。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-l5t4o62",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-l5t4o62",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "預設逐條篩選。篩選出子項時，會保留從頂層到它的路徑，其他不符合條件的同級項目會隱藏。樹形顯示時，子項跟隨頂層父項分組，自己的欄位值不變。平鋪時，每個項目按自己的欄位值分組。"
+				}
+			]
+		},
+		{
+			"ID": "20261215164008-7f665m4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215164008-7f665m4",
+				"updated": "20261215164008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在表格或清單的樹狀顯示中，若希望篩選未完成的任務時仍能看到已完成的子任務，請選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "父子條目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "篩選範圍"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "僅頂層條目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。符合條件的頂層條目會保留各層子項，子項也會納入統計。頂層條目不再符合條件時，整棵樹會一起隱藏。搜尋仍會逐一比對保留的條目。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-vnrl3n5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-vnrl3n5",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "樹形顯示依頂層項目分頁，展開後可以單獨翻看子項。摺疊不影響統計。只為顯示路徑而保留的父項不計入符合的數量。貼上多列時會覆寫本頁可見項目，包括這些父項。多出的列會新增為頂層項目，不會覆寫已摺疊或其他頁的項目。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-v5npi7a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-v5npi7a",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "刪除父項會一併移除所有層級的子項，包括已摺疊或被篩選隱藏的項目。想保留哪些子項，請先把它們移到該父項之外。綁定的文件和區塊會保留。複製父項也會包含所有子項。副本使用新的項目 ID，不再綁定原區塊，也不復制正文。這些操作可以撤銷和重做。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-nyhwdet",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-nyhwdet",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "平鋪顯示或停用父子項目會保留關聯欄位和資料，資料庫格式不會降級。重新啟用時會檢查已有關係。如果原欄位已刪除或不再雙向關聯到本庫，自動啟用會新增一對欄位，其餘資料保留。出現迴圈或一個項目有多個父項時，請按提示調整後再儲存。鎖定或關閉加密筆記本會清除展開狀態。"
+				}
+			]
+		},
+		{
 			"ID": "20240208172038-fewwv8i",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208172038-fewwv8i",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "模板"
+					"Data": "範本欄位與顯示範本"
 				}
 			]
 		},
@@ -3459,403 +1134,34 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208172038-uzdlisz",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "範本欄位用"
+					"Data": "要用同一列的欄位計算新值，請新增範本欄位。語法見"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123004-dplpw0o",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "範本片段"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "中的語法讀取同一列的其他欄位，計算並顯示結果。"
-				}
-			]
-		},
-		{
-			"ID": "20260612204716-guf0q6f",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260612204716-guf0q6f",
-				"updated": "20260612204716"
-			},
-			"Children": [
-				{
-					"ID": "20260612204716-146echg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-146echg",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-c26gm90",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-c26gm90",
-								"updated": "20260612204716"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .欄位名 }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取檢視欄位"
-								}
-							]
-						}
-					]
+					"Data": "，取值方式見"
 				},
 				{
-					"ID": "20260612204716-4tit920",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-4tit920",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-cfwtd6z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-cfwtd6z",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index . \"custom-xxx\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取內容區塊自訂屬性"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128162031-vfk12fs",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "範本變數"
 				},
 				{
-					"ID": "20260612204716-6diot9i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-6diot9i",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-g49p2qv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-g49p2qv",
-								"updated": "20260612204716"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .欄位名_end }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取日期欄位的結束日期，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_end"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 後綴僅對日期型別有效"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204716-5vama84",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-5vama84",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-9ujnkk6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-9ujnkk6",
-								"updated": "20260612204716"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .欄位名_str }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取多選欄位的格式化字串，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_str"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 後綴僅對多選型別有效"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204716-u2r5170",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-u2r5170",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-7i7f2ca",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-7i7f2ca",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .欄位名_created }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取區塊欄位繫結區塊的建立時間，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_created"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 後綴僅對區塊型別有效"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204716-xdz4aph",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-xdz4aph",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-y526s9j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-y526s9j",
-								"updated": "20260612204716"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .欄位名_raw }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取欄位原始值物件，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_raw"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 後綴對所有欄位型別有效"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204716-6r39gn4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-6r39gn4",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-fypdyxz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-fypdyxz",
-								"updated": "20260612204716"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index .id_mod \"欄位ID\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 按欄位 ID 存取格式化值"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204716-0qgqv5y",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-0qgqv5y",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-on1y99t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-on1y99t",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index . \"entryCreated\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取行繫結區塊的建立時間"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204716-xuqp4ic",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204716-xuqp4ic",
-						"updated": "20260612204716"
-					},
-					"Children": [
-						{
-							"ID": "20260612204716-y62vcoa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204716-y62vcoa",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index . \"entryUpdated\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 存取行繫結區塊的更新時間"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -3864,48 +1170,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208172038-6tc4kdm",
-				"updated": "20240208172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "例如，在下面的 "
+					"Data": "下方帳單用 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "帳單"
+					"TextMarkTextContent": ".action{ addf .餐飲 .服裝 }"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 資料庫中，"
+					"Data": " 計算每位成員的兩項支出總和。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "模板"
+					"TextMarkTextContent": ".action{ toPrettyJson . }"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 欄位顯示 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "餐飲"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "服裝"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 兩項開支的合計。"
+					"Data": " 會列出這一列可用的變數和值。"
 				}
 			]
 		},
@@ -3959,7 +1247,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260830120200-a1dsptw",
-				"updated": "20260902120000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4075,2192 +1363,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "顯示範本讀取原始值，不會引用其他欄位的顯示結果。篩選、排序和分組時可以選用原始值或範本結果。清空範本就能恢復原來的顯示。關聯欄位會跟隨目標庫主鍵的顯示範本，即使範本結果為空，主鍵原值和關聯也會保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-f9wjtlr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261002224707-f9wjtlr",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動化"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-jmpp4dt",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-jmpp4dt",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定規則"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-zvqappp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-zvqappp",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在資料庫檢視中開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自動化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，新增一條規則。先選什麼時候觸發，再設條件和要執行的動作。修改會自動儲存。新規則預設停用，補齊提示的缺項後，請手動啟用。所有檢視和鏡像都能觸發同一條規則。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-nagxmh3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-nagxmh3",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果刪掉了規則用到的欄位、改變了欄位類型，或刪掉了目標資料庫，下次寫入項目時，思源會儲存這次編輯，停用受影響的規則並提示原因。修復後請重新啟用。如果不連網的自動規則遇到資料庫鎖定、認證失敗、資料損壞或寫入失敗，這次編輯和自動操作會一起撤回。"
-				}
-			]
-		},
-		{
-			"ID": "20261017202044-5hl3pi0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017202044-5hl3pi0",
-				"updated": "20261018000619"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "開啟「執行成功時通知」後，只有實際新增、更新或收集了項目才會通知。一次修改同一項目的多個欄位只算一次。關閉通知不會停用規則，出錯時仍會提示。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-plejkd4",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-plejkd4",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "觸發條件"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-81zsovc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-81zsovc",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇「新增項目」或「欄位變化」。可以只監聽某一欄位，也可以監聽所有可編輯欄位。重複填入相同的值不會觸發規則。設定了條件時，思源會用修改後的值來判斷是否執行動作。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-orbe5gh",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-orbe5gh",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "動作與賦值"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-c2n63q5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-c2n63q5",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "一條規則可以按順序執行多個動作。選擇要修改的物件，可以是觸發規則的項目、與它關聯的項目，或指定資料庫中的項目。動作裡的條件決定要修改其中哪些項目。留空時會修改所選範圍內的全部項目。也可以在目前或其他資料庫中新增未綁定的項目。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-vi6feb3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-vi6feb3",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要填入的值可以是固定值、類型相容的其他欄位值或範本計算結果。日期可以用觸發時間。關聯欄位如果指向來源資料庫，還能直接關聯觸發這條規則的項目。修改主鍵文字會保留綁定關係和圖示。"
-				}
-			]
-		},
-		{
-			"ID": "20261222091251-plfde9z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261222091251-plfde9z",
-				"updated": "20261222091251"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新增要設定的欄位"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主鍵圖示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，選取表情或自訂圖示。若要讓規則在執行時清空圖示，請在圖示面板中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "刪除"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。圖示設定預設僅對未綁定的項目生效。若要在將文件或區塊加入資料庫時同時修改原圖示，請在編輯欄位操作中開啟圖示下方的開關。所有綁定該文件或區塊的資料庫都會顯示新圖示。請確認開啟此資料庫的所有裝置都支援自動化格式 11，啟用此選項需要格式 12。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-biqvd4n",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-biqvd4n",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "規則範例"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016113125-eee5a44",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016113125-eee5a44",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "記錄任務首次完成的時間。監聽「狀態」的變化，條件設為「狀態」是「已完成」，而且「完成時間」為空。將這筆任務的「完成時間」設為「觸發時間」。這樣即使重新開啟任務再完成，也不會覆蓋第一次的時間。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-8iufzoy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-8iufzoy",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要記錄每次處理任務花了多久，先給任務庫和計時庫建雙向關聯。任務變為「進行中」時，在計時庫新增一條記錄，關聯這條任務，把開始時間設為觸發時間。任務完成時，只更新關聯記錄中結束時間為空的那些，把結束時間設為觸發時間。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-7ehaqdc",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-7ehaqdc",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用範本賦值"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016165601-zk0dnna",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-zk0dnna",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "把賦值方式設為「範本」，就可以編寫 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{...}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。修改範本會暫停規則，改好後記得重新啟用。可編輯的欄位都能用範本賦值。建立時間、更新時間、行號、彙總和範本欄位等由系統計算的欄位無法賦值。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-ay013u0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-ay013u0",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，完成澆花任務時，可以自動新增下一次任務，並把日期設為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。這裡的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "now"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 是本次觸發時間，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AddDate 0 0 7"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 表示往後推七天。首次使用範本時，規則會記住目前裝置的時區，換裝置後仍按這個時區計算。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-zvjhh4u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-zvjhh4u",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "field \"欄位ID\""
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 讀取原欄位值，改名後仍能讀到。日期可直接用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AddDate"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 計算。要同時調整起止日期並保留時間設定，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "value \"欄位ID\""
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 讀取完整的日期資料，再用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "toJson"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 輸出 JSON。例如，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"間隔欄位ID\")) (value \"欄位ID\"))}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 按「間隔」欄位中的天數順延整個日期範圍。天數只取整數部分，7.5 按 7 天算。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-meihq9p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-meihq9p",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文字、連結、郵箱和電話填文字，數字填有限數值，核取方塊用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。日期可用 ISO 日期、日期時間或日期欄位的 JSON。單選填已有選項名，多選用名稱或選項組成的 JSON 陣列。關聯用已有項目的 ID 陣列，資源和位置沿用原欄位的 JSON 格式。範本不會自動建立選項、關聯項目或資源。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-6akhx0e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-6akhx0e",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "展開「預覽使用的資料」，選一條已有記錄，試著改動日期或引用的欄位。預覽不會改動實際項目。正式執行時，範本輸出為空會清空欄位。對於不連網的自動規則，如果變數缺失、源日期為空、類型或引用有誤，原編輯和所有自動操作都會撤回。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-c9mzs9w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-c9mzs9w",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "規則觸發時才會寫入結果，重做時沿用第一次的結果。範本不支援 SQL、檔案、迴圈或遞迴。範本原始碼上限為 8 KiB，單一欄位的輸入和輸出各不超過 64 KiB。儲存範本需要自動化格式 2。跨裝置使用前，請確認每台裝置上的思源都支援所用功能的格式。新版可讀取舊格式，舊版遇到不支援的格式時會拒絕開啟，不會改寫資料庫。"
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-hr674s7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-hr674s7",
-				"updated": "20261109112907"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在範本編輯器裡選取源欄位，點 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插入欄位引用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可在游標處插入按 ID 引用欄位的表示式。欄位改名後，引用仍然有效。要單獨複製這個 ID，點 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "複製 ID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。手機上也能這樣做。"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-glsiyob",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261108182000-glsiyob",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手動執行"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261108182000-1ul4n1x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-1ul4n1x",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要自己決定何時更新資料，請選 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "手動"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 觸發器。新增一個寫入普通欄位的動作，把賦值方式設為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "模板"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，再啟用規則。選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "立即執行"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 會處理所有符合條件的已儲存項目。結果可離線檢視，重新開啟資料庫時不會再請求資料。目前不支援定時執行。"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-whgwxfd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-whgwxfd",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在手動規則的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{...}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中，可以用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "httpGet"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 請求資料，再用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fromJson"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 解析。下面的範本把返回的幻燈片標題寫入文字欄位。"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-cpbv0q1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-cpbv0q1",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{$r := httpGet \"https://httpbingo.org/json\"}.action{(fromJson $r.body).slideshow.title}"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-50aoyyj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-50aoyyj",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "連網需要在目前視窗授權。長期許可只適用於儲存時的規則版本，隨時可在自動化面板撤銷。每個項目的動作使用同一份資料，一起成功或一起失敗，其他項目不受影響。取得資料期間若相關資料庫有變化，思源會丟棄過期結果。撤銷和重做不會再次連網。各批次共用範本 HTTP 限額，每輪最多寫入欄位和新增項目共 1,000 次。手動範本不支援欄位預覽。手動規則需要自動化格式 9。"
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-dzbzzx8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-dzbzzx8",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "執行時可以檢視成功、失敗、待處理和跳過的數量。達到限額、拒絕授權或關閉面板會停止後續處理，已儲存的結果會保留。選擇「重試失敗及未完成項目」會重新計算限額，跳過已成功的項目，避免重複新增。進度只在目前主視窗保留 15 分鐘，鎖定筆記本時會清除。如果中途斷線，先檢視進度。進度已過期時，請先核對儲存的結果再重新執行。"
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-e44fiy0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-e44fiy0",
-				"updated": "20261109112907"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以把核取方塊當成重新整理開關。讓規則在勾選時取得並儲存資料，成功後自動取消勾選。失敗時原有結果和勾選狀態都會保留，取消勾選再勾選即可重試。"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-91ltnmy",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261109002000-91ltnmy",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動連線和格式化函數"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261109002000-3l1cmtj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-3l1cmtj",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果由新增項目或欄位變化觸發的規則用到了 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "httpGet"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，整條規則會在編輯儲存後執行。同一資料庫的連續編輯會合併處理。連網時請在目前視窗確認。失敗時，剛才的編輯和原有結果都會保留。等待期間相關資料有變動，思源會丟棄過期結果。第一次撤銷只撤回連網結果，再撤銷才還原輸入。重做不會重複連網。透過 API 寫入且沒有視窗可供確認時，只儲存編輯。"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-9vm1k37",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-9vm1k37",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動化範本支援 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "printf"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "urlquery"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dict"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "toString"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fromJson"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "printf"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 支援常用格式符，寬度和精度有限制，不能用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "*"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 動態指定寬度或按索引取引數。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dict"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 需成對傳入鍵和值，鍵必須是字串。每個函式最多接受 64 個引數，序列化後的輸入和字串輸出各不超過 64 KiB。格式化函式和自動連網規則需要自動化格式 10。"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-i3qzcm3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-i3qzcm3",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，下面的範本用源欄位的值生成網址。請把 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "FIELD_ID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 換成實際的欄位 ID。"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-aefjd6y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-aefjd6y",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{printf \"https://example.com?q=%s\" (urlquery (field \"FIELD_ID\"))}"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-ir30l97",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261016174753-ir30l97",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "模板範例"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-bfygs5z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016174753-bfygs5z",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用下面的範本時，請把 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "FIELD_ID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 換成觸發項目所在資料庫的來源欄位 ID。複製欄位值時，來源與目標欄位的類型要相同。複製關聯時，兩個欄位還須指向同一資料庫。"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-8mlxif2",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
-			"Properties": {
-				"id": "20261016174753-8mlxif2",
-				"updated": "20261016174753"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "用途"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "模板內容"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日期：觸發當天"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{now | date \"2006-01-02\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日期：觸發七天後"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日期：來源日期或範圍順延七天，保留時間設定"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"FIELD_ID\"))}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文字、主鍵、連結、電子郵件或電話：複製來源欄位"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{field \"FIELD_ID\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "文字或主鍵：在來源文字後加上後綴"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{field \"FIELD_ID\"}（下次）"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "數字：來源數字加一，支援小數"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{addf (field \"FIELD_ID\") 1}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "核取方塊：取來源欄位的相反值"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{not (field \"FIELD_ID\")}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "單選：設定為既有選項"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "已完成"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "多選：設定兩個既有選項"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "[\"工作\",\"重要\"]"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日期、多選、關聯、資源或位置：複製同類型來源欄位"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{toJson (value \"FIELD_ID\")}"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-m04acgg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016174753-m04acgg",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "2006-01-02"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 是日期格式，原樣保留即可。單選和多選的選項名稱要換成目標欄位裡已有的名稱。能預覽的範本，先檢查結果再啟用。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-qtdig2q",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-qtdig2q",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "執行、復原與相容性"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-chibw3w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-chibw3w",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "不連網的自動操作與原編輯一起撤銷和重做，失敗時也一起撤回。重做會保留第一次的項目 ID 和時間。連網規則先儲存編輯，結果可單獨撤銷。自動操作不會觸發其他規則。匯入、同步、恢復歷史和撤銷重做也不會觸發規則。普通 API 寫入會觸發規則，但不能在編輯器中撤銷。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-af4txwz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-af4txwz",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "加密資料庫只能操作同一加密筆記本內的資料庫。請先解鎖筆記本。目標資料庫或欄位不可用時，請修正規則或將它停用。複製資料庫會保留規則並暫停執行，檢查目標和關聯欄位後再啟用。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-sk1ubzp",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261015141042-sk1ubzp",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "收集一般區塊"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-n6h5527",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-n6h5527",
-				"updated": "20261106090000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "監聽範圍與條件"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261015141042-155k3zl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-155k3zl",
-				"updated": "20261027120633"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇「一般區塊符合條件」，在「監聽範圍」中選要收集內容的筆記本或文件。每條規則最多選 32 個。區塊在其中任意一個範圍內就會參與篩選。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-j3xt0go",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-j3xt0go",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可依區塊類型、標籤和自訂屬性篩選。例如，只收集帶「待讀」標籤的段落。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-kqfhcqh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-kqfhcqh",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可同時限制區塊類型、標籤和自訂屬性。設定了多類條件時，每一類都要滿足。區塊類型只需匹配其中一種。標籤和屬性預設各自要「全部滿足」，也可分別改成「任一滿足」（需要自動化格式 3）。屬性值可用「等於」或「包含」判斷。只檢查屬性是否存在時，無需填寫值。"
-				}
-			]
-		},
-		{
-			"ID": "20261020211145-9wvol2h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020211145-9wvol2h",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇文件後，可以在「子文件深度」中指定要往下找幾層。預設「不限」，會查詢所有下級文件。選「僅目前文件」就不查詢子文件。選「最多層數」後填 1，範圍包括所選文件和它的直接子文件，填 2 則多找一層。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-62wz44n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-62wz44n",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "一個規則裡的所有文件共用同一深度。直接選取的筆記本不受深度限制。限定深度需要自動化格式 5。"
-				}
-			]
-		},
-		{
-			"ID": "20261022092813-rlh1kqo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022092813-rlh1kqo",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果只想收集一級子文件裡的區塊，把深度設為 1，再關閉「包含所選文件本身」。關閉後，思源會跳過所選文件及其內部的區塊。如果同時選了「僅目前文件」，這個範圍內就沒有可收集的內容了。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-v0ob59t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-v0ob59t",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同一篇文件可能也在另一個監聽範圍內，例如你還選取了它所在的筆記本，這時其中的區塊仍會被收集。修改範圍不會自動增刪已有項目，請到「收集管理」中預覽並補收或移出。排除所選文件自身需要自動化格式 7。"
-				}
-			]
-		},
-		{
-			"ID": "20261026103001-covc0xz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026103001-covc0xz",
-				"updated": "20261026103001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想收集引用某篇筆記的區塊時，可以把筆記的區塊 ID 或區塊連結貼上到引用目標中，或選「目前文件」。所有鏡像共用儲存時的目標 ID。引用文件內部的區塊也算，引用子文件不算。只收集正文裡的區塊引用，普通連結、嵌入區塊和資料庫富文字欄位裡的引用不在範圍內。"
-				}
-			]
-		},
-		{
-			"ID": "20261026103001-jv2ou95",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026103001-jv2ou95",
-				"updated": "20261106090000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "引用來源按反向連結的規則合併。例如，清單項裡有引用時，收集的可能是整個清單項。區塊類型和屬性條件檢查合併後的區塊，標籤條件檢查寫有引用的區塊。指定引用目標後，標籤的「收集對象」選項不生效。清空目標即可恢復。已有的引用可在「收集管理」中補收。指定引用目標需要自動化格式 8。"
-				}
-			]
-		},
-		{
-			"ID": "20261021135332-36rh1ee",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021135332-36rh1ee",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「屬性名」和屬性值可分別設定條件。按名稱篩選時，預設用「等於」，需填寫完整名稱，如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-state"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。選「包含」時可省略 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dailynote"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 能匹配 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-dailynote-20261021"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。「正則表達式」用 Go 語法匹配完整名稱，例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "^custom-dailynote-[0-9]{8}$"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-umd4qhc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-umd4qhc",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "只檢查自訂屬性。名稱和值區分大小寫，必須在同一條屬性上同時滿足條件。「存在」和「不存在」只檢查是否有符合條件的名稱。名稱匹配規則最多 256 位元組，正規表示式無效時無法儲存。按名稱「包含」或「正則表達式」篩選需要自動化格式 6。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-ecomado",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-ecomado",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選擇收集對象"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261017204817-t0qt0db",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017204817-t0qt0db",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "以帶「待讀」標籤的清單項為例。預設情況下，標籤在首個內容區塊裡，且清單項目的類型和屬性符合條件，就收集整個清單項。否則嘗試收集符合條件的標籤所在區塊，同一處標籤只收集一次。想只收集打標籤的那一區塊，選「標籤所在區塊」。選「容器區塊」會向上找最近的符合條件的容器，同一個容器只收集一次。要把文件作為容器，需明確選取文件類型。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-7ivkkz3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-7ivkkz3",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要求「全部滿足」時，所有標籤都要出現在同一個區塊裡。沒有標籤條件時，「收集對象」不起作用。預覽中可以看到最終會收集哪個區塊。改選收集物件不會改變已有項目的綁定和欄位。指定「標籤所在區塊」或「容器區塊」需要自動化格式 4。"
-				}
-			]
-		},
-		{
-			"ID": "20261017195341-h2pn2cd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017195341-h2pn2cd",
-				"updated": "20261018000619"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選「標題」會匹配所有級別的標題，也可以只選 H1～H6 中的某幾級。清單、清單項和提示區塊也能細分類型。清單和清單項要分別選。選取主類型會替換已選的子類型。多選時符合任一類型即可，留空則不限制類型。按子類型篩選需要自動化格式 3。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-yui12an",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-yui12an",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "清單項目依首段的標籤判斷。只有明確選擇段落類型時，首段才會單獨參與比對。收集只會把原區塊綁定到資料庫，原文留在原處。新項目可以用固定值或範本填入初始值，日期還可以用觸發時間。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-2s5d204",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-2s5d204",
-				"updated": "20261018000619"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "一個區塊第一次符合條件時，思源會新增項目。之後即使修改原文、把區塊移出監聽範圍、調整或停用規則，已有項目和欄位值仍會保留。同一個區塊再次符合條件時，會沿用原來的項目。"
-				}
-			]
-		},
-		{
-			"ID": "20261102195537-6j7poh9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102195537-6j7poh9",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "刪除標籤或正文中的區塊引用時，如果有自動收集的項目因此不再符合規則，思源會列出受影響的資料庫和項目數，預設勾選這些資料庫。手動新增或仍符合條件的項目會保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-qy9fv6j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-qy9fv6j",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "移出項目會一起刪除它的欄位值，原筆記仍在。想保留全部項目，就只刪除標籤或引用。想同時移出部分項目，請取消勾選要保留項目的資料庫，再確認「同時移出所選條目」。取消會放棄整個操作，撤銷可一起恢復標籤或引用、項目和欄位值。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-8328hha",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-8328hha",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "管理與補充收集"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261015141042-3djfm18",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-3djfm18",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自動化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "收集管理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇「資料庫條目」，可以檢查手動新增和自動收集的項目。符合任一已啟用的普通區塊收集規則就算匹配。結果分為「符合規則」「不符合規則」和「無法判斷」，首次開啟時優先顯示不符合規則的項目。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-fqn1t6d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-fqn1t6d",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「移出本頁不相符項目」會再次檢查目前頁，只移出確認不符合規則的項目。「無法判斷」會列出原因，需要逐條決定是否移出。移出會保留原文。撤銷可恢復原來的項目、欄位值和順序，但不能重建已缺失的源區塊。移出後如果這個區塊又被收集，會建立新項目，原來的欄位值不會恢復。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-8hkobl6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-8hkobl6",
-				"updated": "20261018122207"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "啟用或修改規則不會自動收集已有內容。請在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自動化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "收集管理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇「規則匹配」，選一條啟用的規則，預覽哪些區塊還沒收集。選擇「收集本頁符合的區塊」只會新增目前頁中尚未收集的區塊。每頁最多 100 個，需填寫的初始欄位較多時會少一些。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-jl5ybhg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-jl5ybhg",
-				"updated": "20261016202635"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新增或複製區塊、修改區塊的正文或屬性、套用內容範本、全域替換，或把區塊或文件移入監聽範圍時，思源都會檢查哪些區塊符合條件。複製或移動文件時，也會檢查子文件。匯入 Markdown 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".sy"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、同步、恢復歷史、撤銷和重做不會觸發收集。臨時關閉筆記本不影響規則。刪除筆記本後，思源會在下次檢查時停用相關規則，調整範圍後可重新啟用。加密筆記本中的區塊只能收集到同一筆記本內，預覽或編輯規則前請先解鎖。"
-				}
-			]
-		},
-		{
-			"ID": "20261110124116-e6d8bf8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110124116-e6d8bf8",
-				"updated": "20261110124116"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "只要還有一個鏡像，自動收集就會繼續。刪除最後一個資料庫區塊或它所在的文件後，收集停止，資料庫和規則仍會保留。撤銷刪除後，從下一次編輯開始恢復收集，中間漏掉的內容需要手動補收。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-43ejq28",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028142713-43ejq28",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "父子條目"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261028142713-hifua3k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-hifua3k",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先確認每台裝置上的思源都支援父子項目。在資料庫設定中選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "父子條目"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "啟用父子條目"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，首次啟用會自動建立父項和子項關聯欄位。要沿用已有關係，選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "使用現有關聯欄位"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，指定一對雙向關聯欄位，檢查預覽中的上下級。方向顛倒時選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "反轉方向"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。預覽只顯示已載入的部分項目，啟用時會檢查全部關係。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-0o36gge",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-0o36gge",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "一個項目只能有一個父項，可以有多層子項。不能把自己或自己的下級項目設為父項。各檢視和鏡像共享這套層級，原文件和區塊的層級不變。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-tdkilch",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-tdkilch",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "表格與清單可選 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "樹狀顯示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "平鋪顯示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。卡片、看板與日曆一律平鋪，仍可在條目屬性中修改父子關係。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-oc3lgae",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-oc3lgae",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在樹狀顯示中，將滑鼠移到沒有可見子項的項目上，點選左側的加號即可新增子項。展開父項後，可以在子項末尾連續新增。在項目選單中可以 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新增子項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "變更父項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "提升一級"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。移動父項時，各級子項一起移動，狀態、日期等欄位不變。開啟自動排序後，同級項目按排序規則排列。樹形顯示時，在項目上方或下方插入的新項目與它同級，共用同一父項。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-l5t4o62",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-l5t4o62",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "預設逐條篩選。篩選出子項時，會保留從頂層到它的路徑，其他不符合條件的同級項目會隱藏。樹形顯示時，子項跟隨頂層父項分組，自己的欄位值不變。平鋪時，每個項目按自己的欄位值分組。"
-				}
-			]
-		},
-		{
-			"ID": "20261215164008-7f665m4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261215164008-7f665m4",
-				"updated": "20261215164008"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在表格或清單的樹狀顯示中，若希望篩選未完成的任務時仍能看到已完成的子任務，請選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "父子條目"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "篩選範圍"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "僅頂層條目"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。符合條件的頂層條目會保留各層子項，子項也會納入統計。頂層條目不再符合條件時，整棵樹會一起隱藏。搜尋仍會逐一比對保留的條目。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-vnrl3n5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-vnrl3n5",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "樹形顯示依頂層項目分頁，展開後可以單獨翻看子項。摺疊不影響統計。只為顯示路徑而保留的父項不計入符合的數量。貼上多列時會覆寫本頁可見項目，包括這些父項。多出的列會新增為頂層項目，不會覆寫已摺疊或其他頁的項目。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-v5npi7a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-v5npi7a",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "刪除父項會一併移除所有層級的子項，包括已摺疊或被篩選隱藏的項目。想保留哪些子項，請先把它們移到該父項之外。綁定的文件和區塊會保留。複製父項也會包含所有子項。副本使用新的項目 ID，不再綁定原區塊，也不復制正文。這些操作可以撤銷和重做。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-nyhwdet",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-nyhwdet",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "平鋪顯示或停用父子項目會保留關聯欄位和資料，資料庫格式不會降級。重新啟用時會檢查已有關係。如果原欄位已刪除或不再雙向關聯到本庫，自動啟用會新增一對欄位，其餘資料保留。出現迴圈或一個項目有多個父項時，請按提示調整後再儲存。鎖定或關閉加密筆記本會清除展開狀態。"
-				}
-			]
-		},
-		{
-			"ID": "20240818174403-xnbqd38",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240818174403-xnbqd38",
-				"updated": "20261207115404"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20240818174421-v5il1as",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240818174421-v5il1as",
-				"updated": "20260803171606"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在儲存格內換行，請按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "回車"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261109202806-f206cea",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109202806-f206cea",
-				"updated": "20261204204407"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在表格或清單中選取一組儲存格，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "空格"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 即可由左到右逐列填寫。不支援的欄位會自動略過。編輯文字或未綁定的主鍵時，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS 用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）儲存並繼續，手機上點確認。單獨編輯數字、網址、電子郵件、電話或單選欄位時，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 會移到同組的下一列，到最後一列會停下。"
-				}
-			]
-		},
-		{
-			"ID": "20261207115404-82beaa7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261207115404-82beaa7",
-				"updated": "20261207115404"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快速鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中搜尋「在上方插入一列」和「在下方插入一列」即可設定表格快速鍵。在資料庫的表格或清單檢視中，選取一列或一個儲存格後，可用這些快速鍵在同一層級插入一列。"
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-micb6gi",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261110155812-micb6gi",
-				"updated": "20261207233911"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主鍵富文字"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261110155812-a3bf28j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-a3bf28j",
-				"updated": "20261207233911"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主鍵和文字欄位能保留標題、清單、引述、程式碼、公式、圖片、區塊引用等格式。在表格、清單、卡片、看板、日曆、項目詳情、關聯和彙總中都能看到。搜尋、篩選、排序或複製純文字時，只用其中的文字。在唯讀文件中，點表格或清單裡的文字儲存格可展開閱讀全文。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-vyrmpbv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-vyrmpbv",
-				"updated": "20261203142941"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在桌面版的表格或清單中，選取主鍵或文字儲存格後直接輸入。按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 新增段落或清單項，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 在段內換行。按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS 用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）儲存並關閉，逐格填寫時則移到下一格。按兩下圖片可預覽同一欄位裡的圖片。要把標題改回段落，選取標題裡的文字，在浮動工具列中點標題區塊標，選擇段落。手機上也可將游標放在標題中，點鍵盤工具列的區塊標。"
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-xay406g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-xay406g",
-				"updated": "20261110155812"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "編輯已綁定的主鍵，只會改動資料庫裡的顯示文字，原文不變。清空這些文字後，主鍵會重新跟隨原文件標題或段落更新，包括支援的行內格式。綁定、換綁或取消綁定都不會改變項目 ID。遇到不支援的區塊結構或儲存失敗時，草稿會保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-zi8wb82",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-zi8wb82",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "跨裝置使用前，請先備份工作空間，並確認各裝置上的思源都支援所需格式。儲存帶格式的主鍵會將該資料庫升級到格式 16；首次在文字欄位儲存行內圖片會升級到格式 17。只開啟舊資料庫不會因此升級。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-vw1bdac",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-vw1bdac",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "舊版用戶端無法開啟超出其支援範圍的格式。若要退回舊版，須還原升級前的完整快照。欄位內的圖片與引用仍受所在筆記本的存取限制。"
 				}
 			]
 		}

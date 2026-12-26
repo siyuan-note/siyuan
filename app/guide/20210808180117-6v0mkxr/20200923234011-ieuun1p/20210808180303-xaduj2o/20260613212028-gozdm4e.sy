@@ -4,52 +4,23 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260613212028-gozdm4e",
-		"title": "Content Statistics",
+		"title": "Content statistics",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613212037-3unkz3i",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613212037-3unkz3i",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
-		{
-			"ID": "20260613212037-s0f023a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613212037-s0f023a",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop, after opening a document, you can view its statistics in the status bar at the bottom of the editor and in the document details menu."
-				}
-			]
-		},
 		{
 			"ID": "20260613212037-yliukdo",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212037-yliukdo",
-				"updated": "20260613212037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Status Bar Statistics"
+					"Data": "What the counts include"
 				}
 			]
 		},
@@ -58,59 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613212037-te5yfoo",
-				"updated": "20260613212037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The status bar at the bottom of the editor shows "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "character"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "word"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " counts, along with links, images, references and blocks. Select text or several blocks to see totals for just the selection."
-				}
-			]
-		},
-		{
-			"ID": "20260613212037-w3f5b5t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613212037-w3f5b5t",
-				"updated": "20260803160439"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Document Details Statistics"
-				}
-			]
-		},
-		{
-			"ID": "20260613212037-gnhm9wu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613212037-gnhm9wu",
-				"updated": "20260803160439"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Click the "
+					"Data": "On desktop, the status bar counts the whole document. Select text or multiple blocks to count just the selection. The "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -119,7 +43,62 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ button to the right of the document title to view complete statistics in the popup menu."
+					"Data": " menu beside the title still shows the totals for the document."
+				}
+			]
+		},
+		{
+			"ID": "20260613212037-gnhm9wu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613212037-gnhm9wu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use the image or reference count in the status bar to find the corresponding blocks. This works for whole documents, outside the published view."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wqlaew8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wqlaew8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The usual word and character counts exclude embedded query results. Hover over "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Characters"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Words"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for the whole document to see totals that include the results. The "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "≈"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " symbol means the count is incomplete, for example because of a JavaScript query, circular embed or query limit."
 				}
 			]
 		},
@@ -129,35 +108,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613212037-l0gd4ec",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Stat Item Descriptions"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-ko4xba6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201183337-ko4xba6",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For example, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源 PDF"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " counts as five characters and three words. Each Chinese character counts as one word, PDF counts as one word and the space is ignored."
+					"Data": "How characters and words are counted"
 				}
 			]
 		},
@@ -171,7 +127,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613212037-u0vyr2d",
-				"updated": "20261128171300"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -226,7 +182,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Number of Unicode characters in the document’s countable text. Chinese characters, letters, digits, and punctuation are included; whitespace such as spaces and line breaks is excluded."
+									"Data": "Each Unicode character counts once, including punctuation. Spaces, line breaks and other whitespace are ignored"
 								}
 							]
 						}
@@ -252,111 +208,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Word count: each continuous ASCII run counts as one word; each non-ASCII character counts as one word. Whitespace separates runs"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Links"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Total number of hyperlinks in the document"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Images"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Total number of images in the document"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Refs"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Total number of block references in the document"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Blocks"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Total number of content blocks in the document"
+									"Data": "Each uninterrupted run of non-whitespace ASCII characters counts as one word. Each other non-whitespace character counts as a separate word"
 								}
 							]
 						}
@@ -365,12 +217,27 @@
 			]
 		},
 		{
-			"ID": "20260613212056-6k2vokq",
+			"ID": "20261201183337-ko4xba6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613212056-6k2vokq",
-				"updated": "20260613212056"
-			}
+				"id": "20261201183337-ko4xba6",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " counts as five characters and three words. Each Chinese character counts as one word, PDF counts as one word and the space is ignored."
+				}
+			]
 		}
 	]
 }

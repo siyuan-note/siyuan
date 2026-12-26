@@ -8,9 +8,24 @@
 		"id": "20240530101000-xr22qn8",
 		"title": "外観のカスタマイズ",
 		"type": "doc",
-		"updated": "20261021001451"
+		"updated": "20261226081200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-2qml8e6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-2qml8e6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画面と本文の表示を調整する"
+				}
+			],
+			"HeadingLevel": 2
+		},
 		{
 			"ID": "20240530101000-nepwax4",
 			"Type": "NodeParagraph",
@@ -44,6 +59,89 @@
 					"TextMarkBlockRefID": "20240530101000-bpj42r0",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "テーマ"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-3nufclk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-3nufclk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "コンテンツ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で文字サイズとレイアウトを調整します。全体の既定フォントは画面や個別指定のない部分に、エディタ用は本文に、等幅フォントはコードと行番号に使われます。表示できない文字があれば、対応するフォントを一覧に追加します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-g7533fh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-g7533fh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "幅に合わせる"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にすると、編集領域が利用可能な幅まで広がります。デスクトップ版では文書の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "幅に合わせる"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で個別に指定できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "デフォルト"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で全体の設定に戻ります。"
 				}
 			]
 		},
@@ -128,12 +226,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-dc5c38a",
-				"updated": "20261105114500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "フローティングステータスバー"
+					"Data": "ドック、ステータスバー、ポップアップ"
 				}
 			]
 		},
@@ -142,12 +240,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105114500-fba23e8",
-				"updated": "20261105114500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップでステータスバーを隠した後も、"
+					"Data": "デスクトップ版の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -174,16 +272,107 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "下部のステータスバーを非表示にする"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にし、その下のホバー表示をオンにします。ポインターをウィンドウの右下に移すとステータスバーが現れます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9mm84sd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9mm84sd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同じ場所の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フローティングドックバーを表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にすると、フローティングサイドバーを開くか、ポインターをウィンドウの端に移したときに非表示のドックが一時的に現れます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-50pgz7c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-50pgz7c",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "意図せずプレビューが開く場合は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ウィンドウ右下隅にマウスを合わせると非表示のステータスバーを表示"
+					"TextMarkTextContent": "スタイル"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を有効にすると一時的に表示できます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "操作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フローティングウィンドウのトリガー方法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながらのホバーに変更するか、ホバー表示を無効にできます。通常のホバーでは表示までの時間も調整できます。"
 				}
 			]
 		}

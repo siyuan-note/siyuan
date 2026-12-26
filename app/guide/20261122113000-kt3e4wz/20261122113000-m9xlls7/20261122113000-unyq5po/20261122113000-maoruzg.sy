@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20261122113000-maoruzg",
-		"title": "Плагины",
+		"title": "Плагины и магазин",
 		"type": "doc",
-		"updated": "20261128150301"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-0nmu68v",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-0nmu68v",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-nayliys",
 			"Type": "NodeParagraph",
@@ -69,12 +54,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-15di5w4",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
+					"Data": "Установка пакетов"
 				}
 			]
 		},
@@ -83,12 +68,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-hm81gp2",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Установите плагин в разделе "
+					"Data": "В разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -106,34 +91,169 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " можно устанавливать плагины, темы, значки, шаблоны и виджеты. Сторонние расширения могут читать и изменять заметки. Устанавливайте пакеты только из надёжных источников."
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-ajpb2xn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-ajpb2xn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если у вас есть ZIP-архив пакета, выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Загружено"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Плагин"
+					"TextMarkTextContent": "Установить локальный пакет"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Включить или отключить его можно в разделе "
+					"Data": ". Распаковывать архив не нужно. Максимальный размер архива — 128 МиБ. SiYuan определяет тип пакета по файлу манифеста в корне архива или в его единственной папке верхнего уровня. При подтверждении обновления установленная версия одноимённого пакета заменяется."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-6wack7p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-6wack7p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Плагины хранятся в папке "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " рабочего пространства. Если на другом устройстве версия SiYuan слишком старая для синхронизированного плагина, он не загрузится, но настройка включения сохранится."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-88x8gfj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-88x8gfj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В списке обновлений можно включить «Пропускать в общем обновлении», чтобы указанный пакет не участвовал в массовом обновлении. Эту настройку поддерживают плагины, темы, значки, шаблоны и виджеты; пакет по-прежнему можно обновить вручную по отдельности, а переключатель — отключить в любой момент. Это предпочтение сохраняется в конфигурации текущего рабочего пространства и не синхронизируется между устройствами."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-iigrfpu",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-iigrfpu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Фильтры и сортировка в магазине"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-essa575",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-essa575",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если пакет не виден в онлайн-списке, проверьте фильтры "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
+					"TextMarkTextContent": "Скрыть пакеты, требующие более новой версии приложения"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " и "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Магазин"
+					"TextMarkTextContent": "Скрыть пакеты, несовместимые с платформой"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": ". По умолчанию оба пункта не отмечены. Фильтры можно включать по отдельности или вместе. SiYuan сохраняет выбор для каждого типа пакетов, не затрагивая списки загруженных пакетов и обновлений."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-kgk21c5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-kgk21c5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При сортировке "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Дата публикации (сначала новые)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Дата публикации (сначала старые)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " порядок зависит от времени первого добавления пакета в магазин. Пакеты с отсутствующей или некорректной датой размещаются в конце списка."
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-cubsyht",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-cubsyht",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы изменить порядок плагинов, очистите поле поиска в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -151,30 +271,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Плагины хранятся в "
+					"Data": " и выберите "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Рабочее_пространство/data/plugins/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Индивидуальная сортировка"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Если нужна более новая версия SiYuan, магазин укажет её. Плагин не загрузится на этом устройстве, но синхронизированная настройка включения сохранится."
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-ajpb2xn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-ajpb2xn",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В описании плагина указано, какие платформы он поддерживает и где найти его команды."
+					"Data": ". Перетащите маркер или переведите на него фокус и используйте стрелки вверх и вниз. Порядок хранится только на этом устройстве и сохраняется при включении, отключении и обновлении плагинов."
 				}
 			]
 		},
@@ -183,12 +289,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128150301-ihpaabb",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Обновление и отключение"
+					"Data": "Отключение и удаление плагина"
 				}
 			],
 			"HeadingLevel": 2
@@ -208,16 +314,27 @@
 			]
 		},
 		{
-			"ID": "20261122113000-88x8gfj",
+			"ID": "20261226081200-kld1q3i",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-88x8gfj",
-				"updated": "20261128150307"
+				"id": "20261226081200-kld1q3i",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В списке обновлений можно включить «Пропускать в общем обновлении», чтобы указанный пакет не участвовал в массовом обновлении. Эту настройку поддерживают плагины, темы, значки, шаблоны и виджеты; пакет по-прежнему можно обновить вручную по отдельности, а переключатель — отключить в любой момент. Это предпочтение сохраняется в конфигурации текущего рабочего пространства и не синхронизируется между устройствами."
+					"Data": "Если после включения плагина нарушилась работа интерфейса или не открываются настройки, см. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-2zeo2e3",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "устранение неполадок в безопасном режиме"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -227,7 +344,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-uvfnyqy",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -241,22 +358,33 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-pysk78b",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "См. "
+					"Data": "Начните с "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "репозиторий маркета сообщества"
+					"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+					"TextMarkTextContent": "siyuan-note/plugin-sample"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ". Сведения о доступе к файлам и публикации см. в разделе «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-p3wz95s",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Разработка расширений"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
 				}
 			]
 		}

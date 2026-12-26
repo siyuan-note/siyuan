@@ -6,24 +6,9 @@
 		"id": "20210824202056-udkf7wg",
 		"title": "Widgets",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210824202107-oi62h64",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210824202107-oi62h64",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20210824202107-faidvkw",
 			"Type": "NodeParagraph",
@@ -35,21 +20,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Widgets are small tools you can insert into notes as blocks. A widget can read or change data through the API."
-				}
-			]
-		},
-		{
-			"ID": "20210824202107-3zt4469",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210824202107-3zt4469",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "How to use"
 				}
 			]
 		},
@@ -104,40 +74,51 @@
 			]
 		},
 		{
-			"ID": "20261002002136-7ap8ig7",
+			"ID": "20230512195321-tin4qpv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261002002136-7ap8ig7",
-				"updated": "20261128154110"
+				"id": "20230512195321-tin4qpv",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag the widget’s edge or lower right corner to resize it."
+					"Data": "Use a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506205948-yah52eb",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "plugin"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for menu commands or sidebar panels."
 				}
 			]
 		},
 		{
-			"ID": "20261128154110-ibyt07a",
+			"ID": "20211222095842-700ar7j",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261128154110-ibyt07a",
-				"updated": "20261201155052"
+				"id": "20211222095842-700ar7j",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Developer reference"
+					"Data": "Develop and publish a widget"
 				}
-			],
-			"HeadingLevel": 2
+			]
 		},
 		{
 			"ID": "20261128154110-2u6g0ih",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-2u6g0ih",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -147,66 +128,37 @@
 			]
 		},
 		{
-			"ID": "20230512195321-tin4qpv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230512195321-tin4qpv",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A widget lives in a document and is useful for an interactive tool inside a note. To add an application menu command or a sidebar panel, see "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506205948-yah52eb",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Plugins"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20211222095842-700ar7j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20211222095842-700ar7j",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Push to widget marketplace"
-				}
-			]
-		},
-		{
 			"ID": "20221114173356-q17x02u",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221114173356-q17x02u",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Please refer to "
+					"Data": "See "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "Community marketplace repo"
+					"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+					"TextMarkTextContent": "siyuan-note/widget-sample"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " for an example and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240317202444-5txwumu",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Extension development"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for publishing requirements."
 				}
 			]
 		}

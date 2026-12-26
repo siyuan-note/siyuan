@@ -6,284 +6,62 @@
 		"id": "20210505163537-oo97zov",
 		"title": "剪藏",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210505163604-9bqjti3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210505163604-9bqjti3",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20210505163537-f04zpvo",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210505163537-f04zpvo",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "看到想留存的网页内容，可以用剪藏把它保存到思源。思源会尽量保留网页原有的排版。"
-				}
-			]
-		},
-		{
-			"ID": "20210505163741-w3p5lx5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210505163741-w3p5lx5",
-				"updated": "20261024163429"
-			},
-			"Children": [
+					"Data": "直接复制网页内容粘贴到思源时，图片可能仍指向原网站。要离线查看，在文档的 "
+				},
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20210505164024-uwvunwm",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20210505164024-uwvunwm",
-				"updated": "20230621111754"
-			},
-			"Children": [
-				{
-					"ID": "20210505164206-jydol2d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210505164206-jydol2d"
-					},
-					"Children": [
-						{
-							"ID": "20210505164206-6jpvjkl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210505164206-6jpvjkl",
-								"updated": "20210505164440"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不需要把图片保存到本地时，可以在浏览器中复制选中的部分，直接粘贴到思源"
-								}
-							]
-						}
-					]
+					"Data": " 菜单中选择 "
 				},
 				{
-					"ID": "20210505164209-g9651e2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210505164209-g9651e2",
-						"updated": "20230621111754"
-					},
-					"Children": [
-						{
-							"ID": "20210505164209-s3gbivw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210505164209-s3gbivw",
-								"updated": "20230621111754"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要把网页中的图片也保存到本地，可以用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com/article/1629423901669",
-									"TextMarkTextContent": "思源 Chrome 扩展"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "网络图片转换为本地图片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再检查是否有下载失败的图片。"
 				}
 			]
 		},
 		{
-			"ID": "20210531180555-mcz0ihc",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20210505164209-s3gbivw",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210531180555-mcz0ihc",
-				"updated": "20261024163429"
+				"id": "20210505164209-s3gbivw",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源 Chrome 扩展"
-				}
-			]
-		},
-		{
-			"ID": "20210531180907-u4jeq2k",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20210531180907-u4jeq2k",
-				"updated": "20261024163429"
-			},
-			"Children": [
-				{
-					"ID": "20210820171356-ky8ms7s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20210820171356-ky8ms7s",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20210820171356-8doieb3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210820171356-8doieb3",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "安装扩展，并在扩展选项中填写 API token。可在思源的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "鉴权"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "登录与令牌"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "API token"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中查看"
-								}
-							]
-						}
-					]
+					"Data": "要连同图片一起保存，可以用 "
 				},
 				{
-					"ID": "20210531180907-oidarsc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20210531180907-oidarsc",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20210531180907-61e9zd1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210531180907-61e9zd1",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 Web 页面上选择需要剪藏的内容，然后在右键菜单中选择 “复制到思源(SiYuan)”"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://ld246.com/article/1629423901669",
+					"TextMarkTextContent": "思源 Chrome 扩展"
 				},
 				{
-					"ID": "20210531180916-9agoxnr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20210531180916-9agoxnr",
-						"updated": "20210531180941"
-					},
-					"Children": [
-						{
-							"ID": "20210531180916-pa8wha1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210531180916-pa8wha1",
-								"updated": "20210531180941"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在思源中粘贴"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -292,27 +70,63 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211019234857-y3dcex1",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果需要剪藏整篇文章，可在扩展上直接点击“发送到思源(SiYuan)”。"
+					"Data": "先在扩展选项中填写思源的 API token，可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鉴权"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登录与令牌"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API token"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中查看。令牌允许读写笔记，请勿泄露。剪藏片段时，用右键菜单将选区复制到思源，再粘贴到笔记里。要保存整篇文章，从扩展直接发送即可。"
 				}
 			]
 		},
 		{
 			"ID": "20220420001516-9rek6if",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220420001516-9rek6if",
-				"updated": "20261024163429"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动端剪藏"
+					"Data": "在手机上保存内容"
 				}
 			]
 		},

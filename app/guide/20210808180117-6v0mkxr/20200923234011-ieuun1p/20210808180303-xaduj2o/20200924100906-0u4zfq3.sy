@@ -4,67 +4,23 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20200924100906-0u4zfq3",
-		"title": "Window and Tab",
+		"title": "Windows and tabs",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613204526-iql8y2x",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613204526-iql8y2x",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-elo1esx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613204526-elo1esx",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Keep several notes open and switch between them with tabs. On desktop, you can put two notes side by side or open them in separate windows. On mobile, use the tab overview to find open notes."
-				}
-			]
-		},
 		{
 			"ID": "20260809170000-fdf0e30",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-fdf0e30",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Desktop"
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-advo9ec",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204526-advo9ec",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tabs"
+					"Data": "Compare documents in tabs and windows"
 				}
 			]
 		},
@@ -73,12 +29,85 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144423-t4s5j9m",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open the same document in multiple tabs to compare different passages."
+					"Data": "On desktop, drag a tab to the edge of the editor to split the view, out of the window to open a new one, or into an existing window. You can open the same document more than once. Changes appear in other panes, block previews and graphs."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-h0kcp98",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-h0kcp98",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a new document replaces a tab you haven’t edited, turn off "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tabs"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open in the current tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To prevent automatic splits when opening database entries, searches or PDFs, turn on "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Don't split the screen when opening tabs"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the same section."
+				}
+			]
+		},
+		{
+			"ID": "20261119012733-83ff6f1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261119012733-83ff6f1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When tabs share the title bar, drag the space beside the new tab button or window controls to move the window. In a floating HarmonyOS window, drag to the left of the system buttons."
 				}
 			]
 		},
@@ -87,68 +116,47 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-9ti2vyd",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Move a document within the hierarchy"
+					"Data": "Moving a tab or moving a document"
 				}
 			],
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261128144423-00avhmu",
-			"Type": "NodeList",
+			"ID": "20260903130000-v8q1n5c",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128144423-00avhmu",
-				"updated": "20261128144423"
+				"id": "20260903130000-v8q1n5c",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260903130000-7sj2m4e",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903130000-7sj2m4e",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20260903130000-v8q1n5c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903130000-v8q1n5c",
-								"updated": "20261128144607"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Move documents"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": While dragging documents from the Documents panel, hold "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and drop them in the Same level or Child document area temporarily shown on a document tab"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Move documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ": While dragging documents from the Documents panel, hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and drop them in the Same level or Child document area temporarily shown on a document tab"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
-			],
-			"ListData": {}
+			]
 		},
 		{
 			"ID": "20261128144423-yl422t7",
@@ -165,460 +173,35 @@
 			]
 		},
 		{
-			"ID": "20260613204526-buhhsds",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204526-buhhsds",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Split Screen"
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-96nn2ue",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613204526-96nn2ue",
-				"updated": "20260613204526"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Arrange panes side by side or one above the other."
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-wdd1lbj",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204526-wdd1lbj",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"ID": "20260613204526-t0g6ol6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-t0g6ol6",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-q49b36a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-q49b36a",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Drag a tab to an edge of the editor or choose a split direction from the tab’s context menu"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-rp8hz1w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-rp8hz1w",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-lcpnuug",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-lcpnuug",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Choose Unsplit from the tab’s context menu to merge the current pane"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-swad9qh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-swad9qh",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-d85bynq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-d85bynq",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To assign a shortcut for Unsplit, open "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Keymap"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-fg45n7c",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-fg45n7c",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-ipu14ax",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-ipu14ax",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Edits in one pane also update the same document, block previews and graphs in other panes"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-3udxrs0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204526-3udxrs0",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Multiple Windows"
-				}
-			]
-		},
-		{
-			"ID": "20260613204526-rmw9imm",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204526-rmw9imm",
-				"updated": "20260613204526"
-			},
-			"Children": [
-				{
-					"ID": "20260613204526-s7vxi6r",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-s7vxi6r",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-8jbpqt5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-8jbpqt5",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Drag a tab out of the window, or right-click it and choose “Move to New Window”"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-gsm6wz8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-gsm6wz8",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-es1xaxc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-es1xaxc",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To move a tab to another open window, drag it there"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260613204526-tboolrb",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204526-tboolrb",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Navigation"
+					"Data": "History and reading position"
 				}
 			]
 		},
 		{
-			"ID": "20260613204526-ufgq4p7",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260613204526-cdk5ia9",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613204526-ufgq4p7",
-				"updated": "20261128144607"
+				"id": "20260613204526-cdk5ia9",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613204526-466o50b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-466o50b",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-cdk5ia9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-cdk5ia9",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Back and Forward follow browsing history, regardless of tab order"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Back and Forward follow browsing history, regardless of tab order"
 				},
 				{
-					"ID": "20260613204526-19js40n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-19js40n",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-8srns6n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-8srns6n",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Recent Documents: Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to open the recent documents list"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-k6xo9gc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-k6xo9gc",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-7l1d5tp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-7l1d5tp",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use the locate button at the top of the document panel to find the current document in the tree"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-12wa0f9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-12wa0f9",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-thzdfc0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-thzdfc0",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Tab Switch: Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to switch to the next editing tab"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -627,40 +210,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021161724-4je25jy",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Clear removes the recently viewed, opened and closed lists together. On mobile, tap the trash icon above the list."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-nfpsyef",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-nfpsyef",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "This affects only the current workspace on this device. Documents and tab navigation history are preserved."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-gzf6c6h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-gzf6c6h",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "New browsing, opening, or closing activity will be recorded again, including closing a tab that was already open."
+					"Data": "Clearing recent activity removes the lists of recently viewed, opened and closed documents together. This affects only this workspace on the current device. Back and forward history for documents and tabs is kept."
 				}
 			]
 		},
@@ -738,12 +293,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-6df6960",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mobile"
+					"Data": "Keep tabs open on mobile"
 				}
 			]
 		},
@@ -752,145 +307,111 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809170000-d10393b",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tap the tabs button at the top of the screen to open the overview."
-				}
-			]
-		},
-		{
-			"ID": "20260809170000-38f6e49",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260809170000-38f6e49",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260809170000-06e5aff",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-06e5aff",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-9f07708",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-9f07708",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Find the navigation and new document buttons at the bottom"
-								}
-							]
-						}
-					]
+					"Data": "In the tab overview, press and hold a tab to pin it. Closing all tabs or all other tabs leaves pinned tabs open. To close a pinned tab, press and hold it and choose "
 				},
 				{
-					"ID": "20260809170000-bae31e3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-bae31e3",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-5174759",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-5174759",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Long-press a tab to pin it to the top"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Close"
 				},
 				{
-					"ID": "20260809170000-a2b0569",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-a2b0569",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-dafbedb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-dafbedb",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Pinned tabs stay open when you close all tabs or all other tabs"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260809170000-45979e8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-45979e8",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-5ebb86a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-5ebb86a",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To close a pinned tab, long-press it and choose Close"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
 			"ID": "20260613204604-9nmigbp",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260613204604-9nmigbp",
-				"updated": "20261128144607"
-			}
+				"updated": "20261226081200"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Restore tabs at startup"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-eok22eq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-eok22eq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tabs"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Startup Behavior"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose whether to restore your previous tabs, restore them and show the start page, or close all tabs."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1v1qrbx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-1v1qrbx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If older tabs disappear as you open new ones, check "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Tab Limit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the same section. Over the limit, SiYuan closes the least recently used tabs first, keeping the active tab and pinned tabs."
+				}
+			]
 		},
 		{
 			"ID": "20260922155242-zq7j067",
@@ -898,12 +419,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260922155242-zq7j067",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Desktop: save and restore window layouts"
+					"Data": "Save and restore window layouts on desktop"
 				}
 			]
 		},
@@ -940,7 +461,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-fn0is6d",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -960,6 +481,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Controls"
 				},
 				{
 					"Type": "NodeText",
@@ -990,12 +520,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-py20wzf",
-				"updated": "20260930224728"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In a new window, choose "
+					"Data": "Once you choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1004,7 +534,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " next to the pin button and name the layout. Changes, including the current PDF page, are then saved automatically."
+					"Data": " in a new window, SiYuan saves subsequent changes automatically, including your page in a PDF."
 				}
 			]
 		},
@@ -1045,21 +575,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-ikklk4b",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To save the main window layout, choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Save"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " next to "
+					"Data": "Under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1068,21 +589,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-bwtvov0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-bwtvov0",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For an existing main window layout, choose "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1091,7 +598,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to restore it or "
+					"Data": " restores the selected layout. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1100,7 +607,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to overwrite it with the current layout."
+					"Data": " overwrites it with the current window’s layout."
 				}
 			]
 		},
@@ -1124,7 +631,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-5l394sc",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1142,7 +649,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260930192450-jc5b7ix",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1170,6 +677,15 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "General"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Open settings in a separate window"
 				},
 				{
@@ -1189,450 +705,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Changes apply to other windows in this workspace. Editing pauses during bulk cleanup of assets or databases and while importing settings."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ltq1lyn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-ltq1lyn",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Some plugins still open settings in their own window."
-				}
-			]
-		},
-		{
-			"ID": "20261128144423-fatszx3",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128144423-fatszx3",
-				"updated": "20261128144423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Reference: tab shortcuts and dragging windows"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260613204526-0sc1qhb",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204526-0sc1qhb",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260613204526-1qs6oeg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-1qs6oeg",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-l2fgbpu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-l2fgbpu",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " switches to the previous tab and "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to the next"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-hfumoz5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-hfumoz5",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-5ckrdhz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-5ckrdhz",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " closes the current tab"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-lwpyh8t",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-lwpyh8t",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-hvbm473",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-hvbm473",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " reopens the last closed tab"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-07fob1g",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-07fob1g",
-						"updated": "20261016111305"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-t8vdi56",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-t8vdi56",
-								"updated": "20261016111305"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " selects a tab by position, from 1 to 8"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204526-w88aosw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204526-w88aosw",
-						"updated": "20260613204526"
-					},
-					"Children": [
-						{
-							"ID": "20260613204526-hl8qcrx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204526-hl8qcrx",
-								"updated": "20260613204526"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " selects the last tab"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261119012733-83ff6f1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261119012733-83ff6f1",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When tabs share the title bar, drag the space beside the new tab button or window controls to move the window. In a floating HarmonyOS window, drag to the left of the system buttons."
 				}
 			]
 		}

@@ -6,7 +6,7 @@
 		"id": "20240119212000-qkldbjm",
 		"title": "忽略搜尋",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212033-qqfglhx",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -39,17 +39,53 @@
 			]
 		},
 		{
+			"ID": "20261226081200-4kr3hay",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-4kr3hay",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "這些規則只會篩選結果。若要讓文件不進入索引，請參閱 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240119210914-a2tm8c4",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "忽略索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。若要限制他人讀取筆記，請參閱 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-crytw01",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "加密筆記本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
 			"ID": "20240119212033-a0oemkx",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119212033-a0oemkx",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "設定搜尋篩選條件"
 				}
 			]
 		},

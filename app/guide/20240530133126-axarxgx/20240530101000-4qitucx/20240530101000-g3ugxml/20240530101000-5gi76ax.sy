@@ -7,25 +7,9 @@
 		"id": "20240530101000-5gi76ax",
 		"title": "ウィジェット",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-3ccwwa1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-wih8sqk",
-				"id": "20240530101000-3ccwwa1",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-6u5tdvq",
 			"Type": "NodeParagraph",
@@ -38,22 +22,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "ウィジェットはノートに挿入できる小さなツールで、ブロックとして表示されます。API を通じてデータの読み取りや変更ができます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-51f06sm",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-hw8mkkp",
-				"id": "20240530101000-51f06sm",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使い方"
 				}
 			]
 		},
@@ -105,40 +73,53 @@
 			]
 		},
 		{
-			"ID": "20261002002136-5fi5hoi",
+			"ID": "20240530101000-67e53xx",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261002002136-5fi5hoi",
-				"updated": "20261128154110"
+				"ID": "20240530101000-0cc63jw",
+				"id": "20240530101000-67e53xx",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "端または右下をドラッグすると、ウィジェットのサイズを変更できます。"
+					"Data": "メニューのコマンドやサイドバーのパネルを追加するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-8m2dowc",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "プラグイン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を使います。"
 				}
 			]
 		},
 		{
-			"ID": "20261128154110-4niknmp",
+			"ID": "20240530101000-v1ifwqn",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261128154110-4niknmp",
-				"updated": "20261217152720"
+				"ID": "20240530101000-s7dbm5x",
+				"id": "20240530101000-v1ifwqn",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開発者向け参考"
+					"Data": "ウィジェットの開発と公開"
 				}
-			],
-			"HeadingLevel": 2
+			]
 		},
 		{
 			"ID": "20261128154110-8vnlacr",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-8vnlacr",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -148,75 +129,40 @@
 			]
 		},
 		{
-			"ID": "20240530101000-67e53xx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-0cc63jw",
-				"id": "20240530101000-67e53xx",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ウィジェットはノート内で操作する小さなツールとして、文書と一緒に表示されます。アプリにメニュー項目やサイドパネルを追加する方法は"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-8m2dowc",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "プラグイン"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "をご覧ください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-v1ifwqn",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"ID": "20240530101000-s7dbm5x",
-				"id": "20240530101000-v1ifwqn",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "マーケットプレイスにウィジェットを公開する"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-655y9d4",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-rvdkvi7",
 				"id": "20240530101000-655y9d4",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "サンプルは "
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "コミュニティマーケットプレイスのリポジトリ"
+					"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+					"TextMarkTextContent": "siyuan-note/widget-sample"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、公開の要件は"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-bgv304g",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "拡張機能の開発"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "を参照してください。"
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-7d0tpqa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-47a2kji",
-				"id": "20240530101000-7d0tpqa"
-			}
 		}
 	]
 }

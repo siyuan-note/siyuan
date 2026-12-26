@@ -5,9 +5,9 @@
 	"Properties": {
 		"icon": "1f36b",
 		"id": "20210808180303-6yi0dv5",
-		"title": "Content Block",
+		"title": "Content blocks",
 		"type": "doc",
-		"updated": "20261201155337"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -51,7 +51,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004133-v0dtdgq",
-				"updated": "20240508004133"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,7 +59,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924101106-19z4kaa",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "What is a Content Block"
+					"TextMarkTextContent": "What is a content block?"
 				}
 			]
 		},
@@ -68,7 +68,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004133-jt7pj8w",
-				"updated": "20240508004133"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924101225-k254i8g",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Content Block Type"
+					"TextMarkTextContent": "Content block types"
 				}
 			]
 		},
@@ -119,7 +119,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004133-q94afcq",
-				"updated": "20240508004133"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -127,7 +127,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201210233038-3xr19g5",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Conversion of Document and Heading"
+					"TextMarkTextContent": "Convert between documents, headings and list items"
 				}
 			]
 		},

@@ -6,64 +6,20 @@
 		"id": "20210110181011-fbhoesf",
 		"title": "Daily notes",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613180619-15jwt8e",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613180619-15jwt8e",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
-		{
-			"ID": "20260613180619-3ykl8f4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613180619-3ykl8f4",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use daily notes to track what happened, what you worked on, or what you need to do. To revisit a day, find its note by date."
-				}
-			]
-		},
-		{
-			"ID": "20260613180619-njydei7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613180619-njydei7",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Creating and Opening"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-c3b8z4r",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-c3b8z4r",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use "
+					"Data": "Open today’s note from "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,136 +37,40 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to open today’s note. SiYuan creates it if it doesn’t exist."
-				}
-			]
-		},
-		{
-			"ID": "20260613180619-y24gzqt",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613180619-y24gzqt",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"ID": "20260613180619-jeorm2w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613180619-jeorm2w",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260613180619-a3cmnuj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613180619-a3cmnuj",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Keyboard shortcut "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt+5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " ("
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃+5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " on macOS)"
-								}
-							]
-						}
-					]
+					"Data": ". The shortcut "
 				},
 				{
-					"ID": "20260613180619-4b92fgb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613180619-4b92fgb",
-						"updated": "20260613180619"
-					},
-					"Children": [
-						{
-							"ID": "20260613180619-6qfwhs6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613180619-6qfwhs6",
-								"updated": "20260613180619"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "The shortcut opens your daily note in the last notebook you chose"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613180619-4cz2avf",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260613180619-4cz2avf",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+5"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Why was a second note created for today?"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20260613180619-byb9lcr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613180619-byb9lcr",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃5"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan looks for the name and path that today’s template gives the note in the selected notebook. If it finds no document there, it creates one. Check which notebook you last used and whether the original note was moved or renamed. Its date attribute can still be the same even when its path has changed."
+					"Data": " on macOS) uses the last notebook you selected."
 				}
 			]
 		},
 		{
 			"ID": "20260613180619-9fh070b",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613180619-9fh070b",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configuration"
+					"Data": "Save path and note template"
 				}
 			]
 		},
@@ -219,12 +79,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613180619-om57ubp",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Right-click the notebook, open "
+					"Data": "Set the path and title separately for each notebook under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,252 +93,157 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " and find the options for new daily notes."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "New daily note"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in its menu. In a path, enclose date expressions in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{ }}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and use the same "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210104091444-c7gg3ak",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "date format as in templates"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
-			"ID": "20260613180619-q2wvciq",
+			"ID": "20260613180619-1u6x9uf",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260613180619-q2wvciq",
-				"updated": "20261128144607"
+				"id": "20260613180619-1u6x9uf",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613180619-pbo5rls",
+					"ID": "20260613180619-1wpqu11",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613180619-pbo5rls",
-						"updated": "20261016202856"
+						"id": "20260613180619-1wpqu11",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20260613180619-u3yunb3",
+							"ID": "20260613180619-2wsn8nc",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613180619-u3yunb3",
-								"updated": "20261016202856"
+								"id": "20260613180619-2wsn8nc",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Save Path"
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Daily Notes/{{now | date \"2006/01/2006-01-02\"}}"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " determines where the note goes and what it’s called. Use "
+									"Data": " → "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20210104091444-c7gg3ak",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "template variables"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " to insert the date automatically"
-								}
-							]
-						},
-						{
-							"ID": "20260613180619-r69colp",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613180619-r69colp",
-								"updated": "20260614204928"
-							},
-							"Children": [
-								{
-									"ID": "20260613180619-7bt2ars",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613180619-7bt2ars",
-										"updated": "20260614204928"
-									},
-									"Children": [
-										{
-											"ID": "20260613180619-7i4grcm",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613180619-7i4grcm",
-												"updated": "20260613180619"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Common examples:"
-												}
-											]
-										},
-										{
-											"ID": "20260613180619-1u6x9uf",
-											"Type": "NodeList",
-											"ListData": {},
-											"Properties": {
-												"id": "20260613180619-1u6x9uf",
-												"updated": "20260614204928"
-											},
-											"Children": [
-												{
-													"ID": "20260613180619-1wpqu11",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20260613180619-1wpqu11",
-														"updated": "20260614204928"
-													},
-													"Children": [
-														{
-															"ID": "20260613180619-2wsn8nc",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260613180619-2wsn8nc",
-																"updated": "20260614204928"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/daily note/{{now | date \"2006/01/2006-01-02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": "​ — Group by year/month, one file per day"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20260613180619-qmsamx6",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20260613180619-qmsamx6",
-														"updated": "20260613180619"
-													},
-													"Children": [
-														{
-															"ID": "20260613180619-09wez3m",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260613180619-09wez3m",
-																"updated": "20260613180619"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/diary/{{now | date \"2006-01-02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": "​ — All diaries in one folder"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20260613180619-1lvi0k2",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20260613180619-1lvi0k2",
-														"updated": "20260613180619"
-													},
-													"Children": [
-														{
-															"ID": "20260613180619-05jl86h",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260613180619-05jl86h",
-																"updated": "20260613180619"
-															},
-															"Children": [
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": " — Group notes by year and month under the notebook root and use the day as the note title"
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Daily Notes/2026/09/2026-09-25"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613180619-btjm9do",
+					"ID": "20260613180619-qmsamx6",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613180619-btjm9do",
-						"updated": "20261024163429"
+						"id": "20260613180619-qmsamx6",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20260613180619-2vcqs2g",
+							"ID": "20260613180619-09wez3m",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613180619-2vcqs2g",
-								"updated": "20261024163429"
+								"id": "20260613180619-09wez3m",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Daily Notes/{{now | date \"2006-01-02\"}}"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "For "
+									"Data": " → "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Template Path"
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Daily Notes/2026-09-25"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613180619-1lvi0k2",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613180619-1lvi0k2",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260613180619-05jl86h",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613180619-05jl86h",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " (optional), choose an existing document. Each new daily note starts with its contents, such as a daily checklist"
+									"Data": " → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/2026/09/25"
 								}
 							]
 						}
@@ -487,17 +252,71 @@
 			]
 		},
 		{
-			"ID": "20261008101708-b7c9jyj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20260613180619-2vcqs2g",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261008101708-b7c9jyj",
-				"updated": "20261027135536"
+				"id": "20260613180619-2vcqs2g",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Create and reference daily notes by date"
+					"Data": "To include an "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210630172523-9xe9jj2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "overview of open tasks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " each day, save the embedded query in a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201204184532-3qm9l8n",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". If the file is "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/templates/daily.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", enter just "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "daily.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as the daily note template path. Only new daily notes use the template."
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-b7c9jyj",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261008101708-b7c9jyj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Create or reference a note by date"
 				}
 			]
 		},
@@ -556,12 +375,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261008101708-8o948mt",
-				"updated": "20261008172530"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Dates without a year use the current year. Candidates display the actual document name or the name resolved from the creation template, the full path, and the target date. Existing daily note icons support hover previews. For ambiguous expressions such as "
+					"Data": "Dates without a year use the current year. Invalid or ambiguous dates such as "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -570,7 +389,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " or invalid dates, no daily note candidate is shown. Use "
+					"Data": " only search regular documents. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -579,7 +398,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Regular document search remains available."
+					"Data": " to specify a date unambiguously."
 				}
 			]
 		},
@@ -612,170 +431,16 @@
 			]
 		},
 		{
-			"ID": "20260613180619-cvbtwrj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613180619-cvbtwrj",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tips"
-				}
-			]
-		},
-		{
-			"ID": "20260613180619-55afgzj",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613180619-55afgzj",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260613180619-50gkpvz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613180619-50gkpvz",
-						"updated": "20261024163828"
-					},
-					"Children": [
-						{
-							"ID": "20260613180619-mlaw90y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613180619-mlaw90y",
-								"updated": "20261024163828"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Embedded To-Do Summary"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Use "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20201117112518-dott91x",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Embed content blocks"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ in your diary template to aggregate to-do items or content blocks you need to review daily"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613180619-je2hzyz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613180619-je2hzyz",
-						"updated": "20260613180619"
-					},
-					"Children": [
-						{
-							"ID": "20260613180619-9yai31q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613180619-9yai31q",
-								"updated": "20260613180619"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Per-Notebook Configuration"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": Each notebook can independently configure its diary save path and template, with no interference between notebooks"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613180724-oocauyd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613180724-oocauyd",
-				"updated": "20261128144607"
-			}
-		},
-		{
-			"ID": "20261128142011-5r611aq",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142011-5r611aq",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Date matching and time reference"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261008101708-yprxiyp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261008101708-yprxiyp",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Browsing date suggestions does not create a note."
-				}
-			]
-		},
-		{
 			"ID": "20261024164212-ma3a2a1",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-ma3a2a1",
-				"updated": "20261027135536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you select a date, SiYuan looks for a matching date attribute first, so it can find notes you moved or renamed. If there is no match, it opens or creates the note at the template path."
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-m4mro3d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-m4mro3d",
-				"updated": "20261027135536"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Existing notes keep their contents. The template variable "
+					"Data": "A date reference first looks up the date attribute, so it can find a renamed or moved note. If there’s no match, SiYuan opens or creates the note at the configured path. The template variable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -784,7 +449,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " uses the chosen date. Creation and modification times reflect when you actually made the changes."
+					"Data": " uses the chosen date. Creation and modification times reflect when you actually worked on the note."
+				}
+			]
+		},
+		{
+			"ID": "20260613180619-4cz2avf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260613180619-4cz2avf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Why do I have two notes for today?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260613180619-byb9lcr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613180619-byb9lcr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan looks for the name and path that today’s template gives the note in the selected notebook. If it finds no document there, it creates one. Check which notebook you last used and whether the original note was moved or renamed. Its date attribute can still be the same even when its path has changed."
 				}
 			]
 		}

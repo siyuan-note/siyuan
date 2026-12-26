@@ -6,64 +6,20 @@
 		"id": "20260614104254-4ifhixg",
 		"title": "网络代理",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260614104306-6elp82o",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104306-6elp82o",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20260614104306-l33oydh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614104306-l33oydh",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果所在网络要求通过代理访问外部服务，可以在思源中填入代理地址。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104306-tylh2a2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104306-tylh2a2",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "配置方式"
-				}
-			]
-		},
 		{
 			"ID": "20260614104306-zvmmfua",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104306-zvmmfua",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "到 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,159 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 选择连接方式。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104306-s1ddhjq",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614104306-s1ddhjq",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20260614104306-z5vyah1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104306-z5vyah1",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260614104306-ifs0z9h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104306-ifs0z9h",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果选「直接连接」或「使用系统代理」，无需填写主机和端口。手动设置时可选 HTTP、HTTPS 或 SOCKS5"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104306-vrvyzam",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104306-vrvyzam",
-						"updated": "20260614104306"
-					},
-					"Children": [
-						{
-							"ID": "20260614104306-ca3pajp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104306-ca3pajp",
-								"updated": "20260614104306"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "主机"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 填代理服务器的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "IP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。需要认证时，按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "用户名:密码@IP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 的格式填写"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104306-kui7am5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104306-kui7am5",
-						"updated": "20260614104306"
-					},
-					"Children": [
-						{
-							"ID": "20260614104306-abvldwa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104306-abvldwa",
-								"updated": "20260614104306"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "端口"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 填代理服务器提供的端口号"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614104306-2r2y70j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614104306-2r2y70j",
-				"updated": "20261128160020"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在思源里更改设置后，确认即可生效。如果改的是 macOS 的系统代理，需要重启内核，或在思源里切换到其他代理模式，再切回系统代理。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104306-mplk72h",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104306-mplk72h",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "作用范围"
+					"Data": " 可为思源单独指定代理。导出设置时不会带上代理信息，导入设置也会保留当前的代理配置。"
 				}
 			]
 		},
@@ -260,135 +64,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104306-44ulung",
-				"updated": "20260614104306"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以下功能会使用思源的代理设置。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104306-24z7zh1",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614104306-24z7zh1",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"ID": "20260614104306-a3yfily",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104306-a3yfily",
-						"updated": "20260614104306"
-					},
-					"Children": [
-						{
-							"ID": "20260614104306-mkinui1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104306-mkinui1",
-								"updated": "20260614104306"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "云端同步和数据备份"
-								}
-							]
-						}
-					]
+					"Data": "云端同步、数据备份、更新检查和 AI 请求等会使用思源的代理。外部浏览器、插件和通过 "
 				},
 				{
-					"ID": "20260614104306-wmcd82b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104306-wmcd82b",
-						"updated": "20260614104306"
-					},
-					"Children": [
-						{
-							"ID": "20260614104306-obymov4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104306-obymov4",
-								"updated": "20260614104306"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "版本更新检查"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "stdio"
 				},
 				{
-					"ID": "20260614104306-691du5u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104306-691du5u",
-						"updated": "20260614104306"
-					},
-					"Children": [
-						{
-							"ID": "20260614104306-ndnyrj0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104306-ndnyrj0",
-								"updated": "20260614104306"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "AI 功能请求"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104306-rjtlnid",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104306-rjtlnid",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260614104306-v7nffko",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104306-v7nffko",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "其他由思源代发的网络请求。外部浏览器、插件和通过 stdio 启动的程序可能会使用各自的代理设置"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " 启动的程序可能使用各自的代理配置。"
 				}
 			]
 		},
@@ -397,7 +87,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160020-qqb8uk3",
-				"updated": "20261128160020"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -408,105 +98,89 @@
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261128160020-ujtyw6v",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261016112115-bggswt8",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128160020-ujtyw6v",
-				"updated": "20261128160020"
+				"id": "20261016112115-bggswt8",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261016112115-zd0i0ab",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-zd0i0ab",
-						"updated": "20261128160200"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-bggswt8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-bggswt8",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "系统代理模式可读取 Windows、macOS 和 Linux（GNOME、KDE）的手动代理设置。Linux 和 macOS 优先使用内核启动时的代理环境变量。其他平台只使用启动时的环境变量。不支持 PAC 自动配置，也不支持 Windows 和 macOS 的自动检测"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "选择 "
 				},
 				{
-					"ID": "20261022120655-1dv9u99",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261022120655-1dv9u99",
-						"updated": "20261128160200"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261022120655-iobo4nv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261022120655-iobo4nv",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "macOS 支持手动设置 HTTP、HTTPS 和 SOCKS5。例外列表可填 IP 地址、CIDR 网段（如 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "169.254/16"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）、域名、以 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "*."
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 开头的域名或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "10.*"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 这样的 IPv4 前缀。不支持「排除简单主机名」和其他通配方式，请逐项填写。思源会把列表转换为 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "NO_PROXY"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 规则。读取或转换失败时仍使用内核启动时的代理环境"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用系统代理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 时，思源可读取 Windows、macOS 和 Linux（GNOME、KDE）的手动代理设置。Linux 和 macOS 优先使用内核启动时的代理环境变量，其他未列出的平台只使用启动时的环境变量。不支持 PAC 自动配置和 Windows、macOS 的自动检测。"
+				}
+			]
+		},
+		{
+			"ID": "20261022120655-iobo4nv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022120655-iobo4nv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "macOS 支持手动设置 HTTP、HTTPS 和 SOCKS5。例外列表支持 IP、CIDR 网段（如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "169.254/16"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）、域名、以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "*."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 开头的域名和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "10.*"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 这样的 IPv4 前缀。不支持「排除简单主机名」及其他通配方式，请逐项填写。若读取设置或转换 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NO_PROXY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 规则失败，思源会沿用内核启动时的代理环境。"
+				}
+			]
+		},
+		{
+			"ID": "20260614104306-2r2y70j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614104306-2r2y70j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更改 macOS 系统代理后，请重启内核，或在思源中切换到其他代理模式，再切回系统代理。"
 				}
 			]
 		}

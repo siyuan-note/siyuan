@@ -6,7 +6,7 @@
 		"id": "20230808120347-mw3qrwy",
 		"title": "资源文件图床",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120347-2713rg4",
-				"updated": "20210721154740"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想把带图片的笔记发布到微信公众号、知乎或语雀，可以先把资源文件上传到图床。粘贴文档时，平台的编辑器会从图床获取这些文件。"
+					"Data": "把带图片的笔记粘贴到微信公众号、知乎或语雀时，对方的编辑器需要能访问这些图片。订阅"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230808120348-orm8sjf",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "云端服务"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "后，可以先把资源文件上传到图床。"
 				}
 			]
 		},
@@ -28,28 +39,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-skg51j8",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "只上传可以对外分享的文件。图床不提供加密备份，删除图床上的文件也无法撤回其他平台已保存的副本。"
-				}
-			]
-		},
-		{
-			"ID": "20230808120347-54p3fg5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230808120347-54p3fg5",
-				"updated": "20261128154408"
-			},
-			"Children": [
+					"Data": "请先检查文档及其"
+				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201117101902-2ewjjum",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "查询嵌入块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "引用的资源，查询结果中的附件也可能一起上传。图床文件不受同步和备份的加密保护。删除图床文件也无法撤回其他平台已保存的副本。"
 				}
 			]
 		},
@@ -126,12 +132,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120347-soszgko",
-				"updated": "20250115151416"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "复制到其他平台"
 				}
 			]
 		},
@@ -143,7 +149,7 @@
 			},
 			"Properties": {
 				"id": "20230808120347-7xqohup",
-				"updated": "20250115151416"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -157,7 +163,7 @@
 					},
 					"Properties": {
 						"id": "20230808120347-x7ay8gk",
-						"updated": "20250115151416"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -165,12 +171,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120347-syf4oz0",
-								"updated": "20250115151416"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在文档右上角的 "
+									"Data": "在文档右上角选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -179,41 +185,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 菜单中选择 "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "上传资源文件到图床"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230808120347-9p7ik6i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20230808120347-9p7ik6i"
-					},
-					"Children": [
-						{
-							"ID": "20230808120347-7k3hbxj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120347-7k3hbxj",
-								"updated": "20210721154926"
-							},
-							"Children": [
+								},
 								{
 									"Type": "NodeText",
-									"Data": "在同一个菜单中选择 "
+									"Data": "。上传完成后，在同一菜单选择 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -230,11 +211,12 @@
 					"ListData": {
 						"Typ": 1,
 						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"Marker": "Mi4=",
+						"Num": 2
 					},
 					"Properties": {
-						"id": "20230808120347-gjbpriz"
+						"id": "20230808120347-gjbpriz",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -287,22 +269,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120347-y2c62jx",
-				"updated": "20220408192950"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以在"
+					"Data": "可在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://ld246.com/settings/file?type=3",
-					"TextMarkTextContent": "链滴 - 设置 - 文件 - 笔记端"
+					"TextMarkTextContent": "链滴",
+					"TextMarkAHref": "https://ld246.com/settings/file?type=3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "删除文件。空间会立即释放，但原链接可能仍能访问，直到 CDN 缓存在 30 天后过期。"
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "流云",
+					"TextMarkAHref": "https://liuyun.io/settings/file?type=3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的文件设置中删除已上传的文件。空间会立即释放，原链接可能要等 30 天后 CDN 缓存过期才会失效。"
 				}
 			]
 		}

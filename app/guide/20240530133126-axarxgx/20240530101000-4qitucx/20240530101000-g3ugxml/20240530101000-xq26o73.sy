@@ -7,22 +7,22 @@
 		"id": "20240530101000-xq26o73",
 		"title": "カーネルパラメータ",
 		"type": "doc",
-		"updated": "20261219111244"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
 			"ID": "20240530101000-pmhprwt",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-p4a4sqs",
 				"id": "20240530101000-pmhprwt",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -131,18 +131,41 @@
 			]
 		},
 		{
+			"ID": "20261226081200-tk91eyz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tk91eyz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "指定するディレクトリを先に作成してください。パスが存在しない場合やファイルを指す場合、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は既定のディレクトリを開きます。起動後にノートが見当たらないときは、開いているワークスペースを確認してください。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-edwo40h",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-e1xtgtc",
 				"id": "20240530101000-edwo40h",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -192,16 +215,16 @@
 		{
 			"ID": "20240530101000-g9td9xy",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-n5daxmf",
 				"id": "20240530101000-g9td9xy",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,11 +256,11 @@
 		{
 			"ID": "20240530101000-0w6cfgi",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-17dyrfu",
 				"id": "20240530101000-0w6cfgi",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -312,16 +335,16 @@
 		{
 			"ID": "20240530101000-1lqa2t5",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-z000adh",
 				"id": "20240530101000-1lqa2t5",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -353,11 +376,11 @@
 		{
 			"ID": "20240530101000-pzmi4gj",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-rje9q9t",
 				"id": "20240530101000-pzmi4gj",
-				"updated": "20260914011526"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -372,13 +395,37 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-bqisa84",
-				"updated": "20261219111244"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "インターフェースの言語を指定します。指定しない場合は保存済みの言語を使用します。初回起動時はシステム言語に合わせ、対応する言語がない場合は英語を使用します。利用可能な値は "
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--lang=zh-CN"
 				},
+				{
+					"Type": "NodeText",
+					"Data": " を指定すると表示言語が簡体字中国語に固定されます。省略時は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_LANG"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参照します。どちらも空の場合はワークスペースの設定に従います。初回起動時はシステム言語に合わせ、該当する言語がなければ英語を使用します。利用できる言語コードは次のとおりです。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wg2fy1r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wg2fy1r",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -386,7 +433,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -395,7 +442,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -404,7 +451,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -413,7 +460,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -422,7 +469,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -431,7 +478,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -440,7 +487,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -449,7 +496,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -458,7 +505,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -467,7 +514,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -476,7 +523,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -485,7 +532,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -494,7 +541,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -503,7 +550,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -512,7 +559,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -521,7 +568,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -530,7 +577,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -539,7 +586,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -548,7 +595,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -557,7 +604,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -566,7 +613,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -575,27 +622,23 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、"
+					"Data": "、"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "zh-TW"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ です。"
 				}
 			]
 		},
 		{
 			"ID": "20240530101000-au2afuj",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-jc2iusi",
 				"id": "20240530101000-au2afuj",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -611,17 +654,12 @@
 			"Properties": {
 				"ID": "20240530101000-26vvxmi",
 				"id": "20240530101000-24l0f8m",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--mode=dev"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " で開発モード、"
+					"Data": "ネットワーク経由で利用する場合は既定の本番モード "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -630,16 +668,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で本番モードになります。初期値は "
+					"Data": " を使用してください。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "prod"
+					"TextMarkTextContent": "--mode=dev"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " です。"
+					"Data": " はローカル開発専用です。"
 				}
 			]
 		},
@@ -702,21 +740,17 @@
 		{
 			"ID": "20240530101000-ylxr8ke",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-5ekife0",
 				"id": "20240530101000-ylxr8ke",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				}
 			]
 		},
@@ -726,103 +760,41 @@
 			"Properties": {
 				"ID": "20240530101000-tt98ry3",
 				"id": "20240530101000-5qzh6np",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "リッスンポートを指定します。指定しない場合は:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-oeuvnj0",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-bik3kia",
-				"id": "20240530101000-oeuvnj0",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-xut8uo7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-drmcg95",
-						"id": "20240530101000-xut8uo7",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-28jf8f1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-hnwz6eq",
-								"id": "20240530101000-28jf8f1",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "デスクトップ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ランダムなポート"
-								}
-							]
-						}
-					]
+					"Data": "デスクトップ版では既定で空きポートを自動的に選びます。カーネルを単独で起動する場合は "
 				},
 				{
-					"ID": "20240530101000-dg6ceqz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-tdyeuw3",
-						"id": "20240530101000-dg6ceqz",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-iya0cai",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-ebesosg",
-								"id": "20240530101000-iya0cai",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Docker/モバイル"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6806"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve --port=8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のように指定できます。モバイル版と Docker コンテナ内では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に固定されています。ホスト側のポートは"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-f16hpct",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Docker サーバー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "のポートマッピングで変更します。"
 				}
 			]
 		},
@@ -833,6 +805,113 @@
 				"ID": "20240530101000-zce8pg5",
 				"id": "20240530101000-j5slqbq"
 			}
+		},
+		{
+			"ID": "20261226081200-zo4aixe",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-zo4aixe",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-b64mq15",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-b64mq15",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "メインサービスが別のポートを使用し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が空いているときは、ブラウザー拡張機能用に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でプロキシが起動します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で無効にした場合は、拡張機能の接続先をメインサービスのポートに変更します。メインサービスと公開サービスのポートは変わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zqal7m2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-zqal7m2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-zdugi0p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zdugi0p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拡張機能による表示の不具合を調べるには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使用します。プラグインとコードスニペットが無効になり、テーマとアイコンが初期設定に戻ります。通常の再起動後も変更は残ります。詳しくは"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-7v2iwe4",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "セーフモード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "をご覧ください。"
+				}
+			]
 		}
 	]
 }

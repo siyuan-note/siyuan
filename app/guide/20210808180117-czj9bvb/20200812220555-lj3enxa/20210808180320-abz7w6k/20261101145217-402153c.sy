@@ -6,7 +6,7 @@
 		"id": "20261101145217-402153c",
 		"title": "独立 Markdown 编辑器",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-9478b69",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -98,12 +98,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-70bc725",
-				"updated": "20261101145217"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "独立编辑器直接读写 UTF-8 编码的 .md 和 .markdown 文件。文件不会导入笔记本，也不会转成 .sy 文档，因此无法在工作空间里搜索、引用或同步。"
+					"Data": "独立编辑器直接读写 UTF-8 编码的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 文件。外部文件仍保存在原处，不会加入工作空间，也不参与思源同步。笔记本中已有的 Markdown 附件仍按资源文件处理。要在正文中引用文件里的段落，请先"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200813125307-pxsjela",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "导入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "为思源文档。"
 				}
 			]
 		},
@@ -131,117 +160,17 @@
 			]
 		},
 		{
-			"ID": "20261128140431-lrh5wxm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-lrh5wxm",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑模式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择即时渲染、所见即所得或分屏预览，在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外观"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中调整显示效果。切换模式不会保存文件，编辑内容时可能会重新排版 Markdown。"
-				}
-			]
-		},
-		{
 			"ID": "20261113111930-0cfa349",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261113111930-0cfa349",
-				"updated": "20261113111930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "查找和替换"
-				}
-			]
-		},
-		{
-			"ID": "20261113111930-a421e41",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261113111930-a421e41",
-				"updated": "20261113111930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 打开查找面板，也可以按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，macOS 使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		},
@@ -395,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-d2748c2",
-				"updated": "20261103224054"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -483,12 +412,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-ea6a342",
-				"updated": "20261101175356"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存时会保留原有的 UTF-8 BOM 和选定的换行方式。如果文件混用了几种换行符，第一次修改时可能会统一。仅查看文件或切换编辑模式不会改写原文件。"
+					"Data": "只查看文件或切换模式不会改写原文件。编辑时，Markdown 源码的排版可能会改变。保存时会保留原有的 UTF-8 BOM 和选定的换行方式。混用的换行符可能在首次编辑时统一。"
 				}
 			]
 		},
@@ -716,7 +645,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110151447-5ruydxt",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -731,12 +660,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110151447-43tn36b",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 Finder 中选中 Markdown 文件，按空格即可预览。若安装了多个快速预览扩展，macOS 可能会选用其他扩展。"
+					"Data": "如果 Finder 没有用思源预览 Markdown 文件，请检查是否安装了其他快速预览扩展。macOS 可能会优先使用其中一个。"
 				}
 			]
 		},

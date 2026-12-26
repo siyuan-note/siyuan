@@ -6,28 +6,9 @@
 		"id": "20261122113000-mg7cuep",
 		"title": "Ресурсы",
 		"type": "doc",
-		"updated": "20261223170307"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-y8g5tm3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-y8g5tm3",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-cc0ptou",
 			"Type": "NodeParagraph",
@@ -91,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-4q67bom",
-				"updated": "20261211131818"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -105,174 +86,84 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144007-897v7vx",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если вложение понадобится на других устройствах, скопируйте файл в рабочее пространство. Для доступа к оригиналу с этого компьютера достаточно локальной ссылки."
+					"Data": "По умолчанию при перетаскивании или вставке файла в настольное приложение SiYuan сохраняет копию в рабочем пространстве. Изображения не сжимаются повторно. Чтобы открывать исходный файл, вставьте ссылку на него."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-w29ad29",
+			"ID": "20261122113000-0g3jlir",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-w29ad29",
-				"updated": "20261122113000"
+				"id": "20261122113000-0g3jlir",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "На компьютере перетащите изображение или файл в редактор. Можно также скопировать файл и выбрать способ вставки."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9tpchqc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-9tpchqc",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-mjy8vpv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-mjy8vpv",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-hs1xwlk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-hs1xwlk",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы вставить копию как ресурс, нажмите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " ("
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в macOS)"
-								}
-							]
-						}
-					]
+					"Data": "Чтобы вставить ссылку "
 				},
 				{
-					"ID": "20261122113000-2xpksyg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-2xpksyg",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-0g3jlir",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-0g3jlir",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы вставить ссылку "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "file://"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", перетащите файл с нажатой клавишей "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". В Windows можно вставить путь с помощью "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", в macOS — "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧⌘V"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". В Linux используйте перетаскивание"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", перетащите файл с нажатой клавишей "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В Windows можно вставить путь с помощью "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "V"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", в macOS — "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⇧⌘V"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В Linux используйте перетаскивание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -287,6 +178,58 @@
 				{
 					"Type": "NodeText",
 					"Data": "Абсолютная ссылка file:// указывает на исходный файл, не копируя его в рабочее пространство. После перемещения или удаления файла, а также на устройстве без такого пути ссылка может не открыться. Чтобы хранить файл вместе с заметками, копируйте его в ресурсы."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-njj6ulf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-njj6ulf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы перенести связанные файлы в рабочее пространство, выберите в документе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Преобразовать сетевые активы в локальные"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". SiYuan попытается скачать изображения, аудио, видео и вложения из всего документа, скопировать доступные файлы "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и обновить ссылки на сохранённые копии. Если нужны только изображения, см. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-b11aeur",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Веб-клиппинг"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -341,25 +284,172 @@
 			]
 		},
 		{
-			"ID": "20261122113000-k0o2h0p",
+			"ID": "20261122113000-8gruql7",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-k0o2h0p",
-				"updated": "20261122113000"
+				"id": "20261122113000-8gruql7",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "По умолчанию заголовок служит подписью под изображением."
+					"Data": "При вставке уже существующего ресурса поиск по ключевым словам также охватывает заголовок изображения, текст подсказки и распознанный OCR-текст. Одно и то же изображение в разных документах может иметь разные заголовки или подсказки — ресурс будет найден при совпадении по любой из ссылок. Этот глобальный поиск не включает ресурсы из зашифрованных блокнотов."
 				}
 			]
+		},
+		{
+			"ID": "20261210215500-th2mz7v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-th2mz7v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для просмотра изображений JPEG XL ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".jxl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") в документе требуется браузер или системный WebView с поддержкой формата. Просмотр доступен в настольном приложении на Electron 45 и новее."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ixiddzd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-ixiddzd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Изображения TIFF"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-u0cbke7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-u0cbke7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Изображения TIFF (.tif/.tiff), вставленные как файлы ресурсов, отображают первый кадр; при скачивании сохраняется исходный файл, а переключение кадров пока не поддерживается. Яркость предпросмотра 16-битных изображений в оттенках серого в первую очередь использует корректный диапазон отображения ImageJ, а если он не задан — подстраивается под фактический диапазон градаций серого первого кадра."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-4byfde1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-4byfde1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Предпросмотр поддерживает файлы размером до 64 MiB с ограничением на один кадр в 50 мегапикселей на настольных устройствах и 12,5 мегапикселя на мобильных. Форматы BigTIFF, изображения с плавающей запятой, CMYK и TIFF со сжатием JPEG пока не поддерживаются. Файлы, для которых предпросмотр недоступен, всё равно можно скачать и открыть во внешнем приложении."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ms94mak",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-ms94mak",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Live Photo"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-f5lq9w5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-f5lq9w5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В клиенте для iOS используйте пункт редактора "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вставить изображение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для выбора Live Photo из галереи. SiYuan сохраняет исходное изображение и парное видео вместе с исходными метаданными."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-55ycw5n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-55ycw5n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На любой платформе Live Photo можно воспроизводить при просмотре изображения. Если устройство не поддерживает исходное видео, при первом запуске потребуется время на преобразование. Копия для просмотра создаётся с потерей качества, хранится в кэше устройства и не синхронизируется. Оригинал остаётся без изменений."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-uo2xmfe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-uo2xmfe",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HDR и некоторые специальные кодеки пока не удаётся преобразовать в совместимый предпросмотр, однако статичное изображение и исходные файлы сохраняются. Импорт динамических фото с Android и восстановление системных Live Photo из экспортированных файлов пока не поддерживаются."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-72ov8vo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-72ov8vo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Подпись, имя файла и ширина изображения"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-b6ns98v",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-b6ns98v",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -401,196 +491,154 @@
 			]
 		},
 		{
-			"ID": "20261122113000-inaehlh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-inaehlh",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". SiYuan сохраняет исходные файлы и не сжимает изображения при вставке."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-8gruql7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-8gruql7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При вставке уже существующего ресурса поиск по ключевым словам также охватывает заголовок изображения, текст подсказки и распознанный OCR-текст. Одно и то же изображение в разных документах может иметь разные заголовки или подсказки — ресурс будет найден при совпадении по любой из ссылок. Этот глобальный поиск не включает ресурсы из зашифрованных блокнотов."
-				}
-			]
-		},
-		{
-			"ID": "20261210215500-th2mz7v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210215500-th2mz7v",
-				"updated": "20261210215500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Перетащите или вставьте файл JPEG XL (.jxl) в документ, чтобы добавить его как изображение. Для просмотра внутри документа нужен браузер или системный WebView с поддержкой JPEG XL, например настольное приложение на Electron 45 или новее."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ixiddzd",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-ixiddzd",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Изображения TIFF"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-u0cbke7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-u0cbke7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Изображения TIFF (.tif/.tiff), вставленные как файлы ресурсов, отображают первый кадр; при скачивании сохраняется исходный файл, а переключение кадров пока не поддерживается. Яркость предпросмотра 16-битных изображений в оттенках серого в первую очередь использует корректный диапазон отображения ImageJ, а если он не задан — подстраивается под фактический диапазон градаций серого первого кадра."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4byfde1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-4byfde1",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Предпросмотр поддерживает файлы размером до 64 MiB с ограничением на один кадр в 50 мегапикселей на настольных устройствах и 12,5 мегапикселя на мобильных. Форматы BigTIFF, изображения с плавающей запятой, CMYK и TIFF со сжатием JPEG пока не поддерживаются. Файлы, для которых предпросмотр недоступен, всё равно можно скачать и открыть во внешнем приложении."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ms94mak",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-ms94mak",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Live Photo"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-f5lq9w5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-f5lq9w5",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В клиенте для iOS используйте пункт редактора "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Вставить изображение"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для выбора Live Photo из галереи. SiYuan сохраняет исходное изображение и парное видео вместе с исходными метаданными."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-55ycw5n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-55ycw5n",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Откройте просмотр изображения в любом клиенте и нажмите кнопку Live Photo для воспроизведения. Если исходное видео нельзя воспроизвести напрямую, SiYuan по запросу создаст совместимую версию для предпросмотра. При первом воспроизведении может потребоваться подождать, затем будет использоваться локальный кэш (кэш не синхронизируется). Совместимый предпросмотр создаётся с потерями, но исходный файл остаётся неизменным."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-uo2xmfe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-uo2xmfe",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HDR и некоторые специальные кодеки пока не удаётся преобразовать в совместимый предпросмотр, однако статичное изображение и исходные файлы сохраняются. Импорт динамических фото с Android и восстановление системных Live Photo из экспортированных файлов пока не поддерживаются."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-72ov8vo",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-72ov8vo",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Подпись к изображению"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261122113000-dto9u3d",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-dto9u3d",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Нажмите на подпись, чтобы изменить её только в этом месте. Имя файла останется прежним. При потере фокуса или возврате на телефоне правка сохраняется. Для отмены нажмите "
+					"Data": "Подпись относится к конкретной вставке изображения. Её изменение не затронет ни имя файла, ни подписи в других заметках."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-5izx3hw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-5izx3hw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы переименовать файл, включите "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
+					"TextMarkTextContent": "Показывать имена файлов изображений"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Изображения"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и нажмите на имя файла над изображением. Обновятся все ссылки на него. В режиме чтения и в зашифрованных блокнотах этот способ недоступен."
+				}
+			]
+		},
+		{
+			"ID": "20261212185021-jr084sg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261212185021-jr084sg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Параметр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Изображения"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Максимальная ширина новых загруженных изображений по умолчанию"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ограничивает ширину новых изображений в процентах от ширины редактора. Значение 0 снимает ограничение. Если изменить размер вручную, ограничение для этого изображения снимается. Чтобы вернуть его, выберите ширину по умолчанию."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-g6u4bgx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-g6u4bgx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Изображение заголовка"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-70s31me",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-70s31me",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На компьютере можно перетащить изображение из общей папки "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в область обложки документа в незашифрованном блокноте. Используется уже имеющийся файл."
 				}
 			]
 		},
@@ -600,7 +648,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-6b12u3m",
-				"updated": "20261122235513"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -614,21 +662,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-60i8dq0",
-				"updated": "20261122120803"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "На Android и HarmonyOS откройте меню изображения, ссылки на вложение или вложения базы данных и выберите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поделиться"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Для аудио, видео или встроенных локальных HTML-файлов откройте меню блока и выберите "
+					"Data": "На Android и HarmonyOS при отправке вложения передаётся исходный файл. Для аудио, видео и встроенных локальных HTML-файлов используйте пункт "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -637,16 +676,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поделиться"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Системная панель отправки передаст вложение в исходном формате. На iOS в меню ресурса, поддерживающего экспорт, выберите "
+					"Data": " в меню блока. На iOS пункт "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -655,7 +685,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", чтобы открыть системную панель отправки."
+					"Data": " в меню ресурса открывает системное меню отправки."
 				}
 			]
 		},
@@ -664,12 +694,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122235513-f065ace",
-				"updated": "20261122235513"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "На Android нажмите и удерживайте локальное изображение, затем выберите "
+					"Data": "На Android команда "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -678,7 +708,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Для локального видео откройте меню блока и выберите "
+					"Data": " сохраняет исходный файл. Для локального изображения она доступна при долгом нажатии, для локального видео — в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -687,16 +717,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сохранить в галерею"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". SiYuan сохранит исходный файл в системной галерее."
+					"Data": " меню блока."
 				}
 			]
 		},
@@ -706,7 +727,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-d399432",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -724,12 +745,50 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144007-c68lor2",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Перед очисткой создайте резервную копию и проверьте список. Файлы без ссылок в документах могут использоваться плагинами или другими инструментами. Исключите такие файлы по правилам ниже."
+					"Data": "Перед очисткой создайте резервную копию и проверьте список в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ресурсы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Неиспользуемые ресурсы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Общая очистка пропускает зашифрованные блокноты. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-yypbxn2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Разблокируйте и очистите их по отдельности"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -788,7 +847,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-dxcr993",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -806,7 +865,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-3yoogzl",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -814,12 +873,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-c3syd5b",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Ссылка на файл защищает его от очистки"
+									"Data": "Ссылка на файл в "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "assets/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " может содержать параметры. Например, "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "assets/book.pdf?page=3"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " сохраняет весь PDF"
 								}
 							]
 						}
@@ -884,37 +961,56 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-f9wo7xw",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Запустите очистку в разделе "
-				},
+					"Data": "SiYuan также проверяет обложки документов, базы данных, изображения, отправленные вами в чатах с агентом, и пути к ресурсам, явно указанные в шаблонах. Пути, которые формируются при выполнении шаблона, могут остаться незамеченными."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-laqro0t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-laqro0t",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Ресурс, на который ссылаются только по абсолютному локальному пути или веб-адресу, может попасть в список неиспользуемых."
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " Даже если ссылка "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ресурсы"
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file://"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Если вы удалили файл по ошибке, попробуйте "
+					"Data": " ведёт в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", укажите относительный путь или исключите файл по правилам ниже. При случайном удалении попробуйте "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-6hdj7yl",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "восстановить его из истории файлов"
+					"TextMarkTextContent": "восстановить файл из истории"
 				},
 				{
 					"Type": "NodeText",
@@ -1007,35 +1103,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-laqro0t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-laqro0t",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​: абсолютные пути (локальные или сетевые) при очистке не учитываются."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-5afv266",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-5afv266",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1081,17 +1154,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-9jrh9xc",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
 					"Type": "NodeText",
-					"Data": " Чтобы найти заметки, в которых используется файл, перед поиском по пути включите "
+					"Data": "Если поиск по пути не даёт результатов, проверьте, включён ли параметр "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1132,12 +1200,35 @@
 			]
 		},
 		{
+			"ID": "20261122113000-50r62hg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-50r62hg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При просмотре локального изображения в документе или базе данных скопируйте адрес изображения. По пути "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно найти все места, где оно используется."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-z5tjqtq",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-z5tjqtq",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1174,152 +1265,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-f8hblow",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Обычно удобнее общая папка ресурсов рабочего пространства. Хранение ресурсов внутри блокнота имеет следующие ограничения."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-in7i1vk",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-in7i1vk",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-we0yc3b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-we0yc3b",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-dqkyu3m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-dqkyu3m",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "При удалении этой заметки для сохранения работоспособности ссылок между блокнотами все упомянутые в ней файлы ресурсов будут массово скопированы в глобальную папку assets"
-								}
-							]
-						}
-					]
+					"Data": "Ресурсы блокнота нельзя переименовать или найти через меню косой черты. Их история недоступна в разделе «"
 				},
 				{
-					"ID": "20261122113000-hsrmill",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-hsrmill",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-mek88cp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-mek88cp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Не поддерживается просмотр в "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "История данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " истории файлов ресурсов уровня блокнота"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "История данных"
 				},
 				{
-					"ID": "20261122113000-99ykp4h",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-99ykp4h",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-fwlgoud",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-fwlgoud",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Не поддерживается использование "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/Ресурсы"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для поиска"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "». При удалении документа SiYuan копирует используемые им ресурсы блокнота в общую папку "
 				},
 				{
-					"ID": "20261122113000-1nx1wd4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-1nx1wd4",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-w9cgn4w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-w9cgn4w",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переименование не поддерживается"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы сохранить ссылки из других блокнотов."
 				}
 			]
 		},
@@ -1329,7 +1300,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-jeq4n2e",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1398,12 +1369,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-bvngbe3",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "По умолчанию используется PaddleOCR, а автоматическое распознавание выключено. Импортированные модели синхронизируются с рабочим пространством. Провайдер и модель выбираются для каждого устройства отдельно. При обновлении сохраняются настройки автоматического распознавания и пороги. Встроенную модель Small заменит Tiny, а импортированные модели останутся без изменений. При обновлении с версий без выбора провайдера сохранится Tesseract."
+					"Data": "По умолчанию выбран PaddleOCR, автоматическое распознавание выключено. Импортированные модели синхронизируются с рабочим пространством. На каждом устройстве можно выбрать свой способ распознавания и модель."
 				}
 			]
 		},
@@ -1451,26 +1422,18 @@
 		},
 		{
 			"ID": "20261122113000-l1ska89",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-l1ska89",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
+					"Data": "Языки и ограничения для локального распознавания"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-zvouaa6",
@@ -1858,7 +1821,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-5o94qrz",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1872,111 +1835,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-zf1gd1r",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Распознанный текст хранится в "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "рабочее_пространство/data/assets/ocr-texts.json"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Его можно изменить двумя способами."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-hixbtbs",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-hixbtbs",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-5ie5n3e",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-5ie5n3e",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-79j6wg6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-79j6wg6",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Закройте SiYuan и отредактируйте файл, сохранив корректный формат JSON"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-7y3031z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-7y3031z",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-qcfz8td",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-qcfz8td",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В редакторе выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "OCR"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в меню изображения"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2i6kixy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-2i6kixy",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Сохранение через окно редактирования результатов изображения автоматически обновляет поисковый индекс; после редактирования JSON-файла вне SiYuan индекс файлов ресурсов нужно перестроить вручную."
+					"Data": "Измените распознанный текст в меню изображения. После сохранения обновятся поисковый индекс и все блоки с этим изображением."
 				}
 			]
 		},
@@ -1985,21 +1849,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-bwjv7a9",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "С помощью пункта "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Меню изображения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
+					"Data": "Команда "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2017,485 +1872,66 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно в один клик удалить OCR-текст этого ресурса, затрагивая все изображения, ссылающиеся на тот же ресурс, и обновляет поисковый индекс. После очистки сохраняется пустой результат, и авто-OCR пропускает этот ресурс; при необходимости текст можно повторно распознать вручную через меню изображения."
+					"Data": " в меню изображения удаляет распознанный текст во всех местах, где используется изображение, и обновляет результаты поиска. Автоматическое распознавание будет пропускать это изображение. Чтобы извлечь текст заново, запустите OCR вручную."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-2giqxck",
+			"ID": "20261122113000-2i6kixy",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-2giqxck",
-				"updated": "20261122113000"
+				"id": "20261122113000-2i6kixy",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Нажмите значок OCR, чтобы скопировать текст, или дважды нажмите его, чтобы сверить текст с изображением и исправить ошибки. Оба действия доступны и в меню изображения."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9dxlv65",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-9dxlv65",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В простой схеме значок OCR скрыт. Включите его в пользовательской схеме в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Изображения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Текст OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-qh0xffl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-qh0xffl",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы копировать само изображение, включите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Изображения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Скопировать как PNG"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в пользовательской схеме."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-x6uxryy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-x6uxryy",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Подсказки изображений"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " выберите, показывать ли при наведении распознанный текст, подсказку об отсутствии текста или ошибке распознавания. Отключение подсказок не удаляет текст и не влияет на поиск."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-g6u4bgx",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-g6u4bgx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Изображение заголовка"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-70s31me",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-70s31me",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Добавить обложку"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " над заголовком документа. Выберите изображение из ресурсов, чтобы не загружать его снова. На компьютере можно перетащить изображение из общей папки ресурсов в область обложки в обычном блокноте."
-				}
-			]
-		},
-		{
-			"ID": "20261128144007-8qoswxc",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128144007-8qoswxc",
-				"updated": "20261128144007"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справка: отображение, просмотр и открытие изображений"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-8vrx09d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-8vrx09d",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На настольных устройствах в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поведение"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Открытие ресурсов"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно настроить способ открытия файлов ресурсов при щелчке, Ctrl+щелчке / ⌘+щелчке, Alt+щелчке и Shift+щелчке."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-5izx3hw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-5izx3hw",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Изображения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать имена файлов изображений"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " включите соответствующий параметр: после этого над локальными изображениями отображается имя файла (с расширением, но без пути к ресурсу и случайного суффикса). Нажатие на имя файла открывает окно переименования: подтверждение обновляет все ссылки на этот файл ресурсов, а отмена сохраняет прежнее имя. Переименование по имени файла недоступно в режиме только для чтения и в зашифрованных блокнотах."
-				}
-			]
-		},
-		{
-			"ID": "20261128134618-t490db8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128134618-t490db8",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы разместить заголовки над изображениями, в той же группе включите параметр "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать заголовок над изображением"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Если включён показ имён файлов изображений, заголовки остаются под изображениями."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-rw3nvpo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-rw3nvpo",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Изображения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать текст подсказок изображений"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " включите соответствующий параметр: после этого описание изображения будет отображается под заголовком. Даже если этот параметр отключён, при наведении курсора на изображение будут отображаются и заголовок, и текст подсказки. Для описания используется исходный текст подсказки изображения, и по нему можно искать при вставке ресурса."
-				}
-			]
-		},
-		{
-			"ID": "20261212185021-jr084sg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261212185021-jr084sg",
-				"updated": "20261212185021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Изображения"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Максимальная ширина новых загруженных изображений по умолчанию"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно задать максимальную ширину отображения новых загруженных изображений по умолчанию в процентах от ширины редактора. По умолчанию используется 50%, а значение 0 означает отсутствие ограничения."
-				}
-			]
-		},
-		{
-			"ID": "20261212185021-azy6fe9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261212185021-azy6fe9",
-				"updated": "20261212185021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Параметр влияет только на изображения, загруженные после его изменения, и не меняет изображения в существующих документах. Изображения шириной меньше этого предела сохраняют исходный размер, а более широкие уменьшаются пропорционально. Ручное изменение ширины или высоты снимает ограничение, а выбор пункта «По умолчанию» в меню ширины восстанавливает его."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ae52ko3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ae52ko3",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При наведении курсора на изображение отображаются имя файла, формат, исходные размеры загруженного изображения, заголовок и текст подсказки (даже если заголовок отсутствует). Для изображений в локальном рабочем пространстве также показывается размер файла, если он доступен; для сетевых изображений и изображений из зашифрованных блокнотов размер файла не отображается."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2t67lk0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-2t67lk0",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На телефоне дважды коснитесь изображения, чтобы увеличить его вдвое. Повторите жест, чтобы вернуть исходный размер."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-50r62hg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-50r62hg",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При просмотре локального изображения в документе или базе данных скопируйте адрес изображения. По пути "
+					"Data": "Перед правкой файла "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "assets/..."
+					"TextMarkTextContent": "data/assets/ocr-texts.json"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно найти все места, где оно используется."
+					"Data": " в рабочем пространстве закройте SiYuan. Сохраните корректный формат JSON. После повторного открытия рабочего пространства выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Приложение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обслуживание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Перестроить индекс"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы обновить результаты поиска."
 				}
 			]
 		}

@@ -6,65 +6,21 @@
 		"id": "20261122113000-tezfxb2",
 		"title": "Окна и вкладки",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-8i4ldl2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-8i4ldl2",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-x9uo1h0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-x9uo1h0",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Откройте несколько заметок и переключайтесь между ними через вкладки. На компьютере можно расположить две заметки рядом или открыть их в отдельных окнах. На телефоне открытые заметки видны в обзоре вкладок."
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-kc1onkr",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-kc1onkr",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Настольная версия"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ho4jwbi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-ho4jwbi",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вкладки"
+					"Data": "Сравнение документов во вкладках и окнах"
 				}
 			]
 		},
@@ -73,12 +29,85 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144423-gpwyij1",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы сравнить разные фрагменты документа, откройте его в нескольких вкладках."
+					"Data": "На компьютере перетащите вкладку к краю редактора, чтобы разделить экран, или за пределы окна, чтобы открыть новое. Вкладку можно перенести и в существующее окно. Один документ можно открыть несколько раз. Изменения видны в других областях, в предварительном просмотре блоков и на графе."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-qa4tfca",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qa4tfca",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если новый документ заменяет вкладку, которую вы ещё не редактировали, отключите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Документы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вкладки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Открыть в текущей вкладке"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Чтобы при открытии записей базы данных, поиска или PDF экран не разделялся, включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Не разделять экран при открытии вкладки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в том же разделе."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-fmbu3lj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-fmbu3lj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если вкладки совмещены с заголовком окна, перетаскивайте окно за свободное место рядом с кнопкой новой вкладки или кнопками окна. В плавающих окнах HarmonyOS используйте область слева от системных кнопок."
 				}
 			]
 		},
@@ -87,68 +116,47 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-77u2gx1",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Изменить положение документа в иерархии"
+					"Data": "Перенос вкладки и перемещение документа"
 				}
 			],
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261128144423-ehjz2gc",
-			"Type": "NodeList",
+			"ID": "20261122113000-xz1j17t",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128144423-ehjz2gc",
-				"updated": "20261128144423"
+				"id": "20261122113000-xz1j17t",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-aup2uui",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-aup2uui",
-						"updated": "20261128144608"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-xz1j17t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-xz1j17t",
-								"updated": "20261128144608"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Переместить документ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": при перетаскивании документа с панели документов удерживайте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и перенесите его во временно отображаемую область «Документ того же уровня» или «Дочерний документ» на вкладке документа"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Переместить документ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ": при перетаскивании документа с панели документов удерживайте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и перенесите его во временно отображаемую область «Документ того же уровня» или «Дочерний документ» на вкладке документа"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
-			],
-			"ListData": {}
+			]
 		},
 		{
 			"ID": "20261128144423-zwedwzo",
@@ -165,464 +173,35 @@
 			]
 		},
 		{
-			"ID": "20261122113000-7knzelg",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-7knzelg",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Разделение экрана"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-a3tvdnw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-a3tvdnw",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Области можно расположить рядом или одну над другой."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-uh7gfo7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-uh7gfo7",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-1gkmyvp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-1gkmyvp",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-lcjcdis",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-lcjcdis",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перетащите вкладку к краю редактора или выберите направление разделения в контекстном меню вкладки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-k446df0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-k446df0",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9f4ryob",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9f4ryob",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для отмены разделения выберите «Не разделять» в контекстном меню вкладки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-y0qeh9l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-y0qeh9l",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-s96lmz8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-s96lmz8",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В разделе "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Карта клавиш"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " можно назначить сочетание клавиш для отмены разделения"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-wubmsmu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-wubmsmu",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wttg3bm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wttg3bm",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "При редактировании в одной области в остальных обновляются тот же документ, предпросмотр блоков и графы"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-iveh0t4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-iveh0t4",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Несколько окон"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-tce3o3n",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-tce3o3n",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-aeo3aiv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-aeo3aiv",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-bfsfkfs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-bfsfkfs",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перетащите вкладку за пределы окна или выберите «Переместить в новое окно» в её контекстном меню"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-n4t4o8t",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-n4t4o8t",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-j6p1e2g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-j6p1e2g",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы перенести вкладку в другое открытое окно, перетащите её туда"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-qnrpb4l",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-qnrpb4l",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Навигация"
+					"Data": "История и позиция чтения"
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-gedm3yf",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261122113000-znu61b8",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-gedm3yf",
-				"updated": "20261128144608"
+				"id": "20261122113000-znu61b8",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-rtjx0gu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-rtjx0gu",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-znu61b8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-znu61b8",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Кнопки «Вернуться назад» и «Двигаться вперёд» следуют истории просмотра независимо от порядка вкладок"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Кнопки «Вернуться назад» и «Двигаться вперёд» следуют истории просмотра независимо от порядка вкладок"
 				},
 				{
-					"ID": "20261122113000-utkr1qj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-utkr1qj",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-lgita1s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-lgita1s",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Недавние документы: используйте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", чтобы открыть список недавних документов"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-sj3cupy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-sj3cupy",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nxwdli1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nxwdli1",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Кнопка поиска текущего документа вверху панели показывает его место в дереве"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-w5zw22b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-w5zw22b",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-mfcls7q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-mfcls7q",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Переключение вкладок: используйте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для перехода к следующей вкладке редактирования"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -631,12 +210,80 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-8q0y6cz",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Команда «Очистить» удаляет на этом устройстве историю просмотра, открытия и закрытия документов текущего рабочего пространства. Сами документы и история переходов во вкладках сохраняются. На телефоне нажмите значок корзины над списком."
+					"Data": "Очистка недавних действий удаляет сразу три списка текущего рабочего пространства на этом устройстве — недавно просмотренные, открытые и закрытые документы. История переходов вперёд и назад по документам и вкладкам сохраняется."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ad3v69j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ad3v69j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "По умолчанию документ открывается там, где вы остановились. Отключите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Документы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поведение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Восстанавливать последнюю позицию чтения"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы начинать с первой строки. В меню "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Позиция открытия документа"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно выбрать для отдельного документа начало, последнюю позицию или общую настройку. Выбор синхронизируется с документом, а позицию чтения каждое устройство хранит отдельно. Ссылки на блоки, результаты поиска, восстановление вкладок и переходы вперёд и назад сохраняют свою позицию."
 				}
 			]
 		},
@@ -646,12 +293,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-pfaj4m8",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Мобильная версия"
+					"Data": "Как оставить нужные вкладки на телефоне"
 				}
 			]
 		},
@@ -660,145 +307,111 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-idzcadg",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы открыть список вкладок, нажмите кнопку вкладок вверху экрана."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-vb2tc04",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-vb2tc04",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-5w2ikjr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-5w2ikjr",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nmda4qf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nmda4qf",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Кнопки навигации и создания документа находятся внизу"
-								}
-							]
-						}
-					]
+					"Data": "В обзоре вкладок нажмите и удерживайте вкладку, чтобы закрепить её. При закрытии всех или всех остальных вкладок закреплённые останутся открыты. Чтобы закрыть такую вкладку отдельно, удерживайте её и выберите "
 				},
 				{
-					"ID": "20261122113000-gxqus3s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-gxqus3s",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ug9sqgp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ug9sqgp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Удерживайте вкладку, чтобы закрепить её вверху списка"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Закрыть"
 				},
 				{
-					"ID": "20261122113000-80gstdc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-80gstdc",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-gn0y9ym",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-gn0y9ym",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Команды «Закрыть другие вкладки» и «Закрыть все вкладки» сохраняют закреплённые вкладки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-0kksx0q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-0kksx0q",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-m3z6iuk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-m3z6iuk",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы закрыть закреплённую вкладку, удерживайте её и выберите «Закрыть»"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
 			"ID": "20261122113000-2qauie6",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-2qauie6",
-				"updated": "20261128144608"
-			}
+				"updated": "20261226081200"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Восстановление вкладок при запуске"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-j2xrylr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-j2xrylr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Документы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вкладки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поведение при запуске"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " выберите, восстановить ли прежние вкладки, дополнительно показать стартовую страницу или закрыть все вкладки."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-qwouhuo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qwouhuo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если при открытии новых вкладок исчезают прежние, проверьте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Лимит вкладок"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в том же разделе. При превышении лимита SiYuan сначала закрывает вкладки, которыми дольше всего не пользовались. Активная и закреплённые вкладки остаются открытыми."
+				}
+			]
 		},
 		{
 			"ID": "20261122113000-qciggi3",
@@ -806,12 +419,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-qciggi3",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Настольная версия: сохранить и восстановить макет окон"
+					"Data": "Сохранение и восстановление макетов окон на компьютере"
 				}
 			]
 		},
@@ -848,7 +461,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-5gmr734",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -868,6 +481,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Внешний вид"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Управление"
 				},
 				{
 					"Type": "NodeText",
@@ -898,12 +520,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-8ger21o",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В новом окне выберите "
+					"Data": "После выбора "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -912,7 +534,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " рядом с кнопкой закрепления и задайте имя. После этого изменения, включая текущую страницу PDF, сохраняются автоматически."
+					"Data": " в новом окне SiYuan автоматически сохраняет изменения макета, включая номер открытой страницы PDF."
 				}
 			]
 		},
@@ -953,21 +575,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-la6kdj6",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы сохранить расположение главного окна, нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сохранить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " справа от "
+					"Data": "В разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -976,21 +589,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-y0w3irx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-y0w3irx",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Для сохранённого макета главного окна команда "
+					"Data": " команда "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -999,7 +598,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " восстанавливает расположение, а "
+					"Data": " восстанавливает выбранный макет. Команда "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1008,7 +607,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " заменяет его текущим."
+					"Data": " перезаписывает его текущим расположением окон и вкладок."
 				}
 			]
 		},
@@ -1032,7 +631,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-0pqzaia",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1050,7 +649,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-89yhyhq",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1078,6 +677,15 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Общие"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Открывать настройки в отдельном окне"
 				},
 				{
@@ -1097,436 +705,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Изменения действуют и в других окнах рабочего пространства. Во время массовой очистки вложений или баз данных и импорта настроек редактирование приостанавливается."
-				}
-			]
-		},
-		{
-			"ID": "20261128144423-zswar9f",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128144423-zswar9f",
-				"updated": "20261128144423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справка: сочетания клавиш для вкладок и перемещение окон"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-ff42ftq",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-ff42ftq",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-k0s4sbp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-k0s4sbp",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-dugkjsx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-dugkjsx",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " переключает на предыдущую вкладку, а "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " — на следующую"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-y9yje98",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-y9yje98",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-5juwuov",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-5juwuov",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " закрывает текущую вкладку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-wdh8ypd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-wdh8ypd",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-3xptby7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-3xptby7",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " открывает последнюю закрытую вкладку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-xynzxfm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-xynzxfm",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-gclb05z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-gclb05z",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " выбирает вкладку по номеру от 1 до 8"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-e5u5dw9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-e5u5dw9",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-plym7a2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-plym7a2",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " выбирает последнюю вкладку"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-fmbu3lj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-fmbu3lj",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если вкладки совмещены с заголовком окна, перетаскивайте окно за свободное место рядом с кнопкой новой вкладки или кнопками окна. В плавающих окнах HarmonyOS используйте область слева от системных кнопок."
 				}
 			]
 		}

@@ -7,7 +7,7 @@
 		"id": "20261126135802-hu8m57i",
 		"title": "Внешние подключения",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126141053-a0d91jv",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Обзор"
+					"Data": "Проверка рабочего пространства перед подключением"
 				}
 			]
 		},
@@ -30,12 +30,57 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-jet4h9y",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan поддерживает подключение к WorkBuddy, Doubao, OpenAI и QwenWork. После подключения в этих приложениях можно искать, читать и редактировать заметки SiYuan."
+					"Data": "Коннекторы читают и меняют заметки прямо в выбранном рабочем пространстве. Сначала найдите знакомую заметку по заголовку и проверьте, что выбрали нужное пространство. Приложение или модель могут получить поисковые запросы, содержимое заметок и результаты работы инструментов."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-suuzl6k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-suuzl6k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "WorkBuddy подключается через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-vh19a42",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Служба MCP"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Настольные интеграции Doubao, OpenAI и QwenWork используют локальный "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-ytl8rub",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Интерфейс командной строки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " без токена API SiYuan. Проверьте, что "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan --version"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " работает. Эти команды не могут читать зашифрованные блокноты, даже если они разблокированы в SiYuan."
 				}
 			]
 		},
@@ -45,7 +90,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-ab14j2i",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,12 +104,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-jr32vrt",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В каталоге коннекторов WorkBuddy найдите SiYuan, добавьте SiYuan Official Connector и укажите адрес SiYuan и токен API."
+					"Data": "Добавьте коннектор SiYuan в WorkBuddy и укажите протокол, хост, порт и токен API. При стандартных настройках на том же компьютере первые три значения — "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "http"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "127.0.0.1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Добавлять "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " к имени хоста не нужно."
 				}
 			]
 		},
@@ -73,12 +154,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-pxnn27u",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Токен находится в SiYuan в разделе "
+					"Data": "Токен находится в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -114,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Вводите его только в коннекторе, которому доверяете. После подключения найдите документ со знакомым названием, чтобы убедиться, что выбрано нужное рабочее пространство."
+					"Data": ". Он даёт права администратора рабочего пространства. Передавайте его только доверенным коннекторам."
 				}
 			]
 		},
@@ -144,7 +225,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-95b3i47",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -158,12 +239,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-bsb6v2q",
-				"updated": "20261126140921"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В настольном приложении Doubao найдите в каталоге плагинов «思源笔记» (SiYuan) и добавьте его."
+					"Data": "Плагин Doubao предназначен для настольной версии. Создайте или откройте рабочее пространство в SiYuan и проверьте, что оно есть в выводе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan workspace list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В каталоге плагинов ищите «思源笔记»."
 				}
 			]
 		},
@@ -193,7 +283,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-46ph3d1",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -207,12 +297,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-0noc2qh",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы использовать SiYuan с Codex в настольном приложении ChatGPT, скачайте пакет для локальной установки из репозитория GitHub ниже и следуйте инструкции в нём."
+					"Data": "Скачайте из репозитория "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan-openai-plugin-local.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и распакуйте архив. В Codex в настольном приложении ChatGPT откройте распакованную папку как локальный проект и установите SiYuan из источника "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SiYuan Local"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В новом локальном диалоге выберите навык SiYuan и рабочее пространство. Поисковые запросы и использованное в диалоге содержимое заметок передаются OpenAI."
 				}
 			]
 		},
@@ -242,7 +350,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128193057-ff1her2",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -256,12 +364,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128193057-kydgleh",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Коннектор для настольного приложения QwenWork использует встроенную команду SiYuan для доступа к локальному рабочему пространству без токена API. После публикации найдите и добавьте «思源笔记» (SiYuan) в разделе "
+					"Data": "Коннектор QwenWork работает только на компьютере. После публикации его можно будет найти по запросу «思源笔记» в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,7 +392,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Каталог"
+					"TextMarkTextContent": "Магазин"
 				},
 				{
 					"Type": "NodeText",

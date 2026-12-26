@@ -7,7 +7,7 @@
 		"id": "20240530101000-35bbvcx",
 		"title": "コンテンツブロックの種類",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-6nam42g",
 				"id": "20240530101000-n0tipvh",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -39,23 +39,30 @@
 			"Properties": {
 				"ID": "20240530101000-pyh5ez5",
 				"id": "20240530101000-qyiokg1",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブロックにポインターを重ねると、左側にアイコンが表示されます。アイコンを見ると、段落、見出し、リストなど、どの種類かが分かります。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 書式の実例は"
+					"Data": "ブロックの左側にあるアイコンはブロックの種類を表します。下の表と"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-3qhz7br",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "完全な Markdown のデモ"
+					"TextMarkTextContent": "書式の例"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を見比べてください。リスト項目内などでは一部のアイコンが省略されます。詳しくは"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-1u51q5t",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ブロックアイコンが見当たらないときは？"
 				},
 				{
 					"Type": "NodeText",
@@ -74,7 +81,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240530101000-7ed5u6l",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -118,7 +125,7 @@
 											"TextMarkType": "block-ref",
 											"TextMarkBlockRefID": "20240530101000-yy3nfa8",
 											"TextMarkBlockRefSubtype": "s",
-											"TextMarkTextContent": "メタタイプ"
+											"TextMarkTextContent": "分類"
 										}
 									]
 								}
@@ -1565,7 +1572,7 @@
 			"Properties": {
 				"ID": "20240530101000-rjjxxn8",
 				"id": "20240530101000-p035stn",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1613,7 +1620,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-flxhi3g",
-				"updated": "20260425180829"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1628,39 +1635,21 @@
 			"Properties": {
 				"ID": "20240530101000-xoe3vf6",
 				"id": "20240530101000-1gpo382",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "これは段落の例です。",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-pv98km6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-qa4b5rm",
-				"id": "20240530101000-pv98km6",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "段落の末尾で "
+					"Data": "この段落だけを参照できます。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "Shift+Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を押すと、新しい段落が始まります。"
+					"Data": " で改行すると、次の行も同じブロックに含まれます。"
 				}
 			]
 		},
@@ -1670,7 +1659,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-03pf2kg",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1699,7 +1688,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-btgqk1b",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1715,6 +1704,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "エクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フォーマット"
 				},
 				{
 					"Type": "NodeText",
@@ -1816,45 +1814,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-riwihza",
-				"updated": "20261211131818"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "テーブルブロック"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-u4j4agr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-tli0yir",
-				"id": "20240530101000-u4j4agr",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "段落で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を入力し、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "テーブル"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶと表を挿入できます。"
 				}
 			]
 		},
@@ -1939,38 +1904,6 @@
 			]
 		},
 		{
-			"ID": "20240818180047-hluqmta",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240818180047-hluqmta",
-				"updated": "20260222162348"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "セル内に改行を追加するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ を使用します。"
-				}
-			]
-		},
-		{
 			"ID": "20260222161957-z5l9kwc",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1989,7 +1922,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-me0hnn9",
-				"updated": "20261211131818"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2103,7 +2036,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-2g89sqb",
-				"updated": "20261211131818"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2131,12 +2064,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-udb0p1z",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "列の上や行の左のハンドルで列や行を選べます。離れた行や列を選ぶには上部のツールバーで複数選択をオンにします。セルの結合、書式、配置の変更は「詳細」から行えます。"
+					"Data": "離れた行や列を選ぶには、表のツールバーで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複数選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にしてから、各行や列のハンドルを選びます。"
 				}
 			]
 		},
@@ -2145,12 +2087,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-99sm3ym",
-				"updated": "20261204214035"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ページ幅に合わせる"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "列の境界をドラッグして幅を変えます。列を選択し「詳細」で内容に合わせるか均等幅にできます。表の幅をページに合わせる設定をオフにすると、元の列幅に戻ります。"
+					"Data": " を有効にすると表の幅が編集領域に合わせて変わります。無効にすると元の列幅に戻ります。"
 				}
 			]
 		},
@@ -2174,7 +2121,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-gsooq7j",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2208,6 +2155,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "表、データベース、音声、動画など未対応のブロックが混ざっていると、その種類を表示して貼り付け全体を中止します。レイアウトを保つには HTML、PDF、Word に書き出します。標準 Markdown では行内の内容だけが残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ejrior8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ejrior8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表のセルやデータベースのテキスト欄に音声・動画ファイルを直接挿入すると、ファイルへのリンクになります。再生プレーヤーを表示するには、表やデータベースの外の本文に挿入します。"
 				}
 			]
 		},
@@ -2257,7 +2218,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-3b4bvhu",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2315,7 +2276,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-jplysif",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2327,7 +2288,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-veodkk2",
-						"updated": "20261024163013"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2335,7 +2296,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-u4lkzdu",
-								"updated": "20261024163013"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2355,6 +2316,15 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "エディタ"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "高度"
 								},
 								{
 									"Type": "NodeText",
@@ -2418,7 +2388,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251230141957-1a2yhar",
-				"updated": "20251230162933"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2443,30 +2413,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20251230162932-9udtkk5",
-				"updated": "20251230162933"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "セル内に改行を追加するには、"
+					"Data": "これは"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-3eaevtp",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データベース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "です。テキスト欄の中で改行するには "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
+					"TextMarkTextContent": "Shift+Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ を使用します。"
+					"Data": " を使います。"
 				}
 			]
 		},
@@ -2476,7 +2448,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-qkndmzb",
-				"updated": "20250330192713"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2575,94 +2547,12 @@
 			]
 		},
 		{
-			"ID": "20240530101000-33n1c8b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-kj0f5mq",
-				"id": "20240530101000-33n1c8b",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "順序なしリストブロックは",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-yy3nfa8",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "コンテナブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "の一種です。",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-72ut0rq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ds0yoa9",
-				"id": "20240530101000-72ut0rq",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "順序なしリストブロックにはリスト項目ブロックのみを含めることができ、隣接する順序なしリストブロック同士の間隔は広くなります。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-knbkfqu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-knbkfqu",
-				"updated": "20250115145231"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リスト項目内で改行するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ を使用してください。"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-90qe1d4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-90qe1d4",
-				"updated": "20250330192715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2767,53 +2657,12 @@
 			]
 		},
 		{
-			"ID": "20240530101000-cdyxgvc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-jw5vay9",
-				"id": "20240530101000-cdyxgvc",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "順序付きリストブロックは"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-yy3nfa8",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "コンテナブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "の一種です。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-vjp7yla",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-pswk2t6",
-				"id": "20240530101000-vjp7yla",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "順序付きリストブロックにはリスト項目ブロックのみを含めることができ、隣接する順序付きリストブロック同士の間隔は広くなります。"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-go4k70s",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-go4k70s",
-				"updated": "20250330192728"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2932,62 +2781,12 @@
 			]
 		},
 		{
-			"ID": "20240530101000-ez50hve",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-qc2vrcl",
-				"id": "20240530101000-ez50hve",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "タスクリストブロックは",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-yy3nfa8",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "コンテナブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "の一種です。",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-zcx2t11",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ei1gf70",
-				"id": "20240530101000-zcx2t11",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "タスクリストブロックにはリスト項目ブロックのみを含めることができ、隣接するタスクリストブロック同士の間隔は広くなります。"
-				}
-			]
-		},
-		{
 			"ID": "20260921215916-odykie5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260921215916-odykie5",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3029,23 +2828,19 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-okp6gop",
-				"updated": "20261012014859"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "詳しくは "
-				},
-				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-1ev7xub",
+					"TextMarkBlockRefID": "20261226081200-ei84323",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "マインドマップブロック"
+					"TextMarkTextContent": "マインドマップの例と編集方法"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": "をご覧ください。"
 				}
 			]
 		},
@@ -3055,7 +2850,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-y5kx7kx",
-				"updated": "20251021231004"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3070,27 +2865,12 @@
 			"Properties": {
 				"ID": "20240530101000-kbfqli1",
 				"id": "20240530101000-1r5mv4q",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "項目の下に子項目を追加していくと、アウトライン形式のノートを作れます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-toywiyt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-j0m7qqq",
-				"id": "20240530101000-toywiyt",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リスト項目ブロックは"
+					"Data": "各項目は"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3101,22 +2881,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "の一種です。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-p3p6338",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-cxa17vk",
-				"id": "20240530101000-p3p6338",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リスト項目ブロックはリストブロックの中に含まれ、隣接するリスト項目ブロック同士の間隔は狭くなります。"
+					"Data": "で、個別に参照したり、別のリストに移動したりできます。項目同士の間隔は、別々のリストの間隔より狭くなります。"
 				}
 			]
 		},
@@ -3153,26 +2918,12 @@
 			]
 		},
 		{
-			"ID": "20251021231003-8yfhynt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20251021231003-8yfhynt",
-				"updated": "20251021231004"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リスト項目はリスト間で移動できます。"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-op92isk",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-op92isk",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3228,37 +2979,12 @@
 			]
 		},
 		{
-			"ID": "20240530101000-4k5tmx5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-4k5tmx5",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロック引用は"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-yy3nfa8",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "コンテナブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "の一種です。"
-				}
-			]
-		},
-		{
 			"ID": "20251209213140-klg8b5l",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251209213140-klg8b5l",
-				"updated": "20251209213509"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3272,7 +2998,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20251209213158-l1k56n4",
-				"updated": "20251209213308"
+				"updated": "20261226081200"
 			},
 			"CalloutType": "IMPORTANT",
 			"CalloutTitle": "Important",
@@ -3283,53 +3009,14 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20251209213259-uyrez9i",
-						"updated": "20251209213307"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "目立つメッセージです！"
+							"Data": "コールアウトを折りたたむと中のブロックはすべて隠れ、アイコンとタイトルだけが残ります。"
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20251209213308-0ypdp29",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20251209213308-0ypdp29",
-				"updated": "20251209213325"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "コールアウトブロックは"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-yy3nfa8",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "コンテナブロック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "の一種です。"
-				}
-			]
-		},
-		{
-			"ID": "20261218005121-k7frv4d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261218005121-k7frv4d",
-				"updated": "20261218005121"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "パソコンでは、コールアウトのタイトルバーにポインターを合わせ、ブロックアイコンの横にある三角形をクリックすると、コールアウトを折りたたんだり展開したりできます。モバイル端末ではタイトルバー右端の矢印をタップします。折りたたむと、アイコンとタイトルはそのままで、すべての子ブロックが非表示になります。"
 				}
 			]
 		},
@@ -3338,7 +3025,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-rmj1ui2",
-				"updated": "20260906202104"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -3353,12 +3040,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-q5thtxj",
-				"updated": "20260906202104"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タブブロックは内容をグループに分けて表示します。タイトルのクリックで切り替え、ドラッグで並べ替え、ダブルクリックで名前を変更できます。ブロックをドラッグしたままタブのタイトルで少し待つと、そのタブに切り替わります。上部または左側に配置でき、編集モードで選択したタブは保存・同期されます。編集をロックしたドキュメントでは、既定のタブを変更せず、閲覧位置をローカルに記憶します。"
+					"Data": "別のタブにブロックを移すには、移動先のタブ名にドラッグし、表示が切り替わってからドロップします。タブの中に"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905124213-ar71gu2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "別のタブグループ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "も置けます。"
 				}
 			]
 		},
@@ -3428,7 +3126,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260906003122-3mia0g1",
-				"updated": "20260906220233"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3443,12 +3141,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260906003122-azyooos",
-				"updated": "20260906220233"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タブごとにタイトルと本文があります。タイトルのスラッシュメニューやモバイルのプラスメニューから画像や添付ファイルを追加したり、新しい文書を作って参照したりできます。グループ全体のタスクモードはブロックアイコンのメニューの "
+					"Data": "タブ名には書式、画像、添付ファイル、ブロック参照を使えます。ブロックメニューの "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3466,7 +3164,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で切り替えます。"
+					"Data": " で各タブをタスクにできます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "タスクを無効にするか、タブのレイアウトを解除すると、各タブのタスク状態が消えます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " タイトルと本文は残ります。"
 				}
 			]
 		},
@@ -3476,7 +3183,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-cb0jgj8",
-				"updated": "20260928225427"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3491,36 +3198,15 @@
 			"Properties": {
 				"ID": "20240530101000-j4p2sh0",
 				"id": "20240530101000-dojzgfm",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "隣り合うブロックをまとめて、たとえば画像と説明文を左右に並べられます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-w1fylrz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-zpqqlvx",
-				"id": "20240530101000-w1fylrz",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "スーパーブロックは",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "スーパーブロックは、隣り合うブロックをまとめる"
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-yy3nfa8",
 					"TextMarkBlockRefSubtype": "s",
@@ -3528,10 +3214,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "の一種です。",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "です。例えば、画像と説明文を左右に並べられます。"
 				}
 			]
 		},
@@ -3713,7 +3396,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240530101000-gtx9sbs",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3728,39 +3411,15 @@
 			"Properties": {
 				"ID": "20240530101000-mbfq2gj",
 				"id": "20240530101000-5hg00zi",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメント全体もまたブロックです。",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-9pt3z47",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-vz4sede",
-				"id": "20240530101000-9pt3z47",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ドキュメントブロックは",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "ドキュメント自体も"
 				},
 				{
 					"Type": "NodeTextMark",
-					"Properties": {
-						"id": ""
-					},
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-yy3nfa8",
 					"TextMarkBlockRefSubtype": "s",
@@ -3768,10 +3427,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "の一種です。",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "です。段落と同じようにドキュメント全体を参照できます。"
 				}
 			]
 		},
@@ -3780,21 +3436,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-qxtaq27",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文書タイトルには、文字の書式のほか、画像、リンク、タグ、ブロック参照、インライン数式、メモ、ファイル注釈への参照を使えます。本文の上やモバイルのトップバーで編集できます。デスクトップでは文書ツリーで文書を選んで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "F2"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押しても名前を変更できます。本文をロックしていてもタイトルは編集できます。"
+					"Data": "文書タイトルには画像、リンク、タグ、ブロック参照、インライン数式、メモ、ファイル注釈の参照を入れられます。本文をロックしていてもタイトルは変更できます。"
 				}
 			]
 		},
@@ -3803,21 +3450,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-i41b4j9",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タイトルで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押すと本文に移り、名前変更ダイアログでは新しいタイトルが保存されます。文字の書式を変えるショートカットは使えますが、改行やブロックの変換はできません。"
+					"Data": "タイトルは改行できず、別の種類のブロックにも変換できません。ウェブページや複数のブロックから貼り付けると、段落の区切りは空白になります。"
 				}
 			]
 		},
@@ -3893,7 +3531,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-ah0zz8v",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3908,12 +3546,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163013-zhe5fk6",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カスタムブロックの表示や操作は、対応する"
+					"Data": "カスタムブロックの表示や操作には対応する"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3924,7 +3562,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "が提供します。利用するにはインストールして有効にしてください。プラグインが利用できない場合や、その環境で描画できない場合は、保存済みの元の内容が表示されます。プラグインを無効にしても、その内容は自動では削除されません。"
+					"Data": "が必要です。未インストール、無効、または実行環境が非対応の場合は保存済みの元の内容が表示されます。プラグインを無効にしても内容は残ります。"
 				}
 			]
 		},
@@ -3935,7 +3573,7 @@
 			"Properties": {
 				"ID": "20240530101000-f8xitg4",
 				"id": "20240530101000-yy3nfa8",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3947,10 +3585,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "コンテンツブロックのメタタイプ",
-					"Properties": {
-						"id": ""
-					}
+					"Data": "リーフブロックとコンテナブロック"
 				}
 			]
 		},
@@ -3960,12 +3595,30 @@
 			"Properties": {
 				"ID": "20240530101000-fcrdpb7",
 				"id": "20240530101000-jfogj0f",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コンテンツブロックは、論理的にリーフブロックとコンテナブロックに分けられます。リーフブロックは他のブロックを含めず、コンテナブロックは他のブロックを含めることができます:"
+					"Data": "段落、見出し、表などの"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "リーフブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "の中にはほかのブロックを置けません。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "コンテナブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "は複数のブロックをまとめられます。中に置けるブロックはコンテナの種類によって異なります。"
 				}
 			]
 		},
@@ -3975,7 +3628,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-jcermop",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3987,7 +3640,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-7th2d8c",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -3995,17 +3648,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-tnp4ixy",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "リストブロック"
-								},
-								{
 									"Type": "NodeText",
-									"Data": ": リスト項目ブロックのみを含めることができます"
+									"Data": "リストはリスト項目、タブブロックはタブ項目、マインドマップはノードで構成されます。各項目は対応するコンテナの中だけに置けます"
 								}
 							]
 						}
@@ -4020,7 +3668,7 @@
 					},
 					"Properties": {
 						"id": "20240530101000-rosbalv",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -4028,168 +3676,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-yryht7w",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "リスト項目ブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメントブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "以外の任意のブロックを含めることができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-5xtpdyw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-5xtpdyw",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-tw233jl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-tw233jl",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ブロック引用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": ドキュメントブロック以外の任意のブロックを含めることができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251209213337-t8ez8c7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251209213337-t8ez8c7",
-						"updated": "20251209213348"
-					},
-					"Children": [
-						{
-							"ID": "20251209213337-6apo2zd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251209213337-6apo2zd",
-								"updated": "20251209213348"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "コールアウトブロック: ドキュメントブロック以外の任意のブロックを含めることができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-bmti3rh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-bmti3rh",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-4yzepyv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-4yzepyv",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "スーパーブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメントブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "以外の任意のブロックを含めることができます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-qj9h8j9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-qj9h8j9",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-ak34l2s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-ak34l2s",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ドキュメントブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": "
-								},
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメントブロック"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "以外の任意のブロックを含めることができます"
+									"Data": "ドキュメント、リスト項目、引用、コールアウト、スーパーブロックには段落、画像、リストなどを置けます。ツリー上の子ドキュメントはそれぞれ独立したドキュメントです"
 								}
 							]
 						}
@@ -4204,7 +3696,7 @@
 					},
 					"Properties": {
 						"id": "20260906003122-wh1g93x",
-						"updated": "20260906003122"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -4212,40 +3704,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260906003122-vu4206u",
-								"updated": "20260906003122"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "タブブロック：タブ項目ブロックだけを格納できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260906003122-wkvs6ra",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260906003122-wkvs6ra",
-						"updated": "20260906003122"
-					},
-					"Children": [
-						{
-							"ID": "20260906003122-efb4636",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260906003122-efb4636",
-								"updated": "20260906003122"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "タブ項目ブロック：通常のコンテンツブロックや入れ子のタブブロックを格納できます"
+									"Data": "タブの本文には通常のブロックのほか、別のタブブロックを入れることもできます"
 								}
 							]
 						}
@@ -4260,7 +3724,7 @@
 					},
 					"Properties": {
 						"id": "20261016111305-185rt07",
-						"updated": "20261016111305"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -4268,40 +3732,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261016111305-542n4gi",
-								"updated": "20261016111305"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "マインドマップブロック：マインドマップ項目ブロックのみを格納できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016111305-nzg0rz2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261016111305-nzg0rz2",
-						"updated": "20261016111305"
-					},
-					"Children": [
-						{
-							"ID": "20261016111305-ml76y5v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016111305-ml76y5v",
-								"updated": "20261016111305"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "マインドマップ項目ブロック：通常のコンテンツブロックや入れ子のマインドマップを格納でき、リスト、リスト項目、マインドマップ項目ブロックを直接格納することはできません"
+									"Data": "マインドマップのノードには通常のブロックやマインドマップを入れられます。リスト、リスト項目、ほかのノードを直接入れることはできません"
 								}
 							]
 						}
@@ -4310,20 +3746,11 @@
 			]
 		},
 		{
-			"ID": "20240530101000-28sah71",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-seqo826",
-				"id": "20240530101000-28sah71",
-				"updated": "20240530101000"
-			}
-		},
-		{
 			"ID": "20261128153026-4wzkd56",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-4wzkd56",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4338,13 +3765,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261120112341-i1ns6br",
-				"updated": "20261128153038"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "スクロール中も先頭列を表示するには、ブロックアイコンのメニューで "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -4361,34 +3784,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選びます。見出し行も残すには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "見出し行を固定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " をオンにします。表示幅が狭いときの先頭列や、先頭列と次の列を結合したセルは表と一緒にスクロールします。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "見出し行の背景"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "見出し列の背景"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で背景と太字を切り替えられます。"
+					"Data": " を有効にしても、ウィンドウが狭い場合は先頭列が表と一緒にスクロールします。先頭列をまたぐ結合セルもスクロールします。見出し行と見出し列は個別に固定できます。"
 				}
 			]
 		},
@@ -4429,12 +3825,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022190543-t2a8r2z",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "行の下端をドラッグすると最小の高さを設定できます。モバイルでは境界をタップしてからハンドルをドラッグします。内容が増えると行は自動で広がります。最小の高さを解除するには行を選んで "
+					"Data": "行の境界をドラッグすると"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "行の最小の高さ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "が設定されます。内容が増えると行は高くなります。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4443,7 +3848,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を使います。標準 Markdown へのエクスポートでは行の高さが失われる場合があります。"
+					"Data": " で最小の高さを解除できます。標準 Markdown には行の高さの指定がありません。"
 				}
 			]
 		},
@@ -4452,7 +3857,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-5jnks5x",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4532,12 +3937,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-50pm0cm",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タイトルに複数のブロックを貼ると、空白で区切られます。文字の書式とリンクは残り、見出しレベルなどの属性は外れ、タスクの記号は文字になります。ウェブページから貼り付けた改行も空白になります。データベースの主キーでは、文書に紐付けても改行できます。主キーの編集と文書タイトルの変更は別の操作です。"
+					"Data": "タイトルに貼り付けると、文字の書式とリンクは残り、見出しレベルなどのブロック属性は削除され、タスク記号は通常の文字になります。文書に紐付けたデータベースの主キーで改行しても、文書タイトルは 1 行のままです。"
 				}
 			]
 		}

@@ -7,7 +7,7 @@
 		"id": "20240530101000-d31i9v5",
 		"title": "インポートとエクスポート",
 		"type": "doc",
-		"updated": "20261201183747"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-058gztf",
 				"id": "20240530101000-ouqp9ym",
-				"updated": "20261201183747"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -31,26 +31,172 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144007-a69i3bh",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "目的に合わせて形式を選びます。一般的なノートの取り込みには Markdown、ブロック属性やアセットを保持した SiYuan 文書の取り込みには .sy.zip、既存の Data エクスポートを現在のワークスペースに取り込む場合は Data を使います。Data は同じパスのファイルを上書きすることがあるため、実行前に注意事項を確認してください。"
+					"Data": "ワークスペースメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ移行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開きます。モバイルでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から開けます。一般的なノートには Markdown、思源の文書やブロック属性を保つには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".sy.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " フォルダー全体の移行には Data を選びます。Data の取り込みでは既存ファイルが上書きされる可能性があるため、先にバックアップしてください。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-cuv9a2y",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-cuv9a2y",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定の移行"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261201183305-ccj4o8n",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183305-ccj4o8n",
-				"updated": "20261201183305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定を引き継ぐには「設定のインポート」を選びます。確定する前にキャンセルできます。インポートすると現在の設定が上書きされます。テーマ、アイコン、プラグインとその設定、コードスニペットは別途移行してください。インポートが完了したらアプリを手動で起動し直してください。"
+					"Data": "設定だけを移す場合は、移行元の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アプリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定のエクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使い、移行先でアーカイブを読み込みます。確定すると該当する設定が上書きされます。完了後にアプリを開き直してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-qzo3kgt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qzo3kgt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定ファイルには表示言語、エディタの設定、平文の変数が含まれます。変数を含む設定を取り込むと移行先の変数が置き換わります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804185003-secvr04",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "シークレット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "は移行されません。共有前に変数の内容を確認してください。テーマ、アイコン、カスタムフォント、プラグインとその設定、コードスニペットは別途移行します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-z7xic79",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-z7xic79",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移行先のアカウント、画面ロックのパスワード、API トークン、同期設定、データリポジトリの鍵、暗号化ノートブックの鍵は保持されます。S3 と WebDAV の接続は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ移行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で個別に移行できます。詳しくは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-na9sys7",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "サードパーティのクラウドストレージへの接続"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参照してください。"
 				}
 			]
 		},
@@ -61,7 +207,7 @@
 			"Properties": {
 				"ID": "20240530101000-yv1nqub",
 				"id": "20240530101000-3sblps4",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -76,12 +222,12 @@
 			"Properties": {
 				"ID": "20240530101000-ol3e31k",
 				"id": "20240530101000-gtpeavm",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ドキュメントツリーで取り込み先のノートブックまたはドキュメントのメニューを開き、インポートから Markdown の項目を選びます。デスクトップのローカルファイル用の項目ではファイルまたはフォルダを選べます。アーカイブには Markdown .zip を使います。本文のファイルだけでなく、画像などのアセットも相対的なフォルダ構成を保って準備してください。ローカルアセットは、選択したフォルダ内に置いてください。単一ファイルを取り込む場合は、その Markdown ファイルが入っているフォルダ内に置きます。取り込み先で文書を開き、本文・画像・リンクを確認してから元の資料を整理します。"
+					"Data": "取り込み先のノートブックまたは親文書のメニューから Markdown ファイルや ZIP をインポートします。デスクトップ版ではフォルダーごと取り込めます。画像などの添付ファイルは選択したフォルダー内に置き、相対パスで指定してください。ファイルを 1 つだけ取り込む場合は、そのファイルと同じフォルダーかその下に置きます。"
 				}
 			]
 		},
@@ -226,18 +372,131 @@
 			]
 		},
 		{
+			"ID": "20261128144007-1f5tz21",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128144007-1f5tz21",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Markdown の脚注の変換"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261002211013-0k8wpj6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002211013-0k8wpj6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Markdown をインポートすると、[^note]: 形式の脚注定義は独立した番号付きリスト項目に、本文中の [^note] は上付きのブロック参照に変換されます。参照をクリックすると定義を開くことができ、定義のバックリンクから参照元のブロックに戻れます。脚注内の複数の段落は同じリスト項目内に保持されます。定義のない脚注はブロック参照に変換されません。コード例とエスケープされた脚注構文は、そのままのテキストとして保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-2x6oqbu",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-2x6oqbu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Obsidian Vault"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-dnw56ip",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-dnw56ip",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ローカルカーネルを使うデスクトップ版で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ移行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Obsidian Vault"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".obsidian"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " フォルダーを含む保管庫のルートを選びます。保管庫とワークスペースは別の場所に置き、どちらも他方の中に入れないでください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-mf63mgf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-mf63mgf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "確定前にファイル数、添付ファイルの容量、リンクに関する警告を確認してください。リンクや埋め込みの候補が複数あるときは最初の候補を使います。参照先が見つからない場合や未対応の構文では元の記述が残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ojaodvt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ojaodvt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "隠しファイル、シンボリックリンク、特殊ファイル、入れ子の保管庫はスキップされます。読み取り可能で参照されていない添付ファイルも取り込まれるため、未使用アセットを削除する前に確認してください。新しいノートブックに未完了の表示がある場合は、元の保管庫を残し、取り込まれた内容を確認してから再試行してください。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-ya71y3y",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"ID": "20240530101000-m3iop7z",
 				"id": "20240530101000-ya71y3y",
-				"updated": "20261201183747"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データ"
+					"Data": "Data のインポートとエクスポート"
 				}
 			]
 		},
@@ -246,27 +505,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-3x80zxy",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "現在のワークスペースをバックアップし、元の圧縮ファイルも残してください。Data に含まれるのは data フォルダだけです。設定、ファイル履歴、データリポジトリは含まれません。インポート先は現在のワークスペースです。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-742re4h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-jmu8i9e",
-				"id": "20240530101000-742re4h",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップまたはモバイルで "
+					"Data": "デスクトップ版とモバイル版の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -293,31 +537,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "インポート Data"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開き、思源の Data エクスポートで作成した ZIP ファイルを選びます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-57k5fbq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-leapim6",
-				"id": "20240530101000-57k5fbq",
-				"updated": "20261201183747"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同じ画面の "
+					"Data": " にある "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -335,109 +555,89 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " フォルダ全体を圧縮できます。インポート前に、置き換わるファイルを確認してください。"
+					"Data": " を ZIP にまとめられます。オンデマンドの場合は未取得のアセットを先にダウンロードします。設定、ファイル履歴、ローカルスナップショットも移すには"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-4p096e8",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ワークスペース全体"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "をバックアップします。"
 				}
 			]
 		},
 		{
-			"ID": "20240530101000-s0mdp8w",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20240530101000-742re4h",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-2vri4lt",
-				"id": "20240530101000-s0mdp8w",
-				"updated": "20261128144608"
+				"ID": "20240530101000-jmu8i9e",
+				"id": "20240530101000-742re4h",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20240530101000-dwv6ha9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-0y6ukfz",
-						"id": "20240530101000-dwv6ha9",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-46xxb2q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-5wsahq0",
-								"id": "20240530101000-46xxb2q",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "上書きを選ぶと、同じパスのファイルは圧縮ファイル内のものに置き換わります"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "移行先で現在のワークスペースをバックアップし、元の ZIP も保管してから、同じ設定画面の "
 				},
 				{
-					"ID": "20240530101000-vn363ju",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-cpew0h0",
-						"id": "20240530101000-vn363ju",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-4up1jts",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-4g6bdkj",
-								"id": "20240530101000-4up1jts",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "圧縮ファイルにだけあるファイルはワークスペースに追加されます"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "インポート Data"
 				},
 				{
-					"ID": "20240530101000-54kmig0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-7tqruw2",
-						"id": "20240530101000-54kmig0",
-						"updated": "20261128144608"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-myse8ej",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-6tgro8h",
-								"id": "20240530101000-myse8ej",
-								"updated": "20261128144007"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ワークスペースにだけあるファイルはそのまま残ります"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " を使います。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "パスが同じファイルは ZIP 内の版で上書きされます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ZIP にだけあるファイルは追加され、移行先にだけあるファイルはそのまま残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-57k5fbq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-leapim6",
+				"id": "20240530101000-57k5fbq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "両方に同じ ID のノートブックがあり、少なくとも一方が暗号化されていると競合が表示されます。既定の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "競合をスキップ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で除外されるのはそのノートブックだけです。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "ほかのファイルは同じパスに上書きされます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "競合を上書き"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶ前に ID を確認してください。暗号化の有無やデータキーが異なる場合は直接統合できません。"
 				}
 			]
 		},
@@ -446,12 +646,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020220502-x9fsafc",
-				"updated": "20261020225315"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Data.zip は別のワークスペースを作成せずに、現在のワークスペースを更新できます。インポート前にアーカイブを解析し、暗号化ノートブックが競合する場合は、初期選択の「競合をスキップ」、「競合を上書き」、またはキャンセルを選べます。画面の再読み込み前に、スキップしたノートブックの ID が結果に表示されます。実行前はキャンセルできます。処理中はキャンセルやダイアログの終了はできません。"
+					"Data": "暗号化された内容には対応するマスターパスワードが必要です。パスワード変更前のバックアップは、対応する過去のキーがあれば、現在のパスワードを変えずに読み込めます。取り込んだノートブックは再度ロックを解除してください。"
 				}
 			]
 		},
@@ -460,12 +660,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261020220502-196kynq",
-				"updated": "20261020220502"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "暗号化された内容のインポートには、互換性のあるマスターパスワードが必要です。パスワード変更前のバックアップは、互換性のある履歴キーを使用して読み取ることができ、現在のパスワードは元に戻りません。暗号化状態やデータキーが異なるノートブックは直接結合できません。上書きは同じパスのファイルを置き換え、取り込み先だけにあるファイルを保持し、削除を伝播しません。取り込まれた暗号化ノートブックはロックされたままなので、再度ロックを解除してください。"
+					"Data": "確定前ならキャンセルできます。書き込み中はキャンセルやダイアログを閉じる操作はできません。この端末の現在のワークスペースに保存した"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-6pmvitk",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "テンプレートの通信許可"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "も解除され、次回は再確認が必要です。"
 				}
 			]
 		},
@@ -474,12 +685,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183337-627fddx",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "画面の再読み込み後、取り込んだ文書とその添付ファイルを開き、本文と画像を確認します。競合をスキップした場合は、インポート結果と照らし合わせて、どのノートブックが元のままかを確認してください。"
+					"Data": "画面の再読み込み前に、スキップしたノートブックの ID が表示されます。ID を控え、再読み込み後にノートブック、ドキュメント、添付ファイルを照合してください。"
 				}
 			]
 		},
@@ -532,7 +743,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614201218-j16bj6l",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -546,17 +757,26 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614201218-7jwr68y",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".sy.zip"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データ移行"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " は SiYuan のネイティブドキュメント形式です。ドキュメントツリーで対象のノートブックまたはドキュメントを選択し、"
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "SiYuan .sy.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、アーカイブの種類が判別されます。文書の場合は開いているノートブックを選びます。特定の文書の下に取り込むには、親文書のメニューから "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -574,7 +794,50 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " からアーカイブを選択します。インポート後のドキュメントには、コンテンツ、設定で含めるよう指定したサブドキュメント、アセット、ブロック属性が保持されます。"
+					"Data": " を選びます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-gkdwi03",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-gkdwi03",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートブックのアーカイブを取り込むと新しいノートブックが作成されます。互いに参照する通常のノートブックは、文書ツリーで複数選択し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "SiYuan .sy.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でまとめて書き出せます。一緒に取り込み、ノートブック間の参照を確認します。暗号化データの移行は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-cryja01",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "暗号化ノートブック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参照してください。"
 				}
 			]
 		},
@@ -585,7 +848,7 @@
 			"Properties": {
 				"ID": "20240530101000-muh0lww",
 				"id": "20240530101000-jiji166",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -599,12 +862,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144007-ysg3prk",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "読むための共有には PDF、他のエディタでの編集には Markdown・HTML・Word、ブロック属性を保持した SiYuan 間の移動には .sy.zip を選びます。出力されたファイルを開き、内容とアセットを確認してください。子ドキュメントや関連ドキュメントも必要な場合は、先に以下の範囲設定を確認します。"
+					"Data": "閲覧用には PDF や画像、他のエディタで編集する場合は Markdown、HTML、Word が使えます。共有前に、子文書や関連文書、添付ファイルがどこまで含まれるか確認してください。"
 				}
 			]
 		},
@@ -678,12 +941,12 @@
 			"Properties": {
 				"ID": "20240530101000-wqqvu5b",
 				"id": "20240530101000-4nyaeqm",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "全文エクスポート"
+					"Data": "文書全体を書き出す"
 				}
 			]
 		},
@@ -693,190 +956,12 @@
 			"Properties": {
 				"ID": "20240530101000-cldbpl3",
 				"id": "20240530101000-g7coui7",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文書ツリーで文書を右クリックして "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エクスポート"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶか、エディター右上の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エクスポート"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開き、形式を選びます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-krjdyfw",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20240530101000-krjdyfw",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-rorhd9l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-rorhd9l",
-						"updated": "20261128144608"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-23vowg5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-23vowg5",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Markdown"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-styeilp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-styeilp",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-pep8adg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-pep8adg",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "PDF"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-tcf9jwd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-tcf9jwd",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-jmyjo59",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-jmyjo59",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "HTML"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-vo7peie",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-vo7peie",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-vkd0k2d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-vkd0k2d",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Word .docx"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614201224-obr35iz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614201224-obr35iz",
-						"updated": "20260614201224"
-					},
-					"Children": [
-						{
-							"ID": "20260614201224-9o67vwy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614201224-9o67vwy",
-								"updated": "20260614201224"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": ".sy.zip"
-								}
-							]
-						}
-					]
+					"Data": "Markdown .zip を展開するときは、文書とアセットの相対位置を保ってください。HTML (SiYuan) はエディターに近いレイアウトで、HTML (Markdown) は Markdown のプレビュー形式で出力します。スタイルや画像が表示されるよう、HTML を共有する際は出力先の関連ファイルも一緒に渡してください。"
 				}
 			]
 		},
@@ -885,7 +970,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614201227-7ux3rmo",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -895,7 +980,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 形式では、ドキュメントのコンテンツ、アセット、ブロック属性が保持されます。サブドキュメントと関連ドキュメントを含めるかどうかは、"
+					"Data": " には本文、アセット、ブロック属性が保持されます。書き出す前に "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -913,7 +998,93 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の各オプションによって決まります。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "参照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "子ドキュメントを含める"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "関連ドキュメントを含める"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を確認してください。関連文書には参照先やデータベースに紐付いた文書も含まれます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-09co6zg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-09co6zg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ローカルのデスクトップ版では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から EPUB、OPML、ODT、RTF、Org-Mode、AsciiDoc、reStructuredText、Textile、MediaWiki も選べます。Word などの形式には Pandoc を使います。別途インストールした Pandoc を使うには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Pandoc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で実行ファイルを指定します。"
 				}
 			]
 		},
@@ -922,12 +1093,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144007-c29roy8",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：エクスポートのレイアウト設定"
+					"Data": "書き出し時のレイアウト"
 				}
 			],
 			"HeadingLevel": 2
@@ -937,9 +1108,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261108001000-2b8324a",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Markdown のコピーや書き出しでは、既定で見出しの自動番号が省かれます。文書で有効にした番号を残すには、"
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -956,7 +1131,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の「Markdown エクスポートに見出しの自動番号を含める」は初期状態でオフです。文書やエディタの設定を変更せずに、Markdown のコピーとエクスポートでは番号を省略します。オンにすると、文書の自動番号が有効な場合に Markdown 出力に番号を含めます。コピーは保存済みの設定に従い、番号の確認画面は表示しません。他のエクスポート形式には影響しません。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フォーマット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Markdown エクスポートに見出しの自動番号を含める"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をオンにします。他の形式には影響しません。"
 				}
 			]
 		},
@@ -1054,68 +1247,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "デスクトップの PDF 出力では、前回の「ドキュメントタイトルを追加」の設定が引き継がれます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-9c8j2me",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-xxaupif",
-				"id": "20240530101000-9c8j2me",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "その他のレイアウト設定は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エクスポート"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " にあります。出力したファイルを開き、本文、画像、リンクを確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261128144007-1f5tz21",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128144007-1f5tz21",
-				"updated": "20261128144007"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：Markdown の変換規則"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261002211013-0k8wpj6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002211013-0k8wpj6",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Markdown をインポートすると、[^note]: 形式の脚注定義は独立した番号付きリスト項目に、本文中の [^note] は上付きのブロック参照に変換されます。参照をクリックすると定義を開くことができ、定義のバックリンクから参照元のブロックに戻れます。脚注内の複数の段落は同じリスト項目内に保持されます。定義のない脚注はブロック参照に変換されません。コード例とエスケープされた脚注構文は、そのままのテキストとして保持されます。"
 				}
 			]
 		}

@@ -6,137 +6,31 @@
 		"id": "20200924101200-gss5vee",
 		"title": "Navigate between content blocks",
 		"type": "doc",
-		"updated": "20261128151639"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210104091546-1flsvp0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091546-1flsvp0",
-				"updated": "20260809160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Link"
-				}
-			]
-		},
 		{
 			"ID": "20210104091546-cccr56d",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091546-cccr56d",
-				"updated": "20210302223903"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Links in a note can take you to a website or to another block in SiYuan."
-				}
-			]
-		},
-		{
-			"ID": "20210205173431-dis2g0v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210205173431-dis2g0v",
-				"updated": "20210428224830"
-			}
-		},
-		{
-			"ID": "20210428224834-ten8yt5",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20210428224834-ten8yt5",
-				"updated": "20221105220127"
-			},
-			"Children": [
-				{
-					"ID": "20210428224834-114qwev",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210428224834-114qwev"
-					},
-					"Children": [
-						{
-							"ID": "20210428224834-vbkml67",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210428224834-vbkml67"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Web links usually open in your browser"
-								}
-							]
-						}
-					]
+					"Data": "Follow a "
 				},
 				{
-					"ID": "20210428224834-dn1cwlq",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20210428224834-dn1cwlq",
-						"updated": "20221105220127"
-					},
-					"Children": [
-						{
-							"ID": "20210428224834-3i7y0fu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210428224834-3i7y0fu",
-								"updated": "20221105220127"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "A block "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20200924101256-f8b1sbi",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "reference"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " takes you to the source. The source’s backlinks lead back to your note"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "block reference"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to its source, then check the backlinks there to see which other notes use the same passage."
 				}
 			]
 		},
@@ -146,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428225947-bkizd86",
-				"updated": "20261128151654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -235,31 +129,16 @@
 			]
 		},
 		{
-			"ID": "20261105154152-q9zc4in",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261105154152-q9zc4in",
-				"updated": "20261128151654"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Global breadcrumb"
-				}
-			]
-		},
-		{
 			"ID": "20261105154152-ukxnob5",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105154152-ukxnob5",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable "
+					"Data": "To include parent documents and the notebook in the path, enable "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -268,7 +147,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in "
+					"Data": " under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -295,21 +174,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to show the notebook and parent documents before the current document and block path. It is off by default. The desktop path and mobile breadcrumb menu show the same hierarchy."
-				}
-			]
-		},
-		{
-			"ID": "20261105154152-ehgvfln",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105154152-ehgvfln",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On desktop, click a parent document to open it; the adjacent arrow lets you choose a child. On mobile, tapping a parent shows its children: choose Open to open the parent itself. Documents without children open directly."
+					"Data": ". On a phone, tapping a parent first lists its children. Choose Open to view the parent itself."
 				}
 			]
 		},
@@ -319,7 +184,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101210-zwf8ags",
-				"updated": "20261024160716"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -347,27 +212,20 @@
 			]
 		},
 		{
-			"ID": "20210205173507-dhy0k9l",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210205173507-dhy0k9l"
-			}
-		},
-		{
 			"ID": "20210428225309-l9hqxpz",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210428225309-l9hqxpz",
-				"updated": "20261024160716"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Click a node to open its block. Hold "
+					"Data": "On desktop, hold "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Ctrl"
 				},
 				{
@@ -376,12 +234,12 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Command"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " on macOS) while clicking to open a floating preview."
+					"Data": " on macOS) and click a graph node to preview its block in a pop-up."
 				}
 			]
 		},
@@ -391,7 +249,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101210-3qfiiat",
-				"updated": "20261030083650"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -455,84 +313,84 @@
 			]
 		},
 		{
-			"ID": "20210104091546-2gmpeq4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20230429120050-7kwyta0",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091546-2gmpeq4",
-				"updated": "20260810212846"
+				"id": "20230429120050-7kwyta0",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Links"
+					"Data": "In the desktop backlinks panel, hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and click a block icon to open the original in context."
 				}
 			]
 		},
 		{
-			"ID": "20210908144725-sfn6vd8",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261020212341-idextig",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210908144725-sfn6vd8",
-				"updated": "20260810212846"
+				"id": "20261020212341-idextig",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20210908144725-so6cwba",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210908144725-so6cwba",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20210908144725-cgcu1ut",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210908144725-cgcu1ut",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Hover over a source document or the block icon of backlink content in the backlink list to preview it"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "With "
 				},
 				{
-					"ID": "20210908144725-sg5v7te",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210908144725-sg5v7te",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20210908144725-q0swjhw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210908144725-q0swjhw",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Click a source document to expand its context, then click a referenced block in the context to jump to it"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Show the backlinks panel at the bottom of the document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " enabled, the panel below the document lists both backlinks and mentions. It hides automatically when both lists are empty."
 				}
 			]
 		},
@@ -541,7 +399,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260909204559-73o59yg",
-				"updated": "20260909204559"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -552,16 +410,16 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20260909204559-f1dn9z9",
+			"ID": "20260909204559-0r03n3w",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260909204559-f1dn9z9",
-				"updated": "20260909204559"
+				"id": "20260909204559-0r03n3w",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the backlinks below a document or in the sidebar, open "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -570,21 +428,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to filter sources or collapse entries by block type. These settings are saved differently."
-				}
-			]
-		},
-		{
-			"ID": "20260909204559-0r03n3w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260909204559-0r03n3w",
-				"updated": "20260909204559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Filters for daily notes or notebooks and exclusions for the current document or references are temporary. They apply only to the open panel."
+					"Data": ", filtering by daily note or notebook, excluding the current document and excluding specific references are temporary changes to the current panel."
 				}
 			]
 		},
@@ -612,12 +456,96 @@
 			]
 		},
 		{
+			"ID": "20261022133332-4f7jodf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-4f7jodf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Filter backlinks by database fields"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-rl5m4fh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-rl5m4fh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the sidebar or at the bottom of a document, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Filter backlink sources"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Database fields"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the backlinks panel. Choose a database to see only sources linked to it."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-bsi0cti",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-bsi0cti",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use field conditions to narrow the list. These filters leave database views and mentions unchanged."
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-hnpzneg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-hnpzneg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To clear only the database conditions, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the database menu. Other source filters remain active."
+				}
+			]
+		},
+		{
 			"ID": "20210106204950-gjw62fp",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210106204950-gjw62fp",
-				"updated": "20261030083650"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -691,31 +619,16 @@
 			]
 		},
 		{
-			"ID": "20261128151639-t3gpd08",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151639-t3gpd08",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Reference: path icons"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128151639-dug30g7",
+			"ID": "20261226081200-ji6ujd3",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128151639-dug30g7",
-				"updated": "20261128151639"
+				"id": "20261226081200-ji6ujd3",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Under "
+					"Data": "If a title or alias produces too many irrelevant results, add it to "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -738,20 +651,29 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Behavior"
+					"TextMarkTextContent": "Bidirectional Links"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", turn on "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Hide breadcrumb icons"
+					"TextMarkTextContent": "Backlink mention keyword exclusion list"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to show just the text for labeled items. Icon-only items and arrows remain visible. On desktop you can still hover to preview a document or block."
+					"Data": ". Separate complete terms with line breaks or commas. Enclose regular expressions in slashes. For example, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/^[0-9]+$/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " excludes terms that consist only of digits."
 				}
 			]
 		}

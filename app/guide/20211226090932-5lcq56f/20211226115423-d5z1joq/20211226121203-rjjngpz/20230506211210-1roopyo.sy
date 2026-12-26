@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230506211210-1roopyo",
-		"title": "外掛",
+		"title": "外掛與集市",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230506211224-qhnwy60",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230506211224-qhnwy60",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20230506211224-e8zojdm",
 			"Type": "NodeParagraph",
@@ -69,12 +54,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506211224-q293o5x",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "安裝集市套件"
 				}
 			]
 		},
@@ -83,7 +68,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506211224-uqq704u",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -106,34 +91,165 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " 中可以安裝外掛、主題、圖示、範本與小工具。第三方擴充功能可能讀取或修改筆記，請只安裝來源可信的套件。"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-qgfk3b8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-qgfk3b8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "已有集市套件的 ZIP 檔案時，在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外掛"
+					"TextMarkTextContent": "已下載"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中安裝外掛，再到 "
+					"Data": " 中選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
+					"TextMarkTextContent": "安裝本機套件"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "，不需要解壓縮。單一壓縮檔上限為 128 MiB。思源會根據 ZIP 根目錄或唯一頂層資料夾中的資訊清單辨識套件類型。若已安裝同名套件，確認更新會取代本機版本。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-2lpiipf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-2lpiipf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "外掛儲存在工作空間的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中。同步到另一台裝置後，如果該裝置上的思源版本過舊，外掛不會載入，啟用設定仍會保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261108053000-ubokh04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108053000-ubokh04",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果不想讓某個外掛隨「全部更新」一起升級，可以在更新清單中為它開啟「略過全部更新」。你仍可單獨更新它。主題、圖示、範本和掛件也能這樣設定。這項偏好只儲存在目前裝置的工作空間中。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-4xs436q",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-4xs436q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "集市篩選和排序"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-9mgy2ah",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-9mgy2ah",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "線上清單裡找不到某個套件時，請檢查是否開啟了 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "集市"
+					"TextMarkTextContent": "隱藏版本不支援的套件"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "隱藏平台不相容的套件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。兩項預設不勾選，可以分別或同時啟用。篩選條件按套件類型儲存，不影響已下載和更新清單。"
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-cv5acqo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-cv5acqo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "發布時間降序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "發布時間升序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 都按套件在集市的首次收錄時間排序。缺失或無效的時間排在末尾。"
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-2th90kk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-2th90kk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -151,30 +267,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用或停用。外掛儲存在 "
+					"Data": " 中，清空搜尋框並選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空間/data/plugins/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自訂排序"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。如果目前裝置的思源版本過舊，集市會提示所需版本。這台裝置會暫時略過載入，並保留已同步的啟用設定。"
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-qgfk3b8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-qgfk3b8",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各外掛程式的入口和支援平台不同，詳見外掛程式說明。"
+					"Data": " 後才能調整順序。除了拖曳控點，也可以讓控點取得焦點後用上下方向鍵移動。順序只儲存在本機，啟用、停用或更新外掛都不會變更它的位置。"
 				}
 			]
 		},
@@ -183,12 +285,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128150301-u1uyurd",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "更新與停用"
+					"Data": "停用與解除安裝有何不同？"
 				}
 			],
 			"HeadingLevel": 2
@@ -208,16 +310,27 @@
 			]
 		},
 		{
-			"ID": "20261108053000-ubokh04",
+			"ID": "20261226081200-vrajmmu",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261108053000-ubokh04",
-				"updated": "20261128150307"
+				"id": "20261226081200-vrajmmu",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果不想讓某個外掛隨「全部更新」一起升級，可以在更新清單中為它開啟「略過全部更新」。你仍可單獨更新它。主題、圖示、範本和掛件也能這樣設定。這項偏好只儲存在目前裝置的工作空間中。"
+					"Data": "啟用外掛後介面異常或無法進入設定時，可用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226115227-r1rty9v",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "安全模式排查"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -227,7 +340,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506211224-p7vkirt",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -241,18 +354,29 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506211224-n2giwy1",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "請參考"
+					"Data": "開發外掛可從 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "社區集市倉庫"
+					"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+					"TextMarkTextContent": "siyuan-note/plugin-sample"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開始。檔案存取與上架要求請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240317202230-l8duv3r",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "擴充開發"
 				},
 				{
 					"Type": "NodeText",

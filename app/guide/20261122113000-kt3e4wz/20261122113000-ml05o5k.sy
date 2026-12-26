@@ -7,7 +7,7 @@
 		"id": "20261122113000-ml05o5k",
 		"title": "Оптимизация производительности",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -421,12 +421,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-0s4iga6",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Оптимизация индекса"
+					"Data": "Оптимизировать или перестроить индекс?"
 				}
 			]
 		},
@@ -435,12 +435,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-npr6z8z",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для периодической оптимизации индекса выберите "
+					"Data": "Откройте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -467,12 +467,57 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": ". Команда "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Оптимизация индекса"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " проверит и уплотнит текущий индекс. Если часть результатов отсутствует, проверьте область поиска, типы блоков и правила исключения. Если существующий документ всё ещё не находится, попробуйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Перестроить индекс"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". На большом объёме данных это займёт время."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jtv8hyi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jtv8hyi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для текста вложений и истории файлов используются отдельные индексы. Если не хватает только этих результатов, перестройте нужный индекс по инструкции в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-5tsxb2p",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Поиск по содержимому файлов ресурсов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "История данных"
 				},
 				{
 					"Type": "NodeText",

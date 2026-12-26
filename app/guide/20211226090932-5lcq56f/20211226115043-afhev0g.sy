@@ -7,128 +7,21 @@
 		"id": "20211226115043-afhev0g",
 		"title": "資料安全",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211226115155-regsto0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226115155-regsto0",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20211226115155-pjw3jlt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226115155-pjw3jlt",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想保護好筆記，先考慮兩個問題。"
-				}
-			]
-		},
-		{
-			"ID": "20211226115155-2bnjxep",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211226115155-2bnjxep",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"ID": "20211226115155-r4hwqlr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226115155-r4hwqlr",
-						"updated": "20230422123349"
-					},
-					"Children": [
-						{
-							"ID": "20211226115155-n4d8iqg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226115155-n4d8iqg",
-								"updated": "20230422123349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "如果誤刪筆記或裝置損壞，能從哪裡"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20230422120236-58nari9",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "找回資料"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "？"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226115155-0r6gtqb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226115155-0r6gtqb",
-						"updated": "20261024161440"
-					},
-					"Children": [
-						{
-							"ID": "20211226115155-tqfo7hf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226115155-tqfo7hf",
-								"updated": "20261024161440"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "誰能看到或修改筆記？"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
 		{
 			"ID": "20211226115155-ckjrbi2",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-ckjrbi2",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "普通筆記本的本地儲存"
+					"Data": "誰能看到本機的筆記？"
 				}
 			]
 		},
@@ -137,12 +30,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115155-1b2wvyo",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一般筆記本的文件和資源檔案以明文儲存在本機。有權讀取這些檔案的人和軟體都能看到內容。磁碟損壞時，儲存在同一磁碟上的筆記和備份可能一起遺失。"
+					"Data": "一般筆記本的文件、附件及檔案歷史以明文儲存在本機。能讀取這些檔案的人和軟體都能看到內容。鎖屏密碼只限制進入思源，無法保護在思源以外直接開啟的檔案。"
 				}
 			]
 		},
@@ -168,17 +61,31 @@
 			]
 		},
 		{
+			"ID": "20220626214021-07gbtjr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220626214021-07gbtjr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一旦他人控制了存放筆記的裝置，就可能讀到原文、拿到金鑰，也可能修改或刪除本機資料。"
+				}
+			]
+		},
+		{
 			"ID": "20211226115155-jq28hup",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-jq28hup",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "端到端加密"
+					"Data": "雲端副本如何加密？"
 				}
 			]
 		},
@@ -187,32 +94,105 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226115155-04oj3rp",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "雲端同步的快照採用"
+					"Data": "同步和備份的快照採用"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211227210109-0f92zh2",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "端到端加密"
+					"TextMarkTextContent": "端對端加密"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。資料倉庫金鑰以 Base64 編碼儲存在本機的 "
+					"Data": "。還原時需要原來的資料倉庫金鑰。上傳到圖床的檔案和傳送到雲端收件箱的內容不在快照的加密範圍內。"
+				}
+			]
+		},
+		{
+			"ID": "20220626214021-h6pm7s8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220626214021-h6pm7s8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "有讀取權限的人可以複製雲端的加密檔案，也可能透過索引和網路流量推測出資料量。沒有金鑰，仍然無法直接讀出筆記正文。"
+				}
+			]
+		},
+		{
+			"ID": "20220626214021-oxtgu33",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220626214021-oxtgu33",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "擁有雲端寫入權限的人可以變更或刪除雲端副本。遭竄改的加密資料可能無法解密。請在其他裝置或儲存媒體另留一份"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空間/conf/conf.json"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230422120236-58nari9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "可還原的備份"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中。任何能讀取這個檔案的人都可以還原金鑰，請保護好裝置和設定檔。倉庫金鑰與加密筆記本的主密碼和金鑰備份各有用途，不能互相替代。"
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20220626214021-in5zyhv",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220626214021-in5zyhv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同步時怎樣保護資料？"
+				}
+			]
+		},
+		{
+			"ID": "20261122184916-frdx8hp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122184916-frdx8hp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "請選擇可信的 WebDAV 服務，並用 HTTPS 連線。明文 HTTP 無法驗證伺服器身分，也無法保證傳輸內容未被改動。如果同步清單遭到篡改，本機筆記可能被誤刪。"
+				}
+			]
+		},
+		{
+			"ID": "20220626214021-v7wq31z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220626214021-v7wq31z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "網路連線被劫持時，使用者 ID 等資訊可能洩露，傳輸的資料也可能遭到破壞，導致同步失敗。"
 				}
 			]
 		},
@@ -222,12 +202,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115155-b3gy3p8",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "怎樣保管備份和金鑰？"
+					"Data": "分開保管金鑰"
 				}
 			]
 		},
@@ -237,7 +217,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226115155-z39qt19",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -249,7 +229,7 @@
 					},
 					"Properties": {
 						"id": "20211226115155-h7jnnu0",
-						"updated": "20220703223919"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -257,12 +237,39 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226115155-vyt8fzz",
-								"updated": "20220703223919"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "定期備份，至少保留 3 份資料，分放在兩種儲存媒體上，其中 1 份儲存在異地"
+									"Data": "資料倉庫金鑰以 Base64 編碼儲存在工作空間的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "conf/conf.json"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 中。能讀取這個檔案的人可以還原金鑰。請勿直接分享該檔案。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226123302-akitvb1",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "匯出設定"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "會排除倉庫金鑰。若要在其他裝置上還原快照，請另外儲存"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220615120134-y8wnvbq",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "倉庫金鑰"
 								}
 							]
 						}
@@ -277,7 +284,7 @@
 					},
 					"Properties": {
 						"id": "20211226115155-80w2cr0",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -285,351 +292,27 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226115155-6y3o6jb",
-								"updated": "20261016111431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "重要的密碼和金鑰可以存入密碼管理員，也可以離線保管"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-in5zyhv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220626214021-in5zyhv",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同步時怎樣保護資料？"
-				}
-			]
-		},
-		{
-			"ID": "20261122184916-frdx8hp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122184916-frdx8hp",
-				"updated": "20261122184916"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "請選擇可信的 WebDAV 服務，並用 HTTPS 連線。明文 HTTP 無法驗證伺服器身分，也無法保證傳輸內容未被改動。如果同步清單遭到篡改，本機筆記可能被誤刪。"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-viqft4z",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20220626214021-viqft4z",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "加密保護有哪些前提？"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-x8i173y",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626214021-x8i173y",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"ID": "20220626214021-7gox8eu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-7gox8eu",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-2wsjz7h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-2wsjz7h",
-								"updated": "20220626214021"
-							},
-							"Children": [
+									"Data": "加密筆記本另有主密碼和金鑰備份，兩者都無法用資料倉庫金鑰取代。請依照"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260907120000-crytw01",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "加密筆記本"
+								},
 								{
 									"Type": "NodeText",
-									"Data": "儲存原文和金鑰的裝置及作業系統可信"
+									"Data": "中的說明另存金鑰備份，將主密碼單獨存入密碼管理器或離線保管"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20220626214021-ergkh2g",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-ergkh2g",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-hao852y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-hao852y",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "只有你或你授權的人能拿到金鑰"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-g0xbo70",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-g0xbo70",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-tblyjo1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-tblyjo1",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要從雲端復原資料，雲端副本還必須完整可用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-xdngup7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-xdngup7",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-lebj0c9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-lebj0c9",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "AES-GCM 演算法仍然安全，金鑰也沒有被猜中或破解"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-75a1qb0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20220626214021-75a1qb0",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "雲端的加密資料能被讀取或改動嗎？"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-gz8p50i",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220626214021-gz8p50i",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"ID": "20220626214021-6mh42fa",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-6mh42fa",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-3268c0b",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-3268c0b",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "還原筆記正文需要正確的資料倉庫金鑰"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220626214021-6qmxb8n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220626214021-6qmxb8n",
-						"updated": "20220626214021"
-					},
-					"Children": [
-						{
-							"ID": "20220626214021-b8dnd5h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220626214021-b8dnd5h",
-								"updated": "20220626214021"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "加密資料一旦被篡改，就無法正常解密"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-k0l9w1q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20220626214021-k0l9w1q",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "別人還能看到哪些資訊？"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-h6pm7s8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626214021-h6pm7s8",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "有讀取權限的人可以複製雲端的加密檔案，也可能透過索引和網路流量推測出資料量。沒有金鑰，仍然無法直接讀出筆記正文。"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-v7wq31z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626214021-v7wq31z",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "網路連線被劫持時，使用者 ID 等資訊可能洩露，傳輸的資料也可能遭到破壞，導致同步失敗。"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-v89v1l5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20220626214021-v89v1l5",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "裝置遭人控制或雲端副本遭刪除時"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-07gbtjr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626214021-07gbtjr",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "一旦他人控制了存放筆記的裝置，就可能讀到原文、拿到金鑰，也可能修改或刪除本機資料。"
-				}
-			]
-		},
-		{
-			"ID": "20220626214021-oxtgu33",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220626214021-oxtgu33",
-				"updated": "20220626214021"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "有雲端寫入權限的人也可能改動或刪除雲端副本。請在其他裝置或儲存媒體上另留一份備份。"
 				}
 			]
 		}

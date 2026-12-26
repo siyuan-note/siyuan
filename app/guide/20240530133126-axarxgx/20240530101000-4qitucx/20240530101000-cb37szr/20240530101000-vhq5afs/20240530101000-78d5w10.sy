@@ -7,7 +7,7 @@
 		"id": "20240530101000-78d5w10",
 		"title": "アセットホスティング",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,12 +16,23 @@
 			"Properties": {
 				"ID": "20240530101000-k6lplay",
 				"id": "20240530101000-h0v1ctx",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "画像付きのノートを WeChat 公式アカウントや Zhihu、Yuque で公開する場合は、先にリソースファイルをアップロードします。ノートを貼り付けると、各サービスのエディターがファイルを取得します。"
+					"Data": "WeChat 公式アカウント、知乎、語雀にノートを貼り付けるには、貼り付け先のエディターから画像にアクセスできる必要があります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-vhq5afs",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "クラウドサービス"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "に登録すると、あらかじめアセットをホスティングサービスにアップロードできます。"
 				}
 			]
 		},
@@ -30,37 +41,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-19gpnme",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "外部に共有できるファイルだけをアップロードしてください。暗号化バックアップには使えません。アップロードしたファイルを削除しても、他のサービスが取得したコピーは残ります。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-5ng7hla",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-y3gd7mc",
-				"id": "20240530101000-5ng7hla",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "ドキュメントと"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-1vvnhju",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "埋め込みクエリ"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "が参照するアセットを確認してください。検索結果の添付ファイルもアップロードされる場合があります。ホスティングには同期やバックアップの暗号化は適用されません。削除しても外部サービスが保存したコピーは残ります。"
 				}
 			]
 		},
@@ -71,7 +68,7 @@
 			"Properties": {
 				"ID": "20240530101000-6eb90o9",
 				"id": "20240530101000-0z5wh2a",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -84,7 +81,7 @@
 					"Properties": {
 						"ID": "20240530101000-rxadxva",
 						"id": "20240530101000-0vcuo8g",
-						"updated": "20261016202856"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -93,12 +90,12 @@
 							"Properties": {
 								"ID": "20240530101000-weh0maq",
 								"id": "20240530101000-1pybwrk",
-								"updated": "20261016202856"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "他のプラットフォームからクラウド上の画像ホスティングサービスが提供する外部リンクを使用しないでください。これらのアドレスは不安定で、ドメイン変更により利用できなくなる可能性があります"
+									"Data": "ホスティングのドメインが変わることがあるため、画像の URL を恒久的なリンクとして使わないでください"
 								}
 							]
 						}
@@ -143,12 +140,12 @@
 			"Properties": {
 				"ID": "20240530101000-rd42um3",
 				"id": "20240530101000-5rrdfrz",
-				"updated": "20260803165744"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使い方"
+					"Data": "外部サービスへのコピー"
 				}
 			]
 		},
@@ -161,7 +158,7 @@
 			"Properties": {
 				"ID": "20240530101000-fcjevz0",
 				"id": "20240530101000-w9xuy3u",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -176,7 +173,7 @@
 					"Properties": {
 						"ID": "20240530101000-iknrpyk",
 						"id": "20240530101000-2g1xzbb",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -185,12 +182,12 @@
 							"Properties": {
 								"ID": "20240530101000-10mwf79",
 								"id": "20240530101000-yxeujy4",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "エディタの右上にある "
+									"Data": "ドキュメント右上の "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -199,7 +196,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ メニューから、"
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -208,39 +205,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を選択します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-pfgcrvs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"ID": "20240530101000-flwv030",
-						"id": "20240530101000-pfgcrvs",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-vc2njp3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-0thes2v",
-								"id": "20240530101000-vc2njp3",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "同じメニューで "
+									"Data": " を選び、完了後に同じメニューから "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -261,13 +226,13 @@
 					"ListData": {
 						"Typ": 1,
 						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"Marker": "Mi4=",
+						"Num": 2
 					},
 					"Properties": {
 						"ID": "20240530101000-tgsvla7",
 						"id": "20240530101000-ypn2358",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -318,28 +283,30 @@
 			"Properties": {
 				"ID": "20240530101000-axpb2on",
 				"id": "20240530101000-gur67bm",
-				"updated": "20260803165744"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://liuyun.io/settings/file?type=3",
-					"TextMarkTextContent": "[LiuYun] - [設定] - [ファイル] - [ノート]"
+					"TextMarkTextContent": "LiuYun",
+					"TextMarkAHref": "https://liuyun.io/settings/file?type=3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でファイルを削除すると、ストレージの空き容量はすぐに増えます。CDN キャッシュが 30 日後に失効するまで、元のリンクからファイルを開けることがあります。"
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "LianDi",
+					"TextMarkAHref": "https://ld246.com/settings/file?type=3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のファイル設定で削除すると、空き容量はすぐに増えます。CDN のキャッシュが 30 日後に失効するまで、元のリンクが使える場合があります。"
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-xnvsy4q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-thkqbl6",
-				"id": "20240530101000-xnvsy4q"
-			}
 		}
 	]
 }

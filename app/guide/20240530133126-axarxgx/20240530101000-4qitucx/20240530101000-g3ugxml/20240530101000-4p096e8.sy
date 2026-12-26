@@ -7,37 +7,21 @@
 		"id": "20240530101000-4p096e8",
 		"title": "ワークスペース",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-oh486c7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-gqs8hs9",
-				"id": "20240530101000-oh486c7",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-y7usskn",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-czd88sw",
 				"id": "20240530101000-y7usskn",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ワークスペースは、思源がノートを保存するフォルダーです。ノートの添付ファイルや履歴、設定もここに入ります。"
+					"Data": "ワークスペースはノート、添付ファイル、履歴、設定を保存するフォルダーです。切り替えてもノートは移動しません。同じワークスペースを同時に使えるカーネルは 1 つだけです。"
 				}
 			]
 		},
@@ -46,84 +30,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144423-hf95esw",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "用途ごとにデータ・履歴・設定を分けたい場合は、ワークスペースを分けます。同じデータの中で分類するだけなら、まずノートブックやドキュメントを使ってください。ワークスペースを切り替えても、元の内容が移動先へ移されるわけではありません。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-rywrm2a",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-llnnpyn",
-				"id": "20240530101000-rywrm2a",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-cep79gw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-rnjcycl",
-						"id": "20240530101000-cep79gw",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-4bu8y2w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-mobcj37",
-								"id": "20240530101000-4bu8y2w",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ワークスペースごとにフォルダがあり、切り替えてもノートは移動しません"
-								}
-							]
-						}
-					]
+					"Data": "ノートの整理には"
 				},
 				{
-					"ID": "20240530101000-s39m1ht",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-j58qio1",
-						"id": "20240530101000-s39m1ht",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-f0wc8dv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-0cvaf4i",
-								"id": "20240530101000-f0wc8dv",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "同じワークスペースを同時に使用できるカーネルは一つだけです"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-en119g4",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ノートブックとドキュメント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を使います。仕事用と個人用で設定や履歴も分けたい場合は、ワークスペースを別々に作ります。"
 				}
 			]
 		},
@@ -134,7 +57,7 @@
 			"Properties": {
 				"ID": "20240530101000-dy3las4",
 				"id": "20240530101000-c9x0nlh",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -150,7 +73,7 @@
 			"Properties": {
 				"ID": "20240530101000-dhcolxj",
 				"id": "20240530101000-y2rv8ja",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -163,7 +86,7 @@
 					"Properties": {
 						"ID": "20240530101000-req2wqr",
 						"id": "20240530101000-zwpmazv",
-						"updated": "20261128144608"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -172,12 +95,21 @@
 							"Properties": {
 								"ID": "20240530101000-329zfla",
 								"id": "20240530101000-jr5t0r5",
-								"updated": "20261016112115"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ版では画面左上にあるドロップダウンメニューから複数のワークスペースを開けます"
+									"Data": "デスクトップ版では、左上のメニューの "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "ワークスペース"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " から複数のワークスペースを同時に開けます"
 								}
 							]
 						}
@@ -193,7 +125,7 @@
 					"Properties": {
 						"ID": "20240530101000-x400lts",
 						"id": "20240530101000-26qtta1",
-						"updated": "20261016112115"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -202,12 +134,12 @@
 							"Properties": {
 								"ID": "20240530101000-i8yieo6",
 								"id": "20240530101000-owkbmon",
-								"updated": "20261016112115"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "モバイルでは "
+									"Data": "モバイル版では "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -225,7 +157,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で切り替え先を選択。新規作成、追加、削除は "
+									"Data": " で切り替えを確定してから思源を開き直します。追加や削除は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -234,25 +166,11 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " から行う"
+									"Data": " から行います"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261128144423-bb93qke",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144423-bb93qke",
-				"updated": "20261128144423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "モバイルでは切り替えを確定した後、SiYuan を開き直すと選択したワークスペースに移ります。"
 				}
 			]
 		},
@@ -262,7 +180,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261021005120-tctin10",
-				"updated": "20261021005205"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -276,205 +194,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-1ivo4l4",
-				"updated": "20261021005205"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "デスクトップ版では、ワークスペースの名前はフォルダ名と同じです。思源を終了してから、ファイルマネージャーで変更してください。ワークスペースのフォルダ全体の名前を変更するだけでよく、中身を空にしたり、データを移行したりする必要はありません。"
-				}
-			]
-		},
-		{
-			"ID": "20261021005120-ytt1xxx",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Tight": true,
-				"Start": 1,
-				"Delimiter": 46
-			},
-			"Properties": {
-				"id": "20261021005120-ytt1xxx",
-				"updated": "20261021005205"
-			},
-			"Children": [
-				{
-					"ID": "20261021005120-y6biwwg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261021005120-y6biwwg",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-mwa0aki",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-mwa0aki",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "画面左上のメニューの "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ワークスペース"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で対象のワークスペースを見つけ、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ファイルの場所を開く"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選択してフォルダの場所を確認する"
-								}
-							]
-						}
-					]
+					"Data": "デスクトップ版ではフォルダー名がワークスペース名になります。"
 				},
 				{
-					"ID": "20261021005120-82t58c5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261021005120-82t58c5",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-gwlbsnc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-gwlbsnc",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "画面左上のメニューの "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アプリケーションを終了"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " から思源を安全に終了し、対応するカーネルプロセスが終了するまで待つ"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ワークスペース"
 				},
 				{
-					"ID": "20261021005120-mnpv5fw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261021005120-mnpv5fw",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-tswu5ve",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-tswu5ve",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ファイルマネージャーでワークスペースのフォルダ名を変更し、中のファイルとサブフォルダはすべて保持する"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " で対象のワークスペースの "
 				},
 				{
-					"ID": "20261021005120-hmojnda",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261021005120-hmojnda",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-8xrfoks",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-8xrfoks",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "思源を再起動し、ワークスペース選択ウィンドウで名前を変更したフォルダを選択する。別のワークスペースが開いている場合は、画面左上のメニューの "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ワークスペース"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "新規作成 / 開く"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " からそのフォルダを選択する"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ファイルの場所を開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、場所を確認します。名前を変える前に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アプリケーションを終了"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、カーネルが停止するまで待ちます。ウィンドウを閉じたりワークスペースを切り替えたりしただけでは、カーネルが動き続けることがあります。"
 				}
 			]
 		},
@@ -483,12 +235,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-4kuuf26",
-				"updated": "20261021005205"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ウィンドウを閉じたり、別のワークスペースを開いたりするだけでは、元のワークスペースが終了するとは限りません。"
+					"Data": "フォルダー名を変更したら、起動時にそのフォルダーを選ぶか、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ワークスペース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新規作成 / 開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から開きます。起動コマンドやショートカットに "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -497,7 +267,86 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " パラメータでワークスペースを指定している場合は、再起動する前に起動コマンドやショートカットのパスも変更後のフォルダのパスに更新してください。"
+					"Data": " を指定している場合は、起動前にパスを更新してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-73oxt00",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-73oxt00",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ワークスペースの移行とバックアップ"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-jilibzk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jilibzk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一部の文書やノートブック、設定だけを移す場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-d31i9v5",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "インポートとエクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参照してください。ファイル履歴、設定、ローカルスナップショットも残すには、ワークスペース全体をバックアップします。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-4jtfcgt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-4jtfcgt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップ版ではオンデマンドのアセットをすべてダウンロードし、リポジトリの鍵と"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-ja00031",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "暗号化ノートブックの復旧に必要な情報"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を保管します。通常の手順で終了し、カーネルが停止したら、隠しファイルや隠しフォルダーも含めて別の場所にコピーします。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-o3dgu8g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-o3dgu8g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移行時は新しい場所でコピーを開き、ノート、添付ファイル、必要な履歴を確認するまで元のフォルダーを残してください。使用中のワークスペースを外部の同期フォルダーに置かないでください。"
 				}
 			]
 		},
@@ -602,7 +451,7 @@
 			"Properties": {
 				"ID": "20240530101000-j4ly8y7",
 				"id": "20240530101000-1mozynr",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -931,6 +780,89 @@
 					"Data": "サードパーティのテーマは data/themes/、アイコンパッケージは data/icons/ に保存され、データ同期とスナップショットの対象になります。各端末の外観の選択は引き続きローカルの conf/conf.json に保存されます。内蔵の外観リソースは同期されません。アップグレード時に元のディレクトリをデータディレクトリへ移行し、移行後に元のディレクトリを削除します。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-rhm3dcj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rhm3dcj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各フォルダーの容量は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アプリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "メンテナンス"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ワークスペースの容量"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で確認できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の容量にはアセットも含まれます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一時ファイルを削除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " でプレビューや入出力の一時ファイルを削除する前に、必要な書き出しファイルを別の場所に保存してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-f8btubx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-f8btubx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "書き込みが中断した場合"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261030093418-2t1qvkz",

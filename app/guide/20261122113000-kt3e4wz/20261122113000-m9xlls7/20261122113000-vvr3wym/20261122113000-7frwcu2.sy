@@ -6,53 +6,9 @@
 		"id": "20261122113000-7frwcu2",
 		"title": "Атрибуты блоков контента",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-7bxv3af",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-7bxv3af",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-b8fqlww",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-b8fqlww",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Блоку можно дать имя и псевдонимы или добавить атрибут для учёта прогресса. У атрибута есть имя и значение. Например, значением атрибута «Прогресс» может быть 30."
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-6ebd45f",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-6ebd45f",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Добавить атрибуты блока"
-				}
-			],
-			"HeadingLevel": 2
-		},
 		{
 			"ID": "20261128153026-9jc2ujt",
 			"Type": "NodeParagraph",
@@ -86,59 +42,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-l8ce93w",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-l8ce93w",
-				"updated": "20261128153038"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Пользовательские атрибуты"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-171otur",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-171otur",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Меню значка блока"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Атрибут"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " задаются пользовательские атрибуты. Имя начинается со строчной латинской буквы и может содержать строчные латинские буквы, цифры и дефис, например doing, day1, project-id. Заглавные буквы преобразуются в строчные. При сохранении SiYuan автоматически добавляет custom- для отличия от встроенных атрибутов."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-71i6v6y",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-71i6v6y",
-				"updated": "20261128153038"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -156,7 +65,7 @@
 			],
 			"Properties": {
 				"id": "20261122113000-pjww8nn",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -293,8 +202,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Закладка блока контента"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-0h1oeqd",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Закладка"
 								}
 							]
 						}
@@ -303,98 +215,114 @@
 			]
 		},
 		{
-			"ID": "20261122113000-obk98ej",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-obk98ej",
-				"updated": "20261128153038"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Редактирование псевдонимов"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261122113000-pfxzt5a",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-pfxzt5a",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы добавить несколько псевдонимов сразу, разделите их запятыми."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7wyun15",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-7wyun15",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SiYuan удаляет пробелы по краям и повторяющиеся псевдонимы."
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-tdr5uat",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-tdr5uat",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справка: сохранение и порядок псевдонимов"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-hq7whhs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-hq7whhs",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На компьютере и телефоне можно менять порядок псевдонимов перетаскиванием. Отпустите, чтобы сохранить, или нажмите "
+					"Data": "Разделяйте псевдонимы запятыми. SiYuan уберёт пробелы по краям и повторы. Чтобы находить блоки по имени, псевдонимам или заметке, включите поиск по нужным атрибутам в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
+					"TextMarkTextContent": "Настройки"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " во время перетаскивания для отмены."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поиск"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-l8ce93w",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-l8ce93w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Пользовательские атрибуты"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-171otur",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-171otur",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Например, можно хранить ход выполнения задачи в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", а приоритет в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "priority"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Имя начинается с латинской буквы и может содержать латинские буквы, цифры и дефисы. При сохранении SiYuan переводит буквы в нижний регистр и добавляет префикс "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В запросе указывайте полное имя, например "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
 			"ID": "20261122113000-m6of1ru",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-m6of1ru",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Справка: запрос по атрибутам"
+					"Data": "Поиск по атрибутам"
 				}
 			]
 		},
@@ -403,12 +331,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-7jmaqq8",
-				"updated": "20261126150544"
+				"updated": "20261226081200",
+				"custom-progress": "30",
+				"custom-priority": "2"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Этот SQL-запрос находит блоки, у которых одновременно заданы "
+					"Data": "У этого абзаца два атрибута, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -426,7 +356,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ". Запрос ниже найдёт блоки с обоими значениями, в том числе этот абзац."
 				}
 			]
 		},

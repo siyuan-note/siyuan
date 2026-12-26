@@ -6,7 +6,7 @@
 		"id": "20230805232920-5fdco36",
 		"title": "搜尋資源檔案內容",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,21 +14,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818102501-pyzoppc",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想找附件裡的一句話，在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜尋"
+					"TextMarkTextContent": "全域搜尋"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 畫面右上角切換至 "
+					"Data": " 中切換到 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，輸入記得的幾個詞。可以搜尋以下類型的檔案。"
+					"Data": "，輸入附件裡的幾個詞。可依 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "類型"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 縮小範圍。以下檔案支援內文搜尋。"
 				}
 			]
 		},
@@ -47,7 +56,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230818102501-gq9fesz",
-				"updated": "20250903162952"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,7 +68,7 @@
 					},
 					"Properties": {
 						"id": "20230818102501-2qu8flm",
-						"updated": "20250903162947"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -67,7 +76,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230818102501-p1l631d",
-								"updated": "20250903162947"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -365,15 +374,6 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": ".epub"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
 									"TextMarkTextContent": ".cs"
 								},
 								{
@@ -531,6 +531,35 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261226081200-pfp9kas",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-pfp9kas",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-66cq18x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-66cq18x",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".epub"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -539,21 +568,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230903112449-zvenj8x",
-				"updated": "20230903112449"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​："
+					"Data": "索引限制"
 				}
 			]
 		},
@@ -563,7 +583,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230903112449-mq7jbfe",
-				"updated": "20231026085346"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -574,7 +594,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20231025095311-dviybbz"
+						"id": "20231025095311-dviybbz",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -582,12 +603,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20231025095311-uri9j00",
-								"updated": "20231025095316"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文字檔案不能超過 4 MiB"
+									"Data": "只為採用 UTF-8 編碼且不超過 4 MiB 的文字檔案建立索引"
 								}
 							]
 						}
@@ -602,7 +623,7 @@
 					},
 					"Properties": {
 						"id": "20231025095319-kupw6kw",
-						"updated": "20231025095553"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -610,12 +631,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20231025095319-egfy5yi",
-								"updated": "20231026085317"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "每份 PDF 最多 1024 頁"
+									"Data": "超過 1024 頁的 PDF 不會編入索引"
 								}
 							]
 						}
@@ -694,6 +715,53 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0ibq8xn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-0ibq8xn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "找不到附件裡的文字"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-ujspiqz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ujspiqz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先確認 PDF 裡有可選取的文字。掃描檔可能只有圖片。符合上述條件的檔案仍搜尋不到時，在資源檔案搜尋中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重建資源檔案索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，等索引建好後再試。"
 				}
 			]
 		}

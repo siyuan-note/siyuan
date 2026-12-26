@@ -7,7 +7,7 @@
 		"id": "20261126135802-pxs2cpw",
 		"title": "外部連線",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126141053-zkjfxyw",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "連線前先確認工作空間"
 				}
 			]
 		},
@@ -30,12 +30,57 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-97f9xbe",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源支援連線至 WorkBuddy、豆包、OpenAI 和千問辦公。連線後，可在對應的應用程式中搜尋、閱讀和編輯思源筆記。"
+					"Data": "連接器會直接讀寫所選工作空間的筆記。第一次使用時，先依標題尋找一篇熟悉的筆記，確認工作空間正確。搜尋詞、筆記內容和工具傳回的結果可能會傳送給相應的應用程式或模型。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-tm6ou41",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tm6ou41",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "WorkBuddy 透過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804223001-mcpsv02",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "MCP 服務"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 連線。豆包、OpenAI 和千問辦公的桌面版連接器使用本機的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260612191214-ymtlxn2",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "命令列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，無須思源 API token。請先確認 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan --version"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可正常執行。即使已在思源解鎖，加密筆記本仍無法透過這些命令讀取。"
 				}
 			]
 		},
@@ -45,7 +90,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-qaunkip",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,12 +104,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-cnd7w1q",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 WorkBuddy 的連接器市集搜尋「SiYuan」，新增「SiYuan Official Connector」，填寫思源的存取網址和 API Token。"
+					"Data": "在 WorkBuddy 新增思源筆記連接器，填寫思源的通訊協定、主機、連接埠和 API token。在同一台電腦使用預設服務時，前三項分別填入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "http"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "127.0.0.1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。主機名稱後無須加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -73,12 +154,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-ova6e86",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源的 "
+					"Data": "權杖位於 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -114,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中查看權杖。只將權杖提供給信任的連接器。連線後，可以依標題搜尋一篇熟悉的筆記，確認連到正確的工作空間。"
+					"Data": "。它會授予工作空間管理員權限，請只提供給可信任的連接器。"
 				}
 			]
 		},
@@ -144,7 +225,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-mnnwd8d",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -158,12 +239,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-vgcglbq",
-				"updated": "20261126140921"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在豆包電腦版的外掛市集搜尋並新增「思源笔记」。"
+					"Data": "豆包外掛程式適用於電腦版。請先在思源用戶端建立或開啟目標工作空間，並用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan workspace list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 確認能找到它。在外掛程式市集可搜尋「思源笔记」。"
 				}
 			]
 		},
@@ -193,7 +283,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-ux2nyjc",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -207,12 +297,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-fka1ahq",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要在 ChatGPT 桌面版的 Codex 中使用思源，請從下方 GitHub 儲存庫下載本機安裝套件，依照儲存庫中的說明安裝。"
+					"Data": "從專案儲存庫下載並解壓縮 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan-openai-plugin-local.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在 ChatGPT 桌面版的 Codex 將解壓縮後的目錄當作本機專案開啟，從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SiYuan Local"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 來源安裝思源外掛程式。在新的本機對話選取思源技能並指定工作空間。搜尋詞與對話中使用的筆記內容會傳送給 OpenAI。"
 				}
 			]
 		},
@@ -242,7 +350,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128193057-3mo2b8s",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -256,12 +364,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128193057-4mx5cd9",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "千問辦公桌面版透過思源內建的命令列工具存取本機工作空間，無需 API Token。連接器上架後，在 "
+					"Data": "千問辦公連接器僅適用於桌面版。上架後可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,11 +392,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "市集"
+					"TextMarkTextContent": "市場"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中搜尋並新增「思源笔记」。"
+					"Data": " 搜尋「思源笔记」。"
 				}
 			]
 		},

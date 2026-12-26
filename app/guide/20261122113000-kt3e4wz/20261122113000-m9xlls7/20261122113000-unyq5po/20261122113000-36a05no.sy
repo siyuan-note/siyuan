@@ -6,7 +6,7 @@
 		"id": "20261122113000-36a05no",
 		"title": "История данных",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -520,7 +520,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lz910jw",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -535,7 +535,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-hylmrfa",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -550,7 +550,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-4n5gewk",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -562,7 +562,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-gron3r9",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -570,12 +570,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-oukhyml",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Каждые 10 минут создаётся история файлов для документов и файлов, обновлённых за этот период. Интервал можно настроить в "
+									"Data": "По умолчанию каждые 10 минут сохраняется версия каждого изменённого файла ("
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-update"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "). Изменить интервал можно в разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -611,7 +620,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "; суффикс папки истории — -update"
+									"Data": ". Значение "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "0"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " отключает сохранение по расписанию"
 								}
 							]
 						}
@@ -663,7 +681,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-b2h3385",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -671,12 +689,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-pgxwgtn",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При удалении блокнота, документа или ресурса ("
+									"Data": "При удалении блокнота или документа ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -700,7 +718,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-qcbm59h",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -708,23 +726,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-n77yhc1",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При "
+									"Data": "При очистке "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-d399432",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "очистке неиспользуемых ресурсов"
+									"TextMarkTextContent": "неиспользуемых ресурсов"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " ("
+									"Data": " или баз данных ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -796,7 +814,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-ikf5c1r",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -804,21 +822,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-sfvqfai",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При использовании команды "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Поиск и замена"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " ("
+									"Data": "При изменении документов в результате массовой замены текста, переименования ресурса, удаления тега или изменения закладки ("
 								},
 								{
 									"Type": "NodeTextMark",
@@ -878,7 +887,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-aby2ab7",
-				"updated": "20261126172446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -997,20 +1006,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ntrkmax",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ntrkmax",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справа от каждой временной группы отображается количество записей истории файлов, соответствующих текущему поиску и фильтру, а не объём текстовых изменений. После раскрытия группы прокрутка вниз автоматически подгрузит следующие записи."
 				}
 			]
 		},
@@ -1534,7 +1529,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-n08nhqf",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1549,12 +1544,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-k065dzo",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Инициализация ключа"
+					"Data": "Ключ для снимков и синхронизации"
 				}
 			]
 		},
@@ -1563,12 +1558,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-mg0r6er",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Перед первым использованием снимков данных необходимо в разделе "
+					"Data": "Настройте ключ в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1586,7 +1581,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " инициализировать "
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Репозиторий данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1595,21 +1599,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Надёжно сохраните этот ключ репозитория; он не зависит от мастер-пароля и резервной копии ключей зашифрованных блокнотов."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-shl6moz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-shl6moz",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Есть три способа инициализации ключа:"
+					"Data": ". Для синхронизации заметок или открытия одного и того же снимка на всех устройствах нужен один и тот же ключ. Сохраните копию. Этот ключ не зависит от мастер-пароля и резервных копий ключей зашифрованных блокнотов."
 				}
 			]
 		},
@@ -1619,7 +1609,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-cbmg6ql",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1631,7 +1621,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-x7e23xd",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1639,17 +1629,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-e77huo4",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Импорт ключа"
+									"Type": "NodeText",
+									"Data": "Если ключ уже есть на другом устройстве, скопируйте его и выберите "
 								},
 								{
-									"Type": "NodeText",
-									"Data": ": скопируйте и вставьте строку ключа с другого устройства для импорта"
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Импортировать ключ"
 								}
 							]
 						}
@@ -1664,7 +1654,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-qqss7oz",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1672,9 +1662,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-xyur5dv",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Для нового ключа выберите "
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -1682,12 +1676,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": генерация ключа с помощью случайных чисел; этот способ нужно выполнить только один раз на одном устройстве, а на других устройствах использовать "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Импорт ключа"
+									"Data": " только на одном устройстве и импортируйте полученный ключ на остальные"
 								}
 							]
 						}
@@ -1702,7 +1691,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-n7mhl5r",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1710,9 +1699,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-dd9xopj",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Если вы выбрали "
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -1720,25 +1713,11 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": генерация ключа с помощью пользовательской парольной фразы; этот способ требует использования одной и той же парольной фразы на всех устройствах"
+									"Data": ", введите на всех устройствах одну и ту же парольную фразу"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ac53yml",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ac53yml",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы синхронизировать или открывать один и тот же снимок на нескольких устройствах, используйте на каждом один и тот же ключ репозитория данных."
 				}
 			]
 		},
@@ -1748,7 +1727,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zn55cj0",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1758,169 +1737,43 @@
 			]
 		},
 		{
-			"ID": "20261122113000-by3m4zp",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20261122113000-by3m4zp",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-focgc57",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-focgc57",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-0der917",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-0der917",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Нажмите кнопку "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "История данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ на верхней панели инструментов или "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "H"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, чтобы открыть интерфейс истории данных"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-6t1doox",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-6t1doox",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ahozyws",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ahozyws",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перейдите на вкладку "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Снимок данных"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-j07ibtw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-j07ibtw",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wdefg8t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wdefg8t",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Нажмите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Создать снимок"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", заполните "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Заметка"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и подтвердите"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-r6ebf7p",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-r6ebf7p",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Подробное примечание поможет позже опознать снимок, но оно не защищает его от очистки. Снимкам, которые нужно хранить долго, следует добавить метку и сделать отдельную независимую резервную копию."
+					"Data": "При создании снимка в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "История данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Снимок данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно добавить примечание для поиска. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Примечание не защищает снимок от очистки."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Для длительного хранения добавьте метку и сделайте отдельную резервную копию."
 				}
 			]
 		},
@@ -2055,7 +1908,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-5x0yqrx",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2072,7 +1925,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-11jfh47",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2086,7 +1939,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-e56hvud",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2094,12 +1947,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-h1dsgil",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Переключитесь на "
+									"Data": "В разделе "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2108,7 +1961,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", нажмите "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2117,37 +1970,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", чтобы отобразить флажки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-f1nxrud",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-f1nxrud",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-t3mwmt3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-t3mwmt3",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Отметьте локальные и облачные метки, которые нужно удалить; кнопка "
+									"Data": " локальные и облачные метки выбираются отдельно. Команда "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2156,7 +1979,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " в каждом столбце выбирает только метки текущего списка этого столбца, а внизу отображается количество выбранных элементов с каждой стороны"
+									"Data": " охватывает только метки, показанные в этой панели"
 								}
 							]
 						}
@@ -2168,12 +1991,12 @@
 					"ListData": {
 						"Typ": 1,
 						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"Marker": "Mi4=",
+						"Num": 2
 					},
 					"Properties": {
 						"id": "20261122113000-a84i5gf",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2181,12 +2004,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-bl0u627",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Нажмите "
+									"Data": "Перед действием "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2195,64 +2018,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", проверьте имена и количество локальных и облачных меток и подтвердите; удаляются только явно отмеченные метки, одноимённые метки на другой стороне автоматически не удаляются"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-bv7qbvo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-bv7qbvo",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-imkmuvs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-imkmuvs",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "После операции проверьте результат: элементы, завершившиеся с ошибкой или не подтверждённые, останутся отмеченными — можно снова нажать "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Удалить выбранные метки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " для повтора;"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Снять выделение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " сбрасывает выбор,"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Готово"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " выходит из массового управления"
+									"Data": " проверьте имена и количество с обеих сторон. Невыбранные одноимённые метки на другой стороне останутся. Метки, удаление которых не подтверждено, останутся выделенными для повтора"
 								}
 							]
 						}
@@ -2265,12 +2031,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-59mu8ap",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Удаление метки не удаляет данные снимка немедленно и не очищает репозиторий данных автоматически. Чтобы освободить место, можно отдельно очистить локальный репозиторий данных; ручная очистка облака применима только для хранилищ синхронизации S3, WebDAV и локальной файловой системы."
+					"Data": "Снятие меток сохраняет данные снимков. Чтобы освободить место, выполните отдельную "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-n6qgmtd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "очистку снимков"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -2341,12 +2118,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-n6qgmtd",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Очистка снимков данных"
+					"Data": "Очистка снимков"
 				}
 			]
 		},
@@ -2355,12 +2132,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-t2ioa2l",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Локальные снимки автоматически очищаются в соответствии с настройками в "
+					"Data": "Настройте автоматическую очистку в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2383,11 +2160,31 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Репозиторий данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Очистка локального репозитория данных"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "; по умолчанию срок хранения составляет 180 дней, по 2 снимка в день. Прошлые снимки в пределах срока хранения сохраняются разреженно по дневному лимиту, а снимки текущего дня и снимки, на которые указывают ссылки вроде меток, не подвергаются автоматическому удалению. Это локальное правило хранения, оно не гарантирует хранение каждого снимка полные 180 дней и отличается от политики облачного резервного копирования. Описанная ниже ручная очистка удаляет все неиспользуемые снимки без защиты этим сроком хранения."
+					"Data": ". По умолчанию за последние 180 дней сохраняется до двух снимков за каждый прошедший день. Все сегодняшние снимки, последний снимок и снимки с метками сохраняются. Для "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-9p4zt5b",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "облачных копий"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " действуют отдельные правила."
 				}
 			]
 		},
@@ -2397,7 +2194,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-vv5d1ub",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2409,7 +2206,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-r74b2th",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2417,12 +2214,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-m96ti69",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В "
+									"Data": "В локальной панели "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2440,7 +2237,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " в локальном столбце нажмите "
+									"Data": " выберите "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2449,119 +2246,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " или выполните локальную очистку из "
+									"Data": " или запустите очистку из указанных выше настроек. "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "Ручная очистка не учитывает срок хранения."
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Аккаунт и синхронизация"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Очистка локального репозитория данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "; после подтверждения будут удалены все неиспользуемые снимки и связанные с ними объекты данных. «Используемые снимки» — это снимки, на которые ссылается repo/refs/:"
-								}
-							]
-						},
-						{
-							"ID": "20261122113000-0hapf0e",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20261122113000-0hapf0e",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"ID": "20261122113000-75ncr5g",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-75ncr5g",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-q1key5u",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-q1key5u",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "latest"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​ указывает на самый последний снимок"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-s1abmnd",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-s1abmnd",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-ep8c7hj",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-ep8c7hj",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "tags/*"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​ указывает на снимки, помеченные вручную"
-												}
-											]
-										}
-									]
+									"Data": " Остаются снимки, на которые есть ссылки, в том числе последний и помеченные. Остальные снимки и связанные с ними данные удаляются"
 								}
 							]
 						}
@@ -2603,90 +2297,128 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-6nynbeq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-6nynbeq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Сброс репозитория данных"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-x8igeyl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-x8igeyl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Сброс удаляет все локальные снимки, включая помеченные, удаляет локальный ключ репозитория и отключает синхронизацию."
 				},
 				{
-					"ID": "20261122113000-9du8se7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-9du8se7",
-						"updated": "20261217152720"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-x8igeyl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-x8igeyl",
-								"updated": "20261217152720"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перед сбросом выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Загрузить все"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в разделе "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkTextContent": "Загрузка ресурсов",
-									"TextMarkBlockRefID": "20261122113000-beiukhh",
-									"TextMarkBlockRefSubtype": "s"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и дождитесь окончания загрузки. Сохраните ключ репозитория и сделайте резервную копию всего рабочего пространства. Используйте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Аккаунт и синхронизация"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Сбросить репозиторий данных"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", чтобы SiYuan проверил наличие всех ресурсов. Прямое удаление "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Рабочее_пространство/repo/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " пропустит проверку и уничтожит все локальные снимки, в том числе помеченные"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " Сначала выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Загрузить все"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-beiukhh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "загрузки ресурсов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Дождитесь завершения загрузки, отдельно сохраните ключ и создайте резервную копию всего рабочего пространства."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9c9omlk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9c9omlk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Аккаунт и синхронизация"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Репозиторий данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ключ репозитория данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Сбросить репозиторий данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы SiYuan проверил загрузку всех ресурсов. При удалении каталога "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " вручную такая проверка не выполняется."
 				}
 			]
 		},
@@ -2696,7 +2428,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-0bkxtqb",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2762,7 +2494,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-pzgj3gx",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2774,7 +2506,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-pd7rv6h",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2782,17 +2514,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-clt62bk",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "Первая строка исключает весь блокнот. Замените "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "20261122113000-tymtpbe/**/*"
+									"TextMarkTextContent": "20261122113000-tymtpbe"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": исключить блокнот data/20261122113000-tymtpbe"
+									"Data": " идентификатором нужного блокнота"
 								}
 							]
 						}
@@ -2807,7 +2543,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-3xyu0zy",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2815,17 +2551,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-sstyhfw",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeText",
+									"Data": "Вторая строка исключает PDF-файлы в "
+								},
+								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "assets/*.pdf"
+									"TextMarkTextContent": "data/assets/"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ": игнорировать PDF-файлы в data/assets/"
+									"Data": ", не затрагивая вложенные папки"
 								}
 							]
 						}
@@ -2839,52 +2579,44 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-d8062jj",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"Type": "NodeText",
+					"Data": "Какие файлы пропускаются при создании снимка?"
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-2um3jwd",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261122113000-nznh70x",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-2um3jwd",
-				"updated": "20261122113000"
+				"id": "20261122113000-nznh70x",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-w3mnvvy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-w3mnvvy",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nznh70x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nznh70x",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Символические ссылки и скрытые файлы не попадают в снимки"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "В снимки не попадают символические ссылки, скрытые файлы и файлы с окончанием "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tmp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Папки с точкой в начале имени обычно пропускаются, кроме "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

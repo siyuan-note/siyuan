@@ -7,24 +7,9 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261220100117"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260614194151-5atwbsj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614194151-5atwbsj",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20260614194151-4z6xzmg",
 			"Type": "NodeParagraph",
@@ -148,7 +133,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-5dydrua",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -237,49 +222,74 @@
 			]
 		},
 		{
-			"ID": "20261128140431-lxemcug",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-lxemcug",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261128033010-rzjyaof",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "块、卡源与闪卡"
-				}
-			]
-		},
-		{
-			"ID": "20260614194151-667efp1",
+			"ID": "20261128033010-rzjyaof",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260614194151-667efp1",
-				"updated": "20261215193433"
+				"id": "20261128033010-rzjyaof",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "块、卡源与闪卡"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-8drq2c3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-8drq2c3",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "假设你用「中国的首都」和「北京」两个块做双向问答。思源会记下用哪些块、做什么题，这份设置叫作「卡源」。一个卡源可以生成正反两张卡。改动笔记后，两张卡都会更新，但各自的评分和复习进度互不影响。同一个块还可以用来制作其他题型。"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-7ypy6fa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-7ypy6fa",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以把正向卡加入「地理」卡包，把反向卡加入「看答案想问题」，再把两张卡都加入「考前复习」。同一张卡不管在哪个卡包里复习，进度都相同。"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-pvml72y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-pvml72y",
+				"updated": "20261128033010"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "闪卡和笔记各用一套标签。给卡源加上「首都」，正反两张卡就都有了这个标签。只给反向卡加「易错」，正向卡不受影响。筛选闪卡时，两种标签都能用。要编辑卡源标签，点来源块旁的闪卡标记，选「卡源标签」。"
 				}
 			]
 		},
 		{
 			"ID": "20260614194151-l3dy84x",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194151-l3dy84x",
-				"updated": "20261215193433"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "制卡"
+					"Data": "从笔记制卡"
 				}
 			]
 		},
@@ -288,12 +298,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194151-qe42jhc",
-				"updated": "20260614194151"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "默认情况下，闪卡的问题和答案取决于你选的内容。"
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "块闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 制卡时，思源会按内容结构区分问题和答案。默认规则可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "制卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中调整。"
 				}
 			]
 		},
@@ -486,48 +532,16 @@
 			]
 		},
 		{
-			"ID": "20260614194151-of1pv7p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614194151-of1pv7p",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "以上规则可以在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中调整。"
-				}
-			]
-		},
-		{
 			"ID": "20260614194151-4iprfuw",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194151-4iprfuw",
-				"updated": "20261201105926"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在块标菜单中再次选择 "
+					"Data": "再次选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -545,30 +559,91 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可取消快捷制卡，手动创建的卡源会保留。以后再制卡，原来的卡片、排期和复习记录都会恢复。一次选中多个块时，如果所有能制卡的块都已启用快捷制卡，就会一起取消。否则只补上缺少的快捷卡源。整篇文档制卡时，复习卡面会在正文上方显示文档标题。"
+					"Data": " 会取消快捷制卡，保留手动创建的卡源。重新制卡时，原卡片、排期和记录会恢复。多选时，若所有可制卡的块都已快捷制卡，就一起取消。否则只补上缺少的卡源。"
 				}
 			]
+		},
+		{
+			"ID": "20261128140431-s9o22yv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-s9o22yv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "做问答卡时至少选两个块。双向问答会生成两张卡。同一块还能用来做别的题型，点块旁的闪卡图标可查看各个卡源。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-hzcrh6k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-hzcrh6k",
+				"updated": "20261128142554"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在移动工具栏设置的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "未选中文本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "制卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在普通笔记本的可编辑正文中，点击该按钮会为光标所在块打开题型菜单。加密笔记本不支持此入口。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-ljedaft",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-ljedaft",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "多行卡和选择题"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261215192049-htp4z7g",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261215192049-htp4z7g",
-				"updated": "20261215193433"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在空段落输入 "
+					"Data": "答案有多个要点时，在空段落中输入 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，选择 "
+					"Data": " 选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -577,25 +652,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。移动端也可以点键盘工具栏的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "+"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "多行卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。写好题目后，在下方填写第一个要点。在最后一个要点末尾按 "
+					"Data": "。每行写一个要点，在空行按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -604,25 +661,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 或点 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "添加要点"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 继续添加。在空行再按一次 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 就可以接着写正文。"
+					"Data": " 结束。"
 				}
 			]
 		},
@@ -645,21 +684,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261225201233-rhy5qvb",
-				"updated": "20261225201233"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "输入 "
+					"Data": "用 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "/"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，选择 "
+					"Data": " 创建 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -677,84 +716,156 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。默认生成两个选项，第一项为正确答案。在最后一个选项末尾按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或点 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "添加选项"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 继续添加，在空行按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 结束。"
+					"Data": " 时，默认第一项正确。至少保留两个选项，并在「调整」中核对正确答案。移除选项或调整顺序不会删除或移动原文块。"
 				}
 			]
 		},
 		{
-			"ID": "20261225201233-twtlrfc",
+			"ID": "20261204105418-c360071",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261225201233-twtlrfc",
-				"updated": "20261225201233"
+				"id": "20261204105418-c360071",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "调整"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 勾选正确答案。以后也可以点题目旁的闪卡图标，选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "高级"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，将已有块添加为选项、移除选项或调整顺序。移除和排序不会删除或移动原文块。请至少保留两个选项并勾选一个或多个正确答案。"
+					"Data": "从斜杠菜单制卡后立即撤销，会移除新卡源，还原尚未编辑的占位段落或拆分。已经编辑的正文会保留。"
 				}
 			]
+		},
+		{
+			"ID": "20261128142554-ybe65fx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-ybe65fx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分组挖空"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128142554-jnjeu54",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128142554-jnjeu54",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用选中的文字或已有高亮创建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "分组挖空"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。按整块挖空时，取消某个块的全部分组，这个块就会一直显示。至少有一个块要保留分组。原文标记有变化时，请在保存前重新核对分组。"
+				}
+			]
+		},
+		{
+			"ID": "20261204105418-bc63233",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261204105418-bc63233",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "桌面端选中文字后按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+Z"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥Z"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）可创建分组挖空。段落里有多个挖空卡源时，请先选要编辑的卡源。"
+				}
+			]
+		},
+		{
+			"ID": "20261211131818-pou3f2c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211131818-pou3f2c",
+				"updated": "20261211132321"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果块闪卡或挖空卡只引用一个带标记的段落或标题，可以在卡源菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更改标记复习方式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。你可以把所有标记放在一张卡上，也可以每个标记各做一张卡。确认前先核对哪些卡会保留、新建或停用。切回原方式后，与原题对应的卡片会恢复原排期和记录。要按顺序揭晓多个空，请在高级制卡中选「有序多空」。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-3hbbruv",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-3hbbruv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "图片遮挡"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261128115453-07qk51v",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128115453-07qk51v",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在空段落输入 "
+					"Data": "要记住图中的名称，可从图片菜单打开 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "图片遮挡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，在答案上画框。也可以在空段落输入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "/"
 				},
 				{
@@ -768,381 +879,112 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再选择、拖入或粘贴图片。在要记住的名称上画一个框并保存。复习时先回想框下的文字，再揭开核对。"
-				}
-			]
-		},
-		{
-			"ID": "20261128115453-qnbajab",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128115453-qnbajab",
-				"updated": "20261202175101"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点来源块旁的闪卡图标，可以预览、暂停或恢复单张卡片，也可以调整卡源设置。问答卡可选正向、反向或双向。想用相同的块再做一种题型，选「新建」。如果有多个卡源，先选要沿用的那一个。列表和首段共用一个图标时，数字表示它代表几个块，菜单中编号相同的题型来自同一个块。"
-				}
-			]
-		},
-		{
-			"ID": "20261128033010-rzjyaof",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20261128033010-rzjyaof",
-				"updated": "20261201110352"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "块、卡源与闪卡"
-				}
-			]
-		},
-		{
-			"ID": "20261128033010-8drq2c3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128033010-8drq2c3",
-				"updated": "20261128033010"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "假设你用「中国的首都」和「北京」两个块做双向问答。思源会记下用哪些块、做什么题，这份设置叫作「卡源」。一个卡源可以生成正反两张卡。改动笔记后，两张卡都会更新，但各自的评分和复习进度互不影响。同一个块还可以用来制作其他题型。"
-				}
-			]
-		},
-		{
-			"ID": "20261128033010-7ypy6fa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128033010-7ypy6fa",
-				"updated": "20261128033010"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以把正向卡加入「地理」卡包，把反向卡加入「看答案想问题」，再把两张卡都加入「考前复习」。同一张卡不管在哪个卡包里复习，进度都相同。"
-				}
-			]
-		},
-		{
-			"ID": "20261128033010-pvml72y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128033010-pvml72y",
-				"updated": "20261128033010"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "闪卡和笔记各用一套标签。给卡源加上「首都」，正反两张卡就都有了这个标签。只给反向卡加「易错」，正向卡不受影响。筛选闪卡时，两种标签都能用。要编辑卡源标签，点来源块旁的闪卡标记，选「卡源标签」。"
-				}
-			]
-		},
-		{
-			"ID": "20261128033010-wa5rgir",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128033010-wa5rgir",
-				"updated": "20261201110352"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "排期优先用单张卡的预设，其次用卡源的预设。两处都没设置时，思源会从主引用块所在的文档开始，逐级查找上级文档和笔记本的预设，最后才用工作空间的默认值。移动原块后，新的预设从下次评分起生效，已定的复习日期和历史记录保持不变。卡包不分配预设。要修改卡源的预设，点来源块旁的闪卡图标。"
-				}
-			]
-		},
-		{
-			"ID": "20260614194151-6msabwl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614194151-6msabwl",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "复习"
-				}
-			]
-		},
-		{
-			"ID": "20260614194151-zhpqa2m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614194151-zhpqa2m",
-				"updated": "20260614194151"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从哪里开始复习，决定了这一轮会看到哪些卡片。"
-				}
-			]
-		},
-		{
-			"ID": "20260614194151-qzcaakn",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614194151-qzcaakn",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"ID": "20260614194151-grylxai",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-grylxai",
-						"updated": "20261128165438"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-lwuasre",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-lwuasre",
-								"updated": "20261128165216"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在文档面板中右键点击文档，选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "闪卡"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复习当前文档的闪卡"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614194151-y6ncse4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-y6ncse4",
-						"updated": "20261211131818"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-hqoayny",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-hqoayny",
-								"updated": "20261211131818"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在文档菜单选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "闪卡"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "自定义复习"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，可以设置本轮的出卡顺序。思源会分别记住间隔复习和强化练习上次确认的排序。间隔复习中，本轮学过的卡片再次到期时仍会优先出现。取消勾选 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "包含子文档块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 后仅复习当前文档"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614194151-2l8ryll",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-2l8ryll",
-						"updated": "20261128165438"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-mfd6bot",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-mfd6bot",
-								"updated": "20261128165216"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "右键点击笔记本，选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "闪卡"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复习当前笔记本的闪卡"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614194151-l95tga8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-l95tga8",
-						"updated": "20261211131818"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-2ts49c1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-2ts49c1",
-								"updated": "20261211131818"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "从主菜单选择 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "闪卡"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复习首选卡包"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 来开启新一轮复习"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261204000000-x9m2k7a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261204000000-x9m2k7a",
-				"updated": "20261204000000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端可以在 "
+					"Data": " 后插入新图。要在已有遮挡里再画一个，按住 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
+					"TextMarkTextContent": "Alt"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "（macOS 为 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快捷键"
+					"TextMarkTextContent": "Option"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 为 「复习当前文档及子文档的闪卡」设置快捷键。可在编辑器中使用，也可在文档树选中文档后使用。"
+					"Data": "）开始绘制。"
 				}
 			]
 		},
 		{
-			"ID": "20260614194151-0bh9rx5",
+			"ID": "20261201172039-ctv94f5",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194151-0bh9rx5",
-				"updated": "20261204223723"
+				"id": "20261201172039-ctv94f5",
+				"updated": "20261201172039"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先试着回答，再点「显示答案」或按 "
+					"Data": "选中遮挡后，可以填写自检答案。用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "链接块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 从当前文档选择解释这张图的段落，也可搜索普通笔记本。揭开遮挡即可核对答案、查看解释并跳转原文。揭开最后一个遮挡后再给整张卡评分。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-3lx9y65",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-3lx9y65",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数字相同的遮挡属于一组，按顺序揭开后一起评分。虚线框表示已暂停。只想复习局部时，设置的复习区域必须容纳这一组的所有遮挡。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-7ul7bl0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-7ul7bl0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画布获得焦点后，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "V"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 框选，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "R"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "O"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "P"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 分别绘制矩形、椭圆和多边形。按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1151,16 +993,262 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": " 平移，"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "回车"
+					"TextMarkTextContent": "Esc"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 揭晓答案。间隔复习时，根据自己记得有多牢来评分。卡面上有页签时，点标题可以切换。普通块闪卡也会显示 SQL 嵌入块的查询结果。"
+					"Data": " 优先取消绘制或选择。触屏上要从原文查看遮挡轮廓，可点卡源标记，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "查看图片遮挡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-rox5b1p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-rox5b1p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "配置本地 OCR 后，可以按识别出的文字生成遮挡并填入自检答案。通过「替换图片」更新原图时，已有遮挡和复习记录会保留。同一张图片关联了多个卡源时，不能直接替换。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-cetbr4k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-cetbr4k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "开启 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复习时隐藏其他遮挡区域"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，仍可在复习时用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "揭开其他遮挡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 临时查看其他组的内容。当前组需要单独揭晓才能评分。新建图片卡源时会沿用上次保存的隐藏设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-swjpfez",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-swjpfez",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "预览草稿和调整步骤"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-tso8678",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-tso8678",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在高级制卡中预览草稿，不会保存卡片或改变排期和复习记录。预览只显示卡片本身，不显示上下文。来源笔记本必须已打开且未加密。插件、动态干扰项和未保存到正文的新挖空标记暂时无法预览。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-k9bj4ke",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-k9bj4ke",
+				"updated": "20261128165216"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在卡片菜单中调整有序卡片的步骤顺序，不会改变排期和复习记录。若原文或卡源已修改，请重新加载后再排序，未保存的顺序会丢失。「查看模板」只显示配置，不执行代码，也不验证作者或插件。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194151-6msabwl",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260614194151-6msabwl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "复习范围和评分"
+				}
+			]
+		},
+		{
+			"ID": "20261128173559-s8jjz2w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128173559-s8jjz2w",
+				"updated": "20261128173559"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从块标菜单可以复习或管理当前块及其子块的闪卡。选中标题时，范围是整个章节。在电脑上按 Alt+F（macOS 为 ⌥F），聚焦时只复习当前块及其子块，平时复习整篇文档。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-hiqpc4u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-hiqpc4u",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在主菜单的「闪卡」中，可以复习首选卡包或全部卡片，也可以选择「继续上次复习」。移动端底栏的闪卡按钮优先继续上次复习，其次打开首选卡包。没有可用的首选卡包时，复习范围是整个卡库。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194151-hqoayny",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614194151-hqoayny",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文档菜单的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义复习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中取消勾选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含子文档块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，范围就只限于当前文档。两种复习模式分别记住出卡顺序。间隔复习时，本轮学过又到期的卡片优先出现。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-3828377",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-3828377",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "复习时用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中查看本轮队列"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看本轮卡片。还没揭晓答案时，管理页默认也会隐藏答案。新卡和旧卡的数量按本轮开始时的状态统计。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194151-0bh9rx5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614194151-0bh9rx5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先回想答案，再按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "空格"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 揭晓。按回忆的难易程度评分，思源会据此安排下次复习。"
 				}
 			]
 		},
@@ -1479,12 +1567,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194151-gu6khf3",
-				"updated": "20261128173559"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "看到答案后，按 "
+					"Data": "答案揭晓后，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1498,13 +1586,69 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "回车"
+					"TextMarkTextContent": "Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 会触发当前选中的按钮。如果焦点在卡面上，会直接评为「良好」。正式复习时，按钮上会显示下次复习要隔多久。通常评分越高，间隔越长。"
+					"Data": " 会触发当前选中的按钮。焦点在卡面上时会直接评为「良好」。误评后，可以从最近一次开始撤销本轮评分。"
 				}
 			]
+		},
+		{
+			"ID": "20261205120000-14aa534",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205120000-14aa534",
+				"updated": "20261205120000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "间隔复习只剩短期学习卡时，默认继续等待倒计时。等待期间可在有相应卡片时打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "待编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "再练薄弱卡片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，也可选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "立即提前学习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 提前作答本轮的短期学习卡。排期按实际作答时间更新。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-dkbe648",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128140431-dkbe648",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "不改变排期的强化练习"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261205120000-5a49534",
@@ -1589,71 +1733,45 @@
 			]
 		},
 		{
-			"ID": "20261205120000-14aa534",
+			"ID": "20261128173559-tef5gpu",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205120000-14aa534",
-				"updated": "20261205120000"
+				"id": "20261128173559-tef5gpu",
+				"updated": "20261128173559"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "间隔复习只剩短期学习卡时，默认继续等待倒计时。等待期间可在有相应卡片时打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "待编辑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "再练薄弱卡片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，也可选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "立即提前学习"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 提前作答本轮的短期学习卡。排期按实际作答时间更新。"
+					"Data": "从单个卡包、多个卡包或卡片管理发起强化练习时，可选择纳入已暂停、已搁置或暂缓的卡片。"
 				}
 			]
 		},
 		{
-			"ID": "20261128173559-wz5mswl",
-			"Type": "NodeParagraph",
+			"ID": "20261128142554-tw86zn7",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261128173559-wz5mswl",
-				"updated": "20261211131818"
+				"id": "20261128142554-tw86zn7",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "复习计数分为新卡和旧卡，按本轮开始时的状态归类。桌面端将鼠标移到计数上，移动端点按计数，即可查看明细。"
+					"Data": "复习时修改笔记"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261128141000-ld5diqz",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128141000-ld5diqz",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "复习时要改正笔记里的答案，点击铅笔按钮 "
+					"Data": "复习时发现答案有误，可用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1662,7 +1780,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，在原文中修改并保存。下次看到这张卡时，答案会更新，已有的评分记录会保留。卡面上的答题框用于填写本次作答。"
+					"Data": " 修改原笔记。下次复习会显示更正后的答案，原有进度不变。卡面上的答题框只记录本次作答。"
 				}
 			]
 		},
@@ -1704,17 +1822,86 @@
 			]
 		},
 		{
+			"ID": "20261211131818-xy13swg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211131818-xy13swg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要事后核对原文，可选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "稍后编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，这张卡会暂时退出复习。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "待编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中改好原文后，选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "完成编辑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可按原设置恢复。同一卡源的其他卡片不受影响。只想本轮晚一点回答，可以移到队尾，到期时间不变。"
+				}
+			]
+		},
+		{
+			"ID": "20260918120000-fcoutcn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260918120000-fcoutcn",
+				"updated": "20261128144607"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想查看卡片在原文中的位置，打开工作空间的大纲。电脑上可用大纲快捷键，复习窗口和手机上可从「更多」打开。点卡片里可见的标题会跳到卡片内对应位置，点其他标题会打开原文。未显示或仍被遮住的标题只显示序号。没有大纲面板的独立窗口不支持此功能。"
+				}
+			]
+		},
+		{
 			"ID": "20260614194151-4s6qhj0",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194151-4s6qhj0",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "设置"
+					"Data": "为什么本轮卡片比预期少？"
+				}
+			]
+		},
+		{
+			"ID": "20261128033010-wa5rgir",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-wa5rgir",
+				"updated": "20261201110352"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "排期优先用单张卡的预设，其次用卡源的预设。两处都没设置时，思源会从主引用块所在的文档开始，逐级查找上级文档和笔记本的预设，最后才用工作空间的默认值。移动原块后，新的预设从下次评分起生效，已定的复习日期和历史记录保持不变。卡包不分配预设。要修改卡源的预设，点来源块旁的闪卡图标。"
 				}
 			]
 		},
@@ -1723,7 +1910,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206093000-bz5n3p0",
-				"updated": "20261206093000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1764,7 +1951,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中设置目标记忆率、每日额度和高级 FSRS 参数。共用预设的卡包也共用每日额度。某类卡片的额度设为 0，当天就不会分配这类卡片。卡包的单轮上限只限制一轮的数量。默认预设可以修改，不能删除。新预设默认分别计算新卡和旧卡额度。要优先消化到期旧卡，可让新卡占用每日复习额度。例如，每日复习上限为 40 张，已选入 30 张旧卡，当天最多还能引入 10 张新卡，同时受每日新卡上限限制。旧版客户端仍分别计算两类额度。恢复默认权重后，记得保存。"
+					"Data": " 中设置目标记忆率和每日额度。使用同一预设的卡片共用额度，即使分属不同卡包。某类卡片的额度为 0 时，当天不再分配这类卡片。"
 				}
 			]
 		},
@@ -1773,12 +1960,35 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614194151-ic45461",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "新预设默认分别计算新卡和旧卡的额度。启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新卡占用每日复习额度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，到期旧卡优先。比如每天限 40 张，已选入 30 张旧卡，最多还能引入 10 张新卡，同时不能超过每日新卡上限。旧版客户端仍分别计算两类额度。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194151-ff1fphj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614194151-ff1fphj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "卡包的单轮上限还会限制本轮的数量。在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1796,116 +2006,359 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中设置 "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "默认单轮新卡上限"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复习"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "默认单轮旧卡上限"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。新建卡包或不指定卡包复习时，会用这两个上限。要为某篇文档单独设置上限，给文档块添加以下自定义属性。"
+					"Data": " 中设置的默认单轮上限用于新建卡包和从卡包之外开始的复习。没有可复习卡片时，也请检查所选范围、到期时间、暂停和搁置状态。"
 				}
 			]
 		},
 		{
-			"ID": "20260614194151-6q5amus",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614194151-6q5amus",
-				"updated": "20260614194151"
-			},
-			"Children": [
-				{
-					"ID": "20260614194151-06pfy1v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-06pfy1v",
-						"updated": "20260614194151"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-6iwqskb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-6iwqskb",
-								"updated": "20260614194151"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "riff-new-card-limit"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 限制一轮中的新卡数量"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614194151-k8e4kvv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-k8e4kvv",
-						"updated": "20260614194151"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-svumj86",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-svumj86",
-								"updated": "20260614194151"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "riff-review-card-limit"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 限制一轮中的旧卡数量"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614194151-ff1fphj",
+			"ID": "20261226081200-cojzol3",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194151-ff1fphj",
-				"updated": "20261211132203"
+				"id": "20261226081200-cojzol3",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "比如，父文档的新卡上限是 5，子文档是 10。从父文档开始复习时，这一轮最多会看到 5 张新卡。"
+					"Data": "如果刚复习了正向卡，却看不到反向卡，检查排期预设是否自动搁置了同源卡片。它们会在下一个复习日恢复，也可提前选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "取消搁置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128142554-ia1zy2t",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142554-ia1zy2t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "管理卡包与筛选卡片"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261208100000-ebcf172",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261208100000-ebcf172",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 查看卡片。卡包的显示顺序只保存在本机，不影响排期。要调整顺序，先清空搜索框。"
+				}
+			]
+		},
+		{
+			"ID": "20261128140431-lhhliaj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128140431-lhhliaj",
+				"updated": "20261212110700"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "卡包旁显示总卡数。状态、旗标和标签旁的计数只统计已加载的结果，≥ 表示还有更多。关闭按卡源分组后，可按创建时间、优先级或复习数据排序。查看已删除卡片时，请使用「生成状态」筛选。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-mu3hw2k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-mu3hw2k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "未选定卡包时，可以把当前筛选条件保存为卡包。按标签筛选时，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "均不满足"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会排除带有任一所选标签的卡片，结果中可能包含没有标签的卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1988gie",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-1988gie",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理闪卡标签"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中删除标签会解除它与闪卡和卡源的关联。删除前要先移走或删除子标签，并修改用到它的动态卡包筛选条件。受保护的内置标签不能删除。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194151-h2ysu9d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614194151-h2ysu9d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "卡片可以手动加入或排除，也可以按筛选条件自动收录。只选一个卡包时，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "按卡包规则"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会清除手动设置。若卡包没有筛选条件，这些卡片就会移出该卡包。"
+				}
+			]
+		},
+		{
+			"ID": "20261218100545-giqaoi7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261218100545-giqaoi7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "复习时调整卡片所属的卡包，如果当前卡片不再属于本轮范围，思源会跳过它，不计评分。"
+				}
+			]
+		},
+		{
+			"ID": "20261130171500-07e3d69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130171500-07e3d69",
+				"updated": "20261130171500"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "闪卡统计可选择活跃卡片、指定卡包或包含已删除卡片的全部复习历史。新增卡片按创建日期统计。日期范围用于筛选复习日历和留存率，学习趋势和预测的时间范围可以分别调整。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-dl2xkyh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128165216-dl2xkyh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择与批量操作"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128165216-lpzegr5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-lpzegr5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "先选中所有已加载的闪卡，才会出现跨页选项 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "选择全部匹配的闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。更改筛选或排序会清空选择。批量操作会跳过已知有冲突的卡片，重置或移除前请核对数量。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zshshay",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zshshay",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "批量更改闪卡所属的卡包时，搜索隐藏的已选卡包仍会参与操作。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理卡包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中批量删除时，搜索会取消勾选被隐藏的卡包。删除卡包会保留笔记、闪卡、排期和复习记录。中途失败时，只需重试确认窗口中剩下的卡包。"
+				}
+			]
+		},
+		{
+			"ID": "20261206150000-477e03f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206150000-477e03f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从块标菜单管理闪卡时，默认包含子块。多选时只管理或移除选中块的闪卡。多个块共用一个闪卡标记时，数字表示块数。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中查看"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只显示一个卡源，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在管理中查看全部"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会列出这个标记代表的所有卡源。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-5x074ds",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-5x074ds",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "暂停同源卡片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会暂停同一卡源生成的所有卡片，包括当前列表以外和其他卡包里的卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20261128165216-1c62ccl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128165216-1c62ccl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "遇到版本冲突时，先在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "冲突"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中比较再选择保留的版本。高亮只标出能识别的字段差异，完整内容可展开 JSON 核对。"
 				}
 			]
 		},
@@ -1915,84 +2368,303 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614194151-3taecul",
-				"updated": "20261128165438"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "搁置、暂停和移除"
 				}
 			]
 		},
 		{
-			"ID": "20260614194151-fselect",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261201155052-3ey9pwy",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194151-fselect",
-				"updated": "20261128165438"
+				"id": "20261201155052-3ey9pwy",
+				"updated": "20261203112606"
 			},
 			"Children": [
 				{
-					"ID": "20260614194151-dxd2jf6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-dxd2jf6",
-						"updated": "20260614194151"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-7umq8t4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-7umq8t4",
-								"updated": "20260614194151"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "内容块被删除（或者 ID 改变）后对应的闪卡会失效"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "复习时打开 "
 				},
 				{
-					"ID": "20260614194151-ytt1nq8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614194151-ytt1nq8",
-						"updated": "20261128165438"
-					},
-					"Children": [
-						{
-							"ID": "20260614194151-h2ysu9d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614194151-h2ysu9d",
-								"updated": "20261212110700"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "删除卡包会保留卡片、排期和复习记录。可一次将所选卡片加入多个卡包，或从多个卡包中移除。搜索时，隐藏的已选卡包仍计入总数并参与操作。仅选中一个卡包时可选择「按卡包规则」，这会清除手动加入或排除的设置，重新按筛选条件收录卡片。如果没有筛选条件，卡片会移出卡包。选择卡包时也可直接新建，确认后才会加入所选卡片"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。只想今天跳过这张卡，选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搁置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，次日它就可以再次参加间隔复习。想自己决定何时恢复，选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "暂停"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。这只暂停当前卡片，原笔记、其他卡片和已有的复习记录都会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261201172039-bfx1hcj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201172039-bfx1hcj",
+				"updated": "20261203111349"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要恢复复习，先筛选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "已暂停卡片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，勾选要恢复的卡片，再选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复习状态"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "恢复复习"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-yu86adl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-yu86adl",
+				"updated": "20261204114824"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "「移除闪卡」会把所选卡片从整个卡库移除，卡源、其他卡片和复习记录仍会保留。在文档树或文档标题菜单中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移除闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 时，要一并选中需要处理的子文档。确认前请核对移除数量和因冲突跳过的数量。"
+				}
+			]
+		},
+		{
+			"ID": "20261211132321-3q3c72t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211132321-3q3c72t",
+				"updated": "20261211132321"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移除卡源会让它生成的所有卡片退出复习。确认前请核对影响范围。之后恢复卡源时，卡片会沿用原有记录和排期。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-i4jgk53",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-i4jgk53",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要撤回对题型或关联块的修改，可从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "卡源配置历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 恢复卡源。恢复会影响它生成的所有卡片，复习进度不变。要找回之前的题目或答案文字，请查看原文档的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615211733-v6rzowm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194151-7umq8t4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614194151-7umq8t4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "原块被删除或 ID 改变后，闪卡可能失效。笔记本暂时关闭时也可能显示来源缺失。请先打开相关笔记本，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "检测无效闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 核对。清理会移除所选卡源的全部卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20260614194151-667efp1",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260614194151-667efp1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从 Anki 导入卡包"
+				}
+			]
+		},
+		{
+			"ID": "20261211131818-yfd34bd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211131818-yfd34bd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导入 Anki 卡包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 导入新旧格式的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".apkg"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 文件和媒体，目标笔记本须已打开且未加密。选择文件夹时也会导入子文件夹里的卡包。每个卡包以文件名创建父文档，笔记分放在编号的子文档中，每篇最多 100 条。批量导入会保留同一集合中其他卡包的卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-qyd7rsx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qyd7rsx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果多张 Anki 卡片同时少了内容，先在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "管理闪卡"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中检查卡片菜单里的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "卡面字段"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。隐藏字段只影响本机使用同一模板的卡片，原笔记不变。模板会把隐藏的字段当作空值，依赖它的内容也可能一起隐藏。删除可选字段的原块后仍能复习，恢复原块即可找回该字段。删除整条笔记所在的容器块会让卡源失效。"
 				}
 			]
 		},
@@ -2001,7 +2673,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261001005456-fcfh81p",
-				"updated": "20261202200233"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2163,1303 +2835,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "。导入时，字段按模型顺序排列，复习时使用正反面模板。HTML 会转成内容块，脚本和自定义样式会被移除。媒体请用 Base64 数据或 HTTP 地址，不能用本机文件路径。这里不支持 AnkiWeb 同步，也不能控制 Anki 复习。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-dkbe648",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128140431-dkbe648",
-				"updated": "20261218100545"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按需查阅"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128142554-ljedaft",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142554-ljedaft",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "制卡参考"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261128140431-s9o22yv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-s9o22yv",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在块标或文档标题菜单中打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "制卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 选择题型。选中至少两个块后可创建问答卡。要管理已有卡片，点击来源块旁的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "卡源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 徽标。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-hx95ibs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-hx95ibs",
-				"updated": "20261128142554"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从图片工具栏或菜单打开「图片遮挡」，可以继续编辑已有遮挡。同一张图片有多个卡源时可选择一个。将鼠标移到图片上或聚焦图片工具栏，可在正文查看遮挡轮廓。触屏上点卡源徽标，再选择「查看图片遮挡」。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-7bj22dl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-7bj22dl",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先在需要遮住的部分画框。默认是矩形，也可画椭圆或多边形。要在已有遮挡内再画一个，按住 Alt（macOS 为 Option）开始绘制。"
-				}
-			]
-		},
-		{
-			"ID": "20261201172039-ctv94f5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201172039-ctv94f5",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中遮挡后，可以填写自检答案。用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "链接块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 从当前文档选择解释这张图的段落，也可搜索普通笔记本。揭开遮挡即可核对答案、查看解释并跳转原文。揭开最后一个遮挡后再给整张卡评分。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-3lx9y65",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-3lx9y65",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要一起调整多个遮挡，可以框选、勾选复选框，或按住 Shift 逐个点选。用浮动工具栏合并、拆分、删除或设置复习区域。数字表示组号，同组遮挡按顺序揭开后一起评分。虚线框表示已暂停，恢复后记得保存。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-7ul7bl0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-7ul7bl0",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "画布获得焦点时，按 V 切换框选，R、O、P 分别画矩形、椭圆和多边形，按住空格平移。Ctrl+A（macOS 为 Command+A）全选，Esc 先取消绘制或选择。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-rox5b1p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-rox5b1p",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "已配置本地 OCR 时，可以根据识别到的文字生成遮挡。勾选「同时填入答案」可将识别文字作为自检答案。要更新原图，请使用「替换图片」并保存，已有遮挡和复习记录都会保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-mfg0p4u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-mfg0p4u",
-				"updated": "20261128142554"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以给遮挡添加提示语，答题时就能看到。要只复习图片的一部分，框住这组的全部遮挡，设为复习区域。选「显示整张图片」可取消限制。想用其他区域的内容作提示，可以关闭「复习时隐藏其他遮挡区域」。新建图片卡源时，思源会记住上次保存的选择。"
-				}
-			]
-		},
-		{
-			"ID": "20261128142554-jnjeu54",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128142554-jnjeu54",
-				"updated": "20261204105418"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中文字，点「分组挖空」，也可以直接选用已有的高亮。段落中有多个正在使用的挖空卡源时，先选要编辑的卡源。如果原来的标记已被删除，请在制卡窗口核对剩余标记和新分组再保存。创建后可根据提示撤销或调整。按整块挖空时，取消某个块的所有分组勾选，该块就会一直显示。至少为一个块保留分组。"
-				}
-			]
-		},
-		{
-			"ID": "20261204105418-bc63233",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261204105418-bc63233",
-				"updated": "20261204105418"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端选中文字后按 Alt+Z（macOS 为 Option+Z）可创建分组挖空。可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快捷键"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "编辑器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "元素"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "分组挖空"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 修改键位。"
-				}
-			]
-		},
-		{
-			"ID": "20261204105418-c360071",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261204105418-c360071",
-				"updated": "20261204105418"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从斜杠菜单制卡会使用默认设置。选择题默认以第一项为正确答案，可在提示中选择「调整」修改。选择「撤销」会移除新卡源并还原未编辑的占位段落或拆分，已编辑的正文会保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261128142554-ybe65fx",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142554-ybe65fx",
-				"updated": "20261204121414"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "移动端制卡"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261128140431-hzcrh6k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-hzcrh6k",
-				"updated": "20261128142554"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在移动工具栏设置的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "未选中文本"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中启用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "制卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。在普通笔记本的可编辑正文中，点击该按钮会为光标所在块打开题型菜单。加密笔记本不支持此入口。"
-				}
-			]
-		},
-		{
-			"ID": "20261128142554-tw86zn7",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142554-tw86zn7",
-				"updated": "20261218100545"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "复习中的操作"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20260918120000-fcoutcn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260918120000-fcoutcn",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想查看卡片在原文中的位置，打开工作空间的大纲。电脑上可用大纲快捷键，复习窗口和手机上可从「更多」打开。点卡片里可见的标题会跳到卡片内对应位置，点其他标题会打开原文。未显示或仍被遮住的标题只显示序号。没有大纲面板的独立窗口不支持此功能。"
-				}
-			]
-		},
-		{
-			"ID": "20261128173559-lwghjj5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128173559-lwghjj5",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击撤销按钮，可从最近的一次开始撤销本轮评分。双击卡片里的普通图片可放大查看。"
-				}
-			]
-		},
-		{
-			"ID": "20261128173559-tef5gpu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128173559-tef5gpu",
-				"updated": "20261128173559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从单个卡包、多个卡包或卡片管理发起强化练习时，可选择纳入已暂停、已搁置或暂缓的卡片。"
-				}
-			]
-		},
-		{
-			"ID": "20261128173559-ighnp7z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128173559-ighnp7z",
-				"updated": "20261220100117"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "复习时可以给卡片加旗标、标签，标记为稍后编辑，或点朗读按钮听当前卡面。在「更多」中可以查看本轮队列或处理同源卡片。处理同源卡片也会影响其他卡包中的卡片，确认前请核对数量。桌面端的按钮提示和菜单中会显示快捷键。在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快捷键"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可为搁置、暂停、重置和移除当前闪卡分别设置快捷键。重置和移除需要确认。"
-				}
-			]
-		},
-		{
-			"ID": "20261218100545-giqaoi7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261218100545-giqaoi7",
-				"updated": "20261218100545"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点复习计数旁的「卡包」，勾选或取消勾选卡包后确认，即可调整当前卡片所属的卡包。点卡包名称右侧的循环箭头可恢复按卡包规则收录。如果当前卡片不再属于本轮复习范围，会跳过这张卡片，不计评分。"
-				}
-			]
-		},
-		{
-			"ID": "20261211131818-xy13swg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211131818-xy13swg",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要修改标记过的卡片，在「待编辑」中打开原文。完成后选择「完成编辑」清除标记。在复习中需要稍后再答时，可把当前卡片移到本轮队尾，到期时间照旧。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-cetbr4k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-cetbr4k",
-				"updated": "20261201111234"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「揭开其他遮挡」只显示其他组的内容。当前组仍需按空格揭晓，再按数字键评分。桌面端按住 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS 为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Command"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）滚动可缩放图片，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 退出全屏并重置缩放。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-a6h2lf6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-a6h2lf6",
-				"updated": "20261128142554"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用复习工具栏可切换弹窗、页签和分屏；桌面应用还可将当前复习移到独立窗口。"
-				}
-			]
-		},
-		{
-			"ID": "20261128142554-ia1zy2t",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142554-ia1zy2t",
-				"updated": "20261211132321"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "管理与范围"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261128173559-s8jjz2w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128173559-s8jjz2w",
-				"updated": "20261128173559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从块标菜单可以复习或管理当前块及其子块的闪卡。选中标题时，范围是整个章节。在电脑上按 Alt+F（macOS 为 ⌥F），聚焦时只复习当前块及其子块，平时复习整篇文档。"
-				}
-			]
-		},
-		{
-			"ID": "20261128173559-se9yoh5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128173559-se9yoh5",
-				"updated": "20261128173559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在较宽的桌面窗口中，点击卡片标题可在右侧查看卡源原文，在原文底栏可「暂停」或「恢复复习」。该行的预览按钮用于查看卡片。"
-				}
-			]
-		},
-		{
-			"ID": "20261128165216-hiqpc4u",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128165216-hiqpc4u",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在主菜单的「闪卡」中，可以复习首选卡包或全部卡片，也可以选择「继续上次复习」。移动端底栏的闪卡按钮优先继续上次复习，其次打开首选卡包。没有可用的首选卡包时，复习范围是整个卡库。"
-				}
-			]
-		},
-		{
-			"ID": "20261211131818-yfd34bd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211131818-yfd34bd",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主菜单还提供卡包、排期预设、统计和 Anki 导入。可导入 Anki 新旧格式的 .apkg 卡包及其媒体。可以多选文件，也可以在支持的设备上选择文件夹，包含子文件夹中的 .apkg 文件。核对预览后，选择已打开的未加密笔记本。批量导入会保留同一集合中其他卡包的卡片。父文档以去掉扩展名的卡包文件名命名，仅用于组织子文档。所有笔记都放在从 1 开始编号的子文档中，每个子文档最多 100 条。清理无效卡片前，先用「检测无效闪卡」区分暂时关闭的笔记本与确实缺失的卡源。"
-				}
-			]
-		},
-		{
-			"ID": "20261211132321-3q3c72t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211132321-3q3c72t",
-				"updated": "20261211132321"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "移除卡源会让它生成的所有卡片退出复习。确认前请核对影响范围。之后恢复卡源时，卡片会沿用原有记录和排期。"
-				}
-			]
-		},
-		{
-			"ID": "20261208100000-ebcf172",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261208100000-ebcf172",
-				"updated": "20261208100000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从主菜单打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，也可以在命令面板中搜索，或在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快捷键"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中绑定快捷键。点侧栏 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "卡包"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 右侧的设置按钮可管理卡包。拖动卡包左侧的六点手柄可调整显示顺序。搜索时请先清空搜索框。顺序只保存在本机，不影响复习排期。遇到版本冲突时，点卡包旁的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "冲突"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，选择要保留的版本。"
-				}
-			]
-		},
-		{
-			"ID": "20261205120156-0z7f2ed",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261205120156-0z7f2ed",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手机上从主菜单选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "选择卡包"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，就能复习一个或多个卡包。想切换复习模式，在笔记本菜单中选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自定义复习"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。只复习当前块时，取消勾选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "包含子块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。没有到期卡时，如果看到 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "强化练习当前范围"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可以直接继续练习。"
-				}
-			]
-		},
-		{
-			"ID": "20261130171500-713d1c5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261130171500-713d1c5",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在闪卡管理中，可在表格和卡片视图之间切换，也可用「显示答案」查看答案摘要。可按卡包、标签、旗标和复习状态筛选。桌面端可在新页签中打开管理页。"
-				}
-			]
-		},
-		{
-			"ID": "20261130171500-07e3d69",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261130171500-07e3d69",
-				"updated": "20261130171500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "闪卡统计可选择活跃卡片、指定卡包或包含已删除卡片的全部复习历史。新增卡片按创建日期统计。日期范围用于筛选复习日历和留存率，学习趋势和预测的时间范围可以分别调整。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-lhhliaj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-lhhliaj",
-				"updated": "20261212110700"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "卡包旁显示总卡数。状态、旗标和标签旁的计数只统计已加载的结果，≥ 表示还有更多。关闭按卡源分组后，可按创建时间、优先级或复习数据排序。查看已删除卡片时，请使用「生成状态」筛选。"
-				}
-			]
-		},
-		{
-			"ID": "20261128165216-mu3hw2k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128165216-mu3hw2k",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "未选定卡包时，可将当前条件保存为卡包。选择「均不满足」会排除带有任一所选标签的卡片，无标签卡片也可出现在结果中。在侧栏的标签设置中可管理标签。删除前请核对影响范围，并处理子标签和使用该标签的动态卡包。"
-				}
-			]
-		},
-		{
-			"ID": "20261211131818-pou3f2c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211131818-pou3f2c",
-				"updated": "20261211132321"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果块闪卡或挖空卡只引用一个带标记的段落或标题，可以在卡源菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更改标记复习方式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。你可以把所有标记放在一张卡上，也可以每个标记各做一张卡。确认前先核对哪些卡会保留、新建或停用。切回原方式后，与原题对应的卡片会恢复原排期和记录。要按顺序揭晓多个空，请在高级制卡中选「有序多空」。"
-				}
-			]
-		},
-		{
-			"ID": "20261211110000-e442f06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211110000-e442f06",
-				"updated": "20261211110000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在闪卡管理中打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "筛选"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "标签"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可按名称或路径搜索标签。更改搜索词会保留已勾选的标签。"
-				}
-			]
-		},
-		{
-			"ID": "20261128142554-gkgny1n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128142554-gkgny1n",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "只想管理一篇文档的卡片，在文档的闪卡菜单中选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理当前文档的闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。想一起管理子文档的卡片，勾选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "包含子文档"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。也可以在文档或笔记本菜单中按相应范围复习、管理和查看统计。"
-				}
-			]
-		},
-		{
-			"ID": "20261128165216-dl2xkyh",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128165216-dl2xkyh",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选择与批量操作"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261128165216-lpzegr5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128165216-lpzegr5",
-				"updated": "20261203111349"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端按住 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 点击另一张卡，可连续选中已加载的卡片。要跨页操作，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "选择全部匹配的闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。改动筛选或排序会清空选择。选好后，从工具栏的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择操作，或右键点击选中的卡片。右键点击未选中的卡片会改为只选这一张。批量操作会跳过已知有冲突的卡片，重置或移除前请核对数量。"
-				}
-			]
-		},
-		{
-			"ID": "20261206150000-477e03f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261206150000-477e03f",
-				"updated": "20261206150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从块标菜单管理当前块及其子块，取消勾选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "包含子块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 即可缩小范围。多选块菜单只管理或移除选中块的闪卡，移除前需确认。点击正文闪卡徽标，选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "在管理中查看"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可查看单个卡源，选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "在管理中查看全部"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可查看徽标覆盖的所有卡源。"
-				}
-			]
-		},
-		{
-			"ID": "20261206150000-cc13ba8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261206150000-cc13ba8",
-				"updated": "20261206150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "关闭 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "按卡源分组"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 后，可以按优先级排序。在卡片详情中可以查看实际使用的排期预设和继承的标签，点 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可操作这张卡。想看今天待复习或已复习的卡片，在状态区选择对应条件。"
-				}
-			]
-		},
-		{
-			"ID": "20261206150000-3828377",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261206150000-3828377",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "复习时可从「更多」在管理中查看本轮队列，也可从排期菜单设置当前卡片的到期时间。答案尚未揭晓时，管理页默认隐藏答案。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-3ey9pwy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-3ey9pwy",
-				"updated": "20261203112606"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "复习时打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。只想今天跳过这张卡，选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搁置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，次日它就可以再次参加间隔复习。想自己决定何时恢复，选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "暂停"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。这只暂停当前卡片，原笔记、其他卡片和已有的复习记录都会保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261201173223-dwuiiyn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201173223-dwuiiyn",
-				"updated": "20261203111349"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果卡片还没到期，从 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主菜单"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 找到它，选中后在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "复习状态"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中选择暂停。"
-				}
-			]
-		},
-		{
-			"ID": "20261201172039-bfx1hcj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201172039-bfx1hcj",
-				"updated": "20261203111349"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要恢复复习，先筛选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "已暂停卡片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，勾选要恢复的卡片，再选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "复习状态"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "恢复复习"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261201172039-5x074ds",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201172039-5x074ds",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "暂停同源卡片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 会暂停同一卡源生成的所有卡片，包括列表外的卡片，确认前请核对数量。需要修改的卡片可以标记为 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "稍后编辑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，已有留言会保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-yu86adl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-yu86adl",
-				"updated": "20261204114824"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「移除闪卡」会把所选卡片从整个卡库移除，卡源、其他卡片和复习记录仍会保留。在文档树或文档标题菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "移除闪卡"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 时，要一并选中需要处理的子文档。确认前请核对移除数量和因冲突跳过的数量。"
-				}
-			]
-		},
-		{
-			"ID": "20261128165216-mkjnz6o",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128165216-mkjnz6o",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "展示设置与冲突比较"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261128165216-1c62ccl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128165216-1c62ccl",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "更改展示模式后，下次打开复习时才会生效。比较冲突版本时，界面只突出显示能识别的字段差异。字段缺失、值为空和值为零会分开显示。要确认两个版本是否相同，请展开 JSON 查看完整内容。"
-				}
-			]
-		},
-		{
-			"ID": "20261128165216-3hbbruv",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128165216-3hbbruv",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "保存前预览"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261128165216-tso8678",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128165216-tso8678",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在高级制卡中预览草稿，不会保存卡片或改变排期和复习记录。预览只显示卡片本身，不显示上下文。来源笔记本必须已打开且未加密。插件、动态干扰项和未保存到正文的新挖空标记暂时无法预览。"
-				}
-			]
-		},
-		{
-			"ID": "20261128165216-swjpfez",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128165216-swjpfez",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "步骤顺序与模板参考"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261128165216-k9bj4ke",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128165216-k9bj4ke",
-				"updated": "20261128165216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在卡片菜单中调整有序卡片的步骤顺序，不会改变排期和复习记录。若原文或卡源已修改，请重新加载后再排序，未保存的顺序会丢失。「查看模板」只显示配置，不执行代码，也不验证作者或插件。"
 				}
 			]
 		}

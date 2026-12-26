@@ -1,0 +1,709 @@
+{
+	"ID": "20261226081200-0ur3d1q",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f5c2",
+		"title": "Collect blocks automatically",
+		"type": "doc",
+		"id": "20261226081200-0ur3d1q",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261015141042-nrq3k5z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-nrq3k5z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To collect paragraphs tagged “To read” from different notes, add a rule under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Automations"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the destination database. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block matches conditions"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as the trigger. Matching blocks are bound to entries and stay in their original notes. To include existing paragraphs, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261024163013-4bgb3is",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "collection management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-6bomil1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-6bomil1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Watch scope and conditions"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024161816-3zxzd6e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-3zxzd6e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A rule can watch up to 32 notebooks or documents. It checks blocks in any of these locations. For this example, restrict the type to paragraphs, specify the “To read” tag, choose the block containing the tag as the collection target, and enable the rule."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-xefugwl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-xefugwl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A block must match every group of conditions you specify. Any of the selected block types will do. Tags and custom attributes each default to Match all. You can switch either group to Match any. SiYuan ignores duplicate tags and spaces around tag names."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-uh7ag80",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-uh7ag80",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Include subdocuments"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261020211145-1vqtmd6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020211145-1vqtmd6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "By default, the rule checks each selected document and all its descendants. To collect blocks from direct children only, limit "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Subdocument depth"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to 1 and turn off "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Include selected documents themselves"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". A depth of 2 also includes grandchildren."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-m178sgi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-m178sgi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Both settings apply to every document selected in the rule. They have no effect on notebooks selected as a whole."
+				}
+			]
+		},
+		{
+			"ID": "20261022092813-uxiousu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022092813-uxiousu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choosing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Current document only"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and excluding the document itself leaves that scope empty. If you also selected its notebook, the rule can still collect the document’s blocks through the notebook."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-8sdv6tq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-8sdv6tq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Changing the scope affects future matches. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261024163013-4bgb3is",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "collection management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to add existing matches or remove entries that no longer qualify."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zsiw3zg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-zsiw3zg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Collect blocks that reference a note"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261026103001-3cdya4m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026103001-3cdya4m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To collect block references, select a reference target and paste its block ID or block link, or choose Current document. The target is saved as a fixed block ID shared by all database mirrors. A document target includes references to its internal content blocks, but not its child documents. Only body block references are included; ordinary links, embeds and references in database rich-text fields are excluded."
+				}
+			]
+		},
+		{
+			"ID": "20261026103001-47dxurt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026103001-47dxurt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "References are grouped as in backlinks. A reference in a list item, blockquote, callout or super block may collect the whole container. If the first paragraph under a document or heading contains only references, the document or heading may be collected. Type and attribute conditions apply to the grouped block. Tags are checked on the block containing the reference. Clear the reference target to use the tag collection target again."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-tnstqtb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-tnstqtb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Filter by custom attributes"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261021135332-1brkvpw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021135332-1brkvpw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For an exact match, enter the full attribute name, such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-state"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". With Contains, you can omit "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". For example, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dailynote"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " matches "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-dailynote-20261021"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". A regular expression uses Go syntax and checks the full name, as in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "^custom-dailynote-[0-9]{8}$"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-vktvb75",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-vktvb75",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Attribute names default to exact matching. Name patterns are limited to 256 bytes. Invalid regular expressions cannot be saved. The value can equal or contain the specified text. Both conditions are case-sensitive and must match the same custom attribute. Exists and Does not exist check the name alone."
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-jv7dnxb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-jv7dnxb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose what to collect"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017204817-jfdo45b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017204817-jfdo45b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Suppose the first block of a list item has the “To read” tag. By default, SiYuan collects the entire item if it meets the type and attribute conditions. Otherwise it checks the block with the tag. Even if you select both paragraphs and list items, this tag produces only one entry."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-aai6uo3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-aai6uo3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Block containing the tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to test and collect only the tagged block. With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Container block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", SiYuan looks for the closest enclosing block that matches the type and attribute conditions. Each container is collected once. To include documents as containers, select the document type explicitly."
+				}
+			]
+		},
+		{
+			"ID": "20261017195341-czg1ilm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017195341-czg1ilm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Leave the type filter empty to allow all types. Selecting a parent type replaces its selected subtypes. For instance, Headings includes H1 through H6. Lists and list items are separate and can each be numbered, bulleted or task lists. Callouts can be filtered by built-in or custom type."
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-dmlyxmz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-dmlyxmz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With Match all, all required tags must be on the same block. A list item uses the tags in its first paragraph. That paragraph is considered separately only if you explicitly select paragraphs. Without a tag condition, the collection target setting has no effect. Preview the rule to see which blocks it will collect."
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-4gexoxe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-4gexoxe",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On the first match, SiYuan creates an entry. Set initial values with constants or templates. Dates can also use the trigger time. Editing the source, moving it out of scope, changing the target, or disabling or deleting the rule preserves existing bindings and field values. A later match reuses the entry."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9jjx9qi",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-9jjx9qi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Removing a tag or block reference"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261102195537-zlurrk5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102195537-zlurrk5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Deleting a tag or a block reference in the text may leave automatically collected entries outside the collection rules. SiYuan lists the affected databases and entry counts, with those databases selected by default. Manually added entries and entries that still match a rule are kept."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-zytqyyl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-zytqyyl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To keep all entries and field values, choose to delete only the tags or references. To remove entries too, clear any databases whose entries you want to keep, then confirm removal of the selected entries. Their field values are removed with them, while the original notes remain. Cancel dismisses the entire operation. Undo restores the tags or references, entries, and field values together."
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-4bgb3is",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-4bgb3is",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Collect existing blocks and review entries"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261015141042-1ymbtr0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-1ymbtr0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enabling or changing a rule does not collect existing blocks. Preview an enabled rule under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Automations"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Collection management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rule matches"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Collect matches on this page"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to add only the uncollected matches on this page. Each page holds up to 100 blocks, fewer if many fields need initial values."
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-u9c28d4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-u9c28d4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Automations"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Collection management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and select Database entries to check all existing entries against the union of enabled block collection rules. Manual and automatically collected entries are checked alike. Matches rules, Does not match rules, and Cannot determine have separate counts and pages; the first opening prioritizes entries that do not match."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-zd3a5h8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-zd3a5h8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Remove unmatched entries on this page"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " rechecks the current page and removes only confirmed mismatches. Entries that cannot be classified show a reason and can only be removed individually. A read or authentication failure leaves the data intact."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-qq30r0i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-qq30r0i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Removing an entry deletes its field values and keeps the source text. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Undo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " restores the entry, its values and position. It cannot recreate a missing source block. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Collecting the block again"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " creates a new entry without the old field values."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-tbl5ix0",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-tbl5ix0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When are blocks collected?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261015141042-cael6rr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-cael6rr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan checks blocks when you create or copy them, edit text or attributes, apply a content template, use global replace or move blocks or documents into scope. Copying or moving a document includes its descendants. Markdown and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".sy"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " imports, sync, history recovery, undo and redo do not trigger collection. Automated actions do not trigger other rules."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-vg7p0z4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-vg7p0z4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Closing a notebook temporarily leaves its rules enabled. Deleting it pauses the affected rules at the next check. Adjust the scope before enabling them again. An encrypted notebook’s blocks can only be collected into databases in that notebook. Unlock it before previewing or editing rules."
+				}
+			]
+		},
+		{
+			"ID": "20261110124116-90b25e6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110124116-90b25e6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Deleting the last database block, including by deleting its document, stops automatic block collection. Other mirrors keep collection active. Undoing the deletion restores collection for subsequent edits without collecting existing content automatically. Database data and rule settings are preserved."
+				}
+			]
+		}
+	]
+}

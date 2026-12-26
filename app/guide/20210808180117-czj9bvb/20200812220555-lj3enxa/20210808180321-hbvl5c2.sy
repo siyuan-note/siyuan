@@ -7,7 +7,7 @@
 		"id": "20210808180321-hbvl5c2",
 		"title": "通用操作",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-cnh3vvz",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -24,6 +24,23 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-k8djqms",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-k8djqms",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-hbgdw3r",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "笔记本和文档"
+				}
+			]
 		},
 		{
 			"ID": "20240507235746-hrw2wb8",
@@ -349,7 +366,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-60qjotv",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -381,7 +398,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240507235810-wsg0j0j",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -389,7 +406,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230506210010-houyyvy",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "插件"
+					"TextMarkTextContent": "插件和集市"
 				}
 			]
 		},
@@ -407,6 +424,23 @@
 					"TextMarkBlockRefID": "20230303235619-ex5l63e",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "人工智能"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-4lh61n1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-4lh61n1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261126135802-quhjq75",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部连接"
 				}
 			]
 		},

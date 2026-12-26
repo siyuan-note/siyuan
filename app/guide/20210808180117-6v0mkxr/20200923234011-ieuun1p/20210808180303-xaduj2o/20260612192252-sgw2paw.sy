@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260612192252-sgw2paw",
-		"title": "Command Line Interface",
+		"title": "Command line interface",
 		"type": "doc",
-		"updated": "20261213112536"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260618124055-zbur9oi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260618124055-zbur9oi",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20260618124055-7xuwk04",
 			"Type": "NodeParagraph",
@@ -436,7 +421,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-izg7yz7",
-				"updated": "20261128162543"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -453,11 +438,11 @@
 			},
 			"Properties": {
 				"id": "20260618124055-zn7ms1e",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260618124055-mdfeiu7",
+					"ID": "20260618124055-fusmp6p",
 					"Type": "NodeListItem",
 					"ListData": {
 						"Typ": 1,
@@ -466,21 +451,21 @@
 						"Num": 1
 					},
 					"Properties": {
-						"id": "20260618124055-mdfeiu7",
-						"updated": "20261016112115"
+						"id": "20260618124055-fusmp6p",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20260618124055-jq7uror",
+							"ID": "20260618124055-8w2nx75",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260618124055-jq7uror",
-								"updated": "20261016112115"
+								"id": "20260618124055-8w2nx75",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Use "
+									"Data": "Back up your data before bulk operations. Use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -489,37 +474,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " where supported to preview changes; a successful preview does not guarantee that execution will succeed"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260618124055-fusmp6p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260618124055-fusmp6p",
-						"updated": "20260618124055"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-8w2nx75",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-8w2nx75",
-								"updated": "20260618124055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Before batch operations, create a snapshot or export a backup to make rollback easier"
+									"Data": " where supported to preview changes. A preview skips some checks that happen during a write"
 								}
 							]
 						}
@@ -530,7 +485,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261016112115-qd5nm28",
-						"updated": "20261016112115"
+						"updated": "20261226081200"
 					},
 					"ListData": {
 						"Typ": 1,
@@ -544,7 +499,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261016112115-fqgl6jw",
-								"updated": "20261016112115"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -601,7 +556,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260907120000-cryen01",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Encrypted Notebook"
+									"TextMarkTextContent": "Encrypted notebooks"
 								},
 								{
 									"Type": "NodeText",
@@ -619,12 +574,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-jh5iqpd",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Global Flags"
+					"Data": "Global flags"
 				}
 			]
 		},
@@ -640,7 +595,7 @@
 			"Properties": {
 				"colgroup": "|||",
 				"id": "20260618124055-ynt2ojn",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -768,6 +723,56 @@
 								{
 									"Type": "NodeText",
 									"Data": "Specify the workspace directory"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--home-dir"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "User’s home directory"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Base directory for user settings. The workspace list is saved under "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".config/siyuan/"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " here. This also changes the default workspace path"
 								}
 							]
 						}
@@ -994,7 +999,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260618124055-swngu6n",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1006,7 +1011,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260618124055-0ha7g1k",
-						"updated": "20261024164212"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1045,7 +1050,7 @@
 							"TextMarkType": "block-ref",
 							"TextMarkBlockRefID": "20200924100717-yzwzn64",
 							"TextMarkBlockRefSubtype": "s",
-							"TextMarkTextContent": "Kernel parameter"
+							"TextMarkTextContent": "Kernel parameters"
 						},
 						{
 							"Type": "NodeText",
@@ -1061,271 +1066,70 @@
 							"Data": " is specified."
 						}
 					]
-				},
-				{
-					"ID": "20261024164212-lljcdmt",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20261024164212-lljcdmt",
-						"updated": "20261024164212"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "Use "
-						},
-						{
-							"Type": "NodeText",
-							"Data": "​"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "--format json"
-						},
-						{
-							"Type": "NodeText",
-							"Data": " only with commands that support it. "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "--dry-run"
-						},
-						{
-							"Type": "NodeText",
-							"Data": " previews supported changes; it does not guarantee that a real operation will pass every check."
-						}
-					]
 				}
 			]
 		},
 		{
-			"ID": "20260618124055-t91bvr3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"ID": "20260618124055-e5v5ouu",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260618124055-t91bvr3",
-				"updated": "20260618124055"
+				"id": "20260618124055-e5v5ouu",
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "search"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Argument Conventions"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-vn8bqmr",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260618124055-vn8bqmr",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"ID": "20260618124055-wybrlzm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260618124055-wybrlzm",
-						"updated": "20260618124055"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-uto20ot",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-uto20ot",
-								"updated": "20260618124055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Arguments start with "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ followed by a value, separated by a space. Example: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace /path"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Data": " and "
 				},
 				{
-					"ID": "20260618124055-p4gnz1l",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260618124055-p4gnz1l",
-						"updated": "20260618124055"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-drp63wj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-drp63wj",
-								"updated": "20260618124055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Arguments that have a short form can use it. Example: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-w /path"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ instead of "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--workspace /path"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sql"
 				},
 				{
-					"ID": "20260618124055-qqwp6o4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260618124055-qqwp6o4",
-						"updated": "20260618124055"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-t9lqs1k",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-t9lqs1k",
-								"updated": "20260618124055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "[ ]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ denotes optional arguments"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " support "
 				},
 				{
-					"ID": "20260618124055-nshcbgg",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260618124055-nshcbgg",
-						"updated": "20260618124055"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-hlb5a0p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-hlb5a0p",
-								"updated": "20260618124055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Value-less flags are used as-is. Example: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--dry-run"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--format json"
 				},
 				{
-					"ID": "20260618124055-v6925xk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260618124055-v6925xk",
-						"updated": "20260618124055"
-					},
-					"Children": [
-						{
-							"ID": "20260618124055-3jvc8n9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260618124055-3jvc8n9",
-								"updated": "20260618124055"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Some arguments can be repeated. Example: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "--notebook box1 --notebook box2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " for script processing. By default, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " prints a table and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file read"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " prints raw content even with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--format json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1335,12 +1139,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-s7a9roy",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Locating Targets"
+					"Data": "Identify the target"
 				}
 			]
 		},
@@ -1521,326 +1325,17 @@
 			]
 		},
 		{
-			"ID": "20260618124055-203hgdc",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260618124055-203hgdc",
-				"updated": "20261213112536"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Common Scenarios"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-0mkve1p",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260618124055-0mkve1p",
-				"updated": "20261213112536"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Scripted batch queries"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-e5v5ouu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-e5v5ouu",
-				"updated": "20261213112536"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "sql"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " support "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--format json"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " for script processing. By default, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "file list"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " prints a table and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "file read"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " prints raw content even with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--format json"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-5zxo4nb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260618124055-5zxo4nb",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Safe validation"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-g27mzcs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-g27mzcs",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For a mutating or deleting operation that supports "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--dry-run"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", preview it first and review the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[dry-run] Would..."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " output. This does not perform every check used during execution; verify the workspace and backup before removing the flag."
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-jihpcoy",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260618124055-jihpcoy",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Batch note management"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-ei4t12w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-ei4t12w",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dailynote append"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to add text to today’s note. It creates the note if needed. Set document icons and tags with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "attr set"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-9r4ddp9",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260618124055-9r4ddp9",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SQL data analysis"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-x94m4co",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-x94m4co",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "sql"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ command runs read-only SQL queries against system tables such as blocks, useful for statistics like block-type distribution or recently updated documents."
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-2gzzo96",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260618124055-2gzzo96",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Data backup"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-1xtluul",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-1xtluul",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "repo create --memo \"checkpoint\""
-				},
-				{
-					"Type": "NodeText",
-					"Data": " for a snapshot checkpoint. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "export data"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " exports the full "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "data"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " directory only, excluding "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "conf"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "history"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "repo"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and other workspace directories. It is not a full workspace backup and is refused if any encrypted notebook exists."
-				}
-			]
-		},
-		{
 			"ID": "20260618124055-5xyayt6",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260618124055-5xyayt6",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Command Reference"
+					"Data": "Command reference"
 				}
 			]
 		},
@@ -1850,12 +1345,62 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-t743b2w",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Help"
+					"Data": "Read the command examples"
+				}
+			]
+		},
+		{
+			"ID": "20260618124055-g27mzcs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260618124055-g27mzcs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Square brackets in the tables indicate optional arguments. Replace placeholders such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "doc-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "block-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "notebook-id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with actual IDs. Examples with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--dry-run"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " only preview changes. Check the target and scope before removing that flag."
 				}
 			]
 		},
@@ -1865,7 +1410,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-0ismt95",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1878,70 +1423,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan --help           # List all available commands\nsiyuan block --help     # Show arguments for the block subcommand\nsiyuan skill --help\nsiyuan bazaar --help\nsiyuan web --help\nsiyuan http-request --help\nsiyuan unzip --help\n"
+					"Data": "siyuan --help           # List all available commands\nsiyuan block --help     # Show arguments for the block subcommand\nsiyuan database view get --help\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261213112536-s3v1tun",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261213112536-s3v1tun",
-				"updated": "20261213112536"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan flashcard --help"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to find commands for review sets and cards. For images in notes, start with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "image list"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "pdf list"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Pass the PDF revision from the list to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "pdf preview"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "pdf extract"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Image preparation and PDF previews return Base64 data. Image generation and web requests can send data to external providers and may incur charges."
 				}
 			]
 		},
@@ -1951,26 +1437,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-7q8are7",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Workspace"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-03m5m7j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-03m5m7j",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "View information about registered workspaces."
 				}
 			]
 		},
@@ -2143,26 +1615,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-g4hrg8z",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Notebook"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-7g1y9a0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-7g1y9a0",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Manage creation, renaming, opening, and closing of notebooks."
 				}
 			]
 		},
@@ -2177,7 +1635,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-1hhqqsj",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2642,7 +2100,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Randomly set notebook icon(s) from built-in emojis"
+									"Data": "Assign a random icon. Omitting "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--id"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " changes the icons of all notebooks"
 								}
 							]
 						}
@@ -2656,7 +2123,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-v57htmt",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2669,7 +2136,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan notebook list\nsiyuan notebook create --name \"My Notebook\"\nsiyuan notebook remove --id notebook-id\nsiyuan notebook rename --id notebook-id --name \"New Name\"\nsiyuan notebook open --id notebook-id\nsiyuan notebook close --id notebook-id\nsiyuan notebook set-icon --id notebook-id --icon \"1f4ca\"\nsiyuan notebook random-icon --id notebook-id\nsiyuan notebook random-icon\n"
+					"Data": "siyuan notebook list\nsiyuan notebook create --name \"My Notebook\"\nsiyuan notebook remove --id notebook-id --dry-run\nsiyuan notebook rename --id notebook-id --name \"New Name\"\nsiyuan notebook open --id notebook-id\nsiyuan notebook close --id notebook-id\nsiyuan notebook set-icon --id notebook-id --icon \"1f4ca\"\nsiyuan notebook random-icon --id notebook-id\nsiyuan notebook random-icon --dry-run\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -2683,7 +2150,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-800rg2b",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2785,7 +2252,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-821ldk5",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2923,6 +2390,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--parent"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -3044,6 +2524,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--parent"
 								},
 								{
 									"Type": "NodeText",
@@ -3335,6 +2828,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--parent"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -3520,7 +3026,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-qdy1jdv",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3533,7 +3039,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/folder\"\n\nsiyuan document create --notebook notebook-id --title \"New Doc\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --path \"/parent-doc-id\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --markdown \"# Title\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id\nsiyuan document rename --id doc-id --title \"New Title\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"keyword\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/target-folder\"\n"
+					"Data": "siyuan document list --notebook notebook-id\nsiyuan document list --notebook notebook-id --hpath \"/folder\"\n\nsiyuan document create --notebook notebook-id --title \"New Doc\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --path \"/parent-doc-id\"\nsiyuan document create --notebook notebook-id --title \"New Doc\" --markdown \"# Title\"\n\nsiyuan document get --id doc-id\nsiyuan document remove --id doc-id --dry-run\nsiyuan document rename --id doc-id --title \"New Title\"\nsiyuan document duplicate --id doc-id\nsiyuan document info --id doc-id\nsiyuan document search \"keyword\"\n\nsiyuan document move --id doc-id --notebook target-nb\nsiyuan document move --id doc-id --notebook target-nb --hpath \"/target-folder\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -3547,12 +3053,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-o0i15h9",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Block Operations"
+					"Data": "Block operations"
 				}
 			]
 		},
@@ -3561,12 +3067,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-f4pf02t",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Pass Markdown with "
+					"Data": "Pass content with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3584,7 +3090,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". When updating a block, add "
+					"Data": ". Omit both or use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--file -"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to read standard input. When updating a block, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3593,7 +3108,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to reject changes that would turn it into a different block type."
+					"Data": " rejects edits that would change the block type."
 				}
 			]
 		},
@@ -3649,7 +3164,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-439om86",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4112,6 +3627,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--data-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4194,6 +3722,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--data-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4276,6 +3817,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--data-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -4367,6 +3921,19 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "--lock-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--data-type"
 								},
 								{
 									"Type": "NodeText",
@@ -4619,7 +4186,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-y8gn5g3",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4632,7 +4199,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan block get --id block-id\nsiyuan block children --id block-id\nsiyuan block breadcrumb --id block-id\nsiyuan block dom --id block-id\nsiyuan block kramdown --id block-id\nsiyuan block kramdown --id block-id --mode md\nsiyuan block stat --id doc-id\n\nsiyuan block insert --parent parent-id --data \"# New Heading\"\nsiyuan block insert --parent parent-id --file ./content.md\nsiyuan block insert --parent parent-id --data \"paragraph\" --previous sibling-id\n\nsiyuan block append --parent parent-id --data \"- list item\"\nsiyuan block append --parent parent-id --file ./content.md\n\nsiyuan block prepend --parent parent-id --data \"> quote\"\n\nsiyuan block update --id block-id --data \"updated content\"\nsiyuan block update --id block-id --file ./content.md\n\nsiyuan block delete --id block-id\n\nsiyuan block move --id block-id --parent target-id\nsiyuan block move --id block-id --parent target-id --previous sibling-id\n\nsiyuan block batch-get --ids \"id1,id2,id3\"\nsiyuan block batch-kramdown --ids \"id1,id2,id3\"\nsiyuan block update --id block-id --data \"updated content\" --lock-type\n"
+					"Data": "siyuan block get --id block-id\nsiyuan block children --id block-id\nsiyuan block breadcrumb --id block-id\nsiyuan block dom --id block-id\nsiyuan block kramdown --id block-id\nsiyuan block kramdown --id block-id --mode md\nsiyuan block stat --id doc-id\n\nsiyuan block insert --parent parent-id --data \"# New Heading\"\nsiyuan block insert --parent parent-id --file ./content.md\nsiyuan block insert --parent parent-id --data \"paragraph\" --previous sibling-id\n\nsiyuan block append --parent parent-id --data \"- list item\"\nsiyuan block append --parent parent-id --file ./content.md\n\nsiyuan block prepend --parent parent-id --data \"> quote\"\n\nsiyuan block update --id block-id --data \"updated content\"\nsiyuan block update --id block-id --file ./content.md\n\nsiyuan block delete --id block-id --dry-run\n\nsiyuan block move --id block-id --parent target-id\nsiyuan block move --id block-id --parent target-id --previous sibling-id\n\nsiyuan block batch-get --ids \"id1,id2,id3\"\nsiyuan block batch-kramdown --ids \"id1,id2,id3\"\nsiyuan block update --id block-id --data \"updated content\" --lock-type\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -4646,26 +4213,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-zimbean",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Outline"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-zqe0rpb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-zqe0rpb",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Get the document heading outline tree."
 				}
 			]
 		},
@@ -4814,7 +4367,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-ddm1efp",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4828,7 +4381,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-9c1b0v9",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4849,7 +4402,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804171005-semnt03",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Semantic Search"
+					"TextMarkTextContent": "Semantic search"
 				},
 				{
 					"Type": "NodeText",
@@ -5504,26 +5057,55 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-f1m7l4b",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SQL Query"
+					"Data": "SQL queries"
 				}
 			]
 		},
 		{
-			"ID": "20260618124055-5hm03n8",
+			"ID": "20261226081200-yizuoei",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260618124055-5hm03n8",
-				"updated": "20260618124055"
+				"id": "20261226081200-yizuoei",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Run read-only SQL queries against system tables for statistical analysis."
+					"Data": "Run "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan sql schema"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to see tables, block types and examples. The "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "sql"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " command accepts read-only queries. See "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201222100339-i5hzcph",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "SQL index tables"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for field definitions."
 				}
 			]
 		},
@@ -5650,7 +5232,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-6xgtd7k",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -5663,7 +5245,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan sql \"SELECT * FROM blocks WHERE type='d'\"\nsiyuan sql \"SELECT id, content FROM blocks WHERE type='h'\" --limit 50\n"
+					"Data": "siyuan sql schema\nsiyuan sql \"SELECT * FROM blocks WHERE type='d'\"\nsiyuan sql \"SELECT id, content FROM blocks WHERE type='h'\" --limit 50\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -5677,7 +5259,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-4jpnmem",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -5738,7 +5320,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-7guokwv",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -5778,6 +5360,37 @@
 											"Data": "Description"
 										}
 									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "sync"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Sync in the current mode, except in fully manual mode"
 								}
 							]
 						}
@@ -5908,7 +5521,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-jekbnpf",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -5921,7 +5534,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan sync push\nsiyuan sync pull\nsiyuan sync status\n"
+					"Data": "siyuan sync push --dry-run\nsiyuan sync pull --dry-run\nsiyuan sync status\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -5935,7 +5548,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-4cmyqw3",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -5949,7 +5562,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-m331mvc",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -5988,11 +5601,106 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260907120000-cryen01",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Encrypted Notebook"
+					"TextMarkTextContent": "Encrypted notebooks"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-kyl0esg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-kyl0esg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "export md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--yfm=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to omit YAML front matter. Set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--ref-mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for SiYuan links, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for anchor text or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "4"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for links with footnotes (default). Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--embed-mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "0"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to keep the original formatting or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for blockquotes."
 				}
 			]
 		},
@@ -6007,7 +5715,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-rsogdq4",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -6100,6 +5808,45 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--embed-mode"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--ref-mode"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--yfm"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -6519,7 +6266,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-id9ovtn",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -6928,7 +6675,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-tvha4js",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -6941,7 +6688,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan import md --file ./notes --notebook notebook-id\nsiyuan import md --file ./doc.md --notebook notebook-id --hpath \"/import-folder\"\nsiyuan import sy --file ./backup.sy.zip --notebook notebook-id\nsiyuan import data --file ./data-backup.zip\n"
+					"Data": "siyuan import md --file ./notes --notebook notebook-id\nsiyuan import md --file ./doc.md --notebook notebook-id --hpath \"/import-folder\"\nsiyuan import sy --file ./backup.sy.zip --notebook notebook-id\nsiyuan import data --file ./data-backup.zip --dry-run\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -7336,12 +7083,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-zg1h26k",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Data History"
+					"Data": "Data history"
 				}
 			]
 		},
@@ -7859,7 +7606,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-maqovuk",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -7872,7 +7619,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"keyword\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\"\nsiyuan history clear --dry-run\n"
+					"Data": "siyuan history list\nsiyuan history list --notebook notebook-id --op delete --type 0 --page 1\nsiyuan history search \"keyword\" --notebook notebook-id --op update\nsiyuan history get --path \"history/...\"\nsiyuan history rollback --path \"history/...\" --dry-run\nsiyuan history clear --dry-run\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -7886,12 +7633,80 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-rwjs5xr",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Data Snapshots"
+					"Data": "Data snapshots"
+				}
+			]
+		},
+		{
+			"ID": "20260618124055-1xtluul",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260618124055-1xtluul",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo create --memo \"checkpoint\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to take a snapshot. The "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "export data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " command packages only the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " directory. Back up "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "conf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and other directories separately."
 				}
 			]
 		},
@@ -8653,7 +8468,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-fznfttx",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -8666,7 +8481,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"backup before upgrade\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"keyword\"\nsiyuan repo purge --dry-run\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
+					"Data": "siyuan repo list\nsiyuan repo list --tag --page 1\nsiyuan repo create --memo \"backup before upgrade\"\nsiyuan repo tag --id snapshot-id --name \"v1.0\"\nsiyuan repo untag --name \"v1.0\"\nsiyuan repo checkout --id snapshot-id --dry-run\nsiyuan repo diff --left id1 --right id2\nsiyuan repo search \"keyword\"\nsiyuan repo purge --dry-run\nsiyuan repo file get --id file-id\nsiyuan repo file rollback --id file-id --dry-run\nsiyuan repo file open --id file-id\nsiyuan repo file export --id file-id\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -8680,26 +8495,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-eyy7hxk",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Backlinks and Mentions"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-2mkndim",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-2mkndim",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "View a block's backlinks and mentions, and refresh the backlink index."
+					"Data": "Backlinks and mentions"
 				}
 			]
 		},
@@ -9087,26 +8888,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-cpno70b",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Tags"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-f31s1pa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-f31s1pa",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Manage viewing, renaming, and deleting tags."
 				}
 			]
 		},
@@ -9336,7 +9123,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-0clvqpr",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -9349,7 +9136,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan tag list\nsiyuan tag list --keyword \"project\"\nsiyuan tag remove --label \"todo\"\nsiyuan tag rename --old \"old\" --new \"new\"\n"
+					"Data": "siyuan tag list\nsiyuan tag list --keyword \"project\"\nsiyuan tag remove --label \"todo\" --dry-run\nsiyuan tag rename --old \"old\" --new \"new\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -9363,26 +9150,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-86twxy7",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Block Attributes"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-ppudavp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-ppudavp",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Get and set a block's custom attributes."
+					"Data": "Block attributes"
 				}
 			]
 		},
@@ -9648,7 +9421,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-g30k0np",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -9709,7 +9482,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-x7s9fjn",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -9963,6 +9736,121 @@
 							]
 						}
 					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "asset create-html"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--id"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--html"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--parent"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--previous"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--next"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Save up to 2 MiB of HTML as an asset and insert a sandboxed iframe"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -9994,31 +9882,648 @@
 			]
 		},
 		{
+			"ID": "20261226081200-d3yxo5q",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-d3yxo5q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Document images and PDFs"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-gps9h4z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-gps9h4z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "image list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for local assets referenced by a document. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "image analyze"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " prepares Base64 data without calling a model. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "image generate"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " sends your request to the configured image provider and may incur charges."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9mu1aod",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9mu1aod",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Pass the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "pdf list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " when requesting the next page of results, previewing or extracting images. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for the source document referencing the PDF and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for the extraction target."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-g1uib49",
+			"Type": "NodeTable",
+			"Properties": {
+				"colgroup": "||",
+				"id": "20261226081200-g1uib49",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Command"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Arguments"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Description"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "image list"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--document"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "List local images"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "image analyze"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--asset-path"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--detail"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Prepare image data"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "image generate"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--prompt"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--output-format"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--quality"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--size"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Generate an image asset"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "pdf list"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--path"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pages"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "List embedded images. Page numbers start at 1"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "pdf preview"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--path"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--page"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--object"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Return a Base64 preview"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "pdf extract"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--document"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--path"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--images"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--id"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Save 1 to 20 images in the target notebook"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260618124055-tg9eg8o",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-tg9eg8o",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Bookmarks"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-1wi99hz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-1wi99hz",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Manage viewing, renaming, and deleting bookmarks."
 				}
 			]
 		},
@@ -10272,7 +10777,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-t0pj2ar",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -10285,7 +10790,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan bookmark list\nsiyuan bookmark labels\nsiyuan bookmark remove --label \"bookmark-name\"\nsiyuan bookmark rename --old \"old\" --new \"new\"\n"
+					"Data": "siyuan bookmark list\nsiyuan bookmark labels\nsiyuan bookmark remove --label \"bookmark-name\" --dry-run\nsiyuan bookmark rename --old \"old\" --new \"new\"\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -10299,7 +10804,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-680zq7t",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -10313,7 +10818,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-9hxeo1k",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -10327,7 +10832,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to identify a database. Check the list from "
+					"Data": " for the database ID. In view commands, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " identifies the database block and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--view"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " identifies the view. Check "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10336,7 +10859,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " before cleanup. Running "
+					"Data": " before cleaning up. Running "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10345,16 +10868,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " without "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--av"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " removes all unused databases."
+					"Data": " without an ID removes all unused databases."
 				}
 			]
 		},
@@ -10363,48 +10877,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213112536-1umsc1s",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "database create --parent"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " with a parent block ID. Keep the returned database, block and view IDs for "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "database view get"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Pass its "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "revision"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " as "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--revision"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " when replacing filters, sorting, grouping or layout. For batch inserts, "
+					"Data": "For a batch insert, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -10413,7 +10891,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " reads a JSON array from standard input."
+					"Data": " reads a JSON array from standard input. When updating a cell, match the structure of "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--value"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to the field type. The example below uses a text field."
 				}
 			]
 		},
@@ -10428,7 +10915,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-5ktzc0c",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -10468,6 +10955,146 @@
 											"Data": "Description"
 										}
 									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database create"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--parent"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--primary-key-name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--layout"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--keys"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--previous"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--next"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Insert a database under a block"
 								}
 							]
 						}
@@ -10724,6 +11351,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--nested"
 								},
 								{
 									"Type": "NodeText",
@@ -11366,6 +12006,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--parent-item"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -11564,6 +12217,118 @@
 							]
 						}
 					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database key update"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--key"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--config"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Change field settings"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database key set-template"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--key"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--template"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Set a template formula or pass an empty string to clear it"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -11749,7 +12514,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-td0hy84",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -11762,11 +12527,1451 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan database search \"keyword\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"filter\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"status\" --type select\nsiyuan database key add --av db-id --name \"amount\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"note\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest\n\nsiyuan database unused\nsiyuan database clean --dry-run\nsiyuan database clean --av db-id --dry-run\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"text\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\"\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"content\": \"new value\"}'\n"
+					"Data": "siyuan database search \"keyword\"\nsiyuan database get --av db-id\nsiyuan database render --av db-id --view view-id --query \"filter\" --page 1 --size 50\nsiyuan database keys --av db-id\n\nsiyuan database key add --av db-id --name \"status\" --type select\nsiyuan database key add --av db-id --name \"amount\" --type number --icon 1f4b0\nsiyuan database key add --av db-id --name \"note\" --type text --prev previous-key-id\nsiyuan database key remove --av db-id --key key-id --remove-relation-dest --dry-run\n\nsiyuan database unused\nsiyuan database clean --dry-run\nsiyuan database clean --av db-id --dry-run\n\nsiyuan database item add --av db-id\nsiyuan database item add --av db-id --block block-id --content \"text\"\nsiyuan database item add --av db-id --view view-id --previous prev-id\nsiyuan database item remove --av db-id --ids \"item1,item2\" --dry-run\nsiyuan database item update --av db-id --key key-id --item item-id --value '{\"text\":{\"content\":\"new value\"}}'\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-f1feiir",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-f1feiir",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Batch edits and sub-items"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261226081200-fusawjs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fusawjs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "items add"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for 1 to 100 rows and up to 1,000 cells in total. Supply "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "blockID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to bind an existing block or set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "detached"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for a standalone row. If the result is uncertain, check the database before retrying to avoid duplicates."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-t67ic1a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-t67ic1a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Each "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "items update"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " entry needs "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "itemID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "keyID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "value"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". List each cell at most once. Omitted cells keep their values."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-had21oc",
+			"Type": "NodeTable",
+			"Properties": {
+				"colgroup": "||",
+				"id": "20261226081200-had21oc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Command"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Arguments"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Description"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database items add"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--items"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Insert multiple rows"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database items update"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--updates"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Update up to 1,000 cells"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database sub-items set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--sub-items-enabled"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Enable or disable sub-items"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database sub-items display-set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--sub-items-display"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Choose "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flat"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " or "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "nested"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " rows"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database items reparent"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--item-ids"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--parent-item"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Reparent rows. An empty parent ID moves them to the top level"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-mh0ry99",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-mh0ry99",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Database views"
+				}
+			],
+			"HeadingLevel": 4
+		},
+		{
+			"ID": "20261226081200-nxo1z6o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nxo1z6o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before changing filters, sorting, grouping or layout in a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-g3bth29",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "database view"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", read its settings with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "database view get"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Pass the returned "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Submit the entire set of rules, including those you want to keep. If the revision has changed, read the view again and merge your edits."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-dzdlip5",
+			"Type": "NodeTable",
+			"Properties": {
+				"colgroup": "||",
+				"id": "20261226081200-dzdlip5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Command"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Arguments"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Description"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view get"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Get settings, field IDs and the revision"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view add"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--layout"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Add a view"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view duplicate"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Duplicate a view"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view update"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--desc"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--icon"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Edit the name, icon or description"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view remove"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Remove a view"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view move"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--previous"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Move a view"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view field-move"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--key"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--previous"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Reorder fields in this view"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view visibility-set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view-ids"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Replace the visible views on this block. Keep at least one"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view filters-set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--filters"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Replace filters"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view sorts-set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--sorts"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Replace sort rules"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view group-set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--group"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Replace grouping"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "database view layout-set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--av"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--block"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--view"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--layout"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Change the layout"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -11776,12 +13981,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-st5d5xf",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Daily Note"
+					"Data": "Daily notes"
 				}
 			]
 		},
@@ -11790,12 +13995,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260618124055-qethcuv",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manage creation and content appending for daily notes."
+					"Data": "Appending or prepending content creates today’s note if it does not exist yet."
 				}
 			]
 		},
@@ -11810,7 +14015,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-j0ba1rv",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -11976,6 +14181,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--data-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -12058,6 +14276,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--data-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -12103,12 +14334,669 @@
 			]
 		},
 		{
+			"ID": "20261226081200-sabwirs",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-sabwirs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Flashcards and review sets"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-qs5urkz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qs5urkz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Look up review set and card IDs first. Give each write a unique "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--operation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ID of up to 128 bytes. Updates and removals also require "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--changed-at"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", a Unix timestamp in milliseconds. Reuse the ID, timestamp and other arguments when retrying the same operation."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-fzi1gvp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fzi1gvp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "add-cards"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to create 1 to 30 forward cards from plain-text questions and answers. Their source blocks go in the AI Flashcards notebook. The tool reuses identical pairs it created in the same set. To change a question or answer, edit the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20221223221636-ms2b4w9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "card’s source blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-rd5m25s",
+			"Type": "NodeTable",
+			"Properties": {
+				"colgroup": "||",
+				"id": "20261226081200-rd5m25s",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Command"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Arguments"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Description"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flashcard list-review-sets"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "List review sets"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flashcard get-review-set"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--review-set"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Page through cards in a set"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flashcard query-cards"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--card"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--notebook"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--text"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Find card and source block IDs"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flashcard get-stats"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--days"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--review-set"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Get review history and the next 30 days of reviews"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flashcard add-cards"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--review-set"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--cards"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--operation"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Add cards to an existing set"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flashcard update-card"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--card"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--action"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--operation"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--changed-at"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--flag"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--priority"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Suspend, resume or set a flag or priority"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "flashcard remove-cards"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--card-ids"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--operation"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--changed-at"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Remove up to 30 cards, keeping source blocks and review history"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
 			"ID": "20260618124055-krii2n8",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-krii2n8",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -12141,6 +15029,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-npc8l0j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-npc8l0j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To edit an existing template, get its "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template get --path weekly.md --format json"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and pass it to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template update"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". On a mismatch, read the template again and review any intervening changes."
+				}
+			]
+		},
+		{
 			"ID": "20260618124055-eqpsnny",
 			"Type": "NodeTable",
 			"TableAligns": [
@@ -12151,7 +15089,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-eqpsnny",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -12404,6 +15342,71 @@
 							"Data": "td",
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "template update"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--path"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "[--data]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "[--file]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Update a template at a specific revision"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
 									"Type": "NodeText",
 									"Data": "​"
 								},
@@ -12574,7 +15577,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-2mql8ng",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -12587,7 +15590,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan template search\nsiyuan template search \"meeting\"\nsiyuan template get --path weekly.md\nsiyuan template create --name \"weekly\" --data \"# Weekly\"\nsiyuan template create --name \"weekly\" --file ./weekly.md\nsiyuan template create --name \"weekly\" --data \"# Weekly\" --overwrite\nsiyuan template render --path weekly.md --id doc-id\nsiyuan template save-as --id doc-id --name \"meeting-notes\"\nsiyuan template save-as --id doc-id --name \"meeting-notes\" --overwrite\nsiyuan template remove --path weekly.md\n"
+					"Data": "siyuan template search\nsiyuan template search \"meeting\"\nsiyuan template get --path weekly.md --format json\nsiyuan template update --path weekly.md --revision revision-id --file ./weekly.md --dry-run\nsiyuan template create --name \"weekly\" --data \"# Weekly\"\nsiyuan template create --name \"weekly\" --file ./weekly.md\nsiyuan template create --name \"weekly\" --data \"# Weekly\" --overwrite\nsiyuan template render --path weekly.md --id doc-id\nsiyuan template save-as --id doc-id --name \"meeting-notes\"\nsiyuan template save-as --id doc-id --name \"meeting-notes\" --overwrite\nsiyuan template remove --path weekly.md --dry-run\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -12601,12 +15604,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-abun8dx",
-				"updated": "20261213112536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Workspace File Operations"
+					"Data": "Workspace file operations"
 				}
 			]
 		},
@@ -12720,6 +15723,92 @@
 			]
 		},
 		{
+			"ID": "20261226081200-obm4wsr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-obm4wsr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For plain reads, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--offset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--limit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select lines. With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--with-metadata"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--byte-offset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--line-limit"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " instead. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--expected-revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to check the version when continuing a read. For UTF-8 text writes, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--if-absent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " prevents overwrites and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--expected-revision"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " replaces only the specified version."
+				}
+			]
+		},
+		{
 			"ID": "20260618124055-uf1hi7m",
 			"Type": "NodeTable",
 			"TableAligns": [
@@ -12730,7 +15819,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-uf1hi7m",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -12814,6 +15903,19 @@
 								{
 									"Type": "NodeText",
 									"Data": "​"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -12868,6 +15970,84 @@
 								{
 									"Type": "NodeText",
 									"Data": "​"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--with-metadata"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--byte-offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--line-limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--expected-revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -12951,6 +16131,32 @@
 								{
 									"Type": "NodeText",
 									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--expected-revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--if-absent"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
 								}
 							]
 						},
@@ -12961,6 +16167,62 @@
 								{
 									"Type": "NodeText",
 									"Data": "Write a file"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "file edit"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "&lt;path&gt;"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--expected-revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--edits"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Apply 1 to 128 exact replacements"
 								}
 							]
 						}
@@ -13334,6 +16596,53 @@
 							]
 						}
 					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "unzip"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--zip-path"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--dest-path"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Extract a ZIP. Both paths are relative to the workspace"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -13343,7 +16652,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260618124055-ays7sox",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -13356,11 +16665,2058 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "siyuan file list /temp\nsiyuan file read /temp/readme.md\nsiyuan file write /temp/new.txt --file ./localfile.txt\nsiyuan file delete /temp/temp\nsiyuan file rename /temp/old /temp/new\nsiyuan file copy /temp/src /temp/dst\nsiyuan file grep --pattern \"TODO\" --path /temp\nsiyuan file grep --pattern \"func \" --path /temp --include \"*.go\" --context 2\nsiyuan file find /temp --include \"*.md\"\nsiyuan file stat /temp/readme.md\n"
+					"Data": "siyuan file list /temp\nsiyuan file read /temp/readme.md\nsiyuan file read /temp/readme.md --with-metadata --format json\nsiyuan file edit /temp/readme.md --expected-revision revision-id --edits '[{\"oldText\":\"draft\",\"newText\":\"final\"}]' --dry-run\nsiyuan file write /temp/new.txt --file ./localfile.txt\nsiyuan file delete /temp/temp --dry-run\nsiyuan file rename /temp/old /temp/new\nsiyuan file copy /temp/src /temp/dst\nsiyuan file grep --pattern \"TODO\" --path /temp\nsiyuan file grep --pattern \"func \" --path /temp --include \"*.go\" --context 2\nsiyuan file find /temp --include \"*.md\"\nsiyuan file stat /temp/readme.md\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-5ei89jm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-5ei89jm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Skills"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-qz32f6b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qz32f6b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Pass a skill name or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "skill-name/relative-resource-path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "skill load --name"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". For "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "skill save"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", supply the full "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SKILL.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " with YAML front matter. Use the workspace directory name in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "installation.name"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "skill list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to check status or updates."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wskh3ef",
+			"Type": "NodeTable",
+			"Properties": {
+				"colgroup": "||",
+				"id": "20261226081200-wskh3ef",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Command"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Arguments"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Description"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill list"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--source"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "List available skills"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill load"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Read instructions or a text resource"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill save"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--content"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Save a workspace skill"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill install"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--url"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Install from a URL or GitHub repository"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill rename"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--new-name"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Rename a workspace skill"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill remove"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Remove a workspace skill"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill status"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Compare with the installed version"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "skill check-update"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Check GitHub installations for updates"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-v08hbne",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-v08hbne",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Marketplace"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-99xnl35",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-99xnl35",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "plugins"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "widgets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "themes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "icons"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "templates"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--pkg-type"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--frontend"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to the client that will run the package, such as "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "desktop"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for the app or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "browser-desktop"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for a desktop browser. Verify the source before installation or activation. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230506205948-yah52eb",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Plugins"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " can execute local code."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ena0cio",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ena0cio",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For batch updates, pass the selected packages and revisions from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "bazaar updates"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as a JSON array to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "bazaar update-all --packages"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". For local installs, supply the ZIP path relative to the workspace with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Leave the ZIP intact."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-b244128",
+			"Type": "NodeTable",
+			"Properties": {
+				"colgroup": "||",
+				"id": "20261226081200-b244128",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Command"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Arguments"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Description"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar list"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--keyword"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Search the marketplace"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar installed"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--enabled"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--keyword"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "List installed packages"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar readme"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--package-name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Read package instructions"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar install"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--package-name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Install a package"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar install-local"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--path"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--overwrite"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--expected-installed-revision"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--expected-package-hash"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Install from ZIP. Overwrite is off by default"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar enable"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--package-name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Enable a plugin"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar disable"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--package-name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Disable a plugin"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar updates"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--keyword"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--limit"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--offset"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Check for updates"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar update"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--package-name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Update a package"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar update-all"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--packages"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Update to the selected revisions"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "bazaar uninstall"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--pkg-type"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--package-name"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--frontend"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Uninstall a package"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-096osyv",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-096osyv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Web searches and HTTP requests"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-rjxf9fu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rjxf9fu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Web searches and page fetches may send queries or URLs to a configured provider and incur charges. Check the destination and data before making HTTP requests. Supply headers as a JSON object with string, number or Boolean values. Read them from standard input with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--headers -"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to keep tokens out of shell history."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-vvj0u6k",
+			"Type": "NodeTable",
+			"Properties": {
+				"colgroup": "||",
+				"id": "20261226081200-vvj0u6k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Command"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Arguments"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Description"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "web search"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--query"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Search by keyword"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "web fetch"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--url"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--content-format"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Fetch Markdown or plain text"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "http-request get"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--url"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--headers"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "HTTP GET"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "http-request post"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--url"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--headers"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--body"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "HTTP POST"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "http-request put"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--url"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--headers"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--body"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "HTTP PUT"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "http-request patch"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--url"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--headers"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--body"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "HTTP PATCH"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "http-request delete"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--url"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " "
+								},
+								{
+									"Type": "NodeText",
+									"Data": "["
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "--headers"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "HTTP DELETE"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -13370,7 +18726,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260809180000-53b0536",
-				"updated": "20261101194733"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -13384,111 +18740,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809180000-86e65af",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Start the HTTP server. "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "--workspace"
+					"TextMarkTextContent": "serve"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " selects the workspace data directory; "
+					"Data": " to start the HTTP service. See "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--wd"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924100717-yzwzn64",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Kernel parameters"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " selects the program resource directory containing "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "appearance/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "stage/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and is normally detected automatically. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " sets the port; "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--readonly"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " read-only mode, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--accessAuthCode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " the lock screen password, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--lang"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " the interface language, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--mode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " dev or prod mode, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--ssl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " HTTPS and WSS, and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--safe-mode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " safe mode. "
+					"Data": " for workspace, port, language, authentication and safe mode options. The desktop app manages "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13497,7 +18774,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " is reserved for Electron. "
+					"Data": ". Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -13506,62 +18783,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " exposes unauthenticated process diagnostics and must only be used for local development."
-				}
-			]
-		},
-		{
-			"ID": "20261101194733-2g2usxe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261101194733-2g2usxe",
-				"updated": "20261101194733"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " defaults to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Set "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--fixed-port=false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to disable the extra port 6806 proxy used by browser extensions. This does not change "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or the publish service; a main service configured with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--port 6806"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " still listens on 6806. Clients that used the proxy must connect to the actual main service port. Remove the option or set it to true and restart the kernel to restore the proxy."
+					"Data": " only for local development. It exposes diagnostics, including process memory, without authentication."
 				}
 			]
 		},
@@ -13599,26 +18821,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260618124055-rbgsjp0",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "System"
-				}
-			]
-		},
-		{
-			"ID": "20260618124055-8v7500x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260618124055-8v7500x",
-				"updated": "20260618124055"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Show system information."
 				}
 			]
 		},
@@ -13633,7 +18841,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260618124055-muwiopg",
-				"updated": "20260618124055"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -13712,6 +18920,106 @@
 								{
 									"Type": "NodeText",
 									"Data": "Show the current server time"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "system version"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Show the kernel version"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "system workspace"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td"
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Show the current workspace, version and runtime environment"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "system fonts"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "[--lang]"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "List system fonts as JSON without opening a workspace"
 								}
 							]
 						}

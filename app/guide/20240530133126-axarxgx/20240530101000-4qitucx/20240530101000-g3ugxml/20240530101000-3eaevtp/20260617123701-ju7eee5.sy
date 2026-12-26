@@ -6,7 +6,7 @@
 		"id": "20260617123701-ju7eee5",
 		"title": "テーブル計算",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617123957-1ylgn0m",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概要"
+					"Data": "列全体の計算"
 				}
 			]
 		},
@@ -29,217 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617123957-9o2p1g6",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "数値の列を合計するには、データベースの表の下にある集計欄を押して合計を選びます。使える計算はフィールドの種類によって異なります。行番号の列には集計欄がありません。"
-				}
-			]
-		},
-		{
-			"ID": "20260617123957-pjwdpkm",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260617123957-pjwdpkm",
-				"updated": "20260617123957"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "組み込みの計算方法"
-				}
-			]
-		},
-		{
-			"ID": "20260617123957-f5ceeb8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260617123957-f5ceeb8",
-				"updated": "20260617123957"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "フィールドタイプに応じて、対応する計算方法が自動的に表示されます："
-				}
-			]
-		},
-		{
-			"ID": "20260617123957-3j9ynn5",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260617123957-3j9ynn5",
-				"updated": "20260617123957"
-			},
-			"Children": [
-				{
-					"ID": "20260617123957-r21m4vw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123957-r21m4vw",
-						"updated": "20260617123957"
-					},
-					"Children": [
-						{
-							"ID": "20260617123957-orqaaq7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123957-orqaaq7",
-								"updated": "20260617123957"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "カウント"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：合計、空でない、重複なし"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123957-eradk95",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123957-eradk95",
-						"updated": "20260617123957"
-					},
-					"Children": [
-						{
-							"ID": "20260617123957-vugmcap",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123957-vugmcap",
-								"updated": "20260617123957"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "パーセンテージ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：空の割合、空でない割合"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123957-3ugtg91",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123957-3ugtg91",
-						"updated": "20260617123957"
-					},
-					"Children": [
-						{
-							"ID": "20260617123957-wcie6fa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123957-wcie6fa",
-								"updated": "20260617123957"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "数値統計"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：合計、平均、中央値、最小値、最大値、範囲"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123957-d4drj60",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123957-d4drj60",
-						"updated": "20260617123957"
-					},
-					"Children": [
-						{
-							"ID": "20260617123957-mm1z3ns",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123957-mm1z3ns",
-								"updated": "20260617123957"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "チェックボックス"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：チェック数、未チェック数およびそれぞれの割合"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123957-1dq1ca3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123957-1dq1ca3",
-						"updated": "20260617123957"
-					},
-					"Children": [
-						{
-							"ID": "20260617123957-vdj4tz8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123957-vdj4tz8",
-								"updated": "20260617123957"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "日付"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：最も早い日、最も遅い日"
-								}
-							]
-						}
-					]
+					"Data": "テーブルの列の下部で、フィールドの種類に応じて集計できます。たとえば金額の合計、最も早い日付、チェック済みの割合を求められます。行番号には計算欄がありません。"
 				}
 			]
 		},
@@ -277,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617123957-18l2dhx",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -320,7 +115,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617123957-f2rjl5x",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -696,7 +491,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260617123957-2ke0gnj",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -708,17 +503,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260617123957-cl8rwey",
-						"updated": "20261016191345"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": ".values"
-						},
-						{
 							"Type": "NodeText",
-							"Data": " は空のセルを除きます。数値やテキストのセルは 1 件ずつ、複数選択やアセットのセルは選択肢やファイルごとに数えます。たとえば、1 つのセルにタグが 3 つあれば 3 件です。"
+							"Data": "空のセルは除外されますが、数値の 0 は計算に含まれます。対象となる値がなければ結果は空欄です。複数選択とリソースは選択肢やファイルごとに数え、1 セルにタグが 3 つあれば 3 件になります。集計フィールドは集計結果に含まれる値を個別に使います。"
 						}
 					]
 				},
@@ -767,7 +557,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617123957-djnp3a6",
-				"updated": "20260617123957"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -781,40 +571,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617123957-gfyrrt0",
-				"updated": "20260617123957"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "テンプレート計算は「テンプレートスニペット」と同じ Go テンプレート構文を使用し、区切り文字は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​、関数は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
-					"TextMarkTextContent": "sprig"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 仕様に従います。詳細は "
+					"Data": "計算式は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -825,7 +587,35 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": " と同じ Go テンプレート構文を使い、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の間に記述します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://masterminds.github.io/sprig/",
+					"TextMarkTextContent": "Sprig"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の関数も利用できます。"
 				}
 			]
 		},
@@ -835,26 +625,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617123957-3v235ow",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "例"
-				}
-			]
-		},
-		{
-			"ID": "20260617123957-qoe0bvo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260617123957-qoe0bvo",
-				"updated": "20260617123957"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "以下はすべて、組み込みの計算方法では直接実現できないシナリオです："
 				}
 			]
 		},

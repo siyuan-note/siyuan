@@ -6,7 +6,7 @@
 		"id": "20261122113000-p07mwqn",
 		"title": "Секреты и переменные",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-mx1uus3",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -79,17 +79,40 @@
 			]
 		},
 		{
+			"ID": "20261226081200-vqpujss",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-vqpujss",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Секреты и переменные не синхронизируются вместе с заметками. Команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Экспорт настроек"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " включает переменные открытым текстом и исключает секреты. При импорте настроек с переменными их список в целевом пространстве заменяется, а секреты сохраняются. Проверьте нужные для навыка значения на каждом устройстве."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-1552a92",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-1552a92",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Настройка"
+					"Data": "Имена и разрешённые хосты"
 				}
 			]
 		},
@@ -135,17 +158,96 @@
 			]
 		},
 		{
+			"ID": "20261122113000-gncu5sd",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-gncu5sd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Способы подстановки"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ypr1gmz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ypr1gmz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Можно использовать краткую запись "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$NAME"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "${NAME}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или запись с пространством имён "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{secrets.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{vars.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Запись с пространством имён более однозначна и лучше подходит для общих конфигураций и Skill."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-kaxyv4k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-kaxyv4k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если у секрета и переменной совпадают имена, то в местах, где поддерживаются оба типа, краткая запись отдаёт приоритет секрету; запись с пространством имён позволяет указать источник явно. Если соответствующее имя не найдено, заполнитель остаётся в исходном виде, что помогает обнаружить ненастроенные параметры."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-s9vf3bu",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-s9vf3bu",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Примеры использования"
+					"Data": "Секреты и переменные в HTTP-запросах"
 				}
 			]
 		},
@@ -257,6 +359,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-ozqutcz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-ozqutcz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Доступ локальных программ и плагинов"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261122113000-ltksqdh",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -281,85 +398,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Плагины также могут считывать или разрешать секреты и переменные через API. Перед установкой плагина проверяйте его источник и разрешения, так как плагин с доступом к секретам может получить их значения в открытом виде во время выполнения."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-gncu5sd",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-gncu5sd",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Способы подстановки"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ypr1gmz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ypr1gmz",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Можно использовать краткую запись "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$NAME"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " или "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "${NAME}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " или запись с пространством имён "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{secrets.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{vars.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Запись с пространством имён более однозначна и лучше подходит для общих конфигураций и Skill."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-kaxyv4k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-kaxyv4k",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если у секрета и переменной совпадают имена, то в местах, где поддерживаются оба типа, краткая запись отдаёт приоритет секрету; запись с пространством имён позволяет указать источник явно. Если соответствующее имя не найдено, заполнитель остаётся в исходном виде, что помогает обнаружить ненастроенные параметры."
 				}
 			]
 		}

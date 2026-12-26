@@ -6,7 +6,7 @@
 		"id": "20211226121503-k3jma6m",
 		"title": "儲存空間",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -71,7 +71,7 @@
 			"Properties": {
 				"id": "20211227210109-0f92zh2",
 				"title": "端到端加密",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -95,27 +95,12 @@
 			]
 		},
 		{
-			"ID": "20230912091703-1zitmba",
+			"ID": "20230912091703-w5ikrgk",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20230912091703-1zitmba",
-				"updated": "20230912091703"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "常見問題"
-				}
-			]
-		},
-		{
-			"ID": "20230912091703-w5ikrgk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
 				"id": "20230912091703-w5ikrgk",
-				"updated": "20230912091703"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -129,12 +114,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230912091703-yno8j38",
-				"updated": "20230912091703"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不能。如果遺失了資料倉庫金鑰，開發者也無法幫你恢復雲端資料。"
+					"Data": "不能。遺失資料倉庫金鑰後，開發者也無法復原你的雲端資料。請依"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615120134-y8wnvbq",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資料倉庫金鑰"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "的說明另存金鑰。"
 				}
 			]
 		}

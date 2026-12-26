@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260907120000-cryen01",
-		"title": "Encrypted Notebook",
+		"title": "Encrypted notebooks",
 		"type": "doc",
-		"updated": "20261217152527"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260907120000-en00001",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260907120000-en00001",
-				"updated": "20261012014930"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20260907120000-en00002",
 			"Type": "NodeParagraph",
@@ -43,7 +28,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00003",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -59,7 +44,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00004",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -127,7 +112,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00009",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -135,12 +120,40 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00010",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
 									"Data": "Protection is strongest while an encrypted notebook is locked. While it is unlocked, plugins, APIs, MCP tools, and AI agents authorized by the main application can read its content"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-enuse07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-enuse07",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-enuse08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-enuse08",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "When you use AI to summarize or organize unlocked notes, the model provider may receive their content. Check whether you can share that material with the service you chose"
 								}
 							]
 						}
@@ -183,7 +196,7 @@
 					},
 					"Properties": {
 						"id": "20260908150000-enrev05",
-						"updated": "20260908150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -191,12 +204,40 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260908150000-enrev06",
-								"updated": "20260908150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
 									"Data": "Locking cleans application-controlled plaintext caches and temporary files on a best-effort basis and does not guarantee erasure of transient copies in OS swap, hibernation files, crash dumps, or storage snapshots; protect files you export, clipboard content, screenshots, and printouts yourself"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260907120000-en00069",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260907120000-en00069",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260907120000-en00070",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260907120000-en00070",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Do not edit encrypted workspace files directly or rename encrypted assets in the file system"
 								}
 							]
 						}
@@ -209,7 +250,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00011",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -266,7 +307,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00013",
-				"updated": "20260908100000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -278,7 +319,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00014",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -286,12 +327,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00015",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Export a key backup immediately after enabling the feature and keep an independent copy outside the workspace"
+									"Data": "Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Export key backup"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to save a copy outside the workspace. Export a fresh copy every time you change the master password"
 								}
 							]
 						}
@@ -357,7 +407,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00018",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -365,21 +415,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00019",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "On mobile, open "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Right Sidebar"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
+									"Data": "On mobile, use "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -394,34 +435,10 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "New encrypted notebook"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-en00020",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00020",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00021",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00021",
-								"updated": "20260908100000"
-							},
-							"Children": [
+								},
 								{
 									"Type": "NodeText",
-									"Data": "Enter the notebook name and master password. The new notebook opens automatically"
+									"Data": " in the right sidebar"
 								}
 							]
 						}
@@ -448,7 +465,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00022",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -464,7 +481,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00023",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -476,7 +493,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00024",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -484,12 +501,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00025",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Select the notebook under “Closed notebooks” and enter the master password. To open it directly from the document tree, turn on “Show locked notebooks in the document tree” under "
+									"Data": "Locked notebooks appear under "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Closed notebooks"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " by default. Enable "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Show locked notebooks in the document tree"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " under "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -516,7 +551,35 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Its position in the tree may change when it locks"
+									"Data": " to keep them in the tree. Their position may change when locked"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908150000-enrev07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-enrev07",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-enrev08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-enrev08",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "After you unlock a notebook, SiYuan prepares its search index. A notebook with many notes may take longer to open. Attachments are decrypted when opened, and uploading large files uses more memory"
 								}
 							]
 						}
@@ -531,7 +594,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00026",
-						"updated": "20261128145920"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -539,12 +602,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00027",
-								"updated": "20261128145745"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Closing the notebook locks it. SiYuan first saves your edits and file history and waits for running tasks to finish or cancels them"
+									"Data": "Closing a notebook locks it. SiYuan saves your edits and waits for pending tasks to finish or cancels them. If scheduled file history is enabled, SiYuan also saves a version of each changed document before locking"
 								}
 							]
 						}
@@ -623,7 +686,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00028",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -631,12 +694,40 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00029",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
 									"Data": "All encrypted notebooks remain locked after the application restarts and require the master password again"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260907120000-en00067",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260907120000-en00067",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260907120000-en00068",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260907120000-en00068",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Close the notebook when you finish. In the Windows and macOS desktop apps, you can also enable “Follow system screen lock” for local workspaces. Locking the screen then locks the notebooks even if auto-lock is set to 0. You still need the master password after unlocking the screen"
 								}
 							]
 						}
@@ -887,7 +978,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00031",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -898,12 +989,53 @@
 			]
 		},
 		{
+			"ID": "20260907120000-en00041",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260907120000-en00041",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Change the password and export or import keys under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Authentication"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Encrypted Notebook"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20260907120000-en00032",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00032",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -999,7 +1131,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00037",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1007,12 +1139,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00038",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If SiYuan asks you to restore your key settings, import the key backup and enter the matching master password. The backup does not contain the password"
+									"Data": "If SiYuan asks you to restore key settings, get "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data/.siyuan/data-crypto-backup.json"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " from another synced device or use a previously exported copy. Choose "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Import key backup"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " and enter the matching master password. The backup does not contain this password"
 								}
 							]
 						}
@@ -1027,7 +1177,7 @@
 					},
 					"Properties": {
 						"id": "20260908150000-enrev11",
-						"updated": "20260908150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1035,12 +1185,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260908150000-enrev12",
-								"updated": "20260908150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "SiYuan can verify the integrity of a key backup but cannot determine which backup is newest. Keep an independent, versioned key backup outside the workspace"
+									"Data": "SiYuan can verify the integrity of a backup but cannot tell which copy is newest. Keep dated copies outside the workspace. After switching devices or changing sync settings, check that the latest copy is still available"
 								}
 							]
 						}
@@ -1073,47 +1223,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20260907120000-en00041",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260907120000-en00041",
-				"updated": "20260907120000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Change the password and export or import keys under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Authentication"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Encrypted Notebook"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		},
@@ -1244,13 +1353,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00042",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sync, history, import, and export"
+					"Data": "Sync and migration"
 				}
 			]
 		},
@@ -1260,7 +1369,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00043",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1286,34 +1395,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Sync the new device first, then unlock the notebook with the master password. The encrypted data and key backup sync together, so you do not need to enable encryption separately. If SiYuan reports a key conflict, keep the workspace and key backup on each device"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-en00046",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00046",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00047",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00047",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document history supports encrypted data, and the corresponding notebook must be unlocked before viewing or rolling it back; restoring a deleted notebook also requires the matching key backup and master password"
 								}
 							]
 						}
@@ -1430,6 +1511,45 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261226081200-7bzywli",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-7bzywli",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-fmburh2",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-fmburh2",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Use "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220511185726-nlnhhsh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Data export and import"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " to keep notebooks encrypted. Matching notebook IDs and master passwords alone do not allow you to merge notebooks with different data keys. Unlock the notebooks again after import"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -1438,7 +1558,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260925180231-tsba9iv",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -1453,12 +1573,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260925180231-e14557m",
-				"updated": "20260925180231"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In "
+					"Data": "Choose the locked notebooks under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1494,7 +1614,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", select the locked notebooks to archive. No master password is required. The archive includes the encrypted data, related history, local repository snapshots, and available key recovery files."
+					"Data": ". Creating the archive requires no master password. It includes their encrypted files, related history, matching files from local snapshots and available key recovery material."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hy003er",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hy003er",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan first downloads any missing on-demand assets or snapshot data. If the download fails, the notebooks stay in place. If the source data changes after you create the archive, make a new one."
 				}
 			]
 		},
@@ -1503,12 +1637,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260925180231-d8i6s9h",
-				"updated": "20260925180231"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Save the archive outside the workspace. Check that you have the file before confirming removal. Canceling the save leaves the data in place. The next sync removes the selected notebooks from other devices too. Repository snapshots are kept."
+					"Data": "Save the archive outside the workspace and verify the file is there before confirming removal. Canceling the save leaves the data in place. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Removal syncs to other devices."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Repository snapshots are retained."
 				}
 			]
 		},
@@ -1517,12 +1660,52 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260925180231-0c0gpz5",
-				"updated": "20260925180231"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Removing only some notebooks leaves the others and the key settings in place. In a workspace that has never been linked to sync, you can set a new master password after archiving and removing all old notebooks and their recovery data. Turn encryption off, then on again. Keep a separate archive even though SiYuan also keeps a local recovery copy."
+					"Data": "Removing only some notebooks leaves the others and the key settings in place. Keep a separate archive even if SiYuan retains a local recovery copy. Before setting a new password, check "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261217151738-znk0qc1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "when you can disable encryption"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-lih3tbm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-lih3tbm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Restore in a separate workspace"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261130150444-44c4c04",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-44c4c04",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before restoring, make sure the workspace drive has room for two copies of the extracted data in addition to the required free space reserve."
 				}
 			]
 		},
@@ -1605,25 +1788,11 @@
 			]
 		},
 		{
-			"ID": "20261130150444-44c4c04",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261130150444-44c4c04",
-				"updated": "20261130150444"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before restoring, make sure the workspace drive has room for two copies of the extracted data in addition to the required free space reserve."
-				}
-			]
-		},
-		{
 			"ID": "20260907120000-en00050",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00050",
-				"updated": "20260908162209"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -1638,7 +1807,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00051",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -1649,69 +1818,20 @@
 			]
 		},
 		{
-			"ID": "20260907120000-en00052",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260907120000-en00054",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260907120000-en00052",
-				"updated": "20260908150000"
+				"id": "20260907120000-en00054",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260907120000-en00053",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00053",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00054",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00054",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "After unlocking, you can edit documents and use content block references, backlinks, notebook search, databases, import, history, and export within that notebook"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "After unlocking, you can edit documents and use content block references, backlinks, notebook search, databases, import, history, and export within that notebook"
 				},
 				{
-					"ID": "20260907120000-en00055",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00055",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00056",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00056",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "While unlocked, plugins, APIs, MCP tools, and AI agents can read content blocks, list documents, and use in-notebook full-text search"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1720,7 +1840,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-en00057",
-				"updated": "20260908162209"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -1736,7 +1856,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-en00058",
-				"updated": "20260908162209"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1804,7 +1924,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00063",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1812,12 +1932,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00064",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "You cannot publish content from an encrypted notebook, even when it is unlocked. Flashcards, bookmarks, tags, pinned documents, asset renaming, raw file APIs, WebDAV, and kernel CLI operations are also unavailable"
+									"Data": "Even when unlocked, encrypted notebooks cannot be published. Flashcards, bookmarks, tags, pinned documents and asset renaming are unavailable. The raw file API, SiYuan’s built-in WebDAV server and one-shot CLI commands cannot access the contents"
 								}
 							]
 						}
@@ -1880,224 +2000,6 @@
 					]
 				}
 			]
-		},
-		{
-			"ID": "20260907120000-en00065",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260907120000-en00065",
-				"updated": "20260908150000"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Recommendations"
-				}
-			]
-		},
-		{
-			"ID": "20260907120000-en00066",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260907120000-en00066",
-				"updated": "20260908150000"
-			},
-			"Children": [
-				{
-					"ID": "20260907120000-en00067",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00067",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00068",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00068",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Close the notebook when you finish. In the Windows and macOS desktop apps, you can also enable “Follow system screen lock” for local workspaces. Locking the screen then locks the notebooks even if auto-lock is set to 0. You still need the master password after unlocking the screen"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-en00069",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00069",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00070",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00070",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Do not edit encrypted workspace files directly or rename encrypted assets in the file system"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-en00071",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-en00071",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-en00072",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-en00072",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "After changing the master password, moving to another device, or changing sync settings, confirm that a current, versioned key backup exists outside the workspace"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260908120000-enuse01",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260908120000-enuse01",
-				"updated": "20261128145920"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before using cloud AI"
-				}
-			]
-		},
-		{
-			"ID": "20260908120000-enuse02",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260908120000-enuse02",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20260908120000-enuse07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-enuse07",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-enuse08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-enuse08",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "When you use AI to summarize or organize unlocked notes, the model provider may receive their content. Check whether you can share that material with the service you chose"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261128145745-td7wcmn",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128145745-td7wcmn",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Why can unlocking take time?"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128145745-r5br1d1",
-			"Type": "NodeList",
-			"Properties": {
-				"id": "20261128145745-r5br1d1",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"ID": "20260908150000-enrev07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-enrev07",
-						"updated": "20261201155052"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-enrev08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-enrev08",
-								"updated": "20261201155052"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "After you unlock a notebook, SiYuan prepares its search index. A notebook with many notes may take longer to open. Attachments are decrypted when opened, and uploading large files uses more memory"
-								}
-							]
-						}
-					]
-				}
-			],
-			"ListData": {}
 		}
 	]
 }

@@ -6,7 +6,7 @@
 		"id": "20240119210914-a2tm8c4",
 		"title": "忽略索引",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -55,12 +55,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119210951-1kvqt8q",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "依檔案路徑排除文件"
 				}
 			]
 		},
@@ -84,6 +84,58 @@
 				{
 					"Type": "NodeText",
 					"Data": "，每行寫一條要忽略的路徑。可以使用 gitignore 語法。請把範例中的筆記本和文件 ID 換成自己的。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ocblpen",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ocblpen",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "路徑從工作空間的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目錄算起。子文件的路徑還要包含各層上層文件的 ID。可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226121808-fnxmngk",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "SQL 索引資料表"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "box"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 組成完整路徑。"
 				}
 			]
 		},

@@ -6,64 +6,20 @@
 		"id": "20211226122814-r1rdpcx",
 		"title": "虛擬引用",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211226122825-b3dgpzv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122825-b3dgpzv",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20211226122825-l5wv8k9",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122825-l5wv8k9",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "假設你把一個區塊命名為「專案計畫」。以後在別處寫到「專案計畫」時，思源可以提示你檢視這個區塊，但不會自動插入引用。"
-				}
-			]
-		},
-		{
-			"ID": "20211226122825-sua3d6c",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122825-sua3d6c",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20211226122825-xjba5oj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122825-xjba5oj",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "打開 "
+					"Data": "假設你將一個區塊命名為「專案計畫」。啟用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,7 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 開關即可。"
+					"Data": " 後，在其他地方寫到「專案計畫」時，思源會用虛線底線提示你查看這個區塊，不會自動插入引用。"
 				}
 			]
 		},
@@ -108,23 +64,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-y38rnp9",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在筆記裡找到帶虛線底線的文字。桌面端將滑鼠移上去可預覽相符的區塊，行動裝置上點選可開啟相符的區塊。若要在筆記中留下固定的連結，請依照"
+					"Data": "桌面版將滑鼠移到有底線的文字上可預覽相符的區塊，行動版點一下即可開啟。若要保留連結，請"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226120247-63nd8y5",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "引用內容區塊"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "插入區塊引用"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "中的步驟插入引用。"
+					"Data": "。"
 				}
 			]
 		},
@@ -134,12 +90,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122825-w6wxq0c",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "探測規則"
+					"Data": "哪些詞會顯示提示？"
 				}
 			]
 		},
@@ -148,12 +104,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122825-z7izmqi",
-				"updated": "20260730184353"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源會在一般文字中尋找相符的詞語。關鍵字可來自既有引用的顯示文字、被引用區塊的內容，也可以是區塊的名稱或別名。"
+					"Data": "思源會在一般文字中找出符合區塊命名、別名、引用錨文字或文件名稱的詞。會排除目前文件的標題、命名和別名。"
 				}
 			]
 		},
@@ -199,6 +155,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-mz9acq3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-mz9acq3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雙向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的包含清單中補充關鍵字，在排除清單中移除不需要的提示。每行寫一個詞，也可以用半形逗號分隔。兩邊都有的詞會被排除。排除清單支援正規表示式，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/^[0-9]+$/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只排除純數字。"
+				}
+			]
+		},
+		{
 			"ID": "20261122110827-nij5lmz",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -218,52 +224,30 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20221003215030-sldbsma",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
+					"Type": "NodeText",
+					"Data": "關鍵字未生效時"
 				}
 			]
 		},
 		{
-			"ID": "20221003215030-n76ec39",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20221003215030-v8qcvra",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20221003215030-n76ec39",
-				"updated": "20261016202635"
+				"id": "20221003215030-v8qcvra",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20221003215030-w2qi431",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20221003215030-w2qi431",
-						"updated": "20261016202635"
-					},
-					"Children": [
-						{
-							"ID": "20221003215030-v8qcvra",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20221003215030-v8qcvra",
-								"updated": "20261016202635"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "剛改過的關鍵詞可能要等一會兒才會生效。等搜尋索引更新後，重新整理或重新開啟文件。如果仍看不到提示，再嘗試重建索引"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "剛改過的關鍵詞可能要等一會兒才會生效。等搜尋索引更新後，重新整理或重新開啟文件。如果仍看不到提示，再嘗試重建索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		}

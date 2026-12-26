@@ -7,223 +7,124 @@
 		"id": "20240530101000-to5uvpi",
 		"title": "PDF 注釈",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260614112611-ydoehak",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614112611-ydoehak",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20260614112611-0wtch1l",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112611-0wtch1l",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "PDF を読みながら文章にハイライトを付けたり、図を範囲指定したりできます。注釈への参照を読書ノートに貼り付けておくと、後からクリックして PDF の該当箇所に戻れます。"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-vdat2ys",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-vdat2ys",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "PDF の一文をノートで引用する"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-7h1n9bn",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Delimiter": 46,
-				"Start": 1
-			},
-			"Properties": {
-				"id": "20261201183337-7h1n9bn",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"ID": "20261201183337-0b5jryd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 1,
-						"Marker": "MS4="
-					},
-					"Properties": {
-						"id": "20261201183337-0b5jryd",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-3vmdv38",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-3vmdv38",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "思源の文書に添付した PDF を開きます"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-1m5un7l",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "アセット"
 				},
 				{
-					"ID": "20261201183337-olqeqtt",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 2,
-						"Marker": "Mi4="
-					},
-					"Properties": {
-						"id": "20261201183337-olqeqtt",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-0jki97k",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-0jki97k",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "一文を選び、表示されたツールバーで色を選びます。選んだ文に色が付き、注釈への参照がコピーされます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-e26qzry",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 3,
-						"Marker": "My4="
-					},
-					"Properties": {
-						"id": "20261201183337-e26qzry",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-0yg9c7x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-0yg9c7x",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "読書ノートに切り替え、引用したい位置に貼り付けます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-2xfkbwe",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 4,
-						"Marker": "NC4="
-					},
-					"Properties": {
-						"id": "20261201183337-2xfkbwe",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-r2a4sn2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-r2a4sn2",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ノートの参照をクリックすると、PDF のハイライトした文に戻れます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-gzxk32l",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614112611-gzxk32l",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
 					"Type": "NodeText",
-					"Data": "PDFアセットの挿入"
+					"Data": "として挿入した PDF を SiYuan で開きます。文章をハイライトすると、注釈への参照が自動的にコピーされます。読書ノートに貼り付けておくと、後から原文に戻れます。"
 				}
 			]
 		},
 		{
-			"ID": "20260614112611-stw592m",
+			"ID": "20260614112611-fnnkdp6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614112611-stw592m",
+				"id": "20260614112611-fnnkdp6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "図表やスキャンしたページで文字を選択できないときは、範囲を囲んで領域注釈を付けます。領域注釈への参照をコピーすると、その範囲の画像も一緒にコピーされます。"
+				}
+			]
+		},
+		{
+			"ID": "20260614112611-qwc9p3h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614112611-qwc9p3h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "PDF の注釈から、参照元のノートを確認できます。既存のブロックの ID を入力して注釈に関連付けることもできます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "注釈を削除すると、その注釈への参照がすべて無効になります。"
+				}
+			]
+		},
+		{
+			"ID": "20260614112611-sujercl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614112611-sujercl",
 				"updated": "20260614112611"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディターで PDF をアップロードすると、assets フォルダに保存され、文書に "
+					"Data": "ドキュメント内の注釈参照のアンカーテキストは編集可能で、右クリックで表示テキストの変更やプレーンテキストへの変換が可能です。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-vxk663q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-vxk663q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートを書き出す際に引用文の前にファイル名とページ番号を付けるかどうかは、"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[filename](assets/filename.pdf)"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " のようなリンクが挿入されます。リンクをクリックすると PDF をプレビューできます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF 注釈の参照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で指定できます。"
 				}
 			]
 		},
@@ -233,12 +134,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112611-t6idhna",
-				"updated": "20260614112611"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ハイパーリンクページジャンプ"
+					"Data": "特定のページへのリンク"
 				}
 			]
 		},
@@ -247,7 +148,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112611-he6z12e",
-				"updated": "20260614112611"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -275,113 +176,17 @@
 			]
 		},
 		{
-			"ID": "20260614112611-0hlnngu",
+			"ID": "20261201183337-bnpcqs7",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260614112611-0hlnngu",
-				"updated": "20261201183337"
+				"id": "20261201183337-bnpcqs7",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注釈"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-fnnkdp6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112611-fnnkdp6",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選択できる文字にはハイライトを付けられます。図表やスキャンしたページなど、文字を選択できない箇所には範囲注釈を使います。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-i11y4bf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112611-i11y4bf",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "注釈の作成"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-vyd54x7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112611-vyd54x7",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
-					"ID": "20260614112611-840pum1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-840pum1",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-7iawm45",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-7iawm45",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "テキストを選択し、ハイライトの色を選びます。注釈への参照が自動的にコピーされます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112611-03wopqi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-03wopqi",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-q2oooxk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-q2oooxk",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "範囲を指定するには、PDF ツールバーで領域注釈を選び、ドラッグして囲みます"
-								}
-							]
-						}
-					]
+					"Data": "注釈の保存と競合の解決"
 				}
 			]
 		},
@@ -390,12 +195,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112611-k351we9",
-				"updated": "20260614112611"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注釈は7種類のプリセットカラーをサポートします。注釈データはPDFと同じディレクトリに、PDFと同名の "
+					"Data": "注釈は PDF と同じフォルダーにある "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -404,349 +209,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ ファイルとして自動的に保存されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-39347eh",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112611-39347eh",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "注釈の操作"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-qwc9p3h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112611-qwc9p3h",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "PDF の注釈をクリックすると、次の操作ができます。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-vaeeyzu",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112611-vaeeyzu",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
-					"ID": "20260614112611-6ymisbc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-6ymisbc",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-dnbnxqv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-dnbnxqv",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "注釈の色を変更する"
-								}
-							]
-						}
-					]
+					"Data": " ファイルに保存されます。手動で "
 				},
 				{
-					"ID": "20260614112611-1eyrji8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-1eyrji8",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-z95ng2n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-z95ng2n",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "領域注釈を塗りつぶしと枠線のみの表示で切り替える"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf"
 				},
-				{
-					"ID": "20260614112611-ksdkq06",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-ksdkq06",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-aomwwxy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-aomwwxy",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "注釈を削除する"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112611-8mex4hi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-8mex4hi",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-dll5cef",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-dll5cef",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "注釈への参照をもう一度コピーする"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112611-49fyhhb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-49fyhhb",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-7e65c4l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-7e65c4l",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "既存のブロックの ID を入力して注釈と関連付ける"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-mwv5999",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112611-mwv5999",
-				"updated": "20261201183337"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注釈参照"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-9bzln5i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112611-9bzln5i",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ノートに注釈への参照を挿入すると、ノートと PDF を行き来できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-ykrf33f",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112611-ykrf33f",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
-					"ID": "20260614112611-xjwntjq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-xjwntjq",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-ashxyqa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-ashxyqa",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "コピーした参照（例："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&lt;&lt;assets/xxx.pdf/注釈ID \"選択テキスト\"&gt;&gt;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）をノートに貼り付けます。領域注釈では選択範囲のスクリーンショットも付きます"
-								}
-							]
-						}
-					]
+					"Data": " をバックアップするときは、"
 				},
 				{
-					"ID": "20260614112611-ahmh3rf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-ahmh3rf",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-8mz7lee",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-8mz7lee",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ノートの参照をクリックすると、PDF の該当ページが開き、注釈が点滅します"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf.sya"
 				},
 				{
-					"ID": "20260614112611-03rf490",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112611-03rf490",
-						"updated": "20260614112611"
-					},
-					"Children": [
-						{
-							"ID": "20260614112611-3k4zfkg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112611-3k4zfkg",
-								"updated": "20260614112611"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "注釈にポインターを合わせるかクリックすると、その注釈を参照しているブロックが表示されます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112611-sujercl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112611-sujercl",
-				"updated": "20260614112611"
-			},
-			"Children": [
-				{
 					"Type": "NodeText",
-					"Data": "ドキュメント内の注釈参照のアンカーテキストは編集可能で、右クリックで表示テキストの変更やプレーンテキストへの変換が可能です。"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-bnpcqs7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-bnpcqs7",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "PDF を開き直すよう求められたら？"
+					"Data": " も一緒に保存してください。"
 				}
 			]
 		},
@@ -755,22 +236,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261027103930-tbpnc0f",
-				"updated": "20261027103930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "残したい未保存の内容をコピーしてから、PDF を開き直して編集を続けます。同じ PDF を複数のビューアーで開いている場合、別々の注釈への変更は保存時に統合されます。同じ注釈が別のビューアーで変更または削除されていると、上書きを防ぐために保存が中止されます。"
+					"Data": "同じ PDF を複数の場所で開いている場合、異なる注釈への変更は自動で統合されます。同じ注釈が別の場所で編集または削除されていると保存が中断されます。必要な内容をコピーしてから、案内に従って PDF を開き直してください。"
 				}
 			]
-		},
-		{
-			"ID": "20260614112612-lhs5ylu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112612-lhs5ylu",
-				"updated": "20260614112612"
-			}
 		}
 	]
 }

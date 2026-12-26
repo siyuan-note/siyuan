@@ -6,7 +6,7 @@
 		"id": "20260804185003-secvr04",
 		"title": "シークレットと変数",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224313-secja13",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -79,17 +79,40 @@
 			]
 		},
 		{
+			"ID": "20261226081200-hfxdd8l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hfxdd8l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "シークレットも変数もノートと一緒には同期されません。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定のエクスポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ではシークレットが除外され、変数は平文で含まれます。変数を含む設定を取り込むと移行先の変数は置き換わりますが、既存のシークレットは残ります。スキルに必要な設定は端末ごとに確認してください。"
+				}
+			]
+		},
+		{
 			"ID": "20260804224303-secja03",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224303-secja03",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定"
+					"Data": "名前と許可するホスト"
 				}
 			]
 		},
@@ -145,17 +168,96 @@
 			]
 		},
 		{
+			"ID": "20260804224305-secja05",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804224305-secja05",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参照形式"
+				}
+			]
+		},
+		{
+			"ID": "20260804224306-secja06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224306-secja06",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "短縮形式の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$NAME"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "${NAME}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使用できるほか、名前空間付きの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{secrets.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{vars.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " も使用できます。名前空間付きの形式は意味が明確なため、共有設定やスキルでの使用に適しています。"
+				}
+			]
+		},
+		{
+			"ID": "20260804224307-secja07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224307-secja07",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "シークレットと変数に同じ名前がある場合、両方をサポートする参照箇所では短縮形式でシークレットが優先されます。名前空間付きの形式では保存先を明示できます。名前が見つからない場合はプレースホルダーがそのまま残るため、未設定の項目を確認できます。"
+				}
+			]
+		},
+		{
 			"ID": "20260804224308-secja08",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224308-secja08",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用例"
+					"Data": "HTTP リクエストのシークレットと変数"
 				}
 			]
 		},
@@ -267,6 +369,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-s47qg7u",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-s47qg7u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ローカルプログラムとプラグインが読み取れる情報"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024161816-16hycbl",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -291,85 +408,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "プラグインも API を通じてシークレットと変数を取得または展開できます。シークレットへアクセスできるプラグインは実行時の平文を取得できるため、インストール前に提供元と権限を確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20260804224305-secja05",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804224305-secja05",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参照形式"
-				}
-			]
-		},
-		{
-			"ID": "20260804224306-secja06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224306-secja06",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "短縮形式の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$NAME"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " または "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "${NAME}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使用できるほか、名前空間付きの "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{secrets.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{vars.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " も使用できます。名前空間付きの形式は意味が明確なため、共有設定やスキルでの使用に適しています。"
-				}
-			]
-		},
-		{
-			"ID": "20260804224307-secja07",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224307-secja07",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "シークレットと変数に同じ名前がある場合、両方をサポートする参照箇所では短縮形式でシークレットが優先されます。名前空間付きの形式では保存先を明示できます。名前が見つからない場合はプレースホルダーがそのまま残るため、未設定の項目を確認できます。"
 				}
 			]
 		}

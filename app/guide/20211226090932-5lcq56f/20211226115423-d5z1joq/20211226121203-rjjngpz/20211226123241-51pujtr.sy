@@ -6,277 +6,62 @@
 		"id": "20211226123241-51pujtr",
 		"title": "剪藏",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211226123253-t5g675w",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226123253-t5g675w",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20211226123253-7n22kwr",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123253-7n22kwr",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "看到想保留的網頁內容，可以用剪藏把它存進思源。思源會盡量保留網頁原有的排版。"
+					"Data": "直接將網頁內容複製貼到思源時，圖片可能仍指向原網站。若要離線查看，請在文件的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "網路圖片轉換為本機圖片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再檢查是否有下載失敗的圖片。"
 				}
 			]
 		},
 		{
-			"ID": "20211226123253-gk7woqu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"ID": "20211226123253-526m8gm",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226123253-gk7woqu",
-				"updated": "20261024163429"
+				"id": "20211226123253-526m8gm",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20211226123253-w0g1yfz",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20211226123253-w0g1yfz",
-				"updated": "20230621111802"
-			},
-			"Children": [
-				{
-					"ID": "20211226123253-hjvr0ps",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226123253-hjvr0ps",
-						"updated": "20211226015439"
-					},
-					"Children": [
-						{
-							"ID": "20211226123253-dpxgyov",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226123253-dpxgyov",
-								"updated": "20211226015439"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "不需要把圖片儲存到本機時，可以在瀏覽器中複製選取的部分，直接貼上到思源"
-								}
-							]
-						}
-					]
+					"Data": "要連同圖片一起儲存，可以使用 "
 				},
 				{
-					"ID": "20211226123253-w41egg7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226123253-w41egg7",
-						"updated": "20230621111802"
-					},
-					"Children": [
-						{
-							"ID": "20211226123253-526m8gm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226123253-526m8gm",
-								"updated": "20230621111802"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要把網頁中的圖片也儲存到本機，可以用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com/article/1629423901669",
-									"TextMarkTextContent": "思源 Chrome 擴充"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20211226123253-m0sjvk6",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20211226123253-m0sjvk6",
-				"updated": "20261024163429"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://ld246.com/article/1629423901669",
+					"TextMarkTextContent": "思源 Chrome 擴充"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "思源 Chrome 擴充"
-				}
-			]
-		},
-		{
-			"ID": "20211226123253-kp9r1b0",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20211226123253-kp9r1b0",
-				"updated": "20261024163429"
-			},
-			"Children": [
-				{
-					"ID": "20211226123253-vk8aww0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20211226123253-vk8aww0",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20211226123253-0fzt493",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226123253-0fzt493",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "安裝擴充功能，並在其選項中填寫 API token。可在思源的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "鑑權"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "登入與權杖"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "API token"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中檢視"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226123253-9olp7va",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20211226123253-9olp7va",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20211226123253-s0ro53n",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226123253-s0ro53n",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 Web 頁面上選擇需要剪藏的內容，然後在右鍵選單中選擇 “複製到思源(SiYuan)”"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20211226123253-f11qmyu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20211226123253-f11qmyu",
-						"updated": "20211226014733"
-					},
-					"Children": [
-						{
-							"ID": "20211226123253-k0u5qy6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226123253-k0u5qy6",
-								"updated": "20211226014733"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在思源中貼上"
-								}
-							]
-						}
-					]
+					"Data": "。"
 				}
 			]
 		},
@@ -285,12 +70,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226123253-79os888",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果需要剪藏整篇文章，可在擴充上直接點擊“發送到思源(SiYuan)”。"
+					"Data": "先在擴充功能的選項中填入思源的 API token，可在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鑑權"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登入與權杖"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API token"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中查看。權杖允許讀寫筆記，請勿外洩。擷取片段時，用右鍵選單將選取範圍複製到思源，再貼到筆記裡。若要儲存整篇文章，可從擴充功能直接傳送。"
 				}
 			]
 		},
@@ -299,22 +120,22 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163429-vxco2gs",
-				"updated": "20261024163429"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "行動端收集"
+					"Data": "在手機上儲存內容"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261024163429-rwhs4dy",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163429-rwhs4dy",
-				"updated": "20261024163429"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -337,7 +158,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240508010647-8nuyk31",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "收集箱"
+					"TextMarkTextContent": "收件箱"
 				},
 				{
 					"Type": "NodeText",

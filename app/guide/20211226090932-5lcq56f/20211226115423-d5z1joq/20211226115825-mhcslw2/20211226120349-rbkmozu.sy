@@ -6,114 +6,31 @@
 		"id": "20211226120349-rbkmozu",
 		"title": "在內容區塊中遨遊",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211226120415-pn9ywnd",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226120415-pn9ywnd",
-				"updated": "20260809160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "連結"
-				}
-			]
-		},
 		{
 			"ID": "20211226120415-kniu1ri",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120415-kniu1ri",
-				"updated": "20211226152202"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "寫筆記時，可以連結到網頁，也可以引用另一段筆記。"
-				}
-			]
-		},
-		{
-			"ID": "20211226120415-fqj39l7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"fold": "0",
-				"id": "20211226120415-fqj39l7",
-				"updated": "20221105220040"
-			},
-			"Children": [
-				{
-					"ID": "20211226120415-m1k2tab",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120415-m1k2tab",
-						"updated": "20211228125040"
-					},
-					"Children": [
-						{
-							"ID": "20211226120415-ecxzbl7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120415-ecxzbl7",
-								"updated": "20211228125040"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "網頁連結通常在瀏覽器中開啟"
-								}
-							]
-						}
-					]
+					"Data": "從一則"
 				},
 				{
-					"ID": "20211226120415-e5u2lvx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120415-e5u2lvx",
-						"updated": "20221105220040"
-					},
-					"Children": [
-						{
-							"ID": "20211226120415-0k71jr7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120415-0k71jr7",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在筆記裡插入"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20211226120247-63nd8y5",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "引用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "後，可以跳到原文，也能從原文的反向連結找到這篇筆記"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120247-63nd8y5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "區塊引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "可以跳到原文。若想知道還有哪些筆記引用了這段話，可以在原文查看反向連結。"
 				}
 			]
 		},
@@ -123,7 +40,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120415-oalx1x3",
-				"updated": "20261128151654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -201,31 +118,16 @@
 			]
 		},
 		{
-			"ID": "20261105154152-v8bjzso",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261105154152-v8bjzso",
-				"updated": "20261128151654"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "全域導覽路徑"
-				}
-			]
-		},
-		{
 			"ID": "20261105154152-yb81e6w",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105154152-yb81e6w",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "若要沿路徑從目前區塊回到上層文件或筆記本，請在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -261,21 +163,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可在目前文件和區塊路徑前顯示筆記本及父文件。此設定預設關閉；桌面頂部路徑和行動端導覽路徑選單顯示相同階層。"
-				}
-			]
-		},
-		{
-			"ID": "20261105154152-l6qe35h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105154152-l6qe35h",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端點擊父文件可開啟它，旁邊的箭頭可選擇子文件。行動端點擊父文件先顯示子文件，選擇「打開」才開啟父文件本身；沒有子文件時直接開啟。"
+					"Data": "。在手機上，點選有子文件的上層文件會先顯示子文件清單，選擇「開啟」即可檢視上層文件本身。"
 				}
 			]
 		},
@@ -285,12 +173,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120415-akhb2fd",
-				"updated": "20261024160716"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "關系圖"
+					"Data": "關係圖"
 				}
 			]
 		},
@@ -313,16 +201,16 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120415-p7ccdta",
-				"updated": "20261024160716"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點擊節點可開啟對應內容區塊；按住 "
+					"Data": "桌面版按住 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Ctrl"
 				},
 				{
@@ -331,12 +219,12 @@
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Command"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）點擊可開啟浮窗預覽。"
+					"Data": "）點選關係圖節點，可在浮動視窗中預覽對應的區塊。"
 				}
 			]
 		},
@@ -346,7 +234,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120415-p3ajlx2",
-				"updated": "20261030083650"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -406,84 +294,84 @@
 			]
 		},
 		{
-			"ID": "20211226120415-id98kff",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20230429115527-o2we8gd",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226120415-id98kff",
-				"updated": "20260810212846"
+				"id": "20230429115527-o2we8gd",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "連結"
+					"Data": "在桌面版的反向連結面板中，按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）點選區塊標，可開啟原文查看上下文。"
 				}
 			]
 		},
 		{
-			"ID": "20211226120415-b7xvx0p",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261020212341-jm2bq0l",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226120415-b7xvx0p",
-				"updated": "20260810212846"
+				"id": "20261020212341-jm2bq0l",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20211226120415-806dm3p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120415-806dm3p",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20211226120415-b4ufivw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120415-b4ufivw",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "將滑鼠懸浮在反向連結列表的來源文件或反向連結內容的區塊標上可進行預覽"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "啟用 "
 				},
 				{
-					"ID": "20211226120415-2yrs5sh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226120415-2yrs5sh",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20211226120415-xuanj0d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226120415-xuanj0d",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "單擊來源文件可展開上下文，再單擊上下文中的引用區塊進行跳轉"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "雙向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在文件底部顯示反向連結面板"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 後，文件末尾會同時列出反向連結和提及。兩者都沒有時，面板會自動隱藏。"
 				}
 			]
 		},
@@ -492,7 +380,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260909204559-o4vhrdw",
-				"updated": "20260909204559"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -503,16 +391,16 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20260909204559-p2ldpwr",
+			"ID": "20260909204559-ci181fb",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260909204559-p2ldpwr",
-				"updated": "20260909204559"
+				"id": "20260909204559-ci181fb",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在底部反向連結或側欄反向連結中，開啟 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -521,21 +409,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可以篩選來源或依區塊類型摺疊項目。這兩類設定的儲存方式不同。"
-				}
-			]
-		},
-		{
-			"ID": "20260909204559-ci181fb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260909204559-ci181fb",
-				"updated": "20260909204559"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按日記或筆記本篩選、排除目前文件的反向連結或排除引用，都只對目前面板臨時生效。"
+					"Data": " 中依日記或筆記本篩選，或排除目前文件、指定引用，結果只在目前面板暫時生效。"
 				}
 			]
 		},
@@ -563,12 +437,82 @@
 			]
 		},
 		{
+			"ID": "20261022133332-ng7mw26",
+			"Type": "NodeHeading",
+			"HeadingLevel": 3,
+			"Properties": {
+				"id": "20261022133332-ng7mw26",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依資料庫欄位篩選反向連結"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-9qfgdrg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-9qfgdrg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在側欄或文件底部的反向連結面板開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "篩選反向連結來源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "資料庫欄位"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。選取資料庫後，只會看到已繫結至該資料庫的來源區塊。還可以依欄位篩選。篩選結果不影響資料庫檢視或提及。"
+				}
+			]
+		},
+		{
+			"ID": "20261022133332-ws4lowq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022133332-ws4lowq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在資料庫選單中選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重設"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可清除資料庫條件，其他來源篩選保持不變。"
+				}
+			]
+		},
+		{
 			"ID": "20211226120415-kqk522d",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226120415-kqk522d",
-				"updated": "20261030083650"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -638,31 +582,16 @@
 			]
 		},
 		{
-			"ID": "20261128151639-i39qfg4",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151639-i39qfg4",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "參考：路徑圖示"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128151639-gllu6q2",
+			"ID": "20261226081200-r8g84tv",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128151639-gllu6q2",
-				"updated": "20261128151639"
+				"id": "20261226081200-r8g84tv",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用 "
+					"Data": "某個標題或別名帶來太多無關結果時，將它加入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -685,7 +614,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "行為"
+					"TextMarkTextContent": "雙向連結"
 				},
 				{
 					"Type": "NodeText",
@@ -694,11 +623,29 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "隱藏導覽路徑圖示"
+					"TextMarkTextContent": "反連提及關鍵字排除列表"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 後，路徑中帶文字的項目只顯示文字。只有圖示的項目和展開箭頭會保留。電腦上仍可將滑鼠移到路徑上預覽文件或區塊。"
+					"Data": "。每行寫一個完整的關鍵字，也可以用半形逗號分隔。正規表示式寫在兩個 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 之間，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/^[0-9]+$/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可排除純數字。"
 				}
 			]
 		}

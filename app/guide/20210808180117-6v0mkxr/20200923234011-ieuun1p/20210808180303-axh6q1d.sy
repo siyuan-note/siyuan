@@ -5,17 +5,32 @@
 	"Properties": {
 		"icon": "1f3a8",
 		"id": "20210808180303-axh6q1d",
-		"title": "Custom Appearance",
+		"title": "Customize the appearance",
 		"type": "doc",
-		"updated": "20261021001451"
+		"updated": "20261226081200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-jvw42fo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-jvw42fo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Customize the interface and text"
+				}
+			],
+			"HeadingLevel": 2
+		},
 		{
 			"ID": "20240508004341-z4ugefi",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004341-z4ugefi",
-				"updated": "20240508004341"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -23,7 +38,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924100110-vcg96wy",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Icon"
+					"TextMarkTextContent": "Icon packs"
 				}
 			]
 		},
@@ -32,7 +47,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004341-6pgvimp",
-				"updated": "20240508004341"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -40,7 +55,94 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924095938-a9p5450",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Theme"
+					"TextMarkTextContent": "Themes"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ah16vru",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ah16vru",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Adjust text size and layout in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Content"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The global font applies to the interface and text without a separate font. Editor fonts apply to body text and monospace fonts to code and line numbers. If a character is missing, add a font that supports it to the list."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hcpccl0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hcpccl0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Adaptive Width"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " lets the editor use the available width. On desktop, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Adaptive Width"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in a document to override this setting. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to follow the global setting again."
 				}
 			]
 		},
@@ -129,12 +231,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261105114500-55128df",
-				"updated": "20261105114500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Floating status bar"
+					"Data": "Docks, the status bar and pop-ups"
 				}
 			]
 		},
@@ -143,12 +245,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261105114500-5b60db9",
-				"updated": "20261105114500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you hide the desktop status bar, enable "
+					"Data": "On desktop, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Hide bottom status bar"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -175,16 +286,98 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " and turn on the hover option below it. Move the pointer to the lower-right corner of the window to see the status bar."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-t7vk4jk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-t7vk4jk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Show floating dock bars"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the same section to reveal a hidden dock temporarily when you open a floating sidebar or move the pointer to the window edge."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-snzbmhl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-snzbmhl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If previews keep opening as you read, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Show hidden status bar on hover in the bottom-right corner of the window"
+					"TextMarkTextContent": "Appearance"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to see it temporarily."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Controls"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Floating window trigger method"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to require "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) while hovering or turn hover previews off. For ordinary hover, you can adjust the delay."
 				}
 			]
 		}

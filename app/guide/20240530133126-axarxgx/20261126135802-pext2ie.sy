@@ -7,7 +7,7 @@
 		"id": "20261126135802-pext2ie",
 		"title": "外部サービスとの連携",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126141053-k2hai9x",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概要"
+					"Data": "接続前にワークスペースを確認する"
 				}
 			]
 		},
@@ -30,12 +30,57 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-z0hb0zx",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan は WorkBuddy、豆包（Doubao）、OpenAI、千問オフィス（QwenWork） との連携に対応しています。連携すると、各アプリから SiYuan のノートを検索、閲覧、編集できます。"
+					"Data": "コネクターは選択したワークスペースのノートを直接読み書きします。最初に、よく知っているノートをタイトルで検索して接続先を確認します。検索語やノートの内容、ツールの結果が外部アプリやモデルに送信される場合があります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-e1o43vn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-e1o43vn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "WorkBuddy は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804223003-mcpsv04",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "MCP サービス"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 経由で接続します。豆包、OpenAI、千問オフィスのデスクトップ連携はローカルの"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260612192417-fb4ueux",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "コマンドラインインターフェース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を使い、SiYuan の API トークンは不要です。先に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan --version"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が動くことを確認してください。暗号化ノートブックは SiYuan でロックを解除してもこれらのコマンドからは読めません。"
 				}
 			]
 		},
@@ -45,7 +90,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-ymqtgqr",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,12 +104,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-h6kw5oc",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "WorkBuddy のコネクタマーケットで「SiYuan」を検索し、「SiYuan Official Connector」を追加します。SiYuan の接続先アドレスと API トークンを入力してください。"
+					"Data": "WorkBuddy で SiYuan コネクターを追加し、プロトコル、ホスト、ポート、API トークンを指定します。同じ端末で既定の設定を使う場合は、順に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "http"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "127.0.0.1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " です。ホスト名に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は付けません。"
 				}
 			]
 		},
@@ -73,12 +154,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-izf9828",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "トークンは SiYuan の "
+					"Data": "トークンは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -114,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で確認できます。信頼できるコネクタにのみ入力してください。接続後はタイトルを知っている文書を検索すると、目的のワークスペースに接続したことを確認できます。"
+					"Data": " にあります。ワークスペースの管理者権限が付与されるため、信頼できるコネクターにだけ渡してください。"
 				}
 			]
 		},
@@ -144,7 +225,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-u1254uj",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -158,12 +239,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-5xgix4w",
-				"updated": "20261126140921"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "豆包のデスクトップ版のプラグインマーケットで「思源笔记」を検索して追加します。"
+					"Data": "豆包のプラグインはデスクトップ版向けです。先に SiYuan で対象ワークスペースを作成または開き、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan workspace list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で表示されることを確認します。プラグイン市場で「思源笔记」を検索します。"
 				}
 			]
 		},
@@ -193,7 +283,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-5o9a78o",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -207,12 +297,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-ppwo6ky",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ChatGPT デスクトップアプリの Codex で SiYuan を使うには、下の GitHub リポジトリからローカルインストール用のパッケージをダウンロードし、記載の手順に従ってください。"
+					"Data": "リポジトリから "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan-openai-plugin-local.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入手して展開します。ChatGPT デスクトップ版の Codex で展開したフォルダーをローカルプロジェクトとして開き、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SiYuan Local"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から SiYuan をインストールします。新しいローカル会話で SiYuan スキルとワークスペースを選びます。検索語と会話で利用するノートの内容は OpenAI に送信されます。"
 				}
 			]
 		},
@@ -242,7 +350,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128193057-o7op8y6",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -256,12 +364,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128193057-gafvj32",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "千問オフィスのコネクタはデスクトップアプリ向けです。SiYuan 組み込みのコマンドラインツールでローカルワークスペースにアクセスでき、API トークンは不要です。公開後は "
+					"Data": "千問オフィスのコネクターはデスクトップ専用です。公開後は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -275,7 +383,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "コネクタ"
+					"TextMarkTextContent": "コネクター"
 				},
 				{
 					"Type": "NodeText",
@@ -288,7 +396,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で「思源笔记」を検索して追加できます。"
+					"Data": " で「思源笔记」を検索できます。"
 				}
 			]
 		},

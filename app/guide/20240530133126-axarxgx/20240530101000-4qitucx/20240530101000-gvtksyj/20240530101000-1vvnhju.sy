@@ -7,7 +7,7 @@
 		"id": "20240530101000-1vvnhju",
 		"title": "埋め込みコンテンツブロック",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -17,7 +17,7 @@
 			"Properties": {
 				"ID": "20240530101000-1ws77tk",
 				"id": "20240530101000-c8571y7",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -46,7 +46,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-e6xse5k",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -109,18 +109,77 @@
 			]
 		},
 		{
+			"ID": "20261226081200-htgacl4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-htgacl4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "見出しが検索結果に含まれる場合、ブロックメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "埋め込みブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "埋め込み見出しブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、見出しのみ、本文のみ、または両方を表示できます。既定の表示は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "埋め込みブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で設定します。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-liqp77v",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"ID": "20240530101000-kdlm913",
 				"id": "20240530101000-liqp77v",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "未完了のタスクをまとめる"
+					"Data": "未着手のタスクをまとめる"
 				}
 			]
 		},
@@ -129,12 +188,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-ejiutt8",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "次のクエリは未完了のタスクを元のノートに残したまま一覧にします。"
+					"Data": "次のクエリは、チェックボックスが空のタスクを各ノートから集めます。元のタスクは移動しません。"
 				}
 			]
 		},
@@ -143,7 +202,7 @@
 			"Type": "NodeCodeBlock",
 			"Properties": {
 				"id": "20261128153026-g980c0d",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -156,7 +215,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "{{ SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i' }}\n"
+					"Data": "{{ SELECT * FROM blocks WHERE type = 'i' AND subtype = 't' AND markdown LIKE '- [ ]%' }}\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -171,12 +230,12 @@
 			"Properties": {
 				"ID": "20240530101000-0w531jg",
 				"id": "20240530101000-vr6lrkq",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "未完了を示す記号は "
+					"Data": "タスクの記号は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -185,16 +244,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に含まれます。本文だけの "
+					"Data": " に残ります。先頭の "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "content"
+					"TextMarkTextContent": "- [ ]"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " では見つかりません。"
+					"Data": " だけを照合すると、未着手の子タスクがあっても完了済みの親タスクは表示されません。別の状態記号を使ったタスクも対象外です。"
 				}
 			]
 		},
@@ -205,7 +264,7 @@
 				"ID": "20240530101000-db1tgin",
 				"id": "20240530101000-oqhotgw",
 				"style": "height: 221px;",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -216,7 +275,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
+					"Data": "SELECT * FROM blocks WHERE type = 'i' AND subtype = 't' AND markdown LIKE '- [ ]%'"
 				},
 				{
 					"Type": "NodeCloseBrace"
@@ -310,7 +369,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-yqthui1",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -342,12 +401,12 @@
 			"Properties": {
 				"ID": "20240530101000-32r7es9",
 				"id": "20240530101000-f3y73rq",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用例"
+					"Data": "内容とブロックの種類で絞り込む"
 				}
 			]
 		},
@@ -363,7 +422,7 @@
 			"Properties": {
 				"ID": "20240530101000-04eiu3r",
 				"id": "20240530101000-mo42kxt",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -379,7 +438,7 @@
 					"Properties": {
 						"ID": "20240530101000-0vfdfs8",
 						"id": "20240530101000-blkfj2a",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -388,13 +447,9 @@
 							"Properties": {
 								"ID": "20240530101000-segvb5z",
 								"id": "20240530101000-lpkbqym",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "内容に "
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
@@ -402,7 +457,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ を含むリスト項目を検索する:"
+									"Data": " を含むリスト項目を検索する"
 								}
 							]
 						},
@@ -526,7 +581,7 @@
 					"Properties": {
 						"ID": "20240530101000-i9x9tsj",
 						"id": "20240530101000-ev008nl",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -535,26 +590,17 @@
 							"Properties": {
 								"ID": "20240530101000-qrl8jzb",
 								"id": "20240530101000-uwleczn",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "コンテンツブロック"
+									"TextMarkTextContent": "SQL"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " と "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "埋め込み"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を両方含む見出しのうち、最近更新した 2 件を表示する"
+									"Data": " を含む見出しのうち、最近更新した 2 件を表示する"
 								}
 							]
 						},
@@ -565,7 +611,7 @@
 							"Properties": {
 								"ID": "20240530101000-drojm8c",
 								"id": "20240530101000-2y7gm5o",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -578,7 +624,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%コンテンツブロック%' AND content LIKE '%埋め込み%' AND type = 'h' ORDER BY updated DESC LIMIT 2 }}\n"
+									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%SQL%' AND type = 'h' ORDER BY updated DESC, id DESC LIMIT 2 }}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -597,7 +643,7 @@
 			"Properties": {
 				"ID": "20240530101000-9mmcc4k",
 				"id": "20240530101000-jd6u3d9",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -612,12 +658,12 @@
 			"Properties": {
 				"ID": "20240530101000-7gfrraw",
 				"id": "20240530101000-ergevro",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "最近更新された空でない段落ブロックを 7 件取得します："
+					"Data": "最近更新された空でない段落を 7 件表示します。"
 				}
 			]
 		},
@@ -655,7 +701,7 @@
 			"Properties": {
 				"ID": "20240530101000-eiazno1",
 				"id": "20240530101000-wi5nstx",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -669,12 +715,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-06nikcu",
-				"updated": "20240731205025"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "tag"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " 列で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -683,7 +734,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ または "
+					"Data": " または "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -692,7 +743,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ のタグを含む段落ブロックを検索します:"
+					"Data": " が付いた段落を検索します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "root_id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の条件でこの文書を除外します。"
 				}
 			]
 		},
@@ -702,7 +762,7 @@
 			"Properties": {
 				"id": "20240530101000-0qh2kff",
 				"style": "height: 116px;",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -713,7 +773,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE (content LIKE '%#コンテンツブロック/埋め込み#%' OR content LIKE '%#コンテンツブロック/参照#%') AND hpath NOT LIKE '%埋め込みコンテンツブロック%' AND type = 'p'"
+					"Data": "SELECT * FROM blocks WHERE type = 'p' AND (tag LIKE '%#コンテンツブロック/埋め込み#%' OR tag LIKE '%#コンテンツブロック/参照#%') AND root_id != '20240530101000-1vvnhju'"
 				},
 				{
 					"Type": "NodeCloseBrace"
@@ -787,12 +847,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260612202513-yhlrbpu",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "詳細参考：JavaScript の埋め込み"
+					"Data": "JavaScript で埋め込むブロックを選ぶ"
 				}
 			]
 		},
@@ -801,21 +861,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202513-yxwvpxl",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "埋め込みブロックは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "//!js"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ プレフィックスを使用してJavaScriptコードを実行し、埋め込むブロックを動的に決定できます。SQLクエリでは対応できない複雑なケースに適しています。JavaScript クエリの埋め込みブロックを文書に貼り付けると、ソースコードが通常のコードブロックとして挿入されます。"
+					"Data": "複数のクエリの結果をまとめたり、表示順を指定したりするには、スクリプトでブロック ID の配列を返します。JavaScript の埋め込みブロックをドキュメントに貼り付けると、ソースが通常のコードブロックとして挿入されます。"
 				}
 			]
 		},
@@ -824,12 +875,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924143000-en2de29",
-				"updated": "20260924143000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "画像や PDF のエクスポート時には JavaScript 埋め込みブロックも描画され、スクリプトとブロックのクエリが完了してから出力されます。リモート接続では JavaScript クエリ埋め込みブロックの実行を別途許可する必要があります。セーフモードでは常に無効です。"
+					"Data": "画像や PDF のエクスポート時にもスクリプトが実行され、クエリの完了を待ちます。セーフモードでは実行されません。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260903150000-hpfmx4t",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "リモートカーネルに接続"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "する場合は、JavaScript 埋め込みの実行に個別の許可が必要です。"
 				}
 			]
 		},
@@ -839,12 +901,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202513-ewrm2vu",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編集方法"
+					"Data": "スクリプトを実行する前に"
 				}
 			]
 		},
@@ -853,12 +915,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202513-ja76rsv",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "埋め込みブロックの編集ボックスで "
+					"Data": "スクリプトは API を通じてノートを読み書きできます。コードを確認し、信頼できるものだけを実行してください。埋め込みブロックの編集欄には "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -867,7 +929,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ で始まるコードを入力するとJSモードに入ります。"
+					"Data": " で始まるコードを入力します。以下の ID は本ガイドの"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-875snki",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "コンテンツブロックの属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "の段落を指します。自分のノートを検索するときは、そのブロック ID に置き換えます。"
 				}
 			]
 		},
@@ -877,7 +950,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202513-19hv4qk",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -897,7 +970,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260612202513-vhqtc2u",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1098,7 +1171,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "現在のドキュメントのProtyleエディタインスタンス"
+									"Data": "現在のエディター。エクスポート時に使えるのは、ドキュメント ID を示す "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "protyle.block.rootID"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " など一部のプロパティだけです"
 								}
 							]
 						}
@@ -1152,7 +1234,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "スクロール位置（進む/戻るの位置決め用）"
+									"Data": "進む・戻る操作のスクロール位置。エクスポート時は "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "undefined"
 								}
 							]
 						}
@@ -1166,7 +1253,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202513-x2r5w1f",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1180,21 +1267,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202513-vi0swg2",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "コンテンツブロックを自動描画するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "ブロックIDの配列"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（"
+					"Data": "ブロック ID の配列（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1203,7 +1281,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​、形式は "
+					"Data": "）を返すと、その順に表示されます。ID の形式は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1212,7 +1290,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​）を返す必要があります。同期と非同期の両方をサポートします："
+					"Data": " です。"
 				}
 			]
 		},
@@ -1222,7 +1300,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260612202513-wlx9c05",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1235,7 +1313,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\n// 同期的に返す\nreturn [\"20240601150405-a1b2c3d\", \"20240601150405-e4f5g6h\"];\n"
+					"Data": "//!js\nreturn [\"20240530101000-qc6ciit\", \"20240530101000-u0w998w\"];\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1248,12 +1326,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-61bwy1b",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Promise を返すこともできます。次のコードは、上の同期処理の例とは別の選択肢として使ってください。"
+					"Data": "ブロック ID の配列を返す "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Promise"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " も使えます。次の例は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SQL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を含むブロックを検索します。"
 				}
 			]
 		},
@@ -1263,7 +1359,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261024162311-7r7dweu",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1276,7 +1372,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\n// 非同期的に返す（Promiseは自動的にawaitされる）\nreturn fetchSyncPost(\"/api/search/fulltextSearch\", { query: \"TODO\" })\n    .then(r => r.data.blocks.map(b => b.id));\n"
+					"Data": "//!js\nreturn fetchSyncPost(\"/api/search/fullTextSearchBlock\", {query: \"SQL\", method: 0, groupBy: 0}).then(resp => {\n    if (resp.code !== 0) {\n        throw new Error(resp.msg);\n    }\n    return (resp.data.blocks || []).map(block => block.id);\n});\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1304,7 +1400,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202513-l6jncw7",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1314,98 +1410,16 @@
 			]
 		},
 		{
-			"ID": "20260612202513-kuc3bzo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260612202513-kuc3bzo",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "固定のブロックを埋め込む："
-				}
-			]
-		},
-		{
-			"ID": "20260612202513-bujer9j",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260612202513-bujer9j",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "anM="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nreturn [\n    \"20240601150405-a1b2c3d\",\n    \"20240601150405-e4f5g6h\"\n];\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20260612202513-ah8dn5j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260612202513-ah8dn5j",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "全文検索で動的に取得："
-				}
-			]
-		},
-		{
-			"ID": "20260612202513-v3xc4yv",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260612202513-v3xc4yv",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "anM="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nconst resp = await fetchSyncPost(\"/api/search/fulltextSearch\", { query: \"TODO\" });\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nreturn resp.data.blocks.map(b => b.id);\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
 			"ID": "20260612202513-tsy5jda",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202513-tsy5jda",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "現在のドキュメントの直接の子ブロックを取得："
+					"Data": "現在の文書の直下のブロックを取得する"
 				}
 			]
 		},
@@ -1441,12 +1455,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202513-zx75ddl",
-				"updated": "20260810212846"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カスタム属性でフィルタリング："
+					"Data": "先ほどの 2 つのブロックのうち "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "priority=2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の段落だけを表示する"
 				}
 			]
 		},
@@ -1456,7 +1479,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260612202513-zj8ks59",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1469,7 +1492,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nconst resp = await fetchSyncPost(\"/api/attr/batchGetBlockAttrs\", {\n    ids: [\"20240601150405-a1b2c3d\", \"20240601150405-e4f5g6h\"]\n});\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nconst filtered = Object.entries(resp.data)\n    .filter(([id, attrs]) => attrs[\"custom-tag\"] === \"重要\")\n    .map(([id]) => id);\nreturn filtered;\n"
+					"Data": "//!js\nconst ids = [\"20240530101000-qc6ciit\", \"20240530101000-u0w998w\"];\nconst resp = await fetchSyncPost(\"/api/attr/batchGetBlockAttrs\", {ids});\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nreturn ids.filter(id => resp.data[id]?.[\"custom-priority\"] === \"2\");\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",

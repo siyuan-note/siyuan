@@ -6,7 +6,7 @@
 		"id": "20230808120348-lgcp9zm",
 		"title": "数据备份",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-zi8ct0p",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -294,7 +294,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230808120348-3h1cxja",
-				"updated": "20220708101943"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -306,7 +306,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-xwlnuv3",
-						"updated": "20220708101943"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -314,15 +314,34 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-tlm1dq0",
-								"updated": "20220708101943"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "按"
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210928094544-vg2c2ts",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "忽略文件"
+									"TextMarkTextContent": "忽略规则"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "排除的文件不会进入快照。用按需下载时，还请核对 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260905184908-5o1vhpi",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "资源文件下载"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 状态"
 								}
 							]
 						}
@@ -337,7 +356,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-7m3us1s",
-						"updated": "20220708101925"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -345,12 +364,19 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-3umvlw3",
-								"updated": "20220708101925"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "云端最多支持保存 12 个数据快照"
+									"Data": "思源官方云端最多保留 12 个手动上传的备份快照，其他限制见 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20230808120348-yut741f",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "限制"
 								}
 							]
 						}

@@ -6,7 +6,7 @@
 		"id": "20260804223003-mcpsv04",
 		"title": "MCP サービス",
 		"type": "doc",
-		"updated": "20261220143910"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223301-mcpja01",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概要"
+					"Data": "接続方法を選ぶ"
 				}
 			]
 		},
@@ -29,26 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223302-mcpja02",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ほかのアプリから SiYuan のノートを検索、閲覧、編集するには、そのアプリを MCP クライアントとして SiYuan 内蔵の MCP サーバーに接続します。SiYuan のエージェントからほかのアプリのツールを使う場合は、エージェントの設定に外部の MCP サーバーを追加します。"
-				}
-			]
-		},
-		{
-			"ID": "20261211172004-h38u79p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211172004-h38u79p",
-				"updated": "20261211172000"
-			},
-			"Children": [
+					"Data": "外部アプリからノートを検索、閲覧、変更するには、SiYuan 内蔵の MCP サービスに接続します。直接接続できる場合は API トークンまたは自分で設定した OAuth を使います。直接接続できない場合、サブスクリプション会員は SiYuan クラウド MCP も使えます。SiYuan のエージェントから他のアプリのツールを使うには"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170054-qfoixg9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "外部 MCP サービスへの接続"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "フラッシュカード用ツールでは、復習セットの一覧と詳細の取得、カードの検索、統計の確認、カードの追加・管理・論理削除ができます。追加時は既存の復習セットを指定します。質問と回答はプレーンテキストのブロックとして AI Flashcards ノートブックに保存されます。結果はカードごとに返され、同じ復習セットにこのツールで追加した質問と回答が完全に一致する場合は、同じ正方向カードが使われます。再試行時は同じ操作 ID と入力を使用してください。質問や回答は元のブロックを編集して変更できます。論理削除では元のブロックと復習履歴が保持されます。"
+					"Data": "をご覧ください。"
 				}
 			]
 		},
@@ -58,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223310-mcpja10",
-				"updated": "20261128151249"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -100,12 +97,62 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-dsvidf2",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "クライアントに応じて API トークンまたは OAuth を選びます。どちらでも管理ツールを利用できます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エージェント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "機能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "MCP で外部提供"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で公開するツールを選びます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Agent で使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では SiYuan のエージェントが使うツールを別に設定します。MCP ツールを制限しても、他の API に対するトークンの権限は変わりません。"
 				}
 			]
 		},
@@ -115,7 +162,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219202026-n01v1ig",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -143,12 +190,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219202026-a848qn0",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "対象のワークスペースの "
+					"Data": "対象のワークスペースで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -175,7 +222,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で有効にし、アドレスをコピーします。ChatGPT、Claude、OpenCode などのクライアントでリモート MCP サーバーを追加し、コピーしたアドレスを貼り付けて OAuth を選びます。クライアントの登録方法は既定のままにしてください。承認前にコールバック先を確認してください。ローカルコールバックの場合、名前とアイコンだけではクライアントの身元を確認できません。ブラウザーで対象のワークスペースと同じ思源アカウントにログインします。端末とワークスペースを選択し、その端末の思源のダイアログで承認します。ダイアログを閉じた場合も、リクエストの有効期限内であれば同じ設定画面の保留中の一覧から承認または拒否できます。"
+					"Data": " を有効にします。表示されたアドレスをクライアントにリモート MCP として追加し、OAuth と既定の登録方法を使います。コールバック先を確認してください。ローカルのコールバックでは名前やアイコンだけでクライアントの身元を確認できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-dr9c7t4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-dr9c7t4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブラウザーで対象ワークスペースと同じ SiYuan アカウントにログインします。端末とワークスペースを選び、その端末で許可します。確認画面を閉じても、有効期限内ならクラウド MCP 設定で保留中の要求に対応できます。"
 				}
 			]
 		},
@@ -213,7 +274,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223303-mcpja03",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -372,63 +433,6 @@
 			]
 		},
 		{
-			"ID": "20260804223308-mcpja08",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804223308-mcpja08",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ツール機能"
-				}
-			]
-		},
-		{
-			"ID": "20260804223309-mcpja09",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804223309-mcpja09",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "接続後、クライアントは利用可能なツールを動的に検出します。組み込みツールは検索、ドキュメント、コンテンツブロック、ノートブック、データベース、アセット、履歴、インポートとエクスポート、同期などを扱います。ツールの構成は SiYuan のバージョンや実行環境によって異なる場合があるため、クライアントが実際に検出した結果を確認してください。file ツールには、temp/siyuan.log のようなワークスペースからの相対パスを指定します。絶対パス、ドライブ指定付きパス、ワークスペース外に出る親ディレクトリへのパスは拒否されます。名前変更とコピーのコピー元・コピー先にも同じ規則が適用されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261210151500-mde4k8p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210151500-mde4k8p",
-				"updated": "20261210151500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "export ツールの md アクションで Markdown をエクスポートするとき、refMode を 3 にするとブロック参照のアンカーテキストだけを残せます。embedMode を 1 にすると埋め込みブロックを引用ブロックとして出力し、yfm を false にすると YAML フロントマターを省略できます。既定では、文書内の参照にはアンカーリンク、他の文書への参照には脚注を使い、埋め込みブロックは元の内容で出力して YAML フロントマターを付けます。"
-				}
-			]
-		},
-		{
-			"ID": "20261206093000-az5n3p3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261206093000-az5n3p3",
-				"updated": "20261206093000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースツールでは、子項目の追加、親項目の変更、ルートへの移動ができます。親の指定にはデータベース項目 ID を使います。ツリー表示のテーブルやリストを読み取る際は、指定した親項目を展開できます。"
-				}
-			]
-		},
-		{
 			"ID": "20260926135700-mjre3iy",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -555,38 +559,109 @@
 			]
 		},
 		{
-			"ID": "20260804223313-mcpja13",
-			"Type": "NodeParagraph",
+			"ID": "20260804223308-mcpja08",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804223313-mcpja13",
-				"updated": "20261128151249"
+				"id": "20260804223308-mcpja08",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "HTTP エンドポイントから SiYuan を直接操作する方法については、"
+					"Data": "ツール機能"
+				}
+			]
+		},
+		{
+			"ID": "20260804223309-mcpja09",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223309-mcpja09",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "接続後、クライアントは利用可能なツールを動的に検出します。組み込みツールは検索、ドキュメント、コンテンツブロック、ノートブック、データベース、アセット、履歴、インポートとエクスポート、同期などを扱います。ツールの構成は SiYuan のバージョンや実行環境によって異なる場合があるため、クライアントが実際に検出した結果を確認してください。file ツールには、temp/siyuan.log のようなワークスペースからの相対パスを指定します。絶対パス、ドライブ指定付きパス、ワークスペース外に出る親ディレクトリへのパスは拒否されます。名前変更とコピーのコピー元・コピー先にも同じ規則が適用されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261211172004-h38u79p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211172004-h38u79p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フラッシュカード用ツールでは、復習セットの一覧と詳細の取得、カードの検索、統計の確認、カードの追加・管理・論理削除ができます。追加時は既存の復習セットを指定します。質問と回答はプレーンテキストのブロックとして AI Flashcards ノートブックに保存されます。結果はカードごとに返され、同じ復習セットにこのツールで追加した質問と回答が完全に一致する場合は、同じ正方向カードが使われます。再試行時は同じ操作 ID と入力を使用してください。質問や回答は元のブロックを編集して変更できます。論理削除では元のブロックと復習履歴が保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261210151500-mde4k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde4k8p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "export ツールの md アクションで Markdown をエクスポートするとき、refMode を 3 にするとブロック参照のアンカーテキストだけを残せます。embedMode を 1 にすると埋め込みブロックを引用ブロックとして出力し、yfm を false にすると YAML フロントマターを省略できます。既定では、文書内の参照にはアンカーリンク、他の文書への参照には脚注を使い、埋め込みブロックは元の内容で出力して YAML フロントマターを付けます。"
+				}
+			]
+		},
+		{
+			"ID": "20261206093000-az5n3p3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-az5n3p3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースツールでは、子項目の追加、親項目の変更、ルートへの移動ができます。親の指定にはデータベース項目 ID を使います。ツリー表示のテーブルやリストを読み取る際は、指定した親項目を展開できます。"
+				}
+			]
+		},
+		{
+			"ID": "20260804223313-mcpja13",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223313-mcpja13",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HTTP で直接呼び出す場合は"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-dytmky4",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "カーネル API"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。SiYuan の AI エージェントに外部 MCP サービスを設定する方法については、"
+					"Data": "、アプリ専用のコネクターについては"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804171006-aiagt04",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "AI エージェント"
+					"TextMarkBlockRefID": "20261126135802-pext2ie",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部サービスとの連携"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": "をご覧ください。"
 				}
 			]
 		}

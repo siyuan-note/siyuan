@@ -1,6 +1,6 @@
 {
 	"ID": "20211226121319-emrk2yy",
-	"Spec": "5",
+	"Spec": "3",
 	"Type": "NodeDocument",
 	"Properties": {
 		"icon": "1f4f0",
@@ -8,35 +8,17 @@
 		"title": "排版元素",
 		"title-img": "background-color: hsl(2, 57%, 40%);background-image: repeating-linear-gradient(transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(270deg, transparent, transparent 50px, rgba(0,0,0,.4) 50px, rgba(0,0,0,.4) 53px, transparent 53px, transparent 63px, rgba(0,0,0,.4) 63px, rgba(0,0,0,.4) 66px, transparent 66px, transparent 116px, rgba(0,0,0,.5) 116px, rgba(0,0,0,.5) 166px, rgba(255,255,255,.2) 166px, rgba(255,255,255,.2) 169px, rgba(0,0,0,.5) 169px, rgba(0,0,0,.5) 179px, rgba(255,255,255,.2) 179px, rgba(255,255,255,.2) 182px, rgba(0,0,0,.5) 182px, rgba(0,0,0,.5) 232px, transparent 232px),repeating-linear-gradient(125deg, transparent, transparent 2px, rgba(0,0,0,.2) 2px, rgba(0,0,0,.2) 3px, transparent 3px, transparent 5px, rgba(0,0,0,.2) 5px);",
 		"type": "doc",
-		"updated": "20261203221303"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261128155719-3njqvws",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128155719-3njqvws",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "這篇筆記用實際例子展示思源的排版效果。你可以從下面的目錄跳到感興趣的部分。"
-				}
-			]
-		},
 		{
 			"ID": "20261128155719-ie7qdtn",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128155719-ie7qdtn",
-				"updated": "20261128155719"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "直接前往： "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
@@ -46,7 +28,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": " · "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -57,25 +39,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": " · "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226122008-731sqd6",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "心智圖：常用操作與參考"
+					"TextMarkBlockRefID": "20261226081200-kpyvho8",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "心智圖"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": " · "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261128155719-mrhnwui",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "參考：程式化圖表與樂譜"
+					"TextMarkTextContent": "圖表與樂譜"
 				}
 			]
 		},
@@ -85,7 +67,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-i45akvs",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -95,26 +77,12 @@
 			]
 		},
 		{
-			"ID": "20261208111929-vy8kdq3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261208111929-vy8kdq3",
-				"updated": "20261208111929"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在行動端介面，長按文字後可拖曳選取控點調整範圍，再使用鍵盤上方的工具列設定粗體、斜體等格式。"
-				}
-			]
-		},
-		{
 			"ID": "20211226122008-1e014nh",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20211226122008-1e014nh",
-				"updated": "20261107150237"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -187,7 +155,7 @@
 					},
 					"Properties": {
 						"id": "20220916195409-g57vfyf",
-						"updated": "20261019194453"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -201,20 +169,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "圖片"
-								}
-							]
-						},
-						{
-							"ID": "20211226122008-pei037e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122008-pei037e",
-								"updated": "20261019194453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "把圖片貼上或拖進筆記就能上傳。若要等比縮放，請先將滑鼠移到圖片上（觸控螢幕上輕點圖片），再拖曳邊緣或右下角的控點"
 								}
 							]
 						},
@@ -907,7 +861,7 @@
 					},
 					"Properties": {
 						"id": "20211226122008-8fh4tfg",
-						"updated": "20220115193755"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -915,12 +869,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226122008-aneu5ql",
-								"updated": "20220115193755"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "通過輸入 "
+									"Data": "輸入 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -929,61 +883,20 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 加字母觸發表情符號搜尋，用上下方向鍵在相鄰列之間移動 😄 😆 😵 😭 😰 😅  😢 😤 😍 😌👍 👎 💯 👏 🔔 🎁 ❓ 💣 ❤️ ☕️ 🌀 🙇 💋 🙏 💢"
+									"Data": " 和名稱開頭的字母即可搜尋表情符號，例如 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ":smile"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 😄"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261015131447-7b390sx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015131447-7b390sx",
-				"updated": "20261016011750"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要調整可用的配色、文字顏色和背景顏色，開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "內容"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "管理顏色"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		},
@@ -993,12 +906,37 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-nufcprx",
-				"updated": "20260730184353"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "超级區塊"
+					"Data": "超級區塊"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wqltqlx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wqltqlx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "拖曳區塊標，把一個區塊放到另一個區塊的左側或右側，就能像下方範例一樣分欄。若只想拆分其中一欄，請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120227-hqosjsi",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "局部分欄"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1261,7 +1199,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-hsi1yp3",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1271,16 +1209,120 @@
 			]
 		},
 		{
-			"ID": "20260730103436-t6y3n8d",
+			"ID": "20261226081200-7riihhd",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260730103436-t6y3n8d",
-				"updated": "20260809232000"
+				"id": "20261226081200-7riihhd",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點標題左側的三角可以摺疊或展開這一節。按住 "
+					"Data": "若要為各節自動編號，請在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "編輯器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標題區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標題區塊自動編號"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再選擇編號格式。若只想調整目前文件，可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "標題區塊自動編號"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。複製或匯出 Markdown 時是否保留編號，取決於 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "匯出"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "格式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "匯出 Markdown 包含標題區塊自動編號"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260730103436-t6y3n8d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260730103436-t6y3n8d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按住 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1298,48 +1340,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）再點三角，可以摺疊或展開下一級標題。按住同一個鍵點區塊標，則會一起摺疊或展開同級標題。區塊圖示選單裡也有這兩項操作。"
-				}
-			]
-		},
-		{
-			"ID": "20260730103436-w2c9g5p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260730103436-w2c9g5p",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "這兩個操作的快速鍵預設為空，可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "快速鍵"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯器"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中設定。"
+					"Data": "）點選標題左側的三角形，會一併摺疊或展開下一層的標題。按住同一個鍵點選區塊圖示，則會套用到同層標題。"
 				}
 			]
 		},
@@ -1349,7 +1350,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-okjrfke",
-				"updated": "20211226122008"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2038,12 +2039,44 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122008-jse8q09",
-				"updated": "20211226122008"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "任務列表"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-8djdpxj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-8djdpxj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要區分待辦、進行中、完成和放棄，請將游標放在任務裡，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Shift+L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⇧⌘L"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）依序切換。"
 				}
 			]
 		},
@@ -2185,7 +2218,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251209211701-hu8m4pm",
-				"updated": "20260730184353"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2199,12 +2232,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206103200-9n2jm6w",
-				"updated": "20261206103200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "新增提示區塊時，預設標題會自動選取。直接輸入即可取代標題，按 "
+					"Data": "下方的會議通知用了五種提示區塊。新增提示區塊後，直接輸入即可取代預設標題，按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2213,25 +2246,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可進入內文。在唯一的空白段落中按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Backspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可刪除該段落，回到標題。若沒有內文且標題已空白，按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Backspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可將提示區塊轉為空白段落，游標會留在原處。下面是一份會議通知，用了五種提示區塊。寫完提示後，在末尾的空段落按 "
+					"Data": " 進入內文。在結尾的空白段落再按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2240,7 +2255,39 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，就能回到正文。"
+					"Data": "，即可離開提示區塊。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-13b3bu6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-13b3bu6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "提示區塊只剩一個空白段落時，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可刪除該段落並回到標題。標題和內文都空白時，按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Backspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可將提示區塊轉為空白段落。"
 				}
 			]
 		},
@@ -2384,7 +2431,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-9j816g5",
-				"updated": "20261003234156"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -2395,39 +2442,16 @@
 			]
 		},
 		{
-			"ID": "20260905124213-kjrn1lr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905124213-kjrn1lr",
-				"updated": "20260905124213"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，選擇「頁籤區塊」，就能將內容分別放在兩個頁籤裡。按兩下標題可重新命名，標題也能設定文字格式。頁籤裡還可以加入其他頁籤。"
-				}
-			]
-		},
-		{
 			"ID": "20260905124213-ecbf51t",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-ecbf51t",
-				"updated": "20260905124213"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "右側選單可管理頁籤，將標題放在上方或左側。版面配置與選取的頁籤會隨文件同步。鎖定編輯後，閱讀位置只記在本機。發布頁面、唯讀核心和加密筆記本只記到本次工作階段結束。取消頁籤配置時，標題與正文會依序保留。"
+					"Data": "編輯時選取的頁籤和配置會隨文件同步。鎖定編輯後，切換頁籤只會改變本機的閱讀位置。在發佈頁面、唯讀核心和加密筆記本中，閱讀位置只會保留到這次工作階段結束。"
 				}
 			]
 		},
@@ -2436,12 +2460,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261003234156-6krnh0y",
-				"updated": "20261003234156"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在頁籤選單中選擇 "
+					"Data": "從頁籤選單選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2450,16 +2474,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，就能單獨查看這個頁籤及其反向連結。要回到整組頁籤，請選擇 "
+					"Data": "，可以單獨檢視這個頁籤和它的反向連結。取消頁籤配置時，"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "退出聚焦"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260906003122-6qha4x8",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "頁籤任務"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "的狀態會被清除。"
 				}
 			]
 		},
@@ -2568,7 +2594,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-yn6yro1",
-				"updated": "20261201174003"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2643,7 +2669,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122008-fcs48nq",
-				"updated": "20261201174003"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2680,133 +2706,6 @@
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20211226122008-ukzwvpl",
-			"Type": "NodeBlockquote",
-			"Properties": {
-				"id": "20211226122008-ukzwvpl",
-				"updated": "20260616221535"
-			},
-			"Children": [
-				{
-					"Type": "NodeBlockquoteMarker",
-					"Data": ">"
-				},
-				{
-					"ID": "20211226122008-fsflp4n",
-					"Type": "NodeParagraph",
-					"Properties": {
-						"id": "20211226122008-fsflp4n",
-						"updated": "20211228134904"
-					},
-					"Children": [
-						{
-							"Type": "NodeText",
-							"Data": "其他常用的語言標記還有 "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "ruby"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "python"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "js"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "html"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "erb"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "css"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "coffee"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "bash"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "json"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "、"
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "yml"
-						},
-						{
-							"Type": "NodeText",
-							"Data": " 和 "
-						},
-						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": "xml"
-						},
-						{
-							"Type": "NodeText",
-							"Data": "。"
-						}
-					]
 				}
 			]
 		},
@@ -2859,7 +2758,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-8glkpvq",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2890,38 +2789,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261201172039-5zo1tfn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201172039-5zo1tfn",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在會議記錄裡輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "表格"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，就能插入這樣的表格。"
 				}
 			]
 		},
@@ -3285,7 +3152,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-zl8npgo",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3304,26 +3171,12 @@
 			}
 		},
 		{
-			"ID": "20261002002136-cjh38oq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002002136-cjh38oq",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "拖曳邊緣可單獨調整寬度或高度，拖曳右下角可同時調整兩者。"
-				}
-			]
-		},
-		{
 			"ID": "20211226122008-je7yc30",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-je7yc30",
-				"updated": "20211226165048"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3342,26 +3195,12 @@
 			}
 		},
 		{
-			"ID": "20261109120000-89d65d6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109120000-89d65d6",
-				"updated": "20261109120000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "拖曳畫面邊緣的控點可等比縮放影片。"
-				}
-			]
-		},
-		{
 			"ID": "20211226122008-ln4xfsf",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122008-ln4xfsf",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3380,20 +3219,12 @@
 			}
 		},
 		{
-			"ID": "20211226122008-jaxlknv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122008-jaxlknv",
-				"updated": "20261128160200"
-			}
-		},
-		{
 			"ID": "20260928090424-g7ra222",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260928090424-g7ra222",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3407,7 +3238,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260928090424-testof8",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3427,6 +3258,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "內容"
 				},
 				{
 					"Type": "NodeText",
@@ -3487,2339 +3327,16 @@
 			]
 		},
 		{
-			"ID": "20211226122008-731sqd6",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122008-731sqd6",
-				"updated": "20261201174003"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "心智圖：常用操作與參考"
-				}
-			]
-		},
-		{
-			"ID": "20261012014859-fnjexa9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261012014859-fnjexa9",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "定義與列表轉換說明見"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260921215916-cfx2ewc",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "心智圖區塊"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-jf6gkii",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-jf6gkii",
-				"updated": "20261201174003"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "範例"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20211226122122-jf2d7wf",
-			"Type": "NodeMindmap",
-			"Properties": {
-				"id": "20211226122122-jf2d7wf",
-				"updated": "20261201174003",
-				"custom-sy-list-mindmap-data": "{\"version\":1,\"nodes\":{},\"relations\":[]}"
-			},
-			"ListData": {
-				"Typ": 0,
-				"Tight": true,
-				"BulletChar": 45,
-				"Marker": "LQ=="
-			},
-			"Children": [
-				{
-					"ID": "20260920131944-6zykmiw",
-					"Type": "NodeMindmapItem",
-					"Properties": {
-						"id": "20260920131944-6zykmiw",
-						"updated": "20260923221935"
-					},
-					"ListData": {
-						"Typ": 0,
-						"BulletChar": 45,
-						"Marker": "LQ=="
-					},
-					"Children": [
-						{
-							"ID": "20260920131944-ami5lo8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920131944-ami5lo8",
-								"updated": "20260920131944"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "教程"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920131944-2itv9c5",
-					"Type": "NodeMindmapItem",
-					"Properties": {
-						"id": "20260920131944-2itv9c5",
-						"updated": "20261201174003"
-					},
-					"ListData": {
-						"Typ": 0,
-						"BulletChar": 45,
-						"Marker": "LQ=="
-					},
-					"Children": [
-						{
-							"ID": "20260920131944-b7l4svy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920131944-b7l4svy",
-								"updated": "20260920131944"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "語法指導"
-								}
-							]
-						},
-						{
-							"ID": "20260920131944-v7w5fjh",
-							"Type": "NodeMindmap",
-							"Properties": {
-								"id": "20260920131944-v7w5fjh",
-								"updated": "20261201174003"
-							},
-							"ListData": {
-								"Typ": 0,
-								"Tight": true,
-								"BulletChar": 45,
-								"Marker": "LQ=="
-							},
-							"Children": [
-								{
-									"ID": "20260920131944-r2300x0",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-r2300x0",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-cad16n2",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-cad16n2",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "普通內容"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-t3ot44v",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-t3ot44v",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-kxcbd2m",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-kxcbd2m",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "提及用戶"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-kf0jukv",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-kf0jukv",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-ezi317i",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-ezi317i",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "表情符號 Emoji"
-												}
-											]
-										},
-										{
-											"ID": "20260920131944-ts9c8ff",
-											"Type": "NodeMindmap",
-											"Properties": {
-												"id": "20260920131944-ts9c8ff",
-												"updated": "20260923221935"
-											},
-											"ListData": {
-												"Typ": 0,
-												"Tight": true,
-												"BulletChar": 45,
-												"Marker": "LQ=="
-											},
-											"Children": [
-												{
-													"ID": "20260920131944-rmpzsmn",
-													"Type": "NodeMindmapItem",
-													"Properties": {
-														"id": "20260920131944-rmpzsmn",
-														"updated": "20260923221935"
-													},
-													"ListData": {
-														"Typ": 0,
-														"BulletChar": 45,
-														"Marker": "LQ=="
-													},
-													"Children": [
-														{
-															"ID": "20260920131944-frlgn7w",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260920131944-frlgn7w",
-																"updated": "20260920131944"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "一些表情例子"
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-hfeeycf",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-hfeeycf",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-ub5bgqa",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-ub5bgqa",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "大標題 - Heading 3"
-												}
-											]
-										},
-										{
-											"ID": "20260920131944-mezxsci",
-											"Type": "NodeMindmap",
-											"Properties": {
-												"id": "20260920131944-mezxsci",
-												"updated": "20260923221935"
-											},
-											"ListData": {
-												"Typ": 0,
-												"Tight": true,
-												"BulletChar": 45,
-												"Marker": "LQ=="
-											},
-											"Children": [
-												{
-													"ID": "20260920131944-m7wv5sn",
-													"Type": "NodeMindmapItem",
-													"Properties": {
-														"id": "20260920131944-m7wv5sn",
-														"updated": "20260923221935"
-													},
-													"ListData": {
-														"Typ": 0,
-														"BulletChar": 45,
-														"Marker": "LQ=="
-													},
-													"Children": [
-														{
-															"ID": "20260920131944-t4e383k",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260920131944-t4e383k",
-																"updated": "20260920131944"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "Heading 4"
-																}
-															]
-														},
-														{
-															"ID": "20260920131944-g8201d4",
-															"Type": "NodeMindmap",
-															"Properties": {
-																"id": "20260920131944-g8201d4",
-																"updated": "20260923221935"
-															},
-															"ListData": {
-																"Typ": 0,
-																"Tight": true,
-																"BulletChar": 45,
-																"Marker": "LQ=="
-															},
-															"Children": [
-																{
-																	"ID": "20260920131944-lb6yz35",
-																	"Type": "NodeMindmapItem",
-																	"Properties": {
-																		"id": "20260920131944-lb6yz35",
-																		"updated": "20260923221935"
-																	},
-																	"ListData": {
-																		"Typ": 0,
-																		"BulletChar": 45,
-																		"Marker": "LQ=="
-																	},
-																	"Children": [
-																		{
-																			"ID": "20260920131944-3r5pper",
-																			"Type": "NodeParagraph",
-																			"Properties": {
-																				"id": "20260920131944-3r5pper",
-																				"updated": "20260920131944"
-																			},
-																			"Children": [
-																				{
-																					"Type": "NodeText",
-																					"Data": "Heading 5"
-																				}
-																			]
-																		},
-																		{
-																			"ID": "20260920131944-3i9fxai",
-																			"Type": "NodeMindmap",
-																			"Properties": {
-																				"id": "20260920131944-3i9fxai",
-																				"updated": "20260923221935"
-																			},
-																			"ListData": {
-																				"Typ": 0,
-																				"Tight": true,
-																				"BulletChar": 45,
-																				"Marker": "LQ=="
-																			},
-																			"Children": [
-																				{
-																					"ID": "20260920131944-l8hrs29",
-																					"Type": "NodeMindmapItem",
-																					"Properties": {
-																						"id": "20260920131944-l8hrs29",
-																						"updated": "20260923221935"
-																					},
-																					"ListData": {
-																						"Typ": 0,
-																						"BulletChar": 45,
-																						"Marker": "LQ=="
-																					},
-																					"Children": [
-																						{
-																							"ID": "20260920131944-w5rd3r5",
-																							"Type": "NodeParagraph",
-																							"Properties": {
-																								"id": "20260920131944-w5rd3r5",
-																								"updated": "20260920131944"
-																							},
-																							"Children": [
-																								{
-																									"Type": "NodeText",
-																									"Data": "Heading 6"
-																								}
-																							]
-																						}
-																					]
-																				}
-																			]
-																		}
-																	]
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-hf9qhfm",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-hf9qhfm",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-ew4xkam",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-ew4xkam",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "圖片"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-yg599ph",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-yg599ph",
-										"updated": "20261201174003"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-abgz1v3",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-abgz1v3",
-												"updated": "20261201174003"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "程式碼區塊"
-												}
-											]
-										},
-										{
-											"ID": "20260920131944-hmz332k",
-											"Type": "NodeMindmap",
-											"Properties": {
-												"id": "20260920131944-hmz332k",
-												"updated": "20261201174003"
-											},
-											"ListData": {
-												"Typ": 0,
-												"Tight": true,
-												"BulletChar": 45,
-												"Marker": "LQ=="
-											},
-											"Children": [
-												{
-													"ID": "20260920131944-nbnv3x5",
-													"Type": "NodeMindmapItem",
-													"Properties": {
-														"id": "20260920131944-nbnv3x5",
-														"updated": "20260923221935"
-													},
-													"ListData": {
-														"Typ": 0,
-														"BulletChar": 45,
-														"Marker": "LQ=="
-													},
-													"Children": [
-														{
-															"ID": "20260920131944-yclpw6r",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260920131944-yclpw6r",
-																"updated": "20260920131944"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "普通"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20260920131944-2rtirbz",
-													"Type": "NodeMindmapItem",
-													"Properties": {
-														"id": "20260920131944-2rtirbz",
-														"updated": "20261201174003"
-													},
-													"ListData": {
-														"Typ": 0,
-														"BulletChar": 45,
-														"Marker": "LQ=="
-													},
-													"Children": [
-														{
-															"ID": "20260920131944-14o04gz",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260920131944-14o04gz",
-																"updated": "20260920131944"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "語法突顯支援"
-																}
-															]
-														},
-														{
-															"ID": "20260920131944-1u1w8jo",
-															"Type": "NodeMindmap",
-															"Properties": {
-																"id": "20260920131944-1u1w8jo",
-																"updated": "20261201174003"
-															},
-															"ListData": {
-																"Typ": 0,
-																"Tight": true,
-																"BulletChar": 45,
-																"Marker": "LQ=="
-															},
-															"Children": [
-																{
-																	"ID": "20260920131944-6dmgan1",
-																	"Type": "NodeMindmapItem",
-																	"Properties": {
-																		"id": "20260920131944-6dmgan1",
-																		"updated": "20260923221935"
-																	},
-																	"ListData": {
-																		"Typ": 0,
-																		"BulletChar": 45,
-																		"Marker": "LQ=="
-																	},
-																	"Children": [
-																		{
-																			"ID": "20260920131944-9c33xs8",
-																			"Type": "NodeParagraph",
-																			"Properties": {
-																				"id": "20260920131944-9c33xs8",
-																				"updated": "20260920131944"
-																			},
-																			"Children": [
-																				{
-																					"Type": "NodeText",
-																					"Data": "展示 Go 程式碼突顯"
-																				}
-																			]
-																		}
-																	]
-																},
-																{
-																	"ID": "20260920131944-uvlxqwj",
-																	"Type": "NodeMindmapItem",
-																	"Properties": {
-																		"id": "20260920131944-uvlxqwj",
-																		"updated": "20261201174003"
-																	},
-																	"ListData": {
-																		"Typ": 0,
-																		"BulletChar": 45,
-																		"Marker": "LQ=="
-																	},
-																	"Children": [
-																		{
-																			"ID": "20260920131944-7vh3jf5",
-																			"Type": "NodeParagraph",
-																			"Properties": {
-																				"id": "20260920131944-7vh3jf5",
-																				"updated": "20261201174003"
-																			},
-																			"Children": [
-																				{
-																					"Type": "NodeText",
-																					"Data": "Java 語法醒目提示範例"
-																				}
-																			]
-																		}
-																	]
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-3ki1jbt",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-3ki1jbt",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-vsec82o",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-vsec82o",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "有序、無序、任務列表"
-												}
-											]
-										},
-										{
-											"ID": "20260920131944-58wujs6",
-											"Type": "NodeMindmap",
-											"Properties": {
-												"id": "20260920131944-58wujs6",
-												"updated": "20260923221935"
-											},
-											"ListData": {
-												"Typ": 0,
-												"Tight": true,
-												"BulletChar": 45,
-												"Marker": "LQ=="
-											},
-											"Children": [
-												{
-													"ID": "20260920131944-cw5ora5",
-													"Type": "NodeMindmapItem",
-													"Properties": {
-														"id": "20260920131944-cw5ora5",
-														"updated": "20260923221935"
-													},
-													"ListData": {
-														"Typ": 0,
-														"BulletChar": 45,
-														"Marker": "LQ=="
-													},
-													"Children": [
-														{
-															"ID": "20260920131944-7nlnx2y",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260920131944-7nlnx2y",
-																"updated": "20260920131944"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "無序列表"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20260920131944-s8w0v8v",
-													"Type": "NodeMindmapItem",
-													"Properties": {
-														"id": "20260920131944-s8w0v8v",
-														"updated": "20260923221935"
-													},
-													"ListData": {
-														"Typ": 0,
-														"BulletChar": 45,
-														"Marker": "LQ=="
-													},
-													"Children": [
-														{
-															"ID": "20260920131944-2fbl1eq",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260920131944-2fbl1eq",
-																"updated": "20260920131944"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "有序列表"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20260920131944-sgyab4r",
-													"Type": "NodeMindmapItem",
-													"Properties": {
-														"id": "20260920131944-sgyab4r",
-														"updated": "20260923221935"
-													},
-													"ListData": {
-														"Typ": 0,
-														"BulletChar": 45,
-														"Marker": "LQ=="
-													},
-													"Children": [
-														{
-															"ID": "20260920131944-zw4sm49",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260920131944-zw4sm49",
-																"updated": "20260920131944"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "任務列表"
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-0drkjbn",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-0drkjbn",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-dd8kyou",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-dd8kyou",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "表格"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-iex52td",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-iex52td",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-kci2zk7",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-kci2zk7",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "隱藏細節"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-cy8zgot",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-cy8zgot",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-7nqti6n",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-7nqti6n",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "段落"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-5h8bcih",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-5h8bcih",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-qynq3m0",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-qynq3m0",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "連結引用"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-2rfccwu",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-2rfccwu",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-dluljqm",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-dluljqm",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "數學公式"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-triytyh",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-triytyh",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-ltbxiyr",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-ltbxiyr",
-												"updated": "20260923221935"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "心智圖區塊"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-hwbyxft",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-hwbyxft",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-usoesx3",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-usoesx3",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "流程圖"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-z09ka6r",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-z09ka6r",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-7k0s7ew",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-7k0s7ew",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "時序圖"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-pv5eqru",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-pv5eqru",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-7ss5jx1",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-7ss5jx1",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "甘特圖"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-2hyqlw9",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-2hyqlw9",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-dnyt6vp",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-dnyt6vp",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "圖表"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-qhb9hfq",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-qhb9hfq",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-gulp639",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-gulp639",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "五線譜"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-7quo0dj",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-7quo0dj",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-tv9u9h6",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-tv9u9h6",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Graphviz"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-iwyk9e0",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-iwyk9e0",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-e22z911",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-e22z911",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "多媒體"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260920131944-vmzubh2",
-									"Type": "NodeMindmapItem",
-									"Properties": {
-										"id": "20260920131944-vmzubh2",
-										"updated": "20260923221935"
-									},
-									"ListData": {
-										"Typ": 0,
-										"BulletChar": 45,
-										"Marker": "LQ=="
-									},
-									"Children": [
-										{
-											"ID": "20260920131944-n8e1lve",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260920131944-n8e1lve",
-												"updated": "20260920131944"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "註腳"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920131944-ilg5sz3",
-					"Type": "NodeMindmapItem",
-					"Properties": {
-						"id": "20260920131944-ilg5sz3",
-						"updated": "20260923221935"
-					},
-					"ListData": {
-						"Typ": 0,
-						"BulletChar": 45,
-						"Marker": "LQ=="
-					},
-					"Children": [
-						{
-							"ID": "20260920131944-w4myf3y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920131944-w4myf3y",
-								"updated": "20260920131944"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "快捷鍵"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-xvhal7o",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-xvhal7o",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "畫布操作"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261018163000-b7er7oa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018163000-b7er7oa",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "閱讀時，在心智圖上捲動滾輪或單指滑動會捲動文件。輕點心智圖就能操作畫布。手機上開啟「手形工具」可以單指平移，關閉後可以選取或拖曳節點。按兩下節點就能編輯文字。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-8cc42cc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-8cc42cc",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "點擊心智圖外部、將鍵盤焦點移到外部，或在畫布上按 Esc 即可恢復閱讀。全螢幕時保持畫布操作，離開全螢幕後恢復閱讀。"
-				}
-			]
-		},
-		{
-			"ID": "20261028111611-4b5448e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028111611-4b5448e",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手機上全螢幕檢視心智圖時也可用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "撤銷"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重做"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。這兩項操作對整篇文件生效，也可能復原心智圖以外的修改。"
-				}
-			]
-		},
-		{
-			"ID": "20260928143000-t2iv0ys",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260928143000-t2iv0ys",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「鎖定檢視」會停用編輯、縮放和平移，鎖定狀態隨心智圖儲存。解鎖後，如果嵌入的是整張心智圖或它所在的文件，修改節點和樣式也會改動原圖，其他嵌入這張圖的地方會一起更新。唯讀模式和歷史預覽中無法編輯。"
-				}
-			]
-		},
-		{
-			"ID": "20261128155719-rkpp70m",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128155719-rkpp70m",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "參考：畫布視角與手勢"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261103001257-nrn4lps",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261103001257-nrn4lps",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面端按住 Alt（macOS 上為 ⌥）點擊心智圖中的區塊引用或思源區塊連結，可在右側分割視窗開啟；按住 Shift 點擊可在下方分割視窗開啟。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-21uo12c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-21uo12c",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "畫布邊框醒目顯示時，可以用滾輪或按住滑鼠右鍵拖曳來平移。開啟手形工具後也可用左鍵拖曳。手機上用單指拖曳，拖到畫布邊緣時文件不會跟著捲動。"
-				}
-			]
-		},
-		{
-			"ID": "20261019142953-9ypjmtz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261019142953-9ypjmtz",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在文件內調整畫布大小時保留中心點和縮放。預設情況下，全螢幕中的平移與縮放只改變目前檢視狀態，退出後恢復文件內原來的視角和閱讀位置；節點內容編輯仍會保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261024194010-jykxx0r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024194010-jykxx0r",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "全螢幕時點擊 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "文件版面配置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，以框內區域預覽文件中的視角。調整平移或縮放後，保持此模式開啟並退出全螢幕，即可套用到文件。再次點擊按鈕，或鎖定畫布，會取消尚未套用的視角調整。"
-				}
-			]
-		},
-		{
-			"ID": "20261020165811-mubt7ro",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020165811-mubt7ro",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "點選縮放百分比可開啟縮放面板。要看整張心智圖，選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "符合畫布大小"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261018163000-byam24i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018163000-byam24i",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "閱讀時，按住 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS 為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Command"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）捲動滾輪可縮放，按住該鍵並用滑鼠右鍵拖曳可平移。也可直接用中鍵拖曳。觸控螢幕上用雙指縮放或平移。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-sr7kbls",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-sr7kbls",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "節點編輯"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261023003125-gh1vclp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261023003125-gh1vclp",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "貼上的內容預設成為子節點。要貼上為同級節點，請用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 選單。節點樣式可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "顏色"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中調整。"
-				}
-			]
-		},
-		{
-			"ID": "20260930234403-vfgciw1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930234403-vfgciw1",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要在節點中加入圖片，可以直接貼上，或在編輯時輸入 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，選擇「插入圖片或檔案」。圖片會儲存為附件，按兩下即可放大。多個頂層節點共用的中心標題只能輸入文字。"
-				}
-			]
-		},
-		{
-			"ID": "20261128155719-kc0oskz",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128155719-kc0oskz",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "參考：節點寬度與摺疊"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261105113000-e3c1894",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105113000-e3c1894",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選取單一節點，拖曳左右邊緣可調整寬度。拖曳時按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可取消。"
-				}
-			]
-		},
-		{
-			"ID": "20261022181804-9n8owq8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022181804-9n8owq8",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要同時調整多個節點或指定像素值，選取節點後開啟底部的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "寬度"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "還原原始寬度"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 會撤回本次調整，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "預設"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 則讓寬度隨內容變化。"
-				}
-			]
-		},
-		{
-			"ID": "20261003225941-6yr63oi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261003225941-6yr63oi",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按住 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS 為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌥"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）點選摺疊按鈕，可一起摺疊或展開同一父節點下的分支。更深層的摺疊狀態保持不變。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ia87ag4",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-ia87ag4",
-				"updated": "20261203192730"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "外觀與連線樣式"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261017110432-qnsdugf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017110432-qnsdugf",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "心智圖工具列中的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "連線樣式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 統一設定整張心智圖的父子連線，不影響關係線。"
-				}
-			]
-		},
-		{
-			"ID": "20261110224000-f6nyw3z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110224000-f6nyw3z",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要單獨調整節點，在節點工具列用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "連線樣式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 修改連向父節點的線，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "節點形狀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 修改外形。選 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "預設"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可還原心智圖樣式。"
-				}
-			]
-		},
-		{
-			"ID": "20261017113512-z8j1a4z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017113512-z8j1a4z",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新建預設連線樣式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇連線樣式。這個設定只對本機目前工作空間裡新增的心智圖生效，包括第一次把清單或頁籤轉成的心智圖。已有心智圖、複製或匯入的心智圖都保留原樣式。"
-				}
-			]
-		},
-		{
-			"ID": "20261203221303-zdm1if1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261203221303-zdm1if1",
-				"updated": "20261203221303"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新建預設節點形狀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可為手動新增的子節點和同層節點選擇形狀。選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "跟隨主題"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可沿用心智圖主題。此偏好儲存在目前的工作空間。"
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-dz75ii8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-dz75ii8",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主題"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中給目前心智圖換配色。手動設定的顏色、字級和字重優先。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-b6c6nnw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-b6c6nnw",
-				"updated": "20261203192730"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新增心智圖會沿用目前工作空間上次選擇的主題。要讓舊心智圖使用新的分層配色，重新選擇主題即可。"
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-z2ij065",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-z2ij065",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "畫布背景"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可選擇純色背景，選「預設」則跟隨佈景主題。若要讓節點、連線與概要恢復為色卡或預設顏色，請選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "清除手動配色"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。畫布背景與其他格式不會改變。外觀會隨文件儲存，預覽和匯出思源格式的 HTML 或 PDF 時也能看到。"
-				}
-			]
-		},
-		{
-			"ID": "20261022102848-bttpd92",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022102848-bttpd92",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "多選節點後，可在底部色板中批次修改文字、背景和分支連線的顏色。觸控螢幕上可用頂部工具列的多選按鈕。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ct7z9gb",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-ct7z9gb",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "關係線"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261024161816-9vsl7wa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-9vsl7wa",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "先選取起點節點，點擊底部節點選單中的連接按鈕，再選擇目標節點，即可建立關係線。關係線用於表達父子階層之外的聯繫。"
-				}
-			]
-		},
-		{
-			"ID": "20261128155719-cuhd5ih",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128155719-cuhd5ih",
-				"updated": "20261128155719"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "參考：關係線外觀與路徑"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261111232017-hsfo7c0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-hsfo7c0",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新增關係線預設使用自由貝茲曲線，可從其他節點上方穿過。既有關係線在修改路徑之前維持自動避障。"
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-7pl98iv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-7pl98iv",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選取關係線，在底部設定中開啟 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "關聯線外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "路徑"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可選擇自動避障、直線、貝茲曲線或圓角折線。自由路徑允許穿過節點；自動避障路徑會繞開節點與控制項。切換路徑時會保留各形狀的調整結果。"
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-f5dtczc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-f5dtczc",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "拖曳曲線上的控制點可調整弧度。圓角折線可拖曳線段，直線只能移動端點。"
-				}
-			]
-		},
-		{
-			"ID": "20261111232017-ajo1n6x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111232017-ajo1n6x",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "關聯線外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "線型"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，可為每條關係線選擇實線、短虛線、長虛線或點線。"
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-0kuzxlx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-0kuzxlx",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在底部的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "箭頭方向"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可以反轉箭頭、顯示雙向箭頭或去掉箭頭。改變方向不會交換連接點。"
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-wjlw51s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-wjlw51s",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "空心圓是起點，實心圓是終點。沿節點邊緣拖曳圓點可調整連接位置，拖到另一個節點上可更換連接對象。自動避障時，無法繞開節點的位置不會儲存。"
-				}
-			]
-		},
-		{
-			"ID": "20261001051950-o2ih74q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001051950-o2ih74q",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想讓連線兩端自動選擇連線點，點 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "恢復自動接入"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，中間的走向不變。想重設走向，按兩下曲線的控制點或線段上的手柄，連線點不變。兩種操作都會保留文字、樣式和箭頭方向。"
-				}
-			]
-		},
-		{
-			"ID": "20261001051950-myqk0fn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001051950-myqk0fn",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "版面配置變化後，如果原路徑或連接點無法避開節點，思源會暫時自動調整。空間足夠時會還原你的設定。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-izsq5d0",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-izsq5d0",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "畫布尺寸"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261001015635-x8m40zw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-x8m40zw",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "拖曳心智圖外框可調整它在文件中占用的空間，縮放比例不變。拖曳時按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可取消。"
-				}
-			]
-		},
-		{
-			"ID": "20261001015635-ytql4qf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261001015635-ytql4qf",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在唯讀、鎖定檢視或全螢幕狀態下，無法調整心智圖尺寸。心智圖直接放在超級區塊裡時，拖曳底邊調整高度，拖曳超級區塊的分欄線調整寬度。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-6yvoml8",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161816-6yvoml8",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20260926151827-6pycwgr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-6pycwgr",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選取節點後，在底部選單選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "概要"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。觸控螢幕上可用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "多選"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。同一父節點下連續選取的節點共用一個概要，其餘分別生成。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-rg9ghof",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-rg9ghof",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同時選取父子節點時，以最外層節點為準。概要範圍可以巢狀包含，不能交叉。"
-				}
-			]
-		},
-		{
-			"ID": "20260926151827-nenflr8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-nenflr8",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按兩下概要可編輯文字。按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Delete"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 刪除概要時，節點會保留。"
-				}
-			]
-		},
-		{
-			"ID": "20260926151827-99amoq6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260926151827-99amoq6",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在概要範圍內新增節點，概要會自動包含它。移出或刪除節點時，範圍隨之縮小，直到最後一個節點被移除，概要才會消失。刪除內層概要不會影響外層概要。心智圖轉成清單時會隱藏概要，轉回來就能看到。概要文字不能單獨搜尋或引用。思源格式的 HTML 和 PDF 預覽會顯示概要。舊版用戶端遇到巢狀概要時會保留設定，顯示原清單。"
-				}
-			]
-		},
-		{
 			"ID": "20261128155719-mrhnwui",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128155719-mrhnwui",
-				"updated": "20261128155719"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "參考：程式化圖表與樂譜"
+					"Data": "圖表與樂譜"
 				}
 			],
 			"HeadingLevel": 2
@@ -6522,7 +4039,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122008-6gbflza",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -6563,7 +4080,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221225012231-gx68k6u",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -6575,7 +4092,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260903150000-3qa6edk",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "連線至遠端內核"
+					"TextMarkTextContent": "連線至遠端核心"
 				},
 				{
 					"Type": "NodeText",
@@ -6789,7 +4306,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20211226122008-c2glr4f",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -6830,12 +4347,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240429095753-7cen94p",
-				"updated": "20240429095806"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可在首行加入 "
+					"Data": "可在首行用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -6844,25 +4361,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ ，使 "
+					"Data": " 指定 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "JSON"
+					"TextMarkTextContent": "renderAbc"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 作為 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderAbc options"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 的參數。"
+					"Data": " 的繪製選項。"
 				}
 			]
 		},

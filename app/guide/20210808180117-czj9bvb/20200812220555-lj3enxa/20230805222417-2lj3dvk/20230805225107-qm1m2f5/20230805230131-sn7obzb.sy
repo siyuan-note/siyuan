@@ -6,7 +6,7 @@
 		"id": "20230805230131-sn7obzb",
 		"title": "对接第三方云端存储",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -227,17 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133043-5uv9pw2",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "连接前的准备"
 				}
 			]
 		},
@@ -356,12 +351,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133043-h36hnh5",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "选择存储服务"
 				}
 			]
 		},
@@ -582,6 +577,114 @@
 				{
 					"Type": "NodeText",
 					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-73nlsya",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-73nlsya",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "测试连接"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-7deqt1g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-7deqt1g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "填好连接信息后，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "测试连接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。测试会在目标位置写入少量临时数据，检查能否列出或读回，再尝试删除。测试不会保存配置或开启同步。确认无误后请保存，并选好云端同步目录。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-19hr4m5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-19hr4m5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用 S3 时，把服务地址填在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，桶名填在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。如果提示路径可能重复，检查是否在两处都写了桶名。已有同步数据时，先备份并确认原存储路径，再改地址，以免连接到空目录。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-r36eim2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-r36eim2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在另一台设备上沿用连接"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-q86z7jv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-q86z7jv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "数据迁移"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中分别导出或导入 S3、WebDAV 配置。压缩包包含连接凭据，请妥善保管。导入后仍需核对云端目录，并使用与原设备相同的数据仓库密钥。"
 				}
 			]
 		},

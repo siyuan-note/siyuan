@@ -6,35 +6,49 @@
 		"id": "20261122113000-ecybscs",
 		"title": "Входящие",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-d31voel",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-d31voel",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-6ht490e",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-6ht490e",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Сохраняйте материалы, которые разберёте позже, в облачных «Входящих». Вернувшись в SiYuan, выберите для каждого материала блокнот или родительский документ."
+					"Data": "С "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-zhko34v",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "подпиской на облачные сервисы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно сохранять материалы во «Входящих» для последующей обработки. В настольной версии нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (в macOS — "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ")."
 				}
 			]
 		},
@@ -43,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-cs7p0ap",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -58,39 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-4lp01dc",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте панель "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Входящие"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "6"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "). В меню записи выберите "
+					"Data": "Чтобы создать отдельный документ для каждой записи, выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,16 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и укажите блокнот или родительский документ. Каждая запись станет отдельным документом. Если новая запись ещё не появилась, нажмите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Обновить"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": " в меню записи и укажите блокнот или родительский документ. Можно переместить несколько записей сразу."
 				}
 			]
 		},
@@ -117,12 +95,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-81968ay",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы добавить текст в конец открытого документа, доступного для редактирования, выберите "
+					"Data": "Чтобы объединить записи в одной заметке, откройте доступный для редактирования документ и выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -131,51 +109,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". В обоих случаях после успешного переноса исходная запись удаляется из облачных «Входящих»."
+					"Data": ". Записи по очереди добавляются в конец документа. Названия становятся заголовками первого уровня."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-g1i4sau",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-g1i4sau",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Как отправить запись во «Входящие»"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-aa8u1a7",
+			"ID": "20261226081200-xnl6f4h",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-aa8u1a7",
-				"updated": "20261122113000"
+				"id": "20261226081200-xnl6f4h",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "С подпиской можно отправлять материалы через WeChat или API."
+					"Data": "В обоих случаях успешно перенесённые записи удаляются из облачных «Входящих». Если операция прервалась, проверьте документы и оставшиеся записи перед продолжением."
 				}
 			]
 		},
 		{
 			"ID": "20261122113000-szk7zu3",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-szk7zu3",
-				"updated": "20261126172446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ввод через WeChat"
+					"Data": "Отправка через WeChat"
 				}
 			]
 		},
@@ -187,7 +150,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-8u8pew9",
-				"updated": "20261126172446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -241,7 +204,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-8r99gm2",
-						"updated": "20261126172446"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -249,7 +212,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-2parhu4",
-								"updated": "20261126172446"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -259,7 +222,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "B3log Open Source"
+									"TextMarkTextContent": "B3log开源"
 								}
 							]
 						},
@@ -451,29 +414,6 @@
 			]
 		},
 		{
-			"ID": "20261122113000-gwbh92z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-gwbh92z",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-jh7mucc",
 			"Type": "NodeList",
 			"ListData": {},
@@ -543,10 +483,10 @@
 		{
 			"ID": "20261122113000-tmaldy4",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-tmaldy4",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -561,110 +501,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-ffyfktt",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-5sy0tbw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-5sy0tbw",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-9atpks0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-9atpks0",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "POST "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "https://liuyun.io/apis/siyuan/inbox/addCloudShorthand"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " (для международных аккаунтов) или "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "https://ld246.com/apis/siyuan/inbox/addCloudShorthand"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " (для аккаунтов в Китае)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-qhq10sw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-qhq10sw",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-j0lgk6f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-j0lgk6f",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Пример тела запроса"
-								}
-							]
-						},
-						{
-							"ID": "20261122113000-cwoplef",
-							"Type": "NodeCodeBlock",
-							"IsFencedCodeBlock": true,
-							"Properties": {
-								"id": "20261122113000-cwoplef",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeCodeBlockFenceOpenMarker",
-									"Data": "```"
-								},
-								{
-									"Type": "NodeCodeBlockFenceInfoMarker",
-									"CodeBlockInfo": "anNvbg=="
-								},
-								{
-									"Type": "NodeCodeBlockCode",
-									"Data": "{\n    \"title\": \"A simple text title\",\n    \"content\": \"Content with **Markdown**.\"\n}\n"
-								},
-								{
-									"Type": "NodeCodeBlockFenceCloseMarker",
-									"Data": "```"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-p9jp9q5",
 					"Type": "NodeListItem",
@@ -674,7 +513,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-p9jp9q5",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -682,12 +521,32 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-2276p5a",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Способ аутентификации — HTTP-заголовок запроса "
+									"Data": "Получите токен облачного аккаунта в настройках "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://liuyun.io/settings/account",
+									"TextMarkTextContent": "LiuYun"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " или "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://ld246.com/settings/account",
+									"TextMarkTextContent": "LianDi"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " и отправляйте запросы на соответствующий сайт. Задайте заголовок "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -705,66 +564,126 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " (учитывайте регистр и пробелы), API Token можно найти в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://liuyun.io/settings/account",
-									"TextMarkTextContent": "Liuyun — Настройки — Аккаунт"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " (для международных аккаунтов) или в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com/settings/account",
-									"TextMarkTextContent": "LianDi — Настройки — Аккаунт"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " (для аккаунтов в Китае)"
+									"Data": ", сохраняя строчные буквы и пробел. Токен ядра для этих запросов не подходит"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-am4tpht",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-am4tpht",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"ID": "20261122113000-5sy0tbw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-5sy0tbw",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-9atpks0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-9atpks0",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "POST "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "https://liuyun.io/apis/siyuan/inbox/addCloudShorthand"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " (LiuYun)"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " или "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "https://ld246.com/apis/siyuan/inbox/addCloudShorthand"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " (LianDi)"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": "​:"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-y2seuzl",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-y2seuzl",
-				"updated": "20261122113000"
-			},
-			"Children": [
+					"ID": "20261122113000-qhq10sw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-qhq10sw",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-j0lgk6f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-j0lgk6f",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Передайте тело запроса в JSON. Поле "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "content"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " поддерживает Markdown"
+								}
+							]
+						},
+						{
+							"ID": "20261122113000-cwoplef",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20261122113000-cwoplef",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker",
+									"CodeBlockInfo": "anNvbg=="
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "{\n    \"title\": \"Заметки о книге\",\n    \"content\": \"Добавить в **конспект книги**.\"\n}\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20261122113000-7avpwrl",
 					"Type": "NodeListItem",
@@ -794,14 +713,6 @@
 					]
 				}
 			]
-		},
-		{
-			"ID": "20261122113000-79mjrc3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-79mjrc3",
-				"updated": "20261122113000"
-			}
 		}
 	]
 }

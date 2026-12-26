@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230422103807-d46wjhs",
-		"title": "数据可用性保障",
+		"title": "找回笔记和检查备份",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-e71lxly",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -29,12 +29,34 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-ebab1d4",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "误改了一篇文档，先看文件历史。要把一批文件恢复到同一时间点，可以查看数据快照。恢复前请先保留现有数据，并确认哪些文件会被替换。"
+					"Data": "只想找回一个段落、文档或附件时，先查看"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615111435-ownalnb",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "文件历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。要把多个文件一起恢复到同一时间点，可用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615112531-5yos96d",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "数据快照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。回滚会覆盖当前版本，请先另存需要保留的修改。"
 				}
 			]
 		},
@@ -43,34 +65,34 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-nc9yp69",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本机恢复的步骤见"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615211733-v6rzowm",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "数据历史"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。从云端取回备份请看"
+					"Data": "如果本机的副本已经丢失，可以从"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230808120348-lgcp9zm",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "数据备份"
+					"TextMarkTextContent": "云端备份"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。恢复"
+					"Data": "恢复。请准备好备份时使用的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220615113758-i2279ot",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "数据仓库密钥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。如果还要恢复"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -81,7 +103,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "前还要准备好主密码和对应的密钥备份。"
+					"Data": "，请一并准备原主密码和匹配的密钥备份。"
 				}
 			]
 		},
@@ -91,12 +113,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422112334-gs95gig",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本地设备"
+					"Data": "备份时需要保留哪些文件？"
 				}
 			]
 		},
@@ -106,7 +128,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230422103932-75ctqj2",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -118,7 +140,7 @@
 					},
 					"Properties": {
 						"id": "20230422103933-a30frix",
-						"updated": "20230422105840"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -126,86 +148,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230422103933-lzz8fzf",
-								"updated": "20230422105840"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "思源会自动保存修改，通常在 1 秒内写入磁盘。较大的文档可能需要更长时间"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230422104539-ggakha5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230422104539-ggakha5",
-						"updated": "20261217152626"
-					},
-					"Children": [
-						{
-							"ID": "20230422104539-6lrglh5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230422104539-6lrglh5",
-								"updated": "20261217152626"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "从"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20220615111435-ownalnb",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "文件历史"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "可以找回文档或附件的旧版本"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230422105131-lnuf75q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230422105131-lnuf75q",
-						"updated": "20261217152626"
-					},
-					"Children": [
-						{
-							"ID": "20230422105131-7q6xxdg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230422105131-7q6xxdg",
-								"updated": "20261217152626"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20220615112531-5yos96d",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "数据快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "记录了某个时间点的数据，可以在回滚前查看内容"
+									"Data": "思源会自动保存修改，较大的文档可能需要更长时间。要备份整个工作空间，请等保存和同步完成，正常退出思源后再复制"
 								}
 							]
 						}
@@ -298,37 +246,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230422112342-lf07rux",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "云端同步"
-				}
-			]
-		},
-		{
-			"ID": "20230422110805-kprcrel",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230422110805-kprcrel",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230808120347-3cob0nb",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "数据同步"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "后发现笔记和预期不同，可以先检查下面几处。"
+					"Data": "同步后找不到刚才的修改"
 				}
 			]
 		},
@@ -338,7 +261,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230422105530-t203zzx",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -463,61 +386,6 @@
 											]
 										}
 									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230422111357-fljcvsw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230422111357-fljcvsw",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20230422111357-nzhi5p1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230422111357-nzhi5p1",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据历史"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "数据快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中浏览和下载云端快照；宽窗口使用云端栏，窄窗口切换到 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "云端快照"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
 								}
 							]
 						}

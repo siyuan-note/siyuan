@@ -6,181 +6,47 @@
 		"id": "20220628204454-hhxohv5",
 		"title": "Optimize typography",
 		"type": "doc",
-		"updated": "20261024161440"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20220628215200-ngjb7uu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220628215200-ngjb7uu",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20220628215200-yi30jo7",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220628215200-yi30jo7",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Optimize typography adds spacing around inline elements and between CJK and Western text to make spacing consistent throughout a document. It also formats text inside rich-text table cells."
-				}
-			]
-		},
-		{
-			"ID": "20220628215200-o0bidjn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220628215200-o0bidjn",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "This changes the document text. Check the result if you have spaced text by hand."
-				}
-			]
-		},
-		{
-			"ID": "20220628215200-efn43ah",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220628215200-efn43ah",
-				"updated": "20260613191858"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "How to use"
-				}
-			]
-		},
-		{
-			"ID": "20220628215200-11bzo6r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220628215200-11bzo6r",
-				"updated": "20250115151312"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In the "
+					"Data": "In the editor, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
+					"TextMarkTextContent": "More"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " menu at the top right of the editor, choose "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Optimized Typesetting"
+					"TextMarkTextContent": "Optimize typography"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". SiYuan adds a space before and after the following elements."
-				}
-			]
-		},
-		{
-			"ID": "20220628215200-rkz9o7o",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220628215200-rkz9o7o",
-				"updated": "20240506230150"
-			},
-			"Children": [
-				{
-					"ID": "20220628215200-jdgcfne",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220628215200-jdgcfne",
-						"updated": "20240506230145"
-					},
-					"Children": [
-						{
-							"ID": "20220628215200-6pyhpe4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220628215200-6pyhpe4",
-								"updated": "20240506230145"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Inline code: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Code"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Data": " changes spacing in the "
 				},
 				{
-					"ID": "20220628215200-ojyqca0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220628215200-ojyqca0",
-						"updated": "20240506230150"
-					},
-					"Children": [
-						{
-							"ID": "20220628215200-vokqsi7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220628215200-vokqsi7",
-								"updated": "20240506230150"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Inline formula: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "inline-math",
-									"TextMarkInlineMathContent": "a^2 + b^2 = \\color{red}c^2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "\n"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "entire document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", including rich text in table cells, even when you’re focused on a single section."
 				}
 			]
 		},
@@ -189,226 +55,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220630211201-ggozvjz",
-				"updated": "20220630211201"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In addition, a space will be automatically inserted between Chinese and Western languages in the following elements:"
-				}
-			]
-		},
-		{
-			"ID": "20220630211201-d80xx42",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220630211201-d80xx42",
-				"updated": "20240506230917"
-			},
-			"Children": [
-				{
-					"ID": "20220630211201-xvvr6cb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211201-xvvr6cb",
-						"updated": "20240506230917"
-					},
-					"Children": [
-						{
-							"ID": "20220630211201-s03kxsh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211201-s03kxsh",
-								"updated": "20240506230917"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "mark",
-									"TextMarkTextContent": "Mark"
-								}
-							]
-						}
-					]
+					"Data": "For example, "
 				},
 				{
-					"ID": "20220630211201-lxnn7r2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211201-lxnn7r2",
-						"updated": "20240506230054"
-					},
-					"Children": [
-						{
-							"ID": "20220630211201-5gsz1zv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211201-5gsz1zv",
-								"updated": "20240506230054"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "s",
-									"TextMarkTextContent": "Strikethrough"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "用SiYuan记笔记"
 				},
-				{
-					"ID": "20220630211201-vg75q8p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211201-vg75q8p",
-						"updated": "20240506230115"
-					},
-					"Children": [
-						{
-							"ID": "20220630211201-wryew45",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211201-wryew45",
-								"updated": "20240506230115"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://liuyun.io",
-									"TextMarkTextContent": "Hyperlink anchor text"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220630211201-yhpbga9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211201-yhpbga9",
-						"updated": "20220630211216"
-					},
-					"Children": [
-						{
-							"ID": "20220630211201-6rx4x4p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211201-6rx4x4p",
-								"updated": "20220630211216"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Normal text"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220630211201-6po0hz5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211201-6po0hz5",
-						"updated": "20240506230121"
-					},
-					"Children": [
-						{
-							"ID": "20220630211201-z7c6px5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211201-z7c6px5",
-								"updated": "20240506230121"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "em",
-									"TextMarkTextContent": "Italic"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220630211201-4aezon3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220630211201-4aezon3",
-						"updated": "20240506230123"
-					},
-					"Children": [
-						{
-							"ID": "20220630211201-4n0bq1l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220630211201-4n0bq1l",
-								"updated": "20240506230123"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Bold"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613191857-ml16wi0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613191857-ml16wi0",
-				"updated": "20260613191858"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Optimize typography only processes the currently open document and does not support batch processing of multiple documents."
-				}
-			]
-		},
-		{
-			"ID": "20220628215200-f974ft7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220628215200-f974ft7",
-				"updated": "20220628215200"
-			},
-			"Children": [
+					"Data": " becomes "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "用 SiYuan 记笔记"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Automatic backup"
+					"Data": ". SiYuan adds spaces between CJK and Latin text, including bold, italic, highlighted and struck-through text and link labels. It also adds spaces around inline code and math."
 				}
 			]
 		},

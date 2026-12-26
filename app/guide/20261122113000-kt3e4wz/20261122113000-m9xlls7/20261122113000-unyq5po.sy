@@ -7,7 +7,7 @@
 		"id": "20261122113000-unyq5po",
 		"title": "Общие операции",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-63jrlkl",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -24,6 +24,23 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-tuqzy9g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tuqzy9g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-6pvizn3",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Блокноты и документы"
+				}
+			]
 		},
 		{
 			"ID": "20261122113000-wvhe3v9",
@@ -349,7 +366,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-cjem4mg",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -381,7 +398,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-auzk35k",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -389,7 +406,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-maoruzg",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Плагины"
+					"TextMarkTextContent": "Плагины и магазин"
 				}
 			]
 		},
@@ -407,6 +424,23 @@
 					"TextMarkBlockRefID": "20261122113000-bc92ann",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "Искусственный интеллект"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-oyk7gr0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-oyk7gr0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261126135802-hu8m57i",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Внешние подключения"
 				}
 			]
 		},

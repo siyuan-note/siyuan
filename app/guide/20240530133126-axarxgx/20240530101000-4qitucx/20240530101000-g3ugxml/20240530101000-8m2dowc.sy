@@ -5,27 +5,11 @@
 	"Properties": {
 		"ID": "20240530101000-dfouzze",
 		"id": "20240530101000-8m2dowc",
-		"title": "プラグイン",
+		"title": "プラグインとマーケットプレイス",
 		"type": "doc",
-		"updated": "20261128150301"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-fgati7g",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-snvin0o",
-				"id": "20240530101000-fgati7g",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-m4hfer3",
 			"Type": "NodeParagraph",
@@ -74,12 +58,12 @@
 			"Properties": {
 				"ID": "20240530101000-ofwsgnj",
 				"id": "20240530101000-qt554cl",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使い方"
+					"Data": "マーケットプレイスのパッケージをインストールする"
 				}
 			]
 		},
@@ -88,7 +72,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-7g50y4t",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -107,35 +91,162 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "プラグイン"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " でプラグインをインストールし、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
+					"Data": " からプラグイン、テーマ、アイコン、テンプレート、ウィジェットをインストールできます。拡張機能にはノートの読み書きができるものがあるため、信頼できる配布元のパッケージだけを使ってください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-6bc853s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-6bc853s",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "配布された ZIP ファイルは展開せずに "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "マーケットプレイス"
+					"TextMarkTextContent": "ダウンロード済み"
 				},
 				{
 					"Type": "NodeText",
 					"Data": " - "
 				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ローカルパッケージをインストール"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から指定します。上限は 128 MiB です。ZIP のルート、または最上位に一つだけあるフォルダー内のマニフェストから種類が判別されます。同名のパッケージの更新を承認すると、インストール済みのものが置き換わります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nm6u3yp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nm6u3yp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "プラグインはワークスペースの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に保存されます。同期先の SiYuan が必要なバージョンに達していない場合、その端末では読み込まれませんが、有効化の設定は維持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261108053000-e0t4eet",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108053000-e0t4eet",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更新の一覧で『「すべて更新」をスキップ』を有効にすると、そのパッケージを「すべて更新」の対象から除外できます。プラグイン、テーマ、アイコン、テンプレート、ウィジェットに対応しています。個別の手動更新は引き続き利用でき、スイッチはいつでも解除できます。この設定は現在のワークスペースに保存され、デバイス間では同期されません。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-gg0kaqr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-gg0kaqr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "マーケットプレイスの絞り込みと並べ替え"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-l706i82",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-l706i82",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "オンラインの一覧でパッケージが見つからない場合は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新しいアプリバージョンが必要なパッケージを非表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "プラットフォームに非対応のパッケージを非表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を確認してください。どちらも初期状態では無効で、個別に、または同時に有効にできます。設定はパッケージの種類ごとに保存され、ダウンロード済み一覧と更新一覧には影響しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-5adgukx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-5adgukx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "公開日時 (新しい順)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "公開日時 (古い順)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は、どちらもマーケットプレイスでの初回掲載日時を基準にします。日時が欠けているか無効なパッケージは末尾に表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-gaps1fv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-gaps1fv",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -152,30 +263,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で有効と無効を切り替えます。保存先は "
+					"Data": " で検索欄を空にして "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/plugins/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カスタムソート"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " です。より新しい SiYuan が必要な場合、マーケットプレイスに必要なバージョンが表示されます。その端末では読み込みを見送りますが、同期された有効化設定は保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-6bc853s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-6bc853s",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "利用できる環境やコマンドの場所はプラグインごとの説明を参照してください。"
+					"Data": " を選ぶと、並べ替えができます。ハンドルをドラッグするか、フォーカスを当てて上下の矢印キーで移動します。順序はこの端末だけに保存され、有効化、無効化、更新を行っても変わりません。"
 				}
 			]
 		},
@@ -184,12 +281,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128150301-j0py2ek",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "更新と無効化"
+					"Data": "無効化とアンインストールの違い"
 				}
 			],
 			"HeadingLevel": 2
@@ -209,16 +306,27 @@
 			]
 		},
 		{
-			"ID": "20261108053000-e0t4eet",
+			"ID": "20261226081200-qecu36e",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261108053000-e0t4eet",
-				"updated": "20261128150307"
+				"id": "20261226081200-qecu36e",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "更新の一覧で『「すべて更新」をスキップ』を有効にすると、そのパッケージを「すべて更新」の対象から除外できます。プラグイン、テーマ、アイコン、テンプレート、ウィジェットに対応しています。個別の手動更新は引き続き利用でき、スイッチはいつでも解除できます。この設定は現在のワークスペースに保存され、デバイス間では同期されません。"
+					"Data": "プラグインを有効にした後で画面が乱れたり設定を開けなくなったりした場合は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-jp793ic",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "セーフモードでの対処方法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を参照してください。"
 				}
 			]
 		},
@@ -229,7 +337,7 @@
 			"Properties": {
 				"ID": "20240530101000-tfbnlkd",
 				"id": "20240530101000-yhkv0tv",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -244,28 +352,31 @@
 			"Properties": {
 				"ID": "20240530101000-r6csz4b",
 				"id": "20240530101000-e2jw7by",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "コミュニティマーケットプレイスのリポジトリ"
+					"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+					"TextMarkTextContent": "siyuan-note/plugin-sample"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を参考にしてください。ファイルアクセスや公開の要件は"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-bgv304g",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "拡張機能の開発"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "を参照してください。"
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-u0nf7k8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-nmsej5t",
-				"id": "20240530101000-u0nf7k8"
-			}
 		}
 	]
 }

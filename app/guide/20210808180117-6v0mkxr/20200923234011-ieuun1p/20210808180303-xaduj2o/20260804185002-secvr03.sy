@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260804185002-secvr03",
-		"title": "Secrets and Variables",
+		"title": "Secrets and variables",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224113-secen13",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -58,7 +58,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804224114-secen14",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -70,11 +70,34 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804171004-aiagt03",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "AI Agent"
+					"TextMarkTextContent": "AI agent"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hza2b2k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hza2b2k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Secrets and variables do not sync with notes. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Export settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " excludes secrets and includes variables in plain text. Importing settings that contain variables replaces the destination’s variables and leaves its secrets in place. Check the values a skill needs on each device."
 				}
 			]
 		},
@@ -84,12 +107,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224103-secen03",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Configuration"
+					"Data": "Names and allowed hosts"
 				}
 			]
 		},
@@ -149,17 +172,96 @@
 			]
 		},
 		{
+			"ID": "20260804224105-secen05",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804224105-secen05",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reference forms"
+				}
+			]
+		},
+		{
+			"ID": "20260804224106-secen06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224106-secen06",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use the shorthand "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$NAME"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "${NAME}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", or use the namespaced forms "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{secrets.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{vars.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Namespaced forms are unambiguous and are recommended in shared configurations and skills."
+				}
+			]
+		},
+		{
+			"ID": "20260804224107-secen07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224107-secen07",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a secret and variable have the same name, shorthand references resolve to the secret first where both stores are supported. Namespaced references select the intended store explicitly. If a name is not found, the placeholder remains unchanged so missing configuration is visible."
+				}
+			]
+		},
+		{
 			"ID": "20260804224108-secen08",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224108-secen08",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Examples"
+					"Data": "Secrets and variables in HTTP requests"
 				}
 			]
 		},
@@ -252,7 +354,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804224111-secen11",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -266,21 +368,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Secret references in HTTP headers and request bodies, and in HTTP MCP service headers, are substituted only for an allowed destination host; otherwise the placeholder remains unchanged. A stdio MCP service inherits only the kernel environment variables selected by the user."
+					"Data": ". Secret references in HTTP headers and request bodies, and in HTTP MCP service headers, are substituted only for an allowed destination host; otherwise the placeholder remains unchanged."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-pewlcrb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-pewlcrb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "What local programs and plugins can read"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261024161816-6xp6ngs",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-6xp6ngs",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Its configured environment entries can reference secrets and variables without HTTP host restrictions, which explicitly gives that program and its child processes the plaintext secret. Only configure this for trusted programs. Skill bodies and chat messages can use variables; secret placeholders are not expanded in AI conversations."
+					"Data": "A stdio MCP service inherits only the kernel environment variables you select. Its configured environment can also reference secrets and variables. The HTTP host list does not apply here. The program and its child processes can read each referenced secret in plain text. Only configure this for trusted programs. Skill bodies and chat messages can use variables; secret placeholders are not expanded in AI conversations."
 				}
 			]
 		},
@@ -295,85 +412,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Plugins can also read or resolve secrets and variables through APIs. Verify a plugin's source and permissions before installation because a plugin with secret access can obtain plaintext values at runtime."
-				}
-			]
-		},
-		{
-			"ID": "20260804224105-secen05",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804224105-secen05",
-				"updated": "20261128162556"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Reference forms"
-				}
-			]
-		},
-		{
-			"ID": "20260804224106-secen06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224106-secen06",
-				"updated": "20261128162556"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use the shorthand "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$NAME"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "${NAME}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", or use the namespaced forms "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{secrets.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{vars.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Namespaced forms are unambiguous and are recommended in shared configurations and skills."
-				}
-			]
-		},
-		{
-			"ID": "20260804224107-secen07",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224107-secen07",
-				"updated": "20261128162556"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If a secret and variable have the same name, shorthand references resolve to the secret first where both stores are supported. Namespaced references select the intended store explicitly. If a name is not found, the placeholder remains unchanged so missing configuration is visible."
 				}
 			]
 		}

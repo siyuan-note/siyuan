@@ -4,30 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20200924101106-19z4kaa",
-		"title": "What is a Content Block",
+		"title": "What is a content block?",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210118101709-5a7bzl0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210118101709-5a7bzl0",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Content block definition"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-5nyyoye",
 			"Type": "NodeParagraph",
@@ -39,25 +20,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "In SiYuan, each paragraph, heading or list is a block. You can move it, give it attributes or refer to it from another note."
-				}
-			]
-		},
-		{
-			"ID": "20210104091535-aqraylz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091535-aqraylz",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Content block types"
 				}
 			]
 		},
@@ -76,25 +38,11 @@
 			]
 		},
 		{
-			"ID": "20210104091535-vhbubwx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091535-vhbubwx",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use headings for sections, bullet lists for related points, and numbered lists for steps. Use a table to compare values or a blockquote to set off a quotation."
-				}
-			]
-		},
-		{
 			"ID": "20210104091535-pnp9cmo",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-pnp9cmo",
-				"updated": "20261024160716"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -106,7 +54,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924101225-k254i8g",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Content Block Type"
+					"TextMarkTextContent": "Content block types"
 				},
 				{
 					"Type": "NodeText",
@@ -178,7 +126,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210118104710-tmyyac4",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -260,29 +208,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " to display names, aliases, and memos in the editor. When a document block has a name or memo, hovering over it in the document tree displays that information."
-				}
-			]
-		},
-		{
-			"ID": "20230419153621-jw11s0z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230419153621-jw11s0z",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
 				}
 			]
 		},

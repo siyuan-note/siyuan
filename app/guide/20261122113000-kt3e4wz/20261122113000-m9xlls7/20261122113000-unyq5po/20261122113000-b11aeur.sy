@@ -6,281 +6,62 @@
 		"id": "20261122113000-b11aeur",
 		"title": "Веб-клиппинг",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-vhzebih",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-vhzebih",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-vzjq47x",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-vzjq47x",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если хотите сохранить материал с веб-страницы, скопируйте его в SiYuan с помощью веб-клиппинга. Исходное оформление сохраняется по возможности."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-l0i74c7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-l0i74c7",
-				"updated": "20261126172446"
-			},
-			"Children": [
+					"Data": "После вставки текста с веб-страницы изображения могут по-прежнему загружаться с исходного сайта. Для чтения без подключения к сети выберите в документе "
+				},
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-k5hz6yr",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-k5hz6yr",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-340gjnb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-340gjnb",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-n85s5e3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-n85s5e3",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если изображения не нужно сохранять на устройстве, скопируйте выделенный фрагмент в браузере и вставьте его в SiYuan"
-								}
-							]
-						}
-					]
+					"Data": " - "
 				},
 				{
-					"ID": "20261122113000-12xcckb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-12xcckb",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-r651jb2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-r651jb2",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы сохранить на устройстве и изображения, используйте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com/article/1629423901669",
-									"TextMarkTextContent": "расширение SiYuan для Chrome"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Преобразовать сетевые изображения в локальные"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и проверьте, все ли изображения загрузились."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-auhml9m",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20261122113000-r651jb2",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-auhml9m",
-				"updated": "20261126172446"
+				"id": "20261122113000-r651jb2",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Расширение SiYuan для Chrome"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-l20ees1",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20261122113000-l20ees1",
-				"updated": "20261126172446"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-zp6ku9e",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-zp6ku9e",
-						"updated": "20261126172446"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-8ir98ak",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-8ir98ak",
-								"updated": "20261126172446"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Установите расширение и укажите API token в его настройках. Его можно посмотреть в SiYuan в разделе "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Аутентификация"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Вход и токены"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "API токен"
-								}
-							]
-						}
-					]
+					"Data": "Чтобы сохранить и изображения, используйте "
 				},
 				{
-					"ID": "20261122113000-85cmz2v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-85cmz2v",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-70mau42",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-70mau42",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделите нужное содержимое на веб-странице и выберите «Копировать в SiYuan» в контекстном меню"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://ld246.com/article/1629423901669",
+					"TextMarkTextContent": "расширение SiYuan для Chrome"
 				},
 				{
-					"ID": "20261122113000-adry9b7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-adry9b7",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-x29g1nv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-x29g1nv",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вставьте в SiYuan"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -289,27 +70,63 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-ln5p4b8",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если нужно сохранить всю статью целиком, нажмите «Отправить в SiYuan» прямо в расширении."
+					"Data": "В настройках расширения укажите токен из раздела "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Аутентификация"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вход и токены"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API токен"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Он позволяет читать и изменять заметки, поэтому храните его в секрете. Чтобы сохранить фрагмент, скопируйте выделенный текст в SiYuan через контекстное меню и вставьте в заметку. Статью целиком можно отправить из расширения."
 				}
 			]
 		},
 		{
 			"ID": "20261122113000-azoxc3g",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-azoxc3g",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Веб-клиппинг на мобильных устройствах"
+					"Data": "Сохранение на телефоне"
 				}
 			]
 		},

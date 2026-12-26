@@ -6,7 +6,7 @@
 		"id": "20260920123707-im3t4o6",
 		"title": "判定モデル",
 		"type": "doc",
-		"updated": "20261128151227"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -100,12 +100,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-4696u20",
-				"updated": "20261128151249"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定方法"
+					"Data": "プロバイダーの選択とテスト"
 				}
 			],
 			"HeadingLevel": 2
@@ -115,7 +115,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920122941-wp7a1fq",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -143,7 +143,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で最初に全体のスイッチを有効にしてからプロバイダーのカードを開き、詳細画面で API エンドポイント、API キー、モデル名、リクエストのタイムアウトを編集します。カードを開くだけでは使用中のプロバイダーは変わりません。「保存」はそのプロバイダーの設定だけを保存し、「保存して使用」は新しいリクエストで使用するプロバイダーも変更します。"
+					"Data": " でサービスを設定します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保存"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " はそのプロバイダーの設定を保存し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保存して使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は新しいリクエストにも適用します。切り替えたり無効にしたりしても両方の設定とキーが残ります。チャット互換のサービスが Decisions にも対応しているとは限りません。"
 				}
 			]
 		},
@@ -166,12 +184,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-3govg5w",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "分類や評価を試す"
+					"Data": "ノートの分類"
 				}
 			],
 			"HeadingLevel": 2
@@ -195,7 +213,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-3kw55cx",
-				"updated": "20261128151249"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -234,76 +252,19 @@
 			]
 		},
 		{
-			"ID": "20261128151227-gdndefs",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-gdndefs",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：サービス設定・入力上限・使用量"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261024161816-xgacmqw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-xgacmqw",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "判定モデルは既定で無効です。プロバイダーの切り替えや無効化を行っても、両方の設定とキーは保持されます。再び有効にすると、前回選んだプロバイダーが使われます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-jp3h8hr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-jp3h8hr",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "TypeSafe の既定値は https://api.typesafe.ai/v1/systemone と jev-latest、OpenAI は https://api.openai.com/v1/decisions と gpt-6-luna です。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-wwkmrnm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-wwkmrnm",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "タイムアウトの既定値はいずれも30秒です。チャット互換サービスが Decisions に対応しているとは限りません。アップグレード後も既存の TypeSafe 設定は保持されます。"
-				}
-			]
-		},
-		{
 			"ID": "20261023110951-1bmmwhd",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261023110951-1bmmwhd",
-				"updated": "20261128151249"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "入力と制限"
+					"Data": "入力の制限と使用量"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261023110951-dw4qyly",

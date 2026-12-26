@@ -6,24 +6,9 @@
 		"id": "20261122113000-xxln1bs",
 		"title": "Использование в браузере",
 		"type": "doc",
-		"updated": "20261128145745"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-mzo8ork",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-mzo8ork",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Использование в браузере"
-				}
-			]
-		},
 		{
 			"ID": "20261128145745-b4mt36x",
 			"Type": "NodeHeading",
@@ -115,19 +100,19 @@
 		{
 			"ID": "20261122113000-a1ucghv",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-a1ucghv",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Пароль блокировки экрана"
+					"Data": "Блокировка экрана и вход"
 				}
 			]
 		},
@@ -136,12 +121,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-uysh8gv",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В "
+					"Data": "Задайте пароль в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -177,7 +162,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " задайте пароль блокировки экрана. Если оставить поле пустым, вход по паролю будет отключён; однако для обычного нелокального доступа всё равно требуется пароль или корректная настройка OIDC. Сначала настройте аутентификацию и только затем открывайте доступ к ядру для других устройств. При смене пароля закрываются соединения, которые всё ещё используют прежний пароль. Блокировка экрана или выход завершает текущий сеанс входа, в том числе во всех окнах, которые его используют."
+					"Data": ". Пустое поле отключает вход по паролю. При смене пароля соединения со старым паролем прерываются. После блокировки или выхода нужно снова войти во всех окнах, использовавших этот сеанс."
 				}
 			]
 		},
@@ -218,7 +203,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-itg1i25",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -233,7 +218,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-gof2ep9",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -294,7 +279,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " на IP-адрес компьютера с ядром в локальной сети, сохранив указанный порт, и разрешите этот порт в брандмауэре."
+					"Data": " на IP-адрес устройства, на котором работает SiYuan, в локальной сети, сохранив указанный порт, и разрешите этот порт в брандмауэре."
 				}
 			]
 		},
@@ -303,94 +288,60 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-yj9rteb",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Публикация в интернете и доступ из настольного клиента"
+					"Data": "Удалённое редактирование и доступ для чтения"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261122113000-xf43d62",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
+			"ID": "20261122113000-42lwj1o",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-xf43d62",
-				"updated": "20261122113000"
+				"id": "20261122113000-42lwj1o",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-3c2c6oy",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-3c2c6oy",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wzppw42",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wzppw42",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Сетевой туннель позволяет подключаться к локальной копии SiYuan. Для постоянной работы такое соединение может оказаться ненадёжным"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Чтобы редактировать заметки на сервере из браузера, см. раздел "
 				},
 				{
-					"ID": "20261122113000-a5nykvr",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-a5nykvr",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-n7oxbyb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-n7oxbyb",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Самостоятельное развёртывание серверной версии SiYuan (рекомендуется)"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-57z646l",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Сервер Docker"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". До открытия удалённого доступа настройте аутентификацию и HTTPS. Из настольного приложения можно "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-uoyl377",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "подключиться к удалённому ядру"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для доступа к отдельным заметкам только на чтение проверьте правила доступа и включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-pppdnqf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "службу публикации"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -399,7 +350,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-gk9g4t1",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -419,81 +370,16 @@
 			]
 		},
 		{
-			"ID": "20261122113000-42lwj1o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-42lwj1o",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы подключить настольный клиент к удалённому ядру, см. раздел "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-uoyl377",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Подключение к удалённому ядру"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-nyn16vl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-nyn16vl",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вход через OIDC"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-op2r18r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-op2r18r",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Подробное описание провайдеров, URL обратного вызова, правил доступа, входа с нескольких устройств, настройки Docker и устранения неполадок см. в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-8q8xgxj",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Вход через OIDC"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
 			"ID": "20261128145745-t12md9d",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-t12md9d",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Справка: обои экрана блокировки"
+					"Data": "Обои экрана блокировки"
 				}
 			],
 			"HeadingLevel": 2
@@ -517,12 +403,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rm6dybk",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В разделе "
+					"Data": "После настройки пароля или включения OIDC откройте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -558,7 +444,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " выберите встроенное изображение или загрузите JPEG, PNG или WebP размером до 10 МиБ и разрешением до 16 мегапикселей."
+					"Data": ". Можно выбрать встроенное изображение или загрузить JPEG, PNG либо WebP размером до 10 МиБ и разрешением до 16 мегапикселей."
 				}
 			]
 		},
@@ -567,12 +453,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-vr1f2od",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Настройка обоев доступна после задания пароля блокировки или включения OIDC. Клавиша "
+					"Data": "Нажмите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -581,7 +467,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " возвращает с панели входа к обоям. Введённые пароль и код проверки сохраняются."
+					"Data": " в окне входа, чтобы вернуться к обоям. Введённые пароль и код проверки сохранятся."
 				}
 			]
 		}

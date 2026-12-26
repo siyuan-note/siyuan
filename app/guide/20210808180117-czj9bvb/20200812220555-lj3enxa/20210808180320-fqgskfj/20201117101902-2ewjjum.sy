@@ -6,7 +6,7 @@
 		"id": "20201117101902-2ewjjum",
 		"title": "嵌入内容块",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210111224435-y1fesd1",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-zud01rx",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -106,17 +106,76 @@
 			]
 		},
 		{
+			"ID": "20261226081200-qr4ysb6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-qr4ysb6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果查到的是标题，可在块菜单的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "嵌入块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "嵌入标题块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择显示标题、标题下的内容或两者。在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "嵌入块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中设置默认显示方式。"
+				}
+			]
+		},
+		{
 			"ID": "20210630172050-m3pgmkt",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210630172050-m3pgmkt",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先汇总未完成任务"
+					"Data": "汇总待办任务"
 				}
 			]
 		},
@@ -125,12 +184,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-15o0jxx",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面的查询会列出未完成的任务，原任务仍留在各自的笔记里。"
+					"Data": "下面的查询汇总各篇笔记中复选框为空的任务，原任务仍留在原处。"
 				}
 			]
 		},
@@ -139,7 +198,7 @@
 			"Type": "NodeCodeBlock",
 			"Properties": {
 				"id": "20261128153026-mm6c4bu",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -152,7 +211,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "{{ SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i' }}\n"
+					"Data": "{{ SELECT * FROM blocks WHERE type = 'i' AND subtype = 't' AND markdown LIKE '- [ ]%' }}\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -166,12 +225,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210630172058-rpr2p31",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "未完成任务的标记保存在 "
+					"Data": "任务标记保存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -180,16 +239,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 字段里。只查 "
+					"Data": " 字段里。只匹配开头的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "content"
+					"TextMarkTextContent": "- [ ]"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 会漏掉这个标记。"
+					"Data": "，可以避免把含有待办子任务的已完成父任务也列出来。使用其他状态标记的任务不会列出。"
 				}
 			]
 		},
@@ -198,7 +257,7 @@
 			"Type": "NodeBlockQueryEmbed",
 			"Properties": {
 				"id": "20210630172118-iu2hsz3",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -209,7 +268,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
+					"Data": "SELECT * FROM blocks WHERE type = 'i' AND subtype = 't' AND markdown LIKE '- [ ]%'"
 				},
 				{
 					"Type": "NodeCloseBrace"
@@ -303,7 +362,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-l9v8zis",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -334,12 +393,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120447-e6zyfti",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "示例"
+					"Data": "按内容和块类型查询"
 				}
 			]
 		},
@@ -349,7 +408,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20201224120447-znjkoy5",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -361,7 +420,7 @@
 					},
 					"Properties": {
 						"id": "20201224120447-n30ybcs",
-						"updated": "20201224120447"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -369,12 +428,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20201224120447-qmgtpok",
-								"updated": "20201224120447"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "查询内容中包含 "
+									"Data": "查找包含 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -383,15 +442,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 的"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "列表项"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
+									"Data": " 的列表项"
 								}
 							]
 						},
@@ -506,7 +557,7 @@
 					},
 					"Properties": {
 						"id": "20201224120447-7lzhgko",
-						"updated": "20201224120447"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -514,26 +565,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20201224120447-pnqwe31",
-								"updated": "20210503151034"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "找出同时包含 "
+									"Data": "查找包含 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "内容块"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 和 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "嵌入"
+									"TextMarkTextContent": "SQL"
 								},
 								{
 									"Type": "NodeText",
@@ -547,7 +589,7 @@
 							"IsFencedCodeBlock": true,
 							"Properties": {
 								"id": "20201224120447-zgg5lvx",
-								"updated": "20201224120447"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -560,7 +602,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%内容块%' AND content LIKE '%嵌入%' AND type = 'h' ORDER BY updated DESC LIMIT 2 }}\n"
+									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%SQL%' AND type = 'h' ORDER BY updated DESC, id DESC LIMIT 2 }}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -578,7 +620,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120447-fnapz6h",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -592,12 +634,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20201224120447-acd7hwp",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查询最近更新的 7 个非空段落块："
+					"Data": "最近更新的 7 个非空段落会显示在这里。"
 				}
 			]
 		},
@@ -633,7 +675,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120447-ickbh88",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -647,12 +689,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20201224120447-53y8c84",
-				"updated": "20240731204712"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "查询包含标签 "
+					"Data": "下面的查询用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 字段查找带有 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -661,7 +712,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 或 "
+					"Data": " 或 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -670,15 +721,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 的"
+					"Data": " 的段落。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "root_id"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "段落块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "："
+					"Data": " 条件排除了本文档。"
 				}
 			]
 		},
@@ -687,7 +739,7 @@
 			"Type": "NodeBlockQueryEmbed",
 			"Properties": {
 				"id": "20201224120447-veyqmvr",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -698,7 +750,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE (content LIKE '%#内容块/嵌入#%' OR content LIKE '%#内容块/引用#%') AND hpath NOT LIKE '%嵌入内容块%' AND type = 'p'"
+					"Data": "SELECT * FROM blocks WHERE type = 'p' AND (tag LIKE '%#内容块/嵌入#%' OR tag LIKE '%#内容块/引用#%') AND root_id != '20201117101902-2ewjjum'"
 				},
 				{
 					"Type": "NodeCloseBrace"
@@ -769,12 +821,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260612202058-4nvpz56",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "进阶参考：JavaScript 嵌入"
+					"Data": "用 JavaScript 选择要嵌入的块"
 				}
 			]
 		},
@@ -783,21 +835,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202058-q54zwf8",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "嵌入块支持通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "//!js"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ 前缀执行 JavaScript 代码，动态决定要嵌入哪些块，适合 SQL 查询无法满足的复杂场景。将 JavaScript 查询嵌入块粘贴到文档时，源码会作为普通代码块插入。"
+					"Data": "要把几次查询的结果合在一起，或按自己指定的顺序显示内容，可以让脚本返回一组块 ID。直接把 JavaScript 嵌入块粘贴到文档里，只会插入普通代码块。"
 				}
 			]
 		},
@@ -806,12 +849,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924143000-ohuxobn",
-				"updated": "20260924143000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "导出图片或 PDF 时会渲染 JavaScript 嵌入块，并等待脚本和块查询完成后再导出。连接远程内核时需单独允许执行 JavaScript 查询嵌入块。安全模式下始终禁止执行脚本。"
+					"Data": "导出图片或 PDF 时，思源也会运行脚本，等待查询完成。安全模式下不会运行脚本。连接"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260903150000-u4065fm",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "远程内核"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "时，需要单独授权执行 JavaScript 嵌入块。"
 				}
 			]
 		},
@@ -821,12 +875,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202058-1tfila8",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "编辑方式"
+					"Data": "运行脚本前"
 				}
 			]
 		},
@@ -835,12 +889,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202058-paqopye",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在嵌入块编辑框中输入以 "
+					"Data": "脚本可以通过 API 读写笔记。请先检查代码，只运行可信的脚本。在嵌入块的编辑框中输入以 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -849,7 +903,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 开头的代码即可进入 JS 模式。"
+					"Data": " 开头的代码。下面的 ID 指向本指南的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210612224500-ywcms1m",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "内容块属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，换成自己笔记中的块 ID 即可查询自己的内容。"
 				}
 			]
 		},
@@ -859,7 +924,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202058-u31815k",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -879,7 +944,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260612202058-ef6nmf4",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1080,7 +1145,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "当前文档的 Protyle 编辑器实例"
+									"Data": "当前文档的编辑器。导出时只提供部分属性，可用 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "protyle.block.rootID"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 取得文档 ID"
 								}
 							]
 						}
@@ -1134,7 +1208,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "滚动位置（前进/后退定位用）"
+									"Data": "前进或后退时的滚动位置，导出时为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "undefined"
 								}
 							]
 						}
@@ -1148,7 +1227,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202058-8ljs229",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1162,21 +1241,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202058-7u53ctj",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要自动渲染内容块，请"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "返回一个块 ID 数组"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（"
+					"Data": "要按指定顺序显示几个块，返回对应的块 ID 数组（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1185,7 +1255,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​，格式为 "
+					"Data": "）即可。块 ID 的格式是 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1194,7 +1264,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​），支持同步和异步："
+					"Data": "。"
 				}
 			]
 		},
@@ -1204,7 +1274,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260612202058-2dobv32",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1217,7 +1287,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\n// 同步返回\nreturn [\"20240601150405-a1b2c3d\", \"20240601150405-e4f5g6h\"];\n"
+					"Data": "//!js\nreturn [\"20210613004135-7td7u1o\", \"20210613010047-clw1kra\"];\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1230,12 +1300,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-5z8dz71",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "也可以返回 Promise。下面是另一种写法，与上面的同步示例分别使用："
+					"Data": "也可以返回 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Promise"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。思源会等它返回块 ID 数组。下面的脚本查找包含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SQL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的块。"
 				}
 			]
 		},
@@ -1245,7 +1333,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261024162311-uhu20nv",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1258,7 +1346,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\n// 异步返回（Promise 会被自动 await）\nreturn fetchSyncPost(\"/api/search/fulltextSearch\", { query: \"待办\" })\n    .then(r => r.data.blocks.map(b => b.id));\n"
+					"Data": "//!js\nreturn fetchSyncPost(\"/api/search/fullTextSearchBlock\", {query: \"SQL\", method: 0, groupBy: 0}).then(resp => {\n    if (resp.code !== 0) {\n        throw new Error(resp.msg);\n    }\n    return (resp.data.blocks || []).map(block => block.id);\n});\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1286,7 +1374,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202058-dt9gwb2",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1296,98 +1384,16 @@
 			]
 		},
 		{
-			"ID": "20260612202058-8quyqb9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260612202058-8quyqb9",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "嵌入固定的几个块："
-				}
-			]
-		},
-		{
-			"ID": "20260612202058-tv6co88",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260612202058-tv6co88",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "anM="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nreturn [\n    \"20240601150405-a1b2c3d\",\n    \"20240601150405-e4f5g6h\"\n];\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20260612202058-nzro8zw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260612202058-nzro8zw",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通过全文搜索动态获取："
-				}
-			]
-		},
-		{
-			"ID": "20260612202058-wp4nan2",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260612202058-wp4nan2",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "anM="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nconst resp = await fetchSyncPost(\"/api/search/fulltextSearch\", { query: \"待办\" });\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nreturn resp.data.blocks.map(b => b.id);\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
 			"ID": "20260612202058-2v9xnq8",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202058-2v9xnq8",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "获取当前文档的直接子块："
+					"Data": "获取当前文档的直接子块"
 				}
 			]
 		},
@@ -1423,12 +1429,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202058-kb0mobj",
-				"updated": "20260810212846"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按自定义属性过滤："
+					"Data": "在刚才的两个块中，只保留 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "priority=2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的那一段"
 				}
 			]
 		},
@@ -1438,7 +1453,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260612202058-6kivtwm",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1451,7 +1466,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nconst resp = await fetchSyncPost(\"/api/attr/batchGetBlockAttrs\", {\n    ids: [\"20240601150405-a1b2c3d\", \"20240601150405-e4f5g6h\"]\n});\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nconst filtered = Object.entries(resp.data)\n    .filter(([id, attrs]) => attrs[\"custom-tag\"] === \"重要\")\n    .map(([id]) => id);\nreturn filtered;\n"
+					"Data": "//!js\nconst ids = [\"20210613004135-7td7u1o\", \"20210613010047-clw1kra\"];\nconst resp = await fetchSyncPost(\"/api/attr/batchGetBlockAttrs\", {ids});\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nreturn ids.filter(id => resp.data[id]?.[\"custom-priority\"] === \"2\");\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",

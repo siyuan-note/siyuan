@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20200924101225-k254i8g",
-		"title": "Content Block Type",
+		"title": "Content block types",
 		"type": "doc",
-		"updated": "20261211132321"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-4b3n4al",
-				"updated": "20261211132321"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -33,27 +33,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091538-ngfa912",
-				"updated": "20261211132321"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Hover over a block to see its icon on the left. The icon tells you whether it is a paragraph, heading, list, or another type of block."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " See the examples in "
+					"Data": "The icon to the left of each block indicates its type. Compare the table below with the "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924093441-ft2rhps",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Markdown Complete Demo"
+					"TextMarkTextContent": "formatting examples"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ". Some icons are hidden inside list items and other containers. See "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220501231348-sx3l5qp",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Why are some block icons missing?"
 				}
 			]
 		},
@@ -68,7 +71,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20210104091538-le8t1ci",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -108,7 +111,7 @@
 											"TextMarkType": "block-ref",
 											"TextMarkBlockRefID": "20200925102736-x94e40g",
 											"TextMarkBlockRefSubtype": "s",
-											"TextMarkTextContent": "Meta Type"
+											"TextMarkTextContent": "Category"
 										}
 									]
 								}
@@ -1478,7 +1481,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091538-a55chyw",
-				"updated": "20261211132321"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1516,7 +1519,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-67s659i",
-				"updated": "20250330192531"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1529,35 +1532,22 @@
 			"ID": "20210104091538-v7dhyea",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091538-v7dhyea"
+				"id": "20210104091538-v7dhyea",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Here is a sample paragraph."
-				}
-			]
-		},
-		{
-			"ID": "20210104091538-u96pio8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091538-u96pio8",
-				"updated": "20250115153235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Press "
+					"Data": "You can reference this paragraph on its own. A line break with "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "Shift+Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " at the end of a paragraph to start another."
+					"Data": " keeps the next line in the same block."
 				}
 			]
 		},
@@ -1567,7 +1557,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-d5t39y5",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1591,34 +1581,11 @@
 			]
 		},
 		{
-			"ID": "20240513101855-fukkugx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240513101855-fukkugx",
-				"updated": "20240513101900"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
-				}
-			]
-		},
-		{
 			"ID": "20240513101855-sh0lm1f",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240513101855-sh0lm1f",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1638,6 +1605,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Export"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Format"
 				},
 				{
 					"Type": "NodeText",
@@ -1750,45 +1726,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-38bsz5r",
-				"updated": "20261211132321"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Table block"
-				}
-			]
-		},
-		{
-			"ID": "20210104091538-pbqg66x",
-			"Type": "NodeParagraph",
-			"Data": "| Column 1           | Column 2           |\n| -------------------- | -------------------- |\n| Row One Column One | Row One Column Two |\n| Row Two Column One | Row Two Column Two |",
-			"Properties": {
-				"id": "20210104091538-pbqg66x",
-				"updated": "20261201172039"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "/"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in a paragraph and choose "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Table"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to insert a table."
 				}
 			]
 		},
@@ -1873,38 +1816,6 @@
 			]
 		},
 		{
-			"ID": "20240818174819-rfu3puw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240818174819-rfu3puw",
-				"updated": "20251230163004"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To insert a line break within a cell, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​."
-				}
-			]
-		},
-		{
 			"ID": "20260222162028-4qi1oj4",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1923,7 +1834,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-wq0dl71",
-				"updated": "20261211132321"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2041,7 +1952,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-yoiiu2r",
-				"updated": "20261211132321"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2069,12 +1980,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-d2uc99x",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use the handles above columns or to the left of rows to select them. Turn on multi-select in the top toolbar to select nonadjacent rows or columns. Open More to merge cells or change their style and alignment."
+					"Data": "To select rows or columns that aren’t next to each other, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-select"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on the table toolbar before selecting their handles."
 				}
 			]
 		},
@@ -2083,12 +2003,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261017142635-wrzqg7l",
-				"updated": "20261204214035"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag a column divider to resize it. For selected columns, use More to fit the contents or distribute widths evenly. Fit to page width follows the editor width. Turning it off restores the original column widths."
+					"Data": "With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Fit to page width"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on, the table follows the width of the editor. Turning it off restores your previous column widths."
 				}
 			]
 		},
@@ -2112,7 +2041,7 @@
 			"HeadingLevel": 5,
 			"Properties": {
 				"id": "20261201172039-dplgymu",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2146,6 +2075,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "If the content includes an unsupported block, such as another table, a database, audio or video, SiYuan names the type and cancels the entire paste. Export to HTML, PDF or Word to keep the layout. Standard Markdown keeps only inline content."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-cpx0vjf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cpx0vjf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Insert an audio or video file directly into a table cell or a database text field to add a link to the file. For an inline player, insert the file in the document body outside the table or database."
 				}
 			]
 		},
@@ -2195,7 +2138,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20220429115218-ydwuros",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2242,7 +2185,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240427231112-lcwev4m",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2254,7 +2197,7 @@
 					},
 					"Properties": {
 						"id": "20240427231112-q60pwo8",
-						"updated": "20261024163013"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2262,7 +2205,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240427231112-e7j3mqt",
-								"updated": "20261024163013"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2282,6 +2225,15 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Editor"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Advanced"
 								},
 								{
 									"Type": "NodeText",
@@ -2345,7 +2297,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251230141911-udqgcrm",
-				"updated": "20251230162958"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2370,30 +2322,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20251230162952-v98vteh",
-				"updated": "20251230162958"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To insert a line break within a cell, use "
+					"Data": "This is a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240208172514-9dsv6na",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "database"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Use "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
+					"TextMarkTextContent": "Shift+Enter"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​."
+					"Data": " to insert a line break in a text field."
 				}
 			]
 		},
@@ -2403,12 +2357,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-cddpqkl",
-				"updated": "20250330192552"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Unordered List Block"
+					"Data": "Bulleted list block"
 				}
 			]
 		},
@@ -2489,56 +2443,17 @@
 			]
 		},
 		{
-			"ID": "20210104091538-9zkv22k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091538-9zkv22k",
-				"updated": "20210104091538"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The unordered list block is a type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200925102736-x94e40g",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "container block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20240510235622-zfu6ujw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240510235622-zfu6ujw",
-				"updated": "20240510235721"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The unordered list block can only contain list item blocks, and neighboring unordered list blocks are widely spaced."
-				}
-			]
-		},
-		{
 			"ID": "20210104091538-jhbekfn",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-jhbekfn",
-				"updated": "20250330192555"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Ordered List Block"
+					"Data": "Numbered list block"
 				}
 			]
 		},
@@ -2625,51 +2540,12 @@
 			]
 		},
 		{
-			"ID": "20210104091538-1ix6ueu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091538-1ix6ueu",
-				"updated": "20240510235637"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The ordered list block is a type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200925102736-x94e40g",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "container block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20240510235620-trltkc3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240510235620-trltkc3",
-				"updated": "20240510235659"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The ordered list block can only contain list item blocks, and neighboring ordered list blocks are widely spaced."
-				}
-			]
-		},
-		{
 			"ID": "20210104091538-uz0na96",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-uz0na96",
-				"updated": "20250330192556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2769,51 +2645,12 @@
 			]
 		},
 		{
-			"ID": "20210104091538-tw00i00",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091538-tw00i00",
-				"updated": "20210503220216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The task list block is a type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200925102736-x94e40g",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "container block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20240510235512-za4depm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240510235512-za4depm",
-				"updated": "20240510235706"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The task list block can only contain list item blocks, and neighboring task list blocks are widely spaced."
-				}
-			]
-		},
-		{
 			"ID": "20260921215916-r1kfene",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260921215916-r1kfene",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2855,7 +2692,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-xpmwxig",
-				"updated": "20261012014859"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2865,9 +2702,9 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210104091509-v1x69oc",
+					"TextMarkBlockRefID": "20261226081200-6anianf",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Mind map block"
+					"TextMarkTextContent": "an example and how to edit a mind map"
 				},
 				{
 					"Type": "NodeText",
@@ -2881,7 +2718,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-wqiaxdu",
-				"updated": "20251020145747"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2895,12 +2732,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091538-lbf2al4",
-				"updated": "20210104091538"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each list item is a "
+					"Data": "Each item is a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2911,21 +2748,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Nest items under it to build an outline."
-				}
-			]
-		},
-		{
-			"ID": "20240510235301-s4nj22e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240510235301-s4nj22e",
-				"updated": "20240510235356"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "List item blocks are contained within a list block, and neighboring list item blocks are less widely spaced."
+					"Data": " you can reference or move to another list. The space between items is smaller than the gap between separate lists."
 				}
 			]
 		},
@@ -2962,26 +2785,12 @@
 			]
 		},
 		{
-			"ID": "20251020145738-y544vzd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20251020145738-y544vzd",
-				"updated": "20251020145747"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "List items can be moved between lists."
-				}
-			]
-		},
-		{
 			"ID": "20210104091538-w91ot9s",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-w91ot9s",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3028,37 +2837,12 @@
 			]
 		},
 		{
-			"ID": "20210104091538-lz7s79p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091538-lz7s79p",
-				"updated": "20251209212605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The blockquote block is a type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200925102736-x94e40g",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "container block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
 			"ID": "20251209212515-3lib7cs",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20251209212515-3lib7cs",
-				"updated": "20251209213552"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3072,7 +2856,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20251209212525-2wk5uk3",
-				"updated": "20251209212713"
+				"updated": "20261226081200"
 			},
 			"CalloutType": "IMPORTANT",
 			"CalloutTitle": "Important",
@@ -3083,53 +2867,14 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20251209212538-xc4i50d",
-						"updated": "20251209212547"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "A prominent message!"
+							"Data": "Folding a callout hides all the blocks inside it. Only the icon and title remain visible."
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20251209212713-ubfmwls",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20251209212713-ubfmwls",
-				"updated": "20251209212720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The callout block is a type "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200925102736-x94e40g",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "container block"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261218005121-9aza3ux",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261218005121-9aza3ux",
-				"updated": "20261218005121"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On a computer, hover over the callout title and click the triangle next to the block icon to fold or expand the callout. On mobile, tap the arrow at the right end of the title bar. A folded callout keeps its icon and title visible."
 				}
 			]
 		},
@@ -3138,7 +2883,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260905124213-wbxn79t",
-				"updated": "20260906202104"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -3153,12 +2898,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260905124213-dak8rh5",
-				"updated": "20260906202104"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Tabs group related content. Click a title to switch tabs, drag to reorder, or double-click to rename. While dragging a block, pause over a tab title to reveal its contents. Tabs can appear at the top or on the left; the selected tab is saved and synced in edit mode. Locked documents remember the reading position locally without changing the default tab."
+					"Data": "To move a block to another tab, drag it over the tab title and wait for the tab to open before dropping it. You can also "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905124213-top2oxl",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "nest tabs"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -3228,7 +2984,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260906003122-tfblsll",
-				"updated": "20260906220233"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3243,12 +2999,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260906003122-gtkz3ie",
-				"updated": "20260906220233"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Each tab has a title and a body. Use the slash menu in the title, or the plus menu on mobile, to add an image, attach a file or create and link a document. To switch task mode for the whole group, choose "
+					"Data": "Tab titles support formatting, images, attachments and block references. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3266,7 +3022,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the block icon menu."
+					"Data": " in the block menu to treat each tab as a task. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Turning off tasks or removing the tab layout clears the task status of every tab."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Titles and contents are kept."
 				}
 			]
 		},
@@ -3276,7 +3041,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-lubwy1k",
-				"updated": "20260928225427"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3290,7 +3055,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091538-hpihzah",
-				"updated": "20210503220329"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3492,7 +3257,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210104091538-clx67q4",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3505,12 +3270,13 @@
 			"ID": "20210104091538-mg5xa52",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091538-mg5xa52"
+				"id": "20210104091538-mg5xa52",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The entire document is a block, and the document block is a type "
+					"Data": "Each document is a "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3521,7 +3287,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ". You can reference an entire document just as you would a paragraph."
 				}
 			]
 		},
@@ -3530,21 +3296,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-2qcn948",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can format the title and include images, links, tags, block references, inline math, memos and file annotation references. Edit it above the document or in the mobile top bar. On desktop you can also select a document in the tree and press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "F2"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". You can rename a document even when editing is locked."
+					"Data": "Document titles support images, links, tags, block references, inline math, memos and references to file annotations. You can still edit the title when the document body is locked."
 				}
 			]
 		},
@@ -3553,21 +3310,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025133233-izaioat",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the title to move to the body, or in the rename dialog to save the new title. You can use text formatting shortcuts in titles. Line breaks and block conversion shortcuts are unavailable."
+					"Data": "Titles can’t span multiple lines or be converted into other block types. When you paste a web page or several blocks into a title, spaces separate the paragraphs."
 				}
 			]
 		},
@@ -3643,7 +3391,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163013-esgjt1w",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3658,12 +3406,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163013-ohw7upm",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Plugins can provide custom block displays and interactions. Install and enable the corresponding "
+					"Data": "A "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -3674,7 +3422,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to use them. When the plugin is unavailable or the current environment cannot render it, the saved source content is shown. Disabling the plugin does not automatically delete that content."
+					"Data": " controls how a custom block looks and behaves. If the plugin is missing, disabled or unable to display the block on your device, you see the saved source content. Disabling the plugin preserves that content."
 				}
 			]
 		},
@@ -3684,7 +3432,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200925102736-x94e40g",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3693,7 +3441,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Content Block meta type"
+					"Data": "Leaf and container blocks"
 				}
 			]
 		},
@@ -3701,12 +3449,27 @@
 			"ID": "20210104091538-36hcqp1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104091538-36hcqp1"
+				"id": "20210104091538-36hcqp1",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Leaf blocks"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "The content block is logically divided into a leaf block and a container block. The leaf block cannot contain other blocks, and the container block can contain other blocks:"
+					"Data": ", such as paragraphs, headings and tables, cannot contain other blocks. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Container blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " group other blocks together. The type of container determines what can go inside it."
 				}
 			]
 		},
@@ -3716,7 +3479,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210104091538-3pi7fbf",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3728,7 +3491,7 @@
 					},
 					"Properties": {
 						"id": "20210104091538-7ux94d1",
-						"updated": "20210104091538"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -3736,12 +3499,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210302223851-6sw8cbv",
-								"updated": "20210302223851"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "List block: can only contain list item blocks"
+									"Data": "Lists contain list items, tabbed containers contain tabs and mind maps contain nodes. Each item belongs inside its own type of container"
 								}
 							]
 						}
@@ -3756,7 +3519,7 @@
 					},
 					"Properties": {
 						"id": "20210104091538-qj0m5z6",
-						"updated": "20210104091538"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -3764,124 +3527,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210302223851-ra0j9je",
-								"updated": "20210302223851"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "List item block: can contain any other non-document blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210104091538-as7s34n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210104091538-as7s34n",
-						"updated": "20210104091538"
-					},
-					"Children": [
-						{
-							"ID": "20210302223851-orfn1qc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223851-orfn1qc",
-								"updated": "20210302223851"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Blockquote block: can contain any non-document blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251209212748-58d4f77",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251209212748-58d4f77",
-						"updated": "20251209212756"
-					},
-					"Children": [
-						{
-							"ID": "20251209212748-kogqfuj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251209212748-kogqfuj",
-								"updated": "20251209212756"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Callout block: can contain any non-document blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210104091538-66zs0qu",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210104091538-66zs0qu",
-						"updated": "20210104091538"
-					},
-					"Children": [
-						{
-							"ID": "20210302223851-xuok2cn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223851-xuok2cn",
-								"updated": "20210302223851"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Super block: can contain any non-document blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210104091538-frbdtaw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210104091538-frbdtaw",
-						"updated": "20210104091538"
-					},
-					"Children": [
-						{
-							"ID": "20210302223851-9b5hb4i",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210302223851-9b5hb4i",
-								"updated": "20210302223851"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Document block: can contain any non-document blocks"
+									"Data": "Documents, list items, blockquotes, callouts and super blocks can hold paragraphs, images, lists and other content. Subdocuments in the document tree remain separate documents"
 								}
 							]
 						}
@@ -3896,7 +3547,7 @@
 					},
 					"Properties": {
 						"id": "20260906003122-oey7g4a",
-						"updated": "20260906003122"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -3904,40 +3555,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260906003122-fdo0uac",
-								"updated": "20260906003122"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Tabbed container: can contain only tab item blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260906003122-vrgmgyj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260906003122-vrgmgyj",
-						"updated": "20260906003122"
-					},
-					"Children": [
-						{
-							"ID": "20260906003122-g665lnb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260906003122-g665lnb",
-								"updated": "20260906003122"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Tab item block: contains ordinary content blocks and nested tabbed containers"
+									"Data": "The body of a tab can contain ordinary blocks and another set of tabs"
 								}
 							]
 						}
@@ -3952,7 +3575,7 @@
 					},
 					"Properties": {
 						"id": "20261016111305-81kzz6v",
-						"updated": "20261016111305"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -3960,40 +3583,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261016111305-i4u9mr0",
-								"updated": "20261016111305"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Mind map block: contains only mind map item blocks"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016111305-yd1uvto",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261016111305-yd1uvto",
-						"updated": "20261016111305"
-					},
-					"Children": [
-						{
-							"ID": "20261016111305-wglnd0s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016111305-wglnd0s",
-								"updated": "20261016111305"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Mind map item block: contains ordinary content blocks and nested mind maps; no direct list blocks, list item blocks, or mind map item blocks"
+									"Data": "A mind map node can hold ordinary blocks and nested mind maps. Lists, list items and other nodes cannot go directly inside a node"
 								}
 							]
 						}
@@ -4006,7 +3601,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-723tdyr",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4021,12 +3616,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261120112341-eqb95x7",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Choose "
+					"Data": "Even with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4044,34 +3639,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the block icon menu to keep the first column in view as you scroll. Turn on "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Pin Header Row"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to keep the header visible too. The first column scrolls with the table in narrow windows, as do cells merged across its boundary. Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Header Row Background"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Header Column Background"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to toggle the background and bold text."
+					"Data": " on, the first column scrolls with the table in narrow windows. Merged cells spanning the first column scroll too. You can pin the header row and column independently."
 				}
 			]
 		},
@@ -4112,12 +3680,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022190543-c7n71wx",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Drag a row’s bottom edge to set its minimum height. On mobile, tap the edge first, then drag the handle. Rows expand as needed. To remove the minimum height, select the row and choose "
+					"Data": "Dragging a row boundary sets a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "minimum height"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The row grows to fit more content. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -4126,7 +3703,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Standard Markdown exports may lose row heights."
+					"Data": " to clear the minimum. Standard Markdown has no row height setting."
 				}
 			]
 		},
@@ -4135,7 +3712,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-svh5rft",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4215,12 +3792,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-wnv8l9f",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you paste blocks into a title, SiYuan separates them with spaces. Links and text formatting carry over, heading levels are dropped and task markers become plain text. Line breaks from web pages become spaces too. A database’s primary field still allows line breaks when linked to a document. Editing that field is separate from editing the document title."
+					"Data": "Pasting into a title keeps text styles and links, drops block attributes such as heading levels and turns task markers into plain text. A database primary key bound to a document can contain line breaks. Its document title stays on one line."
 				}
 			]
 		}

@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20210721160238-yvhbh0h",
-		"title": "Assets hosting",
+		"title": "Asset hosting",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210721160254-thunmzr",
-				"updated": "20220708103429"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To publish a note with images on WeChat, Zhihu, or Yuque, upload the assets to SiYuan first. When you paste the note, the platform’s editor fetches the files from SiYuan."
+					"Data": "When you paste a note into WeChat, Zhihu or Yuque, the destination editor needs access to its images. A "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210808180303-v9awwp0",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "cloud subscription"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " lets you upload the assets to SiYuan’s hosting service first."
 				}
 			]
 		},
@@ -28,28 +39,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-14msa7n",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Upload only files you can share. Asset hosting does not provide encrypted backups. Deleting a hosted file leaves copies already saved by other platforms intact."
-				}
-			]
-		},
-		{
-			"ID": "20210721160254-s3pqp62",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210721160254-s3pqp62",
-				"updated": "20261128154408"
-			},
-			"Children": [
+					"Data": "Review files referenced in the document and its "
+				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201117112518-dott91x",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "embedded queries"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Attachments in the results may be uploaded too. Hosted files lack the encryption used for sync and backup. Deleting them cannot recall copies saved by other platforms."
 				}
 			]
 		},
@@ -59,7 +65,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211127232925-9w2c55m",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -71,7 +77,7 @@
 					},
 					"Properties": {
 						"id": "20211127232925-5wk0g8k",
-						"updated": "20211127233016"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -79,12 +85,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211127232925-v3v5uup",
-								"updated": "20211127233016"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Please do not directly use the external link address provided by cloud assets on other platforms. This address is unstable and may affect the availability due to the domain name change"
+									"Data": "The hosting domain can change. Avoid using hosted URLs as permanent links"
 								}
 							]
 						}
@@ -126,12 +132,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721160254-4t8mham",
-				"updated": "20250115151337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
+					"Data": "Copy to another platform"
 				}
 			]
 		},
@@ -143,7 +149,7 @@
 			},
 			"Properties": {
 				"id": "20210721160254-2ssi3ws",
-				"updated": "20250115151337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -157,7 +163,7 @@
 					},
 					"Properties": {
 						"id": "20210721160254-kqzcayi",
-						"updated": "20250115151337"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -165,12 +171,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210721160254-ynqg7sy",
-								"updated": "20250115151337"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Open the "
+									"Data": "Choose "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -179,47 +185,25 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " menu at the top right of the document and choose "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Upload asset files to cloud"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210721160254-hrltn03",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20210721160254-hrltn03",
-						"updated": "20210721160432"
-					},
-					"Children": [
-						{
-							"ID": "20210721160254-v4468pn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210721160254-v4468pn",
-								"updated": "20210721160432"
-							},
-							"Children": [
+								},
 								{
 									"Type": "NodeText",
-									"Data": "In the same menu, choose "
+									"Data": " at the top right of the document. When the upload finishes, choose "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "Switch to Export Preview mode"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " from the same menu"
 								}
 							]
 						}
@@ -231,12 +215,12 @@
 					"ListData": {
 						"Typ": 1,
 						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"Marker": "Mi4=",
+						"Num": 2
 					},
 					"Properties": {
 						"id": "20210721160254-p8h304m",
-						"updated": "20210721160517"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -289,22 +273,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220407085720-uruuriu",
-				"updated": "20230621111510"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Delete hosted files under "
+					"Data": "Delete uploads in the file settings for your account on "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://liuyun.io/settings/file?type=3",
-					"TextMarkTextContent": "LiuYun - Settings - File - Note"
+					"TextMarkTextContent": "LiuYun",
+					"TextMarkAHref": "https://liuyun.io/settings/file?type=3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This frees storage immediately, but the link may still work until the CDN cache expires after 30 days."
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "LianDi",
+					"TextMarkAHref": "https://ld246.com/settings/file?type=3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". This frees space immediately. Links may still work until the CDN cache expires after 30 days."
 				}
 			]
 		}

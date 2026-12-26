@@ -6,39 +6,47 @@
 		"id": "20210331200042-94gs1hh",
 		"title": "块超链接",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210331200225-rckl95w",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210331200225-rckl95w",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20210331200042-chf3lo7",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210331200042-chf3lo7",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "把以 "
+					"Data": "通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "块标菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复制"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复制块超链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 得到的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -47,22 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 开头的链接贴到浏览器或其他应用中，就可以从那里打开思源桌面端，跳到对应的内容块。"
-				}
-			]
-		},
-		{
-			"ID": "20210331200402-sk21ug4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210331200402-sk21ug4",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "复制并打开一个块链接"
+					"Data": " 链接，可以放进日历或任务清单，从其他应用直接回到笔记中的这一段。"
 				}
 			]
 		},
@@ -71,92 +64,175 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151639-3vm69os",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打开链接前，先在思源中打开目标块所在的笔记本。发送链接不会分享笔记内容，接收人仍需有权访问原文。"
+					"Data": "请先在思源中打开目标块所在的笔记本。链接只指明位置，收到链接的人仍需能访问原文。要让其他人在线阅读笔记，请使用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240517031028-xqinazo",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "发布服务"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20261128151639-vwxswje",
-			"Type": "NodeList",
+			"ID": "20210331200221-h942rq7",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261128151639-vwxswje",
-				"updated": "20261128151639"
+				"id": "20210331200221-h942rq7",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20210331201016-h8i10b1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210331201016-h8i10b1",
-						"updated": "20261128151654"
-					},
-					"Children": [
-						{
-							"ID": "20210331201016-k6nnbcd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210331201016-k6nnbcd",
-								"updated": "20261128151654"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": ""
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "块标菜单"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "复制块超链接"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ""
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "定位到内容块或数据库条目"
 				}
-			],
-			"ListData": {}
+			]
+		},
+		{
+			"ID": "20210331200402-vrkloc7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210331200402-vrkloc7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "块超链接的格式是 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan://blocks/{id}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在链接末尾加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?focus=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可聚焦到该块，加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可全屏打开。两者合用时写成 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?focus=1&fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "例如，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "siyuan://blocks/20201225220955-f8lsff2?focus=1&fullscreen=1",
+					"TextMarkTextContent": "这条链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "会全屏聚焦到入门练习。"
+				}
+			]
+		},
+		{
+			"ID": "20220312232623-xhnu1dy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220312232623-xhnu1dy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要直接打开数据库中的某一条记录，请用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复制条目超链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。链接中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avItemID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 标识记录，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avStandalone=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 让它单独打开。请一并保留视图和分组参数 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avViewID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avGroupID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
 		},
 		{
 			"ID": "20261128151639-kc39634",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151639-kc39634",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "打不开时：检查系统协议注册"
+					"Data": "在其他应用中打不开链接怎么办？"
 				}
 			],
 			"HeadingLevel": 2
@@ -167,7 +243,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210331200839-18k56cs",
-				"updated": "20261128151654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -215,7 +291,7 @@
 					},
 					"Properties": {
 						"id": "20220407095655-sr6hd3r",
-						"updated": "20261016202635"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -223,12 +299,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220407095655-521ktn5",
-								"updated": "20220407100259"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "在 Linux 上请尝试如下步骤"
+									"Data": "Linux 下请检查思源的桌面入口文件和默认协议处理程序"
 								}
 							]
 						},
@@ -238,7 +314,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20220407100259-nnwljox",
-								"updated": "20261016202635"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -250,7 +326,7 @@
 									},
 									"Properties": {
 										"id": "20220407100259-j2b8ewc",
-										"updated": "20261016111305"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -258,12 +334,30 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20220407100259-gv36o92",
-												"updated": "20220407101001"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "创建或者找到 "
+													"Data": "将思源的 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": ".desktop"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " 文件复制到用户的应用程序目录（通常为 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "$HOME/.local/share/applications"
+												},
+												{
+													"Type": "NodeText",
+													"Data": "），编辑副本。以下以 "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -272,7 +366,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": " 文件，并打开编辑"
+													"Data": " 为例"
 												}
 											]
 										},
@@ -282,7 +376,7 @@
 											"ListData": {},
 											"Properties": {
 												"id": "20220407100937-7ksbzt4",
-												"updated": "20261016111305"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
@@ -348,7 +442,8 @@
 														"Marker": "Kg=="
 													},
 													"Properties": {
-														"id": "20220407100936-vwx517w"
+														"id": "20220407100936-vwx517w",
+														"updated": "20261226081200"
 													},
 													"Children": [
 														{
@@ -356,9 +451,13 @@
 															"Type": "NodeParagraph",
 															"Properties": {
 																"id": "20220407100936-h54bt1i",
-																"updated": "20220407100947"
+																"updated": "20261226081200"
 															},
 															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "确保 "
+																},
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
@@ -366,7 +465,7 @@
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": " 末尾加入 "
+																	"Data": " 行能接收链接。已有 "
 																},
 																{
 																	"Type": "NodeTextMark",
@@ -375,12 +474,57 @@
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "，即 "
+																	"Data": " 或 "
 																},
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
-																	"TextMarkTextContent": "Exec=可执行文件路径 %u"
+																	"TextMarkTextContent": "%U"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 时无需重复添加，若已有 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%f"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 或 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%F"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": "，将它改为 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%u"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " 或 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%U"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": "，否则在末尾加上空格和 "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%u"
 																}
 															]
 														}
@@ -399,7 +543,7 @@
 									},
 									"Properties": {
 										"id": "20220407100916-s199ym5",
-										"updated": "20261016202635"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -407,12 +551,12 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20220407100916-wte0ctv",
-												"updated": "20220407101446"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "执行以下命令"
+													"Data": "保存后在终端运行以下命令，按实际情况替换文件名"
 												}
 											]
 										},
@@ -422,7 +566,7 @@
 											"IsFencedCodeBlock": true,
 											"Properties": {
 												"id": "20220407101054-kcbh16x",
-												"updated": "20220407101120"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
@@ -431,11 +575,11 @@
 												},
 												{
 													"Type": "NodeCodeBlockFenceInfoMarker",
-													"CodeBlockInfo": "amF2YQ=="
+													"CodeBlockInfo": "YmFzaA=="
 												},
 												{
 													"Type": "NodeCodeBlockCode",
-													"Data": "sudo update-desktop-database\nxdg-mime default siyuan.desktop x-scheme-handler/siyuan\nxdg-settings set default-url-scheme-handler siyuan siyuan.desktop\n"
+													"Data": "update-desktop-database \"${XDG_DATA_HOME:-$HOME/.local/share}/applications\"\nxdg-mime default siyuan.desktop x-scheme-handler/siyuan\nxdg-settings set default-url-scheme-handler siyuan siyuan.desktop\n"
 												},
 												{
 													"Type": "NodeCodeBlockFenceCloseMarker",
@@ -472,108 +616,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20210331200221-h942rq7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210331200221-h942rq7",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：链接格式"
-				}
-			]
-		},
-		{
-			"ID": "20210331200402-vrkloc7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210331200402-vrkloc7",
-				"updated": "20210502203017"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan://blocks/{id}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "：直接打开内容块，需要该块所在笔记本已经处于打开状态。"
-				}
-			]
-		},
-		{
-			"ID": "20220312232623-xhnu1dy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220312232623-xhnu1dy",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "支持的查询参数包括："
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "focus=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 表示聚焦打开，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fullscreen=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 表示全屏打开。数据库条目超链接还可包含 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avItemID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avViewID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 和 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avGroupID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，这些参数通常由 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "复制条目超链接"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 自动生成。"
 				}
 			]
 		}

@@ -6,7 +6,7 @@
 		"id": "20261122113000-pocthw9",
 		"title": "Синхронизация данных",
 		"type": "doc",
-		"updated": "20261211132408"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-6wglw65",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -29,12 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-gme2cgt",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Начните с устройства, где собран самый полный набор заметок. Сделайте резервную копию, настройте ключ репозитория, выберите облачное хранилище и дождитесь завершения первой синхронизации."
+					"Data": "Сначала сделайте резервную копию на устройстве с самым полным набором заметок. Откройте мастер кнопкой синхронизации, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-k065dzo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "инициализируйте ключ репозитория"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", выберите хранилище и каталог и дождитесь окончания первой синхронизации."
 				}
 			]
 		},
@@ -72,7 +83,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-5aeltcd",
-				"updated": "20261128173117"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -123,21 +134,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-zrtqcuz",
-				"updated": "20261128173117"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Обычные настройки рабочего пространства, текущее состояние окон и история файлов хранятся на каждом устройстве отдельно. О переносе настроек см. "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-49pabw0",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Импорт и экспорт"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​​:"
+					"Data": ". Перед синхронизацией проверьте следующее."
 				}
 			]
 		},
@@ -147,7 +160,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-xiypcky",
-				"updated": "20261128173117"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -159,7 +172,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-hxr1kz3",
-						"updated": "20261128173117"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -167,40 +180,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-z9s008o",
-								"updated": "20261128173117"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Не используйте сторонние облачные диски для синхронизации одновременно с синхронизацией SiYuan — это может привести к повреждению данных"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-95a7q5f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-95a7q5f",
-						"updated": "20261128173117"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ewtjg21",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ewtjg21",
-								"updated": "20261128173117"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan автоматически проверяет, не находится ли рабочая область в каталоге стороннего сервиса синхронизации, и при обнаружении принудительно завершает работу для предотвращения повреждения данных"
+									"Data": "Чтобы не повредить данные, храните рабочую область вне каталогов сторонних служб синхронизации. Если настольное приложение обнаружит такой каталог, оно завершит работу"
 								}
 							]
 						}
@@ -215,7 +200,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-86jnjoh",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -223,12 +208,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-zh3g84x",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Перед включением синхронизации убедитесь, что системное время на всех участвующих устройствах совпадает"
+									"Data": "Часы на устройствах должны расходиться не более чем на минуту"
 								}
 							]
 						}
@@ -243,7 +228,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-0kk9m69",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -251,57 +236,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-72esvif",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "При большом объёме данных рекомендуется через "
+									"Data": "При большом объёме данных можно сначала "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-gcojo87",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "экспортировать и импортировать Data"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Приложение"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Экспорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " экспортировать пакет данных, перенести его на новое устройство, выполнить на той же странице настроек "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Импорт Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, а затем настроить синхронизацию"
+									"Data": ", а затем настроить синхронизацию. До импорта сохраните резервную копию заметок с нового устройства"
 								}
 							]
 						}
@@ -315,153 +266,64 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-6gzmqns",
-				"updated": "20261211132408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
+					"Data": "Выбор места синхронизации"
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-873a2k3",
+			"ID": "20261226081200-lex1ekm",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-873a2k3",
-				"updated": "20261126150544"
+				"id": "20261226081200-lex1ekm",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Сначала выполните "
+					"Data": "Для каждого рабочего пространства нужен отдельный облачный каталог. Для одного пространства достаточно стандартного "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "main"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для другого пространства или после смены ключа репозитория выберите новый каталог."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-mt0io77",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-mt0io77",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы исключить файлы, см. "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-k065dzo",
+					"TextMarkBlockRefID": "20261122113000-0bkxtqb",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "инициализацию ключа репозитория данных"
+					"TextMarkTextContent": "правила исключения"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", затем выберите облачное хранилище, настройте цель синхронизации и включите синхронизацию. Если вы не знакомы с настройками, нажмите кнопку синхронизации, чтобы открыть мастер настройки и следовать подсказкам."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ky5i8v7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ky5i8v7",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если предварительный просмотр устарел, обновите его и проверьте изменения, прежде чем выбирать направление синхронизации."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-bf2ml0y",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-bf2ml0y",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-5utdj6p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-5utdj6p",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ix862z9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ix862z9",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы приостановить синхронизацию, выключите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Аккаунт и синхронизация"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Синхронизация"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Облачная синхронизация"
-								}
-							]
-						}
-					]
+					"Data": ". Эти правила действуют и для локальных снимков"
 				},
 				{
-					"ID": "20261122113000-x9i0uah",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-x9i0uah",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-mt0io77",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-mt0io77",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-0bkxtqb",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "игнорируемые файлы"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -471,7 +333,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-gtr9ja8",
-				"updated": "20261211132408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -572,12 +434,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122184916-1kwwfjg",
-				"updated": "20261122184916"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При настройке синхронизации через WebDAV укажите адрес с явным префиксом https://, убедитесь, что сервер использует доверенный сертификат, и установите для параметра "
+					"Data": "Для WebDAV укажите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", используйте доверенный сертификат сервера и задайте для "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -598,6 +469,21 @@
 					"Data": "."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-mbvlvwu",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-mbvlvwu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Смена и очистка настроек синхронизации"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-h956kl2",
@@ -651,16 +537,31 @@
 			]
 		},
 		{
-			"ID": "20261122113000-uaveqrz",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-nt3i5mj",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261122113000-uaveqrz",
-				"updated": "20261211131818"
+				"id": "20261226081200-nt3i5mj",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Синхронизация обычно идёт в фоне. Нажмите на её значок, чтобы увидеть ход работы. Продолжайте редактирование после применения локальных изменений и обновления документов. Чтобы остановить процесс, нажмите «Отмена» и дождитесь окончания восстановления."
+					"Data": "Ход синхронизации и возобновление после сбоя"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-uaveqrz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-uaveqrz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Синхронизация обычно идёт в фоне. Редактирование приостанавливается на время записи файлов, обновления документов и восстановления после отмены. Переданные файлы сохраняются, и следующая синхронизация продолжит работу."
 				}
 			]
 		},
@@ -669,12 +570,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-recs5sf",
-				"updated": "20261202181023"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Галочка означает, что последняя синхронизация прошла успешно. Значок ошибки указывает на сбой или приостановку автоматической синхронизации. Обычное облако означает, что результат неизвестен. На компьютере наведите указатель на значок, чтобы увидеть время последней успешной синхронизации. Если окно не успело подтвердить сохранение перед синхронизацией, верните его на передний план. Запустите синхронизацию вручную или подождите пять минут, пока автоматическая синхронизация снова станет доступна."
+					"Data": "Обычное облако означает, что результат последней синхронизации неизвестен. Значок ошибки может указывать на сбой или приостановку автоматической синхронизации. На компьютере наведите указатель на значок, чтобы увидеть время последней успешной синхронизации."
 				}
 			]
 		},
@@ -683,12 +584,40 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-td5avgy",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "После отмены уже переданные файлы сохраняются. Запустите синхронизацию ещё раз, чтобы передать остальные. Если на устройстве не хватает места, сначала освободите его."
+					"Data": "Если истекло время ожидания сохранения, выведите соответствующее окно на передний план. Синхронизируйте вручную или подождите пять минут до автоматической повторной попытки. Если на устройстве нет места, сначала освободите его."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-s5ghuz0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-s5ghuz0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если состояние облака изменилось или каталог заблокирован другим устройством, дождитесь окончания синхронизации на остальных устройствах и запустите её здесь вручную. Если автоматическая синхронизация приостановлена после нескольких сбоев, устраните причину и выполните одну синхронизацию вручную."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hua2vv5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hua2vv5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если часть облачных данных не найдена или файл не прошёл проверку, сохраните рабочие области на всех устройствах и исходные резервные копии. Проверьте каталог синхронизации. Перед переходом на новый каталог проверьте документы и вложения на устройстве с самым полным набором заметок. Убедитесь, что локальная копия полная, и сделайте отдельную резервную копию."
 				}
 			]
 		},
@@ -1064,7 +993,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-x2lz4lb",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1088,76 +1017,137 @@
 			]
 		},
 		{
-			"ID": "20261122113000-f1z08x0",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261122113000-efniiif",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-f1z08x0",
-				"updated": "20261122113000"
+				"id": "20261122113000-efniiif",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-9ztyv3v",
+					"Type": "NodeText",
+					"Data": "Изменения в разных файлах объединяются автоматически. Если на двух устройствах правили один и тот же файл, возможен конфликт"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-v126u9n",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-v126u9n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-l6qdl3u",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20261122113000-9ztyv3v",
-						"updated": "20261122113000"
+						"id": "20261122113000-l6qdl3u",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20261122113000-efniiif",
+							"ID": "20261122113000-i96vpoq",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-efniiif",
-								"updated": "20261122113000"
+								"id": "20261122113000-i96vpoq",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Изменения в разных файлах объединяются автоматически. Локальные изменения передаются в облако, а облачные — на устройство"
+									"Data": "SiYuan выберет одну версию. Чтобы найти вторую, откройте "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-36a05no",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "История данных"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " на устройстве, обнаружившем конфликт. Это относится также к файлам тем и значков"
 								}
 							]
-						},
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-w9h8vdg",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-w9h8vdg",
+						"updated": "20261226081200"
+					},
+					"Children": [
 						{
-							"ID": "20261122113000-v126u9n",
-							"Type": "NodeList",
-							"ListData": {},
+							"ID": "20261226081200-ycij0db",
+							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-v126u9n",
-								"updated": "20261122113000"
+								"id": "20261226081200-ycij0db",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
-									"ID": "20261122113000-l6qdl3u",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-l6qdl3u",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-i96vpoq",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-i96vpoq",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Если один файл независимо изменили на двух устройствах, SiYuan выберет одну версию. Другую можно найти в истории данных на устройстве, обнаружившем конфликт. Это касается и файлов тем и значков"
-												}
-											]
-										}
-									]
+									"Type": "NodeText",
+									"Data": "Чтобы сохранять конфликтующую версию отдельным документом, заранее включите "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Настройки"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Аккаунт и синхронизация"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Синхронизация"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Создавать документацию конфликтов при возникновении конфликтов синхронизации"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Прежние версии ищите в разделе "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-36a05no",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "История данных"
 								}
 							]
 						}
@@ -1652,13 +1642,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-51e5n3u",
-				"updated": "20261128173117"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"Type": "NodeText",
+					"Data": "Прерывание синхронизации и предупреждения о времени"
 				}
 			]
 		},
@@ -1668,7 +1657,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-03upqa1",
-				"updated": "20261128173117"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1708,7 +1697,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-ouocqnu",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1716,12 +1705,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-oq4zx7m",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Символические ссылки и скрытые файлы не синхронизируются"
+									"Data": "Синхронизация пропускает символические ссылки, скрытые файлы и большинство папок с точкой в начале имени. Файлы внутри "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".siyuan"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " синхронизируются с учётом правил исключения"
 								}
 							]
 						}

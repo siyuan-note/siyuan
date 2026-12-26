@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260804223002-mcpsv03",
-		"title": "MCP Service",
+		"title": "MCP service",
 		"type": "doc",
-		"updated": "20261220143910"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223101-mcpen01",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": "Choose a connection method"
 				}
 			]
 		},
@@ -29,26 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223102-mcpen02",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To search, read or edit SiYuan notes from another app, connect the app as an MCP client to SiYuan’s built-in MCP server. To use another app’s tools from the SiYuan agent, add its external MCP server in the agent settings."
-				}
-			]
-		},
-		{
-			"ID": "20261211172003-eyuytbf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211172003-eyuytbf",
-				"updated": "20261211172000"
-			},
-			"Children": [
+					"Data": "To let another app search, read, or change notes, connect it to SiYuan’s built-in MCP server. For a direct connection, use an API token or configure OAuth. If the client cannot reach SiYuan directly, subscribers can use SiYuan Cloud MCP. To let the SiYuan agent use tools from another app, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170054-1c4wqjk",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "external MCP services"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "The flashcard tools list and inspect review sets, search cards, show statistics, and add, manage or soft-delete cards. Choose an existing review set when adding cards. Questions and answers are saved as plain-text blocks in the AI Flashcards notebook. The tool reports each card separately and reuses a forward card for exactly matching pairs added by the tool to the same set. Reuse the operation ID and inputs when retrying. Edit the source blocks to change a question or answer. Soft deletion preserves those blocks and the review history."
+					"Data": "."
 				}
 			]
 		},
@@ -58,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223110-mcpen10",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -100,12 +97,66 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-3b4zuli",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use API token or OAuth authentication, depending on your client. Both allow access to administrative tools."
+					"Data": "Choose which tools to expose under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Agent"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Capabilities"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Provide via MCP"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Agent use"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " separately controls tools available to the SiYuan agent. Limiting MCP tools leaves the API token’s access to other endpoints unchanged."
 				}
 			]
 		},
@@ -115,7 +166,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219202026-a52zmig",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -143,12 +194,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219202026-r4n4thf",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the target workspace, enable the service under "
+					"Data": "Enable the service in the target workspace under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -175,7 +226,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Copy the address and add a remote MCP server in a client such as ChatGPT, Claude or OpenCode. Paste the address, choose OAuth and keep the default client registration method. Check the callback address before granting access. For local callbacks, the name and icon do not verify the client’s identity. In your browser, sign in with the same SiYuan account you use in the target workspace. Select the device and workspace, then confirm the request in SiYuan on that device. If you close the dialog, you can still handle the pending request in the same settings section before it expires."
+					"Data": ". Add the address to your client as a remote MCP server, choose OAuth, and keep the default registration method. Verify the callback address. For a local callback, the displayed name and icon cannot establish the client’s identity."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-p8w2op0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-p8w2op0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the browser, sign in with the SiYuan account used by the target workspace. Select the device and workspace, then approve the request on that device. If you closed the dialog, you can still handle the request in Cloud MCP settings before it expires."
 				}
 			]
 		},
@@ -213,7 +278,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223103-mcpen03",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -376,63 +441,6 @@
 			]
 		},
 		{
-			"ID": "20260804223108-mcpen08",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804223108-mcpen08",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Tool capabilities"
-				}
-			]
-		},
-		{
-			"ID": "20260804223109-mcpen09",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804223109-mcpen09",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "After connecting, the client dynamically discovers the available tools. Built-in tools cover search, documents, blocks, notebooks, databases, assets, history, import and export, synchronization, and more. The tool set may vary with the SiYuan version and runtime environment, so use the result discovered by the client. The file tool requires workspace-relative paths, such as temp/siyuan.log. Absolute paths, drive-prefixed paths and parent traversal outside the workspace are rejected; the same rule applies to both source and destination paths for rename and copy."
-				}
-			]
-		},
-		{
-			"ID": "20261210151500-mde3k8p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210151500-mde3k8p",
-				"updated": "20261210151500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When exporting Markdown with the export tool’s md action, set refMode to 3 to keep only the anchor text of block references. Set embedMode to 1 to render embedded blocks as blockquotes, and set yfm to false to omit YAML front matter. The defaults are in-document anchor links and footnotes for references to other documents, original embedded content, and YAML front matter."
-				}
-			]
-		},
-		{
-			"ID": "20261206093000-az5n3p2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261206093000-az5n3p2",
-				"updated": "20261206093000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The database tool can add a child item, change an existing item's parent, or move it to the root. Use database item IDs to specify the parent. In a nested table or list, a render request can expand specific parent items."
-				}
-			]
-		},
-		{
 			"ID": "20260926135700-qwphgrd",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -545,34 +553,105 @@
 			]
 		},
 		{
-			"ID": "20260804223113-mcpen13",
-			"Type": "NodeParagraph",
+			"ID": "20260804223108-mcpen08",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804223113-mcpen13",
-				"updated": "20261128151248"
+				"id": "20260804223108-mcpen08",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To operate SiYuan directly through HTTP endpoints, see "
+					"Data": "Tool capabilities"
+				}
+			]
+		},
+		{
+			"ID": "20260804223109-mcpen09",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223109-mcpen09",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "After connecting, the client dynamically discovers the available tools. Built-in tools cover search, documents, blocks, notebooks, databases, assets, history, import and export, synchronization, and more. The tool set may vary with the SiYuan version and runtime environment, so use the result discovered by the client. The file tool requires workspace-relative paths, such as temp/siyuan.log. Absolute paths, drive-prefixed paths and parent traversal outside the workspace are rejected; the same rule applies to both source and destination paths for rename and copy."
+				}
+			]
+		},
+		{
+			"ID": "20261211172003-eyuytbf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211172003-eyuytbf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The flashcard tools list and inspect review sets, search cards, show statistics, and add, manage or soft-delete cards. Choose an existing review set when adding cards. Questions and answers are saved as plain-text blocks in the AI Flashcards notebook. The tool reports each card separately and reuses a forward card for exactly matching pairs added by the tool to the same set. Reuse the operation ID and inputs when retrying. Edit the source blocks to change a question or answer. Soft deletion preserves those blocks and the review history."
+				}
+			]
+		},
+		{
+			"ID": "20261210151500-mde3k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde3k8p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When exporting Markdown with the export tool’s md action, set refMode to 3 to keep only the anchor text of block references. Set embedMode to 1 to render embedded blocks as blockquotes, and set yfm to false to omit YAML front matter. The defaults are in-document anchor links and footnotes for references to other documents, original embedded content, and YAML front matter."
+				}
+			]
+		},
+		{
+			"ID": "20261206093000-az5n3p2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-az5n3p2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The database tool can add a child item, change an existing item's parent, or move it to the root. Use database item IDs to specify the parent. In a nested table or list, a render request can expand specific parent items."
+				}
+			]
+		},
+		{
+			"ID": "20260804223113-mcpen13",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223113-mcpen13",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For direct HTTP calls, see "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201227201751-gv0fpx2",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "Kernel API"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". To configure external MCP services for the SiYuan AI agent, see "
+					"Data": ". For app-specific connectors, see "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804171004-aiagt03",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "AI Agent"
+					"TextMarkBlockRefID": "20261126135802-v44o7n2",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "External connections"
 				},
 				{
 					"Type": "NodeText",

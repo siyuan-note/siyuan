@@ -6,7 +6,7 @@
 		"id": "20260617124140-ttdzn7n",
 		"title": "表格計算",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617124141-b8k4gak",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "計算整欄資料"
 				}
 			]
 		},
@@ -29,217 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617124141-sjf98uc",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要計算一列數字的合計，在資料庫表格底部點這一列的計算欄，選擇「求和」。行號列沒有計算欄。"
-				}
-			]
-		},
-		{
-			"ID": "20260617124141-iywqevk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260617124141-iywqevk",
-				"updated": "20260617124141"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "內建計算方式"
-				}
-			]
-		},
-		{
-			"ID": "20260617124141-jq0549i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260617124141-jq0549i",
-				"updated": "20260617124141"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "欄位類型決定了可以選哪些計算方式。"
-				}
-			]
-		},
-		{
-			"ID": "20260617124141-5ve3zwz",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260617124141-5ve3zwz",
-				"updated": "20260617124141"
-			},
-			"Children": [
-				{
-					"ID": "20260617124141-22el9s7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617124141-22el9s7",
-						"updated": "20260617124141"
-					},
-					"Children": [
-						{
-							"ID": "20260617124141-emrxa22",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617124141-emrxa22",
-								"updated": "20260617124141"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "計數"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：總數、非空、去重"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617124141-loy2gif",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617124141-loy2gif",
-						"updated": "20260617124141"
-					},
-					"Children": [
-						{
-							"ID": "20260617124141-tnrte9b",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617124141-tnrte9b",
-								"updated": "20260617124141"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "百分比"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：空值佔比、非空佔比"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617124141-5gs6yjj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617124141-5gs6yjj",
-						"updated": "20260617124141"
-					},
-					"Children": [
-						{
-							"ID": "20260617124141-8qdvyzl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617124141-8qdvyzl",
-								"updated": "20260617124141"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "數值統計"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：總和、平均值、中位數、最小值、最大值、極差"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617124141-z8i81c0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617124141-z8i81c0",
-						"updated": "20260617124141"
-					},
-					"Children": [
-						{
-							"ID": "20260617124141-hemdisy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617124141-hemdisy",
-								"updated": "20260617124141"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "勾選框"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：勾選數、未勾選數及對應佔比"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617124141-ysi2ooc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617124141-ysi2ooc",
-						"updated": "20260617124141"
-					},
-					"Children": [
-						{
-							"ID": "20260617124141-v00wm12",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617124141-v00wm12",
-								"updated": "20260617124141"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "日期"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：最早值、最晚值"
-								}
-							]
-						}
-					]
+					"Data": "表格底部的計算欄可統計整欄資料，能用哪些算法取決於欄位類型。例如，金額可加總，日期可取最早值，核取方塊可統計完成率。列號欄沒有計算欄。"
 				}
 			]
 		},
@@ -277,7 +72,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617124141-vlyd6cy",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -320,7 +115,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617124141-w29q59c",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -696,7 +491,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260617124141-dvkk167",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -708,17 +503,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260617124141-45mapoo",
-						"updated": "20261128162557"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": ".values"
-						},
-						{
 							"Type": "NodeText",
-							"Data": " 跳過空儲存格。數字、文字等單值列中，每個非空儲存格算一個值。多選、資源等多值列中，每個選項或檔案單獨計數。例如，一個儲存格選了三個標籤，就算三個值。"
+							"Data": "空白儲存格會略過，數字 0 會參與計算。整欄沒有可計算的值時，結果留空。多選和資源欄位依選項或檔案逐一計數，一格裡的三個標籤算三個值。匯總欄位依匯總結果中的各個值計算。"
 						}
 					]
 				},
@@ -767,7 +557,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617124141-km5jdne",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -781,7 +571,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617124141-yk8u7ym",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -820,7 +610,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
+					"TextMarkAHref": "https://masterminds.github.io/sprig/",
 					"TextMarkTextContent": "Sprig"
 				},
 				{
@@ -835,26 +625,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617124141-e5l4lrp",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "範例"
-				}
-			]
-		},
-		{
-			"ID": "20260617124141-omb45s3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260617124141-omb45s3",
-				"updated": "20260617124141"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "把對應的公式填入計算欄的範本中即可。"
 				}
 			]
 		},

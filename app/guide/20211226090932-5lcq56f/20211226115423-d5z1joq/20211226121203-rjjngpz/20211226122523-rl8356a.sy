@@ -6,30 +6,15 @@
 		"id": "20211226122523-rl8356a",
 		"title": "在瀏覽器上使用",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211226122545-a65v8e1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226122545-a65v8e1",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "瀏覽器用法"
-				}
-			]
-		},
 		{
 			"ID": "20261128145745-8cs8vw3",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-8cs8vw3",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -44,7 +29,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025093315-nlguzfi",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -90,7 +75,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "打開瀏覽器"
+					"TextMarkTextContent": "開啟瀏覽器"
 				},
 				{
 					"Type": "NodeText",
@@ -115,15 +100,15 @@
 		{
 			"ID": "20211226122545-lsv6dhu",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226122545-lsv6dhu",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "鎖屏密碼"
+					"Data": "鎖定畫面與登入"
 				}
 			]
 		},
@@ -132,7 +117,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122545-psqbx03",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -173,7 +158,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定鎖屏密碼。留空表示不啟用密碼登入；一般的非本機存取仍需要密碼或有效的 OIDC 設定。請先完成鑑權設定，再將核心開放給其他裝置。變更鎖屏密碼會中斷仍依賴舊密碼的連線。鎖屏或登出會讓目前的登入工作階段失效，共用該工作階段的其他視窗也需要重新登入。"
+					"Data": " 設定密碼。留空會關閉密碼登入。變更密碼後，仍使用舊密碼的連線會中斷。鎖定畫面或登出後，共用目前工作階段的其他視窗也需重新登入。"
 				}
 			]
 		},
@@ -214,7 +199,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-x29fumo",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -229,7 +214,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025093315-v89zg6i",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -290,7 +275,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 替換為核心所在電腦的區域網路 IP，保留顯示的連接埠，並在防火牆中允許該連接埠。"
+					"Data": " 替換為思源所在裝置的區域網路 IP，保留顯示的連接埠，並在防火牆中允許該連接埠。"
 				}
 			]
 		},
@@ -299,78 +284,60 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-etskdj0",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "公網部署與桌面用戶端"
+					"Data": "遠端編輯與唯讀分享"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20211226122545-nuvz7sx",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260903150000-c65oi4q",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20211226122545-nuvz7sx",
-				"updated": "20211225220908"
+				"id": "20260903150000-c65oi4q",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20211226122545-mwaiuig",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122545-mwaiuig",
-						"updated": "20211225220908"
-					},
-					"Children": [
-						{
-							"ID": "20211226122545-kvl0ygy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122545-kvl0ygy",
-								"updated": "20211225220908"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "透過內網穿透存取本機的思源。連線可能不穩定，不建議長期使用"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "若要從瀏覽器編輯伺服器上的筆記，可依 "
 				},
 				{
-					"ID": "20211226122545-zfewb0a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20211226122545-zfewb0a"
-					},
-					"Children": [
-						{
-							"ID": "20211226122545-6hpy0ps",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20211226122545-6hpy0ps"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "自行搭建思源服務端（推薦）"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122459-08mi5cq",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Docker 伺服"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 部署，先設定鑑權和 HTTPS。桌面版也可以"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260903150000-3qa6edk",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "連線至遠端核心"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。若只想讓他人閱讀部分筆記，請使用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240517031052-mgoxs16",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "發布服務"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，並在啟用前檢查發布範圍。"
 				}
 			]
 		},
@@ -379,7 +346,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226122545-osuo24x",
-				"updated": "20211225220755"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -399,81 +366,16 @@
 			]
 		},
 		{
-			"ID": "20260903150000-c65oi4q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260903150000-c65oi4q",
-				"updated": "20260903150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如需使用桌面端連線至遠端內核，請參閱 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260903150000-3qa6edk",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "連線至遠端內核"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20260804120201-oidclog",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260804120201-oidclog",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "OIDC 登入"
-				}
-			]
-		},
-		{
-			"ID": "20260804190501-oidcrf2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804190501-oidcrf2",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定登入和排查問題的方法見"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804190001-oidctw1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "OIDC 登入"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
 			"ID": "20261128145745-ypdvi74",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-ypdvi74",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "參考：鎖定畫面桌布"
+					"Data": "鎖定畫面桌布"
 				}
 			],
 			"HeadingLevel": 2
@@ -497,12 +399,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261022093855-oc11gow",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "設定密碼或啟用 OIDC 登入後，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -538,7 +440,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中上傳一張 JPEG、PNG 或 WebP 圖片（最大 10 MiB、1600 萬像素），即可自訂啟動及鎖定後的驗證頁面背景。也可點擊「內建」，從分類圖庫中選擇一張封面圖。"
+					"Data": " 選擇內建圖片或上傳 JPEG、PNG、WebP 圖片。上傳的圖片不得超過 10 MiB 和 1600 萬像素。"
 				}
 			]
 		},
@@ -547,26 +449,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-8xazzbt",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定密碼或啟用 OIDC 登入後顯示桌布設定項目。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-dwepj9w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-dwepj9w",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "登入面板顯示後，按 "
+					"Data": "在登入面板按 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -575,7 +463,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 返回桌布與時間，已輸入的密碼及驗證碼會保留。"
+					"Data": " 可返回桌布，已輸入的密碼和驗證碼會保留。"
 				}
 			]
 		}

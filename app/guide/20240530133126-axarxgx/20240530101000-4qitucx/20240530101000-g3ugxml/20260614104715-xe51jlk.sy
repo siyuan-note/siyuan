@@ -6,59 +6,15 @@
 		"id": "20260614104715-xe51jlk",
 		"title": "ネットワークプロキシ",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260614104730-4q3zhj3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104730-4q3zhj3",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
-		{
-			"ID": "20260614104730-2gedzeo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614104730-2gedzeo",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "外部サービスへの接続にプロキシが必要なネットワークでは、思源にプロキシのアドレスを設定できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104730-7u2gg5k",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104730-7u2gg5k",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定方法"
-				}
-			]
-		},
 		{
 			"ID": "20260614104730-tbz888i",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104730-tbz888i",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -95,159 +51,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で設定します："
-				}
-			]
-		},
-		{
-			"ID": "20260614104730-16ja8ya",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614104730-16ja8ya",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20260614104730-b7upuvp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104730-b7upuvp",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260614104730-2p8n4ok",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104730-2p8n4ok",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "プロトコル：直接接続（プロキシ不使用）、システムプロキシを使用、HTTP、HTTPS、SOCKS5 から選択します。直接接続とシステムプロキシではホストとポートの入力は不要です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104730-pebzh9s",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104730-pebzh9s",
-						"updated": "20260614104730"
-					},
-					"Children": [
-						{
-							"ID": "20260614104730-kwo2uzv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104730-kwo2uzv",
-								"updated": "20260614104730"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ホスト"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：プロキシサーバーのアドレスを入力。形式は "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "IP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ または "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "ユーザー名:パスワード@IP"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​（認証が必要な場合）"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104730-76l8q11",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104730-76l8q11",
-						"updated": "20260614104730"
-					},
-					"Children": [
-						{
-							"ID": "20260614104730-jkyi440",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104730-jkyi440",
-								"updated": "20260614104730"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ポート"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：プロキシサーバーのポートを入力"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614104730-fwszfos",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614104730-fwszfos",
-				"updated": "20261128160020"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思源内でプロキシ設定を変更した場合は、確認すると再起動せずに適用されます。macOS のシステムプロキシを変更した場合は、以下の説明に従って再読み込みしてください。"
-				}
-			]
-		},
-		{
-			"ID": "20260614104730-pacusxy",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614104730-pacusxy",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "適用範囲"
+					"Data": " で SiYuan 専用のプロキシを指定できます。プロキシ設定はエクスポートに含まれず、設定をインポートしても現在の値が維持されます。"
 				}
 			]
 		},
@@ -256,135 +60,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614104730-8gwuk14",
-				"updated": "20260614104730"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ネットワークプロキシ設定は以下の機能に適用されます："
-				}
-			]
-		},
-		{
-			"ID": "20260614104730-voo7oe8",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614104730-voo7oe8",
-				"updated": "20261016112115"
-			},
-			"Children": [
-				{
-					"ID": "20260614104730-g1lra66",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104730-g1lra66",
-						"updated": "20260614104730"
-					},
-					"Children": [
-						{
-							"ID": "20260614104730-qdaat10",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104730-qdaat10",
-								"updated": "20260614104730"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "クラウド同期とデータバックアップ"
-								}
-							]
-						}
-					]
+					"Data": "クラウド同期、バックアップ、更新の確認、AI へのリクエストなどには SiYuan のプロキシが使われます。外部ブラウザーやプラグイン、"
 				},
 				{
-					"ID": "20260614104730-vx8725r",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104730-vx8725r",
-						"updated": "20260614104730"
-					},
-					"Children": [
-						{
-							"ID": "20260614104730-5yyhbx7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104730-5yyhbx7",
-								"updated": "20260614104730"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "バージョン更新チェック"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "stdio"
 				},
 				{
-					"ID": "20260614104730-olk6qfr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104730-olk6qfr",
-						"updated": "20260614104730"
-					},
-					"Children": [
-						{
-							"ID": "20260614104730-2cz0rg4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104730-2cz0rg4",
-								"updated": "20260614104730"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "AI機能リクエスト"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614104730-7in2v85",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614104730-7in2v85",
-						"updated": "20261016112115"
-					},
-					"Children": [
-						{
-							"ID": "20260614104730-q4wc0fm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614104730-q4wc0fm",
-								"updated": "20261016112115"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan が管理するプロキシクライアントを通したその他の通信。外部ブラウザ、プラグイン、stdio 子プロセスは独自のプロキシ設定を使用する場合があります"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " 経由で起動したプログラムは独自の設定を使うことがあります。"
 				}
 			]
 		},
@@ -393,7 +83,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128160020-k57xhjn",
-				"updated": "20261128160020"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -404,69 +94,85 @@
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20261128160020-osj83ju",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261016112115-ezc3mdr",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128160020-osj83ju",
-				"updated": "20261128160020"
+				"id": "20261016112115-ezc3mdr",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261016112115-s6u6kl7",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261016112115-s6u6kl7",
-						"updated": "20261128160200"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261016112115-ezc3mdr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016112115-ezc3mdr",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "システムモードは、対応する OS 設定またはカーネル起動時に継承したプロキシ環境変数を使用します。カーネルは Windows、Linux GNOME、Linux KDE、macOS の手動プロキシを読み取り、Linux と macOS では明示的なプロキシ環境変数を優先します。これらの読み取り処理は自動 PAC 設定に対応せず、Windows と macOS の自動検出にも対応しません。その他の OS では OS 設定を読み取らず、起動時のプロキシ環境を保持します"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "システムプロキシを使用"
 				},
 				{
-					"ID": "20261022120655-cbp7kzj",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261022120655-cbp7kzj",
-						"updated": "20261128160200"
-					},
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Children": [
-						{
-							"ID": "20261022120655-td5nltm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261022120655-td5nltm",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "macOS は手動の HTTP、HTTPS、SOCKS5 プロキシに対応しています。除外リストは NO_PROXY ルールに変換され、IP アドレス、CIDR 範囲（169.254/16 を含む）、ドメイン、*. で始まるドメインパターン、10.* などの IPv4 末尾のワイルドカードに対応しています。「単純なホスト名を除外」とその他のワイルドカードパターンには対応していないため、明示的な除外項目を使用してください。読み取りや変換に失敗すると、カーネルは警告を記録し、起動時のプロキシ環境を保持します。macOS のシステムプロキシを変更した後は、カーネルを再起動するか、別のプロキシモードに切り替えてからシステムモードに戻してください"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " では Windows、macOS、Linux（GNOME、KDE）の手動プロキシ設定を読み取ります。Linux と macOS ではカーネル起動時の環境変数を優先します。それ以外の未記載の環境では起動時の環境変数のみを使用します。PAC による自動構成と Windows、macOS の自動検出には対応していません。"
+				}
+			]
+		},
+		{
+			"ID": "20261022120655-td5nltm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022120655-td5nltm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "macOS では HTTP、HTTPS、SOCKS5 に対応しています。除外リストには IP アドレス、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "169.254/16"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などの CIDR、ドメイン、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "*."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で始まるドメイン、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "10.*"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " などの IPv4 プレフィックスを指定できます。単純なホスト名の除外や他のワイルドカードには対応しないため、個別に指定してください。設定の読み取りや "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NO_PROXY"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " への変換に失敗すると、起動時の環境変数を使用します。"
+				}
+			]
+		},
+		{
+			"ID": "20260614104730-fwszfos",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614104730-fwszfos",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "macOS のシステムプロキシを変更したら、カーネルを再起動するか、SiYuan で一度別のモードに切り替えてからシステムプロキシに戻してください。"
 				}
 			]
 		}

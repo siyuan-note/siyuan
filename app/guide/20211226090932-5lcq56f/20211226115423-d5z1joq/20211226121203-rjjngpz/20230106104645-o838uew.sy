@@ -6,35 +6,20 @@
 		"id": "20230106104645-o838uew",
 		"title": "工作空間",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230106104714-um1pzdl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230106104714-um1pzdl",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20230106104714-n8953p0",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230106104714-n8953p0",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "工作空間是思源存放筆記的資料夾。相關的附件、歷史紀錄和設定也會儲存在這裡。"
+					"Data": "工作空間是存放筆記、附件、歷史紀錄和設定的資料夾。切換工作空間不會移動筆記。同一時間，一個工作空間只能由一個核心使用。"
 				}
 			]
 		},
@@ -43,79 +28,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144423-4q9h2lv",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "只想給筆記分類，用筆記本和文件就夠了。如果希望工作筆記和個人筆記各有一套設定和歷史，可以建兩個工作空間。"
-				}
-			]
-		},
-		{
-			"ID": "20230106104714-8d97m2z",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230106104714-8d97m2z",
-				"updated": "20230106104714"
-			},
-			"Children": [
-				{
-					"ID": "20230106104714-yhbnstl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230106104714-yhbnstl",
-						"updated": "20230106104714"
-					},
-					"Children": [
-						{
-							"ID": "20230106104714-4qcoopt",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230106104714-4qcoopt",
-								"updated": "20230106104714"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "每個工作空間都有獨立的資料夾，切換時不會搬動筆記"
-								}
-							]
-						}
-					]
+					"Data": "如果只是為筆記分類，用"
 				},
 				{
-					"ID": "20230106104714-kzgy9vb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230106104714-kzgy9vb",
-						"updated": "20230106104714"
-					},
-					"Children": [
-						{
-							"ID": "20230106104714-4r3sws0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230106104714-4r3sws0",
-								"updated": "20230106104714"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "同一個工作空間同一時間只能由一個核心使用"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-6uluru1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "筆記本和文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "就夠了。若要將工作筆記和個人筆記的設定、歷史紀錄也分開，可以建立兩個工作空間。"
 				}
 			]
 		},
@@ -125,7 +54,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230109113932-sal9xjf",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -140,7 +69,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230109113932-3g0ywic",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -152,7 +81,7 @@
 					},
 					"Properties": {
 						"id": "20230109113932-w8e5hz3",
-						"updated": "20261128144607"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -160,12 +89,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113932-id1bb5p",
-								"updated": "20230109113932"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "桌面端可以在頂欄左側下拉選單中開啟多個工作空間"
+									"Data": "桌面版可從左上角選單的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "工作空間"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 同時開啟多個工作空間"
 								}
 							]
 						}
@@ -180,7 +118,7 @@
 					},
 					"Properties": {
 						"id": "20230109113932-81uif34",
-						"updated": "20261016112115"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -188,7 +126,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230109113932-y9uqtyl",
-								"updated": "20261016112115"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -211,7 +149,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 中選擇要切換的工作空間。要新增、開啟或移除工作空間，選擇 "
+									"Data": " 中切換，確認後重新開啟思源。若要新增或移除工作空間，請用 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -225,26 +163,12 @@
 			]
 		},
 		{
-			"ID": "20261128144423-2bhv95m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144423-2bhv95m",
-				"updated": "20261128144423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "行動版確認切換後，重新開啟思源即可進入所選工作空間。"
-				}
-			]
-		},
-		{
 			"ID": "20261021005120-n8bw375",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261021005120-n8bw375",
-				"updated": "20261021005205"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -258,205 +182,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-9cvvpgt",
-				"updated": "20261021005205"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面版用資料夾名稱作為工作空間名稱。要改名，請先找到對應的資料夾，結束思源後再修改。"
-				}
-			]
-		},
-		{
-			"ID": "20261021005120-jbju9db",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Tight": true,
-				"Start": 1,
-				"Delimiter": 46
-			},
-			"Properties": {
-				"id": "20261021005120-jbju9db",
-				"updated": "20261021005205"
-			},
-			"Children": [
-				{
-					"ID": "20261021005120-1uxhs63",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261021005120-1uxhs63",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-s9pvy3z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-s9pvy3z",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在頂欄左側選單的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "工作空間"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中找到目標工作空間，選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "在資料夾中顯示"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 定位資料夾"
-								}
-							]
-						}
-					]
+					"Data": "桌面版以資料夾名稱作為工作空間名稱。在 "
 				},
 				{
-					"ID": "20261021005120-2hga3xi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261021005120-2hga3xi",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-lz1tk7m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-lz1tk7m",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "透過頂欄左側選單的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "退出應用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 安全退出思源，並等待對應核心程序退出"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "工作空間"
 				},
 				{
-					"ID": "20261021005120-rhvlea7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261021005120-rhvlea7",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-s56i55m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-s56i55m",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在檔案管理員中修改工作空間資料夾的名稱，保留其中所有檔案和子資料夾"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " 中找到對應的工作空間，用 "
 				},
 				{
-					"ID": "20261021005120-06fwxg3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261021005120-06fwxg3",
-						"updated": "20261021005205"
-					},
-					"Children": [
-						{
-							"ID": "20261021005120-t5xb1oy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261021005120-t5xb1oy",
-								"updated": "20261021005205"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "重新啟動思源，在工作空間選擇視窗中選擇改名後的資料夾；如果已進入其他工作空間，可透過頂欄左側選單的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "工作空間"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "新建 / 打開"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 選擇該資料夾"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在資料夾中顯示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 找到資料夾。重新命名前請透過 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "退出應用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 結束思源，等核心停止。只關閉視窗或切換工作空間，原本的核心可能仍在執行。"
 				}
 			]
 		},
@@ -465,12 +223,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021005120-kt4ceyn",
-				"updated": "20261021005205"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "僅關閉視窗或開啟另一個工作空間，不一定會退出原工作空間。如果使用 "
+					"Data": "重新命名後，啟動時選取新路徑，或從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "工作空間"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新建 / 開啟"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 開啟改名後的資料夾。如果啟動指令或捷徑用了 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,7 +255,86 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 參數指定了工作空間，請在重新啟動前將啟動命令或捷徑中的路徑更新為改名後的路徑。"
+					"Data": "，請先更新路徑。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9pf2fef",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-9pf2fef",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移轉與備份工作空間"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-7c0zt3a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-7c0zt3a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果只想移轉幾份文件、筆記本或偏好設定，請參閱 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226123302-akitvb1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "匯入和匯出"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。若要一併保留檔案歷史、設定和本機快照，請備份整個工作空間。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jdrolbl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jdrolbl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在桌面版，請先確認按需下載的資源已全部下載，妥善保存資料倉庫金鑰和加密筆記本所需的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260907120000-tw00031",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "復原資料"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。正常結束並等候核心停止後，將整個資料夾複製到獨立位置，保留隱藏檔案和目錄。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-le06r88",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-le06r88",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移轉時，在新位置開啟副本，核對筆記、附件和所需歷史後再處理原資料夾。請勿用第三方同步磁碟直接同步使用中的工作空間。"
 				}
 			]
 		},
@@ -583,7 +438,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230106104714-4snblro",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -612,7 +467,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230106104714-yyezfpg",
-				"updated": "20230106104750"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -661,7 +516,7 @@
 					},
 					"Properties": {
 						"id": "20230106104714-ujf3xj7",
-						"updated": "20230106104714"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -669,13 +524,9 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230106104714-tzuyrck",
-								"updated": "20230106104714"
+								"updated": "20261226081200"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
@@ -683,7 +534,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 用於儲存已經損壞的資料文件"
+									"Data": " 存放已損毀的資料檔"
 								}
 							]
 						}
@@ -919,6 +770,89 @@
 					"Data": " 中。內建主題和圖示不參與同步。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-locfito",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-locfito",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若要查看各目錄佔用的空間，請開啟 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "應用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "維護"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "工作空間容量"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。資源檔案的大小已計入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "清理臨時檔案"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 清理預覽、匯入和匯出等操作產生的暫存檔。清理前請先另存需要的匯出檔案。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-v7ipe4f",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-v7ipe4f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "上次寫入意外中斷"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261030093418-plwausq",

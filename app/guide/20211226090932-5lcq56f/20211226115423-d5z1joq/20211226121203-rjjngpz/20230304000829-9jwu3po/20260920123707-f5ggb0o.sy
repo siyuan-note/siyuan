@@ -6,7 +6,7 @@
 		"id": "20260920123707-f5ggb0o",
 		"title": "決策模型",
 		"type": "doc",
-		"updated": "20261128151227"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -72,12 +72,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-z1tozow",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定方式"
+					"Data": "選擇與測試提供商"
 				}
 			],
 			"HeadingLevel": 2
@@ -87,7 +87,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260920122941-2h90hjs",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -119,7 +119,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用決策模型，選擇提供商，填寫介面位址、API 金鑰、模型名稱和逾時時間。「儲存」只更新設定。「儲存並使用」還會讓新請求改用這家提供商。切換提供商會保留各自的設定和金鑰。"
+					"Data": " 設定服務。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "儲存"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只儲存目前提供商的設定，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "儲存並使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會讓新請求使用這家提供商。切換或關閉後，兩套設定和密鑰都會保留。相容聊天介面的服務未必支援 Decisions。"
 				}
 			]
 		},
@@ -142,12 +160,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-vgvvcbg",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "完成一次分類或評分"
+					"Data": "將筆記分類"
 				}
 			],
 			"HeadingLevel": 2
@@ -171,7 +189,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260920123707-nnwx8ao",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -210,48 +228,19 @@
 			]
 		},
 		{
-			"ID": "20261128151227-8q4uujz",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-8q4uujz",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "參考：服務設定、輸入上限與用量"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261024161816-e7pugxf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-e7pugxf",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "決策模型預設關閉。關閉後無法呼叫，已選的提供商和兩套設定、金鑰都會保留。TypeSafe 預設使用 https://api.typesafe.ai/v1/systemone 和 jev-latest，OpenAI 預設使用 https://api.openai.com/v1/decisions 和 gpt-6-luna。兩者預設逾時時間都是 30 秒。相容聊天介面的服務不一定支援 Decisions。"
-				}
-			]
-		},
-		{
 			"ID": "20261023110951-uz1wxrr",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261023110951-uz1wxrr",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "輸入與限制"
+					"Data": "輸入限制與用量"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261023110951-ulm9t2o",

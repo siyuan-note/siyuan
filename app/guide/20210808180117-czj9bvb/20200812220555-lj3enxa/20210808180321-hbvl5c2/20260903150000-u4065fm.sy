@@ -6,24 +6,9 @@
 		"id": "20260903150000-u4065fm",
 		"title": "连接远程内核",
 		"type": "doc",
-		"updated": "20261128145745"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260903150000-7adxewf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260903150000-7adxewf",
-				"updated": "20260903150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20260903150000-f38iwpd",
 			"Type": "NodeParagraph",
@@ -72,51 +57,22 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908100338-b5ef1sw",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "连接方式"
+					"Data": "连接服务器"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260908104736-5cp1hsm",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260908104736-5cp1hsm",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "图形界面"
-				}
-			]
-		},
-		{
-			"ID": "20260908100338-5tea9ns",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908100338-5tea9ns",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "切换连接时，桌面端会保存并关闭当前工作空间，重启后再连接所选服务器。请等保存和退出完成。远程内核会继续运行。"
-				}
-			]
 		},
 		{
 			"ID": "20260908100338-7lr3clk",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100338-7lr3clk",
-				"updated": "20260914193156"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -139,7 +95,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，填写服务器的 HTTPS 地址，只写主机名和必要的端口，省略路径、查询参数、用户名和密码。思源会检查版本和登录状态。需要登录时，请输入锁屏密码，也可以选择记住登录状态。"
+					"Data": "，填写 HTTPS 地址。只写主机和必要的端口，省略路径、查询参数和账号信息。需要登录时使用锁屏密码，远程模式不支持 OIDC 登录。"
+				}
+			]
+		},
+		{
+			"ID": "20260908100338-5tea9ns",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908100338-5tea9ns",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "切换连接时，桌面端会保存并关闭当前工作空间，重启后再连接所选服务器。请等保存和退出完成。远程内核会继续运行。"
 				}
 			]
 		},
@@ -162,30 +132,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100338-ri3ltil",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "首次启动或找不到上次的工作空间时，可在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "远程内核"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 一行选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "连接"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。远程启动等待页和登录页也有这个入口。连接失败时，可以修改地址后重试，或改选历史记录中的服务器。连接历史保存在本机，锁屏密码不会以明文写入配置。"
+					"Data": "首次启动、找不到上次的工作空间或远程登录失败时，也可以从启动页或登录页连接。连接历史保存在本机。即使选择记住登录状态，锁屏密码也不会以明文写入配置。"
 				}
 			]
 		},
@@ -208,42 +160,47 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908082237-1yxgmt2",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "信任远程扩展"
+					"Data": "远程内容在本机的权限"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260908082237-6wn2z6e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908082237-6wn2z6e",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "开启后，远程工作空间中的插件、主题脚本、图标脚本和 JavaScript 代码片段会在本机桌面环境中执行，能够通过 Node.js 读写本机文件和执行程序。请仅在信任服务器及其提供的扩展代码（包括后续更新）时使用。"
-				}
-			]
 		},
 		{
 			"ID": "20260908110648-5b7ars8",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908110648-5b7ars8",
-				"updated": "20260908110648"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "需要加载远程扩展时，在连接窗口勾选 "
+					"Data": "以下三项权限相互独立，默认关闭。只为可信的服务器和文档启用所需权限。连接成功后，思源会按 HTTPS 地址和端口在本机分别保存这些权限设置。在连接窗口或历史记录中修改后，"
 				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "重新连接才会生效"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260908082237-6wn2z6e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908082237-6wn2z6e",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -251,62 +208,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。新地址和旧版留下的历史记录默认不勾选。连接成功后，客户端会按 HTTPS 地址和端口记住选择。要停止加载，请在连接窗口或历史记录中取消勾选，再重新连接。只改勾选状态不会立即撤销权限。"
-				}
-			]
-		},
-		{
-			"ID": "20260908082237-t1800dj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908082237-t1800dj",
-				"updated": "20260908110648"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从命令行连接时，先完全退出桌面端，再加上 "
+					"Data": "（"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "--remote=https://host[:port] --trust-remote-extensions"
+					"TextMarkTextContent": "--trust-remote-extensions"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 启动。授权只对本次指定的服务器有效，与图形界面保存的信任设置相互独立，也不会自动加入开机启动参数。要撤销授权，完全退出后去掉信任参数，重新启动。"
-				}
-			]
-		},
-		{
-			"ID": "20261213163000-m37dolj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261213163000-m37dolj",
-				"updated": "20261213163000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "仅在信任远程文档内容时勾选 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "允许执行 JavaScript 查询嵌入块"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，或在命令行中添加 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--trust-remote-js-embeds"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。查询脚本会在本机执行。此项默认关闭，独立于插件授权。更改后请重新连接。"
+					"Data": "）允许远程插件、主题脚本、图标脚本和 JavaScript 片段在本机运行。它们能通过 Node.js 读写本机文件和执行程序，授权也适用于后续更新。"
 				}
 			]
 		},
@@ -325,17 +236,52 @@
 			]
 		},
 		{
+			"ID": "20261213163000-m37dolj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213163000-m37dolj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "允许执行 JavaScript 查询嵌入块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-js-embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）允许远程文档中的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201117101902-2ewjjum",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "查询脚本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "在本机执行。"
+				}
+			]
+		},
+		{
 			"ID": "20261218203453-603yujr",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261218203453-603yujr",
-				"updated": "20261218203453"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "仅在信任远程文档内容时，在连接窗口或历史记录中勾选 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -343,7 +289,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，或在命令行中添加 "
+					"Data": "（"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -352,7 +298,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。此项默认关闭，独立于插件和脚本授权，按服务器地址和端口保存。更改后请重新连接。点击链接或使用打开快捷键时，思源会将链接交给本机安装的 Zotero、VS Code、VS Code Insiders 或 Obsidian 处理。"
+					"Data": "）允许通过远程文档中的链接打开本机安装的 Zotero、VS Code、VS Code Insiders 或 Obsidian。"
 				}
 			]
 		},
@@ -409,26 +355,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260903150000-bh8cy8d",
-				"updated": "20260929104942"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "功能限制"
-				}
-			]
-		},
-		{
-			"ID": "20260903150000-w1kgmix",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260903150000-w1kgmix",
-				"updated": "20260903205342"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "远程模式不支持以下功能，本地模式不受影响："
+					"Data": "远程模式有哪些限制？"
 				}
 			]
 		},
@@ -438,7 +370,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260903150000-kvy0i58",
-				"updated": "20260929104942"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -450,7 +382,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-1g1xw92",
-						"updated": "20260929104942"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -458,12 +390,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-zljclps",
-								"updated": "20260929104942"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "直接导入 Markdown 文件或文件夹、Obsidian 库；导出 Word 和 PDF；完整数据、配置和备份的导入导出"
+									"Data": "不能直接导入 Markdown 文件、文件夹或 Obsidian 库，也不能导出 Word 或 PDF。完整数据、设置和备份的导入导出需在本机模式下进行"
 								}
 							]
 						}
@@ -478,7 +410,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-mxw5obc",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -486,12 +418,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-em9ib37",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "文件剪贴板"
+									"Data": "不能通过剪贴板传递文件，也不能使用挂件"
 								}
 							]
 						}
@@ -506,7 +438,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-dir6dv4",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -514,40 +446,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-z98z7dm",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "依赖客户端本地路径或服务器绝对路径的操作，例如在文件管理器中显示，以及按路径拖入或打开文件；通过文件选择器进行普通资源上传仍可用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260903150000-5k7d57t",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903150000-5k7d57t",
-						"updated": "20260908082237"
-					},
-					"Children": [
-						{
-							"ID": "20260903150000-4p58ioe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903150000-4p58ioe",
-								"updated": "20260908082237"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "默认不支持桌面端插件、集市和自定义外观；可通过上述信任参数开启远程插件、集市、自定义主题、图标、字体和代码片段，小部件仍不可用"
+									"Data": "不能按本机路径或服务器绝对路径拖入、打开或定位文件。仍可通过文件选择器上传资源"
 								}
 							]
 						}
@@ -562,7 +466,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-c5tbiz0",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -570,40 +474,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-0ptz2p4",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "HTML 和 SVG 块和数据库模板中的脚本不会执行，iframe 块不可用；图表、图形和数学公式等渲染结果会进行安全净化"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260903150000-up6xjxo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903150000-up6xjxo",
-						"updated": "20260914193156"
-					},
-					"Children": [
-						{
-							"ID": "20260903150000-zblcgsf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903150000-zblcgsf",
-								"updated": "20260914193156"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "仅支持锁屏密码登录，不支持 OIDC 登录"
+									"Data": "HTML 块、SVG 块和数据库模板中的脚本不会执行，iframe 块不可用。思源会过滤图表、图形和公式渲染结果中的不安全内容"
 								}
 							]
 						}
@@ -645,7 +521,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-7xhnjdi",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -654,21 +530,6 @@
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260903150000-15zokfv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260903150000-15zokfv",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "指定服务器地址"
-				}
-			]
 		},
 		{
 			"ID": "20260903150000-y92771v",
@@ -690,6 +551,20 @@
 				{
 					"Type": "NodeText",
 					"Data": " 启动。桌面端仍在运行时，再次启动不会切换当前连接。"
+				}
+			]
+		},
+		{
+			"ID": "20260908082237-t1800dj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908082237-t1800dj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "命令行授权只适用于本次启动指定的服务器。它与界面中保存的权限相互独立，也不会自动加到开机启动参数中。要撤销授权，请完全退出桌面端，去掉相应的信任参数再启动。"
 				}
 			]
 		}

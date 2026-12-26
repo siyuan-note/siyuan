@@ -5,9 +5,9 @@
 	"Properties": {
 		"icon": "1f451",
 		"id": "20261122113000-7iyacyz",
-		"title": "Привилегии подписки",
+		"title": "Подписка и разовая покупка",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-uguzhmq",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -67,7 +67,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-0m9ehzh",
-						"updated": "20261217152720"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -75,7 +75,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-olt92bx",
-								"updated": "20261217152720"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -87,7 +87,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-elu1jwb",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Функциональные возможности"
+									"TextMarkTextContent": "Платные функции"
 								},
 								{
 									"Type": "NodeText",

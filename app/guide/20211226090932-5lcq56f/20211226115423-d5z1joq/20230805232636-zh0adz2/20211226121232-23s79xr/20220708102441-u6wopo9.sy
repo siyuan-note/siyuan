@@ -6,7 +6,7 @@
 		"id": "20220708102441-u6wopo9",
 		"title": "資料備份",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708102537-lsmjxx1",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -72,7 +72,7 @@
 			},
 			"Properties": {
 				"id": "20220708102537-lutxvpc",
-				"updated": "20261201173238"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -224,7 +224,7 @@
 					},
 					"Properties": {
 						"id": "20220708102537-0brwezi",
-						"updated": "20260914101605"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -232,7 +232,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708102537-4xk5q47",
-								"updated": "20260914101605"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -242,7 +242,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "本地快照"
+									"TextMarkTextContent": "本機快照"
 								},
 								{
 									"Type": "NodeText",
@@ -294,7 +294,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220708102537-j2xycr8",
-				"updated": "20220708103020"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -306,7 +306,7 @@
 					},
 					"Properties": {
 						"id": "20220708102537-w8khcax",
-						"updated": "20220708103020"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -314,15 +314,34 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708102537-xdsgtjr",
-								"updated": "20220708103020"
+								"updated": "20261226081200"
 							},
 							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "依"
+								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226121454-8ay5lbb",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "忽略文件"
+									"TextMarkTextContent": "忽略規則"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "排除的檔案不會納入快照。使用按需下載時，請一併確認 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260905184908-43b5is5",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "資源檔案下載"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 狀態"
 								}
 							]
 						}
@@ -337,7 +356,7 @@
 					},
 					"Properties": {
 						"id": "20220708102537-xw0riay",
-						"updated": "20220708102537"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -345,12 +364,19 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220708102537-02we8z4",
-								"updated": "20220708102537"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "雲端最多支援儲存 12 個資料快照"
+									"Data": "思源官方雲端最多保留 12 個手動上傳的備份快照，其他限制請見 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220105101348-corstqc",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "限制"
 								}
 							]
 						}

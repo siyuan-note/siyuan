@@ -6,28 +6,9 @@
 		"id": "20201204181006-7bkppue",
 		"title": "模板片段",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210428214921-3rfhrt6",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210428214921-3rfhrt6",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20210104091309-h61sdjr",
 			"Type": "NodeParagraph",
@@ -65,12 +46,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-ondpuxv",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "创建模板"
+					"Data": "复用会议记录格式"
 				}
 			],
 			"HeadingLevel": 2
@@ -94,7 +75,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-3p1qllh",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -117,40 +98,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，为模板命名并选择保存位置。以后可以在模板管理中修改和预览，也可以修改原文档后重新导出。"
-				}
-			]
-		},
-		{
-			"ID": "20210104091309-h71ogwf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104091309-h71ogwf",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "插入模板"
-				}
-			]
-		},
-		{
-			"ID": "20210104091309-l9wcdtk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104091309-l9wcdtk",
-				"updated": "20250115153028"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在要插入模板的位置输入 "
+					"Data": "。以后在新文档中输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -159,50 +107,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，选择「模板」并搜索模板名称。"
-				}
-			]
-		},
-		{
-			"ID": "20261128144007-drp4ii0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144007-drp4ii0",
-				"updated": "20261128144007"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "若模板包含数据库，请先阅读下面的副本模式；联网模板的授权说明在本章参考部分。"
-				}
-			]
-		},
-		{
-			"ID": "20260922175505-xgufvef",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260922175505-xgufvef",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "模板管理"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260922175505-uy1blur",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260922175505-uy1blur",
-				"updated": "20260922175505"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击模板或文件夹旁的更多按钮，可以重命名、移动或删除该条目。桌面端也可以右键打开同一菜单。移动端编辑页提供当前模板的更多按钮。"
+					"Data": "，搜索并插入这个模板。修改原来的会议记录不会自动更新模板，需要重新导出。"
 				}
 			]
 		},
@@ -211,12 +116,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-trnfvug",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "预览时可以指定一篇文档，看看模板会怎样使用它的标题、日期等信息。预览不会改动文档。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主菜单"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "模板管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可以指定一篇文档，预览模板会如何使用它的标题、日期等信息。预览不会修改文档，但"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261030003500-xwa7tv2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "联网模板"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "可能会发送请求。"
 				}
 			]
 		},
@@ -225,26 +159,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-7isxnce",
-				"updated": "20260922175505"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "要回到原文档，点预览按钮旁或条目菜单中的「打开导出模板的文档」。模板需保留原文档 ID，且当前工作空间仍能访问这篇文档。修改并重新导出后，再打开模板管理即可看到新版本。"
-				}
-			]
-		},
-		{
-			"ID": "20260922175505-oqrt5k3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260922175505-oqrt5k3",
-				"updated": "20260922175505"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "打开导出模板的文档"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "移动端从编辑页返回时显示模板列表，再次返回退出模板管理。离开有未保存修改的编辑页时需要确认，取消后保留当前内容。"
+					"Data": " 需要模板保留原文档 ID，且当前工作空间仍能访问原文档。"
 				}
 			]
 		},
@@ -254,12 +179,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260904022100-7ay9g5b",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存模板中的数据库"
+					"Data": "模板中的数据库要独立还是共用？"
 				}
 			]
 		},
@@ -268,12 +193,76 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260904022100-t5w801p",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果每次开会都要一份独立的任务表，保留默认的「创建完整副本」即可。新表会移除块级上下文筛选，之后和原表互不影响。要让多个项目共用一张任务表，选「创建镜像副本」，新旧表会共享数据和视图设置，并保留上下文筛选。比如，把「项目」关联字段的筛选条件设为「包含任一 - 当前文档」，每篇项目文档就只显示自己的任务。这个选择适用于模板里的所有数据库。使用镜像副本时，目标文档必须能访问源数据库，不能跨加密范围插入。"
+					"Data": "每次开会都需要独立的任务表时，保留默认的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "创建完整副本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。新表会移除依赖当前块的筛选条件，之后与原表互不影响。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nss67ml",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nss67ml",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要共用一张任务表，选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "创建镜像副本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。镜像共享数据和视图设置，并保留上下文筛选。例如，将「项目」关联字段的筛选条件设为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含任一"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "当前文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，每篇项目文档里就只显示自己的任务。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-4sdk9b0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-4sdk9b0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择的方式适用于模板中的所有数据库。插入镜像时，目标文档必须能访问原数据库，且不能跨加密范围。"
 				}
 			]
 		},
@@ -283,7 +272,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830143000-tplcn01",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -320,6 +309,29 @@
 			]
 		},
 		{
+			"ID": "20261024161058-djqf5g2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161058-djqf5g2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "示例会新建「资料」和「复盘」，并在「资料」下创建「摘录」。试用前，请先在当前模板包中创建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/material.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，或将代码中的路径改为已有的模板路径。"
+				}
+			]
+		},
+		{
 			"ID": "20260830143000-tplcn03",
 			"Type": "NodeCodeBlock",
 			"IsFencedCodeBlock": true,
@@ -343,29 +355,6 @@
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261024161058-djqf5g2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-djqf5g2",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "示例会新建「资料」和「复盘」，并在「资料」下创建「摘录」。试用前，请先在当前模板包中创建 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，或将代码中的路径改为已有的模板路径。"
 				}
 			]
 		},
@@ -525,56 +514,17 @@
 			]
 		},
 		{
-			"ID": "20210131162925-p51ey8q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210131162925-p51ey8q",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "上架模板集市"
-				}
-			]
-		},
-		{
-			"ID": "20221114172717-fu9oalt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20221114172717-fu9oalt",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "请参考"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "社区集市仓库"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
 			"ID": "20210104091309-fhb549c",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104091309-fhb549c",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：变量、函数与联网模板"
+					"Data": "变量和函数"
 				}
 			]
 		},
@@ -625,7 +575,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091309-mvyh081",
-				"updated": "20241008201610"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -644,7 +594,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
+					"TextMarkAHref": "https://masterminds.github.io/sprig/",
 					"TextMarkTextContent": "Sprig 帮助文档"
 				},
 				{
@@ -2258,19 +2208,19 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261030003500-xwa7tv2",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
 					"Data": "从外部接口读取数据"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261030003500-cgwlge5",
@@ -2355,6 +2305,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-kf7un0l",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-kf7un0l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "联网许可的范围"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261030003500-z65wnaq",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -2397,18 +2362,71 @@
 			]
 		},
 		{
-			"ID": "20261030003500-q47v9tf",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-p1g73jt",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261030003500-q47v9tf",
-				"updated": "20261103231923"
+				"id": "20261226081200-p1g73jt",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一次执行中，数据范围和凭据都相同的重复请求会复用结果。普通模板最多发出 32 个请求，数据库模板最多 1024 个，重定向也计入次数。每次执行最多调用函数 1024 次。单个响应最多 1 MiB，所有响应合计最多 8 MiB，模板输出也不能超过 8 MiB。联网总时长上限为 30 秒，执行上限为 2 分钟，等待确认最多 1 分钟。请避免长时间没有联网或输出的循环。"
+					"Data": "请求和执行限制"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261030003500-q47v9tf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261030003500-q47v9tf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每次执行最多调用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 1024 次。相同数据范围内，网址、请求头和超时设置都相同的请求会复用结果，仍计入调用次数。实际发出的请求最多 32 个，数据库模板最多 1024 个。每个请求最多跟随 3 次重定向，每次重定向也占用请求额度。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-tqbgcuw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tqbgcuw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "单个响应最多 1 MiB，所有响应合计最多 8 MiB，模板输出最多 8 MiB。每次执行最多 2 分钟，其中联网总时长不超过 30 秒，等待确认最多 1 分钟。请避免长时间没有联网或输出的循环。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ghjpxsf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-ghjpxsf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "数据库字段何时更新？"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261103231923-zeeo38h",
@@ -2481,6 +2499,45 @@
 				{
 					"Type": "NodeText",
 					"Data": " 查看原因。超出限额或执行中断时，不会插入结果。新建的日记仍会保留，但不会自动重试正文模板。数据库属性面板沿用同样的联网许可，打开字段编辑器时不会取数，保存后才会重新计算。单个字段出错时，其他字段仍能正常显示。取消执行或锁定笔记本后，结果会被丢弃。"
+				}
+			]
+		},
+		{
+			"ID": "20210131162925-p51ey8q",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210131162925-p51ey8q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "上架模板集市"
+				}
+			]
+		},
+		{
+			"ID": "20221114172717-fu9oalt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20221114172717-fu9oalt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "请参考"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+					"TextMarkTextContent": "社区集市仓库"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		}

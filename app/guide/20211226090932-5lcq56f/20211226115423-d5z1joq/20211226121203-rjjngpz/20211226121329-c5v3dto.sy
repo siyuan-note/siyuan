@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226121329-c5v3dto",
-		"title": "Kernel API",
+		"title": "核心 API",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161816-66bm2wc",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "腳本和外部工具可以透過 HTTP 介面讀寫思源的文件、內容區塊和資源檔案。呼叫前請啟動思源，並按介面要求提供 API Token。"
+					"Data": "指令碼和外部工具可以透過 HTTP 介面讀寫文件、區塊和資源檔案。請先啟動思源，依"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122523-rl8356a",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "在瀏覽器上使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "的說明取得存取網址。"
 				}
 			]
 		},
@@ -28,12 +39,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-ldw4g9q",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要檢查連線，可以在瀏覽器裡開啟思源的存取地址，在主機名和連接埠號後加上 "
+					"Data": "在存取網址後加上 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -42,7 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。傳回結果中的 "
+					"Data": "，回傳結果中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -51,7 +62,75 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 就是目前核心版本。更多介面和引數見下方文件。"
+					"Data": " 就是核心版本。這個介面不需要權杖，只能用來檢查連線。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zg10oof",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zg10oof",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "需要鑑權時，請從 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "鑑權"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "登入與權杖"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API token"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 取得權杖，在請求標頭中填入 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Authorization: Token &lt;權杖&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，將 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "&lt;權杖&gt;"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 換成實際值。權杖具有管理員權限，請勿寫入公開指令碼、連結或日誌。"
 				}
 			]
 		},
@@ -70,14 +149,6 @@
 					"TextMarkAHref": "https://github.com/siyuan-note/siyuan/blob/dev/docs/API.md"
 				}
 			]
-		},
-		{
-			"ID": "20211226122348-5t303hg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226122348-5t303hg",
-				"updated": "20211226122348"
-			}
 		},
 		{
 			"ID": "20260804225003-apitw01",

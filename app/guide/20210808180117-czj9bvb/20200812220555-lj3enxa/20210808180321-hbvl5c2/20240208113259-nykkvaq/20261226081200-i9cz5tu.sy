@@ -1,0 +1,709 @@
+{
+	"ID": "20261226081200-i9cz5tu",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f5c2",
+		"title": "自动收集内容块",
+		"type": "doc",
+		"id": "20261226081200-i9cz5tu",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261015141042-ux38r6d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-ux38r6d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "比如要把不同笔记里标了「待读」的段落集中到一份清单，在目标数据库的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自动化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中添加规则，触发条件选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "普通块符合条件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。符合条件的段落会绑定到数据库，原文留在原处。要把以前写的段落也加进来，请用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261024163013-quufwgx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "补收。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-33obidb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-33obidb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "监听范围和条件"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024164212-zagpzd9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-zagpzd9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每条规则最多监听 32 个笔记本或文档。块只要落在任一范围内，就会按规则检查。要收集上例中的段落，把块类型设为段落，标签设为「待读」，收集对象选「标签所在块」，再启用规则。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-h4vcbhu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-h4vcbhu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "块类型、标签和自定义属性可以一起用，所选的各类条件都要满足。块类型匹配任意一种即可。标签和属性默认各自要「全部满足」，也可以分别改成「任一满足」。标签首尾的空格和重复的标签会被忽略。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nbuy62c",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-nbuy62c",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "子文档的范围"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261020211145-i92h6in",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020211145-i92h6in",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "默认会检查选中的文档和它的全部子文档。想只收集直接子文档里的块，把 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "子文档深度"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 限为 1 层，再关闭 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "包含所选文档自身"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。设为 2 层会再往下找一级。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-jea9mdr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-jea9mdr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同一条规则中的所有文档共用深度和是否包含自身的设置。直接选中的笔记本不受这两项设置影响。"
+				}
+			]
+		},
+		{
+			"ID": "20261022092813-5tt0fe5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022092813-5tt0fe5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "仅当前文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 又排除文档自身时，这个范围内没有可收集的块。如果还选中了这篇文档所在的笔记本，其中的块仍在笔记本的收集范围内。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-y094f6y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-y094f6y",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更改范围只影响后续收集。要补收已有内容或移出不再匹配的条目，请用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261024163013-quufwgx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0ga3f8s",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-0ga3f8s",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "收集引用指定笔记的块"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261026103001-owfyyeu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026103001-owfyyeu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "想收集引用某篇笔记的块时，可以把笔记的块 ID 或块链接粘贴到引用目标中，或选「当前文档」。所有镜像共用保存时的目标 ID。引用文档内部的块也算，引用子文档不算。只收集正文里的块引用，普通链接、嵌入块和数据库富文本字段里的引用不在范围内。"
+				}
+			]
+		},
+		{
+			"ID": "20261026103001-quehwxj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026103001-quehwxj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用来源沿用反链的归并规则。例如，列表项、引述块、提示块或超级块中的引用可能会收集整个容器。文档或标题下的首段如果只有块引用，可能收集该文档或标题。类型和属性按归并后的块判断，标签按写有引用的块判断。指定引用目标后，「收集对象」暂时失效，清空目标即可恢复。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-z158iff",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-z158iff",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按自定义属性筛选"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261021135332-xudc33f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021135332-xudc33f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "按名称筛选时，「等于」要求完整名称，如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-state"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。「包含」可省略 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dailynote"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 能匹配 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-dailynote-20261021"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。正则表达式使用 Go 语法，匹配完整名称，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "^custom-dailynote-[0-9]{8}$"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-wxv43jk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-wxv43jk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "属性名默认按「等于」匹配，规则最长 256 字节，无效的正则表达式无法保存。属性值可以要求相等或包含指定文字。名称和值都区分大小写，两项条件必须在同一条自定义属性上匹配。「存在」和「不存在」只检查有没有匹配的属性名。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-earatc9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-earatc9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择收集对象"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017204817-4ocp9jq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017204817-4ocp9jq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，「待读」标签在列表项的首个内容块中。如果列表项的类型和属性符合条件，默认收集整个列表项。否则，思源会检查标签所在块是否符合条件。即使同时选择了段落和列表项，也只收集一次。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-rgw01bd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-rgw01bd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只想收集带标签的块，选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "标签所在块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "容器块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会向上找最近的、类型和属性都符合条件的容器。多个块指向同一容器时只收集一次。要把文档作为容器，请明确选中文档类型。"
+				}
+			]
+		},
+		{
+			"ID": "20261017195341-0qeydtk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017195341-0qeydtk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "块类型留空时不限制类型。选中主类型会替换已选的子类型，例如选「标题」会包含 H1 到 H6。列表和列表项要分别指定，也可细分为有序、无序或任务。提示块可按内置或自定义类型筛选。"
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-4c491yc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-4c491yc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要求「全部满足」时，所有标签都要出现在同一个块里。列表项按首段的标签判断，只有明确选中段落类型时，首段才单独参与匹配。没有标签条件时，「收集对象」不起作用。可以在预览中确认最终会收集哪个块。"
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-dk7mh7v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-dk7mh7v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "首次匹配时，思源会新建条目。字段初始值可用固定值或模板，日期还可以用触发时间。以后修改原文、移出监听范围、更改收集对象、停用或删除规则，已有条目的绑定和字段值都会保留。再次匹配时仍沿用原条目。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-n8h81wp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-n8h81wp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "删除标签或块引用时"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261102195537-f6c3ww2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102195537-f6c3ww2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "删除标签或正文中的块引用时，如果有自动收集的条目因此不再符合规则，思源会列出受影响的数据库和条目数，默认勾选这些数据库。手动添加或仍符合条件的条目会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-usxjulg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-usxjulg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移出条目会一起删除它的字段值，原笔记仍在。想保留全部条目，就只删除标签或引用。想同时移出部分条目，请取消勾选要保留条目的数据库，再确认「同时移出所选条目」。取消会放弃整个操作，撤销可一起恢复标签或引用、条目和字段值。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-quufwgx",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-quufwgx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "补收已有内容和清理条目"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261015141042-7sdwuop",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-7sdwuop",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "启用或修改规则时，思源不会自动收集已有的内容。请在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自动化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "规则匹配"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中预览已启用的规则。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收集本页匹配块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只添加当前页中尚未收集的块。每页最多 100 个，需填写的初始字段较多时可能更少。"
+				}
+			]
+		},
+		{
+			"ID": "20261015141042-jtlpv7x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-jtlpv7x",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自动化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "收集管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择「数据库条目」，可以检查手动添加和自动收集的条目。符合任一已启用的普通块收集规则就算匹配。结果分为「符合规则」「不符合规则」和「无法判断」，首次打开时优先显示不符合规则的条目。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-vbdz9lj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-vbdz9lj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "移出本页不匹配条目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会重新核对当前页，批量移出确认不再匹配的条目。「无法判断」会列出原因，只能逐条移出。读取或鉴权失败时，原数据会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-o7w75jo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-o7w75jo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移出条目会删除它的字段值，原文仍在。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "撤销移出"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "可以恢复原条目、字段值和顺序，但不能重建已丢失的源块。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "重新收集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "会创建新条目，原来的字段值不会恢复。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-cryw087",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-cryw087",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "何时触发收集？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261015141042-8gdn7c9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261015141042-8gdn7c9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新增或复制块、修改正文或属性、套用内容模板、全局替换，或把块和文档移入监听范围时，都会触发检查。移动或复制文档时，子文档也会检查。导入 Markdown 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".sy"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、同步、恢复历史、撤销和重做不会触发收集。自动操作也不会触发其他规则。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wkuxp0t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wkuxp0t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "临时关闭笔记本不影响规则。删除笔记本后，思源会在下次检查时停用相关规则。调整范围后可重新启用。加密笔记本中的块只能收集到同一笔记本内的数据库，预览或编辑规则前请先解锁。"
+				}
+			]
+		},
+		{
+			"ID": "20261110124116-034b559",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110124116-034b559",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "只要还有一个镜像，自动收集就会继续。删除最后一个数据库块或它所在的文档后，收集停止，数据库和规则仍会保留。撤销删除后，从下一次编辑开始恢复收集，中间漏掉的内容需要手动补收。"
+				}
+			]
+		}
+	]
+}

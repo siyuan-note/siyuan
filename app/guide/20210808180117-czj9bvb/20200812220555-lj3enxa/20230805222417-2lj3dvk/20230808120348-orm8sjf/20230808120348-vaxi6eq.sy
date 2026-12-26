@@ -6,24 +6,9 @@
 		"id": "20230808120348-vaxi6eq",
 		"title": "微信提醒",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230808120348-xn6zn6o",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230808120348-xn6zn6o",
-				"updated": "20220119225836"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20230808120348-cukxubh",
 			"Type": "NodeParagraph",
@@ -153,7 +138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-n6646qy",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -170,7 +155,7 @@
 			},
 			"Properties": {
 				"id": "20230808120348-gwrvws3",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -330,7 +315,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-fvenayo",
-						"updated": "20261201155052"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -338,7 +323,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-87fve0i",
-								"updated": "20261201155052"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -352,7 +337,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "，设定未来的日期和时间。要取消提醒，请再次打开这个窗口，选择 "
+									"Data": "，指定未来的日期和时间。要取消提醒，请重新打开该块的提醒设置并选择 "
 								},
 								{
 									"Type": "NodeTextMark",

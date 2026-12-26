@@ -6,24 +6,9 @@
 		"id": "20261122113000-opvetg2",
 		"title": "Виджеты",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-qe3728x",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-qe3728x",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-63i336w",
 			"Type": "NodeParagraph",
@@ -35,21 +20,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Виджет — небольшой инструмент, который можно вставить в заметку как блок. Виджеты могут читать и менять данные через API."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-3qciu8l",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-3qciu8l",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Способ использования"
 				}
 			]
 		},
@@ -104,66 +74,23 @@
 			]
 		},
 		{
-			"ID": "20261122113000-sdb7qsp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-sdb7qsp",
-				"updated": "20261128154110"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы изменить размер виджета, потяните за край или правый нижний угол."
-				}
-			]
-		},
-		{
-			"ID": "20261128154110-mc7qi5e",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128154110-mc7qi5e",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справка для разработчиков"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128154110-awgh492",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128154110-awgh492",
-				"updated": "20261128154110"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Файлы виджетов устанавливаются в рабочее_пространство/data/widgets/. Ядро SiYuan предоставляет их, а редактор отображает через iframe."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-rnm459j",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rnm459j",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Виджет отображается внутри документа и подходит для интерактивного инструмента в заметке. О том, как добавить команду в меню приложения или панель на боковую ленту, см. "
+					"Data": "Для добавления команд меню или панелей используйте "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-maoruzg",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Плагины"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "плагин"
 				},
 				{
 					"Type": "NodeText",
@@ -174,15 +101,29 @@
 		{
 			"ID": "20261122113000-4mytkaj",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-4mytkaj",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Публикация в маркете виджетов"
+					"Data": "Разработка и публикация виджета"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-awgh492",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128154110-awgh492",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Файлы виджетов устанавливаются в рабочее_пространство/data/widgets/. Ядро SiYuan предоставляет их, а редактор отображает через iframe."
 				}
 			]
 		},
@@ -191,22 +132,33 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-y9s8f2d",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "См. "
+					"Data": "Пример можно найти в "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "репозиторий маркета сообщества"
+					"TextMarkAHref": "https://github.com/siyuan-note/widget-sample",
+					"TextMarkTextContent": "siyuan-note/widget-sample"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": ", а требования к публикации — в разделе «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-p3wz95s",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Разработка расширений"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
 				}
 			]
 		}

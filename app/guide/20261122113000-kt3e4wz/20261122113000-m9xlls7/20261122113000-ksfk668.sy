@@ -7,7 +7,7 @@
 		"id": "20261122113000-ksfk668",
 		"title": "Редактор",
 		"type": "doc",
-		"updated": "20261128142325"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142325-o4odxto",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -53,12 +53,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142325-tsu02p5",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "О перемещении абзацев и смене типа блока см. раздел «Выбор и операции с блоками содержимого». О форматировании текста см. раздел «Элементы форматирования»."
+					"Data": "Перетащите значок блока слева от абзаца, чтобы переместить его целиком. Через меню значка можно превратить абзац в заголовок, список или другой тип блока."
 				}
 			]
 		},
@@ -131,6 +131,23 @@
 			]
 		},
 		{
+			"ID": "20261226081200-2t5seev",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-2t5seev",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-rzapzkm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Интеллект-карты"
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-0nb8cha",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -153,7 +170,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cofugyx",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -163,71 +180,16 @@
 			]
 		},
 		{
-			"ID": "20261122113000-7xzhhng",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-7xzhhng",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Проверка орфографии"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " включите эту функцию. Орфографические ошибки подчёркиваются волнистой линией."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-xlmcdl6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-xlmcdl6",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На компьютере щёлкните правой кнопкой по подчёркнутому слову, чтобы выбрать исправление или добавить слово в словарь."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-vty87lb",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-vty87lb",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В браузере: включите проверку орфографии в настройках браузера и выберите язык. В Chrome удерживайте "
+					"Data": "Если вы работаете в Chrome, выберите языки проверки орфографии в настройках браузера. Удерживая "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -236,21 +198,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и нажмите правой кнопкой мыши на подчёркнутое слово для вызова встроенного меню браузера."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-jiy6s1p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-jiy6s1p",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если подчёркивания не видны, щёлкните по тексту и немного подождите."
+					"Data": ", щёлкните правой кнопкой мыши по подчёркнутому слову, чтобы увидеть варианты исправления."
 				}
 			]
 		},
@@ -260,7 +208,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-gmse5nz",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -274,7 +222,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-lcotswr",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -302,6 +250,15 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Управление"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Видимость и порядок меню и кнопок"
 				},
 				{
@@ -311,277 +268,11 @@
 			]
 		},
 		{
-			"ID": "20261122113000-ssb210h",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-ssb210h",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обратные ссылки внизу документа"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-0bm0qse",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-0bm0qse",
-				"updated": "20261128142325"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Включите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Редактор"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Двусторонние ссылки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать панель обратных ссылок внизу документа"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы видеть обратные ссылки и упоминания в конце документа. Пустая панель скрыта. Параметр "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Размер шрифта текста обратных ссылок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " на той же странице задаёт размер развёрнутого текста. Значение 0 возвращает стандартный размер."
-				}
-			]
-		},
-		{
-			"ID": "20261128142325-egxpqdq",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142325-egxpqdq",
-				"updated": "20261128142325"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Структура документа"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-uvekc9a",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 42,
-				"Padding": 2,
-				"Marker": "Kg==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20261122113000-uvekc9a",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-2emetup",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-2emetup",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-6myv522",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-6myv522",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Абзацы, изображения и списки можно перемещать как отдельные блоки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-lcmw9gg",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-lcmw9gg",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-6nxnxwq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-6nxnxwq",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Вложенные пункты списка можно показывать с отступом или на одном уровне с родительским пунктом"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-vamozil",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-vamozil",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wd7873m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wd7873m",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы видеть только один раздел, сфокусируйтесь на его заголовке"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-tb0mmbx",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-tb0mmbx",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-12c8k8w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-12c8k8w",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Длинные документы загружаются по частям по мере прокрутки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-tvar060",
-					"Type": "NodeListItem",
-					"Data": "*",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Padding": 2,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-tvar060",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-91cuhiq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-91cuhiq",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы разместить два блока рядом, перетащите один из них за значок влево или вправо от другого"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-3cn6f5o",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-3cn6f5o",
-				"updated": "20261128142325"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -634,16 +325,286 @@
 			]
 		},
 		{
-			"ID": "20261122113000-3qkfls3",
+			"ID": "20261226081200-4pg7w37",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-3qkfls3",
-				"updated": "20261128142325"
+				"id": "20261226081200-4pg7w37",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы сократить список результатов поиска ссылок, в разделе "
+					"Data": "Чтобы перенести свой профиль на другое устройство, экспортируйте его, затем импортируйте и включите на другом устройстве. Импорт добавляет профиль, сохраняя прежние профили и текущий выбор."
+				}
+			]
+		},
+		{
+			"ID": "20261128142325-egxpqdq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128142325-egxpqdq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Структура документа"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-uvekc9a",
+			"Type": "NodeList",
+			"ListData": {
+				"Tight": true,
+				"BulletChar": 42,
+				"Padding": 2,
+				"Marker": "Kg==",
+				"Num": -1
+			},
+			"Properties": {
+				"id": "20261122113000-uvekc9a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-vamozil",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261122113000-vamozil",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-wd7873m",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-wd7873m",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Вынесите раздел в отдельный документ или "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-oey5dc8",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "объедините два документа"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-tb0mmbx",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261122113000-tb0mmbx",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-12c8k8w",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-12c8k8w",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Отобразите иерархию разделов с помощью "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-sourmld",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "автоматической нумерации заголовков"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-tvar060",
+					"Type": "NodeListItem",
+					"Data": "*",
+					"ListData": {
+						"Tight": true,
+						"BulletChar": 42,
+						"Padding": 2,
+						"Marker": "Kg==",
+						"Num": -1
+					},
+					"Properties": {
+						"id": "20261122113000-tvar060",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-91cuhiq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-91cuhiq",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Чтобы разместить два блока рядом, перетащите один из них за значок влево или вправо от другого"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-v0xydhj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-v0xydhj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтение длинных документов"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-oey0uxr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-oey0uxr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы прочитать один раздел, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-kngxm6u",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "сфокусируйтесь на его заголовке"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Переходить между заголовками можно через панель структуры. При перетаскивании заголовка перемещается весь раздел."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-g2uhsgf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-g2uhsgf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan загружает длинные документы частями. Чтобы выделить текст, часть которого ещё не загружена, выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Загрузить всё содержимое"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Если вы часто возвращаетесь к прочитанному, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Сохранить загруженный контент"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " уменьшит число повторных загрузок, но потребует больше памяти."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-w54s40i",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-w54s40i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Как избежать случайных правок"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-bfjhf5o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-bfjhf5o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы по умолчанию блокировать редактирование текста всех документов, включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -657,38 +618,61 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ссылки"
+					"TextMarkTextContent": "Поведение"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " своей схемы скройте ненужные команды "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Новый документ"
+					"TextMarkTextContent": "Режим только для чтения"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", "
+					"Data": ". Для одного документа оставьте эту настройку выключенной и выберите в нём "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Создать под документ"
+					"TextMarkTextContent": "Больше"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " или "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Выбрать расположение и создать документ"
+					"TextMarkTextContent": "Режим только для чтения"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Включить"
 				},
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wvpxe69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wvpxe69",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Блокировка защищает от случайного ввода в редакторе. По-прежнему можно изменять названия документов, выполнять массовую замену и вносить изменения через API."
 				}
 			]
 		}

@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20201210103036-1x3vm8t",
-		"title": "文档块和标题块的转换",
+		"title": "文档、标题和列表项之间的转换",
 		"type": "doc",
-		"updated": "20261128144007"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -138,7 +138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210104090801-tojy8es",
-				"updated": "20260426175446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -152,11 +152,25 @@
 			]
 		},
 		{
+			"ID": "20261226081200-cdrviey",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cdrviey",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "原文档有子文档时，请先把子文档移到别处。笔记本本身的顶层文档不能转成标题。涉及加密笔记本时，只能在同一本已解锁的笔记本内转换。"
+				}
+			]
+		},
+		{
 			"ID": "20210104090801-q0rn7el",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090801-q0rn7el",
-				"updated": "20260426175446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -170,7 +184,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，把文档拖到另一篇文档里。松开鼠标的位置决定了新标题的层级。"
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "），把文档拖进另一篇文档的正文。松开后，原文档会并入目标文档，在文档树中不再单独列出。"
 				}
 			]
 		},
@@ -187,7 +210,8 @@
 				"Num": 1
 			},
 			"Properties": {
-				"id": "20210104090801-3ousg98"
+				"id": "20210104090801-3ousg98",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -204,19 +228,21 @@
 						"Num": 1
 					},
 					"Properties": {
-						"id": "20210104090801-6whvehe"
+						"id": "20210104090801-6whvehe",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-lve2bd1",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-lve2bd1"
+								"id": "20210302223313-lve2bd1",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "拖到标题上，新标题会插在它下面，与它同级"
+									"Data": "拖到标题处，新标题与它同级"
 								}
 							]
 						}
@@ -260,12 +286,13 @@
 			"ID": "20210104090801-e7sxz6z",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210104090801-e7sxz6z"
+				"id": "20210104090801-e7sxz6z",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "文档块转换为标题块后："
+					"Data": "合并后，标题和正文按以下方式排列。"
 				}
 			]
 		},
@@ -279,7 +306,8 @@
 				"Num": -1
 			},
 			"Properties": {
-				"id": "20210104090801-2ddk3ds"
+				"id": "20210104090801-2ddk3ds",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -293,19 +321,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-jz1znbt"
+						"id": "20210104090801-jz1znbt",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-cdy6sgh",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-cdy6sgh"
+								"id": "20210302223313-cdy6sgh",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "原文档名将变为标题名"
+									"Data": "文档标题及其行内格式会保留，文档标签移到新标题下方"
 								}
 							]
 						}
@@ -323,19 +353,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-ndykhp0"
+						"id": "20210104090801-ndykhp0",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-vjvzwqe",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-vjvzwqe"
+								"id": "20210302223313-vjvzwqe",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "调整层级时，思源把原文档名当作一级标题"
+									"Data": "原文中层级最高的标题排在新标题的下一级"
 								}
 							]
 						}
@@ -353,19 +385,21 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20210104090801-b2nqr6d"
+						"id": "20210104090801-b2nqr6d",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20210302223313-i6rh8oh",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20210302223313-i6rh8oh"
+								"id": "20210302223313-i6rh8oh",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "原文档内的各标题层级会根据插入位置进行调整"
+									"Data": "其余标题按相同幅度调整，最深为六级"
 								}
 							]
 						},
@@ -380,7 +414,8 @@
 								"Num": -1
 							},
 							"Properties": {
-								"id": "20210104090801-1q24tjm"
+								"id": "20210104090801-1q24tjm",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -395,19 +430,21 @@
 										"Num": -1
 									},
 									"Properties": {
-										"id": "20210104090801-036y0g8"
+										"id": "20210104090801-036y0g8",
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
 											"ID": "20210302223313-des2ctj",
 											"Type": "NodeParagraph",
 											"Properties": {
-												"id": "20210302223313-des2ctj"
+												"id": "20210302223313-des2ctj",
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "例如，拖到二级标题上，文档名会变成二级标题，原文中的一至三级标题会变成二至四级"
+													"Data": "例如，原文用了二、三级标题。拖到二级标题处，文档标题变成二级标题，原文的二、三级标题变成三、四级"
 												}
 											]
 										}
@@ -425,19 +462,21 @@
 										"Num": -1
 									},
 									"Properties": {
-										"id": "20210104090801-3xknfkq"
+										"id": "20210104090801-3xknfkq",
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
 											"ID": "20210302223313-ls5q1hm",
 											"Type": "NodeParagraph",
 											"Properties": {
-												"id": "20210302223313-ls5q1hm"
+												"id": "20210302223313-ls5q1hm",
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "拖到这个标题下的段落上，文档名会变成三级标题，原文中的一至三级标题会变成三至五级"
+													"Data": "拖到这个二级标题下的段落上，文档标题变成三级标题，原文的二、三级标题变成四、五级"
 												}
 											]
 										}

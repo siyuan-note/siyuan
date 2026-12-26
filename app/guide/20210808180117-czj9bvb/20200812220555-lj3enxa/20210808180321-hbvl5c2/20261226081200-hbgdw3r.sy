@@ -1,0 +1,524 @@
+{
+	"ID": "20261226081200-hbgdw3r",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4c2",
+		"title": "笔记本和文档",
+		"type": "doc",
+		"id": "20261226081200-hbgdw3r",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261226081200-jb2xngq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-jb2xngq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新文档保存在哪里？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-rk2w0t4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rk2w0t4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新建文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可以为直接新建的文档和通过块引用新建的文档分别设置存放位置。要为某个笔记本单独指定路径或模板，打开该笔记本菜单中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。路径或新建文档模板留空时沿用全局设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-kudiv9m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-kudiv9m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "路径以 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 开头时，从目标笔记本的根目录算起。同一笔记本内，省略开头的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 就从当前文档算起。跨笔记本时始终从目标笔记本的根目录算起。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210110175347-2xrwoiq",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "日记"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "的路径在笔记本里单独设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-o1mtbbl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-o1mtbbl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要在笔记本首页写目录或说明，可启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "其他"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "启用顶层笔记本文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再从笔记本菜单选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "打开文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-6scmd02",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-6scmd02",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移动、排序和复制"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-fd93vdv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fd93vdv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "移动父文档时，子文档会一起移动。拖到高亮的文档行上会成为它的子文档，拖到两行之间的插入线处则与它们同级。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-rt32uom",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rt32uom",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在笔记本或父文档菜单中用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 设置下一层的排列方式。拖放位置与排序规则冲突时，可切换为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义排序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 保留拖放顺序。跨目录移动时，选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "仅移动文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可保留目标列表的排序规则，文档可能出现在别的位置。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ws9r1jy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ws9r1jy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "复制"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "带子文档创建副本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 复制一组文档时，组内的块引用和块超链接会指向副本，指向组外的链接保持不变。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "副本中的数据库与原件共用数据"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，条目仍绑定原来的块。副本中的内容块不会继承闪卡。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nrp8dxz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-nrp8dxz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "置顶常用文档"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-p6uyamc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-p6uyamc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "置顶顺序随数据同步。取消父文档的置顶后，单独置顶的子文档仍会保留。加密笔记本里的文档不能置顶。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-5mvqnzt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-5mvqnzt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "拖动前看清插入线的位置。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "在置顶区顶层调整顺序只会移动入口。展开置顶文档后，在子文档之间拖动或拖到某一行上，会改变原文档的顺序或位置。"
+				}
+			]
+		},
+		{
+			"ID": "20260922150640-fahlo11",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260922150640-fahlo11",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文档树和置顶区共用单击展开、双击打开父文档的设置。加载子文档时，再点一次箭头可取消展开。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-yv5nu7n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-yv5nu7n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文档树里找不到文档怎么办？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-wpdj48b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wpdj48b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "关闭笔记本后，文件仍保留在工作空间里，可以从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "已关闭的笔记本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 重新打开。"
+				}
+			]
+		},
+		{
+			"ID": "20261026142807-hsk7yl5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026142807-hsk7yl5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文档树会随滚动继续加载。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档树单次加载数量"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只决定每次加载多少篇文档。「最大列出数量」仍会限制标签列表和合并导出时列出的子文档数量。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-m1rsecm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-m1rsecm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "从数据库条目模板新建的文档可能启用了 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在文档树中隐藏"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。从条目打开文档，在文档的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210612224500-ywcms1m",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "自定义属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中删除值为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hidden"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 属性即可恢复显示。隐藏文档仍能通过链接访问。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-4y4o3xd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-4y4o3xd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "删除父文档也会删除它的子文档。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "删除笔记本前请先备份。误删后尽快查看"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615211733-v6rzowm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，历史记录只在保留期内可用。"
+				}
+			]
+		}
+	]
+}

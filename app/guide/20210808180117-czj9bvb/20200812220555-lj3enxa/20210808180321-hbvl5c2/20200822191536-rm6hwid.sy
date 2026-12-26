@@ -6,65 +6,21 @@
 		"id": "20200822191536-rm6hwid",
 		"title": "窗口和页签",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613204349-c97d9sh",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613204349-c97d9sh",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20260613204349-a1gj5q8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613204349-a1gj5q8",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以同时打开多篇笔记，再用页签切换。桌面端还能把两篇笔记分屏对照，或分别放到不同窗口。手机上可在页签概览中找到已打开的笔记。"
-				}
-			]
-		},
 		{
 			"ID": "20260809170000-d150748",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-d150748",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端"
-				}
-			]
-		},
-		{
-			"ID": "20260613204349-f3c4f3q",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204349-f3c4f3q",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "页签"
+					"Data": "在多个页签或窗口中对照文档"
 				}
 			]
 		},
@@ -73,12 +29,85 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144423-x7drnwr",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一篇文档可以在多个页签中打开，方便对照不同段落。"
+					"Data": "在电脑上，把页签拖到编辑区边缘可以分屏，拖出窗口可另开一个窗口，也能直接拖到已有的窗口。同一篇文档可同时打开多次，在一处编辑时，其他分屏、块预览和关系图会同步更新。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-48f9nps",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-48f9nps",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果新打开的文档替换了还没编辑过的页签，可关闭 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "页签"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在当前页签中打开"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。打开数据库条目、搜索或 PDF 时若不想自动分屏，启用同一组中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "打开页签时不分屏"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261119012733-8ab8529",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261119012733-8ab8529",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "页签融入顶栏后，可拖动新建页签按钮右侧或窗口控制按钮旁的空白处来移动窗口。鸿蒙自由窗口可拖动系统按钮左侧的空白处。"
 				}
 			]
 		},
@@ -87,63 +116,42 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-64zamsn",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "调整文档所在层级"
+					"Data": "移动页签和移动文档"
 				}
 			],
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261128144423-shq8m9s",
-			"Type": "NodeList",
+			"ID": "20260903130000-r7x3d9f",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128144423-shq8m9s",
-				"updated": "20261128144423"
+				"id": "20260903130000-r7x3d9f",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260903130000-k4m8p2a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903130000-k4m8p2a",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20260903130000-r7x3d9f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903130000-r7x3d9f",
-								"updated": "20261128144607"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "按住 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，把文档从文档面板拖到目标页签上，再放到「同级文档」或「子文档」区域"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，把文档从文档面板拖到目标页签上，再放到「同级文档」或「子文档」区域"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
-			],
-			"ListData": {}
+			]
 		},
 		{
 			"ID": "20261128144423-erubuck",
@@ -160,464 +168,35 @@
 			]
 		},
 		{
-			"ID": "20260613204349-81ggat5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204349-81ggat5",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分屏"
-				}
-			]
-		},
-		{
-			"ID": "20260613204349-dnr2xq4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613204349-dnr2xq4",
-				"updated": "20260613204349"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以左右或上下分屏。"
-				}
-			]
-		},
-		{
-			"ID": "20260613204349-ccpeaot",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204349-ccpeaot",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"ID": "20260613204349-c2y86oh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-c2y86oh",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-1buqlj3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-1buqlj3",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "把页签拖到编辑区边缘，或在页签右键菜单中选择分屏方向"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-5gf3cnp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-5gf3cnp",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-1i5qgrl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-1i5qgrl",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在页签右键菜单中选择「取消分屏」可合并当前分屏"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-373m2pl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-373m2pl",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-h1dccfo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-h1dccfo",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "也可在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "快捷键"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中为「取消分屏」设置快捷键"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-dbwyu7u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-dbwyu7u",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-d9mojy7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-d9mojy7",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在一个分屏里修改文档，其他分屏中的同一篇文档、块预览和关系图也会同步更新"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613204349-1dbfz13",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204349-1dbfz13",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "多窗口"
-				}
-			]
-		},
-		{
-			"ID": "20260613204349-je7adco",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204349-je7adco",
-				"updated": "20260613204349"
-			},
-			"Children": [
-				{
-					"ID": "20260613204349-m2dno7y",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-m2dno7y",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-znlgltr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-znlgltr",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "把页签拖出当前窗口，或在页签的右键菜单中选择「移动到新窗口」"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-4ezvemn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-4ezvemn",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-wam5e9d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-wam5e9d",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要移到已有的窗口，直接把页签拖过去"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260613204349-qlvuia3",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204349-qlvuia3",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "导航"
+					"Data": "浏览记录和阅读位置"
 				}
 			]
 		},
 		{
-			"ID": "20260613204349-ep9y21l",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260613204349-k0g4ovk",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613204349-ep9y21l",
-				"updated": "20261128144607"
+				"id": "20260613204349-k0g4ovk",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613204349-hkbgmbt",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-hkbgmbt",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-k0g4ovk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-k0g4ovk",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "工具栏的前进和后退按浏览顺序跳转，与页签排列顺序无关"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "工具栏的前进和后退按浏览顺序跳转，与页签排列顺序无关"
 				},
 				{
-					"ID": "20260613204349-2pnsf77",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-2pnsf77",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-hhl97pv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-hhl97pv",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "最近文档：使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 打开最近文档列表"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-hlfn3k6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-hlfn3k6",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-npf0oq4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-npf0oq4",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要查看当前文档所在的目录，点文档面板顶部的定位按钮"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-la3uhjb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-la3uhjb",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-9x6jtfx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-9x6jtfx",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "页签切换：使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切换到下一个编辑页签"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -626,12 +205,80 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021161724-njzetfk",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「清空」会同时清除当前工作空间在本机的最近浏览、最近打开和最近关闭记录，文档和页签的前进后退历史仍会保留。手机上可点列表顶部的垃圾桶图标。"
+					"Data": "清空最近记录会同时清除本机当前工作空间的最近浏览、最近打开和最近关闭记录。文档和页签的前进、后退记录都会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261110180000-673fb24",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110180000-673fb24",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "重新打开文档时，默认接着上次的位置阅读。关闭 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "恢复上次浏览位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，文档会从头打开。想为某篇文档单独设置，打开 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更多"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档打开位置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，选择恢复上次位置、从头打开或跟随默认设置。这个选择会随文档同步，阅读位置则由每台设备各自记录。通过块链接、搜索结果、恢复页签或前进后退打开时，仍会跳到指定位置。"
 				}
 			]
 		},
@@ -641,12 +288,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-705decd",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移动端"
+					"Data": "在手机上保留常用页签"
 				}
 			]
 		},
@@ -655,145 +302,111 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809170000-ab8f6ff",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "点屏幕顶部的页签按钮打开概览。"
-				}
-			]
-		},
-		{
-			"ID": "20260809170000-b19592f",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260809170000-b19592f",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260809170000-213e271",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-213e271",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-b169958",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-b169958",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "后退、前进和新建文档都在概览底部"
-								}
-							]
-						}
-					]
+					"Data": "在页签概览中长按常用页签，可以把它钉在顶部。关闭其他页签或全部页签时，钉住的页签会保留。要单独关闭它，长按后选择 "
 				},
 				{
-					"ID": "20260809170000-cb4e820",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-cb4e820",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-86c5866",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-86c5866",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "长按页签可将它钉在列表顶部"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "关闭"
 				},
 				{
-					"ID": "20260809170000-c42f69e",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-c42f69e",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-efb8941",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-efb8941",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "「关闭其他页签」和「关闭全部页签」都会保留钉住的页签"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260809170000-d7bd53c",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-d7bd53c",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-bc79e05",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-bc79e05",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要关闭钉住的页签，长按它并选择「关闭」"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
 			"ID": "20260613204557-mvypn09",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260613204557-mvypn09",
-				"updated": "20261128144607"
-			}
+				"updated": "20261226081200"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "启动时恢复页签"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-69ujbgk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-69ujbgk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文档"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "页签"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "启动行为"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择恢复上次的页签、恢复后显示起始页或关闭所有页签。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-2wtnqpq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-2wtnqpq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果打开新页签后旧页签消失，请检查同一组中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "页签打开最大数量"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。超出上限时，思源优先关闭最久未使用的页签，保留当前页签和钉住的页签。"
+				}
+			]
 		},
 		{
 			"ID": "20260922155242-z5t2n3l",
@@ -801,12 +414,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260922155242-z5t2n3l",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端：保存并恢复窗口布局"
+					"Data": "保存和恢复桌面窗口布局"
 				}
 			]
 		},
@@ -843,7 +456,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-xa0aak6",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -863,6 +476,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "外观"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "控制"
 				},
 				{
 					"Type": "NodeText",
@@ -893,12 +515,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-h17mu6r",
-				"updated": "20260930224728"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在新窗口中，点击置顶按钮旁的 "
+					"Data": "在新窗口中使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -907,7 +529,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 并命名。此后布局会自动保存，包括 PDF 的阅读页码。"
+					"Data": " 后，思源会自动保存布局的后续变化，包括 PDF 的阅读页码。"
 				}
 			]
 		},
@@ -948,12 +570,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-sujwuib",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要保存主窗口的布局，点击 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -962,30 +584,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 右侧的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-a7b2tuz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-a7b2tuz",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "选中已有的主窗口布局后，点 "
+					"Data": " 中，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -994,7 +593,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可恢复布局，点 "
+					"Data": " 会恢复选中的布局，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1003,7 +602,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 则会用当前布局覆盖它。"
+					"Data": " 会用当前窗口的状态覆盖已保存的布局。"
 				}
 			]
 		},
@@ -1027,7 +626,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-4myh8mr",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1045,7 +644,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260930192450-lqv7jpo",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1073,6 +672,15 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "常规"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "在独立窗口中打开设置界面"
 				},
 				{
@@ -1092,436 +700,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "更改会同步到当前工作空间的其他窗口。批量清理附件或数据库、导入设置时，需等操作完成才能继续编辑。"
-				}
-			]
-		},
-		{
-			"ID": "20261128144423-d8irbw4",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128144423-d8irbw4",
-				"updated": "20261128144423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：页签快捷操作与窗口拖动"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260613204349-j3v5olp",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204349-j3v5olp",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260613204349-gbdusyv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-gbdusyv",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-713mvfm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-713mvfm",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切换到上一个页签，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切换到下一个页签"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-dqwyk48",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-dqwyk48",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-fliru9e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-fliru9e",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 关闭当前页签"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-lqpzno3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-lqpzno3",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-hqw8gh2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-hqw8gh2",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 重新打开最近关闭的页签"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-s6cbn11",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-s6cbn11",
-						"updated": "20261016111305"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-w4ny52c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-w4ny52c",
-								"updated": "20261016111305"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 跳转到第 1 至第 8 个页签"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204349-pia8dhl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204349-pia8dhl",
-						"updated": "20260613204349"
-					},
-					"Children": [
-						{
-							"ID": "20260613204349-288i0p4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204349-288i0p4",
-								"updated": "20260613204349"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 跳转到最后一个页签"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261119012733-8ab8529",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261119012733-8ab8529",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "页签融入顶栏后，可拖动新建页签按钮右侧或窗口控制按钮旁的空白处来移动窗口。鸿蒙自由窗口可拖动系统按钮左侧的空白处。"
 				}
 			]
 		}

@@ -1,0 +1,2021 @@
+{
+	"ID": "20261226081200-ei84323",
+	"Type": "NodeDocument",
+	"Spec": "5",
+	"Properties": {
+		"icon": "1f9e0",
+		"title": "マインドマップ",
+		"type": "doc",
+		"id": "20261226081200-ei84323",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20240530101000-1ev7xub",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-ch5e4vh",
+				"id": "20240530101000-1ev7xub",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リストから作る"
+				}
+			]
+		},
+		{
+			"ID": "20261012014859-r3afdm4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014859-r3afdm4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260921215916-odykie5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "リストをマインドマップに変換"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "すると、各項目がノードになり、字下げが親子関係になります。リストに戻しても番号とタスクの状態は維持されます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "リストの種類ごとにショートカットを設定しておくと、マインドマップブロック全体を選んでそのキーを押すだけで該当するリストに変換できます。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-lrwpxpq",
+			"Type": "NodeMindmap",
+			"Properties": {
+				"ID": "20240530101000-xheni2b",
+				"id": "20240530101000-lrwpxpq",
+				"updated": "20261226081200",
+				"custom-sy-list-mindmap-data": "{\"version\":1,\"nodes\":{},\"relations\":[]}"
+			},
+			"ListData": {
+				"Typ": 0,
+				"Tight": true,
+				"BulletChar": 45,
+				"Marker": "LQ=="
+			},
+			"Children": [
+				{
+					"ID": "20260920131944-fxnbecl",
+					"Type": "NodeMindmapItem",
+					"Properties": {
+						"id": "20260920131944-fxnbecl",
+						"updated": "20260923221935"
+					},
+					"ListData": {
+						"Typ": 0,
+						"BulletChar": 45,
+						"Marker": "LQ=="
+					},
+					"Children": [
+						{
+							"ID": "20260920131944-c2x53p3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260920131944-c2x53p3",
+								"updated": "20260921102009"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "チュートリアル"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260920131944-tivsbcd",
+					"Type": "NodeMindmapItem",
+					"Properties": {
+						"id": "20260920131944-tivsbcd",
+						"updated": "20260923221935"
+					},
+					"ListData": {
+						"Typ": 0,
+						"BulletChar": 45,
+						"Marker": "LQ=="
+					},
+					"Children": [
+						{
+							"ID": "20260920131944-2cfagn6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260920131944-2cfagn6",
+								"updated": "20260921102009"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "構文ガイド"
+								}
+							]
+						},
+						{
+							"ID": "20260920131944-8lzxm29",
+							"Type": "NodeMindmap",
+							"Properties": {
+								"id": "20260920131944-8lzxm29",
+								"updated": "20260923221935"
+							},
+							"ListData": {
+								"Typ": 0,
+								"Tight": true,
+								"BulletChar": 45,
+								"Marker": "LQ=="
+							},
+							"Children": [
+								{
+									"ID": "20260920131944-k7z53iz",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-k7z53iz",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-u942ce7",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-u942ce7",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "通常の内容"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-24y9af6",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-24y9af6",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-7vcaxzb",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-7vcaxzb",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "ユーザーへのメンション"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-0d4drz3",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-0d4drz3",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-sb9orb2",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-sb9orb2",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "絵文字"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-xz2el6g",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-xz2el6g",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-zp3k4g1",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-zp3k4g1",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-ld40zmf",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-ld40zmf",
+																"updated": "20260921102009"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "絵文字の例"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-btnkm0h",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-btnkm0h",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-372ny2n",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-372ny2n",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "見出し - 見出し 3"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-fx4s3uk",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-fx4s3uk",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-cerwn1v",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-cerwn1v",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-7f6n3gi",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-7f6n3gi",
+																"updated": "20260921102009"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "見出し 4"
+																}
+															]
+														},
+														{
+															"ID": "20260920131944-f1269cs",
+															"Type": "NodeMindmap",
+															"Properties": {
+																"id": "20260920131944-f1269cs",
+																"updated": "20260923221935"
+															},
+															"ListData": {
+																"Typ": 0,
+																"Tight": true,
+																"BulletChar": 45,
+																"Marker": "LQ=="
+															},
+															"Children": [
+																{
+																	"ID": "20260920131944-72s0v80",
+																	"Type": "NodeMindmapItem",
+																	"Properties": {
+																		"id": "20260920131944-72s0v80",
+																		"updated": "20260923221935"
+																	},
+																	"ListData": {
+																		"Typ": 0,
+																		"BulletChar": 45,
+																		"Marker": "LQ=="
+																	},
+																	"Children": [
+																		{
+																			"ID": "20260920131944-kg87f5c",
+																			"Type": "NodeParagraph",
+																			"Properties": {
+																				"id": "20260920131944-kg87f5c",
+																				"updated": "20260921102009"
+																			},
+																			"Children": [
+																				{
+																					"Type": "NodeText",
+																					"Data": "見出し 5"
+																				}
+																			]
+																		},
+																		{
+																			"ID": "20260920131944-92l9ke8",
+																			"Type": "NodeMindmap",
+																			"Properties": {
+																				"id": "20260920131944-92l9ke8",
+																				"updated": "20260923221935"
+																			},
+																			"ListData": {
+																				"Typ": 0,
+																				"Tight": true,
+																				"BulletChar": 45,
+																				"Marker": "LQ=="
+																			},
+																			"Children": [
+																				{
+																					"ID": "20260920131944-8x0hgje",
+																					"Type": "NodeMindmapItem",
+																					"Properties": {
+																						"id": "20260920131944-8x0hgje",
+																						"updated": "20260923221935"
+																					},
+																					"ListData": {
+																						"Typ": 0,
+																						"BulletChar": 45,
+																						"Marker": "LQ=="
+																					},
+																					"Children": [
+																						{
+																							"ID": "20260920131944-h75vath",
+																							"Type": "NodeParagraph",
+																							"Properties": {
+																								"id": "20260920131944-h75vath",
+																								"updated": "20260921102009"
+																							},
+																							"Children": [
+																								{
+																									"Type": "NodeText",
+																									"Data": "見出し 6"
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-zyq95qw",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-zyq95qw",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-d5ywuo5",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-d5ywuo5",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "画像"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-w2vou8e",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-w2vou8e",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-81fv6kk",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-81fv6kk",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "コードブロック"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-i0kv322",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-i0kv322",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-87428op",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-87428op",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-amp1011",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-amp1011",
+																"updated": "20260921102009"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "通常"
+																}
+															]
+														}
+													]
+												},
+												{
+													"ID": "20260920131944-pnwvlsz",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-pnwvlsz",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-60dw3sc",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-60dw3sc",
+																"updated": "20260921102009"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "構文ハイライトのサポート"
+																}
+															]
+														},
+														{
+															"ID": "20260920131944-27sp95n",
+															"Type": "NodeMindmap",
+															"Properties": {
+																"id": "20260920131944-27sp95n",
+																"updated": "20260923221935"
+															},
+															"ListData": {
+																"Typ": 0,
+																"Tight": true,
+																"BulletChar": 45,
+																"Marker": "LQ=="
+															},
+															"Children": [
+																{
+																	"ID": "20260920131944-trno8o3",
+																	"Type": "NodeMindmapItem",
+																	"Properties": {
+																		"id": "20260920131944-trno8o3",
+																		"updated": "20260923221935"
+																	},
+																	"ListData": {
+																		"Typ": 0,
+																		"BulletChar": 45,
+																		"Marker": "LQ=="
+																	},
+																	"Children": [
+																		{
+																			"ID": "20260920131944-3x3xns7",
+																			"Type": "NodeParagraph",
+																			"Properties": {
+																				"id": "20260920131944-3x3xns7",
+																				"updated": "20260921102009"
+																			},
+																			"Children": [
+																				{
+																					"Type": "NodeText",
+																					"Data": "Go コードのハイライト例"
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"ID": "20260920131944-gkne8ce",
+																	"Type": "NodeMindmapItem",
+																	"Properties": {
+																		"id": "20260920131944-gkne8ce",
+																		"updated": "20260923221935"
+																	},
+																	"ListData": {
+																		"Typ": 0,
+																		"BulletChar": 45,
+																		"Marker": "LQ=="
+																	},
+																	"Children": [
+																		{
+																			"ID": "20260920131944-x9j86ie",
+																			"Type": "NodeParagraph",
+																			"Properties": {
+																				"id": "20260920131944-x9j86ie",
+																				"updated": "20260921102009"
+																			},
+																			"Children": [
+																				{
+																					"Type": "NodeText",
+																					"Data": "Java コードのハイライト例"
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-qr3jo02",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-qr3jo02",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-dmlzypf",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-dmlzypf",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "番号付きリスト、箇条書きリスト、タスクリスト"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-ssi9lhg",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-ssi9lhg",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-zdigrkk",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-zdigrkk",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-kpuu2cy",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-kpuu2cy",
+																"updated": "20260921102009"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "箇条書きリスト"
+																}
+															]
+														}
+													]
+												},
+												{
+													"ID": "20260920131944-z6trqgt",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-z6trqgt",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-kcbcjgp",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-kcbcjgp",
+																"updated": "20260921102009"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "番号付きリスト"
+																}
+															]
+														}
+													]
+												},
+												{
+													"ID": "20260920131944-9r2zkhb",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-9r2zkhb",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-awp1igd",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-awp1igd",
+																"updated": "20260921102009"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "タスクリスト"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-wsm0xtj",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-wsm0xtj",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-a0y5ri0",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-a0y5ri0",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "表"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-vagbu7q",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-vagbu7q",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-sxwdd1k",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-sxwdd1k",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "詳細を折りたたむ"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-jttg9rl",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-jttg9rl",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-sbm8zuh",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-sbm8zuh",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "段落"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-bf6bdo8",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-bf6bdo8",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-42k3k8t",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-42k3k8t",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "リンク参照"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-kxf2ljj",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-kxf2ljj",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-bt2y3mo",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-bt2y3mo",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "数式"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-xsqawxu",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-xsqawxu",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-z3axxv2",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-z3axxv2",
+												"updated": "20260923221935"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "マインドマップブロック"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-cgykgo9",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-cgykgo9",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-29fhe24",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-29fhe24",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "フローチャート"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-xcnae2c",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-xcnae2c",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-z6y3dcr",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-z6y3dcr",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "シーケンス図"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-90uz9yk",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-90uz9yk",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-0vxva96",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-0vxva96",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "ガントチャート"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-iojxjbo",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-iojxjbo",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-1slrx3s",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-1slrx3s",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "チャート"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-llpzjlo",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-llpzjlo",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-v666ddx",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-v666ddx",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "五線譜"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-fsc4970",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-fsc4970",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-ba9r8fe",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-ba9r8fe",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Graphviz"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-pm0ry2p",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-pm0ry2p",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-5letf02",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-5letf02",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "マルチメディア"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-eugd55s",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-eugd55s",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-jo5bsue",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-jo5bsue",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "脚注"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-aulmuns",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-aulmuns",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-upi30ju",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-upi30ju",
+												"updated": "20260921102009"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "ショートカット"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-8fr1gcz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-8fr1gcz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "閲覧と編集"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261018163000-bic9sbi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018163000-bic9sbi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "閲覧中にホイールを回すか指 1 本でスワイプすると文書がスクロールします。マップを選択して枠が強調されると、同じ操作でキャンバスを移動できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すかマップ外にフォーカスを移すと閲覧に戻ります。全画面ではキャンバスの操作が続きます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-mich9w1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-mich9w1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タッチ画面でノードを素早くスワイプするとキャンバスが移動します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "ノードを動かすときは、枠が出るまで長押ししてからドラッグします。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "移動だけに使う場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "手のひらツール"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にします。マウスの左ドラッグも範囲選択からキャンバス移動に変わります。"
+				}
+			]
+		},
+		{
+			"ID": "20261018163000-qe8wgtd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018163000-qe8wgtd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "閲覧中も "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながらホイールで拡大・縮小、右ドラッグで移動できます。中ボタンのドラッグでも移動できます。タッチ画面では指 2 本で拡大・縮小や移動ができます。"
+				}
+			]
+		},
+		{
+			"ID": "20261103001257-vjh9t0u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261103001257-vjh9t0u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップ版では、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながらマップ内のブロック参照やブロックリンクをクリックすると右側のペインで開きます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押しながらクリックすると下側で開きます。"
+				}
+			]
+		},
+		{
+			"ID": "20260928143000-unwwtu3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260928143000-unwwtu3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "表示をロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にすると、編集、拡大・縮小、移動ができなくなります。ロック状態はマップと一緒に保存されます。マップ全体またはそれを含む文書を埋め込んだ場合、ロック解除後にノードや書式を変えると"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "元のマップと他の埋め込み先にも反映されます"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。読み取り専用や履歴のプレビューでは編集できません。"
+				}
+			]
+		},
+		{
+			"ID": "20261028111611-70ba205",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028111611-70ba205",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モバイルでは全画面でも "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元に戻す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "やり直し"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が使えます。文書全体の履歴を使うため、マップ以外の変更が元に戻ることもあります。"
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-rf6yf7u",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-rf6yf7u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全画面で調整した表示範囲を残す"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261019142953-j4zhvo2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261019142953-j4zhvo2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全画面での移動や拡大・縮小は一時的なものです。全画面を終了すると文書内の表示範囲と閲覧位置は元に戻りますが、ノードの編集内容は残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261024194010-7e94tir",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024194010-7e94tir",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "全画面表示で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ドキュメントのレイアウト"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をクリックすると、枠内で文書の表示範囲を確認できます。位置や倍率を調整し、このモードを有効にしたまま全画面表示を終了すると、文書の表示に適用されます。もう一度ボタンをクリックするか、キャンバスをロックすると、未適用の表示調整を取り消します。"
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-v3ggg2j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-v3ggg2j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "読み取り専用、表示ロック、全画面表示ではサイズ変更ハンドルは表示されません。スーパーブロックの直下にあるマインドマップでは下端の高さハンドルのみ表示され、幅はスーパーブロックの列の区切りで変更します。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-g3z3u4n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-g3z3u4n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノードを編集する"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261020162345-6y84piz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020162345-6y84piz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながら複数のノードを選びます。タッチ画面では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複数選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使います。選択したノードのどれかをドラッグすると、まとめて移動できます。移動先の中央に置くと子ノードに、上下に置くと同じ階層になります。操作は一度で元に戻せます。"
+				}
+			]
+		},
+		{
+			"ID": "20260930234403-cyh3qk6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930234403-cyh3qk6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "枝をコピーすると、階層、書式、枝の内部の線、範囲全体を選択した要約が保たれます。ルートは切り取れません。クリップボードがプレーンテキスト専用の場合や書き込みに失敗した場合は元のノードが残ります。ノードの編集中はカーソルの位置に貼り付けられます。"
+				}
+			]
+		},
+		{
+			"ID": "20261023003125-j5vqqpm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023003125-j5vqqpm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "貼り付けた内容は通常、子ノードになります。同じ階層に貼り付けるには、親のあるノードを一つ選択して "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同階層のノードとして貼り付け"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使います。"
+				}
+			]
+		},
+		{
+			"ID": "20260930234403-3zow3ge",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930234403-3zow3ge",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノードに挿入した画像は添付ファイルとして保存されます。複数の最上位ノードが共有する中央のタイトルには文字だけを入力できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-oly8nal",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-oly8nal",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "複数のノードを選択して "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "幅"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をまとめて変更できます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "元の幅に戻す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で今回の調整を取り消し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "デフォルト"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で内容に合う幅に戻します。"
+				}
+			]
+		},
+		{
+			"ID": "20261003225941-37evcb1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261003225941-37evcb1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながら折りたたみボタンをクリックすると、同じ親の下の枝をまとめて開閉できます。さらに下の階層の状態は変わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-fjkvky7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-fjkvky7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーマと個別の書式"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017110432-562ro9u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017110432-562ro9u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "マップの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "接続線のスタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は親子を結ぶ線に適用されます。ノードに個別の指定があると、その親へ向かう線には個別の指定が優先されます。関係線の書式は別です。"
+				}
+			]
+		},
+		{
+			"ID": "20261017113512-geqkoea",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017113512-geqkoea",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新規マップの既定の接続線スタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、新規マップやリスト・タブから初めて変換するマップの接続線スタイルを選択できます。この設定は現在のワークスペースのローカル設定に保存され、クラウド同期には含まれません。変更しても既存のマップには影響しません。コピー、インポート、リストやタブとの往復変換では元のスタイルが保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261203221303-6xk78dn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203221303-6xk78dn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新規ノードの既定の形状"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、手動で追加する子ノードと同階層のノードの形状を選べます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テーマに従う"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶとマップのテーマに従います。この設定は現在のワークスペースに保存されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-sbqeaum",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-sbqeaum",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新しいマップには、このワークスペースで最後に選択したテーマが使われます。テーマを変更しても、手動で指定した色、文字サイズ、太さが優先されます。以前のマップに階層別の配色を適用するには、テーマを選び直します。"
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-lteviyd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-lteviyd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "手動の配色をクリア"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " はノード、接続線、関係線、要約の色をリセットします。キャンバスの背景とその他の書式は残ります。外観は文書に保存され、SiYuan 形式の HTML や PDF のプレビューにも反映されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-efdvd9z",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-efdvd9z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別々の枝を結ぶ"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024161816-ab2skxu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-ab2skxu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "親子関係以外のつながりを示すには、始点ノードのメニューで接続を選び、終点ノードを選択します。白丸が始点、黒丸が終点です。矢印を反転しても始点と終点は入れ替わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-c6xs5eg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-c6xs5eg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "新しい関係線はベジェ曲線で、他のノードを横切ることがあります。ノードや操作ボタンを避けるには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "関係線の外観"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "経路"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "障害物を自動回避"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。経路を切り替えても形状ごとの調整は残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-wnnepvh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-wnnepvh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "端点をドラッグして接続位置を変えたり、別のノードにつなぎ直したりできます。自動回避では他のノードを避けられない位置は保存されません。配置の変更で元の経路が使えなくなると、一時的に別の経路が使われ、空きができると元に戻ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261001051950-1qxr826",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001051950-1qxr826",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "接続位置を自動に戻す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使うと、中間の経路を保ったまま両端の接続位置を自動に戻せます。曲線や線分のハンドルをダブルクリックすると、接続位置を保ったまま経路をリセットできます。どちらもラベル、スタイル、矢印の向きは変わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-ymjcdgg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-ymjcdgg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "複数のノードを要約する"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260926151827-vknoaqd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-vknoaqd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "要約"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では、同じ親の下で連続して選択したノードに一つの要約が付き、ほかのグループには別の要約が付きます。親子を同時に選ぶと一番外側のノードが基準になります。要約は入れ子にできますが、一部だけを重ねることはできません。"
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-l7l2w92",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-l7l2w92",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノードの追加や移動に応じて要約の範囲が変わり、最後のノードがなくなると要約も消えます。要約だけを削除しても、ノードと外側の要約は残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-fuc3d23",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-fuc3d23",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要約の文字だけを検索したり参照したりすることはできません。リストに変換すると要約は隠れますが、マップに戻せば再表示されます。SiYuan 形式の HTML と PDF のプレビューには要約が表示されます。入れ子の要約に未対応の旧版では、設定を保持して元のリストを表示します。"
+				}
+			]
+		}
+	]
+}

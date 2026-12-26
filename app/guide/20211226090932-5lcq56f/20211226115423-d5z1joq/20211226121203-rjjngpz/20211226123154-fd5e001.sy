@@ -6,59 +6,15 @@
 		"id": "20211226123154-fd5e001",
 		"title": "日記",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613181022-74zgp84",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613181022-74zgp84",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20260613181022-88c91z2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613181022-88c91z2",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "用日記依日期記錄生活、工作或待辦。想回顧某一天時，可以依日期找到當天的筆記。"
-				}
-			]
-		},
-		{
-			"ID": "20260613181022-p6wso87",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613181022-p6wso87",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "建立和開啟"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-c0w0zum",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-c0w0zum",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -68,7 +24,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主菜單"
+					"TextMarkTextContent": "主選單"
 				},
 				{
 					"Type": "NodeText",
@@ -81,136 +37,40 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 開啟今天的日記。當天的日記還不存在時，思源會自動建立。"
-				}
-			]
-		},
-		{
-			"ID": "20260613181022-o9qpabe",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613181022-o9qpabe",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"ID": "20260613181022-kb5zu2x",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613181022-kb5zu2x",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260613181022-u0se3jv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613181022-u0se3jv",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "快速鍵為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt+5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "（macOS 為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃+5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）"
-								}
-							]
-						}
-					]
+					"Data": " 開啟今天的日記。使用 "
 				},
 				{
-					"ID": "20260613181022-0nh7698",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613181022-0nh7698",
-						"updated": "20260613181022"
-					},
-					"Children": [
-						{
-							"ID": "20260613181022-nz57hje",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613181022-nz57hje",
-								"updated": "20260613181022"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "用快速鍵開啟日記時，思源會沿用上次選擇的筆記本"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613181022-8q0ayvo",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260613181022-8q0ayvo",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+5"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "為什麼今天又建立了一篇日記？"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20260613181022-2uvw34h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613181022-2uvw34h",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Data": "（macOS 為 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃5"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "從選單或用快捷鍵開啟日記時，思源會在所選筆記本裡依路徑和文件名稱尋找，找不到就會新增。請先確認是否選對了筆記本，再看看原本的日記是否已改名或移動。"
+					"Data": "）時，思源會沿用上次選取的筆記本。"
 				}
 			]
 		},
 		{
 			"ID": "20260613181022-txx9v8s",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613181022-txx9v8s",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定"
+					"Data": "存放路徑與內文範本"
 				}
 			]
 		},
@@ -219,12 +79,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613181022-rroumoc",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "右鍵點選筆記本，開啟 "
+					"Data": "每個筆記本都可以在自己的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,248 +93,157 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，找到新增日記的選項。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新建日記"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中設定日記的路徑與標題。路徑用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{ }}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 包住日期運算式，日期格式沿用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226123024-eurqp4g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "範本的寫法"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20260613181022-2ek5z7q",
+			"ID": "20260613181022-kx0of0v",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20260613181022-2ek5z7q",
-				"updated": "20261128144607"
+				"id": "20260613181022-kx0of0v",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613181022-rnykhcl",
+					"ID": "20260613181022-shlumbc",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613181022-rnykhcl",
-						"updated": "20261016202635"
+						"id": "20260613181022-shlumbc",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20260613181022-njpc01b",
+							"ID": "20260613181022-0j7h1q2",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613181022-njpc01b",
-								"updated": "20261016202635"
+								"id": "20260613181022-0j7h1q2",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "存放路徑"
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/日記/{{now | date \"2006/01/2006-01-02\"}}"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 決定日記放在哪裡、叫什麼名字。可以用"
+									"Data": " → "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20211226123024-eurqp4g",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "範本變數"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "自動填入日期"
-								}
-							]
-						},
-						{
-							"ID": "20260613181022-zm6mxyl",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613181022-zm6mxyl",
-								"updated": "20260614204949"
-							},
-							"Children": [
-								{
-									"ID": "20260613181022-qcjmdil",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613181022-qcjmdil",
-										"updated": "20260614204949"
-									},
-									"Children": [
-										{
-											"ID": "20260613181022-yabwln6",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613181022-yabwln6",
-												"updated": "20260613181022"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "常見示例："
-												}
-											]
-										},
-										{
-											"ID": "20260613181022-kx0of0v",
-											"Type": "NodeList",
-											"ListData": {},
-											"Properties": {
-												"id": "20260613181022-kx0of0v",
-												"updated": "20260614204949"
-											},
-											"Children": [
-												{
-													"ID": "20260613181022-shlumbc",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20260613181022-shlumbc",
-														"updated": "20260614204949"
-													},
-													"Children": [
-														{
-															"ID": "20260613181022-0j7h1q2",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260613181022-0j7h1q2",
-																"updated": "20260614204949"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/日記/{{now | date \"2006/01/2006-01-02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": "​ — 按年/月分組，每天一個文件"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20260613181022-qu72hbc",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20260613181022-qu72hbc",
-														"updated": "20260613181022"
-													},
-													"Children": [
-														{
-															"ID": "20260613181022-uck9sr7",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260613181022-uck9sr7",
-																"updated": "20260613181022"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/日記/{{now | date \"2006-01-02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": "​ — 所有日記放一個檔案夾"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20260613181022-4m7oqie",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20260613181022-4m7oqie",
-														"updated": "20260613181022"
-													},
-													"Children": [
-														{
-															"ID": "20260613181022-232iy97",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20260613181022-232iy97",
-																"updated": "20260613181022"
-															},
-															"Children": [
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": " — 從筆記本根目錄開始，按年、月分組，以當天的日期（如 25）命名文件"
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/日記/2026/09/2026-09-25"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613181022-rp5oy1n",
+					"ID": "20260613181022-qu72hbc",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613181022-rp5oy1n",
-						"updated": "20260613181022"
+						"id": "20260613181022-qu72hbc",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20260613181022-uaec1xi",
+							"ID": "20260613181022-uck9sr7",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613181022-uaec1xi",
-								"updated": "20260613181022"
+								"id": "20260613181022-uck9sr7",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "範本路徑"
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/日記/{{now | date \"2006-01-02\"}}"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "（可選）可以選用已有文件。新增日記時，思源會自動填入其中的內容，比如每天的待辦清單"
+									"Data": " → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/日記/2026-09-25"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260613181022-4m7oqie",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613181022-4m7oqie",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260613181022-232iy97",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613181022-232iy97",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/2026/09/25"
 								}
 							]
 						}
@@ -483,17 +252,71 @@
 			]
 		},
 		{
-			"ID": "20261008101708-lr0o7zn",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20260613181022-uaec1xi",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261008101708-lr0o7zn",
-				"updated": "20261128144607"
+				"id": "20260613181022-uaec1xi",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按日期建立和引用"
+					"Data": "若要在每天的日記中加入"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120744-9fcpf0i",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "待辦彙整"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，先將嵌入查詢存為"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226123004-dplpw0o",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "範本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。例如，檔案儲存在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/templates/daily.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時，日記範本路徑只填 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "daily.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。內文範本只在建立日記時套用。"
+				}
+			]
+		},
+		{
+			"ID": "20261008101708-lr0o7zn",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261008101708-lr0o7zn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "依日期建立與引用"
 				}
 			]
 		},
@@ -561,12 +384,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261008101708-wyphboq",
-				"updated": "20261008172530"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "省略年份時，思源按今年查詢。每個選項都會顯示日記的標題、完整路徑和日期。已有的日記可透過圖示預覽。日期無效或有多種讀法時（如 "
+					"Data": "省略年份時會以今年查找。日期無效或有多種讀法時（如 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -575,7 +398,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "），只會搜尋普通文件。可以改用 "
+					"Data": "），只會搜尋一般文件。可用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -603,142 +426,16 @@
 			]
 		},
 		{
-			"ID": "20260613181022-iejw4q5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613181022-iejw4q5",
-				"updated": "20260613181024"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用技巧"
-				}
-			]
-		},
-		{
-			"ID": "20260613181022-vf8jc95",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613181022-vf8jc95",
-				"updated": "20260613181056"
-			},
-			"Children": [
-				{
-					"ID": "20260613181022-x9r0bu3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613181022-x9r0bu3",
-						"updated": "20260613181056"
-					},
-					"Children": [
-						{
-							"ID": "20260613181022-wnnyyw0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613181022-wnnyyw0",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "嵌入待辦彙總"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：在日記範本中使用"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20211226120508-yzh70eh",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "嵌入區塊"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，可以彙總待辦事項或需要每日查看的內容區塊"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613181022-6mzzlr3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613181022-6mzzlr3",
-						"updated": "20260613181022"
-					},
-					"Children": [
-						{
-							"ID": "20260613181022-q6qy1sm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613181022-q6qy1sm",
-								"updated": "20260613181022"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "不同筆記本不同設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：每個筆記本可以獨立設定日記的存放路徑和範本，互不影響"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613181024-mjfn1k3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613181024-mjfn1k3",
-				"updated": "20260613181024"
-			}
-		},
-		{
-			"ID": "20261128142011-p41p55e",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142011-p41p55e",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "日期比對與時間參考"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
 			"ID": "20261008101708-j20nycr",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261008101708-j20nycr",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "按日期引用時，思源先依日期屬性找日記，所以改名或移動過的日記也能找到。找不到時，再按路徑範本開啟或新增。已有日記不會重新套用正文範本。範本中的 "
+					"Data": "依日期引用時，思源會優先依日期屬性查找，因此也能找到改名或移動過的日記。找不到時，再依存放路徑開啟或建立。內文範本中的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -747,7 +444,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 使用所選日期，建立和更新時間按實際操作記錄。"
+					"Data": " 使用選取的日期，文件的建立與更新時間仍記錄實際操作時間。"
+				}
+			]
+		},
+		{
+			"ID": "20260613181022-8q0ayvo",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20260613181022-8q0ayvo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "為什麼今天又建立了一篇日記？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260613181022-2uvw34h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613181022-2uvw34h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "從選單或用快捷鍵開啟日記時，思源會在所選筆記本裡依路徑和文件名稱尋找，找不到就會新增。請先確認是否選對了筆記本，再看看原本的日記是否已改名或移動。"
 				}
 			]
 		}

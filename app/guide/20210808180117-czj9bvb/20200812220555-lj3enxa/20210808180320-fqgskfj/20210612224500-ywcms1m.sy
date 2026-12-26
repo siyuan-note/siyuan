@@ -6,53 +6,9 @@
 		"id": "20210612224500-ywcms1m",
 		"title": "内容块属性",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210612224500-ftupo06",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210612224500-ftupo06",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20210613000111-kj7vhlk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210613000111-kj7vhlk",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以给内容块起名、加别名，也可以用自定义属性记录进度。每项属性都有名称和值，例如「进度」的值可以是 30。"
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-e1omzlx",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-e1omzlx",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "给一个块添加属性"
-				}
-			],
-			"HeadingLevel": 2
-		},
 		{
 			"ID": "20261128153026-cok68oc",
 			"Type": "NodeParagraph",
@@ -86,95 +42,12 @@
 			]
 		},
 		{
-			"ID": "20210613004117-1jnl9m0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210613004117-1jnl9m0",
-				"updated": "20261128153037"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自定义属性"
-				}
-			]
-		},
-		{
-			"ID": "20210613004135-7td7u1o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210613004135-7td7u1o",
-				"updated": "20261128153037"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通过 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "块标菜单"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "属性"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 设置自定义属性。属性名须以小写英文字母开头，可包含小写英文字母、数字和连字符（-），例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "doing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "day1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "project-id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。输入的大写字母会自动转为小写。保存后，思源会在属性名前自动添加 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 前缀，以区别于内置属性。"
-				}
-			]
-		},
-		{
 			"ID": "20210613004126-79loyta",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210613004126-79loyta",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -192,7 +65,7 @@
 			],
 			"Properties": {
 				"id": "20210613004249-56e0c6r",
-				"updated": "20261012014859"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -329,8 +202,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "内容块的书签"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200910201551-h4twhas",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "书签"
 								}
 							]
 						}
@@ -339,98 +215,114 @@
 			]
 		},
 		{
-			"ID": "20261012014537-sfcl392",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-sfcl392",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "编辑别名"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261012014537-q7fxlnn",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-q7fxlnn",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一次添加多个别名时，用英文逗号分隔。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163828-n0477b6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024163828-n0477b6",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "首尾空格和重复的别名会自动去掉。"
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-zwbpo32",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-zwbpo32",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：别名保存与排序"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261024163828-x8bkwsu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024163828-x8bkwsu",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "电脑和手机上都可以拖动别名排序，松手后自动保存。拖动时按 "
+					"Data": "给同一个块添加多个别名时，用英文逗号分隔。思源会去掉首尾空格和重复项。在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
+					"TextMarkTextContent": "设置"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可取消。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中勾选相应的块级属性，就能用命名、别名或备注找到这个块。"
+				}
+			]
+		},
+		{
+			"ID": "20210613004117-1jnl9m0",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210613004117-1jnl9m0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自定义属性"
+				}
+			]
+		},
+		{
+			"ID": "20210613004135-7td7u1o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210613004135-7td7u1o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 记录进度，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "priority"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 记录优先级。属性名用英文字母开头，可包含字母、数字和连字符。保存时，字母会转为小写，思源会自动加上 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 前缀。查询时要写完整名称，如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
 			"ID": "20210613105627-xbzpkz0",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210613105627-xbzpkz0",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：按属性查询"
+					"Data": "按属性查询"
 				}
 			]
 		},
@@ -439,12 +331,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210613010047-clw1kra",
-				"updated": "20210613102634"
+				"updated": "20261226081200",
+				"custom-progress": "30",
+				"custom-priority": "2"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面的 SQL 查询会找出同时满足 "
+					"Data": "这一段设了 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -462,7 +356,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 的内容块。"
+					"Data": " 两个属性。用下面的 SQL 搜索，同时满足这两个条件的段落就会出现在结果里，包括这一段。"
 				}
 			]
 		},

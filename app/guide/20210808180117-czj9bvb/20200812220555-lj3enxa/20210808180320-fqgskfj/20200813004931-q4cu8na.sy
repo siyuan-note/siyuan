@@ -6,28 +6,9 @@
 		"id": "20200813004931-q4cu8na",
 		"title": "什么是内容块",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210118100623-i00rgj0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210118100623-i00rgj0",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "内容块定义"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-uqrazhc",
 			"Type": "NodeParagraph",
@@ -43,25 +24,6 @@
 			]
 		},
 		{
-			"ID": "20210104090752-2n7t087",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210104090752-2n7t087",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "内容块类型"
-				}
-			]
-		},
-		{
 			"ID": "20210104090752-98ivtnt",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -72,20 +34,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "每另起一段，就多了一个段落块。写会议记录时，可以把每个议题写成一段，方便以后分别引用。"
-				}
-			]
-		},
-		{
-			"ID": "20210104090752-7efgvis",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210104090752-7efgvis",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "用标题划分章节，用无序列表罗列要点，用有序列表记录步骤。需要对照几组数据时可以用表格，摘录原话时可以用引述块。"
 				}
 			]
 		},
@@ -178,7 +126,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210118101911-tbt6kkp",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -260,29 +208,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 后，可在编辑器中显示命名、别名和备注。文档块设置命名或备注后，将鼠标悬浮在文档树中的文档上可查看这些信息。"
-				}
-			]
-		},
-		{
-			"ID": "20210127204409-yjgww90",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210127204409-yjgww90",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​："
 				}
 			]
 		},

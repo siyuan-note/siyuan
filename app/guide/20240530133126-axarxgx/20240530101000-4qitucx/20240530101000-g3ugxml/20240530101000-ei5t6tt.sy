@@ -6,7 +6,7 @@
 		"id": "20240530101000-ei5t6tt",
 		"title": "人工知能",
 		"type": "doc",
-		"updated": "20261211131818"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170000-bsl73zy",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概要"
+					"Data": "目的に合わせて AI 機能を選ぶ"
 				}
 			]
 		},
@@ -29,114 +29,155 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170001-0a6ujuy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文章の書き換え、翻訳、続きの作成には"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170002-b4z0hyu",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "AI 編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を使います。複数のノートを扱う場合や、情報を探したり外部ツールを使ったりする場合には次の機能が役立ちます。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170012-a3xh59b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170012-a3xh59b",
+				"updated": "20260804180000"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "AI エージェント",
+					"TextMarkBlockRefID": "20260804171006-aiagt04",
+					"TextMarkBlockRefSubtype": "s"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に、開いている文書に関連するノートを探し、複数の会議で決まったことをプロジェクト計画にまとめるよう依頼できます。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170014-lqjf1yr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170014-lqjf1yr",
 				"updated": "20260804180000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan では、AI 編集、AI エージェント、意味検索を利用できます。使用する前に、用途に応じた API プロバイダーとモデルを設定してください。公式プロバイダーのプリセットでは、API のベース URL は読み取り専用です。モデルアグリゲーター、ローカルサービス、カスタムプロバイダーではアドレスを編集できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261205212628-15eccdf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261205212628-15eccdf",
-				"updated": "20261211131818"
-			},
-			"Children": [
+					"Data": "大意だけ覚えているときは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "意味検索",
+					"TextMarkBlockRefID": "20260804171007-semnt04",
+					"TextMarkBlockRefSubtype": "s"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan DeepSeek を使う"
+					"Data": " を使います。「プロジェクトが遅れた」で「納期を延期した」と書いたノートも探せます。"
 				}
 			]
 		},
 		{
-			"ID": "20261205212628-de726bc",
+			"ID": "20260920123707-x2ixv5y",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205212628-de726bc",
-				"updated": "20261211131818"
+				"id": "20260920123707-x2ixv5y",
+				"updated": "20261023110951"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan DeepSeek を有効にしたら、"
+					"Data": "複数のノートを同じ基準で分類、絞り込み、採点するには、"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "判定モデル",
+					"TextMarkBlockRefID": "20260920123707-im3t4o6",
+					"TextMarkBlockRefSubtype": "s"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "API プロバイダー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で残高、料金、使用量、請求を確認できます。チャージは LD246 で行います。ネイティブ iOS 版ではアプリ内購入を使います。"
+					"Data": " に TypeSafe System One（Jev）または OpenAI Decisions API を設定します。"
 				}
 			]
 		},
 		{
-			"ID": "20261205212628-e19d255",
+			"ID": "20261029135500-68j96ae",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205212628-e19d255",
-				"updated": "20261211131818"
+				"id": "20261029135500-68j96ae",
+				"updated": "20261029135500"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モデル選択で siyuan-dsf を選びます。エージェントはメッセージと関連する会話を、AI 編集は対象の資料と編集に必要な内容を DeepSeek に送信します。実際の使用量に応じて課金し、付与されたクレジットから先に使います。メモリーの自動整理や画像の自動認識を使う前に、バックグラウンドで送る内容に同意してください。"
+					"Data": "新しい会話でも文章の好みなどを引き継ぐには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "長期記憶",
+					"TextMarkBlockRefID": "20261029135500-37lo555",
+					"TextMarkBlockRefSubtype": "s"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にします。事前にモデルに送られる内容を確認してください。"
 				}
 			]
 		},
 		{
-			"ID": "20261205215444-d7c0ab7",
+			"ID": "20260804233231-mcpjap1",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205215444-d7c0ab7",
-				"updated": "20261205215444"
+				"id": "20260804233231-mcpjap1",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan DeepSeek で画像を自動認識するには、"
+					"Data": "外部アプリからノートを検索、閲覧、編集するには "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804223003-mcpsv04",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "MCP サービス"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " を使います。専用のコネクターについては"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261126135802-pext2ie",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部サービスとの連携"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で AI プロバイダーと SiYuan 従量課金モデルを選びます。自動認識を有効にし、バックグラウンドで送信する資料の範囲を確認して同意します。"
+					"Data": "をご覧ください。"
 				}
 			]
 		},
@@ -146,12 +187,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804170015-wj99wzy",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "注意"
+					"Data": "利用前の確認"
 				}
 			]
 		},
@@ -274,482 +315,26 @@
 			]
 		},
 		{
-			"ID": "20260804170002-b4z0hyu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170002-b4z0hyu",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI 編集"
-				}
-			]
-		},
-		{
-			"ID": "20260804170004-pwxfq0o",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260804170004-pwxfq0o",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20260804170005-eemd2o6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260804170005-eemd2o6",
-						"updated": "20260804180000"
-					},
-					"Children": [
-						{
-							"ID": "20260804170006-ycljsm4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170006-ycljsm4",
-								"updated": "20260804180000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "AI を呼び出す"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "API プロバイダー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で API プロバイダーとモデルを設定して有効にします"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170007-p50zns2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 2,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260804170007-p50zns2",
-						"updated": "20261128145920"
-					},
-					"Children": [
-						{
-							"ID": "20260804170008-mpgjfmj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170008-mpgjfmj",
-								"updated": "20261128145745"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "AI を呼び出す"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "AI 編集"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で、この編集に使うデフォルトモデルを選びます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804170009-bubnkd1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 3,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20260804170009-bubnkd1",
-						"updated": "20261128145920"
-					},
-					"Children": [
-						{
-							"ID": "20260804170010-5uzk823",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804170010-5uzk823",
-								"updated": "20261128145745"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "プロバイダーに送信してよい短い文章を選び、選択ツールバーまたはブロックメニューの "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "AI 編集"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を開きます。「この文章を一文で要約して」と入力し、 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "使用する"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選びます。結果が元の意味を保っているか確認してからコピーするか、元のブロックの後に挿入します。必要なら再試行・停止できます。モデルには元のブロック ID と、選択範囲の場合は前後の文章も渡されます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261128145745-3wzx5g4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128145745-3wzx5g4",
-				"updated": "20261128145745"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "空白の位置から書き始める場合は、/AIライティングでライティングダイアログを開きます。"
-				}
-			]
-		},
-		{
-			"ID": "20261128145745-cah512e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128145745-cah512e",
-				"updated": "20261128145745"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "結果をさらに修正するには「エージェントで続ける」を選びます。新しいセッションに元の指示・原文・生成結果が渡されます。元のエディターが開いている間は、その後の返信も元の位置へ挿入できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170011-l78fgec",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170011-l78fgec",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "AI エージェント"
-				}
-			]
-		},
-		{
-			"ID": "20260804170012-a3xh59b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170012-a3xh59b",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "AI エージェント",
-					"TextMarkBlockRefID": "20260804171006-aiagt04",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " に、開いている文書に関連するノートを探し、複数の会議で決まったことをプロジェクト計画にまとめるよう依頼できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260804170013-8jjszzo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804170013-8jjszzo",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "意味検索"
-				}
-			]
-		},
-		{
-			"ID": "20260804170014-lqjf1yr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804170014-lqjf1yr",
-				"updated": "20260804180000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "大意だけ覚えているときは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "意味検索",
-					"TextMarkBlockRefID": "20260804171007-semnt04",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使います。「プロジェクトが遅れた」で「納期を延期した」と書いたノートも探せます。"
-				}
-			]
-		},
-		{
-			"ID": "20260920123707-ejudvzu",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260920123707-ejudvzu",
-				"updated": "20261023110951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "判定モデル"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260920123707-x2ixv5y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920123707-x2ixv5y",
-				"updated": "20261023110951"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "複数のノートを同じ基準で分類、絞り込み、採点するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "判定モデル",
-					"TextMarkBlockRefID": "20260920123707-im3t4o6",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " に TypeSafe System One（Jev）または OpenAI Decisions API を設定します。"
-				}
-			]
-		},
-		{
-			"ID": "20260804233230-mcpjah1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804233230-mcpjah1",
-				"updated": "20260804233000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "MCP サービス"
-				}
-			]
-		},
-		{
-			"ID": "20260804233231-mcpjap1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804233231-mcpjap1",
-				"updated": "20260804233000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ほかのアプリから "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "MCP サービス",
-					"TextMarkBlockRefID": "20260804223003-mcpsv04",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を通じて SiYuan のノートを検索、閲覧、編集できます。接続前に権限の範囲を確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261029051700-dcvcxii",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261029051700-dcvcxii",
-				"updated": "20261029135500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "長期記憶"
-				}
-			]
-		},
-		{
-			"ID": "20261029135500-68j96ae",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029135500-68j96ae",
-				"updated": "20261029135500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新しい会話でも文章の好みなどを引き継ぐには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "長期記憶",
-					"TextMarkBlockRefID": "20261029135500-37lo555",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を有効にします。事前にモデルに送られる内容を確認してください。"
-				}
-			]
-		},
-		{
 			"ID": "20261128145745-6qv81cx",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-6qv81cx",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：再利用する操作、モデル、アカウント"
+					"Data": "プロバイダーとモデルの設定"
 				}
 			],
 			"HeadingLevel": 2
 		},
 		{
-			"ID": "20260804170003-20kw3md",
+			"ID": "20260804170006-ycljsm4",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260804170003-20kw3md",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "上部の入力欄の指示は一度だけ実行されます。よく使う指示は「カスタムアクション...」で保存し、検索欄から呼び出せます。デスクトップ版では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で実行し、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で改行します。モバイル版では「使用する」をタップします。結果パネルには「AI 生成」と表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261123193455-n7667uj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261123193455-n7667uj",
-				"updated": "20261128145920"
+				"id": "20260804170006-ycljsm4",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -773,11 +358,11 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI 編集"
+					"TextMarkTextContent": "API プロバイダー"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で、AI 編集のデフォルトモデルと思考の強さを選べます。思考の強さを「デフォルト」にすると、モデルが強さを決めます。結果パネルでモデルや思考の強さを変更すると、新しい設定で現在のタスクを再実行します。"
+					"Data": " でプロバイダーとモデルを有効にしてから、AI 編集とエージェントの既定モデルをそれぞれ選びます。公式プロバイダーの API ベース URL は固定です。ローカルサービス、集約サービス、カスタムプロバイダーではアドレスを指定できます。"
 				}
 			]
 		},
@@ -828,12 +413,259 @@
 			]
 		},
 		{
+			"ID": "20260804170002-b4z0hyu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804170002-b4z0hyu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "AI で文章を編集・作成する"
+				}
+			]
+		},
+		{
+			"ID": "20260804170010-5uzk823",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170010-5uzk823",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選択ツールバーやブロックメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI 編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から「この文章を一文で要約して」と頼んでみてください。モデルには元のブロック ID が渡り、一部を選択した場合は前後の文章も送られます。ノートに挿入する前に結果を確認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-3wzx5g4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-3wzx5g4",
+				"updated": "20261128145745"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "空白の位置から書き始める場合は、/AIライティングでライティングダイアログを開きます。"
+				}
+			]
+		},
+		{
+			"ID": "20260804170003-20kw3md",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804170003-20kw3md",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "入力した指示は一度だけ実行されます。よく使う指示は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カスタムアクション..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に保存すると、エージェントの定型フレーズとしても利用できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261123193455-n7667uj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261123193455-n7667uj",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI 編集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、AI 編集のデフォルトモデルと思考の強さを選べます。思考の強さを「デフォルト」にすると、モデルが強さを決めます。結果パネルでモデルや思考の強さを変更すると、新しい設定で現在のタスクを再実行します。"
+				}
+			]
+		},
+		{
+			"ID": "20261128145745-cah512e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128145745-cah512e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エージェントで続ける"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、元の指示、原文、結果を引き継いだ会話が始まります。元のエディタが開いている間は、後の回答を元の位置に挿入できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-15eccdf",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261205212628-15eccdf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan DeepSeek を使う"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-de726bc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-de726bc",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan DeepSeek を有効にしたら、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API プロバイダー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で残高、料金、使用量、請求を確認できます。チャージは LD246 で行います。ネイティブ iOS 版ではアプリ内購入を使います。"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-e19d255",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-e19d255",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "モデル選択で siyuan-dsf を選びます。エージェントはメッセージと関連する会話を、AI 編集は対象の資料と編集に必要な内容を DeepSeek に送信します。実際の使用量に応じて課金し、付与されたクレジットから先に使います。メモリーの自動整理や画像の自動認識を使う前に、バックグラウンドで送る内容に同意してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hmc4sfl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hmc4sfl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "会話タイトルの自動生成とコンテキストの圧縮には、それぞれ料金がかかる場合があります。"
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-d7c0ab7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-d7c0ab7",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan DeepSeek で画像を自動認識するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で AI プロバイダーと SiYuan 従量課金モデルを選びます。自動認識を有効にし、バックグラウンドで送信する資料の範囲を確認して同意します。"
+				}
+			]
+		},
+		{
 			"ID": "20261204105418-b3274b4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261204105418-b3274b4",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -880,7 +712,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-a5f6078",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -929,12 +761,10 @@
 		{
 			"ID": "20261204105418-b928c61",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ListData": {},
 			"Properties": {
 				"id": "20261204105418-b928c61",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1035,7 +865,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-a1ab83d",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1047,12 +877,10 @@
 		{
 			"ID": "20261204105418-20da08e",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ListData": {},
 			"Properties": {
 				"id": "20261204105418-20da08e",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1207,7 +1035,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-c97cf89",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{

@@ -5,9 +5,9 @@
 	"Properties": {
 		"icon": "1f387",
 		"id": "20230805231816-h1z9mpc",
-		"title": "Function Features",
+		"title": "Paid features",
 		"type": "doc",
-		"updated": "20260809232000"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -30,7 +30,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230805231959-y72erst",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -42,7 +42,7 @@
 					},
 					"Properties": {
 						"id": "20230805231959-ilc4bqc",
-						"updated": "20230805232119"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -50,7 +50,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230805231959-z7a3zw1",
-								"updated": "20230805232119"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -58,7 +58,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805232018-hgrq0ju",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Connect with third-party cloud storage"
+									"TextMarkTextContent": "Connect to third-party cloud storage"
 								}
 							]
 						}

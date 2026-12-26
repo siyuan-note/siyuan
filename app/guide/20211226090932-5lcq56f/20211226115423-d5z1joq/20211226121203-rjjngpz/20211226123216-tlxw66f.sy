@@ -6,65 +6,21 @@
 		"id": "20211226123216-tlxw66f",
 		"title": "視窗和分頁",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613204619-x6o27tc",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613204619-x6o27tc",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20260613204619-lzdgxda",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613204619-lzdgxda",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以同時開啟多份筆記，再用分頁切換。桌面端還能把兩份筆記並排對照，或分別放到不同視窗。手機上可在分頁總覽找到已開啟的筆記。"
-				}
-			]
-		},
 		{
 			"ID": "20260809170000-3a8f750",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-3a8f750",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端"
-				}
-			]
-		},
-		{
-			"ID": "20260613204619-fm69hhx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204619-fm69hhx",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分頁"
+					"Data": "在多個分頁或視窗中對照文件"
 				}
 			]
 		},
@@ -73,12 +29,85 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144423-42hgl8d",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一份文件可以在多個分頁中開啟，方便對照不同段落。"
+					"Data": "在電腦上，把分頁拖曳至編輯區邊緣可分割畫面，拖出視窗可另開視窗，也能直接拖曳到現有的視窗。同一份文件可同時開啟多次，在一處編輯時，其他分割畫面、區塊預覽和關係圖會同步更新。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-njaud3m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-njaud3m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果新開啟的文件取代了尚未編輯的分頁，可關閉 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "頁籤"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "在目前分頁中開啟"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。開啟資料庫項目、搜尋或 PDF 時若不想自動分割畫面，請啟用同一組中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "開啟分頁時不分割畫面"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261119012733-63da1b5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261119012733-63da1b5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分頁融入頂欄後，可拖曳新增分頁按鈕右側或視窗控制按鈕旁的空白處來移動視窗。鴻蒙自由視窗可拖曳系統按鈕左側的空白處。"
 				}
 			]
 		},
@@ -87,63 +116,42 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128144423-n9bsbym",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "調整文件所在層級"
+					"Data": "移動分頁與移動文件"
 				}
 			],
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261128144423-drtqpff",
-			"Type": "NodeList",
+			"ID": "20260903130000-b5t9y3u",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128144423-drtqpff",
-				"updated": "20261128144423"
+				"id": "20260903130000-b5t9y3u",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260903130000-h6w2c8n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903130000-h6w2c8n",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20260903130000-b5t9y3u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903130000-b5t9y3u",
-								"updated": "20261128144607"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "按住 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，把文件從文件面板拖到目標分頁上，再放到「同級文件」或「子文件」區域"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "按住 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，把文件從文件面板拖到目標分頁上，再放到「同級文件」或「子文件」區域"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
-			],
-			"ListData": {}
+			]
 		},
 		{
 			"ID": "20261128144423-1s2zrqy",
@@ -160,464 +168,35 @@
 			]
 		},
 		{
-			"ID": "20260613204619-zxxpmfp",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204619-zxxpmfp",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分畫面"
-				}
-			]
-		},
-		{
-			"ID": "20260613204619-xllgrbu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613204619-xllgrbu",
-				"updated": "20260613204619"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分割畫面可左右或上下排列。"
-				}
-			]
-		},
-		{
-			"ID": "20260613204619-uc4u28l",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204619-uc4u28l",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"ID": "20260613204619-4lru85j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-4lru85j",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-capjx5j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-capjx5j",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "將分頁拖曳到編輯區邊緣，或在分頁的右鍵選單中選擇分割方向"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-xw2clt3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-xw2clt3",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-dxreubu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-dxreubu",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在分頁的右鍵選單中選擇「取消分割畫面」可合併目前的分割畫面"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-v0p5kx2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-v0p5kx2",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-84luntq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-84luntq",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "也可在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "快速鍵"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中為取消分割設定快速鍵"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-0lqeptk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-0lqeptk",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-tj1jzbr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-tj1jzbr",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在一個分割畫面裡修改文件，其他分割畫面中的同一份文件、區塊預覽和關係圖也會同步更新"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613204619-deweyk0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613204619-deweyk0",
-				"updated": "20261128144715"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "多視窗"
-				}
-			]
-		},
-		{
-			"ID": "20260613204619-q0tssuu",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204619-q0tssuu",
-				"updated": "20260613204619"
-			},
-			"Children": [
-				{
-					"ID": "20260613204619-m0h33p5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-m0h33p5",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-ipf0tv0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-ipf0tv0",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "把分頁拖出目前視窗，或在分頁的右鍵選單中選擇「移動到新窗口」"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-hk1vu01",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-hk1vu01",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-dc49q4v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-dc49q4v",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要移到已有的視窗，直接把分頁拖過去"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20260613204619-dyapikx",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613204619-dyapikx",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "導航"
+					"Data": "瀏覽紀錄與閱讀位置"
 				}
 			]
 		},
 		{
-			"ID": "20260613204619-y78l7pj",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260613204619-8jhdz0t",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613204619-y78l7pj",
-				"updated": "20261128144607"
+				"id": "20260613204619-8jhdz0t",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613204619-66g8kl6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-66g8kl6",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-8jhdz0t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-8jhdz0t",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "工具列的後退和前進會依瀏覽順序跳轉，與分頁排列順序無關"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "工具列的後退和前進會依瀏覽順序跳轉，與分頁排列順序無關"
 				},
 				{
-					"ID": "20260613204619-baro1m1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-baro1m1",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-05nm3h1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-05nm3h1",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "最近的文件：使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "E"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 開啟最近文件列表"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-acftdgc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-acftdgc",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-9nohiwf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-9nohiwf",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "若要查看目前文件所在的目錄，請點選文件面板頂端的定位按鈕"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-bvod7rf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-bvod7rf",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-js52gyc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-js52gyc",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "分頁切換：使用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Tab"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切換到下一個編輯分頁"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -626,12 +205,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261021161724-fyxcblw",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「清空」會同時清除目前工作空間在本機的最近瀏覽、最近開啟和最近關閉記錄，文件和分頁的前進後退歷史仍會保留。手機上可點清單頂部的垃圾桶圖示。"
+					"Data": "清空最近紀錄會一併清除本機目前工作空間的最近瀏覽、最近開啟及最近關閉紀錄。文件和分頁的上一頁、下一頁紀錄都會保留。"
 				}
 			]
 		},
@@ -709,12 +288,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260809170000-c8ab2a7",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "行動端"
+					"Data": "在手機上保留常用分頁"
 				}
 			]
 		},
@@ -723,145 +302,111 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260809170000-5ab3282",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "點選螢幕頂端的分頁按鈕開啟總覽。"
-				}
-			]
-		},
-		{
-			"ID": "20260809170000-c2c9721",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260809170000-c2c9721",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260809170000-fcf539e",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-fcf539e",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-74bdfbb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-74bdfbb",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "後退、前進和新增文件都在總覽底部"
-								}
-							]
-						}
-					]
+					"Data": "在分頁總覽中長按常用分頁，可將它釘選在頂端。關閉其他分頁或所有分頁時，釘選的分頁會保留。若要單獨關閉，請長按後選擇 "
 				},
 				{
-					"ID": "20260809170000-b459399",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-b459399",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-1dbeee7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-1dbeee7",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "長按分頁可將它釘選在清單頂端"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "關閉"
 				},
 				{
-					"ID": "20260809170000-6ee1fc1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-6ee1fc1",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-0e3e0fe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-0e3e0fe",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "「關閉其他分頁」和「關閉全部分頁」都會保留釘選的分頁"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260809170000-75a2ef0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260809170000-75a2ef0",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20260809170000-f7d192c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260809170000-f7d192c",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "若要關閉釘選的分頁，請長按並選擇「關閉」"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
 		{
 			"ID": "20260613204621-nsfl544",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260613204621-nsfl544",
-				"updated": "20261128144607"
-			}
+				"updated": "20261226081200"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "啟動時還原分頁"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nhdnbf9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-nhdnbf9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "文件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "頁籤"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "啟動行為"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中選擇還原上次的分頁、還原後顯示起始頁或關閉所有分頁。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0h32x56",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-0h32x56",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果開啟新分頁後舊分頁消失，請檢查同一組中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "分頁開啟數量上限"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。超出上限時，思源優先關閉最久未使用的分頁，保留目前分頁和釘選的分頁。"
+				}
+			]
 		},
 		{
 			"ID": "20260922155242-cvaq88b",
@@ -869,12 +414,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260922155242-cvaq88b",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "桌面端：儲存與還原視窗版面配置"
+					"Data": "儲存與還原桌面視窗版面配置"
 				}
 			]
 		},
@@ -911,7 +456,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-3qgjxol",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -931,6 +476,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "控制"
 				},
 				{
 					"Type": "NodeText",
@@ -961,12 +515,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-ez4wspy",
-				"updated": "20260930224728"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在新視窗中，點選置頂按鈕旁的 "
+					"Data": "在新視窗使用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -975,7 +529,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 並命名。之後版面配置會自動儲存，包括 PDF 的閱讀頁碼。"
+					"Data": " 後，思源會自動儲存後續的版面變更，包括 PDF 的閱讀頁碼。"
 				}
 			]
 		},
@@ -1016,12 +570,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922155242-j375giy",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要儲存主視窗的版面配置，請點選 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1030,16 +584,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 右側的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。選擇 "
+					"Data": " 中，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1048,7 +593,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可套用既有的版面配置，選擇 "
+					"Data": " 會還原選取的版面配置，"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1057,7 +602,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 則以目前的配置覆寫它。"
+					"Data": " 會以目前視窗的狀態覆寫已儲存的配置。"
 				}
 			]
 		},
@@ -1081,7 +626,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260930192450-1xrty7u",
-				"updated": "20261128144715"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1099,7 +644,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260930192450-635bol5",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1127,6 +672,15 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "一般"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "在獨立視窗中開啟設定介面"
 				},
 				{
@@ -1146,436 +700,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "更改會同步到目前工作空間的其他視窗。批次清理附件或資料庫、匯入設定時，需等操作完成才能繼續編輯。"
-				}
-			]
-		},
-		{
-			"ID": "20261128144423-0fwuw3c",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128144423-0fwuw3c",
-				"updated": "20261128144423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "參考：分頁快捷操作與視窗拖動"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260613204619-avdhx8g",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613204619-avdhx8g",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260613204619-306klv6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-306klv6",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-mj15xby",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-mj15xby",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "["
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切換到上一個分頁，"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "]"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 切換到下一個分頁"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-dgvepju",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-dgvepju",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-z9ce3ch",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-z9ce3ch",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "W"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 關閉目前分頁"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-sq6chxr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-sq6chxr",
-						"updated": "20260810212846"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-j0j2sby",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-j0j2sby",
-								"updated": "20260810212846"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⇧"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "T"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 重新開啟最近關閉的分頁"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-cs620vb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-cs620vb",
-						"updated": "20261016111305"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-t85dnxq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-t85dnxq",
-								"updated": "20261016111305"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "1-8"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 跳到第 1 至第 8 個分頁"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613204619-uab6u1r",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613204619-uab6u1r",
-						"updated": "20260613204619"
-					},
-					"Children": [
-						{
-							"ID": "20260613204619-7xc5z74",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613204619-7xc5z74",
-								"updated": "20260613204619"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " / "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌘"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "9"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 跳到最後一個分頁"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261119012733-63da1b5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261119012733-63da1b5",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "分頁融入頂欄後，可拖曳新增分頁按鈕右側或視窗控制按鈕旁的空白處來移動視窗。鴻蒙自由視窗可拖曳系統按鈕左側的空白處。"
 				}
 			]
 		}

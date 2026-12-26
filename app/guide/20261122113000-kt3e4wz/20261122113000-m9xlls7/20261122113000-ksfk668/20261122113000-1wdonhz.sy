@@ -6,7 +6,7 @@
 		"id": "20261122113000-1wdonhz",
 		"title": "Выбор и операции с блоками содержимого",
 		"type": "doc",
-		"updated": "20261128153026"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-vznjesb",
-				"updated": "20261128153038"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -102,12 +102,39 @@
 			"ID": "20261122113000-1qi87f9",
 			"Properties": {
 				"id": "20261122113000-1qi87f9",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Для редактируемого блока Enter завершает режим и ставит курсор в конец текущего блока. Ввод обычного текста также завершает режим и редактирует текущий блок. Однако A вставляет блок после текущего, а B — перед ним; чтобы ввести эти буквы как текст, сначала выйдите из режима выбора."
+					"Data": "Если блок можно редактировать, нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для перехода в его конец или начните вводить текст. Чтобы ввести буквы A и B, сначала выйдите из режима выбора. В этом режиме "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "A"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " вставляет новый блок после текущего, а "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "B"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " — перед ним."
 				}
 			]
 		},
@@ -117,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-owqwxft",
-				"updated": "20261128153038"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -131,12 +158,66 @@
 			"ID": "20261122113000-1ijsc6h",
 			"Properties": {
 				"id": "20261122113000-1ijsc6h",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Пробел отмечает или снимает отметку с текущего блока, не переключая текущий блок. Перемещайтесь стрелками и повторяйте отметку, чтобы выбрать несколько блоков, в том числе несмежных. Shift+↑ или Shift+↓ создаёт непрерывный диапазон."
+					"Data": "Клавиша "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Пробел"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ставит или снимает отметку с текущего блока. Чтобы выбрать несмежные блоки, перейдите к следующему нужному блоку стрелками и снова нажмите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Пробел"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для выбора непрерывного диапазона используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↑"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "+"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "↓"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -145,12 +226,12 @@
 			"ID": "20261122113000-d7hcuwk",
 			"Properties": {
 				"id": "20261122113000-d7hcuwk",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При наличии отмеченных блоков копирование, удаление, вырезание и перемещение применяются только к ним; неотмеченный текущий блок автоматически не добавляется. Если отметок нет, цель операции — текущий блок."
+					"Data": "Копирование, вырезание, удаление и перемещение действуют только на отмеченные блоки. Если отметок нет, действие применяется к текущему блоку в светлой рамке."
 				}
 			]
 		},
@@ -160,7 +241,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-vxz7ri3",
-				"updated": "20261128153038"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -174,12 +255,12 @@
 			"ID": "20261122113000-phqb2m2",
 			"Properties": {
 				"id": "20261122113000-phqb2m2",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Клавиши "
+					"Data": "При удалении текущего блока "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -188,25 +269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Backspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " удаляют отмеченные блоки, а если отметок нет — текущий блок. После удаления текущего блока "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Delete"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " по возможности выбирает следующий, а "
+					"Data": " по возможности выделяет следующий блок, а "
 				},
 				{
 					"Type": "NodeTextMark",

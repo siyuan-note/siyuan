@@ -7,7 +7,7 @@
 		"id": "20211226121203-rjjngpz",
 		"title": "通用作業",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-bk000uf",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -24,6 +24,23 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-9gy37vp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9gy37vp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-6uluru1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "筆記本和文件"
+				}
+			]
 		},
 		{
 			"ID": "20240508003036-ngvfniv",
@@ -132,7 +149,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003101-sda446g",
-				"updated": "20240508003101"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -140,7 +157,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123038-4umgpxy",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "資料文件"
+					"TextMarkTextContent": "資源檔案"
 				}
 			]
 		},
@@ -349,7 +366,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-frdt6pd",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -381,7 +398,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003054-1b4hauq",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -389,7 +406,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230506211210-1roopyo",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外掛"
+					"TextMarkTextContent": "外掛與集市"
 				}
 			]
 		},
@@ -407,6 +424,23 @@
 					"TextMarkBlockRefID": "20230304000829-9jwu3po",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "人工智能"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-7hepzqq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-7hepzqq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261126135802-pxs2cpw",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部連線"
 				}
 			]
 		},
@@ -432,7 +466,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-6zsr1iz",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -464,7 +498,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260903150000-jflwyxe",
-				"updated": "20260903150000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -472,7 +506,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260903150000-3qa6edk",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "連線至遠端內核"
+					"TextMarkTextContent": "連線至遠端核心"
 				}
 			]
 		},
@@ -566,7 +600,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-ldwqq3o",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -581,7 +615,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003133-3gshxxl",
-				"updated": "20240508003133"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -589,7 +623,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226122358-hctqcn5",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Kernel 參數"
+					"TextMarkTextContent": "核心參數"
 				}
 			]
 		},
@@ -598,7 +632,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003136-pkgugq9",
-				"updated": "20240508003136"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -606,7 +640,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226121329-c5v3dto",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Kernel API"
+					"TextMarkTextContent": "核心 API"
 				}
 			]
 		},

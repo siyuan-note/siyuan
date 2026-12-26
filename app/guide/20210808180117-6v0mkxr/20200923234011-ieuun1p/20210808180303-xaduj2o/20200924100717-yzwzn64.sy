@@ -4,23 +4,23 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20200924100717-yzwzn64",
-		"title": "Kernel parameter",
+		"title": "Kernel parameters",
 		"type": "doc",
-		"updated": "20261219111244"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
 			"ID": "20201225172241-237rz9o",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225172241-237rz9o",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -34,7 +34,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20201225172241-p1fcj43",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -109,7 +109,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260612192252-sgw2paw",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Command Line Interface"
+					"TextMarkTextContent": "Command line interface"
 				},
 				{
 					"Type": "NodeText",
@@ -118,17 +118,40 @@
 			]
 		},
 		{
+			"ID": "20261226081200-skcxkh8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-skcxkh8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Create the directory first. If the path is missing or points to a file, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " opens the default directory. If your notes seem to be missing, check which workspace opened."
+				}
+			]
+		},
+		{
 			"ID": "20201225172241-m3ffs88",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225172241-m3ffs88",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -181,14 +204,15 @@
 		{
 			"ID": "20201225172241-asmvg1c",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20201225172241-asmvg1c"
+				"id": "20201225172241-asmvg1c",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -222,10 +246,10 @@
 		{
 			"ID": "20210117224305-alzt1xr",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210117224305-alzt1xr",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -299,14 +323,15 @@
 		{
 			"ID": "20201225172550-cmwure7",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20201225172550-cmwure7"
+				"id": "20201225172550-cmwure7",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -340,10 +365,10 @@
 		{
 			"ID": "20220517144139-qeoe1f3",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220517144139-qeoe1f3",
-				"updated": "20260914011526"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -358,13 +383,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220517144139-7q5hnts",
-				"updated": "20261219111244"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Using "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -372,17 +393,27 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ will use Simplified Chinese to initialize the appearance language. If omitted, SiYuan uses the saved language; on first initialization it matches the system language and falls back to "
+					"Data": " saves Simplified Chinese as the interface language. If omitted, SiYuan checks "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "en"
+					"TextMarkTextContent": "SIYUAN_LANG"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ if no match is found. Currently available values: "
-				},
+					"Data": ". If both are empty, SiYuan uses the workspace preference. On first launch, it matches the system language and falls back to English. The following codes are supported."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-sr9h6fz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-sr9h6fz",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -390,7 +421,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -399,7 +430,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -408,7 +439,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -417,7 +448,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -426,7 +457,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -435,7 +466,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -444,7 +475,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -453,7 +484,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -462,7 +493,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -471,7 +502,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -480,7 +511,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -489,7 +520,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -498,7 +529,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -507,7 +538,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -516,7 +547,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -525,7 +556,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -534,7 +565,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -543,7 +574,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -552,7 +583,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -561,7 +592,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -570,7 +601,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -579,26 +610,22 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ and "
+					"Data": ", "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "zh-TW"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​."
 				}
 			]
 		},
 		{
 			"ID": "20220601091217-g6ohtlq",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220601091217-g6ohtlq",
-				"updated": "20260917190844"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -613,21 +640,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220601091217-monzwye",
-				"updated": "20220601091217"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--mode=dev"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " for development or "
+					"Data": "Keep the default "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -636,16 +654,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for production. The default is "
+					"Data": " for any instance accessible over the network. Use "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "prod"
+					"TextMarkTextContent": "--mode=dev"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " only for local development."
 				}
 			]
 		},
@@ -702,20 +720,16 @@
 		{
 			"ID": "20221025095658-mbq3mbp",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20221025095658-mbq3mbp",
-				"updated": "20221025095658"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
 					"TextMarkTextContent": "--port"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				}
 			]
 		},
@@ -724,88 +738,148 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221025095658-gbk6adn",
-				"updated": "20221025095658"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Used to specify the listening port, when not specified:"
+					"Data": "The desktop app uses a random port by default. When starting the kernel separately, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "serve --port=8080"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to set the main port. The mobile app and Docker containers always use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To change the port on the Docker host, adjust the mapping described in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201227201128-m1wrouw",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Run SiYuan in Docker"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
-			"ID": "20221025095658-gek9f6g",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261226081200-63qkuvv",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20221025095658-gek9f6g",
-				"updated": "20221025095725"
+				"id": "20261226081200-63qkuvv",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20221025095658-a9jiv3h",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20221025095658-a9jiv3h",
-						"updated": "20221025095658"
-					},
-					"Children": [
-						{
-							"ID": "20221025095658-dl9lzdj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20221025095658-dl9lzdj",
-								"updated": "20221025095658"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Use random port on desktop"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-91ksjy8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-91ksjy8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the main service uses a different port and "
 				},
 				{
-					"ID": "20221025095658-nn81h2p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20221025095658-nn81h2p",
-						"updated": "20221025095725"
-					},
-					"Children": [
-						{
-							"ID": "20221025095658-nwhyy7m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20221025095658-nwhyy7m",
-								"updated": "20221025095725"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Docker/mobile uses "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6806"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is free, the kernel starts a proxy on "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for browser extensions. With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--fixed-port=false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", point extensions at the main port instead. This option leaves the main and publishing ports unchanged."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-d37tpk1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-d37tpk1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-o7ujf0j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-o7ujf0j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to troubleshoot display problems caused by extensions. It disables plugins and code snippets and restores the default theme and icons. These changes persist after a normal restart. See "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-17zvb59",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "safe mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		}

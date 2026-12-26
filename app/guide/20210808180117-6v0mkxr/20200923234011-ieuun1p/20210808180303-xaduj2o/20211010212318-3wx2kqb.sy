@@ -4,66 +4,22 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211010212318-3wx2kqb",
-		"title": "Virtual reference",
+		"title": "Virtual references",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211010212319-jz4ue2g",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211010212319-jz4ue2g",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20211010212319-b0948bh",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211010212319-b0948bh",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Suppose you name a block “Project plan”. When you type “Project plan” elsewhere, SiYuan can point you to that block without inserting a reference."
-				}
-			]
-		},
-		{
-			"ID": "20211010212319-glx3lpn",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211010212319-glx3lpn",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "How to use"
-				}
-			]
-		},
-		{
-			"ID": "20211010212319-bnndiez",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211010212319-bnndiez",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open the "
+					"Data": "Suppose you name a block “Project plan”. With "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,7 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " switch."
+					"Data": " enabled, SiYuan marks “Project plan” elsewhere with a dashed underline. You can follow the suggestion without inserting a reference."
 				}
 			]
 		},
@@ -108,19 +64,19 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-zb3ltc5",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Look for text with a dashed underline. On desktop, hover to preview matching blocks. On mobile, tap to open a matching block. To keep a link in your note, follow the steps in "
+					"Data": "On desktop, hover over the underlined text to preview the matching block. On mobile, tap to open it. To keep a link in the note, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924101256-f8b1sbi",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Reference content blocks"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "insert a block reference"
 				},
 				{
 					"Type": "NodeText",
@@ -134,12 +90,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211010212319-oy401ib",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Detection rules"
+					"Data": "Which words get underlined?"
 				}
 			]
 		},
@@ -148,12 +104,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211010212319-iwf94dv",
-				"updated": "20211010212537"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan looks for matches in plain text. Keywords can come from existing reference text, the contents of referenced blocks, or block names and aliases."
+					"Data": "SiYuan matches plain text against block names, aliases, reference text and document titles. It skips the current document’s own title, name and aliases."
 				}
 			]
 		},
@@ -199,6 +155,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-alphlk4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-alphlk4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Bidirectional Links"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", add extra terms to the inclusion list and unwanted terms to the exclusion list. Use one term per line or separate them with commas. Exclusions take priority and support regular expressions. For example, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/^[0-9]+$/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " excludes terms made up entirely of digits."
+				}
+			]
+		},
+		{
 			"ID": "20261122110827-lndiiil",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -218,52 +224,30 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20221003214846-p9q1wvx",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
+					"Type": "NodeText",
+					"Data": "If a term is missing"
 				}
 			]
 		},
 		{
-			"ID": "20221003214937-bqvm7yz",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20221003214937-w913xwl",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20221003214937-bqvm7yz",
-				"updated": "20261016202856"
+				"id": "20221003214937-w913xwl",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20221003214937-hfdshei",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20221003214937-hfdshei",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20221003214937-w913xwl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20221003214937-w913xwl",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Virtual references are not updated immediately. Wait for the search index to finish, then refresh or reopen the document. Rebuild the index only when the keywords still do not update"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Virtual references are not updated immediately. Wait for the search index to finish, then refresh or reopen the document. Rebuild the index only when the keywords still do not update"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		}

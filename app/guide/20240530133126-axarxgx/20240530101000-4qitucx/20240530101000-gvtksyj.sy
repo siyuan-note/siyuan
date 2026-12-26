@@ -8,7 +8,7 @@
 		"id": "20240530101000-gvtksyj",
 		"title": "コンテンツブロック",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -125,7 +125,7 @@
 			"Properties": {
 				"ID": "20240530101000-wkutgka",
 				"id": "20240530101000-0vsdxmp",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -133,7 +133,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-dro2zi9",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ドキュメントと見出しの変換"
+					"TextMarkTextContent": "ドキュメント・見出し・リスト項目の変換"
 				}
 			]
 		},

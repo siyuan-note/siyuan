@@ -6,223 +6,128 @@
 		"id": "20210127202655-2334vvv",
 		"title": "PDF 标注",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260614112525-7f8cngf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614112525-7f8cngf",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20260614112525-y03qfjw",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-y03qfjw",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "阅读 PDF 时，可以标出一句话或框选一张图，把标注引用放进读书笔记。以后点击笔记里的引用，就能回到 PDF 中的标注位置。"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-0hthtyw",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-0hthtyw",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Data": "在思源中打开作为"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200915214115-42b8zma",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "资源文件"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "把 PDF 中的一句话引用到笔记"
+					"Data": "插入的 PDF。高亮一段文字时，思源会自动复制标注引用。把它粘贴到读书笔记里，日后就能从笔记跳回原文。"
 				}
 			]
 		},
 		{
-			"ID": "20261201183337-p9ikn6p",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Delimiter": 46,
-				"Start": 1
-			},
-			"Properties": {
-				"id": "20261201183337-p9ikn6p",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"ID": "20261201183337-izjh7tx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 1,
-						"Marker": "MS4="
-					},
-					"Properties": {
-						"id": "20261201183337-izjh7tx",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-6c0qx23",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-6c0qx23",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在思源文档中打开已插入的 PDF"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-m77whps",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 2,
-						"Marker": "Mi4="
-					},
-					"Properties": {
-						"id": "20261201183337-m77whps",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-t730d9p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-t730d9p",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "选中一句话，在弹出的工具栏中点一种颜色。思源会高亮这句话，并自动复制标注引用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-z2r2tnz",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 3,
-						"Marker": "My4="
-					},
-					"Properties": {
-						"id": "20261201183337-z2r2tnz",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-q9xp5bs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-q9xp5bs",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "切换到自己的读书笔记，在要放引文的位置粘贴"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-wosfd0p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 4,
-						"Marker": "NC4="
-					},
-					"Properties": {
-						"id": "20261201183337-wosfd0p",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-jdg61p5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-jdg61p5",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "点击笔记里的引用，就能回到 PDF 中高亮的原句"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-phcs46z",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614112525-phcs46z",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "插入 PDF 资源文件"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-4sr0qh0",
+			"ID": "20260614112525-yggq0m6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614112525-4sr0qh0",
+				"id": "20260614112525-yggq0m6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "图表或扫描页上的文字选不中时，可以框选区域做标注。复制区域标注的引用时，还会附上该区域的截图。"
+				}
+			]
+		},
+		{
+			"ID": "20260614112525-gb6jegh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614112525-gb6jegh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 PDF 中查看一条标注，可以找到引用它的笔记，也可以输入已有块的 ID 将两者关联。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "删除标注会使所有指向它的引用失效。"
+				}
+			]
+		},
+		{
+			"ID": "20260614112525-0c2c939",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614112525-0c2c939",
 				"updated": "20260614112525"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器中上传 PDF 后，思源会把它保存在 assets 文件夹中，并在文档里插入链接，例如 "
+					"Data": "右键点击笔记中的标注引用，可以修改显示的文字，也可以把它转成纯文本。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-p4ek6wg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-p4ek6wg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "导出笔记时，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[filename](assets/filename.pdf)"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。点击链接即可预览。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导出"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF 标注引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中选择是否在引文前加上文件名和页码。"
 				}
 			]
 		},
@@ -232,12 +137,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112525-ksnhskd",
-				"updated": "20260614112525"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "超链接页码跳转"
+					"Data": "链接到指定页"
 				}
 			]
 		},
@@ -246,7 +151,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-4ls5633",
-				"updated": "20260614112525"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -274,113 +179,17 @@
 			]
 		},
 		{
-			"ID": "20260614112525-fpf9pcz",
+			"ID": "20261201183337-jwxbo0r",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260614112525-fpf9pcz",
-				"updated": "20261201183337"
+				"id": "20261201183337-jwxbo0r",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "标注"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-yggq0m6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112525-yggq0m6",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以选中文字做高亮。PDF 里有图表、扫描页或其他无法选取的文字时，可以改用区域标注。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-9poxv90",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112525-9poxv90",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "创建标注"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-dntphkq",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112525-dntphkq",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
-					"ID": "20260614112525-j464y7m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-j464y7m",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-rdv3cxy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-rdv3cxy",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "选中文字后选择高亮颜色，思源会自动复制标注引用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112525-q5q52oc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-q5q52oc",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-qp7atwz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-qp7atwz",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要标出一片区域，点 PDF 工具栏上的区域标注按钮，再拖动鼠标框选"
-								}
-							]
-						}
-					]
+					"Data": "标注的保存与冲突处理"
 				}
 			]
 		},
@@ -389,12 +198,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112525-2u2fto6",
-				"updated": "20260614112525"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "标注支持 7 种预设颜色，标注数据自动保存为与 PDF 同名的 "
+					"Data": "标注单独保存在 PDF 旁的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -403,349 +212,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 文件，存储在 PDF 所在目录下。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-vytqc80",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112525-vytqc80",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "标注操作"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-gb6jegh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112525-gb6jegh",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点击 PDF 中的标注，可以进行以下操作。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-hym0gtw",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112525-hym0gtw",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
-					"ID": "20260614112525-9vtf6uo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-9vtf6uo",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-j4uq7ze",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-j4uq7ze",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "更换标注颜色"
-								}
-							]
-						}
-					]
+					"Data": " 文件中。例如，手动备份 "
 				},
 				{
-					"ID": "20260614112525-idnmret",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-idnmret",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-hr7ctpy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-hr7ctpy",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "为区域标注填充颜色或只显示边框"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf"
 				},
-				{
-					"ID": "20260614112525-0enq0ue",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-0enq0ue",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-uajr8u9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-uajr8u9",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "删除标注"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112525-ssn6ua0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-ssn6ua0",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-mtbzm6w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-mtbzm6w",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "再次复制标注引用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112525-zcis8ui",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-zcis8ui",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-ltc19xm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-ltc19xm",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "输入已有块的 ID，把标注与该块关联起来"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-5et45pu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112525-5et45pu",
-				"updated": "20261201183337"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "标注引用"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-l01bo0h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112525-l01bo0h",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在笔记里引用标注后，可以在笔记和 PDF 之间来回跳转。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-n9t0x76",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112525-n9t0x76",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
-					"ID": "20260614112525-r05ktp2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-r05ktp2",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-js4dxoo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-js4dxoo",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "把复制的标注引用（如 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&lt;&lt;assets/xxx.pdf/标注ID \"选中内容\"&gt;&gt;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）粘贴到笔记中。复制区域标注时，还会附上所选区域的截图"
-								}
-							]
-						}
-					]
+					"Data": " 时，还要保留同一目录下的 "
 				},
 				{
-					"ID": "20260614112525-da5okm1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-da5okm1",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-moyrjzy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-moyrjzy",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "点击笔记中的引用，PDF 会打开到对应页，标注会闪烁，方便你找到原文"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf.sya"
 				},
 				{
-					"ID": "20260614112525-2o947jj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112525-2o947jj",
-						"updated": "20260614112525"
-					},
-					"Children": [
-						{
-							"ID": "20260614112525-pxqd5k4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112525-pxqd5k4",
-								"updated": "20260614112525"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要查看哪些块引用了这条标注，把鼠标移到标注上，或直接点击标注"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112525-0c2c939",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112525-0c2c939",
-				"updated": "20260614112525"
-			},
-			"Children": [
-				{
 					"Type": "NodeText",
-					"Data": "右键点击笔记中的标注引用，可以修改显示的文字，也可以把它转成纯文本。"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-jwxbo0r",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-jwxbo0r",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "提示重新打开 PDF 怎么办？"
+					"Data": "。"
 				}
 			]
 		},
@@ -754,22 +239,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261027103930-yptymdx",
-				"updated": "20261027103930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先复制需要保留的未保存内容，再重新打开 PDF，接着编辑。同一份 PDF 在多处打开时，对不同标注的修改会自动合并。如果另一处已修改或删除了同一条标注，思源会停止这次保存，以免覆盖对方的修改。"
+					"Data": "同一份 PDF 在多处打开时，对不同标注的修改会自动合并。如果另一处已修改或删除同一条标注，思源会停止保存。请先复制要保留的内容，再按提示重新打开 PDF。"
 				}
 			]
-		},
-		{
-			"ID": "20260614112550-u2opz5r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112550-u2opz5r",
-				"updated": "20260614112550"
-			}
 		}
 	]
 }

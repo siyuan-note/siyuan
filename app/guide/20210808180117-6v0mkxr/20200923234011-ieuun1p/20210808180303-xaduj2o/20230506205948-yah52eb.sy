@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230506205948-yah52eb",
-		"title": "Plugins",
+		"title": "Plugins and the marketplace",
 		"type": "doc",
-		"updated": "20261128150301"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230506210937-ubi5da4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230506210937-ubi5da4",
-				"updated": "20261024160716"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20230506210937-bt48731",
 			"Type": "NodeParagraph",
@@ -69,12 +54,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506210937-yel1yei",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
+					"Data": "Install marketplace packages"
 				}
 			]
 		},
@@ -83,12 +68,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506210937-v1ki1ir",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Install plugins from "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -106,34 +91,169 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " to install plugins, themes, icons, templates and widgets. Third-party extensions can read or change your notes. Install packages only from sources you trust."
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-wtkjuww",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-wtkjuww",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If you have a marketplace ZIP file, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Downloaded"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Plugin"
+					"TextMarkTextContent": "Install local package"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Enable or disable them under "
+					"Data": " and leave the file zipped. The archive can be up to 128 MiB. SiYuan identifies the package type from the manifest at the root or in the only top-level folder. Confirming an update replaces the installed package of the same name."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-j7hu0s6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-j7hu0s6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Plugins are stored in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the workspace. If another device runs a version of SiYuan that is too old for a synced plugin, SiYuan skips loading it there but keeps its enabled state."
+				}
+			]
+		},
+		{
+			"ID": "20261108053000-cqfr7a2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108053000-cqfr7a2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the updates list, enable “Skip Update all” to keep a specific package out of Update all. This applies to plugins, themes, icons, templates, and widgets. You can still update it individually or turn the switch off later. The preference is saved in the current workspace configuration and does not sync between devices."
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-ne4hl8i",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-ne4hl8i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Marketplace filters and sorting"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-njpgbae",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-njpgbae",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a package is missing from the online list, check "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
+					"TextMarkTextContent": "Hide packages requiring a newer app version"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Marketplace"
+					"TextMarkTextContent": "Hide platform-incompatible packages"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": ". Both filters are off by default. You can enable them separately or together. SiYuan remembers them for each package type. Downloaded and update lists are unaffected."
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-jcok3y9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-jcok3y9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Both "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Release date (newest first)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Release date (oldest first)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " use the first listing time in the marketplace. Packages with missing or invalid dates appear last."
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-apo2rb3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-apo2rb3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To reorder plugins, clear the search field in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -151,30 +271,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". SiYuan stores them in "
+					"Data": " and choose "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "workspace/data/plugins/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom Sorting"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". If this device needs a newer version of SiYuan, the marketplace shows the required version. SiYuan skips loading the plugin on this device and keeps its synced setting."
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-wtkjuww",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-wtkjuww",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Check the plugin description for supported platforms and where to find its commands."
+					"Data": ". Drag a handle or focus it and use the up and down arrow keys. The order is local to this device and survives enabling, disabling or updating a plugin."
 				}
 			]
 		},
@@ -183,12 +289,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128150301-8bmiqyn",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Updates and disabling"
+					"Data": "Disabling or uninstalling a plugin"
 				}
 			],
 			"HeadingLevel": 2
@@ -208,16 +314,27 @@
 			]
 		},
 		{
-			"ID": "20261108053000-cqfr7a2",
+			"ID": "20261226081200-5v623vo",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261108053000-cqfr7a2",
-				"updated": "20261128150307"
+				"id": "20261226081200-5v623vo",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the updates list, enable “Skip Update all” to keep a specific package out of Update all. This applies to plugins, themes, icons, templates, and widgets. You can still update it individually or turn the switch off later. The preference is saved in the current workspace configuration and does not sync between devices."
+					"Data": "If enabling a plugin disrupts the interface or prevents you from opening Settings, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200923234731-h3zkwm2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "troubleshooting with safe mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -227,7 +344,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506210937-jxzxwz7",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -241,18 +358,29 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506210937-i9vqw4g",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Please refer to "
+					"Data": "Start with "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "Community marketplace repo"
+					"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+					"TextMarkTextContent": "siyuan-note/plugin-sample"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". For file access and publishing requirements, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240317202444-5txwumu",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Extension development"
 				},
 				{
 					"Type": "NodeText",

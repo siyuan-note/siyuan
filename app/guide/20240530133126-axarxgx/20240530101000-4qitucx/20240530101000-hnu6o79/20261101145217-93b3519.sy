@@ -6,7 +6,7 @@
 		"id": "20261101145217-93b3519",
 		"title": "独立した Markdown エディタ",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-50f3785",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -98,12 +98,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-eb6880e",
-				"updated": "20261101145217"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "このエディタは通常の UTF-8 の .md と .markdown ファイルを直接編集します。ノートブックへのインポート、.sy 文書への変換、ワークスペースの検索・ブロック参照・同期への追加は行いません。"
+					"Data": "単体エディタでは UTF-8 の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を直接編集します。外部ファイルを開いてもワークスペースや同期の対象には追加されません。既存の Markdown 添付ファイルは引き続きアセットとして扱われます。段落を参照するには、思源の文書として"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-d31i9v5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "インポート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "してください。"
 				}
 			]
 		},
@@ -131,113 +160,17 @@
 			]
 		},
 		{
-			"ID": "20261128140431-3aib1us",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-3aib1us",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "詳細"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編集モード"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で即時レンダリング、WYSIWYG、分割プレビューを選択します。モードの切り替えだけでは保存されません。編集により Markdown の書式が整理される場合があります。表示は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "詳細"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "スタイル"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で調整できます。ワークスペースの設定の参照元、フォント順序、プラットフォームの違いは、末尾の「外観とフォントの参照」を確認してください。"
-				}
-			]
-		},
-		{
 			"ID": "20261113111930-b8fe5b4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261113111930-b8fe5b4",
-				"updated": "20261113111930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "検索と置換"
-				}
-			]
-		},
-		{
-			"ID": "20261113111930-c3b3dd6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261113111930-c3b3dd6",
-				"updated": "20261113111930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文字列を検索するには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "詳細"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "検索"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開くか、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）を押します。"
 				}
 			]
 		},
@@ -387,7 +320,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-6ef3118",
-				"updated": "20261103224054"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -475,12 +408,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-4901f26",
-				"updated": "20261101175356"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存時は元の UTF-8 BOM と選択された改行方式を維持します。複数の改行方式が混在するファイルは、最初の実際の編集で統一される場合があります。開く、表示する、モードを切り替える操作だけでは原本を書き換えません。"
+					"Data": "閲覧やモードの切り替えだけでは元のファイルは変わりません。編集すると Markdown の書式が変わることがあります。保存時は元の UTF-8 BOM と選択した改行方式を維持します。複数の改行方式が混在していると、最初の編集で統一されることがあります。"
 				}
 			]
 		},
@@ -708,7 +641,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110151447-0sas99f",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -723,12 +656,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110151447-ihsrr5j",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Finder で Markdown ファイルを選び、スペースキーを押すとプレビューできます。拡張機能が複数ある場合は macOS が別のものを使うことがあります。"
+					"Data": "Finder で Markdown ファイルのプレビューが思源の表示と異なる場合は、ほかのクイックルック拡張機能が優先されている可能性があります。"
 				}
 			]
 		},

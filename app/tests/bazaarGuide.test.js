@@ -14,42 +14,42 @@ const textContent = node => (node.Data ?? node.TextMarkTextContent ?? "") +
 const guides = [
     {
         language: "en",
-        file: "guide/20210808180117-6v0mkxr/20200923234011-ieuun1p/20210808180303-axh6q1d/20200924095938-a9p5450.sy",
-        installationSection: "20201225221416-enetgqg",
+        file: "guide/20210808180117-6v0mkxr/20200923234011-ieuun1p/20210808180303-xaduj2o/20230506205948-yah52eb.sy",
+        installationSection: "20230506210937-yel1yei",
         referenceSection: "20261128154110-ne4hl8i",
-        filterTerms: ["filter icon to the left of the search field", "open a menu", "separately or together", "off by default", "each package type", "Downloaded and update lists are unaffected"],
+        filterTerms: ["online list", "separately or together", "off by default", "each package type", "Downloaded and update lists are unaffected"],
         releaseTerms: ["first listing time", "missing or invalid dates appear last"],
     },
     {
         language: "zh-CN",
-        file: "guide/20210808180117-czj9bvb/20200812220555-lj3enxa/20210808180320-qgr0b3q/20200922102318-oz84yu3.sy",
-        installationSection: "20201225215903-j4268ow",
+        file: "guide/20210808180117-czj9bvb/20200812220555-lj3enxa/20210808180321-hbvl5c2/20230506210010-houyyvy.sy",
+        installationSection: "20230506210021-04aesus",
         referenceSection: "20261128154110-84rk3e5",
-        filterTerms: ["搜索框左侧的筛选图标", "菜单中", "分别或同时", "默认不勾选", "按包类型保存", "不影响已下载和更新列表"],
+        filterTerms: ["在线列表", "分别或同时", "默认不勾选", "按包类型保存", "不影响已下载和更新列表"],
         releaseTerms: ["首次收录时间", "缺失或无效的时间排在末尾"],
     },
     {
         language: "zh-TW",
-        file: "guide/20211226090932-5lcq56f/20211226115423-d5z1joq/20211226121109-f060fkg/20211226121326-v5kpxfp.sy",
-        installationSection: "20211226121625-afma4ct",
+        file: "guide/20211226090932-5lcq56f/20211226115423-d5z1joq/20211226121203-rjjngpz/20230506211210-1roopyo.sy",
+        installationSection: "20230506211224-q293o5x",
         referenceSection: "20261128154110-4xs436q",
-        filterTerms: ["搜尋框左側的篩選圖示", "選單中", "分別或同時", "預設不勾選", "按套件類型儲存", "不影響已下載和更新清單"],
+        filterTerms: ["線上清單", "分別或同時", "預設不勾選", "按套件類型儲存", "不影響已下載和更新清單"],
         releaseTerms: ["首次收錄時間", "缺失或無效的時間排在末尾"],
     },
     {
         language: "ja",
-        file: "guide/20240530133126-axarxgx/20240530101000-4qitucx/20240530101000-xr22qn8/20240530101000-bpj42r0.sy",
-        installationSection: "20240530101000-foh7a5f",
+        file: "guide/20240530133126-axarxgx/20240530101000-4qitucx/20240530101000-g3ugxml/20240530101000-8m2dowc.sy",
+        installationSection: "20240530101000-qt554cl",
         referenceSection: "20261128154110-gg0kaqr",
-        filterTerms: ["検索欄の左にあるフィルターアイコン", "メニューを開き", "個別に、または同時に", "初期状態では無効", "パッケージの種類ごとに保存", "ダウンロード済み一覧と更新一覧には影響しません"],
+        filterTerms: ["オンラインの一覧", "個別に、または同時に", "初期状態では無効", "パッケージの種類ごとに保存", "ダウンロード済み一覧と更新一覧には影響しません"],
         releaseTerms: ["初回掲載日時", "日時が欠けているか無効なパッケージは末尾"],
     },
     {
         language: "ru",
-        file: "guide/20261122113000-kt3e4wz/20261122113000-m9xlls7/20261122113000-s7bz5p5/20261122113000-ues0d7c.sy",
-        installationSection: "20261122113000-42ny9xb",
+        file: "guide/20261122113000-kt3e4wz/20261122113000-m9xlls7/20261122113000-unyq5po/20261122113000-maoruzg.sy",
+        installationSection: "20261122113000-15di5w4",
         referenceSection: "20261128154110-iigrfpu",
-        filterTerms: ["значок фильтра слева от строки поиска", "в меню", "по отдельности или вместе", "По умолчанию оба пункта не отмечены", "для каждого типа пакетов", "не затрагивая списки загруженных пакетов и обновлений"],
+        filterTerms: ["онлайн-списке", "по отдельности или вместе", "По умолчанию оба пункта не отмечены", "для каждого типа пакетов", "не затрагивая списки загруженных пакетов и обновлений"],
         releaseTerms: ["времени первого добавления", "отсутствующей или некорректной датой размещаются в конце списка"],
     },
 ];
@@ -80,9 +80,16 @@ for (const guide of guides) {
         const installationIndex = document.Children.findIndex(node => node.ID === guide.installationSection);
         assert.ok(installationIndex >= 0);
         assert.equal(document.Children[installationIndex].Type, "NodeHeading");
-        assert.equal(document.Children[installationIndex + 1]?.Type, "NodeList");
         const sectionIndex = document.Children.findIndex(node => node.ID === guide.referenceSection);
         assert.ok(sectionIndex > installationIndex);
+        const language = readJSON(`appearance/langs/${guide.language}.json`);
+        const installation = document.Children.slice(installationIndex + 1, sectionIndex);
+        for (const expected of [[language.config, language.bazaar], [language.downloaded, language.installLocalBazaarPackage]]) {
+            const paragraph = installation.find(node => node.Type === "NodeParagraph" &&
+                node.Children?.some(child => child.TextMarkType === "kbd" && child.TextMarkTextContent === expected[1]));
+            assert.deepEqual(paragraph?.Children.filter(child => child.TextMarkType === "kbd")
+                .map(child => child.TextMarkTextContent), expected);
+        }
         const heading = document.Children[sectionIndex];
         assert.equal(heading.Type, "NodeHeading");
         assert.equal(heading.HeadingLevel, 2);
@@ -97,7 +104,6 @@ for (const guide of guides) {
             }
             section.push(node);
         }
-        const language = readJSON(`appearance/langs/${guide.language}.json`);
         const customOrder = section.find(node => node.Children?.some(child =>
             child.TextMarkType === "kbd" && child.TextMarkTextContent === language.customSort));
         assert.deepEqual(customOrder.Children.filter(child => child.TextMarkType === "kbd")

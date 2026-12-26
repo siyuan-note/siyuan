@@ -7,7 +7,7 @@
 		"id": "20240530101000-zj4k048",
 		"title": "種類によるフィルタリング",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260913020007-7v9i5ab",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -30,12 +30,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260913020007-nufhmfu",
-				"updated": "20260913020007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "番号付きリストの項目だけを探すには、"
+					"Data": "リスト全体と個々の項目は別々に検索できます。番号付きリストの各項目だけを探すには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -44,7 +44,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でリスト項目を展開し、番号付きだけを選びます。リスト全体と個々の項目は別々に絞り込めます。見出しはレベル別に選べます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "リスト項目ブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "番号付きリスト項目ブロック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に絞り込みます。見出しはレベル別に検索できます。"
 				}
 			]
 		},
@@ -53,12 +71,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260913020007-hwomekv",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "グループ名を選ぶと、その中のすべての種類を検索します。絞り込むにはグループを開き、必要な種類だけ選びます。最後の一つを外すと、グループの選択も解除されます。"
+					"Data": "SQL 検索では絞り込み条件をクエリに指定します。たとえば、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT * FROM blocks WHERE type = 'i' AND subtype = 'o'"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で番号付きリストの項目を検索できます。"
 				}
 			]
 		},
@@ -965,7 +992,7 @@
 			"Properties": {
 				"ID": "20240530101000-8m67kni",
 				"id": "20240530101000-78rl8cw",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1413,7 +1440,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20251219205257-aun4fz6",
-				"updated": "20251219205257"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1610,7 +1637,7 @@
 					},
 					"Properties": {
 						"id": "20251219205257-lgv97u8",
-						"updated": "20251219205257"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1618,12 +1645,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20251219205257-crr09kh",
-								"updated": "20251219205257"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "カスタムタイプ"
+									"Data": "独自のコールアウトには、指定した種類名を使用"
 								}
 							]
 						}

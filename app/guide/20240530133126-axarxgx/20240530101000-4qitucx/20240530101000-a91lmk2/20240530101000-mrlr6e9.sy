@@ -7,7 +7,7 @@
 		"id": "20240530101000-mrlr6e9",
 		"title": "インデックスから除外",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -59,12 +59,12 @@
 			"Properties": {
 				"ID": "20240530101000-xgjmbei",
 				"id": "20240530101000-ky4bdz8",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使い方"
+					"Data": "パスで文書を除外する"
 				}
 			]
 		},
@@ -89,6 +89,58 @@
 				{
 					"Type": "NodeText",
 					"Data": " を開くか新規作成し、除外するパスを 1 行に一つずつ gitignore の書式で書きます。例のノートブック ID と文書 ID は自分のものに置き換えてください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-78uhamv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-78uhamv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ワークスペースの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " フォルダーからの相対パスを使います。子文書では各階層の親文書の ID も含めます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-58z6rjh",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "SQL インデックステーブル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "box"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をつなげるとこのパスになります。"
 				}
 			]
 		},

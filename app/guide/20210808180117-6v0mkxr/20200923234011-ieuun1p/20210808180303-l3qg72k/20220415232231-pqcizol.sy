@@ -6,7 +6,7 @@
 		"id": "20220415232231-pqcizol",
 		"title": "Query syntax",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -62,7 +62,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415232239-rrjlw3p",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -245,21 +245,44 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415232239-muzrygb",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "Use parentheses "
+					"Data": " takes precedence over "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
+					"TextMarkTextContent": "OR"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to group conditions. Compare the two examples below to see how the grouping changes the results."
+					"Data": ". Use parentheses to group conditions. Try each line separately. The first excludes every block containing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". The second keeps every block containing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -269,7 +292,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20220415232239-3z0w5v1",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -278,11 +301,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "-- NOT takes precedence over OR; use parentheses to make grouping explicit.\n-- Matches documents that contain at least one instance of either \"one\" or \"two\", but do not contain any instances of token \"three\".\n'(one OR two) NOT three'\n\n-- Match all documents that contain the token \"two\" but not \"three\", or contain the token \"one\".\n'one OR (two NOT three)'\n"
+					"Data": "(one OR two) NOT three\none OR (two NOT three)\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -295,12 +318,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415232239-sjz7nbl",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Multiple phrases separated by spaces use "
+					"Data": "A space usually implies "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -309,7 +332,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " by default, for example:"
+					"Data": ". For example, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one two three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " means "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one AND two AND three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Use an explicit operator between a parenthesized group and another term. Both "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(one OR two) three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "func(one two)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " are invalid. Each pair below is equivalent."
 				}
 			]
 		},
@@ -319,7 +378,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20220415232239-axj842d",
-				"updated": "20261128162556"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -328,11 +387,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'NEAR(one two) three'   -- 'NEAR(one two) AND three'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- Syntax error!\n'func(one two)'         -- Syntax error!\n"
+					"Data": "three \"one two\"\nthree AND \"one two\"\n\nNEAR(one two) three\nNEAR(one two) AND three\n\none OR two three\none OR two AND three\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -906,7 +965,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415233433-mnuypxn",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1003,12 +1062,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415233433-n86851p",
-				"updated": "20220415233433"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This example searches the full-text index and embeds the matching block in the document."
+					"Data": "This embed uses the full-text index to find the first example of "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on this page. Change the search term and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "root_id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to use it in your own notes."
 				}
 			]
 		},
@@ -1017,7 +1094,7 @@
 			"Type": "NodeBlockQueryEmbed",
 			"Properties": {
 				"id": "20220415233433-411i0bp",
-				"updated": "20220415234441"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1028,7 +1105,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks_fts WHERE blocks_fts MATCH 'content:query syntax' AND root_id = '20220415232231-pqcizol' LIMIT 1\n"
+					"Data": "SELECT * FROM blocks WHERE root_id = '20220415232231-pqcizol' AND type = 'p' AND id IN (SELECT id FROM blocks_fts WHERE blocks_fts MATCH 'content:\"minutes\"') ORDER BY created LIMIT 1"
 				},
 				{
 					"Type": "NodeCloseBrace"

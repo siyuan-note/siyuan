@@ -7,63 +7,16 @@
 		"id": "20240113110500-dz2ae4n",
 		"title": "行動端 App",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240113110513-8s7tp6d",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240113110513-8s7tp6d",
-				"updated": "20261012014930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20240113110513-7dv2nyk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240113110513-7dv2nyk",
-				"updated": "20250114214225"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "思源支援 Android、iOS 和鴻蒙。可以在應用商店搜尋 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源筆記"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SiYuan"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
 		{
 			"ID": "20240113110513-zvmefnd",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240113110513-zvmefnd",
-				"updated": "20250114214031"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -73,271 +26,26 @@
 			]
 		},
 		{
-			"ID": "20240113110513-f0yckci",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240113110513-f0yckci",
-				"updated": "20240113110513"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以從以下商店安裝和更新。"
-				}
-			]
-		},
-		{
-			"ID": "20240113110513-s2ty09e",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20240113110513-s2ty09e",
-				"updated": "20261129085414"
-			},
-			"Children": [
-				{
-					"ID": "20240113110513-zkcjaqy",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-zkcjaqy",
-						"updated": "20240113110513"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-orc8lc9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-orc8lc9",
-								"updated": "20240113110513"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "小米"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110513-iztzopq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-iztzopq",
-						"updated": "20240113110513"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-wugi1za",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-wugi1za",
-								"updated": "20240113110513"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "華為"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20250114214031-9ozq42n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20250114214031-9ozq42n",
-						"updated": "20250114214031"
-					},
-					"Children": [
-						{
-							"ID": "20250114214031-aku7467",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20250114214031-aku7467",
-								"updated": "20250114214031"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "榮耀"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110513-cn7qzup",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-cn7qzup",
-						"updated": "20240113110513"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-g7vsmnv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-g7vsmnv",
-								"updated": "20240113110513"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "OPPO"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110513-qxnwszv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-qxnwszv",
-						"updated": "20240113110513"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-hkyqb3y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-hkyqb3y",
-								"updated": "20240113110513"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "vivo"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110513-f3vaz7w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-f3vaz7w",
-						"updated": "20240113110513"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-dc4b1v0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-dc4b1v0",
-								"updated": "20240113110513"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "蘋果"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110513-pa32ob5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-pa32ob5",
-						"updated": "20261129085414"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-s2nbnca",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-s2nbnca",
-								"updated": "20261129085414"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "應用寶"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110513-ymrho6a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-ymrho6a",
-						"updated": "20240113110513"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-izjg5e1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-izjg5e1",
-								"updated": "20240113110513"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Google Play"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20240113110513-8lwzed3",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240113110513-8lwzed3",
-				"updated": "20240119205404"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "APK 下載： "
+					"Data": "Android、iOS 和 HarmonyOS 的安裝與更新方式請見"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/download.html",
-					"TextMarkTextContent": "https://b3log.org/siyuan/download.html"
+					"TextMarkTextContent": "官方下載頁"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。Android 也可以直接下載 APK。"
 				}
 			]
 		},
@@ -346,7 +54,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-f76dj41",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -361,12 +69,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921090531-u48uhj6",
-				"updated": "20260921210136"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在編輯器中向右滑動開啟左側欄，向左滑動開啟右側欄。可在 "
+					"Data": "在編輯器中向右滑動開啟左側欄，向左滑動開啟右側欄。開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -389,27 +97,60 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "左右佈局"
+					"TextMarkTextContent": "控制"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中調整功能順序。"
+					"Data": "，可調整手機上的導覽方式。"
 				}
 			]
 		},
 		{
-			"ID": "20261103014800-p9wvr5j",
+			"ID": "20261226081200-wlz06dq",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261103014800-p9wvr5j",
-				"updated": "20261201155052"
+				"id": "20261226081200-wlz06dq",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "手機上複習閃卡時會全螢幕顯示。其他底部面板通常可以向上拖曳把手展開。"
+					"Data": "如果滑動容易誤觸，請先啟用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "顯示側欄按鈕"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再關閉 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "滑動開啟側欄"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。兩種開啟方式至少要保留一種。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-oaejwez",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-oaejwez",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "底部面板與編輯"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122171057-g1k6a9w",
@@ -440,6 +181,80 @@
 			]
 		},
 		{
+			"ID": "20261226081200-k163yz0",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-k163yz0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "切換至桌面佈局"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-049agdu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-049agdu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "外觀"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "控制"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中切換 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "桌面模式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。手機或平板上的應用程式會自動結束，需要重新開啟。使用瀏覽器時，頁面會自動重新載入。選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重設"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 可恢復自動選擇。"
+				}
+			]
+		},
+		{
 			"ID": "20261010114821-z8mdm4l",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -459,7 +274,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240113110513-f0ouee1",
-				"updated": "20260819122705"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -487,48 +302,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240113110513-bta55b6",
-				"updated": "20260819114702"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "這時可以用同一區域網路內的電腦瀏覽器存取手機上的思源。先在手機上設定鎖定密碼或 OIDC 登入，再開啟 "
+					"Data": "可在同一區域網路的電腦上"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128145745-x29fumo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "用瀏覽器連接手機上的思源"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "鑑權"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "伺服"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "網路伺服"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。應用程式結束後，重新開啟思源。"
+					"Data": "，再開啟集市。先在手機上設定鎖屏密碼或 OIDC 登入，再啟用網路伺服。重啟應用程式後，存取手機的區域網路位址，保留思源顯示的連接埠。"
 				}
 			]
 		},
@@ -538,17 +328,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240113110513-pxc89dc",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "結束、解除安裝與同步"
 				}
 			]
 		},
@@ -558,7 +343,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240113110513-hrvrjsj",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -636,34 +421,6 @@
 					]
 				},
 				{
-					"ID": "20240113110513-jqntg24",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110513-jqntg24",
-						"updated": "20240113110513"
-					},
-					"Children": [
-						{
-							"ID": "20240113110513-gw393oi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110513-gw393oi",
-								"updated": "20240113110513"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在 iOS 上切換應用後，如果連線中斷，請按提示重新連線"
-								}
-							]
-						}
-					]
-				},
-				{
 					"ID": "20240113110513-99in2ac",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -699,7 +456,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174315-dz9gat0",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -719,21 +476,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "速記可以先記下文字或連結，稍後再整理。內容暫存在手機上，不需要訂閱。"
-				}
-			]
-		},
-		{
-			"ID": "20260613174315-symmh66",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613174315-symmh66",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
 				}
 			]
 		},
@@ -869,7 +611,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174315-uerjb05",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -934,7 +676,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613174315-uyvpqtm",
-				"updated": "20260613174315"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -974,23 +716,9 @@
 					},
 					"Properties": {
 						"id": "20260613174315-0vkza17",
-						"updated": "20260613174315"
+						"updated": "20261226081200"
 					},
 					"Children": [
-						{
-							"ID": "20260613174315-8n45e3c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613174315-8n45e3c",
-								"updated": "20260613174315"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "存放路徑決定了速記是分別儲存，還是合併到一篇文件中"
-								}
-							]
-						},
 						{
 							"ID": "20260613174315-dqqh5s8",
 							"Type": "NodeList",
@@ -1077,7 +805,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174315-hik0k7e",
-				"updated": "20260613181357"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1097,7 +825,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260613174315-yjuh3nc",
-				"updated": "20260613174315"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1228,7 +956,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "自動轉入文件面板"
+									"Data": "自動轉入指定筆記本"
 								}
 							]
 						},
@@ -1237,8 +965,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "需手動從收集箱面板處理"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240508010647-8nuyk31",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "建立文件或附加到目前文件"
 								}
 							]
 						}
@@ -1319,19 +1050,11 @@
 			]
 		},
 		{
-			"ID": "20260613181357-b7601vm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613181357-b7601vm",
-				"updated": "20260613181357"
-			}
-		},
-		{
 			"ID": "20261128140431-tltoqrr",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-tltoqrr",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1376,7 +1099,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260317195622-4bssmue",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1390,197 +1113,35 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260317195622-yeasvwz",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 Android 上可以讓思源定時傳送通知，減少系統在背景停止應用的情況。"
+					"Data": "Android 上的常駐通知有助於讓思源在背景執行。請允許思源傳送通知，將系統對思源的省電限制設為「無限制」。"
 				}
 			]
 		},
 		{
-			"ID": "20260317195622-hikbqlp",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260317195622-hikbqlp",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"ID": "20260317195622-b0cll04",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260317195622-b0cll04",
-						"updated": "20260317202510"
-					},
-					"Children": [
-						{
-							"ID": "20260317195622-juupipi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195622-juupipi",
-								"updated": "20260317202510"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "省電策略調整為 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "無限制"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195622-oek6y57",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260317195622-oek6y57",
-						"updated": "20260317195622"
-					},
-					"Children": [
-						{
-							"ID": "20260317195622-6y7o5mp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195622-6y7o5mp",
-								"updated": "20260317195622"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "允許通知"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195622-boz0953",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20260317195622-boz0953",
-						"updated": "20260317195622"
-					},
-					"Children": [
-						{
-							"ID": "20260317195622-dh9h1de",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195622-dh9h1de",
-								"updated": "20260317195622"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在電腦的 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "工作空間/data/assets/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 目錄中建立 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "android-notification-texts.txt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，每行寫一則通知內容"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195622-acopv3b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20260317195622-acopv3b",
-						"updated": "20260317195629"
-					},
-					"Children": [
-						{
-							"ID": "20260317195622-damrx1c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195622-damrx1c",
-								"updated": "20260317195629"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "透過"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20211226121438-xaafdo8",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "資料同步"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "將其同步到 Android 端"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260317195622-pqamghs",
+			"ID": "20260317195622-dh9h1de",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260317195622-pqamghs",
-				"updated": "20261128144608"
+				"id": "20260317195622-dh9h1de",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果 Android 端選了 "
+					"Data": "在電腦的工作空間中建立 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/assets/android-notification-texts.txt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，以 UTF-8 編碼儲存，每行寫一則通知文字。同步到 Android 後，確認檔案已下載到本機。若啟用了 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1589,7 +1150,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，請先切換到 "
+					"Data": "，請先切換至 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1598,7 +1159,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。等檔案下載完成，完全結束再開啟思源，之後每 45 秒會收到一條通知。"
+					"Data": "，下載完成後完全結束再重新開啟思源。"
+				}
+			]
+		},
+		{
+			"ID": "20260317195622-pqamghs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260317195622-pqamghs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源約每 45 秒重新整理同一則通知，從非空白行隨機選取文字。檔案空白時會顯示應用程式名稱。若要停用通知，請刪除這個檔案，並將刪除操作同步到 Android。"
 				}
 			]
 		}

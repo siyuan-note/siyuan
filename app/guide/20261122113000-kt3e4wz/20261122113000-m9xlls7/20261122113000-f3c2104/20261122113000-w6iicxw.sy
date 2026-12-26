@@ -6,7 +6,7 @@
 		"id": "20261122113000-w6iicxw",
 		"title": "Таблицы индексов SQL",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -133,7 +133,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-lsgtxks",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -161,7 +161,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20261122113000-aml0zni",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -357,7 +357,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Путь к документу, содержащему блок"
+									"Data": "Путь внутри блокнота с идентификаторами документов и расширением "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".sy"
 								}
 							]
 						}
@@ -384,7 +389,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Человекочитаемый путь к документу блока"
+									"Data": "Путь из заголовков документов. У одноимённых документов пути могут совпадать"
 								}
 							]
 						}
@@ -482,6 +487,42 @@
 							"Children": [
 								{
 									"Type": "NodeText",
+									"Data": "tag"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Теги через пробел, например "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "#книги# #книги/романы#"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". В блоке документа хранятся только теги самого документа"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"TableCellAlign": 3,
+							"Children": [
+								{
+									"Type": "NodeText",
 									"Data": "content"
 								}
 							]
@@ -492,7 +533,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Текст без разметки Markdown"
+									"Data": "Текст блока без разметки Markdown. Для документа хранится только заголовок"
 								}
 							]
 						}
@@ -519,7 +560,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Текст первого дочернего блока без разметки Markdown"
+									"Data": "Текст первого конечного блока в контейнере или заголовок документа. У остальных блоков поле пустое"
 								}
 							]
 						}
@@ -546,7 +587,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Текст с полной разметкой Markdown"
+									"Data": "Содержимое блока с разметкой Markdown. У блока документа поле пустое"
 								}
 							]
 						}
@@ -791,7 +832,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-l5189vh",
-				"updated": "20261126172446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -815,7 +856,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-e3pf0ar",
-				"updated": "20261126172446"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -894,7 +935,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-enutkqw",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -926,7 +967,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20261122113000-svgbl3e",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1242,6 +1283,39 @@
 									]
 								},
 								{
+									"ID": "20261226081200-yxntv41",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-yxntv41",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-m26vqzw",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-m26vqzw",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Интеллект-карты и их элементы "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "20"
+												}
+											]
+										}
+									]
+								},
+								{
 									"ID": "20261122113000-3ghhbkr",
 									"Type": "NodeListItem",
 									"ListData": {
@@ -1421,6 +1495,39 @@
 												{
 													"Type": "NodeText",
 													"Data": "​"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-33fl70q",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-33fl70q",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-wejrqy0",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-wejrqy0",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Остальные блоки "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "100"
 												}
 											]
 										}

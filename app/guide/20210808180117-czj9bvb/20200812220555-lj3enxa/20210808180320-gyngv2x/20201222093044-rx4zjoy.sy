@@ -6,7 +6,7 @@
 		"id": "20201222093044-rx4zjoy",
 		"title": "SQL 索引表",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -133,7 +133,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201117103851-l9cahuc",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -161,7 +161,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20201224120447-cs6ur9x",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -353,7 +353,12 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "内容块所在文档路径"
+									"Data": "文档在笔记本内的路径，包含各级文档 ID 和文件扩展名 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".sy"
 								}
 							]
 						}
@@ -380,7 +385,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "人类可读的内容块所在文档路径"
+									"Data": "由各级文档标题组成的路径。同名文档的路径可能相同"
 								}
 							]
 						}
@@ -478,6 +483,42 @@
 							"Children": [
 								{
 									"Type": "NodeText",
+									"Data": "tag"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "块中的标签，用空格分隔，例如 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "#读书# #读书/小说#"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "。文档块只记录文档标签"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"TableCellAlign": 3,
+							"Children": [
+								{
+									"Type": "NodeText",
 									"Data": "content"
 								}
 							]
@@ -488,7 +529,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "去除了 Markdown 标记符的文本"
+									"Data": "去掉 Markdown 标记的正文。文档块只存标题"
 								}
 							]
 						}
@@ -515,7 +556,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "第一个子块去除了 Markdown 标记符的文本"
+									"Data": "容器块的第一个叶子块的纯文本，文档块的标题。其他块为空"
 								}
 							]
 						}
@@ -542,7 +583,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "包含完整 Markdown 标记符的文本"
+									"Data": "保留 Markdown 标记的块内容。文档块此字段为空"
 								}
 							]
 						}
@@ -787,7 +828,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120447-lezmdb3",
-				"updated": "20251219204456"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -811,7 +852,7 @@
 			},
 			"Properties": {
 				"id": "20201224120447-ij3ivd5",
-				"updated": "20251219204456"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -890,7 +931,7 @@
 					},
 					"Properties": {
 						"id": "20210112160050-sd8nvwk",
-						"updated": "20251219204456"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -922,7 +963,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20210112160059-bc0lg2b",
-								"updated": "20251219204456"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1238,6 +1279,39 @@
 									]
 								},
 								{
+									"ID": "20261226081200-cio6gf1",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-cio6gf1",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-hy73qsu",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-hy73qsu",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "思维导图块和思维导图项块 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "20"
+												}
+											]
+										}
+									]
+								},
+								{
 									"ID": "20210112160220-6gthmlb",
 									"Type": "NodeListItem",
 									"ListData": {
@@ -1417,6 +1491,39 @@
 												{
 													"Type": "NodeText",
 													"Data": "​"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-secob60",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-secob60",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-achk2hm",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-achk2hm",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "其他块 "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "100"
 												}
 											]
 										}

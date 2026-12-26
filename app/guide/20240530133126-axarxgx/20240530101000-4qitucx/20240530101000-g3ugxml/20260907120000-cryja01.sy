@@ -6,24 +6,9 @@
 		"id": "20260907120000-cryja01",
 		"title": "暗号化ノートブック",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260907120000-ja00001",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260907120000-ja00001",
-				"updated": "20261012014930"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20260907120000-ja00002",
 			"Type": "NodeParagraph",
@@ -43,7 +28,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00003",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -59,7 +44,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-ja00004",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -127,7 +112,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00009",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -135,12 +120,40 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00010",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
 									"Data": "暗号化ノートブックはロック中に最も強く保護されます。ロック解除中は、メインアプリケーションによって許可されたプラグイン、API、MCP ツール、AI エージェントがコンテンツを読み取れます"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908120000-jause07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908120000-jause07",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260908120000-jause08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908120000-jause08",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ロック解除後に AI でメモを要約、整理すると、その内容がモデルの提供元に送信される場合があります。選んだサービスにその情報を送ってよいか、事前に確認してください"
 								}
 							]
 						}
@@ -183,7 +196,7 @@
 					},
 					"Properties": {
 						"id": "20260908150000-jarev05",
-						"updated": "20260908150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -191,12 +204,40 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260908150000-jarev06",
-								"updated": "20260908150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
 									"Data": "ロックはアプリケーションが制御できる平文キャッシュと一時ファイルを可能な範囲で消去しますが、OS のスワップ、休止状態ファイル、クラッシュダンプ、ストレージスナップショットに残る一時的なコピーの消去は保証しません。ユーザーがエクスポートしたファイル、クリップボード、スクリーンショット、印刷物は自分で保護する必要があります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260907120000-ja00069",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260907120000-ja00069",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260907120000-ja00070",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260907120000-ja00070",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ワークスペース内の暗号化ファイルを直接編集したり、ファイルシステム上で暗号化アセットの名前を変更したりしないでください"
 								}
 							]
 						}
@@ -209,7 +250,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00011",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -262,7 +303,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-ja00013",
-				"updated": "20260908100000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -274,7 +315,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00014",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -282,12 +323,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00015",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "有効化したら、すぐにキーバックアップをエクスポートし、ワークスペース外に独立したコピーを保管します"
+									"Data": "すぐに "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "キーバックアップをエクスポート"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " でワークスペースの外にコピーを保存します。マスターパスワードを変更するたびに再度エクスポートしてください"
 								}
 							]
 						}
@@ -357,7 +407,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00018",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -365,21 +415,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00019",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "モバイル版では、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "右側のサイドバー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
+									"Data": "モバイル版では右サイドバーの "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -397,35 +438,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " を選択します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-ja00020",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-ja00020",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-ja00021",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-ja00021",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ノートブック名とマスターパスワードを入力。作成したノートブックは自動で開く"
+									"Data": " を選びます"
 								}
 							]
 						}
@@ -452,7 +465,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00022",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -468,7 +481,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-ja00023",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -480,7 +493,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00024",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -488,12 +501,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00025",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "「閉じたノートブック」で開きたいノートブックを選び、マスターパスワードを入力します。ツリーから直接開くには、"
+									"Data": "ロックしたノートブックは通常 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "閉じたノートブック"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " にあります。ツリーに残すには "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -520,7 +542,44 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で「ロックされたノートブックをドキュメントツリーに表示」をオンにします。ロックするとツリー内の位置が変わることがあります"
+									"Data": " で "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "ロックされたノートブックをドキュメントツリーに表示"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を有効にします。ロック後に位置が変わる場合があります"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260908150000-jarev07",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260908150000-jarev07",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260908150000-jarev08",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260908150000-jarev08",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ロックを解除すると、検索用のインデックスが準備されます。ノートが多いと、開くまでに時間がかかる場合があります。添付ファイルは開く際に復号され、大きなファイルのアップロードにはより多くのメモリーを使います"
 								}
 							]
 						}
@@ -535,7 +594,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00026",
-						"updated": "20261128145920"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -543,12 +602,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00027",
-								"updated": "20261128145745"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ノートブックを閉じるとロックされます。閉じる前に編集内容とファイル履歴が保存され、実行中の処理は完了を待つかキャンセルされます"
+									"Data": "ノートブックを閉じるとロックされます。思源は編集内容を保存し、実行中の処理の完了を待つかキャンセルします。ファイル履歴の定期保存が有効なら、ロック前に変更のあったドキュメントの履歴も保存します"
 								}
 							]
 						}
@@ -623,7 +682,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00028",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -631,12 +690,40 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00029",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
 									"Data": "アプリケーションの再起動後、すべての暗号化ノートブックはロック状態になり、マスターパスワードの再入力が必要です"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260907120000-ja00067",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260907120000-ja00067",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20260907120000-ja00068",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260907120000-ja00068",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "使い終わったらノートブックを閉じてください。Windows と macOS のデスクトップ版では、ローカルのワークスペースで「システムの画面ロックに連動」を有効にできます。自動ロックが 0 でも画面ロック時にノートブックがロックされ、画面ロック解除後もマスターパスワードが必要です"
 								}
 							]
 						}
@@ -883,7 +970,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00031",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -894,12 +981,53 @@
 			]
 		},
 		{
+			"ID": "20260907120000-ja00041",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260907120000-ja00041",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "パスワードの変更とキーのエクスポートまたはインポートは、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "認証"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "暗号化ノートブック"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で行います。"
+				}
+			]
+		},
+		{
 			"ID": "20260907120000-ja00032",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-ja00032",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -995,7 +1123,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00037",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1003,12 +1131,30 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00038",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "設定の復元を求められたら、キーバックアップをインポートして対応するマスターパスワードを入力します。バックアップにパスワードは含まれません"
+									"Data": "キー設定の復元を求められたら、同期済みの別端末の "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "data/.siyuan/data-crypto-backup.json"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " または以前エクスポートしたバックアップを用意します。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "キーバックアップをインポート"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を選び、対応するマスターパスワードを入力してください。パスワードはバックアップに含まれません"
 								}
 							]
 						}
@@ -1023,7 +1169,7 @@
 					},
 					"Properties": {
 						"id": "20260908150000-jarev11",
-						"updated": "20260908150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1031,12 +1177,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260908150000-jarev12",
-								"updated": "20260908150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "キーバックアップの完全性は検証できますが、どのバックアップが最新かは判定できません。ワークスペース外に、バージョンを記録した独立したキーバックアップを保管してください"
+									"Data": "バックアップの整合性は確認できますが、どの版が最新かは判定できません。日付を付けてワークスペースの外に各版を保管し、端末の移行や同期設定の変更後に最新版が使えることを確認してください"
 								}
 							]
 						}
@@ -1069,47 +1215,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20260907120000-ja00041",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260907120000-ja00041",
-				"updated": "20260907120000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "パスワードの変更とキーのエクスポートまたはインポートは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "認証"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "暗号化ノートブック"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で行います。"
 				}
 			]
 		},
@@ -1226,13 +1331,13 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00042",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同期、履歴、インポート、エクスポート"
+					"Data": "同期と移行"
 				}
 			]
 		},
@@ -1242,7 +1347,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-ja00043",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1268,34 +1373,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "新しい端末では、まず同期してからマスターパスワードでロックを解除します。暗号化されたデータとキーバックアップが一緒に同期されるため、暗号化を改めて有効にする必要はありません。キーが競合した場合は、各端末のワークスペースとキーバックアップを保管してください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-ja00046",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-ja00046",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-ja00047",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-ja00047",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメント履歴は暗号化データに対応しており、表示またはロールバックするには対応するノートブックを先にロック解除する必要があります。削除済みノートブックの復元には、対応するキーバックアップとマスターパスワードも必要です"
 								}
 							]
 						}
@@ -1412,6 +1489,45 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261226081200-rl6fgym",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-rl6fgym",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-rx9kb8j",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-rx9kb8j",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "暗号化を維持するには"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-ya71y3y",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "データのエクスポートとインポート"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "を使います。ノートブック ID とマスターパスワードが同じでも、データキーが異なるノートブックは結合できません。インポート後に再度ロックを解除します"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -1420,7 +1536,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260925180231-8huz7ss",
-				"updated": "20260925180231"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -1435,7 +1551,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260925180231-j889vl7",
-				"updated": "20260925180231"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1472,7 +1588,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を開き、アーカイブするロック済みノートブックを選択します。マスターパスワードは不要です。元の暗号文、関連履歴、ローカルリポジトリのスナップショット、現存する鍵の復元情報が含まれます。"
+					"Data": " でロックを解除できないノートブックを選びます。作成にマスターパスワードは不要です。暗号化ファイル、関連履歴、ローカルスナップショット内の該当ファイル、利用可能なキー復元情報が保存されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-xyi55zk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-xyi55zk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "オンデマンドのアセットやローカルスナップショットに不足しているデータは先にダウンロードされます。失敗してもノートブックは移出されません。作成後に元データが変わった場合はアーカイブを作り直してください。"
 				}
 			]
 		},
@@ -1481,12 +1611,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260925180231-88n6f8g",
-				"updated": "20260925180231"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "アーカイブをワークスペースの外に保存し、保存済みであることを明示的に確認してから、選択したノートブックを移出します。保存を取り消してもデータは削除されません。移出は通常の同期で他の端末にも反映されますが、リポジトリのスナップショットは自動削除されません。"
+					"Data": "ワークスペースの外にアーカイブを保存し、ファイルがあることを確認してから移出を確定します。保存をキャンセルすると元データは残ります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "移出は他の端末にも同期されます。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "リポジトリのスナップショットは残ります。"
 				}
 			]
 		},
@@ -1495,12 +1634,52 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260925180231-e9r5qdu",
-				"updated": "20260925180231"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "一部のノートブックだけを移出すると、ほかのノートブックとキー設定は残ります。一度も同期を設定していないワークスペースでは、古いノートブックと復元に必要なデータをすべてアーカイブして移出した後、暗号化をいったん無効にして再度有効にすると、新しいマスターパスワードを設定できます。SiYuan にも復元用のコピーが残りますが、アーカイブは別途保管してください。"
+					"Data": "一部だけを移出した場合、ほかのノートブックと元のキー設定は残ります。復元用コピーが端末に残っていてもアーカイブは別に保管してください。新しいパスワードを設定するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261217151738-4qg218n",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "暗号化を無効にできる条件"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を確認します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1nmuacs",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-1nmuacs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別のワークスペースに復元"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261130150444-c7b66a5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261130150444-c7b66a5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "復元前に、ワークスペースのあるドライブの空き容量を確認してください。必要な予備領域に加え、展開後のデータの 2 倍の空き容量が必要です。"
 				}
 			]
 		},
@@ -1569,25 +1748,11 @@
 			]
 		},
 		{
-			"ID": "20261130150444-c7b66a5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261130150444-c7b66a5",
-				"updated": "20261130150444"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "復元前に、ワークスペースのあるドライブの空き容量を確認してください。必要な予備領域に加え、展開後のデータの 2 倍の空き容量が必要です。"
-				}
-			]
-		},
-		{
 			"ID": "20260907120000-ja00050",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00050",
-				"updated": "20260908162209"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 2,
 			"Children": [
@@ -1602,7 +1767,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00051",
-				"updated": "20260908150000"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -1613,69 +1778,20 @@
 			]
 		},
 		{
-			"ID": "20260907120000-ja00052",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260907120000-ja00054",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260907120000-ja00052",
-				"updated": "20260908150000"
+				"id": "20260907120000-ja00054",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260907120000-ja00053",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-ja00053",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-ja00054",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-ja00054",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ロック解除後は、ノートブック内でドキュメントの編集、コンテンツブロック参照、バックリンク、検索、データベース、インポート、履歴、エクスポートを利用できます"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "ロック解除後は、ノートブック内でドキュメントの編集、コンテンツブロック参照、バックリンク、検索、データベース、インポート、履歴、エクスポートを利用できます"
 				},
 				{
-					"ID": "20260907120000-ja00055",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-ja00055",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-ja00056",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-ja00056",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ロック解除中は、プラグイン、API、MCP ツール、AI エージェントがコンテンツブロックの読み取り、ドキュメントの一覧表示、ノートブック内全文検索を利用できます"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1684,7 +1800,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260907120000-ja00057",
-				"updated": "20260908162209"
+				"updated": "20261226081200"
 			},
 			"HeadingLevel": 3,
 			"Children": [
@@ -1700,7 +1816,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260907120000-ja00058",
-				"updated": "20260908162209"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1768,7 +1884,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-ja00063",
-						"updated": "20260908100000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1776,12 +1892,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-ja00064",
-								"updated": "20260908100000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ロックを解除しても、暗号化ノートブックの内容は公開できません。フラッシュカード、ブックマーク、タグ、ドキュメントのピン留め、リソースの名前変更、元ファイルの API、WebDAV、カーネルのコマンドライン操作にも対応していません"
+									"Data": "暗号化ノートブックはロック解除中も公開できません。フラッシュカード、ブックマーク、タグ、ドキュメントの固定、アセット名の変更は利用できません。生ファイル API、SiYuan 内蔵の WebDAV サーバー、単発の CLI コマンドからも内容にアクセスできません"
 								}
 							]
 						}
@@ -1844,224 +1960,6 @@
 					]
 				}
 			]
-		},
-		{
-			"ID": "20260907120000-ja00065",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260907120000-ja00065",
-				"updated": "20260908150000"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "利用上の推奨事項"
-				}
-			]
-		},
-		{
-			"ID": "20260907120000-ja00066",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260907120000-ja00066",
-				"updated": "20260908150000"
-			},
-			"Children": [
-				{
-					"ID": "20260907120000-ja00067",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-ja00067",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-ja00068",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-ja00068",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "使い終わったらノートブックを閉じてください。Windows と macOS のデスクトップ版では、ローカルのワークスペースで「システムの画面ロックに連動」を有効にできます。自動ロックが 0 でも画面ロック時にノートブックがロックされ、画面ロック解除後もマスターパスワードが必要です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-ja00069",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-ja00069",
-						"updated": "20260908100000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-ja00070",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-ja00070",
-								"updated": "20260908100000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ワークスペース内の暗号化ファイルを直接編集したり、ファイルシステム上で暗号化アセットの名前を変更したりしないでください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260907120000-ja00071",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260907120000-ja00071",
-						"updated": "20260908150000"
-					},
-					"Children": [
-						{
-							"ID": "20260907120000-ja00072",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260907120000-ja00072",
-								"updated": "20260908150000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "マスターパスワードの変更、デバイスの移行、同期設定の変更後は、最新でバージョンを記録したキーバックアップがワークスペース外に保存されていることを確認してください"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260908120000-jause01",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260908120000-jause01",
-				"updated": "20261128145920"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "クラウド AI を使う前に"
-				}
-			]
-		},
-		{
-			"ID": "20260908120000-jause02",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260908120000-jause02",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"ID": "20260908120000-jause07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908120000-jause07",
-						"updated": "20260908120000"
-					},
-					"Children": [
-						{
-							"ID": "20260908120000-jause08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908120000-jause08",
-								"updated": "20260908120000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ロック解除後に AI でメモを要約、整理すると、その内容がモデルの提供元に送信される場合があります。選んだサービスにその情報を送ってよいか、事前に確認してください"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261128145745-szye0su",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128145745-szye0su",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ロック解除に時間がかかるのはなぜですか？"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128145745-7ndj3p3",
-			"Type": "NodeList",
-			"Properties": {
-				"id": "20261128145745-7ndj3p3",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"ID": "20260908150000-jarev07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260908150000-jarev07",
-						"updated": "20261201155052"
-					},
-					"Children": [
-						{
-							"ID": "20260908150000-jarev08",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260908150000-jarev08",
-								"updated": "20261201155052"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ロックを解除すると、検索用のインデックスが準備されます。ノートが多いと、開くまでに時間がかかる場合があります。添付ファイルは開く際に復号され、大きなファイルのアップロードにはより多くのメモリーを使います"
-								}
-							]
-						}
-					]
-				}
-			],
-			"ListData": {}
 		}
 	]
 }

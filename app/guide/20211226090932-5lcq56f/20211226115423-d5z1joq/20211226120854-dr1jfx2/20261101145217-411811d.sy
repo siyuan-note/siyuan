@@ -6,7 +6,7 @@
 		"id": "20261101145217-411811d",
 		"title": "獨立 Markdown 編輯器",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-7be9a0a",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -66,7 +66,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261102172700-b0ka4sf",
-				"updated": "20261102172700"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "打開"
+					"TextMarkTextContent": "開啟"
 				},
 				{
 					"Type": "NodeText",
@@ -98,12 +98,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-659797b",
-				"updated": "20261101145217"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "獨立編輯器直接讀寫 UTF-8 編碼的 .md 和 .markdown 檔案。檔案不會匯入筆記本，也不會轉成 .sy 文件，因此無法在工作空間裡搜尋、引用或同步。"
+					"Data": "獨立編輯器直接讀寫 UTF-8 編碼的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 檔案。開啟外部檔案不會將它加入工作空間或納入思源同步。筆記本中既有的 Markdown 附件仍以資源檔案處理。若要在內文中引用檔案裡的段落，請先"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226123302-akitvb1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "匯入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "為思源文件。"
 				}
 			]
 		},
@@ -131,117 +160,17 @@
 			]
 		},
 		{
-			"ID": "20261128140431-bki645d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-bki645d",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "編輯模式"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中選擇即時渲染、所見即所得或分割視窗預覽，在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "外觀"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中調整顯示效果。切換模式不會儲存檔案，編輯內容時可能會重新排版 Markdown。"
-				}
-			]
-		},
-		{
 			"ID": "20261113111930-4ea3be3",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261113111930-4ea3be3",
-				"updated": "20261113111930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "尋找與取代"
-				}
-			]
-		},
-		{
-			"ID": "20261113111930-865b128",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261113111930-865b128",
-				"updated": "20261113111930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "透過 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "更多"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜尋"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 開啟尋找面板，也可以按 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，macOS 使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		},
@@ -395,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-6f04100",
-				"updated": "20261103224054"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -409,7 +338,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-fee4d83",
-				"updated": "20261103224054"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -428,7 +357,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "保存"
+					"TextMarkTextContent": "儲存"
 				},
 				{
 					"Type": "NodeText",
@@ -483,12 +412,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-a262f76",
-				"updated": "20261101175356"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "儲存時會保留原有的 UTF-8 BOM 和選定的換行方式。如果檔案混用了幾種換行符，第一次修改時可能會統一。僅檢視檔案或切換編輯模式不會改寫原檔案。"
+					"Data": "只檢視檔案或切換模式不會改寫原檔。編輯時，Markdown 原始碼的排版可能改變。儲存時會保留原有的 UTF-8 BOM 和選定的換行方式。混用的換行符號可能在首次編輯時統一。"
 				}
 			]
 		},
@@ -716,7 +645,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110151447-u3fuimz",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -731,12 +660,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110151447-uxy1k8v",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 Finder 中選取 Markdown 檔案，按空白鍵即可預覽。若安裝了多個快速預覽延伸功能，macOS 可能會選用其他延伸功能。"
+					"Data": "若 Finder 未使用思源預覽 Markdown 檔案，請檢查是否安裝了其他快速預覽延伸功能。macOS 可能會優先使用其中一個。"
 				}
 			]
 		},

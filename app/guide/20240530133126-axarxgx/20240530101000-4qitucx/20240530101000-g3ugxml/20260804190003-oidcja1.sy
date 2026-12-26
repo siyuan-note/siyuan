@@ -6,24 +6,9 @@
 		"id": "20260804190003-oidcja1",
 		"title": "OIDC ログイン",
 		"type": "doc",
-		"updated": "20260926170202"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260804190000-ja00001",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804190000-ja00001",
-				"updated": "20260804193000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20260804190001-ja00002",
 			"Type": "NodeParagraph",
@@ -174,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804190011-ja0000c",
-				"updated": "20260926170202"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -188,7 +173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804190012-ja0000d",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -204,6 +189,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "認証"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ログインとトークン"
 				},
 				{
 					"Type": "NodeText",
@@ -823,12 +817,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804190040-ja00015",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各クライアントでのログイン"
+					"Data": "デスクトップ版とモバイル版のコールバック"
 				}
 			]
 		},
@@ -838,39 +832,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804190041-ja00016",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20260804190042-ja00017",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804190042-ja00017",
-						"updated": "20260804193000"
-					},
-					"Children": [
-						{
-							"ID": "20260804190043-ja00018",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804190043-ja00018",
-								"updated": "20260804193000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ブラウザ：ログイン画面で OIDC ログインを選択し、認証後に元のアドレスへ戻ります"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260804190044-ja00019",
 					"Type": "NodeListItem",
@@ -882,7 +846,7 @@
 					},
 					"Properties": {
 						"id": "20260804190044-ja00019",
-						"updated": "20260804193000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -890,12 +854,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804190045-ja0001a",
-								"updated": "20260804193000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "デスクトップ：システムブラウザで認証した後、「SiYuan を開く」をクリックして、ログインを開始したウィンドウに戻ります"
+									"Data": "ローカルのデスクトップ版では、システムブラウザーで認証を済ませ、「SiYuan を開く」を選んで元のウィンドウに戻ります。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260903150000-hpfmx4t",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "リモートカーネルへの接続"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "では画面ロックパスワードのみ使用できます"
 								}
 							]
 						}
@@ -948,7 +923,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804190048-ja0001d",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -962,12 +937,82 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804190049-ja0001e",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-f16hpct",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Docker サーバー"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "Docker では、以下の環境変数でワークスペースの OIDC 設定を上書きできます。少なくとも OIDC の有効化、プロバイダー、クライアント ID が必要です。その他の変数はプロバイダー、コールバック、アクセス方針に応じて設定します。"
+					"Data": "では、次の環境変数でワークスペースの OIDC 設定を上書きできます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ENABLED"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に設定し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_PROVIDER"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "google"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "microsoft"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "github"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のいずれかを指定します。プロバイダーに応じてクライアント ID、シークレット、コールバック URL を設定します。"
 				}
 			]
 		},
@@ -1002,6 +1047,52 @@
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```",
 					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-8e7dz9o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-8e7dz9o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_SCOPES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の値は空白またはカンマで区切ります。ログインを制限するには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ALLOW_ALL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にして、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_CLAIM_RULES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に上記の例のような JSON 配列を指定します。"
 				}
 			]
 		},
@@ -1176,7 +1267,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804190102-ja0001r",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1191,7 +1282,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260804190103-ja0001s",
-				"updated": "20260804193000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1297,36 +1388,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "クライアントシークレットは機密情報です。公開ドキュメント、ログ、公開読み取り可能なデプロイファイルに記載しないでください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260804190110-ja0001z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260804190110-ja0001z",
-						"updated": "20260804193000"
-					},
-					"Children": [
-						{
-							"ID": "20260804190111-ja00020",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260804190111-ja00020",
-								"updated": "20260804193000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "OIDC は認証のみを提供します。認証されたすべてのユーザーは管理者になるため、ユーザー間のデータ分離には使用できません"
 								}
 							]
 						}

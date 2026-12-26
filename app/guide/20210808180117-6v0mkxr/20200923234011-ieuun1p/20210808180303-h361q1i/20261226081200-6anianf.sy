@@ -1,0 +1,2043 @@
+{
+	"ID": "20261226081200-6anianf",
+	"Type": "NodeDocument",
+	"Spec": "5",
+	"Properties": {
+		"icon": "1f9e0",
+		"title": "Mind maps",
+		"type": "doc",
+		"id": "20261226081200-6anianf",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20210104091509-v1x69oc",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210104091509-v1x69oc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Start with a list"
+				}
+			]
+		},
+		{
+			"ID": "20261012014859-9tz0em8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261012014859-9tz0em8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When you "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260921215916-r1kfene",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "turn a list into a mind map"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", each item becomes a node. Indentation determines which nodes are children of others. Converting back to a list preserves numbering and task states."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " If you assign a shortcut to a list type, select the whole mind map block and press that shortcut to convert it to that type of list."
+				}
+			]
+		},
+		{
+			"ID": "20210104091509-ilh76fd",
+			"Type": "NodeMindmap",
+			"Properties": {
+				"id": "20210104091509-ilh76fd",
+				"updated": "20261226081200",
+				"custom-sy-list-mindmap-data": "{\"version\":1,\"nodes\":{},\"relations\":[]}"
+			},
+			"ListData": {
+				"Typ": 0,
+				"Tight": true,
+				"BulletChar": 45,
+				"Marker": "LQ=="
+			},
+			"Children": [
+				{
+					"ID": "20260920131944-32pa6r2",
+					"Type": "NodeMindmapItem",
+					"Properties": {
+						"id": "20260920131944-32pa6r2",
+						"updated": "20260923221935"
+					},
+					"ListData": {
+						"Typ": 0,
+						"BulletChar": 45,
+						"Marker": "LQ=="
+					},
+					"Children": [
+						{
+							"ID": "20260920131944-46mi5iv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260920131944-46mi5iv",
+								"updated": "20260920131944"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Tutorial"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260920131944-nneeewj",
+					"Type": "NodeMindmapItem",
+					"Properties": {
+						"id": "20260920131944-nneeewj",
+						"updated": "20260923221935"
+					},
+					"ListData": {
+						"Typ": 0,
+						"BulletChar": 45,
+						"Marker": "LQ=="
+					},
+					"Children": [
+						{
+							"ID": "20260920131944-8pwrgj0",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260920131944-8pwrgj0",
+								"updated": "20260920131944"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Grammar guidance"
+								}
+							]
+						},
+						{
+							"ID": "20260920131944-yl7l84e",
+							"Type": "NodeMindmap",
+							"Properties": {
+								"id": "20260920131944-yl7l84e",
+								"updated": "20260923221935"
+							},
+							"ListData": {
+								"Typ": 0,
+								"Tight": true,
+								"BulletChar": 45,
+								"Marker": "LQ=="
+							},
+							"Children": [
+								{
+									"ID": "20260920131944-ste8s04",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-ste8s04",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-mkxg6b5",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-mkxg6b5",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "General content"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-vgolvcd",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-vgolvcd",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-72emauy",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-72emauy",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Mention users"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-p8pa8mj",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-p8pa8mj",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-eymvivo",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-eymvivo",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Emoji"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-b70ixbx",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-b70ixbx",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-9hn3ngn",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-9hn3ngn",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-x4iokmm",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-x4iokmm",
+																"updated": "20260920131944"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "Some emoji examples"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-je8tnpe",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-je8tnpe",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-q05l3vg",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-q05l3vg",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Heading-Heading 3"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-hc3u4mt",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-hc3u4mt",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-zfajac1",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-zfajac1",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-eqvvly1",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-eqvvly1",
+																"updated": "20260920131944"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "Heading 4"
+																}
+															]
+														},
+														{
+															"ID": "20260920131944-yuzs9po",
+															"Type": "NodeMindmap",
+															"Properties": {
+																"id": "20260920131944-yuzs9po",
+																"updated": "20260923221935"
+															},
+															"ListData": {
+																"Typ": 0,
+																"Tight": true,
+																"BulletChar": 45,
+																"Marker": "LQ=="
+															},
+															"Children": [
+																{
+																	"ID": "20260920131944-zfr4t1i",
+																	"Type": "NodeMindmapItem",
+																	"Properties": {
+																		"id": "20260920131944-zfr4t1i",
+																		"updated": "20260923221935"
+																	},
+																	"ListData": {
+																		"Typ": 0,
+																		"BulletChar": 45,
+																		"Marker": "LQ=="
+																	},
+																	"Children": [
+																		{
+																			"ID": "20260920131944-u38zt6c",
+																			"Type": "NodeParagraph",
+																			"Properties": {
+																				"id": "20260920131944-u38zt6c",
+																				"updated": "20260920131944"
+																			},
+																			"Children": [
+																				{
+																					"Type": "NodeText",
+																					"Data": "Heading 5"
+																				}
+																			]
+																		},
+																		{
+																			"ID": "20260920131944-gxyhb29",
+																			"Type": "NodeMindmap",
+																			"Properties": {
+																				"id": "20260920131944-gxyhb29",
+																				"updated": "20260923221935"
+																			},
+																			"ListData": {
+																				"Typ": 0,
+																				"Tight": true,
+																				"BulletChar": 45,
+																				"Marker": "LQ=="
+																			},
+																			"Children": [
+																				{
+																					"ID": "20260920131944-d3fi5i4",
+																					"Type": "NodeMindmapItem",
+																					"Properties": {
+																						"id": "20260920131944-d3fi5i4",
+																						"updated": "20260923221935"
+																					},
+																					"ListData": {
+																						"Typ": 0,
+																						"BulletChar": 45,
+																						"Marker": "LQ=="
+																					},
+																					"Children": [
+																						{
+																							"ID": "20260920131944-upwuqer",
+																							"Type": "NodeParagraph",
+																							"Properties": {
+																								"id": "20260920131944-upwuqer",
+																								"updated": "20260920131944"
+																							},
+																							"Children": [
+																								{
+																									"Type": "NodeText",
+																									"Data": "Heading 6"
+																								}
+																							]
+																						}
+																					]
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-sr1m9g9",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-sr1m9g9",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-1j0dh1u",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-1j0dh1u",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Picture"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-8bv41f2",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-8bv41f2",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-575wh1r",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-575wh1r",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Code block"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-164repm",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-164repm",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-zvmelb7",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-zvmelb7",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-ypkwzdp",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-ypkwzdp",
+																"updated": "20260920131944"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "Normal"
+																}
+															]
+														}
+													]
+												},
+												{
+													"ID": "20260920131944-6x2v6j4",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-6x2v6j4",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-bptoec3",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-bptoec3",
+																"updated": "20260920131944"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "Syntax highlighting support"
+																}
+															]
+														},
+														{
+															"ID": "20260920131944-57fb48x",
+															"Type": "NodeMindmap",
+															"Properties": {
+																"id": "20260920131944-57fb48x",
+																"updated": "20260923221935"
+															},
+															"ListData": {
+																"Typ": 0,
+																"Tight": true,
+																"BulletChar": 45,
+																"Marker": "LQ=="
+															},
+															"Children": [
+																{
+																	"ID": "20260920131944-7pmm2l7",
+																	"Type": "NodeMindmapItem",
+																	"Properties": {
+																		"id": "20260920131944-7pmm2l7",
+																		"updated": "20260923221935"
+																	},
+																	"ListData": {
+																		"Typ": 0,
+																		"BulletChar": 45,
+																		"Marker": "LQ=="
+																	},
+																	"Children": [
+																		{
+																			"ID": "20260920131944-gi2fo4x",
+																			"Type": "NodeParagraph",
+																			"Properties": {
+																				"id": "20260920131944-gi2fo4x",
+																				"updated": "20260920131944"
+																			},
+																			"Children": [
+																				{
+																					"Type": "NodeText",
+																					"Data": "Demonstrate Go code highlighting"
+																				}
+																			]
+																		}
+																	]
+																},
+																{
+																	"ID": "20260920131944-3ferk3u",
+																	"Type": "NodeMindmapItem",
+																	"Properties": {
+																		"id": "20260920131944-3ferk3u",
+																		"updated": "20260923221935"
+																	},
+																	"ListData": {
+																		"Typ": 0,
+																		"BulletChar": 45,
+																		"Marker": "LQ=="
+																	},
+																	"Children": [
+																		{
+																			"ID": "20260920131944-ht517b4",
+																			"Type": "NodeParagraph",
+																			"Properties": {
+																				"id": "20260920131944-ht517b4",
+																				"updated": "20260920131944"
+																			},
+																			"Children": [
+																				{
+																					"Type": "NodeText",
+																					"Data": "Demo Java highlighting"
+																				}
+																			]
+																		}
+																	]
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-k0p2g04",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-k0p2g04",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-cq17uph",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-cq17uph",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Ordered, disordered, task list"
+												}
+											]
+										},
+										{
+											"ID": "20260920131944-87nnbgu",
+											"Type": "NodeMindmap",
+											"Properties": {
+												"id": "20260920131944-87nnbgu",
+												"updated": "20260923221935"
+											},
+											"ListData": {
+												"Typ": 0,
+												"Tight": true,
+												"BulletChar": 45,
+												"Marker": "LQ=="
+											},
+											"Children": [
+												{
+													"ID": "20260920131944-9k44l1s",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-9k44l1s",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-1boauyu",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-1boauyu",
+																"updated": "20260920131944"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "Unordered list"
+																}
+															]
+														}
+													]
+												},
+												{
+													"ID": "20260920131944-q81qepa",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-q81qepa",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-tbv5dyc",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-tbv5dyc",
+																"updated": "20260920131944"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "Ordered list"
+																}
+															]
+														}
+													]
+												},
+												{
+													"ID": "20260920131944-y899rob",
+													"Type": "NodeMindmapItem",
+													"Properties": {
+														"id": "20260920131944-y899rob",
+														"updated": "20260923221935"
+													},
+													"ListData": {
+														"Typ": 0,
+														"BulletChar": 45,
+														"Marker": "LQ=="
+													},
+													"Children": [
+														{
+															"ID": "20260920131944-v22icb0",
+															"Type": "NodeParagraph",
+															"Properties": {
+																"id": "20260920131944-v22icb0",
+																"updated": "20260920131944"
+															},
+															"Children": [
+																{
+																	"Type": "NodeText",
+																	"Data": "task list"
+																}
+															]
+														}
+													]
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-4g4s51d",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-4g4s51d",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-smfuunp",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-smfuunp",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Form"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-nyt13uo",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-nyt13uo",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-td8trau",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-td8trau",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Hide details"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-kk2e5d0",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-kk2e5d0",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-zg7ypmn",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-zg7ypmn",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Paragraph"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-uj1mkik",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-uj1mkik",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-ybk5iok",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-ybk5iok",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Link reference"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-j0ntarq",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-j0ntarq",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-18gdowp",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-18gdowp",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Mathematical formula"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-yejr476",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-yejr476",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-mtjb2gb",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-mtjb2gb",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Mind Map"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-gcleek7",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-gcleek7",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-a1aeqg9",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-a1aeqg9",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Flow chart"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-u944mbs",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-u944mbs",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-hnvdb8d",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-hnvdb8d",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Timing diagram"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-5ljorc6",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-5ljorc6",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-3jokn5i",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-3jokn5i",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Gantt chart"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-0khw9tq",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-0khw9tq",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-bjpzmgc",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-bjpzmgc",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Chart"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-xtp71q3",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-xtp71q3",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-yizx32a",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-yizx32a",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Staff"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-s61x53e",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-s61x53e",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-unhvte8",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-unhvte8",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Graphviz"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-izfgynr",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-izfgynr",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-uzevhaz",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-uzevhaz",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Multimedia"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-t87lh69",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-t87lh69",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-ww63hrg",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-ww63hrg",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Footnote"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20260920131944-0noiniq",
+									"Type": "NodeMindmapItem",
+									"Properties": {
+										"id": "20260920131944-0noiniq",
+										"updated": "20260923221935"
+									},
+									"ListData": {
+										"Typ": 0,
+										"BulletChar": 45,
+										"Marker": "LQ=="
+									},
+									"Children": [
+										{
+											"ID": "20260920131944-xbkywi5",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20260920131944-xbkywi5",
+												"updated": "20260920131944"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Shortcuts"
+												}
+											]
+										}
+									]
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-f51bzy4",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-f51bzy4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reading and editing"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261018163000-gjcy3xw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018163000-gjcy3xw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "While reading, the mouse wheel or a one-finger swipe scrolls the document. Select the map to activate the canvas. When the border lights up, the same gesture pans the map. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Esc"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or move focus outside the map to return to reading. In full screen the canvas stays active."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-m2f0ujc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-m2f0ujc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On a touchscreen, a quick swipe across a node pans the canvas. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "To move the node, press and hold until its outline appears, then drag."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Use the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Hand Tool"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to pan without moving nodes. With a mouse, the hand tool changes left-dragging from box selection to panning."
+				}
+			]
+		},
+		{
+			"ID": "20261018163000-cvdncjc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018163000-cvdncjc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "While reading, hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and scroll to zoom, or hold the same key and drag with the right mouse button to pan. You can also pan with the middle button or zoom and pan with two fingers."
+				}
+			]
+		},
+		{
+			"ID": "20261103001150-j9f1qhb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261103001150-j9f1qhb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On desktop, hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and click a block reference or block link in the mind map to open it in a pane on the right. Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " instead to open it below."
+				}
+			]
+		},
+		{
+			"ID": "20260928143000-4j2cxng",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260928143000-4j2cxng",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Lock view"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " prevents edits, zooming and panning. The lock is saved with the map. If you embed a whole map or the document containing it, edits to nodes and styles after unlocking "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "change the original map and all its embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Read-only mode and history previews don’t allow edits."
+				}
+			]
+		},
+		{
+			"ID": "20261028111611-1147a49",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028111611-1147a49",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On mobile, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Undo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Redo"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " also work in full screen. They use the whole document’s history, so you may undo changes outside the map."
+				}
+			]
+		},
+		{
+			"ID": "20261128155719-iymyd1n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128155719-iymyd1n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Keep a full-screen view in the document"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261019142953-4rt40w7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261019142953-4rt40w7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "By default, panning and zooming in full screen are temporary. Leaving full screen restores the original view and reading position in the document. Edits to nodes are kept."
+				}
+			]
+		},
+		{
+			"ID": "20261024194010-0bhyie7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024194010-0bhyie7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In full screen, click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Document layout"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to preview the document view inside the frame. Adjust the pan or zoom, then leave full screen with this mode enabled to apply that view to the document. Clicking the button again or locking the canvas cancels unapplied view adjustments."
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-8tls0r0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-8tls0r0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Resize handles are hidden in read-only, locked, and full-screen views. A mind map directly inside a super block has only the bottom height handle; use the super block’s column divider to change its width."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-00aln26",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-00aln26",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Edit nodes"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261020162345-sclp2zh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020162345-sclp2zh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) to select individual nodes, or use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-select"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on touchscreens. Drag any selected node to move the group. Drop on the center of a node to make the group its children, or above or below it to make them siblings. One undo restores the group."
+				}
+			]
+		},
+		{
+			"ID": "20260930234403-5eh3gn8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930234403-5eh3gn8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Copying a branch keeps its hierarchy, styles, internal connections and fully selected summaries. You can’t cut the root. If the clipboard only supports plain text or the copy fails, the original nodes stay in place. While editing a node, pasting inserts content at the cursor."
+				}
+			]
+		},
+		{
+			"ID": "20261023003049-1oqzzuq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261023003049-1oqzzuq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Pasted content becomes a child by default. To paste at the same level, select one node that has a parent and choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Paste as sibling node"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260930234403-jmgkoqd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930234403-jmgkoqd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Images you insert into nodes are saved as attachments. The shared center title of a map with several top-level nodes accepts text only."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-vrnts6z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-vrnts6z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Adjust several nodes at once under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Width"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Restore original widths"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to undo the current adjustment, or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to let each node fit its content."
+				}
+			]
+		},
+		{
+			"ID": "20261003225941-mxlfdrn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261003225941-mxlfdrn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Hold "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS) and click a fold button to fold or unfold all branches with the same parent. Deeper nodes keep their own folded state."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-kuq9j6z",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-kuq9j6z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Themes and manual styles"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261017110432-mq248cg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017110432-mq248cg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The map’s "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Connector style"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " setting applies to lines between parents and children. A node’s own setting overrides it for the line to its parent. Relationship lines have separate styles."
+				}
+			]
+		},
+		{
+			"ID": "20261017113512-rxzvh9f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017113512-rxzvh9f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default connector style for new maps"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " you can choose the style used when creating a map or converting a list or tabs to a map for the first time. This preference is saved locally in the current workspace and is not included in cloud sync. Changing it does not affect existing maps. Copies, imports, and maps converted to lists or tabs and back retain their original style."
+				}
+			]
+		},
+		{
+			"ID": "20261203221303-2snvxty",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261203221303-2snvxty",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Default shape for new nodes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to choose a shape for new child and sibling nodes. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Follow theme"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to use the map’s theme. The preference is saved in the current workspace and applies when you add nodes by hand."
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-11epv5y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-11epv5y",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A new map uses the last theme chosen in this workspace. Manual colors, font sizes and weights take precedence when you change the theme. To apply the newer level-based colors to an older map, select its theme again."
+				}
+			]
+		},
+		{
+			"ID": "20261022102848-3decujr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261022102848-3decujr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Clear manual colors"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " resets colors for nodes, connectors, relationship lines and summaries. The canvas background and other formatting stay intact. The appearance is saved with the document and shown in SiYuan HTML and PDF previews."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-b13pkc3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-b13pkc3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Connect different branches"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261024161816-gm84aoo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-gm84aoo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To show a relationship outside the hierarchy, use the connection tool on the first node and select the second. The hollow circle marks the start and the solid circle the end. Reversing the arrow leaves those endpoints in place."
+				}
+			]
+		},
+		{
+			"ID": "20261111232017-xz95pen",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111232017-xz95pen",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "New relationships use a Bézier curve that can cross other nodes. To route around nodes and controls, select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Automatic obstacle avoidance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Relationship appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Switching paths preserves the adjustments for each shape."
+				}
+			]
+		},
+		{
+			"ID": "20261001015635-yca6fy3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001015635-yca6fy3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Drag an endpoint to change its position or attach it to another node. Automatic routing only saves positions that allow a clear path. If a layout change blocks your route, SiYuan uses a temporary detour and restores your settings when space permits."
+				}
+			]
+		},
+		{
+			"ID": "20261001051950-ow14bv7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261001051950-ow14bv7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Restore automatic connection points"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " resets both endpoints and keeps the route between them. Double-click a curve or segment handle to reset the route and keep the endpoints. Both actions preserve labels, styles and arrow direction."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-xo714c2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024161816-xo714c2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Summarize a group of nodes"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260926151827-kkcg79g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-kkcg79g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Summary"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", consecutive nodes with the same parent share one summary. Other groups get separate summaries. Selecting a node and its children uses the outermost node. Summaries can nest, but their ranges can’t partially overlap."
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-2f033n1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-2f033n1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The range expands and shrinks as you add and remove nodes. The summary disappears when the last node leaves the range. Deleting a summary keeps its nodes and any outer summary."
+				}
+			]
+		},
+		{
+			"ID": "20260926151827-z49ph4y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260926151827-z49ph4y",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Summary text can’t be searched or referenced separately. Switching to a list hides the summaries. Switching back restores them. SiYuan HTML and PDF previews show summaries. Older clients that don’t support nested summaries display the original list and retain the settings."
+				}
+			]
+		}
+	]
+}

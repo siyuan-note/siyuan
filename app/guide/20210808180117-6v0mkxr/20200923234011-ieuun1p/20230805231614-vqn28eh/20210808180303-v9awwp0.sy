@@ -5,9 +5,9 @@
 	"Properties": {
 		"icon": "1f308",
 		"id": "20210808180303-v9awwp0",
-		"title": "Cloud Services",
+		"title": "Cloud services",
 		"type": "doc",
-		"updated": "20240508004725"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -30,7 +30,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230627215141-57hf66s",
-				"updated": "20240508004725"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -134,7 +134,7 @@
 					},
 					"Properties": {
 						"id": "20230627215154-orvtmhs",
-						"updated": "20240508004725"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -142,7 +142,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230627215154-a5gj5qo",
-								"updated": "20230627215159"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -150,7 +150,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210721160238-yvhbh0h",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Assets hosting"
+									"TextMarkTextContent": "Asset hosting"
 								}
 							]
 						}

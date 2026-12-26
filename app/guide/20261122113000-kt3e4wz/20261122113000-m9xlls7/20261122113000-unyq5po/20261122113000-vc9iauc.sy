@@ -6,35 +6,20 @@
 		"id": "20261122113000-vc9iauc",
 		"title": "Рабочее пространство",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-qejsyrk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-qejsyrk",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-5rj6956",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-5rj6956",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Рабочее пространство — папка, в которой SiYuan хранит заметки, их вложения, историю и настройки."
+					"Data": "Рабочее пространство — это папка с заметками, вложениями, историей и настройками. При переключении между рабочими пространствами заметки остаются на месте. С одной папкой может работать только одно ядро одновременно."
 				}
 			]
 		},
@@ -43,79 +28,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128144423-kbog4ef",
-				"updated": "20261128144423"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Используйте разные рабочие пространства, если нужно разделить данные, историю и настройки. Для организации одной коллекции сначала используйте блокноты и документы. Переключение рабочего пространства не переносит содержимое из одного пространства в другое."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-g5ipqgc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-g5ipqgc",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-e7pyb7i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-e7pyb7i",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-h7amcos",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-h7amcos",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "У каждого рабочего пространства своя папка. При переключении заметки остаются на месте"
-								}
-							]
-						}
-					]
+					"Data": "Для группировки заметок достаточно "
 				},
 				{
-					"ID": "20261122113000-r11qqs5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-r11qqs5",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-5a81j5u",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-5a81j5u",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В один момент рабочее пространство может использовать только один процесс ядра"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-6pvizn3",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "блокнотов и документов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Создайте два рабочих пространства, если для личных и рабочих заметок нужны отдельные настройки и история."
 				}
 			]
 		},
@@ -125,7 +54,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-fg5pmzm",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -140,7 +69,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-v0tw6xi",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -152,7 +81,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-tdx4owp",
-						"updated": "20261128144608"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -160,12 +89,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-znai1t6",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "На настольной версии можно открыть несколько рабочих пространств через выпадающее меню в левой части верхней панели"
+									"Data": "На компьютере из раздела "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Рабочие пространства"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " в меню слева вверху можно открыть несколько рабочих пространств одновременно"
 								}
 							]
 						}
@@ -180,7 +118,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-h7wqjmu",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -188,7 +126,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-ajbrtq6",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -211,7 +149,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Для создания, открытия или удаления используйте "
+									"Data": ", подтвердите выбор и заново откройте SiYuan. Для добавления и удаления рабочих пространств используйте "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -225,26 +163,12 @@
 			]
 		},
 		{
-			"ID": "20261128144423-frrldbi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144423-frrldbi",
-				"updated": "20261128144423"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На телефоне после подтверждения заново откройте SiYuan, чтобы перейти в выбранное рабочее пространство."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-hisfnh7",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-hisfnh7",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -258,205 +182,39 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-oekhnc0",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "На настольной версии имя рабочего пространства совпадает с именем папки, поэтому для изменения нужно выйти из SiYuan и переименовать её в файловом менеджере. Достаточно переименовать всю папку рабочего пространства, не очищая её содержимое и не перенося данные."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-40io7ea",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Tight": true,
-				"Start": 1,
-				"Delimiter": 46
-			},
-			"Properties": {
-				"id": "20261122113000-40io7ea",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-9amfb61",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-9amfb61",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-poydc2j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-poydc2j",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Найдите целевое рабочее пространство в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Рабочее пространство"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в левом меню верхней панели и выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Показать в папке"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", чтобы найти папку"
-								}
-							]
-						}
-					]
+					"Data": "На компьютере имя рабочего пространства совпадает с именем папки. В разделе "
 				},
 				{
-					"ID": "20261122113000-iya7i2i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-iya7i2i",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-2vt2cgw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-2vt2cgw",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Безопасно выйдите из SiYuan через "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Выйти из приложения"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в левом меню верхней панели и дождитесь завершения соответствующего процесса ядра"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Рабочие пространства"
 				},
 				{
-					"ID": "20261122113000-3env8yw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-3env8yw",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-63b6yte",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-63b6yte",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Измените имя папки рабочего пространства в файловом менеджере, сохранив все файлы и подпапки внутри"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " выберите "
 				},
 				{
-					"ID": "20261122113000-ovrgj4r",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-ovrgj4r",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-x7l4pi8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-x7l4pi8",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перезапустите SiYuan и выберите переименованную папку в окне выбора рабочего пространства; если вы уже вошли в другое рабочее пространство, выберите эту папку через "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Рабочее пространство"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Создать / Открыть"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в левом меню верхней панели"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Показать в папке"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для нужного рабочего пространства. Перед переименованием выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Выйти из приложения"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и дождитесь остановки ядра. При закрытии окна или переходе в другое рабочее пространство ядро может продолжать работу."
 				}
 			]
 		},
@@ -465,12 +223,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-lzle6mn",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Простое закрытие окна или открытие другого рабочего пространства не обязательно завершает исходное рабочее пространство. Если вы использовали параметр "
+					"Data": "После переименования папки выберите её при запуске или откройте через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Рабочие пространства"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Новый / Открыть"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Если в команде запуска или ярлыке указан параметр "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -479,7 +255,86 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", перед перезапуском обновите путь в команде запуска или ярлыке на новое имя."
+					"Data": ", обновите путь перед запуском."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-b503tgn",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-b503tgn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перенос и резервное копирование рабочего пространства"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-7df3y6b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-7df3y6b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для переноса отдельных документов, блокнотов или настроек см. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-49pabw0",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Импорт и экспорт"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Чтобы сохранить историю файлов, настройки и локальные снимки, скопируйте рабочее пространство целиком."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ttnvgdh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ttnvgdh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На компьютере сначала скачайте все ресурсы, загружаемые по запросу. Сохраните ключ репозитория и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-s6pt5yr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "данные для восстановления зашифрованных блокнотов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Закройте приложение обычным способом, дождитесь остановки ядра и скопируйте всю папку в отдельное место, включая скрытые файлы и каталоги."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hbnf6iu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hbnf6iu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "После переноса откройте копию в новом месте и проверьте заметки, вложения и нужную историю, прежде чем удалять что-либо из исходной папки. Не размещайте рабочее пространство в папке сторонней службы синхронизации."
 				}
 			]
 		},
@@ -583,7 +438,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-72n8moh",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -896,6 +751,89 @@
 					"Data": "Сторонние темы сохраняются в data/themes/, а наборы значков — в data/icons/, и они участвуют в синхронизации данных и снимках. Выбор внешнего вида на каждом устройстве по-прежнему хранится локально в conf/conf.json; встроенные ресурсы внешнего вида в синхронизации не участвуют. При миграции во время обновления исходный каталог переносится в каталог данных, после чего исходная копия удаляется."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-81l3k44",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-81l3k44",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Размеры папок показаны в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Приложение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Обслуживание"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Объём рабочего пространства"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Размер ресурсов уже учтён в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Перед использованием "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Очистить временные файлы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " сохраните нужные результаты экспорта отдельно. Очистка затронет временные файлы предпросмотра, импорта и экспорта."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-r8dqlox",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-r8dqlox",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если запись прервалась"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-8svocar",

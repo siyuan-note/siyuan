@@ -6,7 +6,7 @@
 		"id": "20260804223001-mcpsv02",
 		"title": "MCP 服務",
 		"type": "doc",
-		"updated": "20261220143910"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223201-mcptw01",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "選擇連線方式"
 				}
 			]
 		},
@@ -29,26 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223202-mcptw02",
-				"updated": "20260804230000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要在其他應用程式中搜尋、閱讀或修改思源筆記，可以讓應用程式作為 MCP 用戶端連線至思源內建的 MCP 服務。要讓思源智能體呼叫其他應用程式的工具，請在智能體中新增外部 MCP 服務。"
-				}
-			]
-		},
-		{
-			"ID": "20261211172002-eyc30ka",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261211172002-eyc30ka",
-				"updated": "20261211172000"
-			},
-			"Children": [
+					"Data": "若要讓其他應用程式搜尋、讀取或修改思源筆記，可連線至思源內建的 MCP 服務。用戶端能直接存取思源時，可以用 API token 或自行設定 OAuth。無法直接連線時，訂閱會員還可使用思源雲端 MCP。若要讓思源智能體使用其他應用程式的工具，請參閱"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804170054-vppxnqj",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "連線至外部 MCP 服務"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "例如，你可以讓用戶端尋找閃卡、查看複習集和統計，或在現有的複習集中新增閃卡。問答會以純文字區塊儲存在 AI Flashcards 筆記本中，修改時請編輯來源區塊。工具會逐張傳回結果，在同一複習集中重複新增完全相同的問答只會產生一張正向卡。重試時請沿用原操作 ID 和參數。刪除卡片會保留來源區塊和複習記錄。"
+					"Data": "。"
 				}
 			]
 		},
@@ -58,7 +55,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223210-mcptw10",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -100,12 +97,66 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151227-7ld64hu",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "依用戶端支援的方式，選擇 API token 或 OAuth。兩種方式都能呼叫管理工具。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能體"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "能力"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "MCP 對外提供"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 選擇要開放的工具。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "智能體使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 單獨控制思源智能體可用的工具。限制 MCP 工具不會縮小 API token 對其他介面的權限。"
 				}
 			]
 		},
@@ -115,7 +166,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219202026-kw8vz5d",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -143,7 +194,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219202026-95oo66q",
-				"updated": "20261220143910"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -175,7 +226,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中啟用服務並複製位址。在 ChatGPT、Claude、OpenCode 等用戶端中新增遠端 MCP 服務，貼上位址並選擇 OAuth，用戶端註冊方式保留預設值。授權前請核對回呼位址。使用本機回呼時，名稱和圖示僅供參考，無法證明用戶端身分。在瀏覽器中登入與目標工作空間相同的思源帳號，選擇裝置與工作空間，然後在所選裝置的思源對話方塊中確認授權。關閉對話方塊後，仍可在請求到期前到上述設定的待確認清單中處理。"
+					"Data": " 啟用服務。將這裡的位址加入用戶端，選擇遠端 MCP 和 OAuth，保留預設的用戶端註冊方式。請核對回呼位址。本機回呼顯示的名稱和圖示無法證明用戶端身分。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-rlhy31o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rlhy31o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在瀏覽器登入目標工作空間使用的思源帳號，選擇裝置和工作空間，再到該裝置確認授權。若關閉了確認視窗，可在請求到期前回到雲端 MCP 設定處理待確認的請求。"
 				}
 			]
 		},
@@ -213,7 +278,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804223203-mcptw03",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -376,81 +441,6 @@
 			]
 		},
 		{
-			"ID": "20260804223208-mcptw08",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804223208-mcptw08",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "工具能力"
-				}
-			]
-		},
-		{
-			"ID": "20260804223209-mcptw09",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804223209-mcptw09",
-				"updated": "20261102193936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在用戶端查看可用的工具。它們可以搜尋筆記，處理文件、區塊、筆記本、資料庫和資源檔案，查看歷史記錄，匯入、匯出或同步資料。可用的工具取決於思源版本和執行環境。使用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "file"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 時，請以工作空間為基準填寫相對路徑，例如 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "temp/siyuan.log"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。不能使用絕對路徑、帶磁碟機代號的路徑或指向工作空間外的路徑。複製和重新命名時，來源路徑和目標路徑都要遵守這項限制。"
-				}
-			]
-		},
-		{
-			"ID": "20261210151500-mde2k8p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210151500-mde2k8p",
-				"updated": "20261210151500"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "透過 export 工具的 md 操作匯出 Markdown 時，可將 refMode 設為 3，僅保留區塊引用的錨點文字。embedMode 可設為 1，將嵌入區塊匯出為引述區塊。將 yfm 設為 false 可省略 YAML 前置中繼資料。省略這些參數時，預設使用文件內錨點和跨文件註腳、保留嵌入區塊的原始內容，並加入 YAML 前置中繼資料。"
-				}
-			]
-		},
-		{
-			"ID": "20261206093000-az5n3p1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261206093000-az5n3p1",
-				"updated": "20261206093000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "資料庫工具支援父子項目。使用項目 ID 指定父項，可以直接新增子項、移動既有項目或移回根層級。啟用樹狀顯示後，讀取表格或清單時可展開指定的父項。"
-				}
-			]
-		},
-		{
 			"ID": "20260926135700-8fdatrx",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -590,34 +580,123 @@
 			]
 		},
 		{
-			"ID": "20260804223213-mcptw13",
-			"Type": "NodeParagraph",
+			"ID": "20260804223208-mcptw08",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260804223213-mcptw13",
-				"updated": "20261217152626"
+				"id": "20260804223208-mcptw08",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要直接傳送 HTTP 請求，請參閱"
+					"Data": "工具能力"
+				}
+			]
+		},
+		{
+			"ID": "20260804223209-mcptw09",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223209-mcptw09",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在用戶端查看可用的工具。它們可以搜尋筆記，處理文件、區塊、筆記本、資料庫和資源檔案，查看歷史記錄，匯入、匯出或同步資料。可用的工具取決於思源版本和執行環境。使用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "file"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 時，請以工作空間為基準填寫相對路徑，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "temp/siyuan.log"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。不能使用絕對路徑、帶磁碟機代號的路徑或指向工作空間外的路徑。複製和重新命名時，來源路徑和目標路徑都要遵守這項限制。"
+				}
+			]
+		},
+		{
+			"ID": "20261211172002-eyc30ka",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261211172002-eyc30ka",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，你可以讓用戶端尋找閃卡、查看複習集和統計，或在現有的複習集中新增閃卡。問答會以純文字區塊儲存在 AI Flashcards 筆記本中，修改時請編輯來源區塊。工具會逐張傳回結果，在同一複習集中重複新增完全相同的問答只會產生一張正向卡。重試時請沿用原操作 ID 和參數。刪除卡片會保留來源區塊和複習記錄。"
+				}
+			]
+		},
+		{
+			"ID": "20261210151500-mde2k8p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210151500-mde2k8p",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "透過 export 工具的 md 操作匯出 Markdown 時，可將 refMode 設為 3，僅保留區塊引用的錨點文字。embedMode 可設為 1，將嵌入區塊匯出為引述區塊。將 yfm 設為 false 可省略 YAML 前置中繼資料。省略這些參數時，預設使用文件內錨點和跨文件註腳、保留嵌入區塊的原始內容，並加入 YAML 前置中繼資料。"
+				}
+			]
+		},
+		{
+			"ID": "20261206093000-az5n3p1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261206093000-az5n3p1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "資料庫工具支援父子項目。使用項目 ID 指定父項，可以直接新增子項、移動既有項目或移回根層級。啟用樹狀顯示後，讀取表格或清單時可展開指定的父項。"
+				}
+			]
+		},
+		{
+			"ID": "20260804223213-mcptw13",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804223213-mcptw13",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "透過 HTTP 直接呼叫介面，請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226121329-c5v3dto",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Kernel API"
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "核心 API"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。要讓思源連線外部 MCP 服務，請參閱"
+					"Data": "。使用特定應用程式的連接器，請參閱"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260804171002-aiagt02",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "AI 智能體"
+					"TextMarkBlockRefID": "20261126135802-pxs2cpw",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部連線"
 				},
 				{
 					"Type": "NodeText",

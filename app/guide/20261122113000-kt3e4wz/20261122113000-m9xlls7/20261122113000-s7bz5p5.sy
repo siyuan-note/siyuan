@@ -7,9 +7,24 @@
 		"id": "20261122113000-s7bz5p5",
 		"title": "Настройка внешнего вида",
 		"type": "doc",
-		"updated": "20261122113000"
+		"updated": "20261226081200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-tcsd8a1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-tcsd8a1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Настройка интерфейса и текста"
+				}
+			],
+			"HeadingLevel": 2
+		},
 		{
 			"ID": "20261122113000-qo2ju9r",
 			"Type": "NodeParagraph",
@@ -49,8 +64,91 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-5ohrjls",
-				"updated": "20261122113000"
-			}
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Внешний вид"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Содержимое"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " настройте размер текста и вёрстку. Общий шрифт используется для интерфейса и текста без отдельной настройки, шрифт редактора — для основного текста, моноширинный — для кода и номеров строк. Если символ не отображается, добавьте в список шрифт, который его поддерживает."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-yvjkitf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-yvjkitf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Параметр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Адаптивная ширина"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " позволяет редактору занять доступную ширину. На компьютере в меню документа "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Адаптивная ширина"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно выбрать отдельный режим. Выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "По умолчанию"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы снова использовать общую настройку."
+				}
+			]
 		},
 		{
 			"ID": "20261122113000-mixuab0",
@@ -137,12 +235,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-8donwyd",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Всплывающая строка состояния"
+					"Data": "Панели, строка состояния и всплывающие окна"
 				}
 			]
 		},
@@ -151,12 +249,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-dux5jpa",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы временно увидеть скрытую строку состояния на компьютере, включите "
+					"Data": "На компьютере в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -183,16 +281,107 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Скрыть нижнюю панель состояния"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и расположенную ниже настройку показа при наведении. Для просмотра строки состояния подведите указатель к правому нижнему углу окна."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-58d8xlh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-58d8xlh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Параметр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Показывать плавающие панели значков"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в том же разделе позволяет временно показать скрытую панель значков. Для этого откройте плавающую боковую панель или подведите указатель к краю окна."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-u30w7ek",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-u30w7ek",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если при чтении постоянно появляются окна предпросмотра, в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Показывать скрытую строку состояния при наведении на правый нижний угол окна"
+					"TextMarkTextContent": "Внешний вид"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Управление"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Способ активации плавающего окна"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " выберите наведение с нажатой клавишей "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " (в macOS — "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") или отключите предпросмотр. Для обычного наведения можно задать задержку."
 				}
 			]
 		}

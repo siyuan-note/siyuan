@@ -4,282 +4,64 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20210505164949-c085p1d",
-		"title": "Web Clipping",
+		"title": "Web clipping",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20210505165011-7ovy57s",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210505165011-7ovy57s",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20210505165011-6extglt",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210505165011-6extglt",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When you find something you want to keep from a web page, clip it to SiYuan. Clipping preserves as much of the original formatting as possible."
-				}
-			]
-		},
-		{
-			"ID": "20210505165011-h715v6a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210505165011-h715v6a",
-				"updated": "20261024163429"
-			},
-			"Children": [
+					"Data": "When you paste content from a web page, images may still load from the original site. For offline reading, choose "
+				},
 				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
-				}
-			]
-		},
-		{
-			"ID": "20210505165011-7ik6g6y",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20210505165011-7ik6g6y",
-				"updated": "20230621111806"
-			},
-			"Children": [
-				{
-					"ID": "20210505165011-jccqwcs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210505165011-jccqwcs"
-					},
-					"Children": [
-						{
-							"ID": "20210505165011-2u488l9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210505165011-2u488l9",
-								"updated": "20210505165046"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If you don’t need a local copy of the images, copy the selection in your browser and paste it into SiYuan"
-								}
-							]
-						}
-					]
+					"Data": " - "
 				},
 				{
-					"ID": "20210505165011-h6wqx9o",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210505165011-h6wqx9o",
-						"updated": "20230621111806"
-					},
-					"Children": [
-						{
-							"ID": "20210505165011-crzzegk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210505165011-crzzegk",
-								"updated": "20230621111806"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To save the images locally too, use the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://liuyun.io/article/1692529862454",
-									"TextMarkTextContent": "SiYuan Chrome Extension"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Convert network images to local images"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the document and check for images that failed to download."
 				}
 			]
 		},
 		{
-			"ID": "20210531181045-0x2syfg",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20210505165011-crzzegk",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20210531181045-0x2syfg",
-				"updated": "20261024163429"
+				"id": "20210505165011-crzzegk",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan Chrome Extension"
-				}
-			]
-		},
-		{
-			"ID": "20210820171625-1k4iq6x",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20210820171625-1k4iq6x",
-				"updated": "20261024163429"
-			},
-			"Children": [
-				{
-					"ID": "20210820171625-vjo1bcb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20210820171625-vjo1bcb",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20210820171625-cerwawc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210820171625-cerwawc",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Install the extension and enter the API token in its options. Find the token in SiYuan under "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Authentication"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Login and tokens"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "API token"
-								}
-							]
-						}
-					]
+					"Data": "To save images with the page, use the "
 				},
 				{
-					"ID": "20210820171625-0cvfa1x",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20210820171625-0cvfa1x",
-						"updated": "20260809160000"
-					},
-					"Children": [
-						{
-							"ID": "20210820171625-3e12m8o",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210820171625-3e12m8o",
-								"updated": "20260809160000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Select the content to be clipped on the web page, and then select \"Copy to SiYuan\" from the right-click menu"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://liuyun.io/article/1692529862454",
+					"TextMarkTextContent": "SiYuan Chrome Extension"
 				},
 				{
-					"ID": "20210820171625-bqu13fj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20210820171625-bqu13fj",
-						"updated": "20210820171638"
-					},
-					"Children": [
-						{
-							"ID": "20210820171625-8d8as7l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210820171625-8d8as7l",
-								"updated": "20210820171638"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Paste in SiYuan"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -288,12 +70,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211019235143-bsm6wqx",
-				"updated": "20260809160000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you need to clip the entire article, you can click \"Send to SiYuan\" directly on the extension."
+					"Data": "Enter SiYuan’s API token in the extension options. You’ll find it under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Authentication"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Login and tokens"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API token"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Keep it private, as it grants read and write access to your notes. To clip a passage, use the context menu to copy the selection to SiYuan, then paste it into your note. To save the whole article, send it directly from the extension."
 				}
 			]
 		},
@@ -302,15 +120,15 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163429-ojht7hl",
-				"updated": "20261024163429"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mobile capture"
+					"Data": "Capture on a phone"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261024163429-j97yh5b",

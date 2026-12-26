@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260617123409-cmygnqa",
-		"title": "Table Calculation",
+		"title": "Table calculations",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617123606-x0dt9wd",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": "Calculate a column total"
 				}
 			]
 		},
@@ -29,217 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617123606-9x9bs6v",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To add a column of numbers, click its calculation field at the bottom of the database table and choose Sum. The available calculations depend on the field type. The row-number column has no calculation field."
-				}
-			]
-		},
-		{
-			"ID": "20260617123606-ijcp7v8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260617123606-ijcp7v8",
-				"updated": "20260617123606"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Built-in Calculations"
-				}
-			]
-		},
-		{
-			"ID": "20260617123606-i7bgwsl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260617123606-i7bgwsl",
-				"updated": "20260617123606"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The available calculation methods are displayed automatically based on the field type:"
-				}
-			]
-		},
-		{
-			"ID": "20260617123606-tq23wtj",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260617123606-tq23wtj",
-				"updated": "20260617123606"
-			},
-			"Children": [
-				{
-					"ID": "20260617123606-9dhbf6h",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123606-9dhbf6h",
-						"updated": "20260617123606"
-					},
-					"Children": [
-						{
-							"ID": "20260617123606-0sm14vv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123606-0sm14vv",
-								"updated": "20260617123606"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Count"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": total, not empty, distinct"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123606-7u9ljgh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123606-7u9ljgh",
-						"updated": "20260617123606"
-					},
-					"Children": [
-						{
-							"ID": "20260617123606-3re790m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123606-3re790m",
-								"updated": "20260617123606"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Percentage"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": percent empty, percent not empty"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123606-x4c7tr9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123606-x4c7tr9",
-						"updated": "20260617123606"
-					},
-					"Children": [
-						{
-							"ID": "20260617123606-pywq09e",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123606-pywq09e",
-								"updated": "20260617123606"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Numeric statistics"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": sum, average, median, min, max, range"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123606-gqzq2fs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123606-gqzq2fs",
-						"updated": "20260617123606"
-					},
-					"Children": [
-						{
-							"ID": "20260617123606-foh81m4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123606-foh81m4",
-								"updated": "20260617123606"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Checkbox"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": checked, unchecked, and their percentages"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260617123606-hntgn0m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260617123606-hntgn0m",
-						"updated": "20260617123606"
-					},
-					"Children": [
-						{
-							"ID": "20260617123606-2uplobz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260617123606-2uplobz",
-								"updated": "20260617123606"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Date"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": earliest, latest"
-								}
-							]
-						}
-					]
+					"Data": "Use the footer of a table column to calculate totals. The available calculations depend on the field type. For example, you can sum expenses, find the earliest date, or calculate the percentage of checked boxes. Row numbers have no calculation footer."
 				}
 			]
 		},
@@ -277,12 +72,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260617123606-hmer6rw",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Template Calculation"
+					"Data": "Template calculations"
 				}
 			]
 		},
@@ -320,12 +115,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617123606-099e9jn",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Available Variables"
+					"Data": "Available variables"
 				}
 			]
 		},
@@ -696,7 +491,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260617123606-a1r19o6",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -708,17 +503,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260617123606-lynr37v",
-						"updated": "20261016191345"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "code",
-							"TextMarkTextContent": ".values"
-						},
-						{
 							"Type": "NodeText",
-							"Data": " skips empty cells. A nonempty number or text cell counts as one value. In multi-select and asset columns each option or file counts separately, so three tags in a single cell count as three values."
+							"Data": "Empty cells are skipped and zero counts. If there are no values to calculate, the result is blank. Each selection or file counts separately, so a cell with three tags contributes three values. For rollups, the calculation uses the individual values returned by the rollup."
 						}
 					]
 				},
@@ -771,7 +561,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617123606-ymsesa4",
-				"updated": "20260617123606"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -785,12 +575,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260617123606-op64wuq",
-				"updated": "20260617123606"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Template calculation uses the same Go template syntax as \"Template snippet\", with delimiters "
+					"Data": "The formulas use Go template syntax. Write each expression between "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -799,7 +589,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ "
+					"Data": " and "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -808,28 +598,28 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ and functions following the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "http://masterminds.github.io/sprig/",
-					"TextMarkTextContent": "sprig"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " specification. See "
+					"Data": ". See "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201204184532-3qm9l8n",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Template snippet"
+					"TextMarkTextContent": "Template snippets"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " for details."
+					"Data": " for the syntax and functions from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://masterminds.github.io/sprig/",
+					"TextMarkTextContent": "Sprig"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -839,26 +629,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260617123606-tlytmd9",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Examples"
-				}
-			]
-		},
-		{
-			"ID": "20260617123606-lbs4ju7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260617123606-lbs4ju7",
-				"updated": "20260617123606"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The following are all scenarios that built-in calculations cannot directly handle:"
 				}
 			]
 		},

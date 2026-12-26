@@ -6,24 +6,9 @@
 		"id": "20261122113000-8q8xgxj",
 		"title": "Вход через OIDC",
 		"type": "doc",
-		"updated": "20261126150544"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-fh21ccf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-fh21ccf",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-ubveflp",
 			"Type": "NodeParagraph",
@@ -174,7 +159,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-8tnk9qg",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -188,7 +173,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rm9l79k",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -208,6 +193,15 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Аутентификация"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вход и токены"
 				},
 				{
 					"Type": "NodeText",
@@ -827,12 +821,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-75tfj4z",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Вход на разных клиентах"
+					"Data": "Возврат в настольное и мобильное приложение"
 				}
 			]
 		},
@@ -842,39 +836,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-0ddzt11",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-vz6t85k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-vz6t85k",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-om82qsu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-om82qsu",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Браузер: выберите вход через OIDC на странице входа; после аутентификации произойдёт возврат на исходный адрес"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-urlqi6c",
 					"Type": "NodeListItem",
@@ -886,7 +850,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-urlqi6c",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -894,12 +858,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-lbcgizn",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Десктопное приложение: пройдите аутентификацию в системном браузере, затем нажмите «Открыть SiYuan», чтобы вернуться в окно, из которого был начат вход"
+									"Data": "В настольном приложении пройдите аутентификацию в системном браузере и выберите «Открыть SiYuan». При "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-uoyl377",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "подключении к удалённому ядру"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " доступен только вход по паролю блокировки экрана"
 								}
 							]
 						}
@@ -952,7 +927,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-q1xnhxe",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -966,12 +941,86 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-rco50ww",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При развёртывании в Docker настройки OIDC рабочего пространства можно переопределить с помощью следующих переменных окружения. Как минимум нужно включить OIDC, выбрать провайдера и задать ID клиента; остальные переменные заполняются в зависимости от провайдера, URL обратного вызова и политики допуска."
+					"Data": "При "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-57z646l",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "развёртывании в Docker"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " переменные окружения ниже переопределяют настройки OIDC рабочего пространства. Задайте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ENABLED"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "google"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "microsoft"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "github"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_PROVIDER"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Укажите идентификатор клиента, секрет и адрес возврата согласно требованиям провайдера."
 				}
 			]
 		},
@@ -1006,6 +1055,56 @@
 					"Type": "NodeCodeBlockFenceCloseMarker",
 					"Data": "```",
 					"CodeBlockFenceLen": 3
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9gotlpm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-9gotlpm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Разделяйте значения в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_SCOPES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " пробелами или запятыми. Чтобы ограничить вход, задайте для "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_ALLOW_ALL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " значение "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и передайте в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SIYUAN_OIDC_CLAIM_RULES"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " массив JSON, как в примерах выше."
 				}
 			]
 		},
@@ -1180,7 +1279,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-17qp0h0",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1195,7 +1294,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-j9x2czu",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1297,36 +1396,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "Секрет клиента является конфиденциальной информацией — не записывайте его в публичные документы, журналы или общедоступные файлы развёртывания"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-3lwo5ky",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 42,
-						"Marker": "Kg==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261122113000-3lwo5ky",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-fvypjkp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-fvypjkp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "OIDC отвечает только за аутентификацию; аутентифицированный пользователь получает права администратора, поэтому OIDC нельзя использовать для изоляции данных разных пользователей"
 								}
 							]
 						}

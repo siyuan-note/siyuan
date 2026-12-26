@@ -6,7 +6,7 @@
 		"id": "20260613155453-n1se73o",
 		"title": "字段类型",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-unck12x",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -24,7 +24,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "按用途选择字段"
 				}
 			]
 		},
@@ -1339,7 +1339,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-h6pbeso",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1539,837 +1539,12 @@
 			]
 		},
 		{
-			"ID": "20260613155453-r1eaue4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-r1eaue4",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "文本"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-8v39q5o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-8v39q5o",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "适合记录标题、说明或备注。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-ruxy5mq",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20260613155453-ruxy5mq",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"ID": "20260613155453-n0zrmr3",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-n0zrmr3",
-						"updated": "20261024161058"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-j4jt785",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-j4jt785",
-								"updated": "20261024161058"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "内容较长时，可以在字段设置中开启自动换行"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-mg0ergn",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-mg0ergn",
-						"updated": "20261024164212"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-lf0ybif",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-lf0ybif",
-								"updated": "20261024164212"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Shift"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " + "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 换行。新输入的文字遵循全局 Markdown 行内语法设置。关闭语法后，已有格式会保留"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261108121039-3359525",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20261108121039-3359525",
-						"updated": "20261108121039"
-					},
-					"Children": [
-						{
-							"ID": "20261108121039-c94b26f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261108121039-c94b26f",
-								"updated": "20261108121039"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "导出为 Markdown 时，列表、下划线等格式会以 HTML 保留。预览软件需支持在 Markdown 表格中显示 HTML"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-cim4ht6",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-cim4ht6",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-psw4anr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-psw4anr",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "支持模糊搜索，可按拼音或 Unicode 码点排序"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-ce69tco",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-ce69tco",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "数字"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-d5qglkf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-d5qglkf",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "适合记录金额、数量或评分。可在字段设置中选择普通数字、百分比或货币格式。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-pvg51jr",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20260613155453-pvg51jr",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"ID": "20260613155453-k5we3nb",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-k5we3nb",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-efjmtg0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-efjmtg0",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可以按数值排序。筛选时，可指定大于、小于、等于某个数，或给出一个范围"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-0r51rsf",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-0r51rsf",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-2ctsgtx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-2ctsgtx",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "用汇总字段计算总和、平均值、最大值、最小值或数量"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-n6oj93a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-n6oj93a",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "日期"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-xsf0r9j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-xsf0r9j",
-				"updated": "20261009120841"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "支持公历和农历。勾选「包含时间」还能记录时分。"
-				}
-			]
-		},
-		{
-			"ID": "20261128162031-6arowi8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128162031-6arowi8",
-				"updated": "20261128162031"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要记录一段时间，可设置结束日期。只翻看日历月份不会改变已选日期。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-uhtfggu",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20260613155453-uhtfggu",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"ID": "20260613155453-3ch74ne",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-3ch74ne",
-						"updated": "20261211131818"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-jvwp89l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-jvwp89l",
-								"updated": "20261211131818"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "跨月或跨年时，点日历上方的年月可选月份或输入年份。双击日期即可选定，也可以用方向键选择后按 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Enter"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 确认"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-5yv0c8n",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-5yv0c8n",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-5cjeeqa",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-5cjeeqa",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可按日期排序，筛选某一天、某天之前或之后、一段时间内的条目，也可以筛选日期为空或不为空的条目"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-qksrjed",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-qksrjed",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "单选"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-hwr2ms9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-hwr2ms9",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从预设选项中选一个。可以增删、修改选项，给不同选项设置颜色。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-u4i8vyz",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20260613155453-u4i8vyz",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"ID": "20260613155453-pnpqzig",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-pnpqzig",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-6jber1v",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-6jber1v",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可筛选已选或未选某个选项的条目，也可按是否为空筛选"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-3607mav",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-3607mav",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-vzic4af",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-vzic4af",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "排序以选项在列表中的顺序为准"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-5ynamef",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-5ynamef",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "多选"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-zp7u9qw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-zp7u9qw",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同一个单元格可以选多个值，也可以留空。选项可以增删、改名或设置颜色。拖动选项可调整顺序，这也会改变排序结果。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-s6oiel6",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20260613155453-s6oiel6",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"ID": "20260613155453-tb77y32",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-tb77y32",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-y6ri752",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-y6ri752",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "用「包含」筛选时，条目只要包含所选的任意一项就符合条件。也可以用「不包含」排除指定选项"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-f8oe2jb",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-f8oe2jb",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-a4ftj51",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-a4ftj51",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "模板中用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{.字段名}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 取出多选值。加上 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_str"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 后缀可以得到用逗号分隔的文字"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-ujdr9ey",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-ujdr9ey",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "网址"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-wpuhjqu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-wpuhjqu",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以在浏览器中打开链接，也能用部分网址搜索。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-80yq4wz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-80yq4wz",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "邮箱"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-5vyrlcd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-5vyrlcd",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "点邮箱地址会打开默认邮件应用。可以用部分地址查找联系人。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-tuzx7sx",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-tuzx7sx",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "电话"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-d35xla5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-d35xla5",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以用部分号码查找联系人。在手机上点号码会打开拨号界面。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-3w9fnnb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-3w9fnnb",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "复选框"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-t5bu0yu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-t5bu0yu",
-				"updated": "20260613155453"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "适合记录任务是否完成。按勾选状态筛选或排序，就能只看未完成的任务，或把它们排在前面。"
-				}
-			]
-		},
-		{
 			"ID": "20260613155453-10v8u7c",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-10v8u7c",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2397,196 +1572,154 @@
 			]
 		},
 		{
-			"ID": "20260613155453-j1njjv8",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
+			"ID": "20260613155453-69kmocp",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613155453-j1njjv8",
-				"updated": "20261024164212"
+				"id": "20260613155453-69kmocp",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613155453-ibdh9v8",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-ibdh9v8",
-						"updated": "20261024162311"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-7kpz0b8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-7kpz0b8",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "添加条目有两种方式"
-								}
-							]
-						},
-						{
-							"ID": "20260613155453-z98w6q3",
-							"Type": "NodeList",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
-							"Properties": {
-								"id": "20260613155453-z98w6q3",
-								"updated": "20261024162311"
-							},
-							"Children": [
-								{
-									"ID": "20260613155453-yeb0zem",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-yeb0zem",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-eckjuh0",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-eckjuh0",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "已有笔记时，把块拖进数据库，或在块标菜单中选择「添加到数据库」"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613155453-5s1lo2p",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-5s1lo2p",
-										"updated": "20261024162311"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-r3kt4vm",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-r3kt4vm",
-												"updated": "20261024162311"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "还没有对应的笔记时，直接在视图中新增条目并填写主键文字。思源会自动分配条目 ID"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "从数据库移除条目会保留原文。反过来，删除已绑定的原块时，对应条目也会移除。绑定和换绑的方法见"
 				},
 				{
-					"ID": "20260613155453-ev5jba9",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-ev5jba9",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-enqeq07",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-enqeq07",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "主键绑定了块时，悬停可预览原文，点击可跳转到该块"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240208115136-9g2b46l",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "条目和笔记的绑定"
 				},
 				{
-					"ID": "20260613155453-dgh01qw",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-dgh01qw",
-						"updated": "20261024164212"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-69kmocp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-69kmocp",
-								"updated": "20261024164212"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在条目属性面板中可以绑定内容块。要更换已绑定的块，请在数据库视图的条目菜单中选择「换绑」。删除绑定的块也会移除对应的数据库条目"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-r1eaue4",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260613155453-r1eaue4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "文本"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-lf0ybif",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613155453-lf0ybif",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "输入时是否识别 Markdown 行内语法，取决于编辑器的全局设置。关闭语法后，已有格式会保留。文本可按拼音或 Unicode 码位排序。"
+				}
+			]
+		},
+		{
+			"ID": "20261108121039-c94b26f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108121039-c94b26f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "导出为 Markdown 时，列表、下划线等格式会以 HTML 保留。预览软件需要支持在 Markdown 表格里显示 HTML。"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-n6oj93a",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260613155453-n6oj93a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "日期"
+				}
+			]
+		},
+		{
+			"ID": "20261111015242-vj5vbjq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261111015242-vj5vbjq",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "日期可以从日历中选择，也可以直接输入，例如 2027-8-6、2027/8/6、2027.8.6、2027年8月6日或 20270806。时间框里输入 930 会补成 09:30。启用结束日期时，结束时间初始值与开始时间相同。要修改哪一端，就先选中对应的输入框。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-534of45",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-534of45",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "时间需填写完整才能保存。农历日期可在同一面板中选择。"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-qksrjed",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260613155453-qksrjed",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "单选与多选"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-zp7u9qw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613155453-zp7u9qw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "调整选项顺序会改变排序结果。用「包含」筛选多选字段时，包含所选选项中的任意一项就符合条件。"
 				}
 			]
 		},
@@ -2596,7 +1729,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-u1hbayl",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2624,228 +1757,16 @@
 			]
 		},
 		{
-			"ID": "20260613155453-7sye3n2",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
+			"ID": "20260613155453-jo0lqll",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613155453-7sye3n2",
-				"updated": "20261016191345"
+				"id": "20260613155453-jo0lqll",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613155453-25s30mw",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-25s30mw",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-axeitwc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-axeitwc",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "添加文件"
-								}
-							]
-						},
-						{
-							"ID": "20260613155453-cjsyzh2",
-							"Type": "NodeList",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
-							"Properties": {
-								"id": "20260613155453-cjsyzh2",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"ID": "20260613155453-85hwcws",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-85hwcws",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-09cfehj",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-09cfehj",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "从文件管理器拖放文件到单元格中"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613155453-709q47r",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-709q47r",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-3si3tsw",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-3si3tsw",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "在单元格中上传本地文件"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613155453-jfjpxw0",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-jfjpxw0",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-enoyexr",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-enoyexr",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "从收集箱拖拽图片到单元格中"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-8peqlum",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-8peqlum",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-jo0lqll",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-jo0lqll",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "图片显示为缩略图，其他文件显示图标和文件名。文档只读时，右键点击或长按资源也能复制链接或导出工作空间内的文件。能否分享或保存到相册取决于设备"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-xhva3b3",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-xhva3b3",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-1zgq7om",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-1zgq7om",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "资源字段可以筛选和排序。设置显示模板后，还能按模板结果分组"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "可以把收集箱中的图片直接拖进资源字段。文档只读时，也能在附件菜单中复制链接或导出工作空间内的文件。能否分享或保存到相册取决于设备。"
 				}
 			]
 		},
@@ -2855,7 +1776,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-5ggsojg",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2883,261 +1804,30 @@
 			]
 		},
 		{
-			"ID": "20260613155453-dnjcrfm",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
+			"ID": "20260613155453-o7g2eik",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613155453-dnjcrfm",
-				"updated": "20261024162311"
+				"id": "20260613155453-o7g2eik",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613155453-v25ww2e",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-v25ww2e",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-ngfh0et",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-ngfh0et",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "新建关联字段时，先选择目标数据库，这里选任务库"
-								}
-							]
-						}
-					]
-				},
+					"Type": "NodeText",
+					"Data": "单向关联只在项目库中列出任务。双向关联还会在任务库里创建反向字段，方便从任务找到项目。每个关联字段会分别记住候选条目的排序。"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-8z0ayav",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613155453-8z0ayav",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
-					"ID": "20260613155453-mr7qpua",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-mr7qpua",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-o7g2eik",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-o7g2eik",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在单元格中搜索并选择一个或多个条目。点列标题让候选条目按该列升序排列，再点一次改为降序，第三次点同一列标题恢复默认排序。每个关联字段都会记住自己的排序方式"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-npazi1i",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-npazi1i",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-afdk45p",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-afdk45p",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "关联方向"
-								}
-							]
-						},
-						{
-							"ID": "20260613155453-tw59uxt",
-							"Type": "NodeList",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
-							"Properties": {
-								"id": "20260613155453-tw59uxt",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"ID": "20260613155453-jqdztun",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-jqdztun",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-aebcz75",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-aebcz75",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "双向关联会在任务库中自动添加反向关联字段，这样从任务也能找到项目"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613155453-v5h84t5",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-v5h84t5",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-3b0dfao",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-3b0dfao",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "单向关联只在项目库中显示"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-0ee9qzd",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-0ee9qzd",
-						"updated": "20261024162311"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-j6wb2ld",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-j6wb2ld",
-								"updated": "20261024162311"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "可以按包含、不包含指定条目，或关联是否为空来筛选"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-wiweq0n",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-wiweq0n",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-8z0ayav",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-8z0ayav",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "删除目标条目时，对应的关联也会清除"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "删除目标条目时，对应的关联也会清除。只移除关联时，两边的条目都会保留。"
 				}
 			]
 		},
@@ -3147,7 +1837,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-acbon9e",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3165,562 +1855,37 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613155453-wdo26ni",
-				"updated": "20260613155453"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "汇总可以统计关联条目中的数据。例如，把一个项目下所有任务的工时加起来。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-9zyyi0f",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20260613155453-9zyyi0f",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"ID": "20260613155453-wr2tr0v",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-wr2tr0v",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-bd7rmhu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-bd7rmhu",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "先用关联字段把项目和任务连起来"
-								}
-							]
-						}
-					]
+					"Data": "要统计项目总工时，先关联这个项目下的任务，再用汇总字段对这些任务的「工时」求和。结果随关联数据变化，不能直接编辑。要统计当前视图里一整列的工时，见"
 				},
 				{
-					"ID": "20260613155453-acahy7h",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-acahy7h",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-vank38z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-vank38z",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "新建汇总字段，选择这项关联，把目标字段设为「工时」，汇总函数选「求和」"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-50jsq42",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-50jsq42",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-vcqc2fg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-vcqc2fg",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "汇总函数"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
-								}
-							]
-						},
-						{
-							"ID": "20260613155453-7qqb7nm",
-							"Type": "NodeList",
-							"ListData": {
-								"Tight": true,
-								"BulletChar": 45,
-								"Padding": 2,
-								"Marker": "LQ==",
-								"Num": -1
-							},
-							"Properties": {
-								"id": "20260613155453-7qqb7nm",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"ID": "20260613155453-vb5ka1a",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-vb5ka1a",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-agsh1zu",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-agsh1zu",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "求和（SUM）、平均值（AVG）、最大值（MAX）、最小值（MIN）"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613155453-kpgxz3t",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-kpgxz3t",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-ch32lmz",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-ch32lmz",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "计数（COUNT）、去重计数（COUNT DISTINCT）"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613155453-on1nomc",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-on1nomc",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-5o2jw2q",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-5o2jw2q",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "最早（EARLIEST）、最晚（LATEST）（日期字段）"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613155453-765yk8p",
-									"Type": "NodeListItem",
-									"Data": "-",
-									"ListData": {
-										"Tight": true,
-										"BulletChar": 45,
-										"Padding": 2,
-										"Marker": "LQ==",
-										"Num": -1
-									},
-									"Properties": {
-										"id": "20260613155453-765yk8p",
-										"updated": "20260613155453"
-									},
-									"Children": [
-										{
-											"ID": "20260613155453-2ynxknl",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613155453-2ynxknl",
-												"updated": "20260613155453"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "范围（RANGE）、中位数（MEDIAN）（数值字段）"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-sxy79xz",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-sxy79xz",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-je89xnv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-je89xnv",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "汇总结果自动计算，可以用来排序，不能手动修改"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-rlpecbg",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-rlpecbg",
-						"updated": "20261128162557"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-h3acbsf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-h3acbsf",
-								"updated": "20261128162031"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "删除关联字段前，先检查哪些汇总依赖它。关联字段删除后，这些汇总字段仍会保留。请重新指定有效的关联，旧结果可能已不准确"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-eo92b8h",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-eo92b8h",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260617122823-56cr2zv",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "表格计算"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "模板"
+					"Data": "。"
 				}
 			]
 		},
 		{
-			"ID": "20260613155453-ezxa5se",
+			"ID": "20260613155453-h3acbsf",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613155453-ezxa5se",
-				"updated": "20261016191345"
+				"id": "20260613155453-h3acbsf",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "模板字段可以用同一行的其他字段计算并显示结果。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-pixtc5s",
-			"Type": "NodeList",
-			"ListData": {
-				"Tight": true,
-				"BulletChar": 45,
-				"Padding": 2,
-				"Marker": "LQ==",
-				"Num": -1
-			},
-			"Properties": {
-				"id": "20260613155453-pixtc5s",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613155453-ylr58ab",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-ylr58ab",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-i989xhr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-i989xhr",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在字段设置中编写模板，语法与「模板片段」相同"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-672mo3q",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-672mo3q",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-x1f0h50",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-x1f0h50",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "每次显示视图时，思源都会重新计算结果。结果不能直接编辑"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-yu0do8d",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-yu0do8d",
-						"updated": "20260613155453"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-4ppebaw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-4ppebaw",
-								"updated": "20260613155453"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "用 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{.字段名}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 引用同一行的其他字段"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613155453-oqnhrcm",
-					"Type": "NodeListItem",
-					"Data": "-",
-					"ListData": {
-						"Tight": true,
-						"BulletChar": 45,
-						"Padding": 2,
-						"Marker": "LQ==",
-						"Num": -1
-					},
-					"Properties": {
-						"id": "20260613155453-oqnhrcm",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613155453-bf3j5d9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613155453-bf3j5d9",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要给新条目预填默认值，请使用「条目模板」。模板字段默认会过滤 HTML 中可能不安全的内容。如果确实需要运行脚本，请先确认代码安全，再开启 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "设置"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "编辑器"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "高级"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "允许执行 HTML 内容中的脚本"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "，以免遭受跨站脚本攻击（XSS）"
-								}
-							]
-						}
-					]
+					"Data": "删除关联字段前，请先检查哪些汇总依赖它。关联字段删除后，这些汇总字段仍会保留，但旧结果可能已不准确。请重新指定有效的关联。"
 				}
 			]
 		},
@@ -3730,7 +1895,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613155453-8n0nq3f",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3739,7 +1904,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "创建时间"
+					"Data": "创建时间、更新时间和行号"
 				}
 			]
 		},
@@ -3748,64 +1913,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613155453-v5dwx09",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源自动记录条目的创建时间，不能手动修改。绑定或重新绑定后，显示的是所绑定块的创建时间。可以按日期范围筛选或按时间排序。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-ky6e7xt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-ky6e7xt",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "更新时间"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-ltdo9ip",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613155453-ltdo9ip",
-				"updated": "20261024162311"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "修改任意字段时，条目的更新时间会自动刷新。已绑定的条目显示对应块的更新时间。可以像日期字段一样筛选和排序。"
-				}
-			]
-		},
-		{
-			"ID": "20260613155453-r38uea3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613155453-r38uea3",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "行号"
+					"Data": "未绑定的条目显示自身的创建和更新时间，修改字段会更新条目时间。绑定或换绑后，这两个字段显示所绑定块的时间。"
 				}
 			]
 		},
@@ -3829,7 +1942,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261009034010-m7nwg3o",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3922,16 +2035,121 @@
 			]
 		},
 		{
-			"ID": "20261128162031-urzzeaj",
+			"ID": "20260613155453-eo92b8h",
 			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261128162031-urzzeaj",
-				"updated": "20261128162031"
+				"id": "20260613155453-eo92b8h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "模板字段"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-ezxa5se",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613155453-ezxa5se",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：模板变量"
+					"Data": "每次显示视图时，模板字段都会根据同一行的数据重新计算，结果不能直接编辑。有关预填初始值或只改变显示方式，见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261024161058-zd46z9j",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "条目模板"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "和"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260830120100-a1dspcn",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "显示模板"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260613155453-bf3j5d9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613155453-bf3j5d9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "思源默认会过滤模板结果中可能有风险的 HTML。脚本可能引发跨站脚本攻击（XSS）。只有在确认代码可信、确实需要运行脚本时，才启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "高级"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "允许执行 HTML 内容中的脚本"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261128162031-urzzeaj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128162031-urzzeaj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "模板变量"
 				}
 			],
 			"HeadingLevel": 2
@@ -3941,7 +2159,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260613155453-m9767np",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3953,13 +2171,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260613155453-82c6kgs",
-						"updated": "20260613155453"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"Type": "NodeTextMark",
-							"TextMarkType": "strong",
-							"TextMarkTextContent": "模板语法说明"
+							"Type": "NodeText",
+							"Data": "把下面的字段名、字段 ID 或属性名换成实际值。字段可能改名或重名时，用字段 ID 引用更可靠。"
 						}
 					]
 				},
@@ -3975,7 +2192,7 @@
 					},
 					"Properties": {
 						"id": "20260613155453-h6tg26z",
-						"updated": "20260613155453"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -4260,75 +2477,59 @@
 									]
 								}
 							]
+						},
+						{
+							"ID": "20261226081200-p6jtn7n",
+							"Type": "NodeListItem",
+							"ListData": {
+								"BulletChar": 42,
+								"Marker": "Kg=="
+							},
+							"Properties": {
+								"id": "20261226081200-p6jtn7n",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"ID": "20261226081200-8p4lqml",
+									"Type": "NodeParagraph",
+									"Properties": {
+										"id": "20261226081200-8p4lqml",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": ".action{index . \"custom-state\"}"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " 读取绑定块的"
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "block-ref",
+											"TextMarkBlockRefID": "20210612224500-ywcms1m",
+											"TextMarkBlockRefSubtype": "s",
+											"TextMarkTextContent": "自定义属性"
+										},
+										{
+											"Type": "NodeText",
+											"Data": " "
+										},
+										{
+											"Type": "NodeTextMark",
+											"TextMarkType": "code",
+											"TextMarkTextContent": "custom-state"
+										}
+									]
+								}
+							]
 						}
 					]
 				}
 			]
-		},
-		{
-			"ID": "20261128162031-h6v1fj3",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128162031-h6v1fj3",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：日期输入与键盘操作"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261111015242-vj5vbjq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261111015242-vj5vbjq",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "日期可以从日历中选择，也可以直接输入，例如 2027-8-6、2027/8/6、2027.8.6、2027年8月6日或 20270806。时间框里输入 930 会补成 09:30。启用结束日期时，结束时间初始值与开始时间相同。要修改哪一端，就先选中对应的输入框。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-cr5t7uz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-cr5t7uz",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以直接按年月日顺序输入数字。需要输入时间时，接着输入小时和分钟。用左右方向键切换输入部分，或用上下方向键调节当前值。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-534of45",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-534of45",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "时间需填写完整才能保存。农历日期可在同一面板中选择。"
-				}
-			]
-		},
-		{
-			"ID": "20260613194225-183vpw2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613194225-183vpw2",
-				"updated": "20260613194225"
-			}
 		}
 	]
 }

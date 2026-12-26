@@ -6,7 +6,7 @@
 		"id": "20211226121322-9argcys",
 		"title": "類型過濾",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260913020024-tbxobu2",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260913020024-1srsl3h",
-				"updated": "20260913020024"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若只想找有序清單裡的項目，請開啟 "
+					"Data": "搜尋結果可以是整份清單，也可以是其中一項。例如，只想找編號清單中的個別項目，可將範圍限定為 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -43,7 +43,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，展開「清單項目區塊」，只勾選「有序」。清單區塊和清單項目區塊可分別設定，前者搜尋整份清單，後者搜尋個別項目。標題也能依層級篩選。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "列表項區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "有序列表項區塊"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。標題也能依層級篩選。"
 				}
 			]
 		},
@@ -52,12 +70,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260913020024-bdjjvg6",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要搜尋整組類型，勾選群組名稱即可。要縮小範圍，展開群組，只勾選需要的子類型。取消最後一個子類型也會取消整組。"
+					"Data": "使用 SQL 搜尋時，請把篩選條件寫進查詢語句。例如，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SELECT * FROM blocks WHERE type = 'i' AND subtype = 'o'"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會找出有序清單項目。"
 				}
 			]
 		},
@@ -1014,7 +1041,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226121740-yo2ibhk",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1413,7 +1440,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20251219205038-tltxnd2",
-				"updated": "20251219205038"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1610,7 +1637,7 @@
 					},
 					"Properties": {
 						"id": "20251219205038-hs50zab",
-						"updated": "20251219205038"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1618,12 +1645,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20251219205038-891st4t",
-								"updated": "20251219205038"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "自訂類型"
+									"Data": "自訂提示區塊使用自訂的類型名稱"
 								}
 							]
 						}

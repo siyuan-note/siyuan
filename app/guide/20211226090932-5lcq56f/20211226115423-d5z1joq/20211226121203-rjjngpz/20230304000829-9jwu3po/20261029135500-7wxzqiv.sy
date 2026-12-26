@@ -6,7 +6,7 @@
 		"id": "20261029135500-7wxzqiv",
 		"title": "長期記憶",
 		"type": "doc",
-		"updated": "20261128151918"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-210ys17",
-				"updated": "20261029135500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-uacgmew",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -72,12 +72,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-gfz8hnp",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "啟用與設定"
+					"Data": "啟用或暫停長期記憶"
 				}
 			],
 			"HeadingLevel": 2
@@ -169,7 +169,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-x5umkpd",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -222,16 +222,44 @@
 			]
 		},
 		{
-			"ID": "20261029135500-eo36x09",
-			"Type": "NodeHeading",
+			"ID": "20261029135500-wopg5gg",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261029135500-eo36x09",
-				"updated": "20261128151248"
+				"id": "20261029135500-wopg5gg",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "管理與整理"
+					"Data": "智能體會略過尚未確認、已停用、已過期或來源失效的記憶。"
+				}
+			]
+		},
+		{
+			"ID": "20261029135500-lrrl5le",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261029135500-lrrl5le",
+				"updated": "20261101151527"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能體會檢查記憶是否適用於這次對話。如果原文已修改或刪除，相關記憶會等待核對。如果只是暫時讀不到原文，本次會跳過這則記憶，也不會把無法存取的內容傳送給模型。恢復存取後無需重新新增。"
+				}
+			]
+		},
+		{
+			"ID": "20261029135500-eo36x09",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261029135500-eo36x09",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "補充與修正記憶"
 				}
 			],
 			"HeadingLevel": 2
@@ -241,26 +269,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029051700-8agfotn",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在「記憶摘要」下方輸入要補充或糾正的內容，選擇「使用模型整理」。完成後，在概覽中核對結果。"
-				}
-			]
-		},
-		{
-			"ID": "20261029135500-wopg5gg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029135500-wopg5gg",
-				"updated": "20261030101455"
-			},
-			"Children": [
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "記憶摘要"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "你看到的是記憶概覽，無法在這裡逐條瀏覽記錄。智能體會跳過尚未確認、已停用、已過期或來源失效的記憶。"
+					"Data": " 寫下要補充或修正的內容，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "使用模型整理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，完成後核對概覽。概覽只顯示部分已核實的內容，無法在此逐一瀏覽記憶。"
 				}
 			]
 		},
@@ -279,16 +311,30 @@
 			]
 		},
 		{
-			"ID": "20261128151227-zaikqtw",
-			"Type": "NodeHeading",
+			"ID": "20261029051700-8qk1fmj",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128151227-zaikqtw",
-				"updated": "20261128151227"
+				"id": "20261029051700-8qk1fmj",
+				"updated": "20261128151918"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "忘記指定內容或清空記憶"
+					"Data": "關閉管理器後，整理任務會在背景繼續，直到完成或逾時。管理器會自動查詢結果，暫時查不到也不會重新發起付費請求。只有任務無法恢復時才需要重新提交。如果模型不可用，請先檢查設定。此時看到的可能是上次的概覽。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-zaikqtw",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-zaikqtw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "忘記一項約定"
 				}
 			],
 			"HeadingLevel": 2
@@ -308,6 +354,96 @@
 			]
 		},
 		{
+			"ID": "20261128151227-ifm7ves",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-ifm7ves",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若提示目標不明確，請改用具體的說法再試。忘記「先列結論」會保留同一來源的其他約定，也不會把偏好改成「結論放在最後」。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-bsvggxa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-bsvggxa",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "透過 API 停用記憶，記錄會保留，智能體會停止使用它。讓智能體忘記一則記憶時，思源會先留下撤回標記，再移除正文。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-x8gumg9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-x8gumg9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "清空所有記憶"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261031130026-2tvwaye",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261031130026-2tvwaye",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "記憶摘要"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的更多選單選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "刪除所有記憶並關閉記憶功能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。確認後，思源先停止寫入，再刪除現有記憶和摘要。原筆記、對話、歷史備份和撤回標記都會保留。清空不會呼叫模型。若清理尚未完成，記憶功能會保持關閉，可以重試。"
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-qzepgai",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-qzepgai",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同步與還原的影響"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261128151227-qms1ozs",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -318,20 +454,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "其他裝置要等同步完成後才會停止使用這則記憶。舊備份中仍可能留有原文。"
-				}
-			]
-		},
-		{
-			"ID": "20261128151227-ifm7ves",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128151227-ifm7ves",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "如果目標不明確，右上角會顯示錯誤提示。請說清楚要忘記哪一條再試。忘記「先列結論」不會讓智能體記成「結論放在最後」，也不會刪除同一來源裡的其他約定。"
 				}
 			]
 		},
@@ -348,35 +470,6 @@
 					"Data": "同步前，請將所有裝置上的思源更新到支援目前記憶格式的版本。舊版撤回標記可能會讓同一來源的其他記憶也無法使用。遇到這種情況，請重新提交要保留的內容，不要刪除撤回標記。"
 				}
 			]
-		},
-		{
-			"ID": "20261031130026-2tvwaye",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261031130026-2tvwaye",
-				"updated": "20261031130026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要清空記憶，在「記憶摘要」右上角的更多選單中選擇「刪除所有記憶並關閉記憶功能」。確認後，思源會先關閉長期記憶、停止寫入，再刪除現有記憶和摘要。原筆記、對話、歷史備份和撤回標記都會保留。清空記憶不呼叫模型。如果清理未完成，記憶功能會保持關閉，你可以重試。"
-				}
-			]
-		},
-		{
-			"ID": "20261128151227-qzepgai",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-qzepgai",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同步與還原的影響"
-				}
-			],
-			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261029135500-soo530w",
@@ -402,91 +495,19 @@
 			]
 		},
 		{
-			"ID": "20261029135500-92qa01n",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261029135500-92qa01n",
-				"updated": "20261128151918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "模型整理任務"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261029051700-8qk1fmj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029051700-8qk1fmj",
-				"updated": "20261128151918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "關閉管理器後，整理任務會在背景繼續，直到完成或逾時。管理器會自動查詢結果，暫時查不到也不會重新發起付費請求。只有任務無法恢復時才需要重新提交。如果模型不可用，請先檢查設定。此時看到的可能是上次的概覽。"
-				}
-			]
-		},
-		{
-			"ID": "20261029135500-8q0yjfm",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261029135500-8q0yjfm",
-				"updated": "20261030063122"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "來源與可靠性"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261029135500-lrrl5le",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029135500-lrrl5le",
-				"updated": "20261101151527"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能體會檢查記憶是否適用於這次對話。如果原文已修改或刪除，相關記憶會等待核對。如果只是暫時讀不到原文，本次會跳過這則記憶，也不會把無法存取的內容傳送給模型。恢復存取後無需重新新增。"
-				}
-			]
-		},
-		{
 			"ID": "20261128151227-7owbdiw",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-7owbdiw",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "參考：記錄與概覽"
+					"Data": "記憶記錄與唯讀概覽"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128151227-bsvggxa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128151227-bsvggxa",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "透過 API 停用記憶，記錄會保留，智能體會停止使用它。讓智能體忘記一則記憶時，思源會先留下撤回標記，再移除正文。"
-				}
-			]
 		},
 		{
 			"ID": "20261031130026-xf5flfe",
@@ -501,21 +522,6 @@
 					"Data": "自動整理出的候選記憶只有在來源有效、原文有明確依據時才會生效。連續 30 天沒有實質更新的候選會被清理。手動提交、已確認或已生效的記憶會保留。"
 				}
 			]
-		},
-		{
-			"ID": "20261029135500-4wafk37",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261029135500-4wafk37",
-				"updated": "20261128151248"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "本機記錄、概覽與同步"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261029051700-iedwd6q",
@@ -559,12 +565,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029135500-hwcdjqh",
-				"updated": "20261030101455"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概覽只列出部分已核實的記憶。要補充或糾正內容，請用下方輸入框。模型可能會把概覽翻譯為介面語言，原記錄保持不變，重啟後可能需要再次呼叫模型。"
+					"Data": "模型可以將概覽翻譯成介面語言，原始記錄保持不變。重新啟動後再次翻譯可能產生費用。"
 				}
 			]
 		}

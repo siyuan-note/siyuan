@@ -6,64 +6,20 @@
 		"id": "20261122113000-cxkeoqx",
 		"title": "Виртуальные ссылки",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-tc5gkme",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-tc5gkme",
-				"updated": "20261126195512"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-1cnsph4",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-1cnsph4",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Например, вы назвали блок «План проекта». Когда вы напишете «План проекта» в другой заметке, SiYuan подскажет, где найти этот блок, не вставляя ссылку автоматически."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-txc77s2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-txc77s2",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Способ использования"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-db0tone",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-db0tone",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Откройте "
+					"Data": "Допустим, вы назвали блок «План проекта». Если включить "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,7 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и включите переключатель."
+					"Data": ", SiYuan подчеркнёт слова «План проекта» в других местах пунктиром. Ссылка при этом не вставляется."
 				}
 			]
 		},
@@ -108,19 +64,19 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-g8eogdm",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Найдите текст с пунктирным подчёркиванием. На компьютере наведите указатель, чтобы просмотреть подходящие блоки. На мобильном устройстве коснитесь текста, чтобы открыть найденный блок. Чтобы сохранить ссылку в заметке, вставьте её по инструкции "
+					"Data": "На компьютере наведите указатель на подчёркнутый текст для предпросмотра блока. На телефоне коснитесь текста, чтобы открыть блок. Чтобы сохранить связь, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-369mcst",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Цитирование блоков контента"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "вставьте ссылку на блок"
 				},
 				{
 					"Type": "NodeText",
@@ -134,12 +90,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ryv83jd",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Правила обнаружения"
+					"Data": "Какие слова будут подчёркнуты?"
 				}
 			]
 		},
@@ -148,12 +104,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-tv1ezut",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan ищет совпадения в обычном тексте. Ключевыми словами могут быть текст существующих ссылок, содержимое блоков, на которые они ведут, а также имена и псевдонимы блоков."
+					"Data": "SiYuan ищет в обычном тексте совпадения с именами блоков, псевдонимами, текстом ссылок и заголовками документов. Заголовок, имя и псевдонимы текущего документа исключаются."
 				}
 			]
 		},
@@ -199,6 +155,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-vswxfeh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-vswxfeh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Двусторонние ссылки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " добавьте нужные слова в список включения, а лишние — в список исключений. Разделяйте их запятыми или переносами строк. Исключения имеют приоритет и поддерживают регулярные выражения. Например, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/^[0-9]+$/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " исключает слова, состоящие только из цифр."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-pyjlgw8",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -218,52 +224,30 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-3fgf9aq",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"Type": "NodeText",
+					"Data": "Если подсказки не появились"
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-p54crgd",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261122113000-znjj7ax",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-p54crgd",
-				"updated": "20261126150544"
+				"id": "20261122113000-znjj7ax",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-oqb5igh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-oqb5igh",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-znjj7ax",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-znjj7ax",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Виртуальные ссылки не обновляются мгновенно. Дождитесь завершения индексации поиска и обновите или откройте документ заново; если ключевые слова всё ещё не обновились, попробуйте перестроить индекс"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Виртуальные ссылки не обновляются мгновенно. Дождитесь завершения индексации поиска и обновите или откройте документ заново; если ключевые слова всё ещё не обновились, попробуйте перестроить индекс"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		}

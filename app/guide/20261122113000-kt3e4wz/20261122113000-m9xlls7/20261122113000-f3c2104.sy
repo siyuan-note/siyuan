@@ -7,7 +7,7 @@
 		"id": "20261122113000-f3c2104",
 		"title": "Расширенный поиск",
 		"type": "doc",
-		"updated": "20261203143030"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-qxm5jg4",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Сначала найдите фрагмент заметки"
+					"Data": "Где искать"
 				}
 			],
 			"HeadingLevel": 2
@@ -62,7 +62,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-30dh1vu",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -76,7 +76,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " (на macOS — "
+					"Data": " (в macOS — "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -85,7 +85,29 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "). Чтобы найти текст во вложениях, выберите поиск по содержимому файлов ресурсов."
+					"Data": "). О поиске внутри вложений см. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-5tsxb2p",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Поиск по содержимому файлов ресурсов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Текст с изображений после "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-jeq4n2e",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "распознавания"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно найти в глобальном поиске."
 				}
 			]
 		},
@@ -94,12 +116,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-vxvi42v",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Перед заменой проверьте область поиска. Команда «Заменить всё» действует и на результаты на других страницах."
+					"Data": "Чтобы искать в пределах проекта, выберите его блокнот или документ и укажите, включать ли вложенные документы. В режиме SQL задайте область поиска в самом запросе."
 				}
 			]
 		},
@@ -347,7 +369,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-qc3ben1",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -376,7 +398,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-yr9yr80",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -388,7 +410,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-fvguw55",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -396,30 +418,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-lqopiyo",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Нажмите "
+									"Data": "Найдите старое название, выберите "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
+									"TextMarkTextContent": "Заменить"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "P"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", найдите старое название, нажмите значок замены и введите новое название"
+									"Data": " и введите новое"
 								}
 							]
 						}
@@ -434,7 +447,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-ozxcipq",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -442,12 +455,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-44pzvt0",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Проверьте, какие совпадения нужно заменить"
+									"Data": "В меню "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Тип замещения"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " выберите, что менять, например текст, заголовки документов, имена блоков, псевдонимы или примечания. Проверьте совпадения"
 								}
 							]
 						},
@@ -457,7 +479,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20261122113000-flvbo71",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -469,7 +491,7 @@
 									},
 									"Properties": {
 										"id": "20261122113000-49wpi23",
-										"updated": "20261122113000"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -477,12 +499,17 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261122113000-5y8tf9w",
-												"updated": "20261122113000"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Заменить"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "Для одной замены выберите нужный результат и нажмите «↵ Заменить»"
+													"Data": " обрабатывает выбранный результат. В одном блоке может быть несколько совпадений"
 												}
 											]
 										}
@@ -497,7 +524,7 @@
 									},
 									"Properties": {
 										"id": "20261122113000-88pm1gp",
-										"updated": "20261122113000"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -505,12 +532,17 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261122113000-erxd8pa",
-												"updated": "20261122113000"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "kbd",
+													"TextMarkTextContent": "Заменить все"
+												},
+												{
 													"Type": "NodeText",
-													"Data": "Кнопка «Заменить все» меняет все совпадения в текущих результатах"
+													"Data": " охватывает все страницы результатов, включая свёрнутые группы"
 												}
 											]
 										}
@@ -529,7 +561,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-n55bixm",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -537,12 +569,19 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-vm8n5ea",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В фильтре замены укажите, что нужно изменить — текст, имена блоков, псевдонимы или заметки к блокам"
+									"Data": "Глобальную замену нельзя отменить сочетанием клавиш. Чтобы вернуть прежний текст, найдите версию до замены в разделе "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-36a05no",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "История данных"
 								}
 							]
 						}
@@ -557,7 +596,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-69y4m3n",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -565,35 +604,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-y5hlz31",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Примечания"
-								},
-								{
 									"Type": "NodeText",
-									"Data": " — Замену в глобальном поиске нельзя отменить с помощью "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Z"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". SiYuan предварительно сохраняет версию в истории данных. Если до сохранения документ изменят или удалят, замена остановится, оставив документ в последнем состоянии. Ранее сохранённые замены останутся в силе. Перед повтором проверьте результаты"
+									"Data": "Если до сохранения замены документ изменили или удалили, операция остановится. Последнее состояние документа и уже сохранённые замены сохранятся. Проверьте результат перед повторной попыткой"
 								}
 							]
 						}
@@ -602,96 +618,11 @@
 			]
 		},
 		{
-			"ID": "20261122113000-h37mpy6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-h37mpy6",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-bmoiyps",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Синтаксис запросов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-shanhd1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-shanhd1",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-w6iicxw",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Таблицы индексов SQL"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-u19bhcb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-u19bhcb",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-o8cd56s",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Фильтр по типу"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-kpz3o3g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-kpz3o3g",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-grd1b2k",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Игнорирование индексации"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-iewmoji",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-iewmoji",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-0jdn249",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Игнорирование поиска"
-				}
-			]
-		},
-		{
 			"ID": "20261128142554-951b0ww",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142554-951b0ww",
-				"updated": "20261128142554"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -706,12 +637,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-coqftnh",
-				"updated": "20261128142554"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Доступные действия по видам поиска"
+					"Data": "Ключевые слова и синтаксис запросов"
 				}
 			],
 			"HeadingLevel": 3
@@ -782,17 +713,18 @@
 		},
 		{
 			"ID": "20261122113000-4qg8jj3",
-			"Type": "NodeParagraph",
+			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-4qg8jj3",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если в однострочном результате поиска первое совпадение не помещается в видимую область, часть текста перед ним сокращается, чтобы выделенный фрагмент оставался видимым."
+					"Data": "Регулярные выражения"
 				}
-			]
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-h7vzdku",
@@ -807,6 +739,21 @@
 					"Data": "Поиск по регулярным выражениям поддерживает те же фильтры, группировку и замену, а также сортировку по типу, времени создания и времени обновления. Сортировка по релевантности не поддерживается; сортировка по порядку содержимого действует только внутри групп документов."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-lwii9ys",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-lwii9ys",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SQL"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122113000-pnpwwo7",
@@ -873,6 +820,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-adr4640",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-adr4640",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Семантический поиск"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261122113000-vkpuu1q",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -887,6 +849,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-wjczfav",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-wjczfav",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Сохранение условий поиска"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261122113000-6bw6d6t",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -897,6 +874,106 @@
 				{
 					"Type": "NodeText",
 					"Data": "Вместе с условиями поиска сохраняются сортировка и группировка. На телефоне команды сохранения и сброса находятся в меню «Больше»."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-mbwgcig",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-mbwgcig",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Справка по запросам и фильтрам"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-h37mpy6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-h37mpy6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-bmoiyps",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Синтаксис запросов"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-shanhd1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-shanhd1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-w6iicxw",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Таблицы индексов SQL"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-u19bhcb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-u19bhcb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-o8cd56s",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Фильтр по типу"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-kpz3o3g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-kpz3o3g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-grd1b2k",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Игнорирование индексации"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-iewmoji",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-iewmoji",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-0jdn249",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Игнорирование поиска"
 				}
 			]
 		}

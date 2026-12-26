@@ -8,45 +8,15 @@
 		"id": "20240530101000-e6z5okf",
 		"title": "モバイルアプリ",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-2nn9stf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-peznsnc",
-				"id": "20240530101000-2nn9stf",
-				"updated": "20261012014930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-pnwqee0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-pnwqee0",
-				"updated": "20250114214341"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SiYuan は Android、iOS、HarmonyOS アプリを提供しており、一部のモバイル アプリ ストアに掲載されています。アプリ ストアで「思源笔记」または「SiYuan」を検索してください。"
-				}
-			]
-		},
 		{
 			"ID": "20261024162311-ovu0u7w",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024162311-ovu0u7w",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -61,22 +31,22 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-zkftric",
-				"updated": "20261129085536"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "公式の "
+					"Data": "Android、iOS、HarmonyOS のインストールと更新については"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/en/download.html",
-					"TextMarkTextContent": "ダウンロードページ"
+					"TextMarkTextContent": "公式ダウンロードページ"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で、端末に対応する入手方法と更新方法を確認してください。 Android 版は Tencent MyApp（应用宝）でも入手できます。"
+					"Data": "をご覧ください。Android 用の APK も直接ダウンロードできます。"
 				}
 			]
 		},
@@ -85,7 +55,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-e3i64fc",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -100,12 +70,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921090531-0l8vdyb",
-				"updated": "20260921210136"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エディタを右にスワイプすると左サイドバー、左にスワイプすると右サイドバーが開きます。機能の順序は "
+					"Data": "エディタで右にスワイプすると左サイドバー、左にスワイプすると右サイドバーが開きます。操作方法は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -128,7 +98,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "水平レイアウト"
+					"TextMarkTextContent": "操作"
 				},
 				{
 					"Type": "NodeText",
@@ -137,18 +107,51 @@
 			]
 		},
 		{
-			"ID": "20261103014800-c6nyh3r",
+			"ID": "20261226081200-ve0y5gx",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261103014800-c6nyh3r",
-				"updated": "20261201155052"
+				"id": "20261226081200-ve0y5gx",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "スマートフォンではフラッシュカードの復習は全画面で開きます。ほかのパネルは通常、上端を上にドラッグすると広がります。"
+					"Data": "誤ってサイドバーを開いてしまうときは、先に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "サイドバーボタンを表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にしてから "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スワイプでサイドバーを開く"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をオフにします。少なくとも一方は有効にしておく必要があります。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-6r782g6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-6r782g6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "下部パネルでの編集"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122171057-m8h4n2p",
@@ -179,6 +182,76 @@
 			]
 		},
 		{
+			"ID": "20261226081200-dwjig79",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-dwjig79",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップ表示に切り替える"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-ye5apjt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ye5apjt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "スタイル"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "操作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "デスクトップモード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を切り替えます。スマートフォンやタブレットのアプリは自動終了するので、もう一度開いてください。ブラウザーではページが再読み込みされます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "リセット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で自動選択に戻ります。"
+				}
+			]
+		},
+		{
 			"ID": "20261010114821-jcdqygo",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -199,7 +272,7 @@
 			"Properties": {
 				"ID": "20240530101000-2lg2mb6",
 				"id": "20240530101000-tylg3qg",
-				"updated": "20260819132654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -229,48 +302,23 @@
 			"Properties": {
 				"ID": "20240530101000-4ppspg1",
 				"id": "20240530101000-2ydz6oj",
-				"updated": "20260819132654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同じ LAN 内のパソコンのブラウザからスマートフォンの SiYuan に接続して利用できます。スマートフォンでロック画面のパスワードまたは OIDC を設定し、"
+					"Data": "同じ LAN 上のパソコンから"
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128145745-6ex7a1b",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ブラウザでスマートフォンの SiYuan に接続"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "認証"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "サーバー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ネットワークサービス"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " をオンにします。アプリが終了したら SiYuan を開き直します。"
+					"Data": "してマーケットプレイスを開けます。スマートフォンでロック画面のパスワードまたは OIDC を設定してからネットワークサービスを有効にします。アプリを再起動し、スマートフォンの LAN アドレスと SiYuan に表示されたポートを使います。"
 				}
 			]
 		},
@@ -281,21 +329,12 @@
 			"Properties": {
 				"ID": "20240530101000-yx7xlm6",
 				"id": "20240530101000-zx8lkgl",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "終了・アンインストール・同期"
 				}
 			]
 		},
@@ -306,7 +345,7 @@
 			"Properties": {
 				"ID": "20240530101000-355qyas",
 				"id": "20240530101000-vg6rjty",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -388,36 +427,6 @@
 					]
 				},
 				{
-					"ID": "20240530101000-yoktfm7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-0flh6w7",
-						"id": "20240530101000-yoktfm7",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-p0zphjs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-f7stnt5",
-								"id": "20240530101000-p0zphjs",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "iOS でアプリを切り替えて接続が切れたときは、案内に従って再接続してください"
-								}
-							]
-						}
-					]
-				},
-				{
 					"ID": "20240530101000-dvacc03",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -455,7 +464,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174259-xwu9036",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -475,21 +484,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "ショートハンドを使うと、テキストやリンクをスマートフォンに一時保存して後で整理できます。サブスクリプションは不要です。"
-				}
-			]
-		},
-		{
-			"ID": "20260613174259-djgqfrn",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613174259-djgqfrn",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使い方"
 				}
 			]
 		},
@@ -625,7 +619,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174259-9bcdyay",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -686,7 +680,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613174259-tquayrw",
-				"updated": "20260613174259"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -726,23 +720,9 @@
 					},
 					"Properties": {
 						"id": "20260613174259-bv23pwo",
-						"updated": "20260613174259"
+						"updated": "20261226081200"
 					},
 					"Children": [
-						{
-							"ID": "20260613174259-yx6ij3w",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613174259-yx6ij3w",
-								"updated": "20260613174259"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "保存パスによって、メモを個別に保存するか 1 つのドキュメントにまとめるかが決まります"
-								}
-							]
-						},
 						{
 							"ID": "20260613174259-n13unyb",
 							"Type": "NodeList",
@@ -829,7 +809,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174259-ysmvx7d",
-				"updated": "20260613181400"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -849,7 +829,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260613174259-buz8iza",
-				"updated": "20260613174259"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -980,7 +960,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "自動でドキュメントパネルに取り込み"
+									"Data": "指定したノートブックに自動で取り込み"
 								}
 							]
 						},
@@ -989,8 +969,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "受信トレイパネルから手動で処理"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-vql5s27",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "新規文書にするか現在の文書に追記"
 								}
 							]
 						}
@@ -1071,19 +1054,11 @@
 			]
 		},
 		{
-			"ID": "20260613181400-3k3d495",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613181400-3k3d495",
-				"updated": "20260613181400"
-			}
-		},
-		{
 			"ID": "20261128140431-a990lkd",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-a990lkd",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1128,7 +1103,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260317195514-yho54qh",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1142,184 +1117,35 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260317195514-pwmwtf0",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Android では定期的に通知を送ると、バックグラウンドで SiYuan が停止しにくくなります。"
+					"Data": "Android では常駐通知を利用して SiYuan のバックグラウンド動作を維持できます。通知を許可し、SiYuan のバッテリー使用を「制限なし」に設定します。"
 				}
 			]
 		},
 		{
-			"ID": "20260317195514-87rztvj",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260317195514-87rztvj",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"ID": "20260317195514-31osjhv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260317195514-31osjhv",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20260317195514-r1jpi3g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195514-r1jpi3g",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "省電力設定を「無制限」に調整しました"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195514-y0ftv3q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260317195514-y0ftv3q",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20260317195514-3yz94lq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195514-3yz94lq",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通知機能を有効にします"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195514-wy353hn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20260317195514-wy353hn",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20260317195514-vc2wyly",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195514-vc2wyly",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "デスクトップクライアント上で、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace/data/assets/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ フォルダ内に "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "android-notification-texts.txt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ という名前のテキストファイルを作成します。このファイル内の各行が、通知メッセージのテキストとして使用されます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195514-7q5zeh1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20260317195514-7q5zeh1",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20260317195514-4xu3rev",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195514-4xu3rev",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-wo49zvq",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "データ同期"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "機能を使用して、このファイルをAndroidデバイスに同期します"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260317195514-6utuus1",
+			"ID": "20260317195514-vc2wyly",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260317195514-6utuus1",
-				"updated": "20261128144608"
+				"id": "20260317195514-vc2wyly",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Android で "
+					"Data": "パソコンのワークスペースに "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/assets/android-notification-texts.txt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を作り、通知の文を 1 行ずつ UTF-8 で保存します。Android に同期し、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1328,7 +1154,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選んでいる場合は "
+					"Data": " を使っている場合は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1337,7 +1163,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に切り替えます。ファイルのダウンロードが終わったら SiYuan を完全に終了して開き直します。以降、45 秒ごとに通知が届きます。"
+					"Data": " に切り替えます。端末へのダウンロードが済んだら SiYuan を完全に終了して開き直します。"
+				}
+			]
+		},
+		{
+			"ID": "20260317195514-6utuus1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260317195514-6utuus1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "約 45 秒ごとに空行を除いた中からランダムに 1 行を選び、同じ通知を更新します。空のファイルではアプリ名が表示されます。通知を止めるには、このファイルを削除して Android に同期します。"
 				}
 			]
 		}

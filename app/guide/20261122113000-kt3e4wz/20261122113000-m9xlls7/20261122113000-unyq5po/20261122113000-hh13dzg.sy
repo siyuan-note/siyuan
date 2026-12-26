@@ -6,59 +6,15 @@
 		"id": "20261122113000-hh13dzg",
 		"title": "Дневник",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-yagx97p",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-yagx97p",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-tm82zj1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-tm82zj1",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Записывайте в дневнике события, рабочие итоги и задачи на день. Чтобы вернуться к записи, найдите её по дате."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-nerdyau",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-nerdyau",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Создание и открытие"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-pnhcnzu",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-pnhcnzu",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -81,136 +37,40 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Если записи ещё нет, SiYuan создаст её."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-jhnl5ah",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-jhnl5ah",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-0wf6l9x",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-0wf6l9x",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-84n0xzn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-84n0xzn",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Сочетание клавиш "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt+5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " (на macOS — "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "⌃+5"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ")"
-								}
-							]
-						}
-					]
+					"Data": ". Сочетание "
 				},
 				{
-					"ID": "20261122113000-78r1ee5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-78r1ee5",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-z17gk93",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-z17gk93",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "По сочетанию клавиш дневник откроется в последнем выбранном блокноте"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-wggkyt1",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-wggkyt1",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+5"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Почему появилась вторая запись за сегодня?"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-w0k6019",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-w0k6019",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Data": " (в macOS "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃5"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan ищет в выбранном блокноте документ с именем и путём, которые задаёт шаблон на сегодня. Если по этому пути документа нет, создаётся новый. Проверьте, какой блокнот вы использовали в прошлый раз и не перенесли ли вы запись или не изменили ли её имя. Атрибут даты может остаться прежним, даже если путь изменился."
+					"Data": ") использует последний выбранный блокнот."
 				}
 			]
 		},
 		{
 			"ID": "20261122113000-q9sxm6r",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-q9sxm6r",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Настройка"
+					"Data": "Путь сохранения и шаблон записи"
 				}
 			]
 		},
@@ -219,12 +79,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-txityb6",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В контекстном меню блокнота откройте "
+					"Data": "В меню каждого блокнота можно отдельно задать путь и название записи в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -233,248 +93,157 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и найдите параметры создания дневника."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Новая ежедневная записка"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". В пути заключайте выражения с датой в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{ }}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-91uuy79",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "формат даты из шаблонов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-j7wbzdf",
+			"ID": "20261122113000-rj5licv",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
-				"id": "20261122113000-j7wbzdf",
-				"updated": "20261128144608"
+				"id": "20261122113000-rj5licv",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-nhufgue",
+					"ID": "20261122113000-61evzcx",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20261122113000-nhufgue",
-						"updated": "20261126172446"
+						"id": "20261122113000-61evzcx",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20261122113000-pvd4go1",
+							"ID": "20261122113000-5mlw5jq",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-pvd4go1",
-								"updated": "20261126172446"
+								"id": "20261122113000-5mlw5jq",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Путь хранения"
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Дневник/{{now | date \"2006/01/2006-01-02\"}}"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " задаёт расположение и имя дневника. Чтобы дата подставлялась автоматически, используйте "
+									"Data": " → "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-91uuy79",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "переменные шаблона"
-								}
-							]
-						},
-						{
-							"ID": "20261122113000-uv4i7p3",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20261122113000-uv4i7p3",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"ID": "20261122113000-pry80l3",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-pry80l3",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-k6m7za8",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-k6m7za8",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Типичные примеры:"
-												}
-											]
-										},
-										{
-											"ID": "20261122113000-rj5licv",
-											"Type": "NodeList",
-											"ListData": {},
-											"Properties": {
-												"id": "20261122113000-rj5licv",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"ID": "20261122113000-61evzcx",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20261122113000-61evzcx",
-														"updated": "20261122113000"
-													},
-													"Children": [
-														{
-															"ID": "20261122113000-5mlw5jq",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20261122113000-5mlw5jq",
-																"updated": "20261122113000"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/Дневник/{{now | date \"2006/01/2006-01-02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": "​ — группировка по году/месяцу, один файл на каждый день"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20261122113000-rw7mygm",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20261122113000-rw7mygm",
-														"updated": "20261122113000"
-													},
-													"Children": [
-														{
-															"ID": "20261122113000-x886t3w",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20261122113000-x886t3w",
-																"updated": "20261122113000"
-															},
-															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/Дневник/{{now | date \"2006-01-02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": "​ — все дневники в одной папке"
-																}
-															]
-														}
-													]
-												},
-												{
-													"ID": "20261122113000-8l9hxyf",
-													"Type": "NodeListItem",
-													"ListData": {
-														"BulletChar": 42,
-														"Marker": "Kg=="
-													},
-													"Properties": {
-														"id": "20261122113000-8l9hxyf",
-														"updated": "20261122113000"
-													},
-													"Children": [
-														{
-															"ID": "20261122113000-fwbwem7",
-															"Type": "NodeParagraph",
-															"Properties": {
-																"id": "20261122113000-fwbwem7",
-																"updated": "20261122113000"
-															},
-															"Children": [
-																{
-																	"Type": "NodeTextMark",
-																	"TextMarkType": "code",
-																	"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
-																},
-																{
-																	"Type": "NodeText",
-																	"Data": " — Группировка по годам и месяцам от корня блокнота. Названием документа служит число месяца"
-																}
-															]
-														}
-													]
-												}
-											]
-										}
-									]
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Дневник/2026/09/2026-09-25"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20261122113000-2g656uk",
+					"ID": "20261122113000-rw7mygm",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20261122113000-2g656uk",
-						"updated": "20261126150544"
+						"id": "20261122113000-rw7mygm",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
-							"ID": "20261122113000-78pai9w",
+							"ID": "20261122113000-x886t3w",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-78pai9w",
-								"updated": "20261126150544"
+								"id": "20261122113000-x886t3w",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Дневник/{{now | date \"2006-01-02\"}}"
+								},
+								{
 									"Type": "NodeText",
-									"Data": "В поле «"
+									"Data": " → "
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Путь к шаблону"
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/Дневник/2026-09-25"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-8l9hxyf",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-8l9hxyf",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-fwbwem7",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-fwbwem7",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/{{now | date \"2006/01/02\"}}"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "» можно выбрать существующий документ. Его содержимое, например список ежедневных задач, появится в каждой новой записи"
+									"Data": " → "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "/2026/09/25"
 								}
 							]
 						}
@@ -483,17 +252,71 @@
 			]
 		},
 		{
-			"ID": "20261122113000-33b1sn0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"ID": "20261122113000-78pai9w",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-33b1sn0",
-				"updated": "20261128144608"
+				"id": "20261122113000-78pai9w",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Создание и ссылка по дате"
+					"Data": "Чтобы каждый день видеть "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-fjwhmip",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "список открытых задач"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", сохраните встроенный запрос в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-9f33l0j",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "шаблоне"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для файла "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/templates/daily.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " укажите в поле пути к шаблону только "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "daily.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Шаблон применяется лишь при создании записи."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-33b1sn0",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-33b1sn0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Создание записи и вставка ссылки по дате"
 				}
 			]
 		},
@@ -561,12 +384,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-fgpfljl",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если год не указан, используется текущий год. Кандидаты показывают реальное имя документа или имя создания, разобранное по шаблону, полный путь и целевую дату; значок существующего дневника поддерживает всплывающий предпросмотр. Для неоднозначных выражений, таких как "
+					"Data": "Если год не указан, используется текущий. Для некорректных или неоднозначных дат вроде "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -575,7 +398,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", или недопустимых дат кандидаты дневника не отображаются. Вместо этого можно использовать формат "
+					"Data": " работает только обычный поиск документов. Укажите дату в формате "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -584,7 +407,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", при этом обычный поиск документов остаётся доступным."
+					"Data": "."
 				}
 			]
 		},
@@ -603,142 +426,16 @@
 			]
 		},
 		{
-			"ID": "20261122113000-t8l6sy3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-t8l6sy3",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Советы по использованию"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-bwzmowh",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-bwzmowh",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-qtws91k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-qtws91k",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-uxkngl0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-uxkngl0",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Встраивание сводки задач"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": используйте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-asl0p10",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "встроенные блоки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " в шаблоне дневника для сбора списка задач или блоков содержимого, которые нужно просматривать ежедневно"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ehx5l25",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ehx5l25",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-tx1j2ok",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-tx1j2ok",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Разные настройки для разных блокнотов"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": для каждого блокнота можно независимо настроить путь хранения и шаблон дневника без взаимного влияния"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-zjraffi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-zjraffi",
-				"updated": "20261122113000"
-			}
-		},
-		{
-			"ID": "20261128142011-j3ib3kj",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128142011-j3ib3kj",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справка по сопоставлению дат и времени"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
 			"ID": "20261122113000-qrgwo5f",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-qrgwo5f",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При вставке ссылки по дате SiYuan сначала ищет запись по атрибуту даты, даже если её переместили или переименовали. Если совпадений нет, запись открывается или создаётся по шаблону пути. Шаблон содержимого к существующей записи повторно не применяется. Переменная "
+					"Data": "При вставке ссылки по дате SiYuan сначала ищет запись по атрибуту даты, поэтому находит даже перемещённые или переименованные записи. Если совпадений нет, запись открывается или создаётся по заданному пути. Переменная "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -747,7 +444,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " использует выбранную дату, а время создания и изменения остаётся фактическим."
+					"Data": " в шаблоне использует выбранную дату. Время создания и изменения документа соответствует фактическому времени действий."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-wggkyt1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-wggkyt1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Почему за сегодня появилось две записи?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-w0k6019",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-w0k6019",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan ищет в выбранном блокноте документ с именем и путём, которые задаёт шаблон на сегодня. Если по этому пути документа нет, создаётся новый. Проверьте, какой блокнот вы использовали в прошлый раз и не перенесли ли вы запись или не изменили ли её имя. Атрибут даты может остаться прежним, даже если путь изменился."
 				}
 			]
 		}

@@ -7,63 +7,16 @@
 		"id": "20261122113000-r4qe8qg",
 		"title": "Мобильное приложение",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-mup076e",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-mup076e",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-wdsp0ek",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-wdsp0ek",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SiYuan доступен для Android, iOS и HarmonyOS. Найдите "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SiYuan"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " или "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源笔记"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в магазине приложений."
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-3254ty6",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-3254ty6",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -73,271 +26,26 @@
 			]
 		},
 		{
-			"ID": "20261122113000-iq8x4sp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-iq8x4sp",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Установить и обновить SiYuan можно в следующих магазинах."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-6leiqdu",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-6leiqdu",
-				"updated": "20261129085414"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-6u7lc4r",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-6u7lc4r",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ichsxgg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ichsxgg",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Xiaomi"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-kb169ou",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-kb169ou",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-14ptpal",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-14ptpal",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Huawei"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-acxn4kn",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-acxn4kn",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-b8ym56a",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-b8ym56a",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Honor"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-c4gcuzk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-c4gcuzk",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-2mtukoo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-2mtukoo",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "OPPO"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-0agqufh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-0agqufh",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-m0ds4ws",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-m0ds4ws",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "vivo"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-8fzgmnq",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-8fzgmnq",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-254coot",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-254coot",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "App Store (Apple)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ylkn9vc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ylkn9vc",
-						"updated": "20261129085414"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-jn4exfn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-jn4exfn",
-								"updated": "20261129085414"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Tencent MyApp (应用宝)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-5r9cn1u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-5r9cn1u",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-riahr83",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-riahr83",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Google Play"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-500vtk8",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-500vtk8",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Скачать APK: "
+					"Data": "Способы установки и обновления для Android, iOS и HarmonyOS приведены на "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/download.html",
-					"TextMarkTextContent": "https://b3log.org/siyuan/download.html"
+					"TextMarkTextContent": "странице загрузки SiYuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для Android можно скачать APK."
 				}
 			]
 		},
@@ -346,7 +54,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261122113000-xvyw0g3",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -361,12 +69,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-gm1rfis",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В редакторе смахните вправо, чтобы открыть левую панель, или влево, чтобы открыть правую. Порядок инструментов меняется в разделе "
+					"Data": "В редакторе смахните вправо для левой боковой панели или влево для правой. Настройки навигации находятся в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -389,7 +97,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Левое и правое расположение"
+					"TextMarkTextContent": "Управление"
 				},
 				{
 					"Type": "NodeText",
@@ -398,18 +106,51 @@
 			]
 		},
 		{
-			"ID": "20261122113000-z7o00cb",
+			"ID": "20261226081200-5nck83j",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-z7o00cb",
-				"updated": "20261201155052"
+				"id": "20261226081200-5nck83j",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "На телефоне карточки для повторения занимают весь экран. Большинство других нижних панелей можно развернуть, потянув за верхний край."
+					"Data": "Если боковые панели открываются случайно, включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Показывать кнопки боковых панелей"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", затем отключите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Открывать боковые панели свайпом"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Хотя бы один способ должен оставаться включённым."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-92ox9uj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-92ox9uj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Правка на нижних панелях"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122171057-x4j6v9p",
@@ -440,6 +181,80 @@
 			]
 		},
 		{
+			"ID": "20261226081200-fvkts8s",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-fvkts8s",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Переход к настольному интерфейсу"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-5jjc35n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-5jjc35n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Переключите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Режим рабочего стола"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Внешний вид"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Управление"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". На телефоне или планшете приложение закроется, откройте его снова. В браузере страница обновится автоматически. Кнопка "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Сбросить"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " вернёт автоматический выбор интерфейса."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-v2jtuf9",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -459,7 +274,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-e77t5nb",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -487,48 +302,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-uxivjyo",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте магазин в браузере компьютера из той же локальной сети. На телефоне настройте пароль блокировки или вход через OIDC, затем включите "
+					"Data": "Чтобы открыть магазин на компьютере в той же локальной сети, "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128145745-itg1i25",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "подключитесь к SiYuan на телефоне через браузер"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Аутентификация"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сервер"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Сетевое обслуживание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". После выхода снова запустите SiYuan и подключитесь к нему из браузера компьютера."
+					"Data": ". Прежде чем включить сетевой доступ, настройте на телефоне пароль блокировки или вход через OIDC. Перезапустите приложение и используйте локальный IP-адрес телефона и порт, указанный в SiYuan."
 				}
 			]
 		},
@@ -538,17 +328,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-0udtebj",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Выход, удаление приложения и синхронизация"
 				}
 			]
 		},
@@ -558,7 +343,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-wjdseut",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -636,34 +421,6 @@
 					]
 				},
 				{
-					"ID": "20261122113000-q5kszdp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-q5kszdp",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-l4k9zfn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-l4k9zfn",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если после переключения приложений в iOS соединение прервалось, следуйте подсказке для повторного подключения"
-								}
-							]
-						}
-					]
-				},
-				{
 					"ID": "20261122113000-f0h4l4n",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -699,7 +456,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cwhcwyw",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -719,21 +476,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Быстрые заметки позволяют сохранить текст или ссылку на телефоне и разобрать их позже. Подписка не нужна."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-lipvxd3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-lipvxd3",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Способ использования"
 				}
 			]
 		},
@@ -869,7 +611,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-h2hrzl9",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -934,7 +676,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-j2ce2g4",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -974,23 +716,9 @@
 					},
 					"Properties": {
 						"id": "20261122113000-426xc1n",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
-						{
-							"ID": "20261122113000-mbjxpfr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-mbjxpfr",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "От пути зависит, будут ли записи храниться отдельно или в одном документе"
-								}
-							]
-						},
 						{
 							"ID": "20261122113000-c6wijbz",
 							"Type": "NodeList",
@@ -1077,7 +805,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zsq7udv",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1097,7 +825,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-j9hfjgi",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1228,7 +956,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Автоматический перенос в панель документов"
+									"Data": "Автоматически в выбранный блокнот"
 								}
 							]
 						},
@@ -1237,8 +965,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Требуется ручная обработка из панели «Входящие»"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-ecybscs",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "В новый документ или в конец открытого"
 								}
 							]
 						}
@@ -1319,19 +1050,11 @@
 			]
 		},
 		{
-			"ID": "20261122113000-a1gvsa6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-a1gvsa6",
-				"updated": "20261122113000"
-			}
-		},
-		{
 			"ID": "20261128140431-7cpbf8b",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-7cpbf8b",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1376,7 +1099,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-zbykkif",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1390,193 +1113,35 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-yg1zpj3",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В Android периодические уведомления помогают SiYuan продолжать работу в фоновом режиме."
+					"Data": "Постоянное уведомление помогает SiYuan работать в фоновом режиме на Android. Разрешите уведомления и снимите ограничения на использование батареи для SiYuan."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-n2ohtsl",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20261122113000-n2ohtsl",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-5jd9cms",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-5jd9cms",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-wpv8209",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-wpv8209",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Установите режим энергосбережения в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Без ограничений"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-rkxabd7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-rkxabd7",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-c0nebbc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-c0nebbc",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Разрешите уведомления"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-uobosgh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-uobosgh",
-						"updated": "20261126195512"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-z7snshn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-z7snshn",
-								"updated": "20261126195512"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В настольной версии в папке "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "рабочее пространство/data/assets/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ создайте текстовый файл с именем "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "android-notification-texts.txt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ и впишите в него варианты текста уведомления по одному на строку"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ozctb3n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20261122113000-ozctb3n",
-						"updated": "20261217152720"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nvwxhq4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nvwxhq4",
-								"updated": "20261217152720"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Запустите синхронизацию данных, чтобы файл появился в рабочем пространстве SiYuan на Android. Порядок настройки описан в разделе "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-pocthw9",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Синхронизация данных"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-uy0m4v5",
+			"ID": "20261122113000-z7snshn",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-uy0m4v5",
-				"updated": "20261128144608"
+				"id": "20261122113000-z7snshn",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Если в Android выбран режим "
+					"Data": "Создайте в рабочем пространстве на компьютере файл "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/assets/android-notification-texts.txt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в кодировке UTF-8. Запишите по одному сообщению на строку и синхронизируйте файл с Android. Если включён режим "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1585,7 +1150,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", переключитесь на "
+					"Data": ", выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1594,7 +1159,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Дождитесь загрузки файла, полностью закройте SiYuan и откройте снова. Уведомления будут появляться каждые 45 секунд."
+					"Data": ". Когда файл загрузится на устройство, полностью закройте SiYuan и запустите снова."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-uy0m4v5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-uy0m4v5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Примерно каждые 45 секунд SiYuan обновляет одно и то же уведомление, случайно выбирая непустую строку. Если файл пуст, отображается название приложения. Чтобы отключить уведомление, удалите файл и синхронизируйте удаление с Android."
 				}
 			]
 		}

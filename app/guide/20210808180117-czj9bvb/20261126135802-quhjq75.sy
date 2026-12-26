@@ -7,7 +7,7 @@
 		"id": "20261126135802-quhjq75",
 		"title": "外部连接",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,12 +16,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126141053-z45zsym",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "连接前先确认工作空间"
 				}
 			]
 		},
@@ -30,12 +30,57 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-upstlpk",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源支持连接 WorkBuddy、豆包、OpenAI 和千问办公。连接后，可在相应的应用中搜索、阅读和编辑思源笔记。"
+					"Data": "连接器会直接读写所选工作空间中的笔记。第一次使用时，先按标题查找一篇熟悉的笔记，确认工作空间无误。搜索词、笔记内容和工具返回的结果可能会发给相应的应用或模型。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-4e95zg7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-4e95zg7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "WorkBuddy 通过 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260804223000-mcpsv01",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "MCP 服务"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 连接。豆包、OpenAI 和千问办公的桌面端连接器使用本机的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260612191136-feqbi1x",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "命令行接口"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，无需思源 API token。请先确认 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan --version"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 能正常运行。这些命令无法读取加密笔记本，即使它已在思源中解锁。"
 				}
 			]
 		},
@@ -45,7 +90,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-sddtxvt",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,12 +104,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-ki6s2u5",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 WorkBuddy 的连接器市场搜索「思源笔记」，添加「思源笔记官方连接器」，填写思源的访问地址和 API Token。"
+					"Data": "在 WorkBuddy 中添加思源笔记连接器，填写思源的协议、主机、端口和 API token。同一台电脑上使用默认服务时，分别填 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "http"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "127.0.0.1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6806"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。主机名后无需加 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/mcp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -73,12 +154,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-krrz5k9",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在思源的 "
+					"Data": "令牌位于 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -114,7 +195,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中查看令牌。只把令牌交给你信任的连接器。连接后，可以按标题搜索一篇熟悉的笔记，确认连到了正确的工作空间。"
+					"Data": "。它授予工作空间管理员权限，请只交给可信的连接器。"
 				}
 			]
 		},
@@ -144,7 +225,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-d4wd5kg",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -158,12 +239,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-ueoq9zz",
-				"updated": "20261126140921"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在豆包电脑版的插件市场搜索并添加「思源笔记」。"
+					"Data": "豆包插件用于电脑版。请先在思源客户端创建或打开目标工作空间，并用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan workspace list"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 确认能找到它。插件市场中可按「思源笔记」查找。"
 				}
 			]
 		},
@@ -193,7 +283,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261126135802-m45ekdi",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -207,12 +297,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261126135802-yi98le1",
-				"updated": "20261126135802"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要在 ChatGPT 桌面端的 Codex 中使用思源，请从下面的 GitHub 仓库下载本地安装包，按仓库中的说明安装。"
+					"Data": "从项目仓库下载并解压 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan-openai-plugin-local.zip"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在 ChatGPT 桌面端的 Codex 中将解压目录作为本地项目打开，从 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SiYuan Local"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 来源安装思源插件。在新的本地对话中选择思源技能，并指定工作空间。搜索词和对话中使用的笔记内容会发给 OpenAI。"
 				}
 			]
 		},
@@ -242,7 +350,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261128193057-1cr97i8",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -256,12 +364,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128193057-mactfwm",
-				"updated": "20261128193057"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "千问办公桌面端通过思源自带的命令行工具访问本地工作空间，无需 API Token。连接器上架后，在 "
+					"Data": "千问办公连接器仅适用于桌面端。上架后可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -288,7 +396,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中搜索并添加「思源笔记」。"
+					"Data": " 中搜索「思源笔记」。"
 				}
 			]
 		},

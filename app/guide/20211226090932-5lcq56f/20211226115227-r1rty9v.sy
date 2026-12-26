@@ -7,9 +7,147 @@
 		"id": "20211226115227-r1rty9v",
 		"title": "常見問題",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-b3p3x01",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-b3p3x01",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "更換主題或啟用外掛程式後介面異常怎麼辦？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-w1x7jl4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-w1x7jl4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若仍可操作，請先停用最近啟用的外掛程式或程式碼片段，或切回內建主題，再選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "應用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "維護"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重新整理介面"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-y0jzkqk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-y0jzkqk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "本機桌面版也可選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "關於"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重新啟動並進入安全模式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。請先儲存所有工作空間的修改。這會關閉全部工作空間，只重新開啟目前的工作空間。若無法進入設定，完全結束應用程式後，可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 參數啟動桌面版。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-56azsa9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-56azsa9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "安全模式會停用外掛程式、CSS 和 JS 片段、主題指令碼，並恢復預設主題和圖示。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "這些變更會保留"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。正常重新啟動後，逐項恢復需要的設定，就能找出異常原因。"
+				}
+			]
+		},
 		{
 			"ID": "20261002224424-tfgg0bu",
 			"Type": "NodeHeading",
@@ -123,7 +261,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220708111330-n2z718x",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -166,7 +304,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220708111330-a0zn0bb",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -251,7 +389,7 @@
 					},
 					"Properties": {
 						"id": "20220708111330-bslu8jv",
-						"updated": "20261021111316"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -276,7 +414,7 @@
 							},
 							"Properties": {
 								"id": "20220708111330-pdaci5v",
-								"updated": "20261021111316"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -320,7 +458,7 @@
 									},
 									"Properties": {
 										"id": "20220708111330-qtzmeir",
-										"updated": "20261021111316"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -328,7 +466,7 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20220708111330-etvajn2",
-												"updated": "20261021111316"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
@@ -374,7 +512,7 @@
 												{
 													"Type": "NodeTextMark",
 													"TextMarkType": "kbd",
-													"TextMarkTextContent": "重置資料倉庫"
+													"TextMarkTextContent": "重設資料倉庫"
 												}
 											]
 										}
@@ -660,7 +798,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261111211629-410771e",
-				"updated": "20261111211629"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -674,21 +812,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111211629-70a3776",
-				"updated": "20261111211629"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在異常提示視窗中選擇 "
+					"Data": "異常提示視窗中的 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "匯出日誌"
+					"TextMarkTextContent": "匯出系統日誌"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，可將日誌儲存成 ZIP 檔。也可以從 "
+					"Data": " 會將日誌儲存成 ZIP 檔。也可以從 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -734,7 +872,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220909100912-0495w3d",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -749,7 +887,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220909100912-n6wkkil",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -834,34 +972,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20220909100912-245jk59",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220909100912-245jk59",
-						"updated": "20220909100912"
-					},
-					"Children": [
-						{
-							"ID": "20220909100912-4n5hoac",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220909100912-4n5hoac",
-								"updated": "20220909100912"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "手動更新時，請下載對應系統的新版安裝檔"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -870,7 +980,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220909100912-rvyxrtl",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -898,7 +1008,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "當前版本"
+					"TextMarkTextContent": "目前版本"
 				},
 				{
 					"Type": "NodeText",
@@ -926,6 +1036,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-r8yxipt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-r8yxipt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "關於"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中有 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "更新通道"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，日常使用可選 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "正式版"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。Beta 通道也會收到 Beta 和 RC，Alpha 通道會收到所有版本。檢查測試版本時需能存取 GitHub。"
+				}
+			]
+		},
+		{
 			"ID": "20261109130054-r6ejsnt",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -945,7 +1105,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220808181824-pwnc2gx",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -984,92 +1144,45 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221112210626-qd92a19",
-				"updated": "20261128162031"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果只想把筆記轉移到另一台裝置，可以手動匯出和匯入 Data。匯入前請先備份目標工作空間。具體步驟見「匯入匯出」。"
-				}
-			]
-		},
-		{
-			"ID": "20220619172140-cq7i3di",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220619172140-cq7i3di",
-				"updated": "20261016191102"
-			},
-			"Children": [
+					"Data": "如果只是更換裝置，可以先備份目標工作空間，再透過"
+				},
 				{
-					"ID": "20220619172140-8tsb58k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220619172140-8tsb58k",
-						"updated": "20261016191102"
-					},
-					"Children": [
-						{
-							"ID": "20220619172140-fk0wiay",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220619172140-fk0wiay",
-								"updated": "20261016191102"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "桌面版和行動版都可以在 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "應用"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "資料"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 中選擇 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "匯出 Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 或 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "匯入 Data"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220511185951-ewyusg9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "匯出和匯入 Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "移轉筆記。若要一併保留檔案歷史、設定和本機快照，請備份整個"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230106104645-o838uew",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "工作空間"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，詳見"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226115043-afhev0g",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "資料安全"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1226,7 +1339,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115356-hp36u1f",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1275,7 +1388,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226115356-i1v42hf",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1517,7 +1630,7 @@
 					},
 					"Properties": {
 						"id": "20230512170447-3eatvgq",
-						"updated": "20230622164111"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1525,7 +1638,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230512170447-iqoofli",
-								"updated": "20230622164111"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1723,7 +1836,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226115356-iecet3h",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1737,12 +1850,22 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230820183402-8j6kygp",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源是開源軟體，完整原始碼可以在 GitHub 上檢視。"
+					"Data": "思源是開放原始碼軟體，你可以在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "GitHub",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 上查看完整原始碼。"
 				}
 			]
 		},

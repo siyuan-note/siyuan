@@ -1,0 +1,1166 @@
+{
+	"ID": "20261226081200-z1toq9i",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "2699",
+		"title": "数据库自动化",
+		"type": "doc",
+		"id": "20261226081200-z1toq9i",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261024163013-vffcre6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-vffcre6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "配置规则"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-5gkk78g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-5gkk78g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在数据库视图的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自动化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可以让思源在条目新增或字段变化时自动执行操作。所有视图和镜像共用规则。新规则默认停用，设好触发条件和动作后再启用。"
+				}
+			]
+		},
+		{
+			"ID": "20261016113125-d72afa0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016113125-d72afa0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，给读书清单加一个日期字段「读完日期」，监听「阅读状态」的变化。当状态为「已读」且日期为空时，把「读完日期」设为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "触发时间"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。以后重读这本书，第一次读完的日期也会保留。要让带「待读」标签的笔记自动加入清单，见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-i9cz5tu",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "自动收集内容块"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-cizabk4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-cizabk4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "规则引用的字段被删除或改了类型、目标数据库被删除时，下次写入会保存这次编辑，停用受影响的规则并说明原因。修复后请重新启用。对于不联网的自动规则，数据库锁定、认证失败、数据损坏或写入失败会使编辑和自动操作一起撤回。"
+				}
+			]
+		},
+		{
+			"ID": "20261017202044-0g91x8n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017202044-0g91x8n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "成功通知只统计实际新增、更新或收集的条目。同一条目一次改动多个字段只计一次。关闭通知后规则照常执行，出错时仍会提示。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-g166b7k",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-g166b7k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "触发条件"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-6us9kvt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-6us9kvt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "选择「新增条目」或「字段变化」。可以只监听某一字段，也可以监听所有可编辑字段。重复填入相同的值不会触发规则。设置了条件时，思源会用修改后的值来判断是否执行动作。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-1qkvpvz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-1qkvpvz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "动作与赋值"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-8p4kqzu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-8p4kqzu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "一条规则可以按顺序执行多个动作。选择要修改的对象，可以是触发规则的条目、与它关联的条目，或指定数据库中的条目。动作里的条件决定要修改其中哪些条目。留空时会修改所选范围内的全部条目。也可以在当前或其他数据库中新建未绑定的条目。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-zhikh2u",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-zhikh2u",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要填入的值可以是固定值、类型兼容的其他字段值或模板计算结果。日期可以用触发时间。关联字段如果指向来源数据库，还能直接关联触发这条规则的条目。修改主键文字会保留绑定关系和图标。"
+				}
+			]
+		},
+		{
+			"ID": "20261222091251-90kt2cd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-90kt2cd",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "设置 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主键图标"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 默认只影响未绑定的条目。启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同时修改绑定文档和块的图标"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，原文档或块的图标也会改变，所有绑定它的数据库都会显示新图标。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-pobmync",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-pobmync",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "分次记录任务用时"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-54y5lhu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-54y5lhu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要记录每次处理任务花了多久，先给任务库和计时库建双向关联。任务变为「进行中」时，在计时库新增一条记录，关联这条任务，把开始时间设为触发时间。任务完成时，只更新关联记录中结束时间为空的那些，把结束时间设为触发时间。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-1ay6kk6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-1ay6kk6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用模板赋值"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261016165601-0p95j4w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-0p95j4w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "把赋值方式设为「模板」，就可以编写 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{...}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。修改模板会暂停规则，改好后记得重新启用。可编辑的字段都能用模板赋值。创建时间、更新时间、行号、汇总和模板字段等由系统计算的字段无法赋值。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-cgid9sj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-cgid9sj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，完成浇花任务时，可以自动新建下一次任务，并把日期设为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。这里的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 是本次触发时间，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate 0 0 7"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 表示往后推七天。首次使用模板时，规则会记住当前设备的时区，换设备后仍按这个时区计算。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-9k1r41o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-9k1r41o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "field \"字段ID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 读取原字段值，改名后仍能读到。日期可直接用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 计算。要同时调整起止日期并保留时间设置，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "value \"字段ID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 读取完整的日期数据，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 输出 JSON。例如，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"间隔字段ID\")) (value \"字段ID\"))}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 按「间隔」字段中的天数顺延整个日期范围。天数只取整数部分，7.5 按 7 天算。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-6n3qtz0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-6n3qtz0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文本、链接、邮箱和电话填文字，数字填有限数值，复选框用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。日期可用 ISO 日期、日期时间或日期字段的 JSON。单选填已有选项名，多选用名称或选项组成的 JSON 数组。关联用已有条目的 ID 数组，资源和位置沿用原字段的 JSON 格式。模板不会自动创建选项、关联条目或资源。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-9odotkr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-9odotkr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "展开「预览使用的数据」，选一条已有记录，试着改动日期或引用的字段。预览不会改动实际条目。正式执行时，模板输出为空会清空字段。对于不联网的自动规则，如果变量缺失、源日期为空、类型或引用有误，原编辑和所有自动操作都会撤回。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-gnpd7xm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-gnpd7xm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "规则触发时才会写入结果，重做时沿用第一次的结果。模板不支持 SQL、文件、循环或递归。模板源码上限为 8 KiB，单个字段的输入和输出各不超过 64 KiB。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-il2fq3j",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261108182000-il2fq3j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手动执行"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261108182000-zauhsiq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-zauhsiq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要自己决定何时更新数据，请选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "手动"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 触发器。添加一个写入普通字段的动作，把赋值方式设为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "模板"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再启用规则。选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "立即执行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会处理所有符合条件的已保存条目。结果可离线查看，重新打开数据库时不会再请求数据。目前不支持定时执行。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-z5dzzsc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-z5dzzsc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在手动规则的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{...}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，可以用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 请求数据，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fromJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 解析。下面的模板把返回的幻灯片标题写入文本字段。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-howdc75",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-howdc75",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{$r := httpGet \"https://httpbingo.org/json\"}.action{(fromJson $r.body).slideshow.title}"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-zu1yqrl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-zu1yqrl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "联网需要在当前窗口授权。长期许可只适用于保存时的规则版本，随时可在自动化面板撤销。每个条目的动作使用同一份数据，一起成功或一起失败，其他条目不受影响。获取数据期间若相关数据库有变化，思源会丢弃过期结果。撤销和重做不会再次联网。各批次共用模板 HTTP 限额，每轮最多写入字段和新增条目共 1,000 次。手动模板不支持字段预览。"
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-yzneb2e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-yzneb2e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "执行时可以查看成功、失败、待处理和跳过的数量。达到限额、拒绝授权或关闭面板会停止后续处理，已保存的结果会保留。选择「重试失败及未完成条目」会重新计算限额，跳过已成功的条目，避免重复新增。进度只在当前主窗口保留 15 分钟，锁定笔记本时会清除。如果中途断线，先查看进度。进度已过期时，请先核对保存的结果再重新执行。"
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-oj4b44w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-oj4b44w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以把复选框当成刷新开关。让规则在勾选时获取并保存数据，成功后自动取消勾选。失败时原有结果和勾选状态都会保留，取消勾选再勾选即可重试。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-bdvqfu1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261109002000-bdvqfu1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动联网和格式化函数"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261109002000-i8jo1cw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-i8jo1cw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果由新增条目或字段变化触发的规则用到了 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，整条规则会在编辑保存后运行。同一数据库的连续编辑会合并处理。联网时请在当前窗口确认。失败时，刚才的编辑和原有结果都会保留。等待期间相关数据有变动，思源会丢弃过期结果。第一次撤销只撤回联网结果，再撤销才还原输入。重做不会重复联网。通过 API 写入且没有窗口可供确认时，只保存编辑。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-yizjf9b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-yizjf9b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自动化模板支持 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "urlquery"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toString"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fromJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 支持常用格式符，宽度和精度有限制，不能用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "*"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 动态指定宽度或按索引取参数。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 需成对传入键和值，键必须是字符串。每个函数最多接受 64 个参数，序列化后的输入和字符串输出各不超过 64 KiB。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-dwbxsvv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-dwbxsvv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，下面的模板用源字段的值生成网址。请把 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "FIELD_ID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 换成实际的字段 ID。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-00king4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-00king4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{printf \"https://example.com?q=%s\" (urlquery (field \"FIELD_ID\"))}"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-qli8mci",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261016174753-qli8mci",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "模板示例"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-tw20bbb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-tw20bbb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用下面的模板时，请把 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "FIELD_ID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 换成触发条目所在数据库的源字段 ID。复制字段值时，源字段和目标字段的类型要相同。复制关联时，两列还须指向同一数据库。"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-foj8hiq",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20261016174753-foj8hiq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "用途"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "模板内容"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期：触发当天"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{now | date \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期：触发七天后"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期：源日期或范围顺延七天，保留时间设置"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"FIELD_ID\"))}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文本、主键、链接、邮箱或电话：复制源字段"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "文本或主键：在源文本后添加后缀"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"}（下次）"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "数字：源数字加一，支持小数"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{addf (field \"FIELD_ID\") 1}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "复选框：取源字段的相反值"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{not (field \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "单选：设置为已有选项"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "已完成"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "多选：设置两个已有选项"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "[\"工作\",\"重要\"]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日期、多选、关联、资源或位置：复制同类型源字段"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (value \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-dc87okn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-dc87okn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "2006-01-02"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 是日期格式，请原样保留。单选和多选的选项名要换成目标字段中已有的名称。能预览的模板，请先核对结果再启用。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-7faemvk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-7faemvk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "执行、撤销与兼容性"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-ch67jtv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-ch67jtv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "不联网的自动操作与原编辑一起撤销和重做，失败时也一起撤回。重做会保留第一次的条目 ID 和时间。联网规则先保存编辑，结果可单独撤销。自动操作不会触发其他规则。导入、同步、恢复历史和撤销重做也不会触发规则。普通 API 写入会触发规则，但不能在编辑器中撤销。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-yyyd6oi",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-yyyd6oi",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "加密数据库只能操作同一加密笔记本内的数据库。请先解锁笔记本。目标数据库或字段不可用时，请修正规则或将它停用。复制数据库会保留规则并暂停执行，检查目标和关联字段后再启用。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-xeeeoj8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-xeeeoj8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "多台设备共用数据库时，请先在各台设备上更新思源，再保存使用新功能的规则。新版能读取旧规则。旧版遇到不支持的规则格式时，无法打开数据库，原有数据会保留。"
+				}
+			]
+		}
+	]
+}

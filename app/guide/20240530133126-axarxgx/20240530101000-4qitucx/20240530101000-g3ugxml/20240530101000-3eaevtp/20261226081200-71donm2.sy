@@ -1,0 +1,1117 @@
+{
+	"ID": "20261226081200-71donm2",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "2699",
+		"title": "データベースの自動化",
+		"type": "doc",
+		"id": "20261226081200-71donm2",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261024163013-z06cqjz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-z06cqjz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ルールの設定"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-ffzbedy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-ffzbedy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースビューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自動化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、項目の追加時やフィールドの変更時に実行する操作を決めます。ルールはすべてのビューとミラーで共通です。新しいルールは既定で無効なので、トリガー、条件、操作を設定してから有効にします。"
+				}
+			]
+		},
+		{
+			"ID": "20261016113125-5e67e35",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016113125-5e67e35",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "たとえば読書リストに「読了日」という日付フィールドを追加し、「読書状況」を監視します。「既読」に変わったときに読了日が空なら、読了日に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "トリガー時刻"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を入れます。再読しても最初の読了日が残ります。「あとで読む」タグを付けたノートをリストに加えるには"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-s7s0bvh",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ブロックの自動収集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "をご覧ください。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-t4fbzh2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-t4fbzh2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "参照するフィールドの削除や種類の変更、対象データベースの削除があると、次の書き込み時に編集内容を保存し、該当ルールを停止して理由を表示します。修正後に再度有効にしてください。通信しない自動ルールでロック、認証失敗、データ破損、書き込み失敗が起きた場合は、編集と操作がまとめて取り消されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261017202044-wiy1os1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017202044-wiy1os1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "成功通知には実際に追加、更新、収集した件数が表示されます。1 項目の複数のフィールドを一度に変更しても 1 件です。通知を切ってもルールは実行され、エラーは表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-bawrkji",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-bawrkji",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "トリガー"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-1kdcd41",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-1kdcd41",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "設定は「次のイベントが発生したとき」「かつ、トリガー項目が次の条件を満たす場合（任意）」「次のアクションを実行」の三つの区分に分かれています。まず項目の追加またはフィールドの変更を選びます。変更の監視対象は特定のフィールド、または編集可能な任意のフィールドです。同じ値を再度書き込んでも実行されません。二つ目の区分では変更後のトリガー項目の値で判定し、条件を設定しない場合は制限しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-t37equ9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-t37equ9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "アクションと値の設定"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-uotpkn8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-uotpkn8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各ルールでは複数のアクションを順番に実行できます。操作と対象を選び、設定するフィールドと値の設定方法を追加します。編集の対象にはトリガー項目、関連項目、選択したデータベース内で条件に一致する項目を指定できます。アクション内の条件は変更する項目を絞り込み、トリガー項目の条件とは別に設定します。対象の条件を設定しない場合は、その対象のすべての項目が一致します。追加操作では現在または別のデータベースに未バインド項目を作成します。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-odr4vof",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-odr4vof",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "アクションの値には固定値、互換性のある型のソースフィールド、トリガー時刻、トリガー項目への関連、または計算用テンプレートを指定できます。トリガー時刻は日付フィールドに使用します。トリガー項目への関連には、ソースデータベースを参照する関連フィールドが必要です。主キーのテキストを編集しても既存のバインドとアイコンは維持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261222091251-7xyqiv0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-7xyqiv0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "主キーのアイコン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は既定で紐付けのない項目だけが対象です。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "紐づけた文書やブロックのアイコンも変更する"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にすると元のアイコンが変わり、その文書やブロックに紐付いたすべてのデータベースに反映されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-6qh2s71",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-6qh2s71",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "作業ごとに所要時間を記録する"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-d1gx7gt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-d1gx7gt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例えば、タスクと時間記録のデータベースに双方向の関連を設定します。タスクの状態が進行中になったら時間記録を追加し、開始日時をトリガー時刻に設定して元のタスクに関連付けます。状態が完了になったら、終了日時が空の関連記録を選び、その終了日時をトリガー時刻に設定します。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-8jxmfku",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-8jxmfku",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テンプレートによる値の設定"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261016165601-3mbpi7s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-3mbpi7s",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "値の設定方法で「テンプレート」を選ぶと、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{...}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をインラインで編集できます。テンプレートを編集するとルールが一時停止するため、編集後に再度有効にしてください。編集可能なすべてのフィールドに対応しますが、作成日時、更新日時、行番号、ロールアップ、テンプレートなどの計算フィールドには代入できません。主キーは既存のバインドを維持します。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-udw7gbs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-udw7gbs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例えば、水やりタスクを完了したときに次のタスクを追加し、日付を "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に設定します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " はトリガー時刻に固定され、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate 0 0 7"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は暦上の七日後を計算します。テンプレートを初めて使用するときにフロントエンドのタイムゾーンを保存し、他の端末でも同じタイムゾーンで実行します。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-8ub6ywb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-8ub6ywb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "field \"フィールドID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " はソース項目の保存値を読み取り、日付では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使用できます。フィールド名を変更しても ID 参照は維持されます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "value \"フィールドID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は構造化データを読み取り、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は JSON を出力します。例えば "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"間隔フィールドID\")) (value \"フィールドID\"))}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は日付範囲の開始と終了を進め、日付のみか時刻付きかの設定も維持します。日数には数値フィールドの値を使います。小数部は切り捨てられるため、7.5 の場合は 7 日進みます。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-vimxvf5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-vimxvf5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テキスト、リンク、メール、電話には文字列を使用し、数値には有限の値、チェックボックスには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使用します。日付には ISO 日付、日時、既存の日付データの JSON を使用できます。単一選択は既存の選択肢名、複数選択は名前または選択肢オブジェクトの JSON 配列、関連は既存項目 ID の配列を使用します。アセットと位置には既存のデータ構造の JSON を使用します。選択肢、関連項目、アセットは自動作成しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-4qrtsdm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-4qrtsdm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "「プレビューに使用するデータ」を開き、実際の項目を選び、日付や参照フィールドを変更してから結果を確認します。入力はプレビュー専用で、項目を変更しません。空の出力はフィールドを消去し、HTTP を含まない自動ルールでは、変数の不足、空のソース日付、型や参照のエラーは元の編集と全アクションを取り消します。結果は一度だけ保存し、やり直しでも再利用します。"
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-74qc87t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-74qc87t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ルールが実行されたときに結果が書き込まれ、やり直しでは保存済みの結果が使われます。SQL、ファイル、ループ、再帰は使えません。ソースは最大 8 KiB、各フィールドの入力と出力はそれぞれ最大 64 KiB です。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-a4cew2i",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261108182000-a4cew2i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手動実行"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261108182000-4jbsvw5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-4jbsvw5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "トリガーに "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "手動"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、通常のフィールドに書き込むアクションを追加して、値の指定方法に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テンプレート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、ルールを有効にします。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "今すぐ実行"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと、条件に一致する保存済みの全項目を処理します。結果はオフラインでも閲覧でき、データベースを開き直しても再取得しません。定期実行には対応していません。"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-0algzdl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-0algzdl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "手動ルールの .action{...} 式では httpGet と fromJson を使用できます。次の例は、取得したスライドショーのタイトルをテキストフィールドに保存します："
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-mdy15aq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-mdy15aq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{$r := httpGet \"https://httpbingo.org/json\"}.action{(fromJson $r.body).slideshow.title}"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-xt7twj6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-xt7twj6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通信の許可は現在のウィンドウで行います。継続的な許可は保存したバージョンのルールに適用され、自動化パネルで取り消せます。1 項目のすべての処理は同じデータを使い、1 つでも失敗するとその項目は変更されません。ほかの項目に影響はありません。取得中に対象データが変わると古い結果は破棄されます。元に戻す操作とやり直しでは再通信しません。全バッチでテンプレートの HTTP 制限を共有し、1 回の実行につきフィールド更新と項目追加は合計 1,000 件までです。手動テンプレートではフィールドをプレビューできません。"
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-x8jji9r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-x8jji9r",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "実行中は成功・失敗・残り・スキップ件数を表示し、失敗項目の一覧を展開できます。「失敗・未完了の項目を再試行」は該当項目だけを処理し、成功した追加処理を繰り返しません。要求数、応答サイズ、総所要時間、書き込み上限はバッチ間で共有します。上限到達、許可の拒否、パネルを閉じる操作で後続処理を停止し、保存済み結果を保持します。明示的な再試行は新しい予算ラウンドを開始します。応答を失った場合は書き込み前に進捗を確認します。進捗は現在のメインウィンドウに紐付き、15 分間有効で、ノートブックのロック開始時に消去します。失効後は保存結果を確認してから再開してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-jjusepz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-jjusepz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "チェックボックスを更新スイッチにできます。変更を監視してチェック済みを条件とし、同じルール内で HTTP 結果の保存とチェック解除を行います。成功時の書き込みは他の自動化を起動しません。失敗時はチェックと既存の結果を保持するため、一度チェックを外して付け直すと再試行できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-7b9yhe8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261109002000-7b9yhe8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自動 HTTP と書式設定関数"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261109002000-js1fyu9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-js1fyu9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "項目追加・フィールド変更トリガーで httpGet を含むルールは、編集内容を保存した後にすべてのアクションを実行します。同じデータベースの連続した編集をまとめ、現在のウィンドウで通信を確認します。失敗しても保存済みの編集と既存の結果を保持し、実行中に参照先のデータベースが変わると古い結果を破棄します。取得結果はまとめて保存し、独立した操作として元に戻せます。最初の取り消しでは入力を保持して結果だけを戻し、次の取り消しで入力を戻します。やり直しでは保存結果を再利用して通信せず、結果の書き込みから他の自動化を起動しません。対話ウィンドウのない API 書き込みは編集だけを保存し、HTTP を含むルールを実行しません。定期実行には対応していません。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-mmuyos5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-mmuyos5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "自動化テンプレートでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "urlquery"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toString"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fromJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使えます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は一般的な書式に対応し、幅と精度に上限があります。動的な幅（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "*"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）と引数のインデックスは使えません。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " には文字列のキーと値を対で渡します。引数は最大 64 個、シリアライズ後の入力と文字列の出力はそれぞれ最大 64 KiB です。"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-67zzln3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-67zzln3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例えば、参照元のフィールドから URL を組み立てます（FIELD_ID をフィールド ID に置き換えてください）："
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-yqwvxgy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-yqwvxgy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{printf \"https://example.com?q=%s\" (urlquery (field \"FIELD_ID\"))}"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-54vbc83",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261016174753-54vbc83",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テンプレートの使用例"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-fyb1nlk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-fyb1nlk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用例全体をテンプレート入力欄にコピーしてください。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "FIELD_ID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " はプレースホルダーです。フィールド名ではなく、トリガー元アイテムのデータベースにあるソースフィールドの ID に置き換えます。コピー元とコピー先のフィールドは同じ型にしてください。リレーションをコピーする場合は、両方のリレーションフィールドが同じデータベースを参照している必要があります。"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-z6xd85j",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20261016174753-z6xd85j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "用途"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "テンプレートの内容"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日付：トリガー当日"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{now | date \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日付：トリガーの7日後"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日付：ソースの日付または範囲を7日後にずらし、時刻設定を保持"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"FIELD_ID\"))}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "テキスト、主キー、URL、メール、電話：ソースフィールドをコピー"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "テキストまたは主キー：ソーステキストに接尾辞を追加"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"}（次回）"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "数値：ソースの数値に1を加算、小数にも対応"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{addf (field \"FIELD_ID\") 1}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "チェックボックス：ソースの値を反転"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{not (field \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "選択：既存の選択肢を設定"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "完了"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "複数選択：既存の選択肢を2つ設定"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "[\"仕事\",\"重要\"]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "日付、複数選択、リレーション、アセット、位置：同じ型のソースフィールドをコピー"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (value \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-9csv5xs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-9csv5xs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "2006-01-02"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は日付書式なので、そのまま使います。単一選択と複数選択では、書き込み先にすでにある選択肢名を指定してください。プレビューできる場合は、結果を確認してからルールを有効にします。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-22w315i",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-22w315i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "実行・元に戻す操作・互換性"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-a8z60e1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-a8z60e1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HTTP を含まない自動アクションと元の編集はまとめて元に戻したり、やり直したりできます。実行に失敗した場合は両方をロールバックします。やり直しでは最初の項目 ID と時刻を保持します。自動アクションは別のルールを連鎖的に実行しません。インポート、同期、履歴の復元、元に戻す操作もルールを再実行しません。通常の API 書き込みはルールを実行しますが、エディターの取り消し履歴を作成しません。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " HTTP を含むルールは編集の保存後に実行し、結果は独立した操作として元に戻せます。失敗しても保存済みの編集は保持します。「自動 HTTP と書式設定関数」を参照してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-gz9l6gy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-gz9l6gy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "暗号化されたデータベースは、同じ暗号化ノートブック内のデータベースだけを操作できます。先にノートブックのロックを解除してください。対象のデータベースやフィールドが利用できない場合は、ルールを修正するか一時停止します。データベースをコピーするとルールは一時停止した状態で保持されるため、対象と関連フィールドを確認してから有効にしてください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-15eowrl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-15eowrl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "複数の端末でデータベースを使う場合、新機能を使ったルールを保存する前に、すべての端末で SiYuan を更新してください。新版は旧形式のルールも読み込めます。保存された形式に対応しない旧版はデータベースを開けませんが、元のデータは保持されます。"
+				}
+			]
+		}
+	]
+}

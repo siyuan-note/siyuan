@@ -7,297 +7,64 @@
 		"id": "20240530101000-odye3ea",
 		"title": "Web クリッピング",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-b130i9t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-cvr803z",
-				"id": "20240530101000-b130i9t",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-wgmpvpv",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-bz0k7ia",
 				"id": "20240530101000-wgmpvpv",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ウェブページで残しておきたい内容を見つけたら、クリッピングで思源に取り込めます。元の書式はできる限り保たれます。"
+					"Data": "ウェブページの内容を貼り付けると、画像は元のサイトから読み込まれることがあります。オフラインで読むには、文書の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " メニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ネットワーク画像をローカル画像に変換"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、ダウンロードできなかった画像がないか確認してください。"
 				}
 			]
 		},
 		{
-			"ID": "20240530101000-idgu5da",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"ID": "20240530101000-jddgnrc",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-l4c2a0h",
-				"id": "20240530101000-idgu5da",
-				"updated": "20261128154408"
+				"ID": "20240530101000-1ay53ln",
+				"id": "20240530101000-jddgnrc",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使い方"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-mvc3ou1",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-8i42udu",
-				"id": "20240530101000-mvc3ou1",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-rwmwn6u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-m207py4",
-						"id": "20240530101000-rwmwn6u",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-gdfuu1h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-jre9syu",
-								"id": "20240530101000-gdfuu1h",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "画像を端末に保存する必要がなければ、ブラウザーで範囲を選んでコピーし、SiYuan に貼り付けます"
-								}
-							]
-						}
-					]
+					"Data": "画像も一緒に保存するには、"
 				},
 				{
-					"ID": "20240530101000-m0w5vb7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-p6efkzl",
-						"id": "20240530101000-m0w5vb7",
-						"updated": "20261128154408"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-jddgnrc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-1ay53ln",
-								"id": "20240530101000-jddgnrc",
-								"updated": "20261128154408"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "画像も端末に保存するには、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://chromewebstore.google.com/detail/siyuan/hkcgjbeblifaincobbcfiffbpgoafepk",
-									"TextMarkTextContent": "SiYuan Chrome 拡張機能"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "を使います"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-w0jf26z",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"ID": "20240530101000-zltmk5c",
-				"id": "20240530101000-w0jf26z",
-				"updated": "20261024163429"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://chromewebstore.google.com/detail/siyuan/hkcgjbeblifaincobbcfiffbpgoafepk",
+					"TextMarkTextContent": "SiYuan Chrome 拡張機能"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan Chrome 拡張機能"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-bekjbcd",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"ID": "20240530101000-u4y17sv",
-				"id": "20240530101000-bekjbcd",
-				"updated": "20261024163429"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-wn2oht8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"ID": "20240530101000-u3d71bv",
-						"id": "20240530101000-wn2oht8",
-						"updated": "20261024163429"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-gb0thjm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-dvz5049",
-								"id": "20240530101000-gb0thjm",
-								"updated": "20261024163429"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "拡張機能をインストールし、オプションに API トークンを入力します。トークンは SiYuan の "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "認証"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ログインとトークン"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "API トークン"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で確認できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-58a3nm6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"ID": "20240530101000-zvxg1s9",
-						"id": "20240530101000-58a3nm6",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-25l5gs2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-w4a9jqb",
-								"id": "20240530101000-25l5gs2",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Web ページ上でクリップしたいコンテンツを選択し、右クリックメニューから \"SiYuanにコピー\" を選択します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-gdyce89",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"ID": "20240530101000-zwchuly",
-						"id": "20240530101000-gdyce89",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-tayo89s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-p8bdet5",
-								"id": "20240530101000-tayo89s",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan に貼り付けます"
-								}
-							]
-						}
-					]
+					"Data": " を使います。"
 				}
 			]
 		},
@@ -307,37 +74,65 @@
 			"Properties": {
 				"ID": "20240530101000-ebiht7h",
 				"id": "20240530101000-n55ut3y",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "記事全体をクリップする場合は、拡張機能から直接 \"SiYuanに送信\" をクリックします。"
+					"Data": "拡張機能のオプションに、SiYuan の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "認証"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ログインとトークン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "API トークン"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にあるトークンを入力します。ノートの読み書きができるため、トークンは他人に教えないでください。一部だけを保存する場合は、右クリックメニューで選択範囲を SiYuan にコピーし、ノートに貼り付けます。記事全体は拡張機能から直接送信できます。"
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-mgqbzz5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-qtur8hl",
-				"id": "20240530101000-mgqbzz5"
-			}
 		},
 		{
 			"ID": "20261024163429-60t8dy7",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163429-60t8dy7",
-				"updated": "20261024163429"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルでの収集"
+					"Data": "スマートフォンでの保存"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261024163429-1iv2he1",

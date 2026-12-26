@@ -7,7 +7,7 @@
 		"id": "20230405172131-yb16aax",
 		"title": "效能最佳化",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -421,12 +421,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114815-of1bnnd",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "優化索引"
+					"Data": "最佳化還是重建索引？"
 				}
 			]
 		},
@@ -435,12 +435,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114815-ck2ln4u",
-				"updated": "20261016191102"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "可以定期在 "
+					"Data": "開啟 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -467,7 +467,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -476,7 +476,52 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中最佳化索引。"
+					"Data": " 會檢查並整理現有索引，釋放佔用的空間。搜尋結果有遺漏時，請先檢查搜尋範圍、區塊類型和忽略規則。確認文件仍在卻找不到時，再用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "重建索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 重新建立索引。資料多時需要等候。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-8nxngzf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-8nxngzf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "附件內文和檔案歷史各有獨立的索引。如果只有這兩類結果遺漏，請依 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230805232920-5fdco36",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "搜尋資源檔案內容"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226122707-8cr09co",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "資料歷史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的說明分別重建。"
 				}
 			]
 		},

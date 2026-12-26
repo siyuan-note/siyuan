@@ -7,9 +7,147 @@
 		"id": "20200923234731-h3zkwm2",
 		"title": "FAQ",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
+		{
+			"ID": "20261226081200-17zvb59",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-17zvb59",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "What if a theme or plugin breaks the interface?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-fqi71cm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fqi71cm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the interface responds, disable the plugin or snippet you just enabled, or switch back to a built-in theme. Then choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "App"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Maintenance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Refresh UI"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-6dt6o35",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-6dt6o35",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the local desktop app, you can also choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "About"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Restart in safe mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Save your work in every workspace first. This closes all workspaces and reopens only the current one. If settings are inaccessible, quit completely and start the desktop app with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--safe-mode=true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-df834bp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-df834bp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Safe mode disables plugins, CSS and JS snippets, and theme scripts. It restores the default themes and icons. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "These changes persist."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Restart normally and restore the settings you need one at a time to identify the cause."
+				}
+			]
+		},
 		{
 			"ID": "20261002224424-1kkgs4r",
 			"Type": "NodeHeading",
@@ -660,7 +798,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261111211629-575ebd9",
-				"updated": "20261111211629"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -674,12 +812,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261111211629-5f194ba",
-				"updated": "20261111211629"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the abnormal state dialog, click "
+					"Data": "Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -688,7 +826,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the lower left to save a ZIP file. You can also export the log from "
+					"Data": " in the error dialog to save a ZIP file. You can also export the log from "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -734,7 +872,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220909100946-x94gyft",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -749,7 +887,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220909100946-nieof3y",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -834,34 +972,6 @@
 							]
 						}
 					]
-				},
-				{
-					"ID": "20220909100946-kw38sog",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220909100946-kw38sog",
-						"updated": "20220909100946"
-					},
-					"Children": [
-						{
-							"ID": "20220909100946-3n9cy34",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220909100946-3n9cy34",
-								"updated": "20220909100946"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To update manually, download the latest package for your operating system"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
@@ -926,6 +1036,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-rif9q18",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rif9q18",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Where available, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Stable"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "About"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Update channel"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " for everyday use. The Beta channel also includes Beta and RC releases. The Alpha channel includes every release. Checking for prereleases requires access to GitHub."
+				}
+			]
+		},
+		{
 			"ID": "20261109130054-ss6gsc3",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -945,7 +1105,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220808181753-3ligpvz",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -959,7 +1119,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221112205611-eafvvel",
-				"updated": "20230805233206"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -971,7 +1131,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230805232018-hgrq0ju",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Connect with third-party cloud storage"
+					"TextMarkTextContent": "Connect to third-party cloud storage"
 				},
 				{
 					"Type": "NodeText",
@@ -984,92 +1144,45 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221112210525-icjpxq3",
-				"updated": "20261128162031"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To move notes once, export Data on one device and import it on the other. Back up the destination workspace first. See the import and export guide for details."
-				}
-			]
-		},
-		{
-			"ID": "20220619172044-z4myy48",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20220619172044-z4myy48",
-				"updated": "20261016191102"
-			},
-			"Children": [
+					"Data": "To move notes to a new device, back up the destination workspace first, then "
+				},
 				{
-					"ID": "20220619172044-451fqpf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220619172044-451fqpf",
-						"updated": "20261016191102"
-					},
-					"Children": [
-						{
-							"ID": "20220619172044-bx4v3iz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220619172044-bx4v3iz",
-								"updated": "20261016191102"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "On desktop and mobile, choose "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Export Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " or "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Import Data"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " under "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Settings"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "App"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Data"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20220511185726-nlnhhsh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "export and import Data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". To keep file history, settings and local snapshots too, back up the entire "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230106104821-9nfphwm",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "workspace"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as described in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210117215840-jcl17fx",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Data security"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1226,7 +1339,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210428222532-nfvnq4d",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1279,7 +1392,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210428222603-moih9fe",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1525,7 +1638,7 @@
 					},
 					"Properties": {
 						"id": "20230512170526-zvfzhdo",
-						"updated": "20230622164127"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1533,7 +1646,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230512170526-3ivxdkg",
-								"updated": "20230622164127"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1620,7 +1733,7 @@
 					},
 					"Properties": {
 						"id": "20210428222603-27so3jy",
-						"updated": "20261016191102"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1628,7 +1741,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210428222603-pwyr56t",
-								"updated": "20261016191102"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1649,7 +1762,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260907120000-cryen01",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Encrypted Notebook"
+									"TextMarkTextContent": "Encrypted notebooks"
 								}
 							]
 						}
@@ -1726,7 +1839,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211129190925-mzmhh3v",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1740,12 +1853,22 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220526112843-3ufaqy8",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Yes. The full source code is available on GitHub."
+					"Data": "Yes. The full source code is available on "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "GitHub",
+					"TextMarkAHref": "https://github.com/siyuan-note/siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

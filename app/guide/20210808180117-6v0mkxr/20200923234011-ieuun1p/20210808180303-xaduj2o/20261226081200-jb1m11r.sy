@@ -1,0 +1,515 @@
+{
+	"ID": "20261226081200-jb1m11r",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "1f4c2",
+		"title": "Notebooks and documents",
+		"type": "doc",
+		"id": "20261226081200-jb1m11r",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261226081200-95q01fp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-95q01fp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Where do new documents go?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-p7m2ubt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-p7m2ubt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "New Document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose separate destinations for regular documents and those created from block references. To override the path or template for one notebook, open "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in its menu. Leave a path or the new document template blank to use the global value."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-zqcjjss",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zqcjjss",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A leading "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " starts the path at the root of the destination notebook. Omit it to start at the current document within the same notebook. Paths to another notebook always start at its root. Set the path for "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210110181011-fbhoesf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "daily notes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " separately in the notebook settings."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0cnsrju",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-0cnsrju",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To give a notebook its own page for an introduction or an index, turn on "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Others"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enable top-level notebook documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Then choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Open document"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the notebook menu."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-fseszau",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-fseszau",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Move, sort or copy documents"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-uavx58w",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-uavx58w",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Moving a parent also moves its children. As you drag, a highlighted row makes the document a child of that row. A line between rows places it at the same level as those rows."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-suaeso4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-suaeso4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sort"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on a notebook or parent document to order its children. If the order conflicts with where you drop a document, switch to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Custom Sorting"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to keep the new order. When moving between parents, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Move documents only"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " keeps the destination’s sort rule, so the document may appear elsewhere in the list."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ymfthno",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ymfthno",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Copy"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Duplicate with sub-documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", references and block links within the copied set point to the new blocks. Links to blocks outside that set stay unchanged. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Copies share the original databases"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and entries stay bound to the original blocks. Flashcards don’t carry over to copied blocks."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nnfe8xe",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-nnfe8xe",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Pin frequently used documents"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-75xyouy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-75xyouy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The order of pinned documents syncs with your data. When you unpin a parent, any children you pinned separately stay pinned. Documents in encrypted notebooks can’t be pinned."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-uuokocs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-uuokocs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Check the drop indicator."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Reordering the top level of the pinned section moves only shortcuts. Dropping between children of a pin or onto a highlighted document changes the order or location of the original documents."
+				}
+			]
+		},
+		{
+			"ID": "20260922150640-l6dnc3c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260922150640-l6dnc3c",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The tree and the pinned section share the option to expand a parent with one click and open it with two. While children are loading, select the arrow again to cancel expansion."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-d44afx7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-d44afx7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Can’t find a document in the tree?"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-sd2usic",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-sd2usic",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Closing a notebook leaves its files in the workspace. You can reopen it from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Closed notebooks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261026142807-7llb7wr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261026142807-7llb7wr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The document tree loads documents as needed. Keep scrolling to browse all accessible documents. Adjust the amount loaded at a time in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Documents"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "File Management"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Document tree batch size"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "; this does not limit the total number of documents you can browse. Maximum number to list still limits tag lists and subdocuments included in merged exports."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-3rtdwxu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-3rtdwxu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A database entry template may have "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Hide in document tree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " enabled. Open the document from the entry and remove the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "hidden"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " attribute with value "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the document’s "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210613191509-cbkxcbz",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "custom attributes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to show it again. Links to hidden documents still work."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-om4che0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-om4che0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Deleting a parent deletes its children too."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Back up a notebook before deleting it. If you deleted something by mistake, check "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Data history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " before the retention period expires."
+				}
+			]
+		}
+	]
+}

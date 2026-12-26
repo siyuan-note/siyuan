@@ -6,7 +6,7 @@
 		"id": "20261122113000-0h1oeqd",
 		"title": "Закладки и теги",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-l9mopsg",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -61,48 +61,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-j443kdo",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Добавленные в закладки блоки отображаются на панели закладок ("
+					"Data": "Откройте панель закладок сочетанием "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Alt"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "+"
+					"Data": " (в macOS — "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", в macOS — "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Control"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "). Чтобы убрать блок из закладок, очистите свойство закладки у блока или воспользуйтесь удалением на панели закладок; при этом удаляется только закладка, а сам блок содержимого сохраняется."
+					"Data": "). Если очистить атрибут закладки или удалить закладку с панели, сам блок сохранится."
 				}
 			]
 		},
@@ -112,7 +94,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-8w86a1g",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -121,7 +103,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Тег"
+					"Data": "Добавление тегов"
 				}
 			]
 		},
@@ -130,12 +112,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-vb706vo",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы вводить теги вручную, включите синтаксис встроенных тегов в настройках редактора."
+					"Data": "Если введённый тег остаётся обычным текстом, проверьте, включён ли параметр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактор"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Встроенный синтаксис Markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Синтаксис для тегов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -204,52 +222,104 @@
 			]
 		},
 		{
-			"ID": "20261122113000-3zzk73s",
+			"ID": "20261124191611-f5k2z8c",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-3zzk73s",
-				"updated": "20261122113000"
+				"id": "20261124191611-f5k2z8c",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Откройте панель тегов ("
+					"Data": "Чтобы добавить тег ко всему документу на телефоне, нажмите "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
+					"TextMarkTextContent": "Добавить тег"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​+"
+					"Data": " вверху документа."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-6g2o0uf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-6g2o0uf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Поиск по тегам"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-3zzk73s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-3zzk73s",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Откройте панель тегов сочетанием "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
+					"TextMarkTextContent": "Alt+4"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": " (в macOS — "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌃"
+					"TextMarkTextContent": "⌃4"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "+"
+					"Data": "). По умолчанию при выборе тега открывается глобальный поиск. Удерживая "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
+					"TextMarkTextContent": "Ctrl"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​). По умолчанию нажатие на тег открывает глобальный поиск. В разделе "
+					"Data": " (в macOS — "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "), нажмите на другие теги, чтобы объединить их в одном запросе."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-wviz9ys",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wviz9ys",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы по умолчанию открывать обратные ссылки, измените "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -272,11 +342,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поведение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "Действие при нажатии на тег"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно выбрать обратные ссылки. Для второго действия удерживайте "
+					"Data": ". Для второго действия нажмите на тег, удерживая "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -285,7 +364,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " ("
+					"Data": " (в macOS — "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -294,34 +373,54 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в macOS) при нажатии или откройте меню тега. Чтобы добавить тег к поиску, удерживайте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " в macOS). Чтобы убрать тег с блока, просто удалите его внутри этого блока."
+					"Data": "). Оба действия есть и в меню тега."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-6ghk0lg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-6ghk0lg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В обратных ссылках видны и прежние теги, и теги в верхней части документа. Выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Включать вложенные теги"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " в меню фильтра, чтобы увидеть и вложенные теги. Обычные теги не увеличивают число ссылок на блок."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-p2h3b4n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-p2h3b4n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ссылки на документы через теги"
+				}
+			],
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261225090500-qwy434z",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261225090500-qwy434z",
-				"updated": "20261225090500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -335,25 +434,45 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в тех же настройках, чтобы связывать новые теги в тексте с документами по полному имени тега. Если в целевом блокноте нет документа с таким именем, ссылка остаётся предварительной. Единственное совпадение связывается автоматически. Если совпадений несколько, выберите документ на панели предварительных ссылок. Старые теги и теги в заголовке документа видны в обратных ссылках тега и не увеличивают счётчик ссылок. Для просмотра вложенных тегов выберите "
+					"Data": " в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Включать вложенные теги"
+					"TextMarkTextContent": "Настройки"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в фильтре. Чтобы убрать ссылку или предварительную ссылку только у одного вхождения тега, откройте меню этого тега в тексте и выберите "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Преобразовать в обычный тег"
+					"TextMarkTextContent": "Редактор"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Тег останется в списке обратных ссылок, но больше не будет автоматически связываться с документом и учитываться в счётчике ссылок."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поведение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Новые теги в тексте будут связаны с документами по полному имени тега. Если в целевом блокноте нет такого заголовка, тег останется "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261219162727-h06ejqj",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "предварительной ссылкой"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " до появления единственного совпадения."
 				}
 			]
 		},
@@ -362,35 +481,64 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261225090500-mk7qq07",
-				"updated": "20261225090500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Правка тега в тексте меняет только это вхождение. Выбор одного из одноимённых документов связывает с ним все предварительные ссылки этого тега в группе. Обычные предварительные ссылки обрабатываются отдельно. При переименовании тега меняются и названия документов, связанных с ним и его вложенными тегами. Перед подтверждением проверьте их число. После удаления документа ссылки из тегов снова становятся предварительными и могут связаться автоматически. При удалении тега документ сохраняется. Если название связанного документа содержит форматирование, переименование отменяется целиком. При переносе ссылки на блок внутри документа имя тега сохраняется, а автоматическая привязка по названию отключается."
+					"Data": "При совпадении нескольких заголовков выберите цель на панели предварительных ссылок. Изменение затронет все предварительные ссылки этого тега в группе. Обычные предварительные ссылки обрабатываются отдельно."
 				}
 			]
 		},
 		{
-			"ID": "20261124191611-f5k2z8c",
+			"ID": "20261226081200-xk0x7sl",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261124191611-f5k2z8c",
-				"updated": "20261124191611"
+				"id": "20261226081200-xk0x7sl",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы добавить тег ко всему документу на телефоне, нажмите "
+					"Data": "Чтобы разорвать связь в одном месте, в меню тега выберите "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Добавить тег"
+					"TextMarkTextContent": "Преобразовать в обычный тег"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " вверху документа."
+					"Data": ". Тег останется в обратных ссылках, но больше не будет связываться автоматически. Перенос ссылки на блок, отличный от документа, тоже отключает сопоставление по заголовку и сохраняет имя тега."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-t3uegm9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-t3uegm9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Переименование и удаление тегов"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-svzko64",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-svzko64",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Изменение или удаление тега в тексте относится только к этому месту."
 				}
 			]
 		},
@@ -418,22 +566,45 @@
 			]
 		},
 		{
+			"ID": "20261226081200-hhzj2n9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hhzj2n9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Переименование тега меняет и заголовки документов, связанных с ним или с вложенными тегами. Перед подтверждением проверьте число документов. Если хотя бы один заголовок содержит форматирование, вся операция отменяется."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-52bf5e5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-52bf5e5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При удалении тега документ сохраняется. При удалении документа ссылки из тегов снова становятся предварительными и позже могут связаться автоматически."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-hxh8fw4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-hxh8fw4",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Ограничения на имена закладок и тегов"
 				}
 			]
 		},
@@ -618,12 +789,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-6mst6gw",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Справка по сортировке тегов"
+					"Data": "Сортировка тегов"
 				}
 			],
 			"HeadingLevel": 2

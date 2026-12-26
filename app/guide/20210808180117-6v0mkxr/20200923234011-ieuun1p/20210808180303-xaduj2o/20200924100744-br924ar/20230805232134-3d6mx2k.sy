@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230805232134-3d6mx2k",
-		"title": "Search asset content",
+		"title": "Search inside attachments",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,17 +14,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230818102341-c9x1xox",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To find a passage inside an attachment, open "
+					"Data": "In "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Search"
+					"TextMarkTextContent": "Global Search"
 				},
 				{
 					"Type": "NodeText",
@@ -37,7 +37,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " at the top right, and enter a few words from the passage. Supported formats and size limits are listed below."
+					"Data": " and enter a few words from the attachment. Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Type"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to narrow the search to any of these file types."
 				}
 			]
 		},
@@ -47,7 +56,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230818102341-ny18orr",
-				"updated": "20250903163017"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,7 +68,7 @@
 					},
 					"Properties": {
 						"id": "20230818102341-eg8labw",
-						"updated": "20250903163017"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -67,7 +76,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230818102341-izc16tp",
-								"updated": "20250903163017"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -365,15 +374,6 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": ".epub"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
 									"TextMarkTextContent": ".cs"
 								},
 								{
@@ -531,6 +531,35 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261226081200-k2s69iq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-k2s69iq",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-4kd1g4i",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-4kd1g4i",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".epub"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -539,21 +568,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230903112419-oart7ii",
-				"updated": "20230903112419"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​​:"
+					"Data": "Indexing limits"
 				}
 			]
 		},
@@ -563,7 +583,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230903112419-45ps71g",
-				"updated": "20231026085302"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -574,7 +594,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20231025095236-xu5tp9f"
+						"id": "20231025095236-xu5tp9f",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -582,12 +603,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20231025095236-18gmg9h",
-								"updated": "20231025095237"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Text files can be up to 4 MiB"
+									"Data": "Text files must use UTF-8 and be no larger than 4 MiB"
 								}
 							]
 						}
@@ -602,7 +623,7 @@
 					},
 					"Properties": {
 						"id": "20231025095244-lpf6spo",
-						"updated": "20231025095559"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -610,12 +631,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20231025095244-m8ut4h2",
-								"updated": "20231026085241"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "PDFs can have up to 1,024 pages"
+									"Data": "PDFs with more than 1,024 pages are skipped entirely"
 								}
 							]
 						}
@@ -694,6 +715,53 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-9y3m50l",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-9y3m50l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a search misses an attachment"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-wc2hbt9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-wc2hbt9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Check whether you can select text in the PDF. A scan may contain only images. If a supported file still does not appear, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "More"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rebuild asset content index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in asset search and try again when indexing finishes."
 				}
 			]
 		}

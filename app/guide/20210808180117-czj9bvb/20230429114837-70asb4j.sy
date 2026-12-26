@@ -7,55 +7,16 @@
 		"id": "20230429114837-70asb4j",
 		"title": "术语表",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230429114837-3y8u0uj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230429114837-3y8u0uj",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## ",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeText",
-					"Data": "概述",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-d5s8qi7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-d5s8qi7",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "这里解释指南里的常用词。操作示例以桌面端为主。"
-				}
-			]
-		},
 		{
 			"ID": "20230429114837-ua8g2lw",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-ua8g2lw",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -70,7 +31,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-hxy4fie",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -84,26 +45,37 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20230429114837-npgtpv4",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-snq8ez2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-snq8ez2",
-				"updated": "20230429120400"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "编辑器顶部用箭头连接的路径，显示当前块和它的上级。点击其中一层可以回到对应位置，把鼠标移到块标上可以预览内容。"
+					"ID": "20230429114837-snq8ez2",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-snq8ez2",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "编辑器顶部的路径，从左到右列出当前块的上级和当前块。启用"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20200813131152-0wk5akh",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "全局面包屑"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "后，还能看到上级文档和笔记本。"
+						}
+					]
 				}
 			]
 		},
@@ -113,7 +85,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-2z8tol5",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -137,37 +109,37 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20230429114837-x8yli02",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-oovriku",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-oovriku",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "锚文本是链接上能看到的文字。超链接、块引用和 PDF 标注引用都有锚文本。块引用的文字可以固定，也可以随原文更新。详见"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20220623194755-30vtsr7",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "引用内容块锚文本"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"ID": "20230429114837-oovriku",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-oovriku",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "锚文本是链接上能看到的文字。超链接、块引用和 PDF 标注引用都有锚文本。块引用的文字可以固定，也可以随原文更新。详见"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20220623194755-30vtsr7",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "引用内容块锚文本"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "。"
+						}
+					]
 				}
 			]
 		},
@@ -177,7 +149,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-q6cq7i0",
-				"updated": "20260614111005"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -253,35 +225,12 @@
 			]
 		},
 		{
-			"ID": "20230429114837-h68659d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-h68659d",
-				"updated": "20250115163216"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "从编辑器右上角的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 菜单可以切换到导出预览，也可以从同一处切回所见即所得。编辑和只读的开关在顶栏右侧。"
-				}
-			]
-		},
-		{
 			"ID": "20260614111005-c27f27s",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111005-c27f27s",
-				"updated": "20260614111005"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -295,35 +244,37 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111005-6zxn191",
-				"updated": "20260614111005"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111005-m1tl9vr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111005-m1tl9vr",
-				"updated": "20260614111005"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "块引用是指向某个内容块的链接。输入 "
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 就能查找要引用的块。点击引用可以跳到原文，把鼠标移到引用上可以预览。"
+					"ID": "20260614111005-m1tl9vr",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111005-m1tl9vr",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "指向具体内容块的链接。例如，项目计划里的「采用第二版」可以"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20200813013559-sgbzl5k",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "引用"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "会议记录中写明这项决定的段落。"
+						}
+					]
 				}
 			]
 		},
@@ -333,7 +284,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111005-9ulvxm3",
-				"updated": "20260614111005"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -347,26 +298,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111005-k9p9osd",
-				"updated": "20260614111005"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111005-ywbfy4d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111005-ywbfy4d",
-				"updated": "20260614111005"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "如果项目计划引用了会议记录里的决定，打开这条决定的反链面板，就能看到项目计划里引用它的那段话。面板还会列出可能相关的「提及」。"
+					"ID": "20260614111005-ywbfy4d",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111005-ywbfy4d",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "如果项目计划引用了会议记录里的决定，打开这条决定的反链面板，就能看到项目计划里引用它的那段话。面板还会列出可能相关的「提及」。"
+						}
+					]
 				}
 			]
 		},
@@ -376,7 +327,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111005-45044w9",
-				"updated": "20260614111005"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -390,26 +341,80 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111005-vixtoin",
-				"updated": "20260614111005"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
+				},
+				{
+					"ID": "20260614111005-vf96ulv",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111005-vf96ulv",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "其他笔记里的文字如果和当前块的命名、别名或锚文本相符，就可能出现在「提及」中。确认指的是同一件事后，可以把提及转成块引用。"
+						}
+					]
 				}
 			]
 		},
 		{
-			"ID": "20260614111005-vf96ulv",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-a00tn2e",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20260614111005-vf96ulv",
-				"updated": "20260614111005"
+				"id": "20261226081200-a00tn2e",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "其他笔记里的文字如果和当前块的命名、别名或锚文本相符，就可能出现在「提及」中。确认指的是同一件事后，可以把提及转成块引用。"
+					"Data": "预引用"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-mvdn3pz",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20261226081200-mvdn3pz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20261226081200-9uriqdp",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261226081200-9uriqdp",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "先记下目标标题或日期，等相应文档建好后，再把它连到原文。自动转换的条件和同名文档的处理见 "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261219162727-beybdpo",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "预引用"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "。"
+						}
+					]
 				}
 			]
 		},
@@ -419,7 +424,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111005-6sdm2sp",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -433,7 +438,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111005-n5e9skj",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -445,39 +450,21 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111005-lbdlmqo",
-						"updated": "20261201155052"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20211010211311-ffz0wbu",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "虚拟引用"
+						},
+						{
 							"Type": "NodeText",
-							"Data": "如果笔记中某个词和已有块的命名、别名或引用文字相符，思源可以用虚线标出这个词，提示你还有相关笔记可看。"
+							"Data": "用虚线标出与文档名、块命名、别名或锚文本匹配的词。它只提示可能的联系，不会在原文中插入块引用。"
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20260614111005-4emt0wz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111005-4emt0wz",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在桌面端，将鼠标移到虚线上可预览匹配的块；在移动端，点按可打开匹配的块。设置方法见"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211010211311-ffz0wbu",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "虚拟引用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
 				}
 			]
 		},
@@ -487,7 +474,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-a0mufyr",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -512,7 +499,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-btaob5b",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -522,27 +509,37 @@
 			]
 		},
 		{
-			"ID": "20230429114837-zf8859i",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-oohr2mc",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-zf8859i",
-				"updated": "20261217152626"
+				"id": "20261226081200-oohr2mc",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "数据仓库密钥用于加密快照。多台设备同步时要用同一把密钥，可以从另一台设备导入，也可以用相同的密码短语生成。详见"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20220722001555-3wcanjb",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "初始化密钥"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。请把它和加密笔记本的主密码分开保管。"
+					"ID": "20230429114837-zf8859i",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-zf8859i",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20220615113758-i2279ot",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "数据仓库密钥"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "用来加密快照。参与同步的设备共用同一把密钥。请把它与加密笔记本的主密码分开保管。"
+						}
+					]
 				}
 			]
 		},
@@ -552,7 +549,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-j480an3",
-				"updated": "20230428204114"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -562,45 +559,37 @@
 			]
 		},
 		{
-			"ID": "20230429114837-zvtgut0",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-wk3zkgt",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-zvtgut0",
-				"updated": "20230429095234"
+				"id": "20261226081200-wk3zkgt",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "保存在本地设备上的数据快照。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-01j30mi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20230429114837-01j30mi",
-				"updated": "20230428204116"
-			},
-			"Children": [
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
 				{
-					"Type": "NodeText",
-					"Data": "本地标记的快照"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-baczgue",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-baczgue",
-				"updated": "20230429100720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "给本地快照加一个便于辨认的标记，比如「整理笔记前」，以后就容易找到它。"
+					"ID": "20230429114837-zvtgut0",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-zvtgut0",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20220615112531-5yos96d",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "快照"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "记录某一时刻的数据状态。给本地快照加上「整理笔记前」之类的标记，可以让它在清理快照时保留下来。只写备注起不到这个作用。"
+						}
+					]
 				}
 			]
 		},
@@ -610,7 +599,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-ndhh31x",
-				"updated": "20230428204119"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -624,49 +613,41 @@
 			]
 		},
 		{
-			"ID": "20230429114837-xpxr9x2",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-uf8hzq8",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-xpxr9x2",
-				"updated": "20230429095321"
+				"id": "20261226081200-uf8hzq8",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "保存在云端存储上的数据快照。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-e2w74sf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20230429114837-e2w74sf",
-				"updated": "20230428204122"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "云端"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeText",
-					"Data": "标记的快照"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-n3kucvo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-n3kucvo",
-				"updated": "20230429095359"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "把本地标记的快照上传到云端，就有了一份云端备份。"
+					"ID": "20230429114837-xpxr9x2",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-xpxr9x2",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "保存在云端的数据版本。同步会更新云端的最新版本。要在云端单独保留某个时间点的版本，可以上传已标记的快照，作为"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20230808120348-lgcp9zm",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "云端备份"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "。"
+						}
+					]
 				}
 			]
 		},
@@ -676,7 +657,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-j6668qw",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -691,7 +672,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-u3wlhsg",
-				"updated": "20230429102207"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -701,16 +682,30 @@
 			]
 		},
 		{
-			"ID": "20230429114837-x691uxl",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-crvjshi",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-x691uxl",
-				"updated": "20230429102308"
+				"id": "20261226081200-crvjshi",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "停靠栏位于主界面的左侧、右侧和底部，里面的图标用来打开或收起面板。"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20230429114837-x691uxl",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-x691uxl",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "停靠栏位于主界面的左侧、右侧和底部，里面的图标用来打开或收起面板。"
+						}
+					]
 				}
 			]
 		},
@@ -720,7 +715,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-krbd42o",
-				"updated": "20260426175514"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -730,16 +725,30 @@
 			]
 		},
 		{
-			"ID": "20230429114837-5m6ncf0",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-0uh9hg2",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-5m6ncf0",
-				"updated": "20260426175514"
+				"id": "20261226081200-0uh9hg2",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "从停靠栏打开的区域，比如文档树、大纲和反链。"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20230429114837-5m6ncf0",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-5m6ncf0",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "从停靠栏打开的区域，比如文档树、大纲和反链。"
+						}
+					]
 				}
 			]
 		},
@@ -749,7 +758,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-yenli3h",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -759,132 +768,52 @@
 			]
 		},
 		{
-			"ID": "20230429114837-57v9r45",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-jbn1mnn",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-57v9r45",
-				"updated": "20230429101019"
+				"id": "20261226081200-jbn1mnn",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "在同一个窗口里，可以用页签切换文档、PDF、搜索结果等。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-lw88lkt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20230429114837-lw88lkt",
-				"updated": "20230428210713"
-			},
-			"Children": [
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
 				{
-					"Type": "NodeText",
-					"Data": "编辑器页签"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-x97fosc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-x97fosc",
-				"updated": "20230429101122"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在这里阅读和编辑文档。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-pelzbsa",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20230429114837-pelzbsa",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "PDF 页签"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-8uhilc2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-8uhilc2",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在这里阅读 PDF、做标注，或复制标注引用到笔记中。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-k6nnan8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20230429114837-k6nnan8",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "搜索页签"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-6sa64xq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-6sa64xq",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "把搜索结果留在一个页签里，切换到文档记笔记，再切回来继续查找。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-ut5gv8h",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20230429114837-ut5gv8h",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "间隔重复页签"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-phug5j8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-phug5j8",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在单独的页签里复习闪卡，切换到其他文档时可以保留当前复习进度。"
+					"ID": "20230429114837-57v9r45",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-57v9r45",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "同一个"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20200822191536-rm6hwid",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "窗口"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "可以用不同页签打开文档、PDF、搜索结果和闪卡复习。正文里的"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20260905124213-9etkynq",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "页签块"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "用来分组展示同一篇文档中的内容。"
+						}
+					]
 				}
 			]
 		},
@@ -894,7 +823,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-1fw1u07",
-				"updated": "20260930224728"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -904,16 +833,30 @@
 			]
 		},
 		{
-			"ID": "20230429114837-efwc1si",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-pia1jz8",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-efwc1si",
-				"updated": "20230429101913"
+				"id": "20261226081200-pia1jz8",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "把页签移到独立窗口，可以对照两篇文档。置顶后，这个窗口会一直显示在其他窗口上方。"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20230429114837-efwc1si",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-efwc1si",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "把页签移到独立窗口，可以对照两篇文档。置顶后，这个窗口会一直显示在其他窗口上方。"
+						}
+					]
 				}
 			]
 		},
@@ -923,7 +866,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-gs71q41",
-				"updated": "20230428210814"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -933,16 +876,37 @@
 			]
 		},
 		{
-			"ID": "20230429114837-wu8pscc",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-z5zww9o",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-wu8pscc",
-				"updated": "20230429102809"
+				"id": "20261226081200-z5zww9o",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "停靠栏、页签和面板的排列方式组成了布局。可以在左上角的工作空间菜单中保存和切换布局。"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20230429114837-wu8pscc",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-wu8pscc",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20200822191536-rm6hwid",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "窗口布局"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "记录停靠栏、面板、页签和分屏的排列方式。主窗口和新窗口的布局分开保存。"
+						}
+					]
 				}
 			]
 		},
@@ -952,7 +916,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-7grcqq5",
-				"updated": "20260614111026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -962,48 +926,30 @@
 			]
 		},
 		{
-			"ID": "20230429114837-m8punok",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-sg2ofkl",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-m8punok",
-				"updated": "20230429112706"
+				"id": "20261226081200-sg2ofkl",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "块标是内容块前面的图标。在大纲、反链等面板里，把鼠标移到块标上，可以预览对应的内容。"
-				}
-			]
-		},
-		{
-			"ID": "20230429114837-ohe6zol",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230429114837-ohe6zol",
-				"updated": "20250115163119"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想看上下文，按住 "
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 点击块标，在页签里打开原文。macOS 上按住 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 点击。"
+					"ID": "20230429114837-m8punok",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-m8punok",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "块标是内容块前面的图标。在大纲、反链等面板里，把鼠标移到块标上，可以预览对应的内容。"
+						}
+					]
 				}
 			]
 		},
@@ -1013,7 +959,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111026-m6i3oiu",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1027,26 +973,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111026-lumv7vo",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111026-uvaw8ee",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111026-uvaw8ee",
-				"updated": "20260809232000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "在集市可以查找、安装和更新社区提供的插件、主题、图标、模板和挂件。"
+					"ID": "20260614111026-uvaw8ee",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111026-uvaw8ee",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "在集市可以查找、安装和更新社区提供的插件、主题、图标、模板和挂件。"
+						}
+					]
 				}
 			]
 		},
@@ -1056,7 +1002,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111026-5liph7e",
-				"updated": "20260614111026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1070,26 +1016,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111026-2tseloa",
-				"updated": "20260614111026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111026-dc7bowt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111026-dc7bowt",
-				"updated": "20260614111026"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "订阅用户可以通过微信或 API 把资料暂存到云端收集箱，再从收集箱面板转入笔记。"
+					"ID": "20260614111026-dc7bowt",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111026-dc7bowt",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "订阅用户可以通过微信或 API 把资料暂存到云端收集箱，再从收集箱面板转入笔记。"
+						}
+					]
 				}
 			]
 		},
@@ -1099,7 +1045,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111026-0vnv22g",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1113,26 +1059,33 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111026-7aoj3h9",
-				"updated": "20260614111026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111026-4ssawa0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111026-4ssawa0",
-				"updated": "20261128162031"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "闪卡是用来复习的卡片。你可以直接用内容块制卡，也可以用卡源和模板生成不同题型。每次复习时的评分会影响下次复习时间。"
+					"ID": "20260614111026-4ssawa0",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111026-4ssawa0",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20221223215557-o6gfsoy",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "闪卡"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "把笔记内容变成复习题。间隔复习会根据评分安排下次复习时间，强化练习则不改动排期。"
+						}
+					]
 				}
 			]
 		},
@@ -1142,7 +1095,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111026-6d10qhl",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1156,80 +1109,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111026-nywn8fz",
-				"updated": "20260614111026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111026-l60fd37",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111026-l60fd37",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在命令面板中输入关键词，可以查找并执行当前可用的命令。默认按 "
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "P"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 打开，macOS 用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Option"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "P"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"ID": "20260614111026-l60fd37",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111026-l60fd37",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "命令面板可以按名称查找操作，列出的命令取决于当前所在的位置和选中的内容。"
+						}
+					]
 				}
 			]
 		},
@@ -1239,7 +1138,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230429114837-ecvrylp",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1264,7 +1163,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230429114837-ki1rovi",
-				"updated": "20260614111112"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1274,27 +1173,41 @@
 			]
 		},
 		{
-			"ID": "20230429114837-uavwo4u",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-xbgdw73",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20230429114837-uavwo4u",
-				"updated": "20230429103400"
+				"id": "20261226081200-xbgdw73",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "伺服是指思源内核提供的访问服务。开启后，可以"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20201004184819-nj8ibyg",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "在浏览器中打开思源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"ID": "20230429114837-uavwo4u",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20230429114837-uavwo4u",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "伺服是指思源内核提供的访问服务。开启后，可以"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20201004184819-nj8ibyg",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "在浏览器中打开思源"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "。"
+						}
+					]
 				}
 			]
 		},
@@ -1304,7 +1217,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111112-t0moz97",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1318,26 +1231,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111112-i55rnwt",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111112-jjguke0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111112-jjguke0",
-				"updated": "20260614111112"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "内核负责读写笔记、建立搜索索引、同步和备份。桌面端和移动端都内置了内核。用 Docker 部署时，内核在容器里运行。"
+					"ID": "20260614111112-jjguke0",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111112-jjguke0",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "内核负责读写笔记、建立搜索索引、同步和备份。桌面端和移动端都内置了内核。用 Docker 部署时，内核在容器里运行。"
+						}
+					]
 				}
 			]
 		},
@@ -1347,7 +1260,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111112-bap890v",
-				"updated": "20260614111125"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1361,36 +1274,35 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111112-im9m9ym",
-				"updated": "20260614111112"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111112-p34ltqx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111112-p34ltqx",
-				"updated": "20260614111112"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "工作空间是一个文件夹，里面保存着笔记本、文档、资源文件、设置和历史记录。不同工作空间各有自己的文件夹。同一个工作空间一次只能由一个内核打开。"
+					"ID": "20260614111112-p34ltqx",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111112-p34ltqx",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20230106101434-e6g4av3",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "工作空间"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "是保存笔记本、文档、附件、设置和历史记录的文件夹。一个工作空间可以包含多个笔记本，同一时间只能由一个内核使用。"
+						}
+					]
 				}
 			]
-		},
-		{
-			"ID": "20260614111125-dedu7v4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111125-dedu7v4",
-				"updated": "20260614111125"
-			}
 		}
 	]
 }

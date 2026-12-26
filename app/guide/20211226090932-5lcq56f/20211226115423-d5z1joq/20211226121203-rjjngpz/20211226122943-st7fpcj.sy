@@ -6,223 +6,128 @@
 		"id": "20211226122943-st7fpcj",
 		"title": "PDF 標注",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260614112630-wl3an62",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614112630-wl3an62",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20260614112630-3ty572v",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-3ty572v",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "閱讀 PDF 時，可以標出一句話或框選一張圖，再把標註引用放進閱讀筆記。日後點選筆記裡的引用，就能回到 PDF 中的標註位置。"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-z3lzkno",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-z3lzkno",
-				"updated": "20261201183337"
-			},
-			"Children": [
+					"Data": "在思源中開啟以"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226123038-4umgpxy",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "資源檔案"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "把 PDF 裡的一句話引用到筆記"
+					"Data": "插入的 PDF。醒目提示一段文字時，思源會自動複製標註引用。將引用貼到閱讀筆記中，日後就能從筆記跳回原文。"
 				}
 			]
 		},
 		{
-			"ID": "20261201183337-2dfbkxa",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1,
-				"Delimiter": 46,
-				"Start": 1
-			},
-			"Properties": {
-				"id": "20261201183337-2dfbkxa",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"ID": "20261201183337-1c78304",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 1,
-						"Marker": "MS4="
-					},
-					"Properties": {
-						"id": "20261201183337-1c78304",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-zza8gbu",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-zza8gbu",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "在思源文件中開啟已插入的 PDF"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-25oizqx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 2,
-						"Marker": "Mi4="
-					},
-					"Properties": {
-						"id": "20261201183337-25oizqx",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-tv6fekw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-tv6fekw",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選取一句話，在彈出的工具列點選一種顏色。思源會標示這句話，並自動複製標註引用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-rq2igp2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 3,
-						"Marker": "My4="
-					},
-					"Properties": {
-						"id": "20261201183337-rq2igp2",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-sg4opx6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-sg4opx6",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "切換到自己的閱讀筆記，在要放引文的位置貼上"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261201183337-xvmywy5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Num": 4,
-						"Marker": "NC4="
-					},
-					"Properties": {
-						"id": "20261201183337-xvmywy5",
-						"updated": "20261201183337"
-					},
-					"Children": [
-						{
-							"ID": "20261201183337-verbczw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201183337-verbczw",
-								"updated": "20261201183337"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "點選筆記裡的引用，就能回到 PDF 中醒目提示的原句"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-v4stv84",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260614112630-v4stv84",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "插入 PDF 資源檔案"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-i5b6hmx",
+			"ID": "20260614112630-fbwk3p4",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614112630-i5b6hmx",
+				"id": "20260614112630-fbwk3p4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "無法選取圖表或掃描頁上的文字時，可以框選區域做標註。複製區域標註的引用時，還會附上該區域的螢幕擷取畫面。"
+				}
+			]
+		},
+		{
+			"ID": "20260614112630-yypi5ay",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614112630-yypi5ay",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 PDF 中檢視一則標註，可以找到引用它的筆記，也可以輸入現有區塊的 ID 將兩者關聯。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "刪除標註會讓所有指向它的引用失效。"
+				}
+			]
+		},
+		{
+			"ID": "20260614112630-4r6nt09",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260614112630-4r6nt09",
 				"updated": "20260614112630"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在編輯器中上傳 PDF 後，思源會把它儲存在 assets 資料夾中，並在文件裡插入連結，例如 "
+					"Data": "右鍵點選筆記中的標註引用，可以修改顯示的文字，也可以把它轉成純文字。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-usjee07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-usjee07",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "匯出筆記時，可在 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "[filename](assets/filename.pdf)"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。點選連結即可預覽。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "匯出"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "PDF 標註引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中選擇是否在引文前加上檔名和頁碼。"
 				}
 			]
 		},
@@ -232,12 +137,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614112630-841zxea",
-				"updated": "20260614112630"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "超連結頁碼跳轉"
+					"Data": "連結到指定頁面"
 				}
 			]
 		},
@@ -246,7 +151,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-fzhcdxl",
-				"updated": "20260614112630"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -274,113 +179,17 @@
 			]
 		},
 		{
-			"ID": "20260614112630-7jfunno",
+			"ID": "20261201183337-ussyrnl",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20260614112630-7jfunno",
-				"updated": "20261201183337"
+				"id": "20261201183337-ussyrnl",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標註"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-fbwk3p4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112630-fbwk3p4",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以選取文字加上醒目提示。遇到圖表、掃描頁或其他無法選取的文字時，可改用區域標註。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-5yozgv8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112630-5yozgv8",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "建立標註"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-37472i2",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112630-37472i2",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
-					"ID": "20260614112630-lf4ettd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-lf4ettd",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-vgs4ed6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-vgs4ed6",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選取文字並挑一種醒目提示色，思源會自動複製標註引用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112630-e498bho",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-e498bho",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-ek7nn21",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-ek7nn21",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "若要標出一個區域，點選 PDF 工具列上的區域標註按鈕，再拖曳滑鼠框選"
-								}
-							]
-						}
-					]
+					"Data": "儲存標註與處理衝突"
 				}
 			]
 		},
@@ -389,12 +198,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614112630-2yoszve",
-				"updated": "20260614112630"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標註支援 7 種預設顏色，標註資料自動儲存為與 PDF 同名的 "
+					"Data": "標註另存於 PDF 旁的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -403,349 +212,25 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 檔案，儲存在 PDF 所在目錄下。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-epb376y",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112630-epb376y",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "標註操作"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-yypi5ay",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112630-yypi5ay",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "點選 PDF 中的標註，可以進行以下操作。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-ufkeg4f",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112630-ufkeg4f",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
-					"ID": "20260614112630-a5271tv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-a5271tv",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-h6le1wl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-h6le1wl",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "更換標註顏色"
-								}
-							]
-						}
-					]
+					"Data": " 檔案中。例如，手動備份 "
 				},
 				{
-					"ID": "20260614112630-exnpvpo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-exnpvpo",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-qlxkqed",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-qlxkqed",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "為區域標註填充顏色或只顯示邊框"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf"
 				},
-				{
-					"ID": "20260614112630-yty2wz7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-yty2wz7",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-1duw84q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-1duw84q",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "刪除標註"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112630-zqokytf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-zqokytf",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-c1jqwd5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-c1jqwd5",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "再次複製標註引用"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260614112630-xwivbhb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-xwivbhb",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-oxuoqvb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-oxuoqvb",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "輸入已有區塊的 ID，把標註與該區塊關聯起來"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-nxaozlv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260614112630-nxaozlv",
-				"updated": "20261201183337"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "標註引用"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-5ffi61v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112630-5ffi61v",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在筆記裡引用標註後，可以在筆記和 PDF 之間來回跳轉。"
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-jj63qzp",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260614112630-jj63qzp",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
-					"ID": "20260614112630-efxiif5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-efxiif5",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-5jyqv6s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-5jyqv6s",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "把複製的標註引用（如 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "&lt;&lt;assets/xxx.pdf/標註ID \"選取內容\"&gt;&gt;"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "）貼上到筆記中。複製區域標註時，還會附上所選區域的截圖"
-								}
-							]
-						}
-					]
+					"Data": " 時，也要保留同一目錄下的 "
 				},
 				{
-					"ID": "20260614112630-tfxf33q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-tfxf33q",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-k48abx3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-k48abx3",
-								"updated": "20260614112630"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "點選筆記中的引用，PDF 會開啟到對應頁，標註會閃爍，方便你找到原文"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "book.pdf.sya"
 				},
 				{
-					"ID": "20260614112630-gf4rmgc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260614112630-gf4rmgc",
-						"updated": "20260614112630"
-					},
-					"Children": [
-						{
-							"ID": "20260614112630-twvhq4x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260614112630-twvhq4x",
-								"updated": "20260730184353"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "要檢視哪些區塊引用了這條標註，把滑鼠移到標註上，或直接點選標註"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260614112630-4r6nt09",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112630-4r6nt09",
-				"updated": "20260614112630"
-			},
-			"Children": [
-				{
 					"Type": "NodeText",
-					"Data": "右鍵點選筆記中的標註引用，可以修改顯示的文字，也可以把它轉成純文字。"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-ussyrnl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261201183337-ussyrnl",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "提示重新開啟 PDF 時該怎麼做？"
+					"Data": "。"
 				}
 			]
 		},
@@ -754,22 +239,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261027103930-cfww159",
-				"updated": "20261027103930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先複製需要保留的未儲存內容，再重新開啟 PDF，接著編輯。同一份 PDF 在多處開啟時，對不同標註的修改會自動合併。如果另一處已修改或刪除了同一條標註，思源會停止這次儲存，以免覆蓋對方的修改。"
+					"Data": "在多處開啟同一份 PDF 時，對不同標註的修改會自動合併。若另一處已修改或刪除同一則標註，思源會停止儲存。請先複製要保留的內容，再依提示重新開啟 PDF。"
 				}
 			]
-		},
-		{
-			"ID": "20260614112631-lzulini",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614112631-lzulini",
-				"updated": "20260614112631"
-			}
 		}
 	]
 }

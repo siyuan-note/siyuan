@@ -7,127 +7,16 @@
 		"id": "20261122113000-je17os0",
 		"title": "Безопасность данных",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-75bl874",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-75bl874",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-1nldhgq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-1nldhgq",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы защитить заметки, начните с двух вопросов."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-jawm5s1",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-jawm5s1",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-nxzrnx8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-nxzrnx8",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-jhwcjyr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-jhwcjyr",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Откуда можно "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-uik1zln",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "восстановить данные"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ", если вы случайно удалите заметку или сломается устройство?"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-o8r9kts",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-o8r9kts",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-zsc3gq0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-zsc3gq0",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Кто может прочитать или изменить заметки?"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-myhu20i",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-myhu20i",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -136,7 +25,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Локальное хранение обычных блокнотов"
+					"Data": "Кто может прочитать заметки на устройстве?"
 				}
 			]
 		},
@@ -145,12 +34,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-09cs188",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "В обычном блокноте документы и файлы ресурсов хранятся на устройстве без шифрования. Их содержимое доступно людям и программам с правами на чтение. При поломке диска можно потерять и заметки, и хранящиеся на нём копии."
+					"Data": "Документы, вложения и история файлов обычного блокнота хранятся на устройстве в незашифрованном виде. Люди и программы с доступом на чтение могут видеть их содержимое. Пароль блокировки ограничивает вход в SiYuan, но не мешает прочитать файлы вне приложения."
 				}
 			]
 		},
@@ -180,17 +69,31 @@
 			]
 		},
 		{
+			"ID": "20261122113000-ug58ulj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-ug58ulj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Получив контроль над устройством, посторонний может прочитать заметки, получить ключи, изменить или удалить локальные данные."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-7f3y00m",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-7f3y00m",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Сквозное шифрование"
+					"Data": "Как защищены копии в облаке?"
 				}
 			]
 		},
@@ -199,41 +102,105 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-6a7sxgb",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Облачная синхронизация SiYuan использует для снимков данных "
+					"Data": "Снимки для синхронизации и резервного копирования защищены "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-nyyg5ku",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "сквозное шифрование"
+					"TextMarkTextContent": "сквозным шифрованием"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Ключ репозитория данных хранится в кодировке Base64 в поле "
+					"Data": ". Для восстановления нужен исходный ключ репозитория. Эта защита не распространяется на файлы, загруженные на хостинг, и записи, отправленные в облачные «Входящие»."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-d30sqm4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-d30sqm4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Обладая правами на чтение, можно скопировать зашифрованные файлы из облака. По индексам и сетевому трафику можно оценить объём данных. Для чтения самих заметок по-прежнему нужен ключ."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-nfcmkrr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-nfcmkrr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Имея доступ на запись, можно изменить или удалить облачную копию. Повреждённые данные могут не расшифроваться. Храните "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "repo.key"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-uik1zln",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "проверенную резервную копию"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " файла "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "conf/conf.json"
-				},
+					"Data": " на другом устройстве или носителе."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-9td89yy",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-9td89yy",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " в рабочем пространстве. Кодировка Base64 не является шифрованием, поэтому защищайте конфигурацию рабочего пространства и устройство. Ключ репозитория данных независим от мастер-пароля и резервной копии ключа зашифрованного блокнота и не может их заменить."
+					"Data": "Как защитить данные при синхронизации"
+				}
+			]
+		},
+		{
+			"ID": "20261122184916-j7q4fyw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122184916-j7q4fyw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Используйте доверенный сервер WebDAV и подключайтесь по HTTPS. Обычный HTTP не подтверждает подлинность сервера и не защищает данные от изменений в пути. Подмена списка синхронизации может привести к удалению локальных заметок."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-lkuams0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-lkuams0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При перехвате соединения может раскрыться идентификатор пользователя. Вмешательство в передачу данных может привести к их повреждению и сбою синхронизации."
 				}
 			]
 		},
@@ -243,7 +210,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-yiduzrr",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -252,7 +219,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Как хранить копии и ключи?"
+					"Data": "Отдельное хранение ключей"
 				}
 			]
 		},
@@ -268,7 +235,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-t433nno",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -284,7 +251,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-pki96hq",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -292,12 +259,43 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-b1sfhwh",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Регулярно создавайте резервные копии данных по правилу 3-2-1 (минимум 3 копии, 2 разных носителя и 1 удалённое хранилище)"
+									"Data": "Файл "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "conf/conf.json"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " в рабочем пространстве содержит ключ репозитория в кодировке Base64. Любой, кто может прочитать файл, сможет получить ключ. Не передавайте этот файл другим. В "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-49pabw0",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "экспорт настроек"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " ключ не включён. Для восстановления снимков на другом устройстве сохраните "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-k065dzo",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ключ репозитория"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " отдельно"
 								}
 							]
 						}
@@ -316,7 +314,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-5gr2mzf",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -324,351 +322,27 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-g545mds",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Храните важные пароли и ключи в менеджере паролей или на отдельном носителе без доступа к сети"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9td89yy",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-9td89yy",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Как защитить данные при синхронизации"
-				}
-			]
-		},
-		{
-			"ID": "20261122184916-j7q4fyw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122184916-j7q4fyw",
-				"updated": "20261122184916"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Используйте доверенный сервер WebDAV и подключайтесь по HTTPS. Обычный HTTP не подтверждает подлинность сервера и не защищает данные от изменений в пути. Подмена списка синхронизации может привести к удалению локальных заметок."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-r8o85jf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-r8o85jf",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "От чего зависит защита данных?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-y7urtas",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-y7urtas",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-1msloq5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-1msloq5",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-ldvl44s",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-ldvl44s",
-								"updated": "20261122113000"
-							},
-							"Children": [
+									"Data": "Для зашифрованных блокнотов нужны мастер-пароль и резервная копия ключей. Ключ репозитория не заменяет ни то ни другое. Сохраните ключи по "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-3uk67ci",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "инструкции для зашифрованных блокнотов"
+								},
 								{
 									"Type": "NodeText",
-									"Data": "Вы доверяете устройству и операционной системе, где хранятся заметки и ключи"
+									"Data": ", а мастер-пароль храните отдельно в менеджере паролей или вне сети"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20261122113000-es09lm2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-es09lm2",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-px9ao74",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-px9ao74",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Ключ доступен только вам и тем, кому вы доверили доступ"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-8oi6dbs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-8oi6dbs",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-8d8p1s2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-8d8p1s2",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для восстановления из облака нужна целая и доступная копия"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-ytjrn0f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-ytjrn0f",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-1ce6se9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-1ce6se9",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Алгоритм AES-GCM остаётся надёжным, и никто не смог подобрать ключ"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-tob8whj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-tob8whj",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Можно ли прочитать или изменить зашифрованные данные в облаке?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-t8voyqn",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-t8voyqn",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-mzui9ka",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-mzui9ka",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-14vekil",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-14vekil",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Для чтения заметок нужен правильный ключ репозитория"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-1cwawju",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-1cwawju",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-bve0pvn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-bve0pvn",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Если зашифрованные данные изменят, расшифровка завершится ошибкой"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-cgnzmjk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-cgnzmjk",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Какие сведения могут остаться видимыми?"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-d30sqm4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-d30sqm4",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обладая правами на чтение, можно скопировать зашифрованные файлы из облака. По индексам и сетевому трафику можно оценить объём данных. Для чтения самих заметок по-прежнему нужен ключ."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-lkuams0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-lkuams0",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При перехвате соединения может раскрыться идентификатор пользователя. Вмешательство в передачу данных может привести к их повреждению и сбою синхронизации."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-tucegj4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-tucegj4",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если посторонний контролирует устройство или удаляет облачную копию"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ug58ulj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ug58ulj",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Получив контроль над устройством, посторонний может прочитать заметки, получить ключи, изменить или удалить локальные данные."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-nfcmkrr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-nfcmkrr",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Тот, у кого есть права на запись в облако, может изменить или удалить облачную копию. Храните отдельную резервную копию на другом устройстве или носителе."
 				}
 			]
 		}

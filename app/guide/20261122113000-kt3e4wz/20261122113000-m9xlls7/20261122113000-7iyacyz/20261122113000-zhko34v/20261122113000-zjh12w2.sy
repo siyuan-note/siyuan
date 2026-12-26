@@ -6,7 +6,7 @@
 		"id": "20261122113000-zjh12w2",
 		"title": "Облачный хостинг ресурсов",
 		"type": "doc",
-		"updated": "20261128154110"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,12 +14,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-1us5toe",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы опубликовать заметку с изображениями в WeChat, Zhihu или Yuque, сначала загрузите файлы на хостинг SiYuan. Когда вы вставите заметку, редактор площадки скачает эти файлы."
+					"Data": "При вставке заметки в редактор WeChat, Zhihu или Yuque ему нужен доступ к изображениям. С "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-zhko34v",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "облачной подпиской"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно заранее загрузить ресурсы на хостинг SiYuan."
 				}
 			]
 		},
@@ -28,28 +39,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-cvquxn7",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Загружайте только файлы, которыми готовы делиться. Хостинг не обеспечивает зашифрованное резервное копирование. После удаления файла его копии на других площадках останутся."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-mlj8i38",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-mlj8i38",
-				"updated": "20261128154408"
-			},
-			"Children": [
+					"Data": "Проверьте ресурсы документа и "
+				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-asl0p10",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "встроенных запросов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Вложения в результатах тоже могут попасть на хостинг. Шифрование синхронизации и резервных копий на эти файлы не распространяется. После удаления на хостинге копии на других платформах останутся."
 				}
 			]
 		},
@@ -59,7 +65,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-xnmgcbq",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -71,7 +77,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-lnqub9v",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -79,12 +85,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-28shf2g",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Не используйте ссылки облачного хостинга напрямую на сторонних ресурсах: эти адреса нестабильны и могут перестать работать при смене домена"
+									"Data": "Домен хостинга может измениться. Не используйте адреса файлов как постоянные ссылки"
 								}
 							]
 						}
@@ -126,12 +132,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ar4cnnj",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
+					"Data": "Копирование на другую платформу"
 				}
 			]
 		},
@@ -143,7 +149,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-ax8yz0r",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -157,7 +163,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-t01o1ha",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -165,12 +171,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-yljbjxn",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В правом верхнем углу документа нажмите "
+									"Data": "В правом верхнем углу документа выберите "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -179,7 +185,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ и в меню «Ещё» выберите "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -188,37 +194,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-moctrkd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-moctrkd",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-yh132le",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-yh132le",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В том же меню выберите "
+									"Data": ". После загрузки выберите в том же меню "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -235,12 +211,12 @@
 					"ListData": {
 						"Typ": 1,
 						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"Marker": "Mi4=",
+						"Num": 2
 					},
 					"Properties": {
 						"id": "20261122113000-8jgx2l4",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -293,22 +269,32 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-yywb3sv",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Удалить файлы можно в разделе "
+					"Data": "Удалите загруженные файлы в настройках файлов своего аккаунта на "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://ld246.com/settings/file?type=3",
-					"TextMarkTextContent": "Liandi — Настройки — Файлы — Клиент заметок"
+					"TextMarkTextContent": "LianDi",
+					"TextMarkAHref": "https://ld246.com/settings/file?type=3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Место освободится сразу, но ссылка может работать до истечения срока хранения копии в кэше CDN через 30 дней."
+					"Data": " или "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkTextContent": "LiuYun",
+					"TextMarkAHref": "https://liuyun.io/settings/file?type=3"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Место освободится сразу, но ссылка может работать ещё 30 дней, пока не истечёт срок хранения в кэше CDN."
 				}
 			]
 		}

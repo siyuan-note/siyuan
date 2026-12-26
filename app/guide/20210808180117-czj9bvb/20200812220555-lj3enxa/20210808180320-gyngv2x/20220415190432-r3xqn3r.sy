@@ -6,7 +6,7 @@
 		"id": "20220415190432-r3xqn3r",
 		"title": "查询语法",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -62,7 +62,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415192044-9d8ou1j",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -245,21 +245,44 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415212140-piktfs5",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "用英文圆括号 "
+					"Data": " 的优先级高于 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "()"
+					"TextMarkTextContent": "OR"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 把需要先判断的条件括起来。比较下面两种写法，就能看出括号对结果的影响。"
+					"Data": "。用半角圆括号指定先计算哪一组条件。在搜索框里试试下面两行，第一行会排除所有含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的块，第二行会保留所有含 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的块。"
 				}
 			]
 		},
@@ -269,7 +292,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20220415212235-jon9dnr",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -278,11 +301,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "-- NOT 的优先级高于 OR，请使用括号明确分组。\n-- 匹配包含 \"one\" 或者 \"two\" 的块，不匹配包含 \"three\" 的块\n'(one OR two) NOT three'\n\n-- 匹配包含 \"one\" 或者包含 \"two\" 且不包含 \"three\" 的块\n'one OR (two NOT three)'\n"
+					"Data": "(one OR two) NOT three\none OR (two NOT three)\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -295,12 +318,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415225818-8llyxls",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用空格分隔的多个短语默认使用 "
+					"Data": "空格通常表示 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -309,7 +332,43 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 连接，比如："
+					"Data": "。例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one two three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 等同于 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "one AND two AND three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。括号与相邻的词之间要写出运算符，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "(one OR two) three"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "func(one two)"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 都是无效写法。下面每两行的含义相同。"
 				}
 			]
 		},
@@ -319,7 +378,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20220415225927-10jqrs9",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -328,11 +387,11 @@
 				},
 				{
 					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "c3Fs"
+					"CodeBlockInfo": ""
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "'one two three'         -- 'one AND two AND three'\n'three \"one two\"'       -- 'three AND \"one two\"'\n'one OR two three'      -- 'one OR two AND three'\n\n'(one OR two) three'    -- 语法错误！\n'func(one two)'         -- 语法错误！\n"
+					"Data": "three \"one two\"\nthree AND \"one two\"\n\nNEAR(one two) three\nNEAR(one two) AND three\n\none OR two three\none OR two AND three\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -906,7 +965,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220415195733-gb4mj1a",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1003,12 +1062,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220415200742-2l1tkjr",
-				"updated": "20220415202247"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "下面的例子用全文索引查找符合条件的块，并把结果嵌入当前文档。"
+					"Data": "这条嵌入查询用全文索引找出本篇开头演示 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "NOT"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 用法的段落。用在自己的笔记中时，请替换搜索词和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "root_id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -1017,7 +1094,7 @@
 			"Type": "NodeBlockQueryEmbed",
 			"Properties": {
 				"id": "20220415200953-ftnqiic",
-				"updated": "20220415234532"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1028,7 +1105,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks_fts WHERE blocks_fts MATCH 'content:Query Syntax' AND root_id = '20220415190432-r3xqn3r' LIMIT 1"
+					"Data": "SELECT * FROM blocks WHERE root_id = '20220415190432-r3xqn3r' AND type = 'p' AND id IN (SELECT id FROM blocks_fts WHERE blocks_fts MATCH 'content:\"会议纪要\"') ORDER BY created LIMIT 1"
 				},
 				{
 					"Type": "NodeCloseBrace"

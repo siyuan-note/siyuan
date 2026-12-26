@@ -5,65 +5,18 @@
 	"Properties": {
 		"icon": "1f4f1",
 		"id": "20240113110040-7sgw8kl",
-		"title": "Mobile App",
+		"title": "Mobile app",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240113110114-xav9o1n",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240113110114-xav9o1n",
-				"updated": "20261012014930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
-		{
-			"ID": "20240113110114-j6okyut",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240113110114-j6okyut",
-				"updated": "20250114214300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "SiYuan is available for Android, iOS, and HarmonyOS. Search your app store for "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "SiYuan"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源笔记"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
 		{
 			"ID": "20240113110114-rugjxcf",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240113110114-rugjxcf",
-				"updated": "20250114213934"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -73,271 +26,26 @@
 			]
 		},
 		{
-			"ID": "20240113110114-aqce9bb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240113110114-aqce9bb",
-				"updated": "20240113110114"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can install and update SiYuan through these stores."
-				}
-			]
-		},
-		{
-			"ID": "20240113110114-2r0390j",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20240113110114-2r0390j",
-				"updated": "20261129085536"
-			},
-			"Children": [
-				{
-					"ID": "20240113110114-vpn2w0q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110114-vpn2w0q",
-						"updated": "20240113110114"
-					},
-					"Children": [
-						{
-							"ID": "20240113110114-xwxkfdw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110114-xwxkfdw",
-								"updated": "20240113110136"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Mi"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110114-o3ddwpp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110114-o3ddwpp",
-						"updated": "20240113110114"
-					},
-					"Children": [
-						{
-							"ID": "20240113110114-aw8tod9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110114-aw8tod9",
-								"updated": "20240113110114"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Huawei"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20250114213931-fxnfiur",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20250114213931-fxnfiur",
-						"updated": "20250114213934"
-					},
-					"Children": [
-						{
-							"ID": "20250114213931-76n4b06",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20250114213931-76n4b06",
-								"updated": "20250114213934"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Honor"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110114-gpwaczm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110114-gpwaczm",
-						"updated": "20240113110114"
-					},
-					"Children": [
-						{
-							"ID": "20240113110114-pnj3nky",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110114-pnj3nky",
-								"updated": "20240113110141"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "OPPO"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110141-gyywbkd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110141-gyywbkd",
-						"updated": "20240113110141"
-					},
-					"Children": [
-						{
-							"ID": "20240113110141-zlrxqnn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110141-zlrxqnn",
-								"updated": "20240113110141"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "vivo"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110114-s58cwy2",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110114-s58cwy2",
-						"updated": "20240113110144"
-					},
-					"Children": [
-						{
-							"ID": "20240113110114-cdqjctx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110114-cdqjctx",
-								"updated": "20240113110144"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Apple"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110114-v5x1rvc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110114-v5x1rvc",
-						"updated": "20261129085536"
-					},
-					"Children": [
-						{
-							"ID": "20240113110114-in0jqwy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110114-in0jqwy",
-								"updated": "20261129085536"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Tencent MyApp (应用宝)"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240113110114-mhekema",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110114-mhekema",
-						"updated": "20240113110114"
-					},
-					"Children": [
-						{
-							"ID": "20240113110114-0ul416g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110114-0ul416g",
-								"updated": "20240113110114"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Google Play"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20240113110114-dixpfgf",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240113110114-dixpfgf",
-				"updated": "20240119205358"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "APK download: "
+					"Data": "The "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
 					"TextMarkAHref": "https://b3log.org/siyuan/en/download.html",
-					"TextMarkTextContent": "https://b3log.org/siyuan/en/download.html"
+					"TextMarkTextContent": "official download page"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " lists installation and update options for Android, iOS and HarmonyOS, including a direct APK download for Android."
 				}
 			]
 		},
@@ -346,7 +54,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261012014537-535lvyo",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -361,12 +69,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260921090531-lx0v0bv",
-				"updated": "20260921210136"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Swipe right in the editor to open the left sidebar or left to open the right one. Reorder tools in "
+					"Data": "Swipe right in the editor for the left sidebar and left for the right sidebar. Customize navigation in "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -389,7 +97,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Left and right layout"
+					"TextMarkTextContent": "Controls"
 				},
 				{
 					"Type": "NodeText",
@@ -398,18 +106,51 @@
 			]
 		},
 		{
-			"ID": "20261103014800-u8mtv2k",
+			"ID": "20261226081200-ik5ld3a",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261103014800-u8mtv2k",
-				"updated": "20261201155052"
+				"id": "20261226081200-ik5ld3a",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Flashcard reviews open full screen on phones. To expand most other bottom panels, drag the handle up."
+					"Data": "If you open sidebars by accident, enable "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Show sidebar buttons"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " before turning off "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Swipe to open sidebars"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". At least one method must stay enabled."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-86jmo2n",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-86jmo2n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Editing in bottom sheets"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261122171057-tf8e2cg",
@@ -436,6 +177,80 @@
 				{
 					"Type": "NodeText",
 					"Data": "If a reference, backlink or flashcard fails to save, the panel keeps your draft. Close it again after reconnecting to retry."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-nv0mbe3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-nv0mbe3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Switch to the desktop layout"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-tc2uvqy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tc2uvqy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Switch "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Desktop Mode"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on or off in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Appearance"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Controls"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". On a phone or tablet, reopen the app after it exits. In a browser, the page reloads automatically. Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Reset"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to let SiYuan pick the layout again."
 				}
 			]
 		},
@@ -473,7 +288,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240113110114-ekanw3f",
-				"updated": "20260819122705"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -501,48 +316,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240113110114-5cymxj6",
-				"updated": "20260819114702"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can still open the Bazaar from a computer on the same network. On the phone, set a lock screen password or configure OIDC, then turn on "
+					"Data": "On a computer on the same network, "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128145745-pc292z6",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "connect to SiYuan on your phone in a browser"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Authentication"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Server"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Network serving"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Reopen SiYuan after it closes, then connect to it from the computer’s browser."
+					"Data": " to open the marketplace. Set a lock screen password or configure OIDC on the phone before enabling network serving. Restart the app and use the phone’s LAN address and the port shown in SiYuan."
 				}
 			]
 		},
@@ -552,7 +342,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240113110114-3h7r74i",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -572,7 +362,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240113110114-7cvpqyg",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -650,34 +440,6 @@
 					]
 				},
 				{
-					"ID": "20240113110114-7yqcofv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240113110114-7yqcofv",
-						"updated": "20240113110425"
-					},
-					"Children": [
-						{
-							"ID": "20240113110114-mnulyqm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240113110114-mnulyqm",
-								"updated": "20240113110425"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "If switching apps on iOS interrupts the connection, follow the prompt to reconnect"
-								}
-							]
-						}
-					]
-				},
-				{
 					"ID": "20240113110114-oz77ny6",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -713,7 +475,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613174243-53h143k",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -733,21 +495,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Use Shorthand to save text or links on your phone and organize them later. It works without a subscription."
-				}
-			]
-		},
-		{
-			"ID": "20260613174243-r1hbexb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613174243-r1hbexb",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Usage"
 				}
 			]
 		},
@@ -883,7 +630,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174243-tm05xft",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -948,37 +695,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260613174243-nae40wa",
-				"updated": "20260613174243"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20260613174243-s2uh22m",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613174243-s2uh22m",
-						"updated": "20260613174243"
-					},
-					"Children": [
-						{
-							"ID": "20260613174243-hgvtrpg",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613174243-hgvtrpg",
-								"updated": "20260613174243"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Quick notes can only go into an open, unencrypted notebook"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20260613174243-xiuy0dr",
 					"Type": "NodeListItem",
@@ -988,7 +707,7 @@
 					},
 					"Properties": {
 						"id": "20260613174243-xiuy0dr",
-						"updated": "20260613174243"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -996,12 +715,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260613174243-l4q7jer",
-								"updated": "20260613174243"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The save path determines whether notes stay separate or go into one document"
+									"Data": "The path determines whether a batch of notes stays separate or goes into one document"
 								}
 							]
 						},
@@ -1091,12 +810,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260613174243-jz36fsj",
-				"updated": "20260613181402"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Difference from Inbox"
+					"Data": "When to use the inbox"
 				}
 			]
 		},
@@ -1111,7 +830,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260613174243-em1vwmu",
-				"updated": "20260613174243"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1242,7 +961,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Auto-import to doc tree"
+									"Data": "Automatically added to the chosen notebook"
 								}
 							]
 						},
@@ -1251,8 +970,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "Manual processing from inbox panel"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20230802114825-2jkkct7",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Create documents or append to the current one"
 								}
 							]
 						}
@@ -1333,19 +1055,11 @@
 			]
 		},
 		{
-			"ID": "20260613181402-55wa9vo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613181402-55wa9vo",
-				"updated": "20260613181402"
-			}
-		},
-		{
 			"ID": "20261128140431-pb6q6gj",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-pb6q6gj",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1390,7 +1104,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260317195658-ar294xg",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1404,193 +1118,35 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260317195658-s3yjpnv",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On Android, periodic notifications can help keep SiYuan running in the background."
+					"Data": "A persistent notification helps keep SiYuan running in the background on Android. Allow notifications and set battery usage for SiYuan to Unrestricted."
 				}
 			]
 		},
 		{
-			"ID": "20260317195658-hcngw3t",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"id": "20260317195658-hcngw3t",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"ID": "20260317195658-4k2hume",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20260317195658-4k2hume",
-						"updated": "20260317195707"
-					},
-					"Children": [
-						{
-							"ID": "20260317195658-m2u3kcy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195658-m2u3kcy",
-								"updated": "20260317195707"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Set the battery saver strategy to "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Unrestricted"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195658-i3iboj4",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260317195658-i3iboj4",
-						"updated": "20260317195706"
-					},
-					"Children": [
-						{
-							"ID": "20260317195658-0esdnhw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195658-0esdnhw",
-								"updated": "20260317195706"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Enable notifications"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195658-dvg9wtj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20260317195658-dvg9wtj",
-						"updated": "20260317195705"
-					},
-					"Children": [
-						{
-							"ID": "20260317195658-3da1b5m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195658-3da1b5m",
-								"updated": "20260317195705"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "On the desktop client, create a text file named "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "android-notification-texts.txt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ within the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace/data/assets/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ folder; each line in this file will serve as the text for a notification"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260317195658-mlb61zl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20260317195658-mlb61zl",
-						"updated": "20260317195743"
-					},
-					"Children": [
-						{
-							"ID": "20260317195658-j9rp2em",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260317195658-j9rp2em",
-								"updated": "20260317195743"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Sync this file to your Android device via "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20210721112206-mhr9wxi",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Data Sync"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260317195658-3rqfzal",
+			"ID": "20260317195658-3da1b5m",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260317195658-3rqfzal",
-				"updated": "20261128144607"
+				"id": "20260317195658-3da1b5m",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If Android is set to "
+					"Data": "In the desktop workspace, create "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/assets/android-notification-texts.txt"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as a UTF-8 file with one message per line. Sync it to Android. If you use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1608,7 +1164,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Wait for the file to download, then quit and reopen SiYuan. Notifications will appear every 45 seconds."
+					"Data": ". Once the file is on the device, quit and reopen SiYuan."
+				}
+			]
+		},
+		{
+			"ID": "20260317195658-3rqfzal",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260317195658-3rqfzal",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "SiYuan refreshes the same notification about every 45 seconds, choosing a random nonblank line. An empty file shows the app name. To stop the notification, delete the file and sync the deletion to Android."
 				}
 			]
 		}

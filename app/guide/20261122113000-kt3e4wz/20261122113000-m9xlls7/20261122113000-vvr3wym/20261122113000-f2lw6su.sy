@@ -6,28 +6,9 @@
 		"id": "20261122113000-f2lw6su",
 		"title": "Что такое блок контента",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-dsst9r0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-dsst9r0",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Определение блока контента"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-4e0shof",
 			"Type": "NodeParagraph",
@@ -43,25 +24,6 @@
 			]
 		},
 		{
-			"ID": "20261122113000-vfroqny",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-vfroqny",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Типы блоков контента"
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-mvfzkhv",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -72,20 +34,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Каждый новый абзац основного текста образует отдельный блок. Например, в протоколе встречи можно выделить по абзацу на каждый вопрос."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-zb91knp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-zb91knp",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Заголовки делят текст на разделы, маркированный список собирает тезисы, а нумерованный задаёт порядок действий. Для сравнения значений подойдёт таблица, для выдержки из текста — блок цитаты."
 				}
 			]
 		},
@@ -178,7 +126,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-ob7oz0z",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -260,29 +208,6 @@
 				{
 					"Type": "NodeText",
 					"Data": ", можно отображать имя, псевдонимы и примечание в редакторе."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-qc1fhnq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-qc1fhnq",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
 				}
 			]
 		},

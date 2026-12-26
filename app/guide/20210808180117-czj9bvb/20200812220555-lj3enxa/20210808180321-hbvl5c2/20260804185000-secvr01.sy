@@ -6,7 +6,7 @@
 		"id": "20260804185000-secvr01",
 		"title": "密钥和变量",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224013-seccn13",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -79,17 +79,40 @@
 			]
 		},
 		{
+			"ID": "20261226081200-hxk79th",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hxk79th",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "密钥和变量都不会随笔记同步。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "导出设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会排除密钥，保留明文变量。导入含变量的设置包会替换目标工作空间的变量，原有密钥仍保留。跨设备使用同一技能时，请分别检查所需的密钥和变量。"
+				}
+			]
+		},
+		{
 			"ID": "20260804224003-seccn03",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224003-seccn03",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "配置"
+					"Data": "名称和允许的主机"
 				}
 			]
 		},
@@ -135,17 +158,96 @@
 			]
 		},
 		{
+			"ID": "20260804224005-seccn05",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804224005-seccn05",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用方式"
+				}
+			]
+		},
+		{
+			"ID": "20260804224006-seccn06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224006-seccn06",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以简写成 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$NAME"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "${NAME}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在共享配置和技能里，建议用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{secrets.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定密钥，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{vars.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定变量。"
+				}
+			]
+		},
+		{
+			"ID": "20260804224007-seccn07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224007-seccn07",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同名的密钥和变量都能使用时，简写会优先取密钥。找不到名称时，思源会原样保留占位符，方便你检查配置。"
+				}
+			]
+		},
+		{
 			"ID": "20260804224008-seccn08",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224008-seccn08",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用示例"
+					"Data": "HTTP 请求里的密钥和变量"
 				}
 			]
 		},
@@ -257,6 +359,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-ydy27gc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-ydy27gc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "本地程序和插件能读到什么？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024164212-gmq03ft",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -281,85 +398,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "有权访问密钥的插件能通过接口读到密钥明文。安装前请核对插件的来源和权限。"
-				}
-			]
-		},
-		{
-			"ID": "20260804224005-seccn05",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804224005-seccn05",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "引用方式"
-				}
-			]
-		},
-		{
-			"ID": "20260804224006-seccn06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224006-seccn06",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以简写成 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$NAME"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "${NAME}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。在共享配置和技能里，建议用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{secrets.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 指定密钥，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{vars.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 指定变量。"
-				}
-			]
-		},
-		{
-			"ID": "20260804224007-seccn07",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224007-seccn07",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同名的密钥和变量都能使用时，简写会优先取密钥。找不到名称时，思源会原样保留占位符，方便你检查配置。"
 				}
 			]
 		}

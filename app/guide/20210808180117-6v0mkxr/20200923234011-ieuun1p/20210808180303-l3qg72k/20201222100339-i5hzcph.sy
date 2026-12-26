@@ -6,7 +6,7 @@
 		"id": "20201222100339-i5hzcph",
 		"title": "SQL index tables",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -133,7 +133,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201117103851-gx21lz6",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -161,7 +161,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20210111225813-9kys36i",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -353,7 +353,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The path of the document where the content block is located"
+									"Data": "Path within the notebook, using document IDs and the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".sy"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " extension"
 								}
 							]
 						}
@@ -380,7 +389,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The path to the document where the human-readable content block is located"
+									"Data": "Path made up of document titles. Documents with the same title can share this path"
 								}
 							]
 						}
@@ -478,6 +487,42 @@
 							"Children": [
 								{
 									"Type": "NodeText",
+									"Data": "tag"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Space-separated tags, such as "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "#books# #books/fiction#"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". A document block lists only document tags"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"TableCellAlign": 3,
+							"Children": [
+								{
+									"Type": "NodeText",
 									"Data": "content"
 								}
 							]
@@ -488,7 +533,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Text with Markdown markers removed"
+									"Data": "Plain text of the block. For a document, this is its title"
 								}
 							]
 						}
@@ -515,7 +560,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The first child block text with Markdown markers removed"
+									"Data": "Plain text of the first leaf in a container, or the title of a document. Empty for other blocks"
 								}
 							]
 						}
@@ -542,7 +587,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Text with complete Markdown markers"
+									"Data": "Block content with Markdown syntax. Empty for document blocks"
 								}
 							]
 						}
@@ -787,7 +832,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120448-dd94dgz",
-				"updated": "20251219205803"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -811,7 +856,7 @@
 			},
 			"Properties": {
 				"id": "20210112165011-irm4wch",
-				"updated": "20251219205803"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -890,7 +935,7 @@
 					},
 					"Properties": {
 						"id": "20210112165011-n8zrkxm",
-						"updated": "20251219205803"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -922,7 +967,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20210112165011-fodiphq",
-								"updated": "20251219205803"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1222,6 +1267,39 @@
 									]
 								},
 								{
+									"ID": "20261226081200-nfouhv1",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-nfouhv1",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-bcz49fr",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-bcz49fr",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Mind maps and mind map items "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "20"
+												}
+											]
+										}
+									]
+								},
+								{
 									"ID": "20210112165011-w9j14de",
 									"Type": "NodeListItem",
 									"ListData": {
@@ -1401,6 +1479,39 @@
 												{
 													"Type": "NodeText",
 													"Data": "​"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-dpy3him",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-dpy3him",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-w7il4ot",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-w7il4ot",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeText",
+													"Data": "Other blocks "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "100"
 												}
 											]
 										}

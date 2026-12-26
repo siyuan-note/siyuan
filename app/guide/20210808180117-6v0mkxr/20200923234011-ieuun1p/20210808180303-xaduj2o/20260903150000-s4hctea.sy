@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260903150000-s4hctea",
-		"title": "Connect to a Remote Kernel",
+		"title": "Connect to a remote kernel",
 		"type": "doc",
-		"updated": "20261128145745"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260903150000-mz3r596",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260903150000-mz3r596",
-				"updated": "20260903150000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20260903150000-dood0bb",
 			"Type": "NodeParagraph",
@@ -44,12 +29,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260903150000-rir445a",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Security and Version"
+					"Data": "Security and version requirements"
 				}
 			]
 		},
@@ -86,56 +71,27 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908100358-97gqv2l",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Connection methods"
+					"Data": "Connect to a server"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260908104736-op9vzxg",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260908104736-op9vzxg",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Desktop interface"
-				}
-			]
-		},
-		{
-			"ID": "20260908100358-67icxqc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908100358-67icxqc",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Switching connections saves and safely closes the open workspaces, then automatically restarts the desktop client with the selected connection. It does not stop or restart remote kernels. Wait for saving and shutdown to finish."
-				}
-			]
 		},
 		{
 			"ID": "20260908100358-kpwyker",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100358-kpwyker",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In the desktop workspace menu, select "
+					"Data": "On desktop, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -153,7 +109,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", enter the remote server’s HTTPS address, and connect. The address must not contain a path, query, username, or password. The client checks the kernel version and login state, then displays a lock screen password field when authentication is required. You can choose to remember your login."
+					"Data": ". Enter the HTTPS address with the host and optional port only. Omit paths, query parameters and credentials. If prompted, use the lock screen password. Remote mode does not support OIDC sign-in."
+				}
+			]
+		},
+		{
+			"ID": "20260908100358-67icxqc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908100358-67icxqc",
+				"updated": "20261128145920"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Switching connections saves and safely closes the open workspaces, then automatically restarts the desktop client with the selected connection. It does not stop or restart remote kernels. Wait for saving and shutdown to finish."
 				}
 			]
 		},
@@ -176,30 +146,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908100358-h2ypcuv",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On first launch or when the last workspace cannot be found, select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Connect"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Remote kernel"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " row. The remote startup and authentication pages also provide access to remote connections. Connection failures open the connection window, where you can edit the address, retry, or select another remote connection. Checks can be canceled. Remote history is stored on the client, and lock screen passwords are not saved as plaintext configuration. GUI connections do not enable remote extension trust by default."
+					"Data": "On first launch, if the last workspace is missing or if remote sign-in fails, you can connect from the startup or sign-in screen. History is stored locally. Even if you stay signed in, the lock screen password is never saved in plain text in the configuration."
 				}
 			]
 		},
@@ -222,42 +174,47 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20260908082237-ng9rmna",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Trust Remote Extensions"
+					"Data": "What remote content can do on this device"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260908082237-czd7cy0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908082237-czd7cy0",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Once enabled, plugins, theme scripts, icon scripts, and JavaScript code snippets from the remote workspace execute in the local desktop environment. They can use Node.js to read and write local files and execute programs. Use this option only if you trust the server and the extension code it supplies, including future updates."
-				}
-			]
 		},
 		{
 			"ID": "20260908110648-flull9v",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260908110648-flull9v",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select "
+					"Data": "The three permissions below are independent and off by default. Enable only those you need for servers and documents you trust. After a successful connection, the app saves your choices locally by HTTPS address and port. Changes in the connection window or history "
 				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "take effect when you reconnect"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20260908082237-czd7cy0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908082237-czd7cy0",
+				"updated": "20261226081200"
+			},
+			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -265,90 +222,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the connection interface to load extensions from that server. New addresses and history from earlier versions are untrusted by default. After a successful connection, the choice is saved locally per HTTPS address, including the port, and restored when you next connect to that address through the GUI."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-urrl6pq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-urrl6pq",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can also edit it directly in history. Clear the checkbox and reconnect to restart the client without loading that server’s remote extensions. Changing the setting alone does not immediately change the current connection’s permissions."
-				}
-			]
-		},
-		{
-			"ID": "20260908082237-vrsfycm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260908082237-vrsfycm",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For command-line use, completely exit the desktop client and start it with "
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "--remote=https://host[:port] --trust-remote-extensions"
+					"TextMarkTextContent": "--trust-remote-extensions"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". This command-line option trusts only the server specified for this launch."
-				}
-			]
-		},
-		{
-			"ID": "20261213163000-ell2yjy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261213163000-ell2yjy",
-				"updated": "20261213163000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Only if you trust the contents of remote documents, select "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Allow JavaScript query embeds"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or add "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "--trust-remote-js-embeds"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to the command line. Query scripts run on this device. This option is off by default and independent of plugin trust. Reconnect after changing it."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-7fj1mfw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-7fj1mfw",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "It does not change saved GUI trust settings or get added automatically to launch-at-login arguments. Command-line startup does not read GUI trust settings. Starting another instance does not change the running instance’s trust state. To revoke trust, completely exit and start again without this option."
+					"Data": ") runs remote plugins, theme and icon scripts, and JavaScript snippets on this device. They can use Node.js to read and write local files and run programs. This also applies to future updates."
 				}
 			]
 		},
@@ -381,17 +264,52 @@
 			]
 		},
 		{
+			"ID": "20261213163000-ell2yjy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261213163000-ell2yjy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Allow JavaScript query embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "--trust-remote-js-embeds"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") runs "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201117112518-dott91x",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "query scripts"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from remote documents on this device."
+				}
+			]
+		},
+		{
 			"ID": "20261218203453-orqpu16",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261218203453-orqpu16",
-				"updated": "20261218203453"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If you trust the contents of the remote documents, select "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -399,7 +317,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " in the connection window or history, or add "
+					"Data": " ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -408,7 +326,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to the command line. This option is off by default and independent of plugin and script permissions. The desktop client saves your choice in the connection window per server address and port. Reconnect after changing it. Clicking a link or using the open shortcut passes it to Zotero, VS Code, VS Code Insiders or Obsidian installed on this device."
+					"Data": ") lets links in remote documents open Zotero, VS Code, VS Code Insiders or Obsidian on this device."
 				}
 			]
 		},
@@ -461,26 +379,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260903150000-knpctlf",
-				"updated": "20260929104853"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Limitations"
-				}
-			]
-		},
-		{
-			"ID": "20260903150000-lazpxpz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260903150000-lazpxpz",
-				"updated": "20260903205342"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Remote mode does not support the following features. Local mode is not affected:"
+					"Data": "Limitations of remote mode"
 				}
 			]
 		},
@@ -490,7 +394,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260903150000-x3th06t",
-				"updated": "20260929104853"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -502,7 +406,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-b45enwi",
-						"updated": "20260929104853"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -510,12 +414,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-gbt9mdf",
-								"updated": "20260929104853"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Direct import of Markdown files or folders and Obsidian vaults; Word and PDF export; full data, configuration, and backup import and export"
+									"Data": "Direct import of Markdown files, folders or Obsidian vaults and export to Word or PDF are unavailable. Use local mode to import or export all data, settings or backups"
 								}
 							]
 						}
@@ -530,7 +434,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-mzhpk4r",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -538,12 +442,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-88q1701",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "File clipboard operations"
+									"Data": "File clipboard operations and widgets are unavailable"
 								}
 							]
 						}
@@ -558,7 +462,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-5amb0yu",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -566,40 +470,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-j9eobwv",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Operations that depend on a client-local path or a server absolute path, such as showing a file in the file manager or dragging in or opening a file by path; normal asset uploads through a file picker remain available"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260903150000-hxh4cr0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903150000-hxh4cr0",
-						"updated": "20260908082237"
-					},
-					"Children": [
-						{
-							"ID": "20260903150000-1f4zzal",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903150000-1f4zzal",
-								"updated": "20260908082237"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Desktop plugins, Bazaar, and custom appearance are disabled by default; the trust option described above enables remote plugins, Bazaar, custom themes, icons, fonts, and code snippets, while widgets remain unavailable"
+									"Data": "Dragging in, opening or locating files by local path or absolute server path is unavailable. You can still upload assets using the file picker"
 								}
 							]
 						}
@@ -614,7 +490,7 @@
 					},
 					"Properties": {
 						"id": "20260903150000-88njhnb",
-						"updated": "20260903150000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -622,40 +498,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260903150000-p2n9ukv",
-								"updated": "20260903150000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Scripts in HTML and SVG blocks and database templates are not executed; iframe blocks are unavailable. Chart, diagram, and math rendering results are sanitized"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260903150000-ckttrsj",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260903150000-ckttrsj",
-						"updated": "20260914195107"
-					},
-					"Children": [
-						{
-							"ID": "20260903150000-8lxisgw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260903150000-8lxisgw",
-								"updated": "20260914195107"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Lock screen password sign-in only; OIDC sign-in is not supported"
+									"Data": "Scripts in HTML blocks, SVG blocks and database templates do not run. iframe blocks are unavailable. SiYuan filters unsafe content from rendered charts, diagrams and formulas"
 								}
 							]
 						}
@@ -697,7 +545,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128145745-dvi3p2q",
-				"updated": "20261128145745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -706,21 +554,6 @@
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260903150000-c2oh8cr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260903150000-c2oh8cr",
-				"updated": "20261128145920"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Specify the server address"
-				}
-			]
 		},
 		{
 			"ID": "20260903150000-601s61t",
@@ -742,6 +575,20 @@
 				{
 					"Type": "NodeText",
 					"Data": ". Starting a second instance won’t change the current connection."
+				}
+			]
+		},
+		{
+			"ID": "20260908082237-vrsfycm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260908082237-vrsfycm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Command-line permissions apply only to the server specified for this launch. They are independent of the settings saved in the app and are never added automatically to launch-at-login arguments. To revoke a permission, quit the desktop app completely and restart without the corresponding flag."
 				}
 			]
 		}

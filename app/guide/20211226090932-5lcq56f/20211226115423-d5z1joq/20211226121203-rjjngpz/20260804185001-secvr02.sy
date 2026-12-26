@@ -6,7 +6,7 @@
 		"id": "20260804185001-secvr02",
 		"title": "金鑰和變數",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -44,7 +44,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224213-sectw13",
-				"updated": "20261217152626"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -79,17 +79,40 @@
 			]
 		},
 		{
+			"ID": "20261226081200-55dqlbu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-55dqlbu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "密鑰和變數都不會隨筆記同步。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "匯出設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 會排除密鑰，保留明文變數。匯入含變數的設定封裝檔會取代目標工作空間的變數，原有密鑰仍會保留。在不同裝置使用同一技能時，請分別檢查所需的密鑰和變數。"
+				}
+			]
+		},
+		{
 			"ID": "20260804224203-sectw03",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224203-sectw03",
-				"updated": "20261016112115"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "設定"
+					"Data": "名稱與允許的主機"
 				}
 			]
 		},
@@ -135,17 +158,96 @@
 			]
 		},
 		{
+			"ID": "20260804224205-sectw05",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260804224205-sectw05",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "引用方式"
+				}
+			]
+		},
+		{
+			"ID": "20260804224206-sectw06",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224206-sectw06",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "可以簡寫成 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "$NAME"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "${NAME}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在共用設定和技能裡，建議用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{secrets.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定金鑰，用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "{{vars.NAME}}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 指定變數。"
+				}
+			]
+		},
+		{
+			"ID": "20260804224207-sectw07",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804224207-sectw07",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同名的金鑰和變數都能使用時，簡寫會優先取金鑰。找不到名稱時，思源會原樣保留佔位符，方便你檢查設定。"
+				}
+			]
+		},
+		{
 			"ID": "20260804224208-sectw08",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260804224208-sectw08",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用範例"
+					"Data": "HTTP 請求中的密鑰與變數"
 				}
 			]
 		},
@@ -257,6 +359,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-1zj1wia",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-1zj1wia",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "本機程式與外掛程式能讀到哪些內容？"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261024164212-f9we05g",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -281,85 +398,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "有權存取金鑰的外掛能透過介面讀到金鑰明文。安裝前請核對外掛的來源和權限。"
-				}
-			]
-		},
-		{
-			"ID": "20260804224205-sectw05",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260804224205-sectw05",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "引用方式"
-				}
-			]
-		},
-		{
-			"ID": "20260804224206-sectw06",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224206-sectw06",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "可以簡寫成 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "$NAME"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "${NAME}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。在共用設定和技能裡，建議用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{secrets.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 指定金鑰，用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "{{vars.NAME}}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 指定變數。"
-				}
-			]
-		},
-		{
-			"ID": "20260804224207-sectw07",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804224207-sectw07",
-				"updated": "20261128162557"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同名的金鑰和變數都能使用時，簡寫會優先取金鑰。找不到名稱時，思源會原樣保留佔位符，方便你檢查設定。"
 				}
 			]
 		}

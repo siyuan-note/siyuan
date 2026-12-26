@@ -6,7 +6,7 @@
 		"id": "20261122113000-bc92ann",
 		"title": "Искусственный интеллект",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,12 +15,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-qy90342",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Обзор"
+					"Data": "Выбор функции ИИ"
 				}
 			]
 		},
@@ -29,114 +29,147 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-aiw20jx",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "SiYuan предоставляет функции ИИ-редактирования, ИИ-агента и семантического поиска. Перед использованием этих функций необходимо настроить соответствующих поставщиков API и модели в зависимости от задач. В шаблонах официальных поставщиков базовый URL API доступен только для чтения. Для агрегаторов моделей, локальных сервисов и пользовательских поставщиков адрес можно редактировать."
-				}
-			]
-		},
-		{
-			"ID": "20261205212628-b9f26ab",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261205212628-b9f26ab",
-				"updated": "20261211131818"
-			},
-			"Children": [
+					"Data": "Для правки, перевода и продолжения текста используйте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-5lpiu6i",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "редактирование с ИИ"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Использование SiYuan DeepSeek"
+					"Data": ". Для работы с несколькими заметками, поиска материалов и подключения инструментов пригодятся следующие функции."
 				}
 			]
 		},
 		{
-			"ID": "20261205212628-0cd4eeb",
+			"ID": "20261122113000-sx4oson",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205212628-0cd4eeb",
-				"updated": "20261211131818"
+				"id": "20261122113000-sx4oson",
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "После подключения SiYuan DeepSeek откройте "
-				},
-				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "ИИ-агент",
+					"TextMarkBlockRefID": "20261122113000-ngzp72k",
+					"TextMarkBlockRefSubtype": "s"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Искусственный интеллект"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поставщик API"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы проверить баланс, тарифы, расход и счета. Пополните счёт через LD246, а в нативном приложении iOS воспользуйтесь встроенными покупками."
+					"Data": " может найти заметки, связанные с открытым документом, и добавить в план проекта решения нескольких совещаний."
 				}
 			]
 		},
 		{
-			"ID": "20261205212628-778a8eb",
+			"ID": "20261122113000-2ewtw53",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205212628-778a8eb",
-				"updated": "20261211131818"
+				"id": "20261122113000-2ewtw53",
+				"updated": "20261126150544"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "Семантический поиск",
+					"TextMarkBlockRefID": "20261122113000-3om2jpu",
+					"TextMarkBlockRefSubtype": "s"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "В списке моделей выберите siyuan-dsf. Агент отправляет в DeepSeek сообщение и связанные реплики, а ИИ-редактор — исходный материал и контекст правки. Оплата зависит от расхода, сначала списываются бонусы. Для автоматической обработки памяти и распознавания изображений нужно согласиться на фоновую отправку данных."
+					"Data": " поможет, если вы помните только общий смысл. По запросу «проект задержали» можно найти заметку со словами «срок сдачи перенесли»."
 				}
 			]
 		},
 		{
-			"ID": "20261205215444-3965cfc",
+			"ID": "20261122113000-r3y9mns",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261205215444-3965cfc",
-				"updated": "20261205215444"
+				"id": "20261122113000-r3y9mns",
+				"updated": "20261217152720"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы автоматически распознавать изображения с помощью SiYuan DeepSeek, откройте "
+					"Data": "Чтобы агент отбирал, классифицировал или оценивал заметки по общим критериям, выберите TypeSafe System One (Jev) или OpenAI Decisions API в разделе "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "Модель решений",
+					"TextMarkBlockRefID": "20261122113000-itgwmay",
+					"TextMarkBlockRefSubtype": "s"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-7ssz939",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-7ssz939",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkTextContent": "Долговременная память",
+					"TextMarkBlockRefID": "20261122113000-qdsp1nb",
+					"TextMarkBlockRefSubtype": "s"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " помогает агенту учитывать ваши предпочтения, например стиль письма, в новых диалогах. Перед включением проверьте, какие сведения могут передаваться модели."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-sgiwc79",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-sgiwc79",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Другие приложения могут искать, читать и изменять заметки через "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "OCR"
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-vh19a42",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Служба MCP"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и выберите поставщика ИИ и модель с оплатой через SiYuan. Включите автоматическое распознавание и подтвердите объём отправки в фоновом режиме."
+					"Data": ". О специальных коннекторах см. «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261126135802-hu8m57i",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Внешние подключения"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "»."
 				}
 			]
 		},
@@ -146,12 +179,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-govk4b3",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Примечание"
+					"Data": "Перед началом работы"
 				}
 			]
 		},
@@ -274,197 +307,128 @@
 			]
 		},
 		{
-			"ID": "20261122113000-5lpiu6i",
+			"ID": "20261128145745-oyy5171",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261122113000-5lpiu6i",
+				"id": "20261128145745-oyy5171",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Поставщики и модели"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261122113000-pmw558m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-pmw558m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Включите поставщика и модель в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Искусственный интеллект"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поставщик API"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Выберите модели по умолчанию для редактирования и агента по отдельности. У официальных поставщиков базовый адрес API фиксирован. Для локальных сервисов, агрегаторов и собственных поставщиков можно указать свой адрес."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-lscbsf1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-lscbsf1",
 				"updated": "20261128145920"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ИИ-редактирование"
+					"Data": "При использовании аккаунта ChatGPT откройте настройки поставщика ChatGPT в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Искусственный интеллект"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", выберите аккаунт для рабочего пространства текущего устройства и сохраните. Учётные данные и привязка аккаунта хранятся локально на устройстве и не сохраняются в conf.json или файле экспорта настроек. На каждом устройстве нужно войти и выбрать аккаунт отдельно; при последующем копировании конфигурации существующий поставщик продолжает использовать привязку аккаунта целевого устройства. После добавления нового поставщика или перемещения каталога рабочего пространства аккаунт нужно выбрать заново. После обновления также потребуется выбрать аккаунт ещё раз, при этом существующие учётные данные сохраняются."
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-43c382g",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ID": "20261122113000-5lpiu6i",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261122113000-43c382g",
-				"updated": "20261128145920"
+				"id": "20261122113000-5lpiu6i",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-c8lx531",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 1,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"id": "20261122113000-c8lx531",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-pmw558m",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-pmw558m",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Искусственный интеллект"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Поставщик API"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " настройте и включите поставщика API и модель"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Редактирование и создание текста"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-o11d2l1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-o11d2l1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Откройте "
 				},
 				{
-					"ID": "20261122113000-2n02b94",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 2,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20261122113000-2n02b94",
-						"updated": "20261128145920"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-gbrb8h5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-gbrb8h5",
-								"updated": "20261128145745"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выберите модель по умолчанию для этой задачи в "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Искусственный интеллект"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Редактирование с ИИ"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Редактирование с ИИ"
 				},
 				{
-					"ID": "20261122113000-foru211",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Tight": true,
-						"Start": 3,
-						"Delimiter": 46,
-						"Padding": 3,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"id": "20261122113000-foru211",
-						"updated": "20261128145920"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-o11d2l1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-o11d2l1",
-								"updated": "20261128145745"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Выделите короткий текст, который можно отправить поставщику. Выберите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Редактирование с ИИ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " на панели выделения или в меню блока, введите «Изложи смысл этого текста одним предложением» и нажмите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Использовать"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Проверьте смысл результата перед копированием или вставкой после исходного блока. При необходимости повторите или остановите генерацию. Модели передаются ID исходных блоков, а для выделенного фрагмента — также соседний текст"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " на панели выделения или в меню блока. Например, попросите кратко изложить отрывок одним предложением. Модель получит ID исходного блока, а для выделенного фрагмента ещё и окружающий текст. Проверьте результат перед вставкой в заметку."
 				}
 			]
 		},
@@ -483,256 +447,25 @@
 			]
 		},
 		{
-			"ID": "20261128145745-p0cg2bc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128145745-p0cg2bc",
-				"updated": "20261128145745"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы доработать результат, выберите «Продолжить в чате с агентом». В новую беседу попадут исходный запрос, исходный текст и результат. Пока исходный редактор открыт, последующий ответ можно вставить в прежнее место."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-linos95",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-linos95",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ИИ-агент"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-sx4oson",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-sx4oson",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "ИИ-агент",
-					"TextMarkBlockRefID": "20261122113000-ngzp72k",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " может найти заметки, связанные с открытым документом, и добавить в план проекта решения нескольких совещаний."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-dzkolf1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-dzkolf1",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Семантический поиск"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2ewtw53",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-2ewtw53",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "Семантический поиск",
-					"TextMarkBlockRefID": "20261122113000-3om2jpu",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " поможет, если вы помните только общий смысл. По запросу «проект задержали» можно найти заметку со словами «срок сдачи перенесли»."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-f6k3v2h",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-f6k3v2h",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Модель решений"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261122113000-r3y9mns",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-r3y9mns",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы агент отбирал, классифицировал или оценивал заметки по общим критериям, выберите TypeSafe System One (Jev) или OpenAI Decisions API в разделе "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "Модель решений",
-					"TextMarkBlockRefID": "20261122113000-itgwmay",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7wg5hhi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-7wg5hhi",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Служба MCP"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-sgiwc79",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-sgiwc79",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "Служба MCP",
-					"TextMarkBlockRefID": "20261122113000-vh19a42",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " позволяет другим приложениям искать, читать и изменять заметки SiYuan. Перед подключением проверьте, какие права получит приложение."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-3t5gb35",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-3t5gb35",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Долговременная память"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-7ssz939",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-7ssz939",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkTextContent": "Долговременная память",
-					"TextMarkBlockRefID": "20261122113000-qdsp1nb",
-					"TextMarkBlockRefSubtype": "s"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " помогает агенту учитывать ваши предпочтения, например стиль письма, в новых диалогах. Перед включением проверьте, какие сведения могут передаваться модели."
-				}
-			]
-		},
-		{
-			"ID": "20261128145745-oyy5171",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128145745-oyy5171",
-				"updated": "20261128145745"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Справка: повторяемые действия, модели и аккаунты"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
 			"ID": "20261122113000-2kf49sz",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-2kf49sz",
-				"updated": "20261128145920"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Инструкция в верхнем поле выполняется один раз. Частые инструкции сохраните через «Пользовательское действие...», затем их можно найти через поиск. На компьютере нажмите "
+					"Data": "Введённая инструкция выполняется один раз. Сохраните часто используемые инструкции через "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
+					"TextMarkTextContent": "Пользовательское действие..."
 				},
 				{
 					"Type": "NodeText",
-					"Data": " для запуска или "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " + "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " для переноса строки. На мобильном устройстве нажмите «Использовать». В заголовке панели результатов появится пометка «Создано ИИ»."
+					"Data": ", чтобы они стали доступны и в быстрых фразах агента."
 				}
 			]
 		},
@@ -778,16 +511,54 @@
 			]
 		},
 		{
-			"ID": "20261122113000-lscbsf1",
+			"ID": "20261128145745-p0cg2bc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-lscbsf1",
-				"updated": "20261128145920"
+				"id": "20261128145745-p0cg2bc",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "При использовании аккаунта ChatGPT откройте настройки поставщика ChatGPT в "
+					"Data": "Команда "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Продолжить в чате с агентом"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " начинает диалог с исходной инструкцией, текстом и результатом. Пока исходный редактор открыт, следующий ответ можно вставить в то же место."
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-b9f26ab",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261205212628-b9f26ab",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Использование SiYuan DeepSeek"
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-0cd4eeb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-0cd4eeb",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "После подключения SiYuan DeepSeek откройте "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -805,7 +576,76 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", выберите аккаунт для рабочего пространства текущего устройства и сохраните. Учётные данные и привязка аккаунта хранятся локально на устройстве и не сохраняются в conf.json или файле экспорта настроек. На каждом устройстве нужно войти и выбрать аккаунт отдельно; при последующем копировании конфигурации существующий поставщик продолжает использовать привязку аккаунта целевого устройства. После добавления нового поставщика или перемещения каталога рабочего пространства аккаунт нужно выбрать заново. После обновления также потребуется выбрать аккаунт ещё раз, при этом существующие учётные данные сохраняются."
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поставщик API"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы проверить баланс, тарифы, расход и счета. Пополните счёт через LD246, а в нативном приложении iOS воспользуйтесь встроенными покупками."
+				}
+			]
+		},
+		{
+			"ID": "20261205212628-778a8eb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205212628-778a8eb",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В списке моделей выберите siyuan-dsf. Агент отправляет в DeepSeek сообщение и связанные реплики, а ИИ-редактор — исходный материал и контекст правки. Оплата зависит от расхода, сначала списываются бонусы. Для автоматической обработки памяти и распознавания изображений нужно согласиться на фоновую отправку данных."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-tlpy2rn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tlpy2rn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Автоматическое создание заголовка диалога и сжатие контекста могут оплачиваться отдельно."
+				}
+			]
+		},
+		{
+			"ID": "20261205215444-3965cfc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261205215444-3965cfc",
+				"updated": "20261205215444"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы автоматически распознавать изображения с помощью SiYuan DeepSeek, откройте "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "OCR"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и выберите поставщика ИИ и модель с оплатой через SiYuan. Включите автоматическое распознавание и подтвердите объём отправки в фоновом режиме."
 				}
 			]
 		},
@@ -815,7 +655,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261204105418-de76bbc",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -862,7 +702,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-8c8e4a1",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -915,12 +755,10 @@
 		{
 			"ID": "20261204105418-7daad19",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ListData": {},
 			"Properties": {
 				"id": "20261204105418-7daad19",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1021,7 +859,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-709ccd3",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1033,12 +871,10 @@
 		{
 			"ID": "20261204105418-a78af1c",
 			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
+			"ListData": {},
 			"Properties": {
 				"id": "20261204105418-a78af1c",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1193,7 +1029,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261204105418-3239f59",
-				"updated": "20261204105418"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{

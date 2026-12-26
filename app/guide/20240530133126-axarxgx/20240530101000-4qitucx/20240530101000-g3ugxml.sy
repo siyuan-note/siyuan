@@ -8,7 +8,7 @@
 		"id": "20240530101000-g3ugxml",
 		"title": "基本操作",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-yxtu9y1",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -25,6 +25,23 @@
 				}
 			],
 			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-5c7zn27",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-5c7zn27",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-en119g4",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ノートブックとドキュメント"
+				}
+			]
 		},
 		{
 			"ID": "20240530101000-21ggoen",
@@ -365,7 +382,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128161308-r5e9zxw",
-				"updated": "20261128161308"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -399,7 +416,7 @@
 			"Properties": {
 				"ID": "20240530101000-ch008by",
 				"id": "20240530101000-xo2gl2a",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -407,7 +424,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-8m2dowc",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "プラグイン"
+					"TextMarkTextContent": "プラグインとマーケットプレイス"
 				}
 			]
 		},
@@ -426,6 +443,23 @@
 					"TextMarkBlockRefID": "20240530101000-ei5t6tt",
 					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "人工知能"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-tfb4n70",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-tfb4n70",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261126135802-pext2ie",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "外部サービスとの連携"
 				}
 			]
 		},

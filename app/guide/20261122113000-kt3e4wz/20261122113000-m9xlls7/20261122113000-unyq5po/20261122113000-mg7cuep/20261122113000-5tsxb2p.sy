@@ -6,7 +6,7 @@
 		"id": "20261122113000-5tsxb2p",
 		"title": "Поиск по содержимому файлов ресурсов",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,21 +14,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-1dsesuh",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы найти фрагмент внутри вложения, откройте "
+					"Data": "В окне "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поиск"
+					"TextMarkTextContent": "Глобальный поиск"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", в правом верхнем углу переключитесь на "
+					"Data": " выберите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -37,7 +37,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " и введите несколько слов из текста. Поддерживаемые форматы и ограничения по размеру перечислены ниже."
+					"Data": " и введите несколько слов из вложения. Фильтр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Тип"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " позволяет ограничить поиск следующими форматами."
 				}
 			]
 		},
@@ -47,7 +56,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-l4pry50",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -59,7 +68,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-mghad2c",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -67,7 +76,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-tagw9g7",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -365,15 +374,6 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": ".epub"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​, "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
 									"TextMarkTextContent": ".cs"
 								},
 								{
@@ -531,6 +531,35 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261226081200-sot660v",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-sot660v",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-1e1jefe",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-1e1jefe",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".epub"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -539,21 +568,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-1ufssvu",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​​:"
+					"Data": "Ограничения индексирования"
 				}
 			]
 		},
@@ -563,7 +583,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-6rgiocn",
-				"updated": "20261128160201"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -575,7 +595,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-6oiivwt",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -583,12 +603,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-t6b42uj",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Для текстовых файлов предел составляет 4 МиБ"
+									"Data": "Текстовые файлы должны быть в кодировке UTF-8 и не превышать 4 МиБ"
 								}
 							]
 						}
@@ -603,7 +623,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-4pt0psk",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -611,12 +631,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-s51oesb",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В PDF должно быть не более 1024 страниц"
+									"Data": "PDF, в которых больше 1024 страниц, целиком исключаются из индекса"
 								}
 							]
 						}
@@ -695,6 +715,53 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-de5to8r",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-de5to8r",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если поиск не находит вложение"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-eosjk6v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-eosjk6v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Проверьте, можно ли выделить текст в PDF. Скан может состоять только из изображений. Если подходящий файл по-прежнему не находится, в окне поиска по вложениям выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Перестроить индекс содержимого ресурсов"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и повторите поиск после завершения индексации."
 				}
 			]
 		}

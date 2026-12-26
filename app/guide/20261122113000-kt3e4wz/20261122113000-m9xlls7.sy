@@ -7,7 +7,7 @@
 		"id": "20261122113000-m9xlls7",
 		"title": "Начните здесь",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20261122113000-br4pihu",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"CalloutType": "TIP",
 			"CalloutTitle": "Совет",
@@ -26,12 +26,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-ilviq5v",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "При выходе из SiYuan эта копия руководства удаляется. Чтобы открыть его снова, выберите "
+							"Data": "Ведите записи в собственном блокноте. При выходе из SiYuan эта копия руководства удаляется вместе с внесёнными изменениями. Открыть руководство заново можно через "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -56,31 +56,17 @@
 			]
 		},
 		{
-			"ID": "20261122113000-0zvzh6d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-0zvzh6d",
-				"updated": "20261129084508"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Впервые в SiYuan? Напишите короткую заметку и сошлитесь на неё из другого документа."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-y9o8njj",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-y9o8njj",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "🚀 Быстрый старт"
+					"Data": "🚀 Как связать две заметки"
 				}
 			]
 		},
@@ -90,7 +76,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-r6uxnfh",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -102,7 +88,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-wzw0io9",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -110,111 +96,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-qvgcf7z",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Создайте блокнот. На компьютере откройте меню "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " на панели документов, на телефоне — "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Правая боковая панель"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Создание"
+									"Data": "В своём блокноте создайте документ «Итоги встречи» и запишите решение, например «Сдать черновик в пятницу»"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20261122113000-8y4xlli",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-8y4xlli",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-2oadple",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-2oadple",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Создайте в блокноте документ, дайте ему название и запишите то, что хотите запомнить"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261128140431-l9qyi3n",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261128140431-l9qyi3n",
-						"updated": "20261128140431"
-					},
-					"Children": [
-						{
-							"ID": "20261128140431-c8th2xw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261128140431-c8th2xw",
-								"updated": "20261128140431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы составить список, введите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " на компьютере и выберите тип списка или воспользуйтесь панелью редактирования на телефоне"
-								}
-							]
-						}
-					],
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					}
 				},
 				{
 					"ID": "20261128140431-jg2ekz6",
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-jg2ekz6",
-						"updated": "20261128140431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -222,21 +120,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-ivzcvgw",
-								"updated": "20261128140431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "В новом документе введите "
+									"Data": "В другом документе, «План проекта», введите "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "(("
+									"TextMarkTextContent": "((черновик"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " и название первого документа. Выберите его в результатах поиска"
+									"Data": " и выберите из результатов записанный абзац"
 								}
 							]
 						}
@@ -251,7 +149,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-51u2ufl",
-						"updated": "20261128140431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -259,12 +157,34 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-juxrdxm",
-								"updated": "20261128140431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "По этой ссылке можно вернуться к первой заметке"
+									"Data": "Вернитесь по "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-369mcst",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ссылке"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " в «Итоги встречи». На панели "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-ng4nveh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "обратных ссылок"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " видно, где в «Плане проекта» упоминается этот абзац"
 								}
 							]
 						}
@@ -281,12 +201,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-mr2qqsl",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Что изучить дальше"
+					"Data": "Частые задачи"
 				}
 			],
 			"HeadingLevel": 2
@@ -296,40 +216,9 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-khhfwur",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20261201172039-g1g36q3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261201172039-g1g36q3",
-						"updated": "20261201172039"
-					},
-					"Children": [
-						{
-							"ID": "20261201172039-zm8y69l",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201172039-zm8y69l",
-								"updated": "20261201172039"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-ci1etnu",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Сослаться на решение встречи в плане проекта"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261201172039-1afpyk5",
 					"Type": "NodeListItem",
@@ -401,7 +290,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-j4nz6xp",
-						"updated": "20261128144608"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -409,7 +298,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-5yupt2v",
-								"updated": "20261128144608"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -417,69 +306,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-1wdonhz",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Выделение, перемещение и редактирование блоков контента"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-njibqqh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-njibqqh",
-						"updated": "20261128144608"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-weerqy2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-weerqy2",
-								"updated": "20261128144608"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-tezfxb2",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Окна и вкладки"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-9vzhcvv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-9vzhcvv",
-						"updated": "20261128144608"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-0wrtapp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-0wrtapp",
-								"updated": "20261128144608"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-448rhte",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Горячие клавиши"
+									"TextMarkTextContent": "Переместить абзац или выбрать несколько блоков"
 								}
 							]
 						}
@@ -489,85 +316,63 @@
 			"ListData": {}
 		},
 		{
-			"ID": "20261128140431-0uzs742",
+			"ID": "20261226081200-h2rj598",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128140431-0uzs742",
-				"updated": "20261128140431"
+				"id": "20261226081200-h2rj598",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "Чтобы найти команду по названию, нажмите "
+				},
+				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-hhra6d7",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "База данных"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+Shift+P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": " (на macOS — "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-l7t5898",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Флеш-карточки"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥⇧P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": ") или откройте "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-f3c2104",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Расширенный поиск"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Главное меню"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-pocthw9",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Синхронизация данных"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Палитра команд"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": " на телефоне. Если пункт меню или кнопка скрыты, проверьте "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefID": "20261122113000-3cn6f5o",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "История данных"
+					"TextMarkTextContent": "профиль меню"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-n1ghrlh",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Автономный редактор Markdown"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " · "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-r4qe8qg",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Мобильное приложение"
+					"Data": "."
 				}
 			]
 		},
@@ -578,7 +383,7 @@
 			"Properties": {
 				"bookmark": "✨",
 				"id": "20261122113000-vuohsmo",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -592,7 +397,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-havdoyn",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -608,7 +413,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " каждый абзац, заголовок или список — отдельный блок. Например, абзац из протокола встречи можно переместить в начало документа или сослаться на него из плана проекта."
+					"Data": " каждый абзац, заголовок или список — отдельный блок. Даже если переместить решение в начало документа «Итоги встречи», ссылка из плана проекта по-прежнему приведёт к нему."
 				}
 			]
 		},
@@ -618,9 +423,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-o94jp0x",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20261226081200-wbl8ne1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-wbl8ne1",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-o1be7eg",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-o1be7eg",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-vvr3wym",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Блоки контента"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20261122113000-nl98pqx",
 					"Type": "NodeListItem",
@@ -715,6 +551,37 @@
 					]
 				},
 				{
+					"ID": "20261226081200-o3697za",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-o3697za",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-9263r5q",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-9263r5q",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-kngxm6u",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Навигация по блокам контента"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20261122113000-r0sfhuu",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -723,7 +590,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-r0sfhuu",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -731,7 +598,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-nofh56z",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -739,7 +606,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-oey5dc8",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Преобразование блоков документов и заголовков"
+									"TextMarkTextContent": "Преобразование документов, заголовков и пунктов списка"
 								}
 							]
 						}
@@ -754,7 +621,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-3xbv7fu",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -762,7 +629,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-903h8yo",
-								"updated": "20261122113000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -770,7 +637,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-asl0p10",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "встроенные блоки контента"
+									"TextMarkTextContent": "Встроенные блоки контента"
 								}
 							]
 						}
@@ -815,7 +682,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-9fxxcbz",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -830,9 +697,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-vlefb4a",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20261226081200-sql92rx",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-sql92rx",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-qwzo5qq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-qwzo5qq",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-ksfk668",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Редактор"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20261122113000-pcgu0k1",
 					"Type": "NodeListItem",
@@ -921,6 +819,68 @@
 									"TextMarkBlockRefID": "20261122113000-ltz5kix",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "Смешанное форматирование заголовков и списков"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-g5gqzo4",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-g5gqzo4",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-qzjxmc3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-qzjxmc3",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261226081200-rzapzkm",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Интеллект-карты"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-rnrhp3i",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-rnrhp3i",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-vs3igd4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-vs3igd4",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-n1ghrlh",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Автономный редактор Markdown"
 								}
 							]
 						}
@@ -1177,7 +1137,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-iil7cp0",
-				"updated": "20261128164547"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1192,7 +1152,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-ylm3naf",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1207,9 +1167,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-w8ucb8m",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20261226081200-8l43edr",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-8l43edr",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-llyan6f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-llyan6f",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-unyq5po",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Общие операции"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20261122113000-x3gm5xp",
 					"Type": "NodeListItem",
@@ -1236,6 +1227,37 @@
 									"TextMarkBlockRefID": "20261122113000-vc9iauc",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "Рабочее пространство"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-58batsb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-58batsb",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-k4tjipo",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-k4tjipo",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261226081200-6pvizn3",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Блокноты и документы"
 								}
 							]
 						}
@@ -1395,6 +1417,68 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261122113000-njibqqh",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-njibqqh",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-weerqy2",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-weerqy2",
+								"updated": "20261128144608"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-tezfxb2",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Окна и вкладки"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-9vzhcvv",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-9vzhcvv",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-0wrtapp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-0wrtapp",
+								"updated": "20261128144608"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-448rhte",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Горячие клавиши"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -1404,7 +1488,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-dmcknns",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1419,7 +1503,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-84t6nav",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1462,7 +1546,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-057csp3",
-						"updated": "20261122113000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1479,6 +1563,172 @@
 									"TextMarkBlockRefID": "20261122113000-hhra6d7",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "База данных"
+								}
+							]
+						},
+						{
+							"ID": "20261226081200-1speykm",
+							"Type": "NodeList",
+							"ListData": {},
+							"Properties": {
+								"id": "20261226081200-1speykm",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"ID": "20261226081200-ica0061",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-ica0061",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-5jwef0u",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-5jwef0u",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261226081200-fojfcuj",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Представления базы данных"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-e8b68zu",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-e8b68zu",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-gvzlcbw",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-gvzlcbw",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261122113000-4x02oe8",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Типы полей"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-jm1ococ",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-jm1ococ",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-tegzfqh",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-tegzfqh",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261122113000-hwt09co",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Вычисления в таблице"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-5pizomd",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-5pizomd",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-gdfmvf0",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-gdfmvf0",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261226081200-cyvtf0v",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Автоматизация базы данных"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-4ohmnhq",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-4ohmnhq",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-be372rs",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-be372rs",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261226081200-r9j6ix9",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Автоматический сбор блоков"
+												}
+											]
+										}
+									]
 								}
 							]
 						}
@@ -1510,6 +1760,37 @@
 									"TextMarkBlockRefID": "20261122113000-mg7cuep",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "Ресурсы"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-ptdff0p",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-ptdff0p",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-jeczw2n",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-jeczw2n",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-5tsxb2p",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Поиск по содержимому файлов ресурсов"
 								}
 							]
 						}
@@ -1647,7 +1928,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-oi2mmhw",
-				"updated": "20261128164547"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1662,7 +1943,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-fitcfgh",
-				"updated": "20261128164547"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1728,6 +2009,130 @@
 					]
 				},
 				{
+					"ID": "20261226081200-kkfqm17",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-kkfqm17",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-qv38755",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-qv38755",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-ngzp72k",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "ИИ-агент"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-5tvyme3",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-5tvyme3",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-hdaainb",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-hdaainb",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-vh19a42",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Служба MCP"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-0jau6cb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-0jau6cb",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-f5wxre8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-f5wxre8",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-itgwmay",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Модель решений"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-ba29iu8",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-ba29iu8",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-teejjuk",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-teejjuk",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-qdsp1nb",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Долговременная память"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20261128164351-4iq7zg9",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -1766,7 +2171,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-2tyux3e",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1781,40 +2186,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-al38xbg",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-dzi7tvi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-dzi7tvi",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-uop0odp",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-uop0odp",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-iv7j3s2",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Иконки"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-z7877fh",
 					"Type": "NodeListItem",
@@ -1841,6 +2215,37 @@
 									"TextMarkBlockRefID": "20261122113000-s7bz5p5",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Настройка внешнего вида"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-dzi7tvi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-dzi7tvi",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-uop0odp",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-uop0odp",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-iv7j3s2",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Иконки"
 								}
 							]
 						}
@@ -1917,7 +2322,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-574wtfs",
-						"updated": "20261126150544"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1925,7 +2330,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-9naghfv",
-								"updated": "20261126150544"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1933,7 +2338,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261122113000-maoruzg",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Плагины"
+									"TextMarkTextContent": "Плагины и магазин"
 								}
 							]
 						}
@@ -2314,7 +2719,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-gd3v4l4",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2329,7 +2734,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-70xat0q",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2358,6 +2763,37 @@
 									"TextMarkBlockRefID": "20261122113000-r4qe8qg",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "Мобильное приложение"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-3k2j3dj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-3k2j3dj",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-sbdysf9",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-sbdysf9",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-7iyacyz",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Подписка и разовая покупка"
 								}
 							]
 						}
@@ -2617,7 +3053,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-npd5sg2",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2625,7 +3061,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-elu1jwb",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Функциональные возможности"
+					"TextMarkTextContent": "Платные функции"
 				}
 			]
 		},
@@ -2677,7 +3113,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-c4dz56t",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2692,7 +3128,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-aahrun3",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2752,6 +3188,37 @@
 									"TextMarkBlockRefID": "20261122113000-je17os0",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "Безопасность данных"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-i3krw9g",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-i3krw9g",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-lls4l2t",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-lls4l2t",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-uik1zln",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Восстановление заметок и проверка резервных копий"
 								}
 							]
 						}

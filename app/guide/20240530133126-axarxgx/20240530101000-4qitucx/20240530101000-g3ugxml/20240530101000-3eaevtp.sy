@@ -8,7 +8,7 @@
 		"id": "20240530101000-3eaevtp",
 		"title": "データベース",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -16,7 +16,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-yupl1kp",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -56,55 +56,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ut3zdfj",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "本文で / を入力し、データベースを選んでテーブルビューを作成します。下部の空行またはプラスボタンで項目を二つ追加し、それぞれに本の名前を入力します。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-07oakt9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-07oakt9",
-				"updated": "20261128140431"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "「読書状況」という単一選択フィールドを追加し、「未読」「読了」を選択肢にします。二つの項目に異なる状況を設定します。"
-				}
-			]
-		},
-		{
-			"ID": "20261128140431-pqsewsw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-pqsewsw",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "読書状況を「未読」で絞り込みます。読み終えた本もデータベースに残っているので、絞り込みを外せば再び表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20251224101829-7bloks9",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20251224101829-7bloks9",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
+					"Data": " でデータベースを挿入し、主キーの列に書名を入力します。単一選択フィールド「読書状況」を追加し、「未読」と「既読」を選択肢にします。本 1 冊が 1 項目です。"
 				}
 			]
 		},
@@ -113,12 +75,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20251224101829-j0vtpnz",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "読書リストでは本 1 冊が 1 項目で、書名や読書状況がフィールドです。テーブル、リスト、カレンダー、カンバン、ギャラリー、グラフの各ビューは同じ項目を共有します。書名の変更はすべてのビューに反映されますが、絞り込みや並べ替えはビューごとに設定できます。"
+					"Data": "未読の本だけを表示するビューと、読書状況でグループ化したカンバンを作ります。カンバンで本を「既読」の列に移すと、未読リストから消えても本の情報やノートは残ります。各ビューは同じ項目を使い、絞り込みと並び順は個別に保存します。詳しくは"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-5v15va4",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "データベースのビュー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "をご覧ください。"
 				}
 			]
 		},
@@ -159,3001 +132,104 @@
 			]
 		},
 		{
+			"ID": "20261226081200-ygsggoa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-ygsggoa",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "読了日を自動で記録するには"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-71donm2",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "データベースの自動化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を、ノートで「あとで読む」とタグ付けした段落を集めるには"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-s7s0bvh",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "ブロックの自動収集"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "をご覧ください。"
+				}
+			]
+		},
+		{
 			"ID": "20251224101829-lva3op2",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20251224101829-lva3op2",
-				"updated": "20261121231653"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データベースの作成"
+					"Data": "項目とノートの紐付け"
 				}
 			]
 		},
 		{
-			"ID": "20251224101829-v3hcvn9",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20251224101829-v3hcvn9",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"ID": "20251224101828-b51gq76",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101828-b51gq76",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20251224101829-nahieq9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101829-nahieq9",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/データベース"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " でテーブルビューを作成し、「レイアウト」で表示を切り替えられます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251224101828-2a5gd2v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101828-2a5gd2v",
-						"updated": "20260613160915"
-					},
-					"Children": [
-						{
-							"ID": "20251224101829-rmah7sv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101829-rmah7sv",
-								"updated": "20260613160915"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "記録したい情報ごとに"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260613155453-sncbsow",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "フィールド"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "を追加します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261016191345-dwzoz59",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261016191345-dwzoz59",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20261016191345-8je8zpx",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261016191345-8je8zpx",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "列の合計などが必要なら"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260617123701-ju7eee5",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "テーブル計算"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "を設定します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20251224101828-il385ww",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20251224101828-il385ww",
-						"updated": "20261016202856"
-					},
-					"Children": [
-						{
-							"ID": "20251224101829-uwpfgrc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20251224101829-uwpfgrc",
-								"updated": "20251224101829"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "項目を直接追加することも、既存のノートのブロックを使うこともできます"
-								}
-							]
-						},
-						{
-							"ID": "20251224101832-46yjrsx",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20251224101832-46yjrsx",
-								"updated": "20261016202856"
-							},
-							"Children": [
-								{
-									"ID": "20251224101828-o2k0u2l",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20251224101828-o2k0u2l",
-										"updated": "20261016202856"
-									},
-									"Children": [
-										{
-											"ID": "20251224101829-u1xda60",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20251224101829-u1xda60",
-												"updated": "20261016202856"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "書名だけなら、ブロックに紐付けずにビューで項目を追加します"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20251224101828-n4zvp3w",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20251224101828-n4zvp3w",
-										"updated": "20261016202856"
-									},
-									"Children": [
-										{
-											"ID": "20251224101829-fvmo0l6",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20251224101829-fvmo0l6",
-												"updated": "20261016202856"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "読書ノートがある場合は、そのブロックをビューにドラッグするか、ブロックアイコンのメニューで "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "kbd",
-													"TextMarkTextContent": "データベースに追加"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " を選びます"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261121231653-j3q6vb7",
+			"ID": "20251224101829-u1xda60",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261121231653-j3q6vb7",
-				"updated": "20261121231653"
+				"id": "20251224101829-u1xda60",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルでは、現在のデータベースビューの名前をタップすると、ビューの一覧が開きます。編集がロックされている間は、ビューを選んで一時的に切り替えられます。ビューの設定を変更するには、編集のロックを解除してください。"
+					"Data": "書名だけを記録したい場合は、紐付けのない項目を作成し、後で項目パネルからノートに紐付けられます。紐付け先の変更はデータベースビューの項目メニューで行います。"
 				}
 			]
 		},
 		{
-			"ID": "20261024161058-y2nsz1y",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024161058-y2nsz1y",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ビューのレイアウト"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261123215221-b6f85fa",
+			"ID": "20251224101829-fvmo0l6",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261123215221-b6f85fa",
-				"updated": "20261123215221"
+				"id": "20251224101829-fvmo0l6",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "現在のビューのタブを隠すと、近くの表示中のビューに切り替わります。元に戻すと元のビューに戻れます。"
-				}
-			]
-		},
-		{
-			"ID": "20261110134234-sehsb03",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110134234-sehsb03",
-				"updated": "20261110134234"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
+					"Data": "読書ノートがある場合は、ブロックをビューにドラッグするか、ブロックメニューの "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エディタ"
+					"TextMarkTextContent": "データベースに追加"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "データベース"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主キーフィールドのエントリアイコンを表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "関連・集計フィールドのエントリアイコンを表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を設定します。どちらも既定で有効で、データベースやビューを新規作成するときにのみ適用されます。既定設定を変更しても既存のビューには影響しません。"
+					"Data": " を選びます。主キーから元のノートに戻れます。"
 				}
 			]
 		},
 		{
-			"ID": "20261110134234-zr8rs4s",
+			"ID": "20261110155812-lj4w3r8",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261110134234-zr8rs4s",
-				"updated": "20261110134234"
+				"id": "20261110155812-lj4w3r8",
+				"updated": "20261110155812"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "現在のビューの "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "レイアウト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " メニューでは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主キーフィールドのエントリアイコンを表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "関連・集計フィールドのエントリアイコンを表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " でそれぞれのアイコンを個別に切り替えられます。ビューの複製やレイアウトの変更では、両方の設定が保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261112174810-043e1b7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261112174810-043e1b7",
-				"updated": "20261112174810"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "属性"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " でフィールドをドラッグして順序を変えたり、表示と非表示のグループ間で移動したりできます。テーブル、リスト、カレンダーでは主キーを隠せません。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-4gv3exa",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613164213-4gv3exa",
-				"updated": "20261122174056"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テーブルビュー"
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-vw1l8nt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613164213-vw1l8nt",
-				"updated": "20261122174056"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "1 行に 1 項目、1 列に 1 フィールドを表示します。まとめて入力や編集をするときに便利です。デスクトップ版では表の末尾が見えなくても、画面下部の横スクロールバーで右側の列を確認できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-ex5x3mt",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613164213-ex5x3mt",
-				"updated": "20260613164213"
-			},
-			"Children": [
-				{
-					"ID": "20260613164213-icc6um7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164213-icc6um7",
-						"updated": "20260613164213"
-					},
-					"Children": [
-						{
-							"ID": "20260613164213-5lvv5ka",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164213-5lvv5ka",
-								"updated": "20260613164213"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "列管理"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：各列はフィールドを表します。列幅の調整や列順序の入れ替えはドラッグで行えます。列ヘッダーを右クリックすると、フィールドの編集、削除、非表示ができます。列幅の調整を元に戻すと調整前の幅に戻り、他のビューに列幅を適用した操作を元に戻すと各ビューの元の幅が一度に復元されます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164213-81cr4p5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164213-81cr4p5",
-						"updated": "20260613164213"
-					},
-					"Children": [
-						{
-							"ID": "20260613164213-ycnw7o9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164213-ycnw7o9",
-								"updated": "20260613164213"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "行操作"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：行の先頭をクリックで行詳細を展開。ドラッグで行の順序を入れ替え可能。行を右クリックで削除、複製、他データベースへの移動が可能"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-49cpwr3",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260920084445-49cpwr3",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リストビュー"
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-8jydb2r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920084445-8jydb2r",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各エントリを1行で表示し、列ヘッダーや表の罫線は表示しません。新しく作成したリストビューでは主キーフィールドのみが表示され、ほかのフィールドはすべて非表示になります。"
-				}
-			]
-		},
-		{
-			"ID": "20260920084445-ksbezy4",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260920084445-ksbezy4",
-				"updated": "20260920084445"
-			},
-			"Children": [
-				{
-					"ID": "20260920084445-uvsrid1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-uvsrid1",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-jieo1xv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-jieo1xv",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "切り替え：ビュー設定で "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "レイアウト"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "リスト"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選択します。スラッシュメニューからデータベースのリストビューを挿入することもできます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920084445-ux0p6c6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-ux0p6c6",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-qg8vpt6",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-qg8vpt6",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "フィールドの表示："
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "属性"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " パネルで表示するフィールドを有効にします。表示するフィールドは主キーと同じ行に並び、値を編集できます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920084445-lthew83",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920084445-lthew83",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260920084445-49wkcie",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920084445-49wkcie",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ビュー設定：リストビューを複製した場合や、そのビューをリストレイアウトに戻した場合も、設定したフィールドの表示・非表示は保持されます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-vntgfc2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260920225154-vntgfc2",
-				"updated": "20261025011205"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "カレンダービュー"
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-m98kczu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260920225154-m98kczu",
-				"updated": "20260923103343"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "日付のある項目を月単位または週単位で表示します。新しいエディタでは前回の表示モードで今日の日付が開きます。"
-				}
-			]
-		},
-		{
-			"ID": "20260920225154-wh2lupo",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260920225154-wh2lupo",
-				"updated": "20261025011205"
-			},
-			"Children": [
-				{
-					"ID": "20260920225154-bqni3yl",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-bqni3yl",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-5h99m0g",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-5h99m0g",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "切り替え：ビュー設定で "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "レイアウト"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "カレンダー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選択します。スラッシュメニューからデータベースのカレンダービューを挿入することもできます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-fbmp8he",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-fbmp8he",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-5j74pzy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-5j74pzy",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日付、作成日時、更新日時から選択。開始日と終了日は既定で同じフィールドを使う。終了日を別に管理する場合は終了日フィールドに別の列を指定。片方だけ入力した項目はその日に表示"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260929122307-wsjglj5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260929122307-wsjglj5",
-						"updated": "20260929123717"
-					},
-					"Children": [
-						{
-							"ID": "20260929122307-aw4496z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260929122307-aw4496z",
-								"updated": "20260929123717"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "テンプレートによる日付：日付フィールドに表示テンプレートを設定すると、保存された日付は変更せず、計算結果の日付にエントリを表示します。YYYY-MM-DD、フィールドで選択した数字の日付形式、または現在の言語のローカル日付形式（例：2026年10月2日）でプレーンテキストを出力してください。空白または T の後に HH:mm または HH:mm:ss の時刻を付けることもできます。現在の端末のローカルタイムゾーンで解釈され、スラッシュ区切りの日付はフィールドの形式に従い、月と日の順序は推測しません。空の結果、無効な日付、その他の形式はカレンダーにも日付なしリストにも表示されません。計算された日付のドラッグ、クリア、指定日の新規作成はできません。調整には参照元のフィールドまたはテンプレートを変更してください。異なる言語間で共有するテンプレートには YYYY-MM-DD をおすすめします"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-z254pew",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-z254pew",
-						"updated": "20260923095432"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-6vyud50",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-6vyud50",
-								"updated": "20260923095432"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日付または ISO 週番号で移動。月表示では「もっと見る」でその週の全項目を表示。週番号は各行の木曜日を基準に決まる"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-cng1h41",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-cng1h41",
-						"updated": "20260924110133"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-ibvcks0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-ibvcks0",
-								"updated": "20260924110133"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通常の日付フィールドでは項目をドラッグして期間全体を移動し、片端をドラッグして開始日または終了日だけを変更できる。「日付なし」で項目を選び日付欄をタップすると終日の予定になる。日付を消すと一覧に戻る"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-d8n7q67",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-d8n7q67",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-l2pfg6h",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-l2pfg6h",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "システム日時：作成日時と更新日時には、エントリまたは関連付けられたブロックの実際の日時が使われます。ドラッグでは変更できず、日付欄の作成ボタンも表示されません"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-so2ig6k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-so2ig6k",
-						"updated": "20260920225154"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-kqw2mjj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-kqw2mjj",
-								"updated": "20260920225154"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日付範囲：終日の範囲には終了日も含まれます。時刻付きの範囲が午前0時に終了する場合は前日まで表示されます。片方の端点だけがある場合はその日に表示し、終了が開始より前の場合は警告を表示して元の値を保持します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260920225154-fwx2u0n",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260920225154-fwx2u0n",
-						"updated": "20260927112821"
-					},
-					"Children": [
-						{
-							"ID": "20260920225154-v9bc5j0",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260920225154-v9bc5j0",
-								"updated": "20260927112821"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "表示行数の制限は月表示のみに適用され、週表示ではすべての項目を表示。カレンダーではグループ化されないが、ほかのレイアウトに戻すと設定が復元される"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261025011205-or11gjy",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261025011205-or11gjy",
-						"updated": "20261025011205"
-					},
-					"Children": [
-						{
-							"ID": "20261025011205-1vqd168",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261025011205-1vqd168",
-								"updated": "20261025011205"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "レイアウト"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "フィールド名を表示"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を有効にすると、主キーはタイトルのまま、ほかの値にはフィールド名が付く"
-								}
-							]
-						}
-					],
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					}
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-x497lrs",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613164213-x497lrs",
-				"updated": "20261111211629"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "カンバンビュー"
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-ipxry61",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613164213-ipxry61",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "カンバンはグループごとにカードを列に並べます。たとえば、タスクを「未着手」「進行中」「完了」に分けて表示できます。単一選択や複数選択でグループ化した場合は、カードを別の列にドラッグすると選択肢も変わります。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-kvig09h",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613164213-kvig09h",
-				"updated": "20261111211629"
-			},
-			"Children": [
-				{
-					"ID": "20260613164213-o372zwc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164213-o372zwc",
-						"updated": "20261024161058"
-					},
-					"Children": [
-						{
-							"ID": "20260613164213-y58ne7c",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164213-y58ne7c",
-								"updated": "20261024161058"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "「レイアウト」でカンバンに切り替え、「グループ化」でフィールドと方法を選びます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164213-9h3zw60",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164213-9h3zw60",
-						"updated": "20261111211629"
-					},
-					"Children": [
-						{
-							"ID": "20260613164213-nkkuyiq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164213-nkkuyiq",
-								"updated": "20261111211629"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "レイアウト"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "フィールド名を表示"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を有効にするとカードにフィールド名が表示される。カバーと主キーが重複する場合は "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "属性"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で主キーを隠してカバーだけを残せる"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164213-f3gnbn3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164213-f3gnbn3",
-						"updated": "20260613164213"
-					},
-					"Children": [
-						{
-							"ID": "20260613164213-jy2m1wd",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164213-jy2m1wd",
-								"updated": "20260613164213"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "エントリの追加"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：各列の下部にあるプラスボタンをクリックすると、その列に直接新しいカードを追加できます。新しいカードのフィールド値は自動的にその列のオプション値に設定されます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-zanxpx0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613164213-zanxpx0",
-				"updated": "20261025011511"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ギャラリービュー"
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-wi4qlgu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613164213-wi4qlgu",
-				"updated": "20260613164213"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「レイアウト」でギャラリーを選ぶと、画像や読書ノートなどをカードの一覧でプレビューできます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613164213-5bpycoo",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613164213-5bpycoo",
-				"updated": "20261025011511"
-			},
-			"Children": [
-				{
-					"ID": "20260613164213-gwzs1xh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164213-gwzs1xh",
-						"updated": "20261025011511"
-					},
-					"Children": [
-						{
-							"ID": "20260613164213-2ltygil",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164213-2ltygil",
-								"updated": "20261025011511"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "カードには主キーに紐付いたブロックの要約と選択したフィールドが表示される。値の横にフィールド名を付けるには "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "レイアウト"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "フィールド名を表示"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を有効にする"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613164213-brvsdme",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613164213-brvsdme",
-						"updated": "20260613164213"
-					},
-					"Children": [
-						{
-							"ID": "20260613164213-prrwjh9",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613164213-prrwjh9",
-								"updated": "20260613164213"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "カード操作"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：カードをクリックで詳細を展開、またはバインドされたコンテンツブロックを開きます。右クリックメニューで削除、複製などの操作が可能"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-nvlt0vv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261203123101-nvlt0vv",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "グラフビュー"
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-wywjzke",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261203123101-wywjzke",
-				"updated": "20261203123101"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ビューを追加"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "チャート"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選んで、現在のデータベースにグラフを追加します。棒・折れ線・円グラフを選び、テキスト、単一選択、複数選択、日付のいずれかのフィールドでグループ化します。たとえば、状態ごとのタスク数や完了日ごとの月別推移を表示できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261203123101-sgeyhyb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261203123101-sgeyhyb",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "グラフはフィルターに合うすべての項目を集計し、元データの変更を反映します。件数のほか、数値フィールドの合計や平均を表示できます。空欄は除外し、0 は計算に含めます。複数選択でグループ化すると、1つの項目が複数のグループに入ることがあります。集計表を開くとすべての結果を確認できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-jd0d1rb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260927112821-jd0d1rb",
-				"updated": "20261012014930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "条件付きの色"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-tix6rt2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-tix6rt2",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "完了したタスクを緑で表示するには、ビュー設定の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "条件付きの色"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " にルールを追加します。「状態」が「完了」と等しいときに背景を緑にし、項目全体に適用します。変更はすぐに反映され、元に戻したりやり直したりできます。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-v4pd31f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-v4pd31f",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ルールは現在のビューに保存されます。テーブル、リスト、カレンダー、カンバン、ギャラリーではエントリ全体の背景色を設定できます。テーブルでは条件に使ったプロパティだけにも色を付けられます。プロパティのルールはほかのレイアウトでも保持されますが、適用されません。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-sxrmvva",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-sxrmvva",
-				"updated": "20260927123058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各ルールは1つのフィールドの条件を独立して判定し、複数のルールを AND で結合しません。ルール左側のハンドルをドラッグして優先順位を変更できます。タッチ画面でも使用できます。各プロパティには最初に一致した色を適用します。エントリ全体のルールが一致すると残りの領域に色を付け、その後の判定を終了します。それ以前のプロパティの色は保持されます。デフォルトの背景も一致として扱います。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-ps80r2t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-ps80r2t",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "たとえば最初のルールで優先度が高いタスクの「優先度」セルを青にし、次のルールで完了した行を緑にします。優先度が高いタスクを完了すると、「優先度」は青のまま、残りが緑になります。行全体のルールを先にすると、行全体が緑になります。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-bodzj7s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-bodzj7s",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "単一選択と複数選択では最初の選択肢の色を使用できます。フィールド側の選択肢の定義順ではなく、エントリ内で選択された順序の先頭を使い、デフォルトの色も対象です。固定の組み込み色やカスタム色も選べます。条件には既存のフィルター演算子を使い、対応するフィールドでは表示テンプレートの結果でも判定できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260927112821-i3fkhe1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260927112821-i3fkhe1",
-				"updated": "20260927112821"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "条件付きの色はフィールド値を変更せず、エントリを非表示にしません。非表示のフィールドも判定に使えます。未完成の条件や削除済みフィールドを参照するルールは適用されません。ビューの複製時にはルールも複製され、その後は独立して設定できます。既存のカレンダーの選択肢による色は互換ルールとして表示され、すべてのルールを削除すると色が解除されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-4oam4x1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613171234-4oam4x1",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "フィルタ・並べ替え・グループ化"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-y8hcl3j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171234-y8hcl3j",
-				"updated": "20260613171234"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同じ読書リストでも、あるビューでは未読の本だけを表示し、別のビューでは読了日順に並べられます。設定はビューごとに保存されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-x40bu7m",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171234-x40bu7m",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "フィルタ"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-cbc8zlr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171234-cbc8zlr",
-				"updated": "20260613171234"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "条件に合わない項目は非表示になります。条件を解除すると再び表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-lbxo0ro",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171234-lbxo0ro",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171234-anp9y5u",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-anp9y5u",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-d2tepj7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-d2tepj7",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ビューのツールバーで "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "フィルタ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "フィルター条件を追加"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選び、フィールドを指定します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-pq9f6ye",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-pq9f6ye",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-i60nznl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-i60nznl",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "フィールド別に使える条件"
-								}
-							]
-						},
-						{
-							"ID": "20260613171234-ycdp0pi",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171234-ycdp0pi",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"ID": "20260613171234-w0q08ab",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-w0q08ab",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-wdvmpdv",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-wdvmpdv",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "テキスト/URL/メール/電話：等しい、等しくない、含む、含まない、で始まる、で終わる、空、空でない"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-02w4dto",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-02w4dto",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-d0jfw2v",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-d0jfw2v",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "数値：=、≠、>、≥、<、≤、空、空でない"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-xjzvjvh",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-xjzvjvh",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-irj58og",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-irj58og",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "日付/作成日時/更新日時：=、より後、以降、より前、以前、範囲、空、空でない"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-wqdsinn",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-wqdsinn",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-546edq2",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-546edq2",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "セレクト：=、≠、空、空でない"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-2dt5gio",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-2dt5gio",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-zz1y09i",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-zz1y09i",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "マルチセレクト：含む、含まない、空、空でない"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-2g8eqod",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-2g8eqod",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-atup6kr",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-atup6kr",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "チェックボックス：真、偽"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-dwm45cz",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-dwm45cz",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-5n48f9a",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-5n48f9a",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "リレーション：含む、含まない、空、空でない"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260904022100-hzqmv7b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260904022100-hzqmv7b",
-						"updated": "20261012014859"
-					},
-					"Children": [
-						{
-							"ID": "20261012014537-eqoxgx7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261012014537-eqoxgx7",
-								"updated": "20261012014859"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ロールアップ：リレーションフィールドを対象とし、計算方法が「元の値を表示」か「一意の値を表示」の場合、通常のフィルターで「いずれかを含む」「いずれも含まない」を使用できます。最終的な関連先データベースの項目を検索して選択し、集計された項目全体と照合します。同名の項目は項目 ID で区別されます。既存のキーワードフィルターと 「いずれか」「すべて」「なし」の量化子の動作は変わりません"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-y9o6lwt",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-y9o6lwt",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-d3igeac",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-d3igeac",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "複数条件"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：複数のフィールドに条件を設定できます。デフォルトは AND（すべての条件を満たす）ですが、OR（いずれかの条件を満たす）に切り替えたり、条件グループを入れ子にしたりできます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-2ypqooc",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-2ypqooc",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-kvvf8ia",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-kvvf8ia",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "フィルターの解除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：個別の条件は右側の詳細メニューから削除できます。スマートフォンではフィールド名の隣にこのメニューがあります。すべての条件を解除するには、フィルターパネル下部の削除ボタンを使用します"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-fnd67bm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-fnd67bm",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-60b779y",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-60b779y",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "注意"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：行番号フィールドはフィルター非対応"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261012014537-7x5eyyg",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-7x5eyyg",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "コンテキストフィルター"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20260904022100-mif3i0m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260904022100-mif3i0m",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースブロックのツールバーから "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "コンテキストフィルター"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開き、設定済みのリレーションフィールド、またはリレーションフィールドを対象とし、計算方法が「元の値を表示」か「一意の値を表示」のロールアップフィールドを1つ選択します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-s4byeld",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-s4byeld",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "パネルにはデータベース内の条件を満たすフィールドがすべて表示されますが、一度に有効にできるのは1つだけです。別のフィールドを選択すると切り替わり、チェック済みのフィールドをもう一度選択するとコンテキストフィルターが無効になります。"
-				}
-			]
-		},
-		{
-			"ID": "20261012014737-39ifatj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261012014737-39ifatj",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "このデータベースブロックのすべてのビューに「いずれかを含む - 現在の文書」が加わります。各ビューに設定した元の条件も同時に適用されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261012014737-9rujy6w",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261012014737-9rujy6w",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "現在の文書は、最終的な関連先データベースの項目としてあらかじめ紐付けられている必要があります。紐付けられていない場合、一致する項目は表示されず、このデータベースブロックから項目を追加することもできません。直接のリレーションフィールドを選択した場合、新しい項目は現在の文書に自動的に関連付けられます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-9s6csze",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-9s6csze",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ロールアップを選択した場合、計算値の入力や中間データベースの関連付けの変更は行われず、新しい項目がフィルターによって非表示になることがあります。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-qx49xnf",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171234-qx49xnf",
-				"updated": "20261128171300"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ソート"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-72g5upx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171234-72g5upx",
-				"updated": "20260613171234"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "指定したフィールドでビュー内のエントリを並べ替えます。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-z7g4s8l",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171234-z7g4s8l",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171234-52rtv28",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-52rtv28",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-e8v3ri7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-e8v3ri7",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入り口"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：ビューツールバーメニューから「ソート」に入り、ソート条件を追加してソートフィールドと方向を選択"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-d6967p9",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-d6967p9",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-beo9uke",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-beo9uke",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ソート方向"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：昇順または降順、クリックで切り替え"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-7duqlih",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-7duqlih",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-ijvucjc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-ijvucjc",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "複数ソート"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：複数のソート条件を追加可能。追加した順に適用される。例：まず「日付」降順、次に「タイトル」昇順"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-fskpuab",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-fskpuab",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-0neblcq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-0neblcq",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ソートの解除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：ソート条件右側の削除ボタンで個別解除、ソートメニューで全解除"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-464at6i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-464at6i",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-ooxynli",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-ooxynli",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "フィールドタイプによる違い"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
-								}
-							]
-						},
-						{
-							"ID": "20260613171234-jw8tjs3",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171234-jw8tjs3",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"ID": "20260613171234-1ujft2n",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-1ujft2n",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-rzzyd0o",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-rzzyd0o",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "テキスト：拼音またはUnicodeコードポイントでソート"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-cedr26b",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-cedr26b",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-ad3u0us",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-ad3u0us",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "数値：数値の大小でソート"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-5s447yp",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-5s447yp",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-94b7tzu",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-94b7tzu",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "日付/作成日時/更新日時：時系列順にソート"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-bktfl22",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-bktfl22",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-hrdqp05",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-hrdqp05",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "セレクト/マルチセレクト：リスト内のオプション順でソート"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-aslp1mu",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-aslp1mu",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-wga437u",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-wga437u",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "チェックボックス：チェック状態でソート"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-hbptpo9",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-hbptpo9",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-g4qvs0m",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-g4qvs0m",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "ロールアップ：計算結果でソート"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-od6h0vp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-od6h0vp",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-j48vksz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-j48vksz",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "注意"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
-								}
-							]
-						},
-						{
-							"ID": "20260613171234-bfb6j5k",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171234-bfb6j5k",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"ID": "20260613171234-v372kpb",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-v372kpb",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-2ikgrag",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-2ikgrag",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "行番号フィールドはソート非対応"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-50x5z31",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-50x5z31",
-										"updated": "20261016191345"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-7orv5n3",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-7orv5n3",
-												"updated": "20261016191345"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "未編集の行は最後に配置され、手動の並び順が保持されます。ソート条件の値が同じエントリも手動の並び順を保持します"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261016130603-vb0j81p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016130603-vb0j81p",
-				"updated": "20261016130603"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "編集をロックしているときは、データベースのツールバーにある並べ替えアイコンをクリックし、フィールドと昇順または降順を選択します。一時的な並べ替えは、このウィンドウの現在のデータベースブロックとビューにのみ適用され、保存済みのルールは変更しません。既定の並び順に戻すか、編集のロックを解除するか、文書を閉じると、保存済みのルールに戻ります。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-567esec",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20260613171234-567esec",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "グループ化"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-jpw4poh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613171234-jpw4poh",
-				"updated": "20260613171234"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "フィールドをグループ化の基準として、エントリをグループ値ごとに分類表示します。"
-				}
-			]
-		},
-		{
-			"ID": "20260613171234-5xm22ao",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260613171234-5xm22ao",
-				"updated": "20261016191345"
-			},
-			"Children": [
-				{
-					"ID": "20260613171234-2r3e3vf",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-2r3e3vf",
-						"updated": "20260613171234"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-tcs77w2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-tcs77w2",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "入り口"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：ビューツールバーメニューから「グループ化」に入り、グループ化フィールドと方式を選択"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-g8f23il",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-g8f23il",
-						"updated": "20261016191345"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-a2ly9id",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-a2ly9id",
-								"updated": "20261016191345"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "対応フィールド"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：ロールアップ、行番号、位置フィールドはグループ化に対応していません。他のタイプは対応しますが、アセットフィールドでは表示テンプレートを設定し、その結果でグループ化します。グループ化の方法はフィールドタイプによって異なります："
-								}
-							]
-						},
-						{
-							"ID": "20260613171234-sk16lfe",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171234-sk16lfe",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"ID": "20260613171234-201n1vs",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-201n1vs",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-fcwvv5d",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-fcwvv5d",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "テキスト/セレクト/マルチセレクト/URL/メール/電話/チェックボックス/リレーション/テンプレート：値でグループ化"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-z8bqvv2",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-z8bqvv2",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-3qicdd7",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-3qicdd7",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "数値：数値範囲でグループ化"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-pzrl6n6",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-pzrl6n6",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-0cyv3h9",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-0cyv3h9",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "日付/作成日時/更新日時：相対日付でグループ化"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-kyk19y3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-kyk19y3",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-rqv3fsf",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-rqv3fsf",
-								"updated": "20260613171234"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "ビューごとの違い"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "："
-								}
-							]
-						},
-						{
-							"ID": "20260613171234-dmaihcf",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613171234-dmaihcf",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"ID": "20260613171234-kd8txk4",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-kd8txk4",
-										"updated": "20260920084445"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-5ul4iy6",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-5ul4iy6",
-												"updated": "20260920084445"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "テーブルビューとリストビュー：行がグループごとに分類され、各グループは折りたたみ/展開可能"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-cy419bc",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-cy419bc",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-hn45qb6",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-hn45qb6",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "ギャラリービュー：カードがグループごとに分類"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613171234-o5g2qip",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613171234-o5g2qip",
-										"updated": "20260613171234"
-									},
-									"Children": [
-										{
-											"ID": "20260613171234-mvlfeha",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613171234-mvlfeha",
-												"updated": "20260613171234"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "カンバンは 1 列が 1 グループです。単一選択や複数選択でグループ化すると、カードを別の列に移したときに選択肢も変わります"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260613171234-fn0tmi6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260613171234-fn0tmi6",
-						"updated": "20260920084445"
-					},
-					"Children": [
-						{
-							"ID": "20260613171234-195iexs",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260613171234-195iexs",
-								"updated": "20260920084445"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "グループ化の解除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "：テーブルビュー、リストビュー、ギャラリービューでは「なし」を選択して解除可能。カンバンビューでは解除不可"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-r4kl6qy",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028100554-r4kl6qy",
-				"updated": "20261028120132"
-			},
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースパネルのレイアウトと並べ替え"
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-n216b4x",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028100554-n216b4x",
-				"updated": "20261028120132"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "エディタ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "データベース"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " の「データベースパネルのフィールドレイアウト」で 1 列か 2 列を選びます。既定は「2列（行順）」です。文書上部と項目単独のパネルに共通で、幅が狭いと 1 列になります。列数を変えても順序は変わりません。未設定の項目にはパネルでブロックを紐付けられます。データベース属性を表示している場合は紐付けたブロックのエディタが開きます。紐付け先の変更はデータベースビューで行います。"
-				}
-			]
-		},
-		{
-			"ID": "20261028100554-oitbzhe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028100554-oitbzhe",
-				"updated": "20261028110235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "行順では左から右へ、列順では左の列を上から下へ埋めてから右の列に進みます。フィールド左側のハンドルで並べ替えられます。"
-				}
-			]
-		},
-		{
-			"ID": "20260930175958-ucbrk0m",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260930175958-ucbrk0m",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースパネルのフィールド表示"
-				}
-			]
-		},
-		{
-			"ID": "20260930175958-49g85qs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260930175958-49g85qs",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ドキュメント上部、データベース項目ページ、またはブロック属性ダイアログのデータベース属性パネルでフィールド名をクリックすると、「データベースパネルのフィールド表示」を「常に表示」「空の場合は非表示」「常に非表示」に設定できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-ecuko56",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-ecuko56",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「デフォルト」はパネルの従来の表示設定を維持し、ドキュメント上部のパネルでは空のフィールドを非表示にする全体設定に従います。ルールはそのデータベースの属性パネルに適用され、各ビューのフィールド表示には影響しません。パネルの編集ボタンをクリックすると、非表示のフィールドを一時的に展開して値や表示ルールを編集できます。"
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-sfv8f41",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260929105001-sfv8f41",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エントリのアイコン"
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-hlf4mxi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260929105001-hlf4mxi",
-				"updated": "20260930140000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "未バインドのエントリには独自のアイコンを設定できます。主キーの横、エントリの詳細、またはリレーションフィールドにあるアイコンをクリックすると、変更や削除ができます。エントリテンプレートでは、未バインドのエントリとドキュメントのエントリの両方にアイコンを事前設定できます。独自のアイコンがない未バインドのエントリには短い横線が表示され、ビューのアイコン表示設定も適用されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260929105001-jz7tl6b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260929105001-jz7tl6b",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "独自のアイコンがない通常のブロックにバインドまたは再バインドすると、ブロックはエントリのアイコンを引き継ぎます。ブロックにアイコンがある場合や既存のドキュメントにバインドする場合は、対象のアイコンを使用します。バインド時に新規作成するドキュメントは、エントリに設定されたアイコンを引き継ぎます。"
+					"Data": "紐付けた主キーを編集しても、データベースでの表示だけが変わり、原文はそのままです。表示用の文字を消すと、元のタイトルや段落の変更が、対応するインライン書式も含めて再び反映されます。紐付けの設定、変更、解除をしても項目 ID は変わりません。未対応のブロック構造は保存できず、保存に失敗した場合は下書きが残ります。"
 				}
 			]
 		},
@@ -3162,12 +238,334 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024164212-p4vhjpc",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エントリにアイコンがない場合は、ドキュメントテンプレートのアイコンを使用します。バインド後はエントリとブロックでアイコンを共有します。バインドを解除すると最後に表示されたアイコンが残り、個別に変更できるようになります。"
+					"Data": "項目と紐付けたブロックはアイコンを共有します。既存の文書やアイコンのあるブロックは元のアイコンを使い、アイコンのない通常ブロックは項目のアイコンを引き継ぎます。紐付け時に作成した文書では、項目のアイコンを優先し、なければ文書テンプレートのアイコンを使います。紐付けを解除すると、最後に表示したアイコンが項目に残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-nfsvrj5",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-gibuum4",
+				"id": "20240530101000-nfsvrj5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ミラーと完全なコピー"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-26x3p6o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-ux6yzwj",
+				"id": "20240530101000-26x3p6o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースブロックを別の文書にコピーするとミラーになります。どこで項目を編集しても全ミラーに反映されます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ビューミラーをコピー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使うと、貼り付け先では選んだビューだけが表示されます。別々の読書リストとして管理するには、ブロックメニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "完全なコピーを作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。"
+				}
+			]
+		},
+		{
+			"ID": "20261110155812-6y0fjvf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261110155812-6y0fjvf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リッチテキストと一括入力"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261110155812-39jsda5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110155812-39jsda5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "主キーとテキストには、見出し、リスト、引用、コード、数式、画像、ブロック参照などを保存できます。検索、絞り込み、並べ替え、プレーンテキストのコピーには文字列だけを使います。読み取り専用でもテーブルやリストのセルを展開して全文を読めます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-tvghcy0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-tvghcy0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "デスクトップでこれらのフィールドを編集する際は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で新しい段落やリスト項目を作り、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Shift+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で段落内に改行を入れます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）で保存して編集を終えます。"
+				}
+			]
+		},
+		{
+			"ID": "20261109202806-c1f1a33",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109202806-c1f1a33",
+				"updated": "20261204204407"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "表やリストで範囲を選び "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " または "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Space"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押すと、左から右へ行ごとに入力できます。非対応のフィールドは飛ばします。テキストと未連携の主キーは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ctrl+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cmd+Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）、モバイルでは確定ボタンで保存して次に進みます。数値、URL、メール、電話、単一選択を個別に編集するときは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Enter"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で同じグループの次の行に移り、最終行でも行は追加されません。"
+				}
+			]
+		},
+		{
+			"ID": "20261207115404-4f9f4b2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261207115404-4f9f4b2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通常の表に割り当てた "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "上に1行挿入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "下に1行挿入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のショートカットは、データベースのテーブルビューとリストビューでも使えます。選択した行やセルと同じ階層に行が追加されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261110155812-eppwtdz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261110155812-eppwtdz",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "複数の端末で使う前に、ワークスペースをバックアップし、各端末の SiYuan が必要な形式に対応していることを確認してください。書式付きの主キーを保存すると、そのデータベースは形式 16 に更新されます。テキストフィールドに初めてインライン画像を保存すると形式 17 になります。古いデータベースを開いただけでは更新されません。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-92xb4o8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-92xb4o8",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "対応していない旧バージョンでは開けません。元に戻すには更新前の完全なスナップショットを復元します。フィールド内の画像や参照にも、そのノートブックのアクセス制限が適用されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261028100554-r4kl6qy",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028100554-r4kl6qy",
+				"updated": "20261226081200"
+			},
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "項目パネルのフィールド"
+				}
+			]
+		},
+		{
+			"ID": "20261028100554-n216b4x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028100554-n216b4x",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データベース"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データベースパネルのフィールドレイアウト"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は文書の先頭と独立した項目パネルの両方に適用されます。幅が足りない場合、フィールドの順番を保ったまま 2 列から 1 列に切り替わります。"
+				}
+			]
+		},
+		{
+			"ID": "20260930175958-49g85qs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260930175958-49g85qs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "パネルのフィールド名から設定した表示ルールは、そのデータベースの属性パネルに適用されます。文書の先頭では既定で空欄を隠す全体設定に従います。パネルの編集中は非表示のフィールドも確認できます。各ビューの表示列は変わりません。"
 				}
 			]
 		},
@@ -3176,7 +574,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-w2g3xst",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3191,26 +589,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-xqad8h1",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エントリ作成ボタンの横のドロップダウンから「新規テンプレート」を選びます。エントリの種類、アイコン、主キーの内容、フィールド値を設定できます。ドキュメントエントリには、保存先、内容テンプレート、ドキュメントツリーでの表示も設定できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161058-sg2tdy0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-sg2tdy0",
-				"updated": "20261024161058"
-			},
-			"Children": [
+					"Data": "項目作成メニューの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "新規テンプレート"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "同じメニューからテンプレートを選ぶと、その設定でエントリが作成されます。各テンプレートのその他メニューで編集、デフォルトへの設定、削除ができます。通常の作成操作はデフォルトテンプレートを使い、空のエントリも選択できます。テンプレートを変更しても、作成済みのエントリには反映されません。"
+					"Data": " で種類、アイコン、主キー、各フィールドの初期値を指定できます。文書の場合は保存先、本文のテンプレート、文書ツリーでの表示も設定できます。子文書として保存する場合、項目を作ったミラーがある文書が親になります。"
 				}
 			]
 		},
@@ -3219,12 +612,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-v5ot03g",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エントリテンプレートは作成時の初期値を設定します。一方、テンプレートフィールドはビューの描画時に既存エントリの値を計算します。エントリテンプレートの日付フィールドには、固定日時または作成時の現在日時を指定できます。"
+					"Data": "項目テンプレートは作成時に一度だけ値を入れます。日付には固定の日付か作成時刻を使えます。既定のテンプレートがあっても空の項目を作れます。テンプレートの変更は既存の項目には反映されません。他の値に応じて再計算する場合は"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260613155453-wkp7gx0",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "テンプレートフィールド"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を使います。"
 				}
 			]
 		},
@@ -3233,13 +637,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025205717-ima2aoo",
-				"updated": "20261106090000"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エントリテンプレートの "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -3247,7 +647,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で「開かない」（既定）、「開く」（現在のペイン）、「右に分割」を選択できます。バインド済みと未バインドの項目に対応します。バインドされたドキュメントは編集可能なタイトルに、それ以外は主キーにフォーカスします。モバイルではどちらも既存のページまたはダイアログで開きます。"
+					"Data": " は既定でオフです。右に分割する設定でも、モバイルでは現在のページかダイアログで開きます。編集できる文書タイトルがあればそこに、それ以外は主キーにフォーカスが移ります。"
 				}
 			]
 		},
@@ -3256,43 +656,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261025205717-gqvztkm",
-				"updated": "20261106090000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "既存のテンプレートはこの選択を変更するまで従来の表示動作を維持します。テンプレートを使わない空の項目作成はビューの動作に従います。設定が必要な場合は空の未バインド項目テンプレートを作成してデフォルトにしてください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-nfsvrj5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-gibuum4",
-				"id": "20240530101000-nfsvrj5",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ミラーデータベース"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-26x3p6o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ux6yzwj",
-				"id": "20240530101000-26x3p6o",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "読書リストのデータベースブロックを別の文書にコピーして貼り付けると、ミラーができます。どちらかで本を「既読」にすると、ほかのミラーにも反映されます。"
+					"Data": "テンプレートを使わずに作成した空の項目は、ビューの設定に従って開きます。開き方を指定するには、空の未連携項目のテンプレートを既定にします。"
 				}
 			]
 		},
@@ -3303,7 +672,7 @@
 			"Properties": {
 				"ID": "20240530101000-x6r9yyj",
 				"id": "20240530101000-jgap8im",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3461,7 +830,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261103024717-p7bylja",
-				"updated": "20261103024717"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -3541,18 +910,240 @@
 			]
 		},
 		{
+			"ID": "20261028142713-irgx85z",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261028142713-irgx85z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "親子項目"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261028142713-d5ru4uv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-d5ru4uv",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "このデータベースを使うすべての端末が親子項目に対応しているか確認してください。データベース設定の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "親子項目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "親子項目を有効化"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、初回は親と子の関連フィールドが作成されます。既存の関連を使うには "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "既存の関連フィールドを使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で双方向の関連を 1 組選び、プレビューで上下関係を確認します。逆の場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "方向を反転"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。プレビューは読み込み済みの一部だけですが、有効化するときはすべての関連を確認します。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-3vfw0qf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-3vfw0qf",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各項目が持てる親は一つで、子項目は複数の階層にできます。自分自身や子孫を親にはできません。親子関係はすべてのデータベースビューとミラーで共有され、ドキュメントやブロックの階層は変更しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-gfhibym",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-gfhibym",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーブルとリストでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ツリー表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フラット表示"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選べます。カード、カンバン、カレンダーは常にフラット表示ですが、項目のプロパティから親子関係を変更できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-azr951j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-azr951j",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ツリー表示で項目の上下に挿入すると、同じ階層に項目ができます。親を移動するとすべての子孫が一緒に移動し、状態や日付は変わりません。自動並べ替えは同じ親を持つ項目の間で行われます。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-g2tmigd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-g2tmigd",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "既定では項目ごとに判定します。フィルターに子項目が一致すると、祖先の経路がコンテキストとして残り、一致しない兄弟項目は非表示になります。ツリーのグループは最上位の親項目に従いますが、子項目のグループフィールド値は保持されます。フラット表示では各項目自身の値でグループ化します。"
+				}
+			]
+		},
+		{
+			"ID": "20261215164008-dspctcd",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261215164008-dspctcd",
+				"updated": "20261215164008"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーブルやリストのツリー表示で未完了のタスクに絞り込んだときに、完了した子タスクも残すには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "親子項目"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "フィルターの適用範囲"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "最上位の項目のみ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。条件に一致した最上位の項目の配下は、すべて表示と集計の対象になります。最上位の項目が条件から外れると、配下もまとめて非表示になります。検索は残った項目を個別に照合します。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-1anklog",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-1anklog",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ツリー表示では最上位の項目をページ分割し、展開時に子項目を読み込みます。子項目が多い場合は前後のページに移動できます。折りたたんでも集計結果は変わりません。コンテキストだけのために表示される祖先はフィルターの一致件数に含まれません。複数行の貼り付けは現在のページに表示される項目（コンテキストの祖先を含む）に適用され、余った行は最上位の項目として追加されます。折りたたまれた項目や別のページの項目は上書きしません。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-l53sxgl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-l53sxgl",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "親項目を削除すると、折りたたみやフィルターで隠れた項目を含め、すべての子孫項目がデータベースから削除されます。関連付けられたドキュメントやブロックは保持されます。子項目をデータベースに残すには、削除前にその親項目の外に移動してください。親項目の複製では、折りたたみやフィルターで隠れた子孫を含むサブツリー全体を複製します。コピーには新しい項目 ID が割り当てられ、ブロックに関連付けられた項目も未関連付けの項目として複製され、本文は複製されません。構造の操作は元に戻す・やり直しに対応します。"
+				}
+			]
+		},
+		{
+			"ID": "20261028142713-02fzsd1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028142713-02fzsd1",
+				"updated": "20261028142713"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "フラット表示や親子項目の無効化では関連とデータが残り、形式も変わりません。再び有効にすると既存の関連を確認します。元のフィールドが削除されたり、同じデータベース内の双方向の関連でなくなったりした場合、自動設定ではほかのデータを残して新しい組を作成します。循環や複数の親がある場合は修正してから保存します。暗号化ノートブックをロックまたは閉じると、展開状態は消去されます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-yinvvxy",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-gdiaw90",
 				"id": "20240530101000-yinvvxy",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "テンプレート"
+					"Data": "テンプレートフィールドと表示テンプレート"
 				}
 			]
 		},
@@ -3561,403 +1152,34 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-qslpi11",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "テンプレートは"
+					"Data": "同じ行のフィールドから新しい値を計算するには、テンプレートフィールドを追加します。構文は"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-6x9ivi7",
-					"TextMarkBlockRefSubtype": "s",
+					"TextMarkBlockRefSubtype": "d",
 					"TextMarkTextContent": "テンプレートスニペット"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "で紹介されている構文を使用して、同一データ内の他の属性の値にアクセスして演算や表示を行えます:"
-				}
-			]
-		},
-		{
-			"ID": "20260612204659-cjy1pmm",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260612204659-cjy1pmm",
-				"updated": "20260612204659"
-			},
-			"Children": [
-				{
-					"ID": "20260612204659-xrekm4a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-xrekm4a",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-h21hmef",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-h21hmef",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .フィールド名 }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でビューフィールドにアクセスします"
-								}
-							]
-						}
-					]
+					"Data": "、値の取得方法は"
 				},
 				{
-					"ID": "20260612204659-aikd98a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-aikd98a",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-zjaztqe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-zjaztqe",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index . \"custom-xxx\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でブロックのカスタム属性にアクセスします"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128162031-flb4a1d",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "テンプレート変数"
 				},
 				{
-					"ID": "20260612204659-weck8nr",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-weck8nr",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-15kzvjh",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-15kzvjh",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .フィールド名_end }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ で日付フィールドの終了日にアクセスします。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_end"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ サフィックスは日付タイプのみ有効です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204659-e84649b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-e84649b",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-nwaw75j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-nwaw75j",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .フィールド名_str }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でマルチセレクトフィールドのフォーマット済み文字列にアクセスします。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_str"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ サフィックスはマルチセレクトタイプのみ有効です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204659-7g9p785",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-7g9p785",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-mtt6d0b",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-mtt6d0b",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .フィールド名_created }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でブロックフィールドのバインドされたブロックの作成時間にアクセスします。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_created"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ サフィックスはブロックタイプのみ有効です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204659-ivtfca8",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-ivtfca8",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-jz1u4y7",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-jz1u4y7",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ .フィールド名_raw }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でフィールドの生の値オブジェクトにアクセスします。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "_raw"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ サフィックスはすべてのフィールドタイプで有効です"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204659-itw5gdw",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-itw5gdw",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-ptlqy30",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-ptlqy30",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index .id_mod \"フィールドID\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ でフィールドIDによってフォーマット済みの値にアクセスします"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204659-ro1goz1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-ro1goz1",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-b5thlw2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-b5thlw2",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index . \"entryCreated\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ で行のバインドされたブロックの作成時間にアクセスします"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260612204659-2nzr675",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260612204659-2nzr675",
-						"updated": "20260612204659"
-					},
-					"Children": [
-						{
-							"ID": "20260612204659-49l0244",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260612204659-49l0244",
-								"updated": "20260612204659"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{ index . \"entryUpdated\" }"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ で行のバインドされたブロックの更新時間にアクセスします"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "をご覧ください。"
 				}
 			]
 		},
@@ -3967,48 +1189,30 @@
 			"Properties": {
 				"ID": "20240530101000-30nwm53",
 				"id": "20240530101000-3cev50z",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "たとえば、以下の "
+					"Data": "下の請求書では "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "請求書"
+					"TextMarkTextContent": ".action{ addf .食事代 .衣装代 }"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ データベースの "
+					"Data": " でメンバーごとの食事代と衣装代を合計します。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "テンプレート"
+					"TextMarkTextContent": ".action{ toPrettyJson . }"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 属性は、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "食事代"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "衣装代"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ の合計を算出しています:"
+					"Data": " でその行の変数と値を確認できます。"
 				}
 			]
 		},
@@ -4063,7 +1267,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260830120300-a1dspja",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -4193,2124 +1397,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "表示テンプレートが読み取るのは各フィールドの元の保存値であり、他の表示テンプレートが生成した表示結果ではありません。フィルター、ソート、グループ化では、元の値またはテンプレートレンダリング値を選択できます。表示テンプレートを空にすると、フィールド本来の表示に戻ります。リレーションフィールドには、関連先データベースの主キーの表示テンプレートの結果が表示されます。結果が空の場合もそのまま表示され、元の主キーの値と関連付けは変更されません。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-2ctdjhm",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261002224707-2ctdjhm",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動化"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-z06cqjz",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-z06cqjz",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ルールの設定"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-ffzbedy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-ffzbedy",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースビューで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自動化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " からルールを追加します。変更は自動保存され、テキストはフォーカスを外すか Enter を押すと保存されます。新しいルールは既定で無効です。設定が不完全な場合は自動的に無効になり、不足項目が表示されます。設定を完了してから手動で有効にしてください。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-t4fbzh2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-t4fbzh2",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ルールはデータベース全体で共有され、どのビューやミラーでの項目変更でも実行できます"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。参照するフィールドが削除されたり型が変更されたり、対象データベースが削除された場合、次の項目の書き込み時に該当ルールが自動的に無効になり、ルール名と無効な参照が表示されます。ユーザーの編集は保存され、ルール設定も保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ts93hlz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-ts93hlz",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定を修復した後、手動で有効にしてください。HTTP を含まない自動ルールでは、データベースのロック、認証失敗、データ破損、書き込み失敗の場合に、編集と自動操作が引き続き一緒にロールバックされます。"
-				}
-			]
-		},
-		{
-			"ID": "20261017202044-wiy1os1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017202044-wiy1os1",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「実行成功時に通知」は追加、更新、収集によって実際に変更があったときだけ通知します。同じ項目の複数のフィールドを更新しても 1 件と数えます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-dnb8i1a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-dnb8i1a",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通知をオフにしてもルールは実行され、エラーも表示されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-bawrkji",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-bawrkji",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "トリガー"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-1kdcd41",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-1kdcd41",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "設定は「次のイベントが発生したとき」「かつ、トリガー項目が次の条件を満たす場合（任意）」「次のアクションを実行」の三つの区分に分かれています。まず項目の追加またはフィールドの変更を選びます。変更の監視対象は特定のフィールド、または編集可能な任意のフィールドです。同じ値を再度書き込んでも実行されません。二つ目の区分では変更後のトリガー項目の値で判定し、条件を設定しない場合は制限しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-t37equ9",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-t37equ9",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アクションと値の設定"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-uotpkn8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-uotpkn8",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各ルールでは複数のアクションを順番に実行できます。操作と対象を選び、設定するフィールドと値の設定方法を追加します。編集の対象にはトリガー項目、関連項目、選択したデータベース内で条件に一致する項目を指定できます。アクション内の条件は変更する項目を絞り込み、トリガー項目の条件とは別に設定します。対象の条件を設定しない場合は、その対象のすべての項目が一致します。追加操作では現在または別のデータベースに未バインド項目を作成します。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-odr4vof",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-odr4vof",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アクションの値には固定値、互換性のある型のソースフィールド、トリガー時刻、トリガー項目への関連、または計算用テンプレートを指定できます。トリガー時刻は日付フィールドに使用します。トリガー項目への関連には、ソースデータベースを参照する関連フィールドが必要です。主キーのテキストを編集しても既存のバインドとアイコンは維持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261222091251-7xyqiv0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261222091251-7xyqiv0",
-				"updated": "20261222091251"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定するフィールドを追加"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "主キーのアイコン"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で絵文字またはカスタムアイコンを選びます。ルールの実行時にアイコンを消すには、アイコンパネルで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "削除"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。既定では紐づいていない項目のみに適用されます。文書やブロックをデータベースに追加するときに元のアイコンも変更するには、フィールドを編集する操作でアイコンの下のスイッチをオンにします。紐づけ先のすべてのデータベースに変更が反映されます。データベースを開くすべての端末で、アイコンの設定には自動化形式 11、このオプションには形式 12 のサポートが必要です。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-6qh2s71",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-6qh2s71",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ルールの例"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016113125-5e67e35",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016113125-5e67e35",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "最初の完了日時を記録するには、「状態」の変更を監視します。「状態」が「完了」で「完了日時」が空のときに、そのタスクの「完了日時」を「トリガー時刻」に設定します。空かどうかを確認するので、タスクを再開してもう一度完了しても最初の日時が残ります。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-d1gx7gt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-d1gx7gt",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例えば、タスクと時間記録のデータベースに双方向の関連を設定します。タスクの状態が進行中になったら時間記録を追加し、開始日時をトリガー時刻に設定して元のタスクに関連付けます。状態が完了になったら、終了日時が空の関連記録を選び、その終了日時をトリガー時刻に設定します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-8jxmfku",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-8jxmfku",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テンプレートによる値の設定"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261016165601-3mbpi7s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-3mbpi7s",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "値の設定方法で「テンプレート」を選ぶと、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{...}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " をインラインで編集できます。テンプレートを編集するとルールが一時停止するため、編集後に再度有効にしてください。編集可能なすべてのフィールドに対応しますが、作成日時、更新日時、行番号、ロールアップ、テンプレートなどの計算フィールドには代入できません。主キーは既存のバインドを維持します。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-udw7gbs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-udw7gbs",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例えば、水やりタスクを完了したときに次のタスクを追加し、日付を "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " に設定します。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "now"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " はトリガー時刻に固定され、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AddDate 0 0 7"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は暦上の七日後を計算します。テンプレートを初めて使用するときにフロントエンドのタイムゾーンを保存し、他の端末でも同じタイムゾーンで実行します。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-8ub6ywb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-8ub6ywb",
-				"updated": "20261201212918"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "field \"フィールドID\""
-				},
-				{
-					"Type": "NodeText",
-					"Data": " はソース項目の保存値を読み取り、日付では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "AddDate"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使用できます。フィールド名を変更しても ID 参照は維持されます。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "value \"フィールドID\""
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は構造化データを読み取り、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "toJson"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は JSON を出力します。例えば "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"間隔フィールドID\")) (value \"フィールドID\"))}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は日付範囲の開始と終了を進め、日付のみか時刻付きかの設定も維持します。日数には数値フィールドの値を使います。小数部は切り捨てられるため、7.5 の場合は 7 日進みます。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-vimxvf5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-vimxvf5",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テキスト、リンク、メール、電話には文字列を使用し、数値には有限の値、チェックボックスには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "true"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " または "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "false"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使用します。日付には ISO 日付、日時、既存の日付データの JSON を使用できます。単一選択は既存の選択肢名、複数選択は名前または選択肢オブジェクトの JSON 配列、関連は既存項目 ID の配列を使用します。アセットと位置には既存のデータ構造の JSON を使用します。選択肢、関連項目、アセットは自動作成しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261016165601-4qrtsdm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016165601-4qrtsdm",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「プレビューに使用するデータ」を開き、実際の項目を選び、日付や参照フィールドを変更してから結果を確認します。入力はプレビュー専用で、項目を変更しません。空の出力はフィールドを消去し、HTTP を含まない自動ルールでは、変数の不足、空のソース日付、型や参照のエラーは元の編集と全アクションを取り消します。結果は一度だけ保存し、やり直しでも再利用します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-74qc87t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-74qc87t",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ルールが実行されたときに結果が書き込まれ、やり直しでは保存済みの結果が使われます。SQL、ファイル、ループ、再帰は使えません。ソースは最大 8 KiB、各フィールドの入力と出力はそれぞれ最大 64 KiB です。テンプレートの保存には自動化形式 2 が必要です。複数の端末で使う前に、すべての端末がルールの形式に対応しているか確認してください。新版は旧形式も読み込めます。旧版は未対応のデータベースを開かず、書き換えもしません。"
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-4fsv1jz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-4fsv1jz",
-				"updated": "20261109112907"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テンプレートエディターで参照元フィールドを名前で選び、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "フィールド参照を挿入"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押すとカーソル位置に安定したフィールド ID 参照を挿入します。名前を変更しても参照は有効です。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ID をコピー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で選択したフィールドの ID をコピーできます。モバイルでも利用できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-a4cew2i",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261108182000-a4cew2i",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手動実行"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261108182000-4jbsvw5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-4jbsvw5",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "トリガーに "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "手動"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選び、通常のフィールドに書き込むアクションを追加して、値の指定方法に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "テンプレート"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選び、ルールを有効にします。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "今すぐ実行"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押すと、条件に一致する保存済みの全項目を処理します。結果はオフラインでも閲覧でき、データベースを開き直しても再取得しません。定期実行には対応していません。"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-0algzdl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-0algzdl",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "手動ルールの .action{...} 式では httpGet と fromJson を使用できます。次の例は、取得したスライドショーのタイトルをテキストフィールドに保存します："
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-mdy15aq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-mdy15aq",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{$r := httpGet \"https://httpbingo.org/json\"}.action{(fromJson $r.body).slideshow.title}"
-				}
-			]
-		},
-		{
-			"ID": "20261108182000-xt7twj6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261108182000-xt7twj6",
-				"updated": "20261108182000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通信の許可は現在のウィンドウで行います。継続的な許可は保存したバージョンのルールに適用され、自動化パネルで取り消せます。1 項目のすべての処理は同じデータを使い、1 つでも失敗するとその項目は変更されません。ほかの項目に影響はありません。取得中に対象データが変わると古い結果は破棄されます。元に戻す操作とやり直しでは再通信しません。全バッチでテンプレートの HTTP 制限を共有し、1 回の実行につきフィールド更新と項目追加は合計 1,000 件までです。手動テンプレートではフィールドをプレビューできません。手動ルールには自動化形式 9 が必要です。"
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-x8jji9r",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-x8jji9r",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "実行中は成功・失敗・残り・スキップ件数を表示し、失敗項目の一覧を展開できます。「失敗・未完了の項目を再試行」は該当項目だけを処理し、成功した追加処理を繰り返しません。要求数、応答サイズ、総所要時間、書き込み上限はバッチ間で共有します。上限到達、許可の拒否、パネルを閉じる操作で後続処理を停止し、保存済み結果を保持します。明示的な再試行は新しい予算ラウンドを開始します。応答を失った場合は書き込み前に進捗を確認します。進捗は現在のメインウィンドウに紐付き、15 分間有効で、ノートブックのロック開始時に消去します。失効後は保存結果を確認してから再開してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261109112907-jjusepz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109112907-jjusepz",
-				"updated": "20261109112907"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "チェックボックスを更新スイッチにできます。変更を監視してチェック済みを条件とし、同じルール内で HTTP 結果の保存とチェック解除を行います。成功時の書き込みは他の自動化を起動しません。失敗時はチェックと既存の結果を保持するため、一度チェックを外して付け直すと再試行できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-7b9yhe8",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261109002000-7b9yhe8",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動 HTTP と書式設定関数"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261109002000-js1fyu9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-js1fyu9",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "項目追加・フィールド変更トリガーで httpGet を含むルールは、編集内容を保存した後にすべてのアクションを実行します。同じデータベースの連続した編集をまとめ、現在のウィンドウで通信を確認します。失敗しても保存済みの編集と既存の結果を保持し、実行中に参照先のデータベースが変わると古い結果を破棄します。取得結果はまとめて保存し、独立した操作として元に戻せます。最初の取り消しでは入力を保持して結果だけを戻し、次の取り消しで入力を戻します。やり直しでは保存結果を再利用して通信せず、結果の書き込みから他の自動化を起動しません。対話ウィンドウのない API 書き込みは編集だけを保存し、HTTP を含むルールを実行しません。定期実行には対応していません。"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-mmuyos5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-mmuyos5",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "自動化テンプレートでは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "printf"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "urlquery"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dict"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "toString"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fromJson"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使えます。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "printf"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は一般的な書式に対応し、幅と精度に上限があります。動的な幅（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "*"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）と引数のインデックスは使えません。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "dict"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " には文字列のキーと値を対で渡します。引数は最大 64 個、シリアライズ後の入力と文字列の出力はそれぞれ最大 64 KiB です。書式設定関数と自動 HTTP ルールには自動化形式 10 が必要です。"
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-67zzln3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-67zzln3",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例えば、参照元のフィールドから URL を組み立てます（FIELD_ID をフィールド ID に置き換えてください）："
-				}
-			]
-		},
-		{
-			"ID": "20261109002000-yqwvxgy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109002000-yqwvxgy",
-				"updated": "20261109002000"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".action{printf \"https://example.com?q=%s\" (urlquery (field \"FIELD_ID\"))}"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-54vbc83",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261016174753-54vbc83",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テンプレートの使用例"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-fyb1nlk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016174753-fyb1nlk",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用例全体をテンプレート入力欄にコピーしてください。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "FIELD_ID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " はプレースホルダーです。フィールド名ではなく、トリガー元アイテムのデータベースにあるソースフィールドの ID に置き換えます。コピー元とコピー先のフィールドは同じ型にしてください。リレーションをコピーする場合は、両方のリレーションフィールドが同じデータベースを参照している必要があります。"
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-z6xd85j",
-			"Type": "NodeTable",
-			"TableAligns": [
-				0,
-				0
-			],
-			"Properties": {
-				"id": "20261016174753-z6xd85j",
-				"updated": "20261016174753"
-			},
-			"Children": [
-				{
-					"Type": "NodeTableHead",
-					"Children": [
-						{
-							"Type": "NodeTableRow",
-							"Children": [
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "用途"
-										}
-									]
-								},
-								{
-									"Type": "NodeTableCell",
-									"Children": [
-										{
-											"Type": "NodeText",
-											"Data": "テンプレートの内容"
-										}
-									]
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日付：トリガー当日"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{now | date \"2006-01-02\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日付：トリガーの7日後"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日付：ソースの日付または範囲を7日後にずらし、時刻設定を保持"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"FIELD_ID\"))}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "テキスト、主キー、URL、メール、電話：ソースフィールドをコピー"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{field \"FIELD_ID\"}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "テキストまたは主キー：ソーステキストに接尾辞を追加"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{field \"FIELD_ID\"}（次回）"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "数値：ソースの数値に1を加算、小数にも対応"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{addf (field \"FIELD_ID\") 1}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "チェックボックス：ソースの値を反転"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{not (field \"FIELD_ID\")}"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "選択：既存の選択肢を設定"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "完了"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "複数選択：既存の選択肢を2つ設定"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "[\"仕事\",\"重要\"]"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "日付、複数選択、リレーション、アセット、位置：同じ型のソースフィールドをコピー"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".action{toJson (value \"FIELD_ID\")}"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20261016174753-9csv5xs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261016174753-9csv5xs",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "日付書式の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "2006-01-02"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は固定の書式指定です。現在の日付に置き換えないでください。選択と複数選択の例では、コピー先フィールドに既存の選択肢名を指定し、必要に応じて置き換えます。ルールを有効にする前にプレビューで結果を確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-22w315i",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024164212-22w315i",
-				"updated": "20261128174235"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "実行・元に戻す操作・互換性"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261002224707-a8z60e1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-a8z60e1",
-				"updated": "20261128174233"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HTTP を含まない自動アクションと元の編集はまとめて元に戻したり、やり直したりできます。実行に失敗した場合は両方をロールバックします。やり直しでは最初の項目 ID と時刻を保持します。自動アクションは別のルールを連鎖的に実行しません。インポート、同期、履歴の復元、元に戻す操作もルールを再実行しません。通常の API 書き込みはルールを実行しますが、エディターの取り消し履歴を作成しません。"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " HTTP を含むルールは編集の保存後に実行し、結果は独立した操作として元に戻せます。失敗しても保存済みの編集は保持します。「自動 HTTP と書式設定関数」を参照してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261002224707-gz9l6gy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261002224707-gz9l6gy",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "暗号化されたデータベースは、同じ暗号化ノートブック内のデータベースだけを操作できます。先にノートブックのロックを解除してください。対象のデータベースやフィールドが利用できない場合は、ルールを修正するか一時停止します。データベースをコピーするとルールは一時停止した状態で保持されるため、対象と関連フィールドを確認してから有効にしてください。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-aj3t5af",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261015141042-aj3t5af",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "通常ブロックの収集"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-daifyta",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-daifyta",
-				"updated": "20261106090000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "監視範囲と条件"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261015141042-qt2jps9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-qt2jps9",
-				"updated": "20261027120633"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「通常ブロックが条件に一致」を選び、「監視範囲」にノートブックや文書を合計 32 件まで指定します。いずれかの範囲にあるブロックが対象です。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ebc5tgy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-ebc5tgy",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロックの種類、タグ、カスタム属性で絞り込めます。例えば「あとで読む」タグの付いた段落だけを収集できます。種類はどれか一つ、タグと属性は既定ですべての一致が必要です。タグと属性はそれぞれ「いずれかに一致」に変更できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-vfe93tv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-vfe93tv",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "三つの組の間は AND のままで、空の組は制限しません。属性は等しい・含む・存在する・存在しないを使え、後二者は値が不要です。「いずれかに一致」には自動化形式 3 が必要で、既存ルールの AND 動作は維持します。"
-				}
-			]
-		},
-		{
-			"ID": "20261020211145-mwlwm6k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020211145-mwlwm6k",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文書の範囲を選ぶと、「監視範囲」の下に「子文書の深さ」が表示されます。既定の「無制限」はすべての子孫文書を含み、「現在の文書のみ」は選択した各文書自体だけを含みます。「最大階層数」では正の整数を入力します。1 は選択した文書と直接の子文書、2 はさらに孫文書までを含みます。同じルールの文書範囲すべてに共通し、ノートブックの範囲は制限しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-d4i2aq1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-d4i2aq1",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "重なる範囲は和集合です。深さを変更しても既存の項目とフィールドを保持し、既存の内容を自動で追加収集しません。収集管理で一致する内容をプレビューして収集するか、不一致の項目を確認して除去できます。深さの制限には自動化形式 5 が必要で、古いクライアントはデータベースを書き換えずに読み取りを拒否します。"
-				}
-			]
-		},
-		{
-			"ID": "20261022092813-g7jbf4j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022092813-g7jbf4j",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「選択した文書自体を含める」は既定で有効です。無効にすると、選択した各文書とその内部のすべてのブロックを除外し、子孫文書は設定した深さまで監視します。例えば、この設定を無効にして深さを 1 にすると、直接の子文書のみを監視します。「現在の文書のみ」と組み合わせると、各文書範囲は空になります。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-cv1730q",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-cv1730q",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "この設定はルール内の文書範囲すべてに共通です。範囲は和集合のままなので、ノートブックの範囲や重なる別の文書範囲によって、その文書が含まれる場合があります。設定を変更しても既存の項目とフィールドは維持され、自動で追加収集や除去は行いません。収集管理でプレビュー、収集、または確認と除去を行ってください。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-m2pj9pq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-m2pj9pq",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "選択した文書自体の除外には自動化形式 7 が必要です。既存の形式 1–6 は引き続き読み取れますが、古いクライアントはデータベースを書き換えずに形式 7 を拒否します。"
-				}
-			]
-		},
-		{
-			"ID": "20261026103001-u3e7mth",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026103001-u3e7mth",
-				"updated": "20261026103001"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロック参照を収集するには、参照先を選択してブロック ID またはブロックリンクを貼り付けるか、「現在の文書」を選択します。参照先は固定のブロック ID として保存され、すべてのデータベースミラーで共有されます。文書を指定すると、その内部のコンテンツブロックへの参照も対象になりますが、子文書は含まれません。本文中のブロック参照のみが対象で、通常のリンク、埋め込み、データベースのリッチテキストフィールド内の参照は含まれません。"
-				}
-			]
-		},
-		{
-			"ID": "20261026103001-ceuhthk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261026103001-ceuhthk",
-				"updated": "20261106090000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参照元はバックリンクと同じ規則でまとめられます。リスト項目、引用ブロック、スーパーブロック、コールアウトに加え、文書の先頭段落または見出し直後の段落がブロック参照のみの場合の引き継ぎも適用されます。ブロック種類とカスタム属性はまとめた後のブロックを、タグ条件は参照元のブロックを判定します。参照先の設定中はタグの収集対象設定を使用しません。参照先を解除すると通常の収集に戻ります。本文のブロック参照を削除するときは、以下の説明に従い、自動収集した項目も削除するか確認できます。以前の参照は収集管理でプレビューして追加できます。参照先の設定には自動化形式 8 が必要です。既存の形式 1–7 は引き続き読み取れますが、古いクライアントはデータベースを書き換えずに形式 8 を拒否します。"
-				}
-			]
-		},
-		{
-			"ID": "20261021135332-1xj7aht",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021135332-1xj7aht",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「属性名」は値の条件とは独立して「等しい」（既定）、「含む」、「正規表現」を選べます。「等しい」は custom-state のような完全な名前を使用します。「含む」は custom- 接頭辞を入力する必要がなく、dailynote で custom-dailynote-20261021 に一致します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-ar7qw3i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-ar7qw3i",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "正規表現は Go の構文で完全な名前と照合し、例は ^custom-dailynote-[0-9]{8}$ です。カスタム属性だけを対象とし、名前と値は大文字小文字を区別して同じ属性で条件を満たす必要があります。「存在する」は名前の一致が一つ以上、「存在しない」は一致がないことを要求し、値は無視します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-xqmwrt3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-xqmwrt3",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "不正な式は保存できず、名前パターンは最大 256 バイトです。「含む」と「正規表現」には自動化形式 6 が必要です。既存の形式 1–5 は読み込めますが、古いクライアントは形式 6 を拒否し、データベースを書き換えません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-t4gkr5f",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-t4gkr5f",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "収集対象の選択"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261017204817-a41svnn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017204817-a41svnn",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロック種類の上にある「収集対象」では、「デフォルト」「タグを含むブロック」「コンテナブロック」を選べます。デフォルトは最初の内容ブロックにタグがあり、種類と属性の条件に合うリスト項目を優先します。それ以外は条件に合うタグ付きブロックを収集します。段落とリスト項目を両方選んでも、同じタグ元から二つの階層を収集しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-4xxxtrm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-4xxxtrm",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "「タグを含むブロック」はタグが実際にあるブロックの種類と属性で絞り込み、収集します。「コンテナブロック」は種類と属性の条件に一致する最も近いコンテナを選び、ブロック ID で重複を除きます。文書は明示的に選択した場合のみ対象になります。すべてのタグを要求する場合、同じ元ブロック内にそろっている必要があり、別々の子ブロックのタグは結合しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-nryww89",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-nryww89",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "タグ条件がなければ、この設定は絞り込みに影響しません。プレビューには最終的な収集対象が表示されます。切り替えても既存項目のバインド先やフィールドは変更されません。明示的な二つのモードには自動化形式 4 が必要です。既存形式は引き続き読み込めますが、古いクライアントは形式 4 を拒否し、データベースを書き換えません。"
-				}
-			]
-		},
-		{
-			"ID": "20261017195341-nu6ize6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261017195341-nu6ize6",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロックの主種類を選ぶと、そのすべてのサブタイプに一致します。H1～H6 の見出し、箇条書き・番号付き・タスクリストとその項目、組み込みまたは独自のコールアウト種類を個別に選べます。リストとリスト項目は別々に判定し、複数選択は OR、未選択は種類を制限しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-77h2q62",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-77h2q62",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主種類を選ぶと、そのサブタイプの選択を置き換えます。サブタイプの変更後も自動収集・整理時の確認・プレビューは同じ判定を使います。サブタイプ条件には自動化形式 3 が必要です。既存の形式 1 と 2 は引き続き読み込めます。旧クライアントは形式 3 を拒否し、データベースを書き換えません。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-ag8e3p7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-ag8e3p7",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リスト項目では先頭段落のタグを調べます。段落を明示的に選んだ場合だけ、先頭段落も個別に判定します。収集すると元のブロックはその場に残り、データベースに紐付けられます。初期値には固定値かテンプレートを指定できます。日付にはトリガー時刻も使えます。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-2xt3u2k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-2xt3u2k",
-				"updated": "20261018000619"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "新たに条件に一致すると項目を追加します。自動収集は項目の追加だけを行います。原文の変更、監視範囲外への移動、条件や収集対象の変更、ルールの無効化や削除でも、既存の項目とフィールド値は保持します。再び一致しても同じ項目を使い、手動入力・編集したフィールドを保持します。"
-				}
-			]
-		},
-		{
-			"ID": "20261102195537-cyhrirf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102195537-cyhrirf",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "タグや本文中のブロック参照を削除すると、自動収集された項目が収集ルールから外れることがあります。該当するデータベースと件数が表示され、初めはすべてにチェックが入っています。手動で追加した項目や、今も収集ルールに合う項目は残ります。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-5ruiyoq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-5ruiyoq",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "全項目とフィールド値を残すには、タグや参照だけを削除する操作を選びます。項目も外す場合は、残したいデータベースのチェックを外してから確定してください。外した項目のフィールド値は削除されますが、元のノートは残ります。キャンセルで操作全体を取りやめられます。元に戻すと、タグや参照、項目、フィールド値が一緒に復元されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163013-cc1ifg2",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261024163013-cc1ifg2",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "管理と既存ブロックの収集"
-				}
-			],
-			"HeadingLevel": 4
-		},
-		{
-			"ID": "20261015141042-kpasryz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-kpasryz",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自動化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "収集管理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を開き、「データベース項目」で有効な通常ブロック収集ルールの和集合に対して既存項目を確認します。手動と自動で収集した項目を同じ基準で判定します。「ルールに一致」「ルールに不一致」「判定不能」はそれぞれ件数と独立したページを持ち、初回は不一致の項目を優先表示します。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-w28sw40",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-w28sw40",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "判定不能の項目には理由を表示します。「このページの不一致項目を除去」は件数の確認後、ルール・原文・バインド先を再確認し、不一致が確定した現在のページの項目だけを除去します。不一致と判定不能の項目は個別にも除去できます。原文は保持され、元に戻す操作とやり直しで元の項目 ID、フィールド、順序を復元できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024161816-wzk6i0b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161816-wzk6i0b",
-				"updated": "20261024161816"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "失われた元のブロックは再作成しません。読み取りや認証に失敗した場合はデータを保持してエラーを返します。除去後に新たな一致が発生すると、初期化した新しい項目を作成し、除去したフィールド値は復元しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-ew0zsib",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-ew0zsib",
-				"updated": "20261018122207"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ルールを有効化または編集しても既存ブロックは収集しません。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "自動化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "収集管理"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で「ルールの一致」を選び、有効な収集ルールを選択して、一致するブロックと収集済み・未収集の状態を確認します。「このページの一致ブロックを収集」は表示中の未収集ブロックだけを収集します。ページ操作部には現在のページ番号を表示します。1 ページは最大 100 個のブロックで、初期化するフィールドが多い場合は少なくなります。"
-				}
-			]
-		},
-		{
-			"ID": "20261015141042-ye4wajb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261015141042-ye4wajb",
-				"updated": "20261016202856"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ユーザーによる作成、コピー、本文や属性の編集、内容テンプレートの適用、全体検索置換、および監視範囲へのブロックや文書の移動後に収集条件を評価します。文書ツリーのコピーと移動には子文書も含まれます。既存の項目のフィールド値は保持します。監視対象のノートブックが削除されている場合、次の編集でそのルールが評価されると、編集内容は通常どおり保存され、ルールは無効になります。監視範囲を修正してから再度有効にできます。ノートブックを一時的に閉じてもルールは無効になりません。Markdown と .sy のインポート、同期、履歴の復元、元に戻す操作、やり直しでは新たな収集を実行しません。既存内容はプレビューから手動で収集してください。自動アクションは他のルールを連鎖的に実行しません。元のブロックと対象データベースは同じ暗号化境界内にある必要があります。暗号化ノートブックでは、先にロックを解除してからプレビューやルールの編集を行ってください。"
-				}
-			]
-		},
-		{
-			"ID": "20261110124116-f5872b9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110124116-f5872b9",
-				"updated": "20261110124116"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "最後のデータベースブロックを削除すると、その文書ごと削除した場合も通常ブロックの自動収集を停止します。他のミラーが残っていれば収集を続けます。削除を元に戻すと、その後の編集で収集を再開しますが、既存の内容を自動で追加収集しません。データベースのデータとルール設定は保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-irgx85z",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261028142713-irgx85z",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "親子項目"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261028142713-d5ru4uv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-d5ru4uv",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "このデータベースを使うすべての端末が親子項目に対応しているか確認してください。データベース設定の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "親子項目"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "親子項目を有効化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶと、初回は親と子の関連フィールドが作成されます。既存の関連を使うには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "既存の関連フィールドを使用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で双方向の関連を 1 組選び、プレビューで上下関係を確認します。逆の場合は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "方向を反転"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。プレビューは読み込み済みの一部だけですが、有効化するときはすべての関連を確認します。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-3vfw0qf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-3vfw0qf",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各項目が持てる親は一つで、子項目は複数の階層にできます。自分自身や子孫を親にはできません。親子関係はすべてのデータベースビューとミラーで共有され、ドキュメントやブロックの階層は変更しません。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-gfhibym",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-gfhibym",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テーブルとリストでは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ツリー表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "フラット表示"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選べます。カード、カンバン、カレンダーは常にフラット表示ですが、項目のプロパティから親子関係を変更できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-azr951j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-azr951j",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ツリー表示では、子項目が表示されていない項目にマウスポインターを合わせ、左側のプラス記号をクリックすると子項目を追加できます。親項目を展開すると、子項目の末尾から続けて追加できます。項目メニューには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "子項目を追加"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "親項目を変更"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "1 階層上げる"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " があります。親項目を移動すると子孫も一緒に移動します。親の変更によって子項目の状態や日付などが自動的に変わることはありません。自動並べ替えが有効な場合、同じ階層の順序は並べ替えルールで決まります。ツリー表示で項目メニューから上または下に挿入すると、同じ親を持つ同じ階層の項目が作成されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-g2tmigd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-g2tmigd",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "既定では項目ごとに判定します。フィルターに子項目が一致すると、祖先の経路がコンテキストとして残り、一致しない兄弟項目は非表示になります。ツリーのグループは最上位の親項目に従いますが、子項目のグループフィールド値は保持されます。フラット表示では各項目自身の値でグループ化します。"
-				}
-			]
-		},
-		{
-			"ID": "20261215164008-dspctcd",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261215164008-dspctcd",
-				"updated": "20261215164008"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テーブルやリストのツリー表示で未完了のタスクに絞り込んだときに、完了した子タスクも残すには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "親子項目"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "フィルターの適用範囲"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "最上位の項目のみ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選びます。条件に一致した最上位の項目の配下は、すべて表示と集計の対象になります。最上位の項目が条件から外れると、配下もまとめて非表示になります。検索は残った項目を個別に照合します。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-1anklog",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-1anklog",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ツリー表示では最上位の項目をページ分割し、展開時に子項目を読み込みます。子項目が多い場合は前後のページに移動できます。折りたたんでも集計結果は変わりません。コンテキストだけのために表示される祖先はフィルターの一致件数に含まれません。複数行の貼り付けは現在のページに表示される項目（コンテキストの祖先を含む）に適用され、余った行は最上位の項目として追加されます。折りたたまれた項目や別のページの項目は上書きしません。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-l53sxgl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-l53sxgl",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "親項目を削除すると、折りたたみやフィルターで隠れた項目を含め、すべての子孫項目がデータベースから削除されます。関連付けられたドキュメントやブロックは保持されます。子項目をデータベースに残すには、削除前にその親項目の外に移動してください。親項目の複製では、折りたたみやフィルターで隠れた子孫を含むサブツリー全体を複製します。コピーには新しい項目 ID が割り当てられ、ブロックに関連付けられた項目も未関連付けの項目として複製され、本文は複製されません。構造の操作は元に戻す・やり直しに対応します。"
-				}
-			]
-		},
-		{
-			"ID": "20261028142713-02fzsd1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028142713-02fzsd1",
-				"updated": "20261028142713"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "フラット表示や親子項目の無効化では関連とデータが残り、形式も変わりません。再び有効にすると既存の関連を確認します。元のフィールドが削除されたり、同じデータベース内の双方向の関連でなくなったりした場合、自動設定ではほかのデータを残して新しい組を作成します。循環や複数の親がある場合は修正してから保存します。暗号化ノートブックをロックまたは閉じると、展開状態は消去されます。"
-				}
-			]
-		},
-		{
-			"ID": "20240818180118-fq3wqdb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20240818180118-fq3wqdb",
-				"updated": "20261207115404"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20240818180153-gokxpbv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240818180153-gokxpbv",
-				"updated": "20250115145155"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースのセルで改行する必要がある場合は、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ を使用してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261109202806-c1f1a33",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109202806-c1f1a33",
-				"updated": "20261204204407"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "表やリストで範囲を選び "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " または "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Space"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押すと、左から右へ行ごとに入力できます。非対応のフィールドは飛ばします。テキストと未連携の主キーは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）、モバイルでは確定ボタンで保存して次に進みます。数値、URL、メール、電話、単一選択を個別に編集するときは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Enter"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で同じグループの次の行に移り、最終行でも行は追加されません。"
-				}
-			]
-		},
-		{
-			"ID": "20261207115404-4f9f4b2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261207115404-4f9f4b2",
-				"updated": "20261207115404"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ショートカット"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で「上に1行挿入」と「下に1行挿入」を検索し、テーブル用のショートカットを設定します。データベースのテーブルまたはリストビューで行やセルを選択すると、同じ階層に行を挿入できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-6y0fjvf",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261110155812-6y0fjvf",
-				"updated": "20261207233911"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主キーのリッチテキスト"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261110155812-39jsda5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-39jsda5",
-				"updated": "20261207233911"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "主キーとテキストフィールドには、段落、見出し、リスト、引用、コード、数式、画像、ブロック参照などの書式付きコンテンツを保存できます。各ビュー、項目の詳細、リレーション、ロールアップには書式が反映されます。検索、絞り込み、並べ替え、プレーンテキストのコピーでは文字列を使います。読み取り専用の文書では、テーブルまたはリストビューの空でないテキストセルをクリックすると、プレーンテキストも書式付きテキストもダイアログで全文を読めます。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-tvghcy0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-tvghcy0",
-				"updated": "20261203142941"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップのテーブルやリストでは、主キーまたはテキストのセルを選択し、そのまま入力を始めます。Enter で段落やリスト項目を追加し、Shift+Enter で段落内を改行します。Ctrl+Enter（macOS は Cmd+Enter）で保存して閉じます。範囲入力の場合は次のセルに進みます。フィールド内の画像をダブルクリックすると、同じフィールドの画像を順にプレビューできます。見出しを段落に戻すには、見出し内の文字を選択し、フローティングツールバーの見出しアイコンをクリックして段落ブロックを選びます。モバイルでは、見出し内にカーソルを置き、キーボードのツールバーにあるブロックアイコンをタップして選ぶこともできます。"
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-lj4w3r8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-lj4w3r8",
-				"updated": "20261110155812"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "紐付けた主キーを編集しても、データベースでの表示だけが変わり、原文はそのままです。表示用の文字を消すと、元のタイトルや段落の変更が、対応するインライン書式も含めて再び反映されます。紐付けの設定、変更、解除をしても項目 ID は変わりません。未対応のブロック構造は保存できず、保存に失敗した場合は下書きが残ります。"
-				}
-			]
-		},
-		{
-			"ID": "20261110155812-eppwtdz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261110155812-eppwtdz",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "複数の端末で使う前に、ワークスペースをバックアップし、各端末の SiYuan が必要な形式に対応していることを確認してください。書式付きの主キーを保存すると、そのデータベースは形式 16 に更新されます。テキストフィールドに初めてインライン画像を保存すると形式 17 になります。古いデータベースを開いただけでは更新されません。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-92xb4o8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-92xb4o8",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "対応していない旧バージョンでは開けません。元に戻すには更新前の完全なスナップショットを復元します。フィールド内の画像や参照にも、そのノートブックのアクセス制限が適用されます。"
 				}
 			]
 		}

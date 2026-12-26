@@ -6,7 +6,7 @@
 		"id": "20240119205452-o8xp4ve",
 		"title": "忽略索引",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -55,12 +55,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119205942-35rq58s",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "按文件路径排除文档"
 				}
 			]
 		},
@@ -84,6 +84,58 @@
 				{
 					"Type": "NodeText",
 					"Data": "，每行写一条要忽略的路径。可以使用 gitignore 语法。请把示例中的笔记本和文档 ID 换成自己的。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-lrswdtj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-lrswdtj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "路径从工作空间的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目录算起。子文档的路径中还要写出各级上级文档的 ID。可用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201222093044-rx4zjoy",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "SQL 索引表"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "box"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 拼出完整路径。"
 				}
 			]
 		},

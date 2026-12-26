@@ -6,35 +6,49 @@
 		"id": "20230802114825-2jkkct7",
 		"title": "Inbox",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230802114900-1zcvrjv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230802114900-1zcvrjv",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Overview"
-				}
-			]
-		},
 		{
 			"ID": "20230802114900-tff1e21",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230802114900-tff1e21",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Save material you want to sort later to your cloud inbox. Back in SiYuan, choose a destination notebook or parent document for each item."
+					"Data": "Use the inbox to save material for later with a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210808180303-v9awwp0",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "cloud subscription"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". On desktop, open it with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " on macOS)."
 				}
 			]
 		},
@@ -43,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-pzgu6rl",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -58,39 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-az5sa5n",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Inbox"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "6"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "). Choose "
+					"Data": "To create a separate document for each item, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,16 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from an item’s menu and select a notebook or parent document. Each item becomes a new document. If a recent item is missing, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Refresh"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"Data": " in the item menu and choose a notebook or parent document. You can move several items together."
 				}
 			]
 		},
@@ -117,12 +95,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-yvtfp9w",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To append the content to an open, editable document, choose "
+					"Data": "To combine items in one note, open an editable document and choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -131,51 +109,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Both actions remove the original item from the cloud inbox once the transfer succeeds."
+					"Data": ". SiYuan appends each item to the end of the document and turns its title into a level-one heading."
 				}
 			]
 		},
 		{
-			"ID": "20230802115337-7ehbupv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230802115337-7ehbupv",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Send items to your inbox"
-				}
-			]
-		},
-		{
-			"ID": "20230802114928-gcmnpw5",
+			"ID": "20261226081200-0kzl01h",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230802114928-gcmnpw5",
-				"updated": "20240508010253"
+				"id": "20261226081200-0kzl01h",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "With a subscription, you can send items to your inbox through the API."
+					"Data": "Both actions remove successfully transferred items from the cloud inbox. If a batch stops partway through, check the destination and the remaining items before continuing."
 				}
 			]
 		},
 		{
 			"ID": "20230802114913-l5bxvst",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230802114913-l5bxvst",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Send via the API"
+					"Data": "Send items through the API"
 				}
 			]
 		},
@@ -185,101 +148,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230802114940-rxa544n",
-				"updated": "20230802114940"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20230802114940-o6vf7yb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230802114940-o6vf7yb",
-						"updated": "20230802114940"
-					},
-					"Children": [
-						{
-							"ID": "20230802114940-5ig0gfm",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230802114940-5ig0gfm",
-								"updated": "20230802115054"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "POST "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "https://liuyun.io/apis/siyuan/inbox/addCloudShorthand"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20230802114940-shylzs1",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230802114940-shylzs1",
-						"updated": "20230802114940"
-					},
-					"Children": [
-						{
-							"ID": "20230802114940-jsg0fq5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230802114940-jsg0fq5",
-								"updated": "20230802114940"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Example request body"
-								}
-							]
-						},
-						{
-							"ID": "20230802114940-vnx4oi9",
-							"Type": "NodeCodeBlock",
-							"IsFencedCodeBlock": true,
-							"Properties": {
-								"id": "20230802114940-vnx4oi9",
-								"updated": "20230802114940"
-							},
-							"Children": [
-								{
-									"Type": "NodeCodeBlockFenceOpenMarker",
-									"Data": "```"
-								},
-								{
-									"Type": "NodeCodeBlockFenceInfoMarker",
-									"CodeBlockInfo": "anNvbg=="
-								},
-								{
-									"Type": "NodeCodeBlockCode",
-									"Data": "{\n    \"title\": \"A simple text title\",\n    \"content\": \"Content with **Markdown**.\"\n}\n"
-								},
-								{
-									"Type": "NodeCodeBlockFenceCloseMarker",
-									"Data": "```"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20230802114940-z2139xt",
 					"Type": "NodeListItem",
@@ -289,7 +160,7 @@
 					},
 					"Properties": {
 						"id": "20230802114940-z2139xt",
-						"updated": "20230802114940"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -297,22 +168,32 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230802114940-r5paolz",
-								"updated": "20230802115200"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Get your API token from "
+									"Data": "Get the cloud account token from "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "a",
 									"TextMarkAHref": "https://liuyun.io/settings/account",
-									"TextMarkTextContent": "LiuYun - Settings - Account"
+									"TextMarkTextContent": "LiuYun"
 								},
 								{
 									"Type": "NodeText",
-									"Data": ". Set the HTTP "
+									"Data": " or "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://ld246.com/settings/account",
+									"TextMarkTextContent": "LianDi"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " using the account linked to your inbox. Send requests to the matching site. Set the "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -330,46 +211,126 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": ", preserving capitalization and spaces"
+									"Data": ", keeping the lowercase prefix and space. The kernel token cannot authenticate these requests"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20230802115301-5syqyra",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230802115301-5syqyra",
-				"updated": "20230802115307"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
+					"ID": "20230802114940-o6vf7yb",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230802114940-o6vf7yb",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20230802114940-5ig0gfm",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230802114940-5ig0gfm",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "POST "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "https://liuyun.io/apis/siyuan/inbox/addCloudShorthand"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " (LiuYun)"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " or "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "https://ld246.com/apis/siyuan/inbox/addCloudShorthand"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " (LianDi)"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": "​:"
-				}
-			]
-		},
-		{
-			"ID": "20230802115301-qo09t8m",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230802115301-qo09t8m",
-				"updated": "20230802115314"
-			},
-			"Children": [
+					"ID": "20230802114940-shylzs1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230802114940-shylzs1",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20230802114940-jsg0fq5",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230802114940-jsg0fq5",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Use a JSON request body. The "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "content"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " field accepts Markdown"
+								}
+							]
+						},
+						{
+							"ID": "20230802114940-vnx4oi9",
+							"Type": "NodeCodeBlock",
+							"IsFencedCodeBlock": true,
+							"Properties": {
+								"id": "20230802114940-vnx4oi9",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeCodeBlockFenceOpenMarker",
+									"Data": "```"
+								},
+								{
+									"Type": "NodeCodeBlockFenceInfoMarker",
+									"CodeBlockInfo": "anNvbg=="
+								},
+								{
+									"Type": "NodeCodeBlockCode",
+									"Data": "{\n    \"title\": \"Reading notes\",\n    \"content\": \"Add this to **Book notes**.\"\n}\n"
+								},
+								{
+									"Type": "NodeCodeBlockFenceCloseMarker",
+									"Data": "```"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20230802115301-ebyp74j",
 					"Type": "NodeListItem",

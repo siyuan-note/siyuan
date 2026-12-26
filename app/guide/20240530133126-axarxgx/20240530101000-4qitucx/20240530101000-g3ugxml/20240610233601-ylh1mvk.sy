@@ -6,24 +6,9 @@
 		"id": "20240610233601-ylh1mvk",
 		"title": "サービスを公開",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260315160203-gp059wg",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260315160203-gp059wg",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20260315160203-7di44mu",
 			"Type": "NodeParagraph",
@@ -39,61 +24,21 @@
 			]
 		},
 		{
-			"ID": "20260315160203-o0mb6s0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"ID": "20260315160203-sh39px3",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260315160203-o0mb6s0",
-				"updated": "20261128154408"
+				"id": "20260315160203-sh39px3",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "制限を設定していない通常のノートブックは既定で公開されます。"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20260315160203-76kennn",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20260315160203-76kennn",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"ID": "20260315160203-7cgv07k",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160203-7cgv07k",
-						"updated": "20261128154408"
-					},
-					"Children": [
-						{
-							"ID": "20260315160203-sh39px3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160203-sh39px3",
-								"updated": "20261128154110"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "有効にする前に、下記のアクセス制御を確認してください。制限のない通常のノートブックは初期状態で公開されます。「非表示」は一覧から隠すだけで、リンクを持つ人はアクセスできます。暗号化ノートブックはロック解除済みでも公開されません"
-								}
-							]
-						}
-					]
+					"Data": " サービスを有効にする前に公開範囲を確認してください。「非表示」でもリンクを知っている人は閲覧できます。暗号化されたノートブックはロックを解除しても公開されません。"
 				}
 			]
 		},
@@ -103,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613195435-0hujlqb",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -127,286 +72,199 @@
 			]
 		},
 		{
-			"ID": "20260613195435-kau66hv",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260613195435-febaxik",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613195435-kau66hv",
-				"updated": "20261016191345"
+				"id": "20260613195435-febaxik",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260613195435-392n2ak",
+					"Type": "NodeText",
+					"Data": "ドキュメントツリーでノートブックまたはドキュメントの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "公開アクセス制御"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を開き、公開範囲を設定します。"
+				}
+			]
+		},
+		{
+			"ID": "20260613195435-deum7gm",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20260613195435-deum7gm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"ID": "20260613195435-m656vly",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195435-392n2ak",
+						"id": "20260613195435-m656vly",
 						"updated": "20260613195435"
 					},
 					"Children": [
 						{
-							"ID": "20260613195435-febaxik",
+							"ID": "20260613195435-2fdt3qi",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195435-febaxik",
+								"id": "20260613195435-2fdt3qi",
 								"updated": "20260613195435"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ドキュメントツリーの「その他」から「公開アクセス制御」を選びます"
+									"Data": "🌐「公開」は一覧に表示され、個別のパスワードは不要です"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613195435-tnmrxr8",
+					"ID": "20260613195435-py5s929",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195435-tnmrxr8",
+						"id": "20260613195435-py5s929",
 						"updated": "20260613195435"
 					},
 					"Children": [
 						{
-							"ID": "20260613195435-lehnw7e",
+							"ID": "20260613195435-xtvcqek",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195435-lehnw7e",
+								"id": "20260613195435-xtvcqek",
 								"updated": "20260613195435"
 							},
 							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "アクセスレベル"
-								},
 								{
 									"Type": "NodeText",
-									"Data": "："
-								}
-							]
-						},
-						{
-							"ID": "20260613195435-deum7gm",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20260613195435-deum7gm",
-								"updated": "20260613195435"
-							},
-							"Children": [
-								{
-									"ID": "20260613195435-m656vly",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195435-m656vly",
-										"updated": "20260613195435"
-									},
-									"Children": [
-										{
-											"ID": "20260613195435-2fdt3qi",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195435-2fdt3qi",
-												"updated": "20260613195435"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🌐「公開」は一覧に表示され、個別のパスワードは不要です"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195435-py5s929",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195435-py5s929",
-										"updated": "20260613195435"
-									},
-									"Children": [
-										{
-											"ID": "20260613195435-xtvcqek",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195435-xtvcqek",
-												"updated": "20260613195435"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🔒「保護」は一覧に表示され、開くにはパスワードが必要です"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195435-0yg3ax6",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195435-0yg3ax6",
-										"updated": "20260613195435"
-									},
-									"Children": [
-										{
-											"ID": "20260613195435-brn4j4x",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195435-brn4j4x",
-												"updated": "20260613195435"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "👻「非表示」は一覧に出ませんが、リンクから開けます"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195435-yh2ibga",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195435-yh2ibga",
-										"updated": "20260613195435"
-									},
-									"Children": [
-										{
-											"ID": "20260613195435-ufsc7c3",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195435-ufsc7c3",
-												"updated": "20260613195435"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🤫「非公開」は一覧に出ず、開くにはリンクとパスワードの両方が必要です"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20260613195435-x8y7izf",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20260613195435-x8y7izf",
-										"updated": "20260613195435"
-									},
-									"Children": [
-										{
-											"ID": "20260613195435-tim7euq",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20260613195435-tim7euq",
-												"updated": "20260613195435"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🚫「禁止」は公開されず、リンクがあっても開けません"
-												}
-											]
-										}
-									]
+									"Data": "🔒「保護」は一覧に表示され、開くにはパスワードが必要です"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613195435-67o7gxg",
+					"ID": "20260613195435-0yg3ax6",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195435-67o7gxg",
+						"id": "20260613195435-0yg3ax6",
 						"updated": "20260613195435"
 					},
 					"Children": [
 						{
-							"ID": "20260613195435-3rl2m4g",
+							"ID": "20260613195435-brn4j4x",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195435-3rl2m4g",
+								"id": "20260613195435-brn4j4x",
 								"updated": "20260613195435"
 							},
 							"Children": [
 								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "パスワード設定"
-								},
-								{
 									"Type": "NodeText",
-									"Data": "：パスワードが必要なアクセスレベルを選択した場合、ダイアログでパスワードを設定"
+									"Data": "👻「非表示」は一覧に出ませんが、リンクから開けます"
 								}
 							]
 						}
 					]
 				},
 				{
-					"ID": "20260613195435-1e5w8i4",
+					"ID": "20260613195435-yh2ibga",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20260613195435-1e5w8i4",
-						"updated": "20261016191345"
+						"id": "20260613195435-yh2ibga",
+						"updated": "20260613195435"
 					},
 					"Children": [
 						{
-							"ID": "20260613195435-g768weo",
+							"ID": "20260613195435-ufsc7c3",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20260613195435-g768weo",
-								"updated": "20261016191345"
+								"id": "20260613195435-ufsc7c3",
+								"updated": "20260613195435"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "親文書やノートブックのパスワード、非表示、公開禁止の設定も適用されます。上位の設定も確認してください"
+									"Data": "🤫「非公開」は一覧に出ず、開くにはリンクとパスワードの両方が必要です"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20260613195435-x8y7izf",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260613195435-x8y7izf",
+						"updated": "20260613195435"
+					},
+					"Children": [
+						{
+							"ID": "20260613195435-tim7euq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20260613195435-tim7euq",
+								"updated": "20260613195435"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "🚫「禁止」は公開されず、リンクがあっても開けません"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20260613195435-g768weo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613195435-g768weo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "「保護」または「非公開」にはパスワードを設定します。上位のドキュメントやノートブックで設定したパスワード、非表示、公開禁止の制限も引き継がれます。"
 				}
 			]
 		},
@@ -416,275 +274,133 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260315160203-l0m0q2g",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "利用方法"
+					"Data": "公開ポートとサイトのパスワード"
 				}
 			]
 		},
 		{
-			"ID": "20260315160203-kmbr9ic",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20260315160203-zxnr2s3",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260315160203-kmbr9ic",
-				"updated": "20261128154408"
+				"id": "20260315160203-zxnr2s3",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20260315160203-ugghh1z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160203-ugghh1z",
-						"updated": "20261024163013"
-					},
-					"Children": [
-						{
-							"ID": "20260315160203-zxnr2s3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160203-zxnr2s3",
-								"updated": "20261024163013"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "認証"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "公開"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を開きます"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
 				},
 				{
-					"ID": "20260315160203-wpb8mft",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160203-wpb8mft",
-						"updated": "20260315160458"
-					},
-					"Children": [
-						{
-							"ID": "20260315160203-t62ktxr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160203-t62ktxr",
-								"updated": "20260315160458"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "サービスポート"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を確認します"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
-					"ID": "20260315160203-ws1iee3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160203-ws1iee3",
-						"updated": "20260918190000"
-					},
-					"Children": [
-						{
-							"ID": "20260315160203-aarfptq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160203-aarfptq",
-								"updated": "20260918190000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "既定のポートは "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " です。Docker では通常のサーバーポートに加え、公開用に固定ポートを割り当てます。たとえばコンテナ作成時に "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "-p 6808:6808"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を追加します。左側が閲覧者の使うホストのポートで、右側はコンテナ内の公開サービスのポートに合わせます"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "認証"
 				},
 				{
-					"ID": "20260315160203-f2zv2gp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160203-f2zv2gp",
-						"updated": "20260315160459"
-					},
-					"Children": [
-						{
-							"ID": "20260315160203-95tqotk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160203-95tqotk",
-								"updated": "20260315160459"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "0"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を指定するとポートがランダムに決まるため、ポートを固定する Docker 環境では使わないでください"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
-					"ID": "20260315160203-f3fj1m0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160203-f3fj1m0",
-						"updated": "20261128154408"
-					},
-					"Children": [
-						{
-							"ID": "20260315160203-scvg9m1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160203-scvg9m1",
-								"updated": "20260613195433"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "サイト全体にパスワードを設定するには、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "サービスの基本認証"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を有効にして "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "認証アカウント"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を追加します。閲覧者は"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Authentication#basic_%E8%AA%8D%E8%A8%BC%E6%96%B9%E5%BC%8F",
-									"TextMarkTextContent": "Basic 認証方式"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "でユーザー名とパスワードを入力します"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "公開"
 				},
 				{
-					"ID": "20260315160203-vdn5uhk",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260315160203-vdn5uhk",
-						"updated": "20260315160500"
-					},
-					"Children": [
-						{
-							"ID": "20260315160203-nsbl4jk",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260315160203-nsbl4jk",
-								"updated": "20260315160500"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "サービスを公開"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を有効にします"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " で公開サービスを設定します。既定のポートは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " です。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "0"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を指定すると空きポートが自動的に選ばれます。Docker では固定ポートを指定し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のように"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128145848-zrffkrp",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "個別に割り当てます"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20260315160203-scvg9m1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260315160203-scvg9m1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "サイト全体にパスワードを設定するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "サービスの基本認証"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にして "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "認証アカウント"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を追加します。閲覧者は"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://developer.mozilla.org/ja/docs/Web/HTTP/Guides/Authentication#basic_%E8%AA%8D%E8%A8%BC%E6%96%B9%E5%BC%8F",
+					"TextMarkTextContent": "Basic 認証方式"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "でユーザー名とパスワードを入力します"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -707,12 +423,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-wg541jl",
-				"updated": "20261211131818"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：公開画面の表示と検索"
+					"Data": "閲覧者に表示される内容"
 				}
 			],
 			"HeadingLevel": 2

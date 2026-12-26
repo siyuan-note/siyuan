@@ -1,0 +1,1139 @@
+{
+	"ID": "20261226081200-09rtxg4",
+	"Type": "NodeDocument",
+	"Spec": "2",
+	"Properties": {
+		"icon": "2699",
+		"title": "Database automations",
+		"type": "doc",
+		"id": "20261226081200-09rtxg4",
+		"updated": "20261226081200"
+	},
+	"Children": [
+		{
+			"ID": "20261024163013-narckt9",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-narckt9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Configure a rule"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-5by05dc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-5by05dc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Automations"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in a database view to run actions when an entry is added or a field changes. All views and mirrors share the rules. New rules start disabled. Set the trigger, conditions, and actions before enabling a rule."
+				}
+			]
+		},
+		{
+			"ID": "20261016113125-e9334a5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016113125-e9334a5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, add a date field called Finished to your reading list. Watch Reading status. If it changes to Read and Finished is empty, set Finished to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Trigger time"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". This keeps the first date even if you reread the book. To add notes tagged “To read” to the list, see "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261226081200-0ur3d1q",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Collect blocks automatically"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-343hmt7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-343hmt7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a field is deleted or changes type, or the target database is deleted, the next write saves your edit and pauses the affected rules with an explanation. Fix and re-enable them. For automatic rules without network requests, a locked database, failed authentication, damaged data, or a failed write rolls back the edit and the actions together."
+				}
+			]
+		},
+		{
+			"ID": "20261017202044-s3bkzez",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261017202044-s3bkzez",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Success notifications count entries actually added, updated, or collected. Changing several fields in one entry counts once. Turning off notifications keeps the rule running and errors visible."
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-y4ij593",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-y4ij593",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Triggers"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-ayryj7q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-ayryj7q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose an event, such as adding an entry or changing a field. Watch a specific field or any editable field. Writing the same value again does not trigger the rule. If you set conditions, SiYuan checks them against the entry after the change."
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-29a3zep",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-29a3zep",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Actions and values"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-hrqksxn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-hrqksxn",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Each rule can run several actions in order. Choose the operation and its target, then add the fields to set and their value sources. Editing supports the triggering item, related items, or items matching filters in a selected database."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-og3pxc9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-og3pxc9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Conditions inside an action filter the items to modify, not the triggering item; empty target conditions match all items in that target. Adding creates an unbound item in this or another database."
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-x0qa1o9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-x0qa1o9",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Action values can use a fixed value, a source field of a compatible type, the trigger time, a relation to the triggering item, or a calculated template. Trigger time applies to date fields; triggering-item relations require a relation field pointing to the source database. Editing primary text preserves the existing binding and icon."
+				}
+			]
+		},
+		{
+			"ID": "20261222091251-1dlw7bs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222091251-1dlw7bs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "By default, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Primary key icon"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " changes only unbound entries. With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Also update icons of bound documents and blocks"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " enabled, the source icon changes in every database bound to that document or block."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-aksjfz7",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-aksjfz7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Track each work session"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-s9ne4gk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-s9ne4gk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, create a two-way relation between a task database and a time-log database. When a task status changes to In progress, add a log with its start date set to the trigger time and its relation set to the triggering task. When the status changes to Done, edit related logs whose end date is empty and set that date to the trigger time."
+				}
+			]
+		},
+		{
+			"ID": "20261024163013-wiw3yku",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024163013-wiw3yku",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Set values with templates"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261016165601-kcsjytv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-kcsjytv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose Template as the value source to edit a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{...}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " template inline. Editing a template pauses the rule; enable it again after editing. Every editable field supports templates; computed fields such as creation time, update time, row number, rollup, and template fields cannot be assigned. Primary fields retain their existing binding."
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-v82xurl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-v82xurl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, when a watering task is completed, add the next task and set its date to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is fixed to the trigger time, and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate 0 0 7"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " advances seven calendar days. The rule saves the frontend time zone when templates are first used and keeps that zone across devices."
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-r1dfdx7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-r1dfdx7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "field \"fieldID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " reads a source item's stored value; dates support "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "AddDate"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Renaming a field does not change its ID reference. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "value \"fieldID\""
+				},
+				{
+					"Type": "NodeText",
+					"Data": " reads a structured payload, and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " outputs JSON. For example, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{toJson (dateAdd 0 0 (int (field \"intervalFieldID\")) (value \"fieldID\"))}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " advances both ends of a date range while preserving its date-only or specific-time setting. The number field supplies the interval in days. The conversion drops the fractional part, so 7.5 advances the range by 7 days."
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-l1uq6e6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-l1uq6e6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Text, URL, email, and phone fields use text. Numbers must be finite, and checkboxes use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "true"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "false"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Dates accept ISO dates, date-times, or date payload JSON. Select uses an existing option name; multi-select uses a JSON array of names or option objects. Relations use existing item ID arrays; assets and locations use their existing payload JSON. Templates do not create options, related items, or assets."
+				}
+			]
+		},
+		{
+			"ID": "20261016165601-tphvdoa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016165601-tphvdoa",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Expand Data used for preview, select an actual example entry, and adjust the preview date or referenced fields before viewing the result. These inputs do not modify entries. Empty output clears the field; in automatic rules without HTTP, missing variables, empty source dates, invalid types, or invalid references roll back the triggering edit and all actions."
+				}
+			]
+		},
+		{
+			"ID": "20261024161816-coesny2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161816-coesny2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The rule writes the result when it runs. Redo uses the saved result. Templates cannot use SQL, files, loops or recursion. Source is limited to 8 KiB. Each field’s input and output are limited to 64 KiB each."
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-cjr8luh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261108182000-cjr8luh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Manual execution"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261108182000-ggfyqb8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-ggfyqb8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Manual"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", add an edit-field action targeting an ordinary field, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and enable the rule. Press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Run now"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to process all saved rows matching the rule conditions. Results remain available offline and reopening the database does not fetch them again. Scheduled execution is not provided."
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-w2cs6vs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-w2cs6vs",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A manual rule can use httpGet and fromJson in .action{...} expressions. For example, this writes the returned slideshow title to a text field:"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-362kkdg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-362kkdg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{$r := httpGet \"https://httpbingo.org/json\"}.action{(fromJson $r.body).slideshow.title}"
+				}
+			]
+		},
+		{
+			"ID": "20261108182000-i0uewmx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108182000-i0uewmx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Approve network access in the current window. A lasting permission applies to the saved version of the rule and can be revoked in Automations. All actions for one entry use the same data and either succeed together or leave that entry unchanged. Other entries are unaffected. SiYuan discards stale results if a database changes during a request. Undo and redo reuse the saved results. Batches share the template HTTP limits and a combined limit of 1,000 field updates and new entries per run. Manual templates have no field preview."
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-hyg3j9f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-hyg3j9f",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Execution displays saved, failed, remaining and skipped counts, with an expandable failure list. Retry failed and remaining entries continues only those entries; it does not repeat successful additions. Batches share request, response-size, elapsed-time and write limits. Reaching a limit, denying permission or closing the panel stops further work and preserves committed results. Explicit retry starts a new budget round. A lost response is checked through progress before any further writes. Progress is bound to the current main window for fifteen minutes and is cleared when notebooks begin locking. Check saved values before restarting after progress expires."
+				}
+			]
+		},
+		{
+			"ID": "20261109112907-pq3tbas",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109112907-pq3tbas",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A checkbox can serve as a refresh switch: watch its changes, require it to be checked, and save HTTP results together with clearing the checkbox. A successful result does not trigger another automation. On failure the checkbox and old results remain unchanged; uncheck and check it again to trigger another attempt."
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-ys4550m",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261109002000-ys4550m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Automatic HTTP and formatting functions"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261109002000-xsz4h51",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-xsz4h51",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For item-added and field-changed triggers, a rule containing httpGet runs all its actions after the edit is saved. Continuous edits in one database are combined, and the current window handles network confirmation. Failure preserves the saved edit and previous results; changes to a database used by the execution discard stale results. Results are saved together as a separate undo step. Undoing the result keeps the input edit; undoing again reverts that edit. Redo reuses saved results without HTTP, and result writes do not trigger other automations. Without an interactive window, API writes save their edits without running rules that contain HTTP. Scheduled execution is not provided."
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-o3lyz6m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-o3lyz6m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Automation templates support "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "urlquery"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "toString"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "fromJson"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". With "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "printf"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", use common format verbs and fixed widths and precision within the allowed limits. Dynamic width ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "*"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") and argument indexes are unsupported. Pass "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "dict"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " complete pairs with string keys. Each helper accepts up to 64 arguments. Serialized input and string output are each limited to 64 KiB."
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-jr9ehz4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-jr9ehz4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For example, construct a URL from a source field (replace FIELD_ID with its field ID):"
+				}
+			]
+		},
+		{
+			"ID": "20261109002000-0vr0465",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261109002000-0vr0465",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".action{printf \"https://example.com?q=%s\" (urlquery (field \"FIELD_ID\"))}"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-qsam7m8",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261016174753-qsam7m8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Template examples"
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-9j350k4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-9j350k4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Copy a complete example into the template editor. "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "FIELD_ID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is a placeholder: replace it with the source field ID in the triggering item's database, not the field name. When copying a field, use matching source and target types. When copying relations, both relation fields must also point to the same database."
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-knf2f34",
+			"Type": "NodeTable",
+			"TableAligns": [
+				0,
+				0
+			],
+			"Properties": {
+				"id": "20261016174753-knf2f34",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Use"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Template content"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Date: trigger day"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{now | date \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Date: seven days after the trigger"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{((now).AddDate 0 0 7).Format \"2006-01-02\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Date: move a source date or range forward seven days, preserving time settings"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (dateAdd 0 0 7 (value \"FIELD_ID\"))}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Text, primary, URL, email, or phone: copy a source field"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Text or primary: append a suffix to source text"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{field \"FIELD_ID\"} (next)"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Number: add one to the source number, including decimals"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{addf (field \"FIELD_ID\") 1}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Checkbox: invert the source value"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{not (field \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Select: use an existing option"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "Done"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Multi-select: use two existing options"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "[\"Work\",\"Important\"]"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Date, multi-select, relation, asset, or location: copy a source field of the same type"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".action{toJson (value \"FIELD_ID\")}"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261016174753-dmprrcl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261016174753-dmprrcl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Keep the date format "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "2006-01-02"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as written. For select and multi-select fields, use option names that already exist in the destination field. Where a preview is available, check the result before enabling the rule."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-dnilvbf",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261024164212-dnilvbf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Execution, undo, and compatibility"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261002224707-ri3sf0d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-ri3sf0d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Automatic actions without HTTP and the original edit are undone and redone together, and both roll back if execution fails. Redo retains the original item IDs and timestamps. Automatic actions do not trigger other rules. Imports, sync, history restoration, and undo replay do not trigger rules again; ordinary API writes trigger rules but do not create editor undo entries."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " Rules containing HTTP run after the edit is saved and create a separate undo step; failure preserves the saved edit. See “Automatic HTTP and formatting functions”."
+				}
+			]
+		},
+		{
+			"ID": "20261002224707-cvkf5jx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261002224707-cvkf5jx",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Encrypted databases can only act on databases in the same encrypted notebook. Unlock the notebook first. If a target database or field is unavailable, correct or pause the rule. Copying a database preserves its rules in a paused state; check their targets and relation fields before enabling them."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-fmdoino",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fmdoino",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If you use the database on several devices, update SiYuan on each one before saving rules that use new features. Newer versions can read older rules. A version that doesn’t support the saved rules leaves the database unopened and unchanged."
+				}
+			]
+		}
+	]
+}

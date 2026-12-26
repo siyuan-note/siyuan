@@ -7,7 +7,7 @@
 		"id": "20211226121232-23s79xr",
 		"title": "雲端服務",
 		"type": "doc",
-		"updated": "20240508011443"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -30,7 +30,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230627214440-h0iez4q",
-				"updated": "20240508011443"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -133,7 +133,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230627214619-snofbrm"
+						"id": "20230627214619-snofbrm",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -141,7 +142,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230627214619-wc9toen",
-								"updated": "20230627214629"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -149,7 +150,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211226121332-irgblss",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "資料文件圖庫"
+									"TextMarkTextContent": "資源檔案圖床"
 								}
 							]
 						}
@@ -164,7 +165,7 @@
 					},
 					"Properties": {
 						"id": "20240508011443-qfxem3n",
-						"updated": "20240508011443"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -172,7 +173,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508011443-l0vn0ye",
-								"updated": "20240508011443"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -180,7 +181,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240508010647-8nuyk31",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "收集箱"
+									"TextMarkTextContent": "收件箱"
 								}
 							]
 						}

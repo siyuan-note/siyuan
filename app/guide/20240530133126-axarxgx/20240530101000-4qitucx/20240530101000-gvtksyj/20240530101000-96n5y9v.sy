@@ -7,25 +7,9 @@
 		"id": "20240530101000-96n5y9v",
 		"title": "コンテンツブロックの紹介",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-6twvrmm",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-dtkix1p",
-				"id": "20240530101000-6twvrmm",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "コンテンツブロックの定義"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-a5adnxo",
 			"Type": "NodeParagraph",
@@ -41,22 +25,6 @@
 			]
 		},
 		{
-			"ID": "20240530101000-abjdtfa",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-at8899i",
-				"id": "20240530101000-abjdtfa",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "コンテンツブロックの種類"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-r951ojk",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -68,21 +36,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "本文で新しい段落を始めると、段落ブロックができます。たとえば議事録では、議題ごとに段落を分けられます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-zacsv9a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-tgz6wto",
-				"id": "20240530101000-zacsv9a",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "見出しで章を分け、箇条書きで要点を並べ、番号付きリストで手順を示せます。値を比較するには表、原文を引用するには引用ブロックが向いています。"
 				}
 			]
 		},
@@ -176,7 +129,7 @@
 			"Properties": {
 				"ID": "20240530101000-8pqai5f",
 				"id": "20240530101000-48s3dyy",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -260,30 +213,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " を有効にすると、名前、エイリアス、メモがエディタに表示されます。ドキュメントブロックに名前またはメモを設定すると、ドキュメントツリーでそのドキュメントにマウスカーソルを合わせて確認できます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-194ws7l",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ffge784",
-				"id": "20240530101000-194ws7l",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​:"
 				}
 			]
 		},
@@ -397,14 +326,6 @@
 					]
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-2i0daz8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-wvedwub",
-				"id": "20240530101000-2i0daz8"
-			}
 		},
 		{
 			"ID": "20261128142011-ze850mw",

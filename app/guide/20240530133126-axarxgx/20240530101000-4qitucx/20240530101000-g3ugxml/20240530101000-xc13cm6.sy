@@ -7,7 +7,7 @@
 		"id": "20240530101000-xc13cm6",
 		"title": "ブックマークとタグ",
 		"type": "doc",
-		"updated": "20261128142011"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -31,7 +31,7 @@
 			"Properties": {
 				"ID": "20240530101000-pvnwpym",
 				"id": "20240530101000-hprjkt6",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -60,48 +60,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-knmtutw",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ブックマークしたブロックはブックマークパネルに表示されます（"
+					"Data": "ブックマークパネルは "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Alt"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "+"
+					"Data": "（macOS では "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃3"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "、macOS では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "Control"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "3"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）。解除するには、ブロックのブックマーク属性を空にするか、パネルの削除操作を使います。ブックマークだけが解除され、ブロックは削除されません。"
+					"Data": "）で開きます。ブックマーク属性を空にするか、パネルからブックマークを削除しても、元のブロックは残ります。"
 				}
 			]
 		},
@@ -112,12 +94,12 @@
 			"Properties": {
 				"ID": "20240530101000-jxde0hd",
 				"id": "20240530101000-hm4v83l",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグ"
+					"Data": "タグを付ける"
 				}
 			]
 		},
@@ -126,12 +108,48 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-83de1q1",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグを直接入力するには、エディターの設定でインラインタグ構文を有効にします。"
+					"Data": "入力したタグが通常の文字のままなら、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "エディタ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Markdown インライン構文"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "タグ構文"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が有効か確認してください。"
 				}
 			]
 		},
@@ -193,52 +211,104 @@
 			]
 		},
 		{
-			"ID": "20240530101000-hyy7lip",
+			"ID": "20261124191611-x4j8c1r",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20240530101000-hyy7lip",
-				"updated": "20260810212846"
+				"id": "20261124191611-x4j8c1r",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグパネル ("
+					"Data": "モバイルでは文書上部の "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
+					"TextMarkTextContent": "タグを追加"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​+"
+					"Data": " から文書全体にタグを付けられます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1n4imo5",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-1n4imo5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグが付いた内容を探す"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20240530101000-hyy7lip",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240530101000-hyy7lip",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグパネルを開きます（"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
+					"TextMarkTextContent": "Alt+4"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " / "
+					"Data": "、macOS では "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌃"
+					"TextMarkTextContent": "⌃4"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "+"
+					"Data": "）。既定ではタグをクリックするとグローバル検索が開きます。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "4"
+					"TextMarkTextContent": "Ctrl"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​) を開きます。タグをクリックすると、既定ではグローバル検索が開きます。"
+					"Data": "（macOS では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌘"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）を押しながら他のタグをクリックすると、組み合わせて検索できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-asrhtvf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-asrhtvf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "バックリンクを優先する場合は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -261,11 +331,20 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "動作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "タグのクリック動作"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でバックリンクを優先できます。もう一方の操作は "
+					"Data": " を変更します。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -283,48 +362,21 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "）を押しながらクリックするか、タグメニューから選びます。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "（macOS では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）を押しながらクリックすると検索条件に追加されます。タグを解除するには、タグの右クリックメニューやドロップダウンメニューから削除を選ぶか、コンテンツブロック内のタグを削除します。"
+					"Data": "）を押しながらクリックするともう一方の操作になります。タグのメニューからも選べます。"
 				}
 			]
 		},
 		{
-			"ID": "20261225090500-jo4cqmj",
+			"ID": "20261226081200-is0yere",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261225090500-jo4cqmj",
-				"updated": "20261225090500"
+				"id": "20261226081200-is0yere",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同じ設定で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "タグを参照として使用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を有効にすると、新しいインラインタグはタグの完全な名前と同名の文書を参照します。対象のノートブックに文書がない場合は事前参照となり、該当する文書が 1 件になると自動的にリンクされます。複数ある場合は事前参照パネルで選択できます。既存のタグと文書上部のタグもバックリンクに表示されますが、参照数には含まれません。フィルターの "
+					"Data": "タグのバックリンクには既存のタグや文書上部のタグも表示されます。フィルターメニューで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -333,16 +385,79 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で下位のタグも表示できます。特定の箇所だけ参照や事前参照を解除するには、そのタグのメニューで "
+					"Data": " を選ぶと下位のタグも表示されます。通常のタグはブロック参照の件数に含まれません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ner829r",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-ner829r",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグで文書を参照する"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261225090500-jo4cqmj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261225090500-jo4cqmj",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "通常のタグに変換"
+					"TextMarkTextContent": "エディタ"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選択します。タグのバックリンクには引き続き表示されますが、自動で文書にリンクされず、参照数にも含まれません。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "動作"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "タグを参照として使用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を有効にすると、新たに入力した行内タグが完全なタグ名で文書と結び付きます。対象ノートブックに同名の文書がなければ "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261219162727-w45pinl",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "事前参照"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " になり、該当する文書が 1 つになると自動で関連付けられます。"
 				}
 			]
 		},
@@ -351,35 +466,64 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261225090500-vlnx3uo",
-				"updated": "20261225090500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本文中のタグを編集すると、その箇所だけが変わります。同名の文書からリンク先を選ぶと、そのグループの同じタグの事前参照がすべてリンクされます。通常の事前参照は別に処理されます。タグの名前を変更すると、子タグも含めてリンク先の文書名が変わります。確定前に件数を確認してください。文書を削除するとタグは事前参照に戻り、再び自動でリンクされます。タグを削除しても文書は残ります。リンク先の文書のタイトルに書式がある場合、名前の変更はすべてキャンセルされます。参照を文書以外のブロックに移すと、タグ名は保持され、文書名による自動リンクは行われません。"
+					"Data": "同名の文書が複数ある場合は事前参照パネルで参照先を選びます。同じグループのそのタグの事前参照がすべて対象です。通常の事前参照は別に処理されます。"
 				}
 			]
 		},
 		{
-			"ID": "20261124191611-x4j8c1r",
+			"ID": "20261226081200-xmp3qj0",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261124191611-x4j8c1r",
-				"updated": "20261124191611"
+				"id": "20261226081200-xmp3qj0",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "モバイルでは文書上部の "
+					"Data": "1 か所だけ関連付けを解除するには、行内タグのメニューで "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "タグを追加"
+					"TextMarkTextContent": "通常のタグに変換"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から文書全体にタグを付けられます。"
+					"Data": " を選びます。タグのバックリンクには残りますが、自動では関連付けられません。文書以外のブロックに参照を移す場合も、元のタグ名を保ち、タイトルでの関連付けをやめます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ieelr2y",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-ieelr2y",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグの名前変更と削除"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261226081200-zdk1qcz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-zdk1qcz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "本文で行内タグを編集または削除すると、その箇所だけが変わります。"
 				}
 			]
 		},
@@ -407,27 +551,46 @@
 			]
 		},
 		{
+			"ID": "20261226081200-99jux6x",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-99jux6x",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグや子タグに関連付けられた文書のタイトルも変更されます。確定前に文書数を確認してください。関連するタイトルに 1 つでもリッチテキストが含まれていると、名前の変更全体が中止されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-n19zs8o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-n19zs8o",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグを削除しても文書は残ります。文書を削除するとタグによる参照は事前参照に戻り、後で再び自動的に関連付けられます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-stn83j3",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-0ao0iv9",
 				"id": "20240530101000-stn83j3",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "ブックマーク名とタグ名の制限"
 				}
 			]
 		},
@@ -622,12 +785,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-o7z8oon",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグの並べ替え参照"
+					"Data": "タグの並べ替え"
 				}
 			],
 			"HeadingLevel": 2

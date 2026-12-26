@@ -7,7 +7,7 @@
 		"id": "20240530101000-txrc7z1",
 		"title": "データ履歴",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -536,7 +536,7 @@
 			"Properties": {
 				"ID": "20240530101000-oseszzo",
 				"id": "20240530101000-ueeidu9",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -552,7 +552,7 @@
 			"Properties": {
 				"ID": "20240530101000-cx6826g",
 				"id": "20240530101000-6rh5qwn",
-				"updated": "20261016112108"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -568,7 +568,7 @@
 			"Properties": {
 				"ID": "20240530101000-yv055fx",
 				"id": "20240530101000-hah36a4",
-				"updated": "20261016112108"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -581,7 +581,7 @@
 					"Properties": {
 						"ID": "20240530101000-hddauoc",
 						"id": "20240530101000-squ7kgm",
-						"updated": "20261016112108"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -590,12 +590,21 @@
 							"Properties": {
 								"ID": "20240530101000-9j8nj4v",
 								"id": "20240530101000-52ypkox",
-								"updated": "20261016112108"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "10 分ごとに、その間に更新されたドキュメントとファイルのファイル履歴が生成されます。間隔は "
+									"Data": "変更のあったファイルの履歴は、既定で 10 分ごとに保存されます（"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "-update"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -631,7 +640,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " で変更でき、履歴フォルダーには -update サフィックスが付きます"
+									"Data": " で間隔を変更できます。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "0"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " にすると定期保存が無効になります"
 								}
 							]
 						}
@@ -686,7 +704,7 @@
 					"Properties": {
 						"ID": "20240530101000-8x2w1tz",
 						"id": "20240530101000-rmrvqaj",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -695,12 +713,12 @@
 							"Properties": {
 								"ID": "20240530101000-140fldu",
 								"id": "20240530101000-ootp0fd",
-								"updated": "20261016111431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "ノートブック、文書、アセットを削除したとき（"
+									"Data": "ノートブックやドキュメントを削除したとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -725,7 +743,7 @@
 					"Properties": {
 						"ID": "20240530101000-n2v3prc",
 						"id": "20240530101000-nsw3qba",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -734,7 +752,7 @@
 							"Properties": {
 								"ID": "20240530101000-ocqqrbu",
 								"id": "20240530101000-o3enksr",
-								"updated": "20261016111431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -742,11 +760,11 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-m2u22gy",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "参照されていないアセットをクリーンアップ"
+									"TextMarkTextContent": "未参照のアセット"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "を実行したとき（"
+									"Data": "やデータベースを削除したとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -817,7 +835,7 @@
 					"Properties": {
 						"ID": "20240530101000-kfdpb03",
 						"id": "20240530101000-f5ezqvt",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -826,12 +844,12 @@
 							"Properties": {
 								"ID": "20240530101000-8vx346d",
 								"id": "20240530101000-a27s3r5",
-								"updated": "20261016111431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "置換を実行したとき（"
+									"Data": "テキストの一括置換、アセットの名前変更、タグの削除、ブックマークの変更などでドキュメントを書き換えたとき（"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -894,7 +912,7 @@
 			"Properties": {
 				"ID": "20240530101000-e1mgcdp",
 				"id": "20240530101000-rwtz5xw",
-				"updated": "20261024163429"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1021,19 +1039,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261109120000-hist03a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261109120000-hist03a"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各時刻グループの右側には、現在の検索条件とフィルターに一致するファイル履歴の件数が表示されます。テキストの変更量ではありません。グループを展開して下端までスクロールすると、続きの履歴が自動的に読み込まれます。"
 				}
 			]
 		},
@@ -1616,7 +1621,7 @@
 			"Properties": {
 				"ID": "20240530101000-b78egg3",
 				"id": "20240530101000-sy5cmkg",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1632,12 +1637,12 @@
 			"Properties": {
 				"ID": "20240530101000-yai7awk",
 				"id": "20240530101000-0fn4grk",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "キーの初期化"
+					"Data": "スナップショットと同期に使うキーの設定"
 				}
 			]
 		},
@@ -1647,13 +1652,9 @@
 			"Properties": {
 				"ID": "20240530101000-9vfdxxy",
 				"id": "20240530101000-v6lz6cb",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "初めてスナップショットを利用する前に、"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1670,7 +1671,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で "
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データリポジトリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1679,22 +1689,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ を初期化します。このリポジトリキーは安全に保管してください。暗号化ノートブックのマスターパスワードやキーバックアップとは別のものです。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-yf14kh0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-99zkmv1",
-				"id": "20240530101000-yf14kh0",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "キーを初期化するには以下の 3 つの方法があります:"
+					"Data": " でキーを設定します。ノートを同期したり同じスナップショットを開いたりするには、すべての端末で同じキーを使います。暗号化ノートブックのマスターパスワードやキーバックアップとは別に、このキーも保管してください。"
 				}
 			]
 		},
@@ -1705,7 +1700,7 @@
 			"Properties": {
 				"ID": "20240530101000-vj3vv3w",
 				"id": "20240530101000-gohibke",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1718,7 +1713,7 @@
 					"Properties": {
 						"ID": "20240530101000-ayygazx",
 						"id": "20240530101000-b3p7k5c",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1727,12 +1722,12 @@
 							"Properties": {
 								"ID": "20240530101000-hrvjvex",
 								"id": "20240530101000-kr0aaxr",
-								"updated": "20261016111431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "ほかの端末にキーがある場合は、そのキーをコピーして "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1741,7 +1736,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: 他のデバイスからキー文字列を貼り付けてインポートします"
+									"Data": " で取り込みます"
 								}
 							]
 						}
@@ -1757,7 +1752,7 @@
 					"Properties": {
 						"ID": "20240530101000-u5kpk5a",
 						"id": "20240530101000-38mznxv",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1766,12 +1761,12 @@
 							"Properties": {
 								"ID": "20240530101000-2670e6t",
 								"id": "20240530101000-k6eqd7k",
-								"updated": "20261016111431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "初めて使う場合は、1 台だけで "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -1780,16 +1775,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: 乱数を基にキーを生成します。この方法は 1 台のデバイスで 1 度だけ実行する必要があり、その他のデバイスは "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "キーのインポート"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ を使用します"
+									"Data": " を選び、ほかの端末にはそのキーを取り込みます"
 								}
 							]
 						}
@@ -1805,7 +1791,7 @@
 					"Properties": {
 						"ID": "20240530101000-dbymsn1",
 						"id": "20240530101000-xx9uh19",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1814,13 +1800,9 @@
 							"Properties": {
 								"ID": "20240530101000-rdvwxsy",
 								"id": "20240530101000-hyatn42",
-								"updated": "20261016111431"
+								"updated": "20261226081200"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
@@ -1828,26 +1810,11 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: 入力されたパスワードを基にキーを生成します。この方法はすべてのデバイスで同じパスワードを使用する必要があります"
+									"Data": " を使う場合は、すべての端末で同じパスフレーズを入力します"
 								}
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-wuu2hjy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-rq56ys1",
-				"id": "20240530101000-wuu2hjy",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "複数の端末で同じスナップショットを同期したり開いたりするには、すべての端末で同じデータリポジトリキーを使います。"
 				}
 			]
 		},
@@ -1858,7 +1825,7 @@
 			"Properties": {
 				"ID": "20240530101000-bah2zqg",
 				"id": "20240530101000-16a1pk9",
-				"updated": "20261024203645"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1868,180 +1835,40 @@
 			]
 		},
 		{
-			"ID": "20240530101000-9jkq6qc",
-			"Type": "NodeList",
-			"ListData": {
-				"Typ": 1
-			},
-			"Properties": {
-				"ID": "20240530101000-dla9hqa",
-				"id": "20240530101000-9jkq6qc",
-				"updated": "20261016111431"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-0hg24mh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "MS4=",
-						"Num": 1
-					},
-					"Properties": {
-						"ID": "20240530101000-bqv9lib",
-						"id": "20240530101000-0hg24mh",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-z7obb6j",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-z7obb6j",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "メインメニューの "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "履歴"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ を選択するか "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Alt"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "H"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ を押してデータ履歴画面を開きます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-jr37vi0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"ID": "20240530101000-chofj36",
-						"id": "20240530101000-jr37vi0",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-07vkkdb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-iqeiomg",
-								"id": "20240530101000-07vkkdb",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "データスナップショット"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " に切り替えます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-hld8t5g",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
-					},
-					"Properties": {
-						"ID": "20240530101000-haztig0",
-						"id": "20240530101000-hld8t5g",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-vk9llu5",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-hpfbnh0",
-								"id": "20240530101000-vk9llu5",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "スナップショットの作成"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ をクリックし、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "スナップショットのメモ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ を入力して確認します"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-hz493jy",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-nugxbmj",
 				"id": "20240530101000-hz493jy",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "後でスナップショットを識別しやすいように詳しいメモを記入してください。ただし、メモはクリーンアップを防ぎません。長期保存が必要なスナップショットにはタグを付け、別途独立したバックアップも保持してください。"
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "履歴"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データスナップショット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で作成したスナップショットにメモを付けると後から探しやすくなります。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "メモを付けただけでは整理の対象になります。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 長く残すにはタグを付け、別途バックアップを作成してください。"
 				}
 			]
 		},
@@ -2188,7 +2015,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260914101605-9l0hxqv",
-				"updated": "20260914102430"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2205,7 +2032,7 @@
 			},
 			"Properties": {
 				"id": "20260914101605-ks5qp80",
-				"updated": "20260914101605"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2219,7 +2046,7 @@
 					},
 					"Properties": {
 						"id": "20260914101605-67khd7m",
-						"updated": "20260914101605"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2227,7 +2054,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260914101605-vxxgt5s",
-								"updated": "20260914101605"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2237,7 +2064,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " に切り替えて "
+									"Data": " - "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2246,37 +2073,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " をクリックすると、チェックボックスが表示されます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260914101605-dcof0xi",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "Mi4=",
-						"Num": 2
-					},
-					"Properties": {
-						"id": "20260914101605-dcof0xi",
-						"updated": "20260914101605"
-					},
-					"Children": [
-						{
-							"ID": "20260914101605-c6njrmc",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260914101605-c6njrmc",
-								"updated": "20260914101605"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "削除するローカルとクラウドのタグを選択します。各欄の "
+									"Data": " ではローカルとクラウドを別々に選択します。"
 								},
 								{
 									"Type": "NodeTextMark",
@@ -2285,7 +2082,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " はその欄の現在の一覧だけを選択し、下部にはそれぞれの選択数が表示されます"
+									"Data": " はその欄に表示中のタグだけが対象です"
 								}
 							]
 						}
@@ -2297,12 +2094,12 @@
 					"ListData": {
 						"Typ": 1,
 						"Delimiter": 46,
-						"Marker": "My4=",
-						"Num": 3
+						"Marker": "Mi4=",
+						"Num": 2
 					},
 					"Properties": {
 						"id": "20260914101605-lgitpso",
-						"updated": "20260914101605"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2310,7 +2107,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260914101605-hmc1zc8",
-								"updated": "20260914101605"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2320,64 +2117,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " をクリックし、ローカルとクラウドのタグ名と件数を確認して確定します。明示的に選択したタグだけが削除され、もう一方の同名タグは自動的には削除されません"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260914101605-frw218a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"Typ": 1,
-						"Delimiter": 46,
-						"Marker": "NC4=",
-						"Num": 4
-					},
-					"Properties": {
-						"id": "20260914101605-frw218a",
-						"updated": "20260914101605"
-					},
-					"Children": [
-						{
-							"ID": "20260914101605-6qkmvg3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20260914101605-6qkmvg3",
-								"updated": "20260914101605"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "結果を確認してください。失敗した項目や結果を確認できなかった項目は選択されたままなので、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "選択したタグを削除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " で再試行できます。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "選択を解除"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " は選択を解除し、"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "管理を終了"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " は一括管理を終了します"
+									"Data": " を実行する前に両方の名前と件数を確認します。もう一方にある未選択の同名タグは残ります。削除を確認できなかったタグは選択されたままなので再試行できます"
 								}
 							]
 						}
@@ -2390,12 +2130,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260914101605-vpeopah",
-				"updated": "20260914102430"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タグを削除してもスナップショットのデータはすぐには削除されず、リポジトリのクリーンアップも自動では実行されません。容量を解放するにはローカルのデータリポジトリを別途クリーンアップできます。クラウドの手動クリーンアップは、S3、WebDAV、ローカルファイルシステムの同期ストレージでのみ利用できます。"
+					"Data": "タグを削除してもスナップショットのデータは残ります。空き容量を増やすには別途"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-s265xty",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "スナップショットを整理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "します。"
 				}
 			]
 		},
@@ -2469,12 +2220,12 @@
 			"Properties": {
 				"ID": "20240530101000-aprvh1j",
 				"id": "20240530101000-s265xty",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データスナップショットのクリーンアップ"
+					"Data": "スナップショットの整理"
 				}
 			]
 		},
@@ -2483,12 +2234,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016111431-by0317h",
-				"updated": "20261024164212"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ローカルスナップショットは "
+					"Data": "ローカルの自動整理は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2511,25 +2262,31 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データリポジトリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
 					"TextMarkTextContent": "ローカルデータリポジトリのクリーンアップ"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の設定に従って自動的にクリーンアップされます。既定値は保持日数 180 日、1 日あたり 2 件です。保持期間内の過去の日付のスナップショットは 1 日あたりの件数に絞られ、当日分とタグなどの参照が指すスナップショットは自動削除から保護されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-giijo23",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-giijo23",
-				"updated": "20261024164212"
-			},
-			"Children": [
+					"Data": " で設定します。既定では過去 180 日間、1 日あたり最大 2 件を残します。当日の全スナップショット、最新版、タグ付きのものは保持されます。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-gc0tuyd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "クラウドバックアップ"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "すべてのスナップショットを 180 日間保持する保証ではなく、クラウドバックアップの保持方針とも異なります。以下の手動クリーンアップでは、この保持期間にかかわらず参照されていないスナップショットがすべて削除されます。"
+					"Data": "には別の保持ルールがあります。"
 				}
 			]
 		},
@@ -2540,7 +2297,7 @@
 			"Properties": {
 				"ID": "20240530101000-vbtv1hd",
 				"id": "20240530101000-bbjxq5g",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2553,7 +2310,7 @@
 					"Properties": {
 						"ID": "20240530101000-mjgjc3f",
 						"id": "20240530101000-vs81otl",
-						"updated": "20261016111431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2562,7 +2319,7 @@
 							"Properties": {
 								"ID": "20240530101000-a89jrx4",
 								"id": "20240530101000-gxszmrm",
-								"updated": "20261011203418"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2590,124 +2347,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " をクリックするか、"
+									"Data": " を実行するか、上記の設定から手動で整理します。"
 								},
 								{
 									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
+									"TextMarkType": "strong",
+									"TextMarkTextContent": "手動の場合、保持日数は適用されません。"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アカウントと同期"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ローカルデータリポジトリのクリーンアップ"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を開いて確定すると、ローカルの参照されていないスナップショットと関連するデータオブジェクトがすべて削除されます。参照されているスナップショットとは、repo/refs/ 配下の参照が指すものです："
-								}
-							]
-						},
-						{
-							"ID": "20240530101000-m6fk5hj",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"ID": "20240530101000-dkjantl",
-								"id": "20240530101000-m6fk5hj",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"ID": "20240530101000-ta2vblj",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"ID": "20240530101000-3b19hdr",
-										"id": "20240530101000-ta2vblj",
-										"updated": "20261016111431"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-1oyecpk",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-4nngh3f",
-												"id": "20240530101000-1oyecpk",
-												"updated": "20261016111431"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "latest"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​: これは常に最新のスナップショットを指しており、データの復元などに必要となるため消去されません"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20240530101000-cxqp7yv",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"ID": "20240530101000-ojyy9un",
-										"id": "20240530101000-cxqp7yv",
-										"updated": "20261016111431"
-									},
-									"Children": [
-										{
-											"ID": "20240530101000-klhluqj",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"ID": "20240530101000-m844yqy",
-												"id": "20240530101000-klhluqj",
-												"updated": "20261016111431"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "​"
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "tags/*"
-												},
-												{
-													"Type": "NodeText",
-													"Data": "​: これは手動でタグ付けされたスナップショットを指します。タグ付けされたスナップショットは、ユーザーが意図的に保存しておきたいデータであると考えられるため消去されません"
-												}
-											]
-										}
-									]
+									"Data": " 最新版やタグ付きなど参照のあるものを残し、参照のないすべてのスナップショットと関連データを削除します"
 								}
 							]
 						}
@@ -2749,92 +2398,125 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-e0ff4qp",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-e0ff4qp",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データリポジトリのリセット"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20240530101000-i5ib164",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-a3163w0",
+				"id": "20240530101000-i5ib164",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "リセットするとタグ付きも含む全ローカルスナップショットと端末のリポジトリキーが削除され、同期が無効になります。"
 				},
 				{
-					"ID": "20240530101000-3smvnos",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-kambsd9",
-						"id": "20240530101000-3smvnos",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-i5ib164",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-a3163w0",
-								"id": "20240530101000-i5ib164",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "リセット前に"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkTextContent": "リソースファイルのダウンロード",
-									"TextMarkBlockRefID": "20260905184908-ntlbfyd",
-									"TextMarkBlockRefSubtype": "s"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "で "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "すべてダウンロード"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選んで完了を待ち、リポジトリキーを保管し、ワークスペース全体をバックアップします。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "設定"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "アカウントと同期"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "データリポジトリのリセット"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " から実行すると、全リソースのダウンロードが確認されます。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "workspace/repo/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を直接削除すると、この確認が行われず、タグ付きも含めローカルのスナップショットがすべて失われます"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " 先に"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260905184908-ntlbfyd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "アセットのダウンロード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "すべてダウンロード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選び、完了を待ちます。キーを別に保存し、ワークスペース全体をバックアップしてください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-fwu1tg6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fwu1tg6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アカウントと同期"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データリポジトリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データリポジトリキー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "データリポジトリのリセット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から実行すると、すべてのアセットのダウンロードが確認されます。確認が行われなくなるため、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "repo/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を直接削除しないでください。"
 				}
 			]
 		},
@@ -2845,7 +2527,7 @@
 			"Properties": {
 				"ID": "20240530101000-vlp9z19",
 				"id": "20240530101000-nvr8ti7",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2913,7 +2595,7 @@
 			"Properties": {
 				"ID": "20240530101000-338dfuc",
 				"id": "20240530101000-f3ocj3b",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2926,7 +2608,7 @@
 					"Properties": {
 						"ID": "20240530101000-04maouq",
 						"id": "20240530101000-taasqm6",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2934,30 +2616,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-7zpqpgs",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
+									"Data": "1 行目はノートブック全体を除外します。"
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "20210808180117-6v0mkxr/**/*"
+									"TextMarkTextContent": "20210808180117-6v0mkxr"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​: "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "data/20210808180117-6v0mkxr"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ ノートブックを無視"
+									"Data": " を対象のノートブック ID に置き換えます"
 								}
 							]
 						}
@@ -2973,7 +2646,7 @@
 					"Properties": {
 						"ID": "20240530101000-71gb8lm",
 						"id": "20240530101000-35sotsk",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2982,21 +2655,12 @@
 							"Properties": {
 								"ID": "20240530101000-cgb2ma0",
 								"id": "20240530101000-th9zxhl",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "​"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "assets/*.pdf"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​: "
+									"Data": "2 行目は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -3005,7 +2669,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 下の PDF ファイルを無視"
+									"Data": " 直下の PDF ファイルを除外します。サブフォルダー内のファイルは対象外です"
 								}
 							]
 						}
@@ -3020,63 +2684,49 @@
 			"Properties": {
 				"ID": "20240530101000-f281q60",
 				"id": "20240530101000-kckjaww",
-				"updated": "20261016111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "スナップショットから除外されるファイル"
 				}
 			]
 		},
 		{
-			"ID": "20240530101000-iy5aest",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20240530101000-o6d5fs4",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-mx6tgoi",
-				"id": "20240530101000-iy5aest",
-				"updated": "20261016111431"
+				"ID": "20240530101000-d5542l0",
+				"id": "20240530101000-o6d5fs4",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20240530101000-70wr5wo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-n26pjl0",
-						"id": "20240530101000-70wr5wo",
-						"updated": "20261016111431"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-o6d5fs4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-d5542l0",
-								"id": "20240530101000-o6d5fs4",
-								"updated": "20261016111431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "シンボリックリンクと隠しファイルはスナップショットに含まれません"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "シンボリックリンク、隠しファイル、末尾が "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tmp"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のファイルは対象外です。ドットで始まるフォルダーも通常は除外されますが、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".siyuan"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は例外です"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},

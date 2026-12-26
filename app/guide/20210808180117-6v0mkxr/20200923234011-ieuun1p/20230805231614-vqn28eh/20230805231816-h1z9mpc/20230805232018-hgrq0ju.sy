@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230805232018-hgrq0ju",
-		"title": "Connect with third-party cloud storage",
+		"title": "Connect to third-party cloud storage",
 		"type": "doc",
-		"updated": "20261128161308"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -227,17 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-xub7fhv",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Note"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Before connecting"
 				}
 			]
 		},
@@ -356,12 +351,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260614133312-7558xic",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Usage"
+					"Data": "Choose a storage provider"
 				}
 			]
 		},
@@ -582,6 +577,114 @@
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-2aibxui",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-2aibxui",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Test the connection"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-g0b78uw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-g0b78uw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Enter the connection details and select "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Test connection"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". SiYuan writes a small amount of temporary data to the destination, checks whether it can list or read it back, then tries to delete it. The test leaves your settings and sync switch unchanged. Save the configuration and choose a cloud sync directory."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-omql81b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-omql81b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "For S3, enter the service address in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and the bucket name in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". If you see a path warning, check whether you entered the bucket name twice. If the bucket already contains synced data, back up and verify its original path before changing the address. A different path may look empty."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-klclwrz",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-klclwrz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Reuse a connection on another device"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-2ttzre5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-2ttzre5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Data migration"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to export or import S3 and WebDAV settings separately. Keep the archive private because it contains connection credentials. After importing, verify the cloud directory and use the same repository key as the original device."
 				}
 			]
 		},

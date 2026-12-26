@@ -6,35 +6,49 @@
 		"id": "20230808120348-hynr7og",
 		"title": "收集箱",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230808120348-acmzrvi",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230808120348-acmzrvi",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20230808120348-n9cbk6m",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230808120348-n9cbk6m",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "把稍后想整理的内容先存入云端收集箱。回到思源后，可以逐条选择放在哪个笔记本或文档下。"
+					"Data": "云端收集箱可暂存稍后要整理的内容，需要订阅"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230808120348-orm8sjf",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "云端服务"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。在桌面端按 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "（macOS 为 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌃6"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）打开。"
 				}
 			]
 		},
@@ -43,7 +57,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-igt0oie",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -58,39 +72,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-5wcwm62",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "收集箱"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 面板（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "6"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）里打开条目菜单，选择 "
+					"Data": "要把每个条目存成一篇文档，在条目菜单中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,16 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，再选择笔记本或上级文档。每个条目都会存成一篇新文档。看不到刚发来的内容时，点 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "刷新"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
+					"Data": "，指定目标笔记本或上级文档。也可以多选后一起移动。"
 				}
 			]
 		},
@@ -117,12 +95,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128154110-rv0s4el",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "要把内容追加到已打开的文档末尾，请选 "
+					"Data": "要把多个条目合并到一篇笔记中，先打开可编辑的文档，再选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -131,51 +109,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。文档必须可编辑。无论用哪种方式，转入成功后，云端收集箱里的原条目都会移除。"
+					"Data": "。内容会依次追加到文档末尾，条目标题会变成一级标题。"
 				}
 			]
 		},
 		{
-			"ID": "20230808120348-4fzvj00",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230808120348-4fzvj00",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "把内容发送到收集箱"
-				}
-			]
-		},
-		{
-			"ID": "20230808120348-8bke4u1",
+			"ID": "20261226081200-lz776hi",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20230808120348-8bke4u1",
-				"updated": "20220414111331"
+				"id": "20261226081200-lz776hi",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "订阅后，可以通过微信或 API 发送内容。"
+					"Data": "两种方式都会从云端收集箱移除已转入的条目。批量操作中断时，请先核对目标文档和剩余条目，再继续处理。"
 				}
 			]
 		},
 		{
 			"ID": "20230808120348-jx88s8k",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-jx88s8k",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "微信输入"
+					"Data": "通过微信发送"
 				}
 			]
 		},
@@ -448,29 +411,6 @@
 			]
 		},
 		{
-			"ID": "20231129102819-rqksxav",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20231129102819-rqksxav",
-				"updated": "20231129102825"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​："
-				}
-			]
-		},
-		{
 			"ID": "20231129102826-1m9j1ih",
 			"Type": "NodeList",
 			"ListData": {},
@@ -540,10 +480,10 @@
 		{
 			"ID": "20230808120348-nr87lcz",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230808120348-nr87lcz",
-				"updated": "20261128154110"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -558,9 +498,84 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230808120348-3os6f8y",
-				"updated": "20220420002338"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20230808120348-9h6ee98",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230808120348-9h6ee98",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20230808120348-bw0eiza",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230808120348-bw0eiza",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "使用与收集箱相同的账号，从"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://ld246.com/settings/account",
+									"TextMarkTextContent": "链滴"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "或"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "a",
+									"TextMarkAHref": "https://liuyun.io/settings/account",
+									"TextMarkTextContent": "流云"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "的账号设置获取 API Token，向对应站点发送请求。将 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "Authorization"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 请求头设为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "token {Your API Token}"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，保留小写 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "token"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 和空格。思源内核的令牌不能用于此接口"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20230808120348-odp49x3",
 					"Type": "NodeListItem",
@@ -570,7 +585,7 @@
 					},
 					"Properties": {
 						"id": "20230808120348-odp49x3",
-						"updated": "20220419193441"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -578,7 +593,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-7do558a",
-								"updated": "20220419193441"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -589,6 +604,23 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "https://ld246.com/apis/siyuan/inbox/addCloudShorthand"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "（链滴）"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "或 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "https://liuyun.io/apis/siyuan/inbox/addCloudShorthand"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "（流云）"
 								}
 							]
 						}
@@ -602,7 +634,8 @@
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20230808120348-bclrn6g"
+						"id": "20230808120348-bclrn6g",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -610,12 +643,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230808120348-nlq5qiw",
-								"updated": "20220419193503"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "请求正文示例"
+									"Data": "请求正文为 JSON，"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "content"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 支持 Markdown"
 								}
 							]
 						},
@@ -625,7 +667,7 @@
 							"IsFencedCodeBlock": true,
 							"Properties": {
 								"id": "20230808120348-7j439tl",
-								"updated": "20220419193522"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -638,7 +680,7 @@
 								},
 								{
 									"Type": "NodeCodeBlockCode",
-									"Data": "{\n    \"title\": \"A simple text title\",\n    \"content\": \"Content with **Markdown**.\"\n}\n"
+									"Data": "{\n    \"title\": \"读书摘记\",\n    \"content\": \"整理到**读书笔记**中。\"\n}\n"
 								},
 								{
 									"Type": "NodeCodeBlockFenceCloseMarker",
@@ -648,96 +690,6 @@
 						}
 					]
 				},
-				{
-					"ID": "20230808120348-9h6ee98",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230808120348-9h6ee98",
-						"updated": "20220420002338"
-					},
-					"Children": [
-						{
-							"ID": "20230808120348-bw0eiza",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230808120348-bw0eiza",
-								"updated": "20220420002338"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "从"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://ld246.com/settings/account",
-									"TextMarkTextContent": "链滴 - 设置 - 账号"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "获取 API Token，把 HTTP 请求头 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Authorization"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 设为 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "token {Your API Token}"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "。请保留大小写和空格"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20230808120348-q3ir0il",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230808120348-q3ir0il",
-				"updated": "20230802115243"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​："
-				}
-			]
-		},
-		{
-			"ID": "20230808120348-yjvbip7",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20230808120348-yjvbip7",
-				"updated": "20220419193608"
-			},
-			"Children": [
 				{
 					"ID": "20230808120348-wgpteh3",
 					"Type": "NodeListItem",
@@ -767,14 +719,6 @@
 					]
 				}
 			]
-		},
-		{
-			"ID": "20230808120348-qxwlf1n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230808120348-qxwlf1n",
-				"updated": "20220419112427"
-			}
 		}
 	]
 }

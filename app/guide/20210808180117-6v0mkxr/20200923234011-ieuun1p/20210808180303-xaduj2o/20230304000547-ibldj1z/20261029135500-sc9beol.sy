@@ -6,7 +6,7 @@
 		"id": "20261029135500-sc9beol",
 		"title": "Long-term memory",
 		"type": "doc",
-		"updated": "20261128151918"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-o6zwzu7",
-				"updated": "20261029135500"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -43,7 +43,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-pxo4q07",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -72,12 +72,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-7kelad9",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enable and configure"
+					"Data": "Enable or pause long-term memory"
 				}
 			],
 			"HeadingLevel": 2
@@ -169,7 +169,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261029135500-iknqk8t",
-				"updated": "20261128151248"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -222,16 +222,44 @@
 			]
 		},
 		{
-			"ID": "20261029135500-w46deg2",
-			"Type": "NodeHeading",
+			"ID": "20261029135500-4mkva7o",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261029135500-w46deg2",
-				"updated": "20261128151248"
+				"id": "20261029135500-4mkva7o",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Manage and organize memory"
+					"Data": "The agent skips unconfirmed, disabled, or expired memories and those with invalid sources."
+				}
+			]
+		},
+		{
+			"ID": "20261029135500-vpy6gbc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261029135500-vpy6gbc",
+				"updated": "20261101151527"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Only active memories that pass source, scope and validity checks are used. Uncertain proposals are not automatically activated. Confirmed source changes or deletion mark affected memories for review. Temporary read failures only suspend the current use and preserve the record state; you do not need to add the memory again after access recovers. Inaccessible sources are not sent to the model, and an old overview cannot restore invalid content."
+				}
+			]
+		},
+		{
+			"ID": "20261029135500-w46deg2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261029135500-w46deg2",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Add or correct a memory"
 				}
 			],
 			"HeadingLevel": 2
@@ -241,26 +269,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029051700-mlne86v",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Under Memory summary, enter what to add or correct and ask the model to organize it. Check the overview when processing finishes."
-				}
-			]
-		},
-		{
-			"ID": "20261029135500-4mkva7o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029135500-4mkva7o",
-				"updated": "20261030101455"
-			},
-			"Children": [
+					"Data": "In "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Memory summary"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "Only active memories that are currently usable can inform conversations; unconfirmed, disabled, expired or source-invalid records are excluded. The manager does not display a memory count, individual records or their internal categories."
+					"Data": ", describe what to add or correct, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Organize with model"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and check the overview. It shows a selection of verified information. You cannot browse individual records here."
 				}
 			]
 		},
@@ -279,16 +311,30 @@
 			]
 		},
 		{
-			"ID": "20261128151227-i0ahy0t",
-			"Type": "NodeHeading",
+			"ID": "20261029051700-jksxqku",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128151227-i0ahy0t",
-				"updated": "20261128151227"
+				"id": "20261029051700-jksxqku",
+				"updated": "20261128151918"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Forget specific content or clear memory"
+					"Data": "Closing the manager leaves the task running until it finishes or times out. The manager checks for the result automatically. A failed status check won’t repeat a paid request. Resubmit only if the task can’t be recovered. If the model is unavailable, check its settings. The overview may still show the previous result."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-i0ahy0t",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-i0ahy0t",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Forget a specific preference"
 				}
 			],
 			"HeadingLevel": 2
@@ -308,6 +354,96 @@
 			]
 		},
 		{
+			"ID": "20261128151227-nexpdgt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-nexpdgt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the target is unclear, try again with a more specific request. Forgetting “Put conclusions first” keeps other preferences from the same source and does not create a new preference for putting conclusions last."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-xt5goxh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128151227-xt5goxh",
+				"updated": "20261128151227"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Disabling a memory through the API keeps the record and stops the agent from using it. When you ask the agent to forget a memory, SiYuan saves a withdrawal marker before removing the text."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-ciqz2lr",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-ciqz2lr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Clear all memories"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261031130026-rmaubcg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261031130026-rmaubcg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the More menu of "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Memory summary"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Delete all memories and disable memory"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". After confirmation, SiYuan stops writing memories and removes the records and summary. Source notes, conversations, backups, and withdrawal markers remain. Clearing memory makes no model calls. If cleanup is incomplete, memory stays off and you can retry."
+				}
+			]
+		},
+		{
+			"ID": "20261128151227-ne9hp3d",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-ne9hp3d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Effects of sync and restoration"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261128151227-xijmhbz",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -318,20 +454,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Old backups may retain the original text, and withdrawal only protects another device after synchronization reaches it, so forgetting does not erase every historical backup."
-				}
-			]
-		},
-		{
-			"ID": "20261128151227-nexpdgt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128151227-nexpdgt",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If the request is unclear, an error appears in the upper-right corner. Specify which preference to forget and try again. Forgetting “start with conclusions” won’t create a “put conclusions last” rule or erase other preferences from the same source."
 				}
 			]
 		},
@@ -350,35 +472,6 @@
 			]
 		},
 		{
-			"ID": "20261031130026-rmaubcg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261031130026-rmaubcg",
-				"updated": "20261031130026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open More in the upper-right corner of Memory summary and select Delete all memories and disable memory. After confirmation, long-term memory is disabled, running writes are stopped, and all current memory records and summaries are deleted. Original notes, conversations, historical backups and withdrawal markers are retained. This action does not call a model. If cleanup is incomplete, memory remains disabled and you can retry."
-				}
-			]
-		},
-		{
-			"ID": "20261128151227-ne9hp3d",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-ne9hp3d",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Effects of sync and restoration"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
 			"ID": "20261029135500-lmw7mfc",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -393,91 +486,19 @@
 			]
 		},
 		{
-			"ID": "20261029135500-oj02bkz",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261029135500-oj02bkz",
-				"updated": "20261128151918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Model organization tasks"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261029051700-jksxqku",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029051700-jksxqku",
-				"updated": "20261128151918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Closing the manager leaves the task running until it finishes or times out. The manager checks for the result automatically. A failed status check won’t repeat a paid request. Resubmit only if the task can’t be recovered. If the model is unavailable, check its settings. The overview may still show the previous result."
-				}
-			]
-		},
-		{
-			"ID": "20261029135500-eyepamf",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261029135500-eyepamf",
-				"updated": "20261030063122"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Sources and reliability"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261029135500-vpy6gbc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261029135500-vpy6gbc",
-				"updated": "20261101151527"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Only active memories that pass source, scope and validity checks are used. Uncertain proposals are not automatically activated. Confirmed source changes or deletion mark affected memories for review. Temporary read failures only suspend the current use and preserve the record state; you do not need to add the memory again after access recovers. Inaccessible sources are not sent to the model, and an old overview cannot restore invalid content."
-				}
-			]
-		},
-		{
 			"ID": "20261128151227-0sb1mkw",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151227-0sb1mkw",
-				"updated": "20261128151227"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reference: records and overviews"
+					"Data": "Memory records and the read-only overview"
 				}
 			],
 			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261128151227-xt5goxh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128151227-xt5goxh",
-				"updated": "20261128151227"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Disabling a memory through the API keeps the record and stops the agent from using it. When you ask the agent to forget a memory, SiYuan saves a withdrawal marker before removing the text."
-				}
-			]
 		},
 		{
 			"ID": "20261031130026-5dprj0g",
@@ -492,21 +513,6 @@
 					"Data": "Automatically suggested memories need a valid source and direct support in the original text before they can take effect. Suggestions without substantive updates expire after 30 days. This does not affect manual submissions, confirmed memories or active memories."
 				}
 			]
-		},
-		{
-			"ID": "20261029135500-nyu2063",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261029135500-nyu2063",
-				"updated": "20261128151248"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Local records, overviews and sync"
-				}
-			],
-			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261029051700-qf51204",
@@ -550,12 +556,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261029135500-n44lj73",
-				"updated": "20261030101455"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The overview shows a selection of verified memories. Use the input below it to add or correct details. The model may translate the overview into your interface language without changing the records. Restarting can trigger another model request."
+					"Data": "The model can translate the overview into the interface language while keeping the original records. Translating it again after a restart may incur charges."
 				}
 			]
 		}

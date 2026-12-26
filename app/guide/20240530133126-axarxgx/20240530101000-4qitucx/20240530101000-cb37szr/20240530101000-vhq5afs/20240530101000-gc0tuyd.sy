@@ -7,7 +7,7 @@
 		"id": "20240530101000-gc0tuyd",
 		"title": "データバックアップ",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -57,7 +57,7 @@
 			"Properties": {
 				"ID": "20240530101000-8fowrbc",
 				"id": "20240530101000-k3k2ztd",
-				"updated": "20261201173238"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -310,7 +310,7 @@
 			"Properties": {
 				"ID": "20240530101000-8j37sql",
 				"id": "20240530101000-51ij0r5",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -323,7 +323,7 @@
 					"Properties": {
 						"ID": "20240530101000-kml925i",
 						"id": "20240530101000-bnhfagc",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -332,7 +332,7 @@
 							"Properties": {
 								"ID": "20240530101000-7fjvor1",
 								"id": "20240530101000-9tw018t",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -340,7 +340,22 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-nvr8ti7",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "ファイルを無視する"
+									"TextMarkTextContent": "除外ルール"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "に該当するファイルは含まれません。オンデマンドの場合は"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260905184908-ntlbfyd",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "アセットのダウンロード状況"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "も確認してください"
 								}
 							]
 						}
@@ -356,7 +371,7 @@
 					"Properties": {
 						"ID": "20240530101000-06qk0ld",
 						"id": "20240530101000-14kyv52",
-						"updated": "20240530101000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -365,12 +380,23 @@
 							"Properties": {
 								"ID": "20240530101000-ji2ghuk",
 								"id": "20240530101000-4opb625",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "最大 12 個のデータスナップショットをアップロードできます"
+									"Data": "思源の公式クラウドに手動でアップロードして保持できるバックアップは最大 12 件です。その他の条件は "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-75auqcn",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "制限事項"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " を参照してください"
 								}
 							]
 						}

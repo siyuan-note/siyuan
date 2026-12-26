@@ -7,25 +7,9 @@
 		"id": "20240530101000-6x9ivi7",
 		"title": "テンプレートスニペット",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-3ihd6qh",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-tozyly3",
-				"id": "20240530101000-3ihd6qh",
-				"updated": "20261024161058"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-ig1ly4b",
 			"Type": "NodeParagraph",
@@ -64,12 +48,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024161058-xi49soa",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "テンプレートの保存"
+					"Data": "議事録の書式を再利用する"
 				}
 			],
 			"HeadingLevel": 2
@@ -93,12 +77,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-00chqab",
-				"updated": "20261024161058"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "再利用する内容をドキュメントに書き、ドキュメントメニューの "
+					"Data": "文書メニューの "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -116,38 +100,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から名前と保存先を指定して保存します。更新するには、テンプレート管理でソースを編集してプレビューするか、元のドキュメントを編集して再度エクスポートします。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ud82uol",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-f4c1izj",
-				"id": "20240530101000-ud82uol",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テンプレートの呼び出し"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-28u2ufi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-2pcv6i6",
-				"id": "20240530101000-28u2ufi",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "挿入位置で "
+					"Data": " で保存します。新しい文書で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -156,50 +109,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を入力し、「テンプレート」を選んで名前で検索します。"
-				}
-			]
-		},
-		{
-			"ID": "20261128144007-0h82kq1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128144007-0h82kq1",
-				"updated": "20261128144007"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースを含むテンプレートでは、先に以下のコピーモードを確認してください。ネットワークに接続するテンプレートの許可については、この章の参考部分で説明します。"
-				}
-			]
-		},
-		{
-			"ID": "20260922175505-kzu7qf4",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20260922175505-kzu7qf4",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テンプレート管理"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260922175505-hd2pnph",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260922175505-hd2pnph",
-				"updated": "20260922175505"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テンプレートやフォルダーの横にあるその他ボタンから、名前の変更、移動、削除を行えます。デスクトップでは右クリックでも同じメニューを開けます。モバイルの編集画面にも、編集中のテンプレートを操作するその他ボタンがあります。"
+					"Data": " を入力し、テンプレートを検索して挿入します。元の議事録の変更をテンプレートに反映するには、もう一度エクスポートします。"
 				}
 			]
 		},
@@ -208,12 +118,37 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-ryhme24",
-				"updated": "20261128144007"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "メインメニュー"
+				},
+				{
 					"Type": "NodeText",
-					"Data": "プレビューコンテキストは、テンプレートの実行にどのドキュメントの情報を使うかを指定します。プレビューでそのドキュメントは変更されません。内容を確認してから本文に挿入してください。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テンプレート管理"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では、文書を指定してタイトルや日付がどう使われるかを確認できます。プレビューで文書は変更されませんが、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261030003500-hhftroa",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "外部と通信するテンプレート"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "はリクエストを送信することがあります。"
 				}
 			]
 		},
@@ -222,26 +157,17 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260922175505-vie0xdd",
-				"updated": "20260922175505"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "エクスポート元の文書 ID が残っているテンプレートでは、プレビューボタンの横または項目メニューのテンプレートのエクスポート元文書を開くから、現在のワークスペースでアクセス可能な元の文書に戻れます。文書を開くとテンプレート管理は閉じます。編集して再度エクスポートした後、テンプレート管理を開き直すと更新されたテンプレートを読み込めます。"
-				}
-			]
-		},
-		{
-			"ID": "20260922175505-w5kogof",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260922175505-w5kogof",
-				"updated": "20260922175505"
-			},
-			"Children": [
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "テンプレートのエクスポート元文書を開く"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "モバイルでは、編集画面から戻るとテンプレート一覧が表示され、もう一度戻るとテンプレート管理を終了します。未保存の変更がある編集画面から離れる際には確認が表示され、キャンセルすると現在の内容が保持されます。"
+					"Data": " を使うには、テンプレートに元の文書の ID が残っていて、現在のワークスペースからその文書にアクセスできる必要があります。"
 				}
 			]
 		},
@@ -251,12 +177,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260904022100-cvnck64",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "保存したテンプレート内のデータベース"
+					"Data": "データベースを分けるか共有するか"
 				}
 			]
 		},
@@ -265,12 +191,76 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260904022100-n8kvyo2",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "会議ごとに別のタスク表が必要なら、初期設定の「完全なコピーを作成」を使います。ブロックのコンテキストフィルターは外れ、元の表とは独立します。複数のプロジェクトで同じ表を使うには「ミラーのコピーを作成」を選びます。データとビュー設定を共有し、コンテキストフィルターも引き継ぎます。たとえば「プロジェクト」のリレーションに「いずれかを含む - 現在の文書」を指定すると、各文書にそのプロジェクトのタスクだけが表示されます。設定はテンプレート内の全データベースに適用されます。ミラーの挿入には、同じ暗号化範囲内で元のデータベースにアクセスできる必要があります。"
+					"Data": "会議ごとに別々のタスク表が必要なら、既定の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "完全なコピーを作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使います。現在のブロックに依存するフィルターは外れ、元の表とは独立した表になります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-rdfep69",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rdfep69",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同じタスク表を共有するなら "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ミラーのコピーを作成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選びます。ミラーはデータとビュー設定を共有し、文脈に応じたフィルターを維持します。例えば「プロジェクト」リレーションのフィルターを "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "いずれかを含む"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "現在の文書"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " にすると、各文書にそのプロジェクトのタスクだけが表示されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jf66s24",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jf66s24",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "選択はテンプレート内のすべてのデータベースに適用されます。ミラーを挿入するには、挿入先の文書から元のデータベースにアクセスでき、暗号化の範囲が同じである必要があります。"
 				}
 			]
 		},
@@ -286,7 +276,7 @@
 			"ID": "20261012014537-2ursx4t",
 			"Properties": {
 				"id": "20261012014537-2ursx4t",
-				"updated": "20261128144608"
+				"updated": "20261226081200"
 			}
 		},
 		{
@@ -307,6 +297,29 @@
 				"id": "20261012014537-x0gt42s",
 				"updated": "20261128144608"
 			}
+		},
+		{
+			"ID": "20261024161058-c8a2amg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161058-c8a2amg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "この例を実行する前に、現在のテンプレートパッケージ内に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/material.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を作成してください。子ドキュメントの内容に使うテンプレートです。既存のテンプレートへのパスに変更しても構いません。"
+				}
+			]
 		},
 		{
 			"Type": "NodeCodeBlock",
@@ -334,29 +347,6 @@
 				"id": "20261012014537-9zcms5z",
 				"updated": "20261128144608"
 			}
-		},
-		{
-			"ID": "20261024161058-c8a2amg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-c8a2amg",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "この例を実行する前に、現在のテンプレートパッケージ内に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を作成してください。子ドキュメントの内容に使うテンプレートです。既存のテンプレートへのパスに変更しても構いません。"
-				}
-			]
 		},
 		{
 			"Type": "NodeParagraph",
@@ -510,64 +500,18 @@
 			}
 		},
 		{
-			"ID": "20240530101000-bkqjdmt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-41fyx9q",
-				"id": "20240530101000-bkqjdmt",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "マーケットプレイスに公開する"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-y8h9h7d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-x3uff8u",
-				"id": "20240530101000-y8h9h7d",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "コミュニティマーケットプレイスのリポジトリ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "を参照してください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-6htu6hr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ysh7guz",
-				"id": "20240530101000-6htu6hr",
-				"updated": "20261128144608"
-			}
-		},
-		{
 			"ID": "20240530101000-pi05yzt",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-5nvn9ad",
 				"id": "20240530101000-pi05yzt",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：変数、関数、ネットワーク接続"
+					"Data": "変数と関数"
 				}
 			]
 		},
@@ -2259,19 +2203,19 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261030003500-hhftroa",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
-					"Data": "外部 API のデータを取得"
+					"Data": "外部 API からデータを取得する"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261030003500-88ivehv",
@@ -2329,6 +2273,21 @@
 			]
 		},
 		{
+			"ID": "20261226081200-6pmvitk",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-6pmvitk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "通信許可の範囲"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261030003500-c9q6gy3",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -2371,18 +2330,71 @@
 			]
 		},
 		{
-			"ID": "20261030003500-rh9gh7b",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-ek6sovu",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261030003500-rh9gh7b",
-				"updated": "20261103231923"
+				"id": "20261226081200-ek6sovu",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同じリクエストは、今回の実行内でデータ範囲と認証情報が同じ場合に再利用されます。データベースのリクエストは 32 件ずつ処理し、バッチ間に 100 ミリ秒待機します。1 回の実行でリダイレクトを含め最大 1024 件まで処理できます。他のテンプレートは最大 32 件です。すべての実行で関数呼び出しは最大 1024 回、応答ごとに 1 MiB、応答本文の合計 8 MiB、テンプレート出力の合計 8 MiB までです。通信時間の合計は 30 秒、実行全体は 2 分、確認待ちは 1 分が上限です。時間制限は通信や出力時に確認されるため、どちらも行わない長時間のループは避けてください。"
+					"Data": "リクエストと実行の制限"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261030003500-rh9gh7b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261030003500-rh9gh7b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "1 回の実行で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "httpGet"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を最大 1,024 回呼び出せます。同じデータ範囲で URL、ヘッダー、タイムアウトが同じ場合は結果を再利用しますが、呼び出し回数には含まれます。実際に送信できるリクエストは通常のテンプレートで 32 件、データベースのテンプレートで 1,024 件までです。リダイレクトは 1 件につき最大 3 回で、そのたびにリクエスト件数に加算されます。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-5wdgvqt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-5wdgvqt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "応答は 1 件につき 1 MiB、合計 8 MiB までです。テンプレートの出力には別途 8 MiB の上限があります。実行全体の上限は 2 分で、通信時間の合計は 30 秒、確認待ちは 1 分までです。通信も出力もしない長時間のループは避けてください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-yby9s8l",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-yby9s8l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースのフィールドはいつ更新されますか？"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261103231923-agnfsh0",
@@ -2437,6 +2449,43 @@
 				{
 					"Type": "NodeText",
 					"Data": "通信の失敗、アクセスの拒否、HTTP の成功以外のステータスは error で返されます。ok による分岐で代わりの内容を表示できます。合計の上限を超えたり実行が中断されたりすると、結果は挿入されません。デイリーノートの作成が中断されても、作成済みのドキュメントは残り、本文テンプレートは自動で再試行されません。データベースの属性パネルでも同じ接続確認とテンプレート権限を使用します。フィールドの編集画面を開くだけではデータを取得せず、変更を保存すると再計算します。通常の HTTP テンプレートの解析・評価エラーは該当フィールドに表示され、他のフィールドの表示を妨げません。実行の中断やノートブックのロック時は結果を破棄します。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-bkqjdmt",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-41fyx9q",
+				"id": "20240530101000-bkqjdmt",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "マーケットプレイスに公開する"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-y8h9h7d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-x3uff8u",
+				"id": "20240530101000-y8h9h7d",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
+					"TextMarkTextContent": "コミュニティマーケットプレイスのリポジトリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を参照してください。"
 				}
 			]
 		}

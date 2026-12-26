@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20240119211017-1vbbt95",
-		"title": "Ignore indexing",
+		"title": "Exclude documents from the index",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211037-qomzc0b",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -29,7 +29,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240119211037-r5fn0e2",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -41,7 +41,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240119212048-0huuevw",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Ignore search"
+					"TextMarkTextContent": "Exclude content from search"
 				},
 				{
 					"Type": "NodeText",
@@ -55,12 +55,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240119211037-cjq7aer",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to use"
+					"Data": "Exclude documents by file path"
 				}
 			]
 		},
@@ -84,6 +84,58 @@
 				{
 					"Type": "NodeText",
 					"Data": ". Enter one path per line using gitignore syntax. Replace the notebook and document IDs in the examples with your own."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-42x9bva",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-42x9bva",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Use paths relative to the workspace’s "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " folder. Include each parent document ID for nested documents. Joining "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "box"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20201222100339-i5hzcph",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "SQL index tables"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " gives this path."
 				}
 			]
 		},

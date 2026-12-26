@@ -6,64 +6,20 @@
 		"id": "20211010211311-ffz0wbu",
 		"title": "虚拟引用",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211010211311-p49lqrm",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211010211311-p49lqrm",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20211010211345-ewlmf4o",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211010211345-ewlmf4o",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "假设你把一个块命名为「项目计划」。以后在别处写到「项目计划」时，思源可以提示你查看这个块，但不会自动插入引用。"
-				}
-			]
-		},
-		{
-			"ID": "20211010211443-fekufvk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211010211443-fekufvk",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用方式"
-				}
-			]
-		},
-		{
-			"ID": "20211010211616-b5kzfqf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211010211616-b5kzfqf",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "打开 "
+					"Data": "假设你把一个块命名为「项目计划」。开启 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -99,7 +55,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 开关即可。"
+					"Data": " 后，在别处写到「项目计划」时，思源会用虚线下划线提示你查看这个块，不会自动插入引用。"
 				}
 			]
 		},
@@ -108,23 +64,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-hmiclsq",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在笔记里找到带虚线下划线的文字。桌面端将鼠标移上去可预览匹配的块，移动端点按可打开匹配的块。要在笔记里留下固定的链接，请按"
+					"Data": "桌面端将鼠标移到带下划线的文字上可预览匹配的块，移动端点按可打开。要保留链接，请"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200813013559-sgbzl5k",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "引用内容块"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "插入块引用"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "中的步骤插入引用。"
+					"Data": "。"
 				}
 			]
 		},
@@ -134,12 +90,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211010211708-0qn8cpl",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "探测规则"
+					"Data": "哪些词会显示提示？"
 				}
 			]
 		},
@@ -148,12 +104,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211010211712-g08nujc",
-				"updated": "20211010212520"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "思源会在普通文本中查找匹配的词。关键词可以来自已有引用的显示文字、被引用块的内容，也可以是块的名称或别名。"
+					"Data": "思源会在普通文本中找出与块的命名、别名、引用的锚文本或文档名相符的词。当前文档的标题、命名和别名会被排除。"
 				}
 			]
 		},
@@ -199,6 +155,56 @@
 			]
 		},
 		{
+			"ID": "20261226081200-1uvzgdm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-1uvzgdm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双向链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 的包含列表中补充关键词，在排除列表中去掉不需要的提示。每行写一个词，也可以用英文逗号分隔。两边都列出的词会被排除。排除列表支持正则表达式，例如 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "/^[0-9]+$/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 只排除纯数字。"
+				}
+			]
+		},
+		{
 			"ID": "20261122110827-q14oq41",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -218,52 +224,30 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20221003214348-710vren",
-				"updated": "20261016202635"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
+					"Type": "NodeText",
+					"Data": "关键词没有生效时"
 				}
 			]
 		},
 		{
-			"ID": "20221003214411-d3c0jte",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20221003214412-uixysyj",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20221003214411-d3c0jte",
-				"updated": "20261016202635"
+				"id": "20221003214412-uixysyj",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20221003214412-j7wcb07",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20221003214412-j7wcb07",
-						"updated": "20261016202635"
-					},
-					"Children": [
-						{
-							"ID": "20221003214412-uixysyj",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20221003214412-uixysyj",
-								"updated": "20261016202635"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "刚改过的关键词可能要等一会儿才会生效。等搜索索引更新后，刷新或重新打开文档。如果仍看不到提示，再尝试重建索引"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "刚改过的关键词可能要等一会儿才会生效。等搜索索引更新后，刷新或重新打开文档。如果仍看不到提示，再尝试重建索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		}

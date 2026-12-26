@@ -7,134 +7,59 @@
 		"id": "20240530101000-4cqkoel",
 		"title": "コミュニティにドキュメントを共有",
 		"type": "doc",
-		"updated": "20261128160020"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-ionqoxz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-imf55p1",
-				"id": "20240530101000-ionqoxz",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-vp4fob2",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-mucipix",
 				"id": "20240530101000-vp4fob2",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "自分の文書を 1 件ずつ Markdown 形式でコミュニティに投稿できます。付属のユーザーガイドはこの方法では投稿できません。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-z3drf05",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-gc2qhzt",
-				"id": "20240530101000-z3drf05",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
+					"Data": "SiYuan にログインし、文書の "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意事項"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "詳細"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": " メニューで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "コミュニティに公開する"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を選ぶと、誰でも読める記事として投稿できます。投稿にはポイントが必要な場合があります。組み込みガイドの文書は直接共有できません。"
 				}
 			]
 		},
 		{
-			"ID": "20240530101000-s31a99n",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20240530101000-qmchkc4",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-k68n555",
-				"id": "20240530101000-s31a99n",
-				"updated": "20261128160200"
+				"ID": "20240530101000-69ogdcz",
+				"id": "20240530101000-qmchkc4",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20240530101000-169edsb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-beo7pac",
-						"id": "20240530101000-169edsb",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-elf7s7x",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-97zktty",
-								"id": "20240530101000-elf7s7x",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "コミュニティへの公開にはポイントが必要な場合があります。コミュニティのポイント規則を参照してください"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "公開前に本文、参照、添付ファイルに個人情報がないか確認してください。"
 				},
 				{
-					"ID": "20240530101000-20anw9z",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-wv1dly7",
-						"id": "20240530101000-20anw9z",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-qmchkc4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-69ogdcz",
-								"id": "20240530101000-qmchkc4",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "クラウドにアップロードしたアセットは削除できません。公開前に文書と添付ファイルに個人情報が含まれていないか確認してください"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " 文書と埋め込みクエリの結果に含まれるアセットがアップロードされます。投稿時にアップロードされたファイルは SiYuan からは削除できません。"
 				}
 			]
 		},
@@ -144,189 +69,12 @@
 			"Properties": {
 				"ID": "20240530101000-80fwnwt",
 				"id": "20240530101000-axr2hjn",
-				"updated": "20261128160200"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "共有時に文書のアセットが自動的にアップロードされます。容量の上限を超えるファイルはスキップされます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-81r8jdk",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-dvpsld7",
-				"id": "20240530101000-81r8jdk",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-seb3c7p",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-73wmhqv",
-						"id": "20240530101000-seb3c7p",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-a99junn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-x2q290a",
-								"id": "20240530101000-a99junn",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "無料ユーザーは 1 ファイルあたり 3 MiB まで"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-peu760b",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-lz3sitm",
-						"id": "20240530101000-peu760b",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-4b55gtw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-mpzl7st",
-								"id": "20240530101000-4b55gtw",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "有料ユーザーは 1 ファイルあたり 10 MiB まで"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ta337sv",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-yqjf2u6",
-				"id": "20240530101000-ta337sv",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使い方"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-0nu3aou",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-4zayyl0",
-				"id": "20240530101000-0nu3aou",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-dmuu96j",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-ef4x6dv",
-						"id": "20240530101000-dmuu96j",
-						"updated": "20260809232000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-3todhrv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-74053pe",
-								"id": "20240530101000-3todhrv",
-								"updated": "20260809232000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan アカウントを登録してログインする必要があります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-kfp6mgd",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-4kifiue",
-						"id": "20240530101000-kfp6mgd",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-lt35ct2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-lt35ct2",
-								"updated": "20260809160000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "エディターで "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "コミュニティに公開する"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " を選びます"
-								}
-							]
-						}
-					]
+					"Data": "1 ファイルの上限は無料アカウントで 3 MiB、サブスクリプション利用者で 10 MiB です。上限を超えるファイルはスキップされるため、投稿した記事の画像と添付ファイルを確認してください。"
 				}
 			]
 		},
@@ -335,169 +83,33 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128160020-h38y7du",
-				"updated": "20261128160020"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "公開後にコミュニティの投稿を開き、タイトル、タグ、本文、画像が意図したとおりか確認してください。"
+					"Data": "記事には文書のタイトルとタグが使われます。本文は Markdown で書き出され、ブロック参照は脚注に変換されます。"
 				}
 			]
 		},
 		{
-			"ID": "20261128160020-zofe7m5",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128160020-zofe7m5",
-				"updated": "20261128160020"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リファレンス：投稿と文書の対応"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20240530101000-203ue17",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-sxvk41h",
-				"id": "20240530101000-203ue17",
-				"updated": "20261128160200"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-2us5h8e",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-ofen1rr",
-						"id": "20240530101000-2us5h8e",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-89trnlo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-nondce3",
-								"id": "20240530101000-89trnlo",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメントタイトルが投稿タイトルになります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-fdi7wjm",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-9cguyqn",
-						"id": "20240530101000-fdi7wjm",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-172npip",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-51ovpnu",
-								"id": "20240530101000-172npip",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "ドキュメントタグが投稿タグになります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-xyk7100",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-9bpcdue",
-						"id": "20240530101000-xyk7100",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-99ecmvb",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-ldmtu78",
-								"id": "20240530101000-99ecmvb",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Markdown 形式でエクスポートされたドキュメントが投稿の内容になり、参照は脚注に変換されます"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-g5vxn95",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-gbag4q9",
-						"id": "20240530101000-g5vxn95",
-						"updated": "20261128160200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-w95sz7z",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-hzn3183",
-								"id": "20240530101000-w95sz7z",
-								"updated": "20261128160200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "投稿 ID は文書に保存されます。同じ文書をもう一度共有したときに元の投稿が残っていれば、その投稿が更新されます"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-j7rc1ma",
+			"ID": "20240530101000-w95sz7z",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-zxqk56p",
-				"id": "20240530101000-j7rc1ma"
-			}
+				"ID": "20240530101000-hzn3183",
+				"id": "20240530101000-w95sz7z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "投稿 ID は文書に保存されます。同じ文書をもう一度共有したときに元の投稿が残っていれば、その投稿が更新されます"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
 		}
 	]
 }

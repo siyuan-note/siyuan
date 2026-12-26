@@ -6,7 +6,7 @@
 		"id": "20201117112518-dott91x",
 		"title": "Embed content blocks",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201224120448-6jnrawi",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -47,7 +47,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-j88ajws",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -110,17 +110,76 @@
 			]
 		},
 		{
+			"ID": "20261226081200-h77x29q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-h77x29q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When a query returns headings, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Embed block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Embedded heading block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in the block menu to show the headings, their contents or both. Set the default in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Editor"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Embed block"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
 			"ID": "20210630172523-9xe9jj2",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20210630172523-9xe9jj2",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Start with unfinished tasks"
+					"Data": "Collect open tasks"
 				}
 			]
 		},
@@ -129,12 +188,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-mokjmh5",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This query lists open tasks while leaving them in their original notes."
+					"Data": "This query brings together tasks with an empty checkbox. Each task stays in its original note."
 				}
 			]
 		},
@@ -143,7 +202,7 @@
 			"Type": "NodeCodeBlock",
 			"Properties": {
 				"id": "20261128153026-ck4xaw6",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -156,7 +215,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "{{ SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i' }}\n"
+					"Data": "{{ SELECT * FROM blocks WHERE type = 'i' AND subtype = 't' AND markdown LIKE '- [ ]%' }}\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -170,7 +229,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210630172530-nyer3fx",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -184,16 +243,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " field contains the unchecked task marker. The "
+					"Data": " field preserves task markers. Matching "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "content"
+					"TextMarkTextContent": "- [ ]"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " field contains only the text."
+					"Data": " at the start excludes completed parents with open subtasks, as well as tasks with other status markers."
 				}
 			]
 		},
@@ -202,7 +261,7 @@
 			"Type": "NodeBlockQueryEmbed",
 			"Properties": {
 				"id": "20210630172551-xbk6xa8",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -213,7 +272,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE markdown LIKE '%[ ]%' AND subtype = 't' AND type = 'i'"
+					"Data": "SELECT * FROM blocks WHERE type = 'i' AND subtype = 't' AND markdown LIKE '- [ ]%'"
 				},
 				{
 					"Type": "NodeCloseBrace"
@@ -307,7 +366,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128153026-sxnv3xl",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -338,7 +397,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120448-8ew9ane",
-				"updated": "20261128153037"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -347,7 +406,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Example"
+					"Data": "Filter by text and block type"
 				}
 			]
 		},
@@ -362,7 +421,7 @@
 			},
 			"Properties": {
 				"id": "20201224120448-2uaiqr9",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -376,28 +435,26 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20201224120448-wkokoaj"
+						"id": "20201224120448-wkokoaj",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"ID": "20201224120448-6h7nng9",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20201224120448-6h7nng9"
+								"id": "20201224120448-6h7nng9",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Query list items that contain "
+									"Data": "Find list items containing "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
 									"TextMarkTextContent": "content block"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ":"
 								}
 							]
 						},
@@ -535,7 +592,8 @@
 						"Num": -1
 					},
 					"Properties": {
-						"id": "20201224120448-n2nsjie"
+						"id": "20201224120448-n2nsjie",
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -543,26 +601,17 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20201224120448-whs65cs",
-								"updated": "20210503152045"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Show the two most recently updated headings containing both "
+									"Data": "Show the two most recently updated headings containing "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "content block"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " and "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "embed"
+									"TextMarkTextContent": "SQL"
 								}
 							]
 						},
@@ -576,7 +625,8 @@
 							"CodeBlockInfo": "c3Fs",
 							"CodeBlockCloseFence": "YGBg",
 							"Properties": {
-								"id": "20201224120448-x2jp7sk"
+								"id": "20201224120448-x2jp7sk",
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -591,7 +641,7 @@
 								{
 									"ID": "20220307092214-ier6phf",
 									"Type": "NodeCodeBlockCode",
-									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%content block%' AND content LIKE '%embed%' AND type ='h' ORDER BY updated DESC LIMIT 2 }}\n",
+									"Data": "{{ SELECT * FROM blocks WHERE content LIKE '%SQL%' AND type = 'h' ORDER BY updated DESC, id DESC LIMIT 2 }}\n",
 									"Properties": {
 										"id": "20220307092214-ier6phf"
 									}
@@ -613,7 +663,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120448-vagdm2b",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -627,12 +677,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20201224120448-9gbg6ot",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Query the seven most recently updated nonempty paragraph blocks:"
+					"Data": "This query shows the seven most recently updated nonempty paragraphs."
 				}
 			]
 		},
@@ -669,7 +719,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20201224120448-gx2xvjh",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -683,12 +733,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20201224120448-e0ohbtq",
-				"updated": "20240731204825"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Query for paragraph blocks containing the tag "
+					"Data": "Use the "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "tag"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " field to find paragraphs tagged "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -697,7 +756,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ or "
+					"Data": " or "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -706,7 +765,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​:"
+					"Data": ". The "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "root_id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " condition excludes this document."
 				}
 			]
 		},
@@ -715,7 +783,7 @@
 			"Type": "NodeBlockQueryEmbed",
 			"Properties": {
 				"id": "20201224120448-ww21jau",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -726,7 +794,7 @@
 				},
 				{
 					"Type": "NodeBlockQueryEmbedScript",
-					"Data": "SELECT * FROM blocks WHERE (content LIKE '%#Content block/Embed#%' OR content LIKE '%#Content block/Reference#%') AND hpath NOT LIKE '%Embed Content Block%' AND type = 'p'"
+					"Data": "SELECT * FROM blocks WHERE type = 'p' AND (tag LIKE '%#Content Block/Embed#%' OR tag LIKE '%#Content Block/Reference#%') AND root_id != '20201117112518-dott91x'"
 				},
 				{
 					"Type": "NodeCloseBrace"
@@ -796,12 +864,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260612202529-iytdii0",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Advanced reference: JavaScript embeds"
+					"Data": "Choose blocks to embed with JavaScript"
 				}
 			]
 		},
@@ -810,21 +878,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202529-yw2m7sw",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Embed blocks support executing JavaScript code via the "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "//!js"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ prefix, allowing dynamic determination of which blocks to embed. This is suitable for complex scenarios where SQL queries are insufficient. Pasting a JavaScript query embed into a document inserts its source as a regular code block."
+					"Data": "To combine several queries or display results in a particular order, return an array of block IDs from a script. Pasting a JavaScript embed into a document inserts its source as an ordinary code block."
 				}
 			]
 		},
@@ -833,12 +892,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260924143000-8k382im",
-				"updated": "20260924143000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "JavaScript embeds are rendered when exporting an image or PDF. Export waits for the script and its block query to finish. Remote connections require separate permission to run JavaScript query embeds. Safe mode always blocks scripts."
+					"Data": "Image and PDF exports also run these scripts and wait for the queries to finish. Safe mode disables scripts. When you "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20260903150000-s4hctea",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "connect to a remote kernel"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", JavaScript embeds require separate permission."
 				}
 			]
 		},
@@ -848,12 +918,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202529-36g9e2h",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "How to Edit"
+					"Data": "Before running a script"
 				}
 			]
 		},
@@ -862,12 +932,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202529-gki8m5i",
-				"updated": "20261016202856"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Enter code starting with "
+					"Data": "Scripts can use the API to read and change notes. Review the code and run only scripts you trust. Start your code with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -876,7 +946,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ in the embed block editor to enter JS mode."
+					"Data": " in the embed editor. The IDs below point to paragraphs in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210613191509-cbkxcbz",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Content block attributes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Substitute block IDs from your own notes to query them instead."
 				}
 			]
 		},
@@ -886,12 +967,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202529-9d8y4l1",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Available Context Variables"
+					"Data": "Available context variables"
 				}
 			]
 		},
@@ -906,7 +987,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260612202529-qhxlt57",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1107,7 +1188,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "The current document's Protyle editor instance"
+									"Data": "The current editor. Export provides only a subset of its properties, including "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "protyle.block.rootID"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " for the document ID"
 								}
 							]
 						}
@@ -1161,7 +1251,16 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Scroll position (for forward/back navigation)"
+									"Data": "Scroll position for back and forward navigation. Its value is "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "undefined"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " during export"
 								}
 							]
 						}
@@ -1175,12 +1274,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202529-n0b2kco",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Return Value"
+					"Data": "Return value"
 				}
 			]
 		},
@@ -1189,21 +1288,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202529-n7a8u46",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To render content blocks automatically, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "return an array of block IDs"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
+					"Data": "To display blocks in a particular order, return their IDs as an array ("
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1212,7 +1302,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​, format: "
+					"Data": "). Each block ID has the form "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1221,7 +1311,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​). Both synchronous and asynchronous returns are supported:"
+					"Data": "."
 				}
 			]
 		},
@@ -1231,7 +1321,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260612202529-mimar76",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1244,7 +1334,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\n// Synchronous return\nreturn [\"20240601150405-a1b2c3d\", \"20240601150405-e4f5g6h\"];\n"
+					"Data": "//!js\nreturn [\"20251201102224-5uvilvm\", \"20210613191548-h0zl261\"];\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1257,12 +1347,30 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024162311-8jqi48e",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can also return a Promise. Use the following as a separate alternative to the synchronous example above:"
+					"Data": "You can also return a "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Promise"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " that resolves to an array of block IDs. This example finds blocks containing "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SQL"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1272,7 +1380,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20261024162311-tfmkn0v",
-				"updated": "20261024162311"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1285,7 +1393,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\n// Asynchronous return (Promise will be automatically await'd)\nreturn fetchSyncPost(\"/api/search/fulltextSearch\", { query: \"todo\" })\n    .then(r => r.data.blocks.map(b => b.id));\n"
+					"Data": "//!js\nreturn fetchSyncPost(\"/api/search/fullTextSearchBlock\", {query: \"SQL\", method: 0, groupBy: 0}).then(resp => {\n    if (resp.code !== 0) {\n        throw new Error(resp.msg);\n    }\n    return (resp.data.blocks || []).map(block => block.id);\n});\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1313,94 +1421,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202529-tm04p7m",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Practical Examples"
-				}
-			]
-		},
-		{
-			"ID": "20260612202529-n6xesmj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260612202529-n6xesmj",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Embed a fixed set of blocks:"
-				}
-			]
-		},
-		{
-			"ID": "20260612202529-prxsrxp",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260612202529-prxsrxp",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "anM="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nreturn [\n    \"20240601150405-a1b2c3d\",\n    \"20240601150405-e4f5g6h\"\n];\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20260612202529-mqqlrsl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260612202529-mqqlrsl",
-				"updated": "20260810212846"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Dynamically fetch via full-text search:"
-				}
-			]
-		},
-		{
-			"ID": "20260612202529-jid9olh",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20260612202529-jid9olh",
-				"updated": "20261016111305"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "anM="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nconst resp = await fetchSyncPost(\"/api/search/fulltextSearch\", { query: \"todo\" });\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nreturn resp.data.blocks.map(b => b.id);\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
+					"Data": "Examples"
 				}
 			]
 		},
@@ -1409,12 +1435,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202529-7oe7nua",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Get the direct child blocks of the current document:"
+					"Data": "Get the immediate children of the current document"
 				}
 			]
 		},
@@ -1450,12 +1476,21 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260612202529-ovpa5wl",
-				"updated": "20260810212846"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Filter by custom attributes:"
+					"Data": "Keep only the paragraph with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "priority=2"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " from the two blocks above"
 				}
 			]
 		},
@@ -1465,7 +1500,7 @@
 			"IsFencedCodeBlock": true,
 			"Properties": {
 				"id": "20260612202529-8as8rn5",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1478,7 +1513,7 @@
 				},
 				{
 					"Type": "NodeCodeBlockCode",
-					"Data": "//!js\nconst resp = await fetchSyncPost(\"/api/attr/batchGetBlockAttrs\", {\n    ids: [\"20240601150405-a1b2c3d\", \"20240601150405-e4f5g6h\"]\n});\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nconst filtered = Object.entries(resp.data)\n    .filter(([id, attrs]) => attrs[\"custom-tag\"] === \"important\")\n    .map(([id]) => id);\nreturn filtered;\n"
+					"Data": "//!js\nconst ids = [\"20251201102224-5uvilvm\", \"20210613191548-h0zl261\"];\nconst resp = await fetchSyncPost(\"/api/attr/batchGetBlockAttrs\", {ids});\nif (resp.code !== 0) {\n    throw new Error(resp.msg);\n}\nreturn ids.filter(id => resp.data[id]?.[\"custom-priority\"] === \"2\");\n"
 				},
 				{
 					"Type": "NodeCodeBlockFenceCloseMarker",
@@ -1492,12 +1527,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260612202529-f1btjt3",
-				"updated": "20261016111305"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Features and Limitations"
+					"Data": "Features and limitations"
 				}
 			]
 		},

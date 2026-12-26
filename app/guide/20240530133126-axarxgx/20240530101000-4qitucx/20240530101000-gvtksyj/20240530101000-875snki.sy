@@ -7,55 +7,9 @@
 		"id": "20240530101000-875snki",
 		"title": "コンテンツブロックの属性",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-hpikfb4",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-lnze8xi",
-				"id": "20240530101000-hpikfb4",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-qgrtd88",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-jjim6eb",
-				"id": "20240530101000-qgrtd88",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロックに名前や別名を付けたり、独自の属性で進捗を記録したりできます。属性には名前と値があり、たとえば「進捗」の値を 30 にできます。"
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-11s62ux",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-11s62ux",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロックに属性を付ける"
-				}
-			],
-			"HeadingLevel": 2
-		},
 		{
 			"ID": "20261128153026-sisiwze",
 			"Type": "NodeParagraph",
@@ -85,93 +39,13 @@
 			]
 		},
 		{
-			"ID": "20240530101000-41pnskz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-i0jnklc",
-				"id": "20240530101000-41pnskz",
-				"updated": "20261128153038"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "カスタム属性"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-qc6ciit",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-qc6ciit",
-				"updated": "20261128153038"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "ブロックアイコンメニュー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "属性"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " でカスタム属性を設定します。属性名は英小文字で始め、英小文字、数字、ハイフン（-）を使えます。例は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "doing"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "day1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "project-id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " です。英大文字は小文字に変換されます。保存時に、組み込み属性と区別するための "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "custom-"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 接頭辞が自動で付きます。"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-enq56zt",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"ID": "20240530101000-9eowlvm",
 				"id": "20240530101000-enq56zt",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -191,7 +65,7 @@
 				"ID": "20240530101000-ue0r5sh",
 				"colgroup": "|",
 				"id": "20240530101000-essns4c",
-				"updated": "20261012014859"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -328,8 +202,11 @@
 							"Data": "td",
 							"Children": [
 								{
-									"Type": "NodeText",
-									"Data": "コンテンツブロックのブックマーク"
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-xc13cm6",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ブックマーク"
 								}
 							]
 						}
@@ -338,99 +215,116 @@
 			]
 		},
 		{
-			"ID": "20261012014537-oulahy6",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-oulahy6",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "別名の編集"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
 			"ID": "20261012014537-f0itvsm",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-f0itvsm",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "複数の別名は半角カンマで区切ります。"
-				}
-			]
-		},
-		{
-			"ID": "20261024163828-makfsjk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024163828-makfsjk",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "前後の空白と重複する別名は自動的に取り除かれます。"
-				}
-			]
-		},
-		{
-			"ID": "20261128153026-w4aud6p",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128153026-w4aud6p",
-				"updated": "20261128153026"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：別名の保存と並べ替え"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261024163828-6mp36pl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024163828-6mp36pl",
-				"updated": "20261024163828"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "パソコンでもスマートフォンでも、別名をドラッグして並べ替えられます。放すと保存され、ドラッグ中に "
+					"Data": "別名は半角カンマで区切ります。前後の空白や重複は自動で取り除かれます。"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Esc"
+					"TextMarkTextContent": "設定"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を押すと取り消せます。"
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で検索したいブロック属性を有効にすると、名前や別名、メモからブロックを探せます。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-41pnskz",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-i0jnklc",
+				"id": "20240530101000-41pnskz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "カスタム属性"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-qc6ciit",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20240530101000-qc6ciit",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タスクの進捗を "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、優先度を "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "priority"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で記録してみましょう。属性名は英字で始め、英数字とハイフンだけを使います。保存時に英字は小文字に変換され、先頭に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が付きます。クエリでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "custom-progress"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " のように完全な名前を指定します。"
 				}
 			]
 		},
 		{
 			"ID": "20240530101000-st9ddhf",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"ID": "20240530101000-8f6g4da",
 				"id": "20240530101000-st9ddhf",
-				"updated": "20261128153026"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "参考：属性による検索"
+					"Data": "属性による検索"
 				}
 			]
 		},
@@ -440,12 +334,14 @@
 			"Properties": {
 				"ID": "20240530101000-kk2mm9o",
 				"id": "20240530101000-u0w998w",
-				"updated": "20240530101000"
+				"updated": "20261226081200",
+				"custom-progress": "30",
+				"custom-priority": "2"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "次の SQL は "
+					"Data": "この段落には "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -463,7 +359,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の両方を満たすブロックを探します。"
+					"Data": " の 2 つの属性があります。次の SQL で検索すると、この段落を含め、両方の条件を満たすブロックが見つかります。"
 				}
 			]
 		},
@@ -474,7 +370,7 @@
 			"Properties": {
 				"ID": "20240530101000-a3mtczr",
 				"id": "20240530101000-pxon2dr",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -488,7 +384,7 @@
 				{
 					"ID": "20240530101000-j4r5epe",
 					"Type": "NodeCodeBlockCode",
-					"Data": "SELECT *\nFROM blocks\nWHERE id IN (\n    SELECT block_id\n    FROM attributes AS a\n    WHERE (a.name ='custom-progress' AND a.value = '30')\n       OR (a.name ='custom-priority' AND a.value = '2')\n    GROUP BY block_id\n    HAVING count(block_id) = 2\n);\n",
+					"Data": "SELECT *\nFROM blocks\nWHERE id IN (\n    SELECT block_id\n    FROM attributes AS a\n    WHERE (a.name = 'custom-progress' AND a.value = '30')\n       OR (a.name = 'custom-priority' AND a.value = '2')\n    GROUP BY block_id\n    HAVING count(block_id) = 2\n);\n",
 					"Properties": {
 						"ID": "20240530101000-db431ob",
 						"id": "20240530101000-j4r5epe"

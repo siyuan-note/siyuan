@@ -6,50 +6,21 @@
 		"id": "20260613211829-rjgkboa",
 		"title": "內容統計",
 		"type": "doc",
-		"updated": "20261201183337"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20260613211901-dyms1hk",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613211901-dyms1hk",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
-		{
-			"ID": "20260613211901-8axxt6f",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613211901-8axxt6f",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "桌面版可以檢視整篇文件的字數，也可以只統計選取的文字或區塊。"
-				}
-			]
-		},
 		{
 			"ID": "20260613211901-8a7oa2s",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613211901-8a7oa2s",
-				"updated": "20260613211901"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "狀態列統計"
+					"Data": "統計範圍"
 				}
 			]
 		},
@@ -58,59 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613211901-ef6ut4j",
-				"updated": "20260730184353"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "編輯器底部的狀態列預設顯示文件的"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "字元"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "數、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "strong",
-					"TextMarkTextContent": "字"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "數以及連結、圖片、引用和區塊的數量。選取文字或多個區塊時，只統計選取的內容。"
-				}
-			]
-		},
-		{
-			"ID": "20260613211901-0d3goo1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260613211901-0d3goo1",
-				"updated": "20260803160439"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文件詳情統計"
-				}
-			]
-		},
-		{
-			"ID": "20260613211901-h26l8at",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613211901-h26l8at",
-				"updated": "20260803160439"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要檢視完整統計，開啟文件標題右側的 "
+					"Data": "桌面版的狀態列預設統計整份文件。選取文字或多個區塊時，只統計選取的內容。若要同時查看整份文件的統計，可開啟文件標題右側的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -124,40 +48,72 @@
 			]
 		},
 		{
+			"ID": "20260613211901-h26l8at",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260613211901-h26l8at",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "檢視整份文件的統計時，可從狀態列的圖片數或引用數定位到對應的區塊。選取範圍的統計和發布頁面不提供定位。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-smgyq3q",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-smgyq3q",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "預設字數和字元數不含查詢嵌入區塊的結果。將滑鼠移到整份文件的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "字符"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "字"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 上，可查看計入嵌入結果後的總數。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "≈"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 表示統計不完整，例如遇到 JavaScript 查詢、循環嵌入或超出查詢上限。"
+				}
+			]
+		},
+		{
 			"ID": "20260613211901-0c24oh4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260613211901-0c24oh4",
-				"updated": "20261201183337"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "統計項說明"
-				}
-			]
-		},
-		{
-			"ID": "20261201183337-bzh0fb5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201183337-bzh0fb5",
-				"updated": "20261201183337"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "例如，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "思源 PDF"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 有 5 個字元，字數為 3。「思」和「源」各算一個字，PDF 算一個詞，空格不計。"
+					"Data": "字元數和字數有何不同？"
 				}
 			]
 		},
@@ -171,7 +127,7 @@
 			"Properties": {
 				"colgroup": "|",
 				"id": "20260613211901-ehsm39v",
-				"updated": "20261128171300"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -226,7 +182,7 @@
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "漢字、字母、數字和標點等各按一個 Unicode 字元計算，不計空格和換行等空白字元"
+									"Data": "漢字、字母、數字和標點等各算一個 Unicode 字元，不計空格、換行等空白字元"
 								}
 							]
 						}
@@ -257,120 +213,31 @@
 							]
 						}
 					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "連結數"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "目前文件中包含的超連結總數"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "圖片數"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "目前文件中包含的圖片總數"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "引用數"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "目前文件中包含的區塊引用總數"
-								}
-							]
-						}
-					]
-				},
-				{
-					"Type": "NodeTableRow",
-					"Data": "tr",
-					"Children": [
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "區塊數"
-								}
-							]
-						},
-						{
-							"Type": "NodeTableCell",
-							"Data": "td",
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "目前文件中包含的內容區塊總數"
-								}
-							]
-						}
-					]
 				}
 			]
 		},
 		{
-			"ID": "20260613211902-9585qpo",
+			"ID": "20261201183337-bzh0fb5",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260613211902-9585qpo",
-				"updated": "20260613211902"
-			}
+				"id": "20261201183337-bzh0fb5",
+				"updated": "20261201183337"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "例如，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "思源 PDF"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 有 5 個字元，字數為 3。「思」和「源」各算一個字，PDF 算一個詞，空格不計。"
+				}
+			]
 		}
 	]
 }

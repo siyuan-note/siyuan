@@ -6,7 +6,7 @@
 		"id": "20261122113000-lef3tmo",
 		"title": "Подключение стороннего облачного хранилища",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -227,17 +227,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-m14h0te",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
-				},
-				{
 					"Type": "NodeText",
-					"Data": "​"
+					"Data": "Подготовка к подключению"
 				}
 			]
 		},
@@ -356,12 +351,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-cm93qei",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
+					"Data": "Выбор хранилища"
 				}
 			]
 		},
@@ -578,6 +573,114 @@
 				{
 					"Type": "NodeText",
 					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-aedwgo8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-aedwgo8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Проверка подключения"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-hvi3d9z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hvi3d9z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Заполните параметры и выберите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Проверить подключение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". SiYuan запишет в хранилище немного временных данных, проверит их наличие в списке или прочтёт их и попытается удалить. Проверка не сохраняет настройки и не включает синхронизацию. Сохраните конфигурацию и выберите каталог синхронизации."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jxzl6im",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-jxzl6im",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для S3 укажите адрес сервиса в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Endpoint"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", а имя бакета — в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "Bucket"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Если появилось предупреждение о пути, проверьте, не указано ли имя бакета дважды. Если в нём уже есть данные, перед сменой адреса сделайте резервную копию и уточните исходный путь. Другой путь может вести в пустой каталог."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-5y0w9i6",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-5y0w9i6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перенос подключения на другое устройство"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-rwff6d7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-rwff6d7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Миграция данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно отдельно экспортировать и импортировать настройки S3 и WebDAV. В архиве есть данные для доступа, храните его в защищённом месте. После импорта проверьте облачный каталог и используйте тот же ключ репозитория, что и на исходном устройстве."
 				}
 			]
 		},

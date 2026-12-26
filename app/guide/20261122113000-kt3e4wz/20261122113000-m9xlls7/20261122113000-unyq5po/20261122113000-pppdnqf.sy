@@ -6,24 +6,9 @@
 		"id": "20261122113000-pppdnqf",
 		"title": "Служба публикации",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-8ug70jo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-8ug70jo",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Обзор"
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-gcz19ch",
 			"Type": "NodeParagraph",
@@ -39,61 +24,21 @@
 			]
 		},
 		{
-			"ID": "20261122113000-1tc0320",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"ID": "20261122113000-gx1nyu8",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-1tc0320",
-				"updated": "20261128154408"
+				"id": "20261122113000-gx1nyu8",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "Примечание"
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "Обычные блокноты без ограничений по умолчанию общедоступны."
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2nz3nei",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20261122113000-2nz3nei",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"ID": "20261122113000-igcim5i",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-igcim5i",
-						"updated": "20261128154408"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-gx1nyu8",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-gx1nyu8",
-								"updated": "20261128154110"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перед включением проверьте контроль доступа ниже. Обычные блокноты без ограничений публичны по умолчанию. «Скрытый» лишь убирает элемент из оглавления: по ссылке он остаётся доступен. Зашифрованные блокноты не публикуются даже после разблокировки"
-								}
-							]
-						}
-					]
+					"Data": " Перед включением службы проверьте права доступа. Скрытые документы по-прежнему доступны по ссылке. Зашифрованные блокноты не публикуются даже после разблокировки."
 				}
 			]
 		},
@@ -103,7 +48,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-n6k3npo",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -127,286 +72,199 @@
 			]
 		},
 		{
-			"ID": "20261122113000-w3h5mve",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261122113000-63ura19",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-w3h5mve",
-				"updated": "20261126150544"
+				"id": "20261122113000-63ura19",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-4iqb1xs",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-4iqb1xs",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-63ura19",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-63ura19",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "В меню «Ещё» дерева документов выберите «Контроль доступа к публикации»"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "В дереве документов откройте "
 				},
 				{
-					"ID": "20261122113000-16abmw7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-16abmw7",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-1detrcw",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-1detrcw",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Уровни доступа"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ":"
-								}
-							]
-						},
-						{
-							"ID": "20261122113000-ecyuoop",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20261122113000-ecyuoop",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"ID": "20261122113000-ngcx7qd",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-ngcx7qd",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-dyb2n5a",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-dyb2n5a",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🌐 «Публичный» — виден в списке и доступен без отдельного пароля"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-64g8jfw",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-64g8jfw",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-rpcz07o",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-rpcz07o",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🔒 «Защищённый» — виден в списке, для доступа нужен пароль"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-66946ya",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-66946ya",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-i9rj33m",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-i9rj33m",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "👻 «Скрытый» — не виден в списке, доступен по ссылке"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-jjdj1sj",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-jjdj1sj",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-5nebjce",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-5nebjce",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🤫 «Приватный» — не виден в списке, для доступа нужны ссылка и пароль"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-0ew38aq",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-0ew38aq",
-										"updated": "20261126150544"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-w25xbi3",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-w25xbi3",
-												"updated": "20261126150544"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "🚫 «Запрещён» — не публикуется и недоступен даже по ссылке"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Больше"
 				},
 				{
-					"ID": "20261122113000-k8uuvp5",
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Контроль доступа к публикации"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " для блокнота или документа и задайте уровень доступа."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ecyuoop",
+			"Type": "NodeList",
+			"ListData": {},
+			"Properties": {
+				"id": "20261122113000-ecyuoop",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"ID": "20261122113000-ngcx7qd",
 					"Type": "NodeListItem",
 					"ListData": {
 						"BulletChar": 42,
 						"Marker": "Kg=="
 					},
 					"Properties": {
-						"id": "20261122113000-k8uuvp5",
+						"id": "20261122113000-ngcx7qd",
 						"updated": "20261122113000"
 					},
 					"Children": [
 						{
-							"ID": "20261122113000-u14twje",
+							"ID": "20261122113000-dyb2n5a",
 							"Type": "NodeParagraph",
 							"Properties": {
-								"id": "20261122113000-u14twje",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "Настройка пароля"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": после выбора уровня доступа, требующего пароль, задайте его в открывшемся окне"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261122113000-xcvgbt6",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-xcvgbt6",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-nzcsgki",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-nzcsgki",
+								"id": "20261122113000-dyb2n5a",
 								"updated": "20261122113000"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Проверьте и ограничения родительских документов и блокнота. Документ наследует применимые требования пароля, правила видимости и запреты публикации"
+									"Data": "🌐 «Публичный» — виден в списке и доступен без отдельного пароля"
 								}
 							]
 						}
 					]
+				},
+				{
+					"ID": "20261122113000-64g8jfw",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-64g8jfw",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-rpcz07o",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-rpcz07o",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "🔒 «Защищённый» — виден в списке, для доступа нужен пароль"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-66946ya",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-66946ya",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-i9rj33m",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-i9rj33m",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "👻 «Скрытый» — не виден в списке, доступен по ссылке"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-jjdj1sj",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-jjdj1sj",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-5nebjce",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-5nebjce",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "🤫 «Приватный» — не виден в списке, для доступа нужны ссылка и пароль"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-0ew38aq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-0ew38aq",
+						"updated": "20261126150544"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-w25xbi3",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-w25xbi3",
+								"updated": "20261126150544"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "🚫 «Запрещён» — не публикуется и недоступен даже по ссылке"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-nzcsgki",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-nzcsgki",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Задайте пароль для защищённых и приватных материалов. Документы также наследуют пароли, правила видимости и запреты на публикацию от родительских документов и блокнота."
 				}
 			]
 		},
@@ -416,286 +274,133 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-a5wsmox",
-				"updated": "20261128154408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Способ использования"
+					"Data": "Порт публикации и пароль сайта"
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-m3umso0",
-			"Type": "NodeList",
-			"ListData": {},
+			"ID": "20261122113000-s3cbvq1",
+			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261122113000-m3umso0",
-				"updated": "20261128154408"
+				"id": "20261122113000-s3cbvq1",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20261122113000-863sadx",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-863sadx",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-s3cbvq1",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-s3cbvq1",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Откройте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Настройки"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Аутентификация"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Публикация"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "Настройте службу в разделе "
 				},
 				{
-					"ID": "20261122113000-l5i8bgv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-l5i8bgv",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-c6jg1fo",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-c6jg1fo",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Проверьте "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Порт сервиса"
-								}
-							]
-						},
-						{
-							"ID": "20261122113000-kq97wj2",
-							"Type": "NodeList",
-							"ListData": {},
-							"Properties": {
-								"id": "20261122113000-kq97wj2",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"ID": "20261122113000-g39zg8n",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-g39zg8n",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-xcv9o8x",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-xcv9o8x",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Порт по умолчанию — "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "6808"
-												},
-												{
-													"Type": "NodeText",
-													"Data": ". В Docker помимо основного порта сервера сопоставьте фиксированный порт публикации. Например, добавьте "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "-p 6808:6808"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " при создании контейнера. Посетители используют порт хоста слева от двоеточия. Справа укажите порт службы публикации внутри контейнера"
-												}
-											]
-										}
-									]
-								},
-								{
-									"ID": "20261122113000-adry07x",
-									"Type": "NodeListItem",
-									"ListData": {
-										"BulletChar": 42,
-										"Marker": "Kg=="
-									},
-									"Properties": {
-										"id": "20261122113000-adry07x",
-										"updated": "20261122113000"
-									},
-									"Children": [
-										{
-											"ID": "20261122113000-59k5syz",
-											"Type": "NodeParagraph",
-											"Properties": {
-												"id": "20261122113000-59k5syz",
-												"updated": "20261122113000"
-											},
-											"Children": [
-												{
-													"Type": "NodeText",
-													"Data": "Значение "
-												},
-												{
-													"Type": "NodeTextMark",
-													"TextMarkType": "code",
-													"TextMarkTextContent": "0"
-												},
-												{
-													"Type": "NodeText",
-													"Data": " выбирает случайный порт. При фиксированном сопоставлении портов Docker его использовать не следует"
-												}
-											]
-										}
-									]
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
 				},
 				{
-					"ID": "20261122113000-gzge8gb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-gzge8gb",
-						"updated": "20261128154408"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-tq4cllr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-tq4cllr",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Чтобы защитить весь сайт паролем, включите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Базовая аутентификация сервиса"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " и добавьте учётные записи в разделе "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Аутентифицированные учётные записи"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ". Для входа посетители указывают имя и пароль по схеме "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/Authentication#basic_%E9%AA%8C%E8%AF%81%E6%96%B9%E6%A1%88",
-									"TextMarkTextContent": "Basic"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": " - "
 				},
 				{
-					"ID": "20261122113000-qbes7qo",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-qbes7qo",
-						"updated": "20261126150544"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-2aos67q",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-2aos67q",
-								"updated": "20261126150544"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Включите "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Сервис публикации"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Аутентификация"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Публикация"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Порт по умолчанию — "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", при значении "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "0"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " порт выбирается случайно. В Docker задайте фиксированный порт и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261128145848-t8bxb68",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "сопоставьте его отдельно"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", например "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "-p 6808:6808"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-tq4cllr",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-tq4cllr",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Чтобы защитить весь сайт паролем, включите "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Базовая аутентификация сервиса"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и добавьте учётные записи в разделе "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Аутентифицированные учётные записи"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Для входа посетители указывают имя и пароль по схеме "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication#basic_authentication_scheme",
+					"TextMarkTextContent": "Basic"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -718,12 +423,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128154110-5mpiq42",
-				"updated": "20261211131818"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Справка: отображение и поиск в публикации"
+					"Data": "Что видят читатели?"
 				}
 			],
 			"HeadingLevel": 2

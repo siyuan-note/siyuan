@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261219162727"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -182,15 +182,15 @@
 		{
 			"ID": "20261219162727-beybdpo",
 			"Type": "NodeHeading",
-			"HeadingLevel": 3,
+			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261219162727-beybdpo",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeHeadingC8hMarker",
-					"Data": "### "
+					"Data": "## "
 				},
 				{
 					"Type": "NodeText",
@@ -203,12 +203,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219162727-j82v61f",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "想先写下「机会成本」，以后再建文档？输入 "
+					"Data": "想先记下「机会成本」，以后再建文档，可以输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -217,39 +217,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，在补全列表中选择「预引用」。也可以选中同一块内的文字，点击工具栏的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "引用"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "，再选择「预引用」。修改搜索词可以指定其他标题，正文仍保留选中的文字。再次引用时输入部分标题即可复用。桌面端将鼠标悬停在预引用上可查看所有来源，点击来源可跳转到原文。点击预引用打开下拉菜单，移动端点按打开底部抽屉。可以在这里新建文档、新建子文档或选择位置新建文档。"
-				}
-			]
-		},
-		{
-			"ID": "20261220152315-bj6rk6e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261220152315-bj6rk6e",
-				"updated": "20261220152315"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "想集中查看还没转换的预引用？桌面端点击右侧停靠栏中 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "反向链接"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 下方的 "
+					"Data": "，选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -258,21 +226,39 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 图标，移动端从右侧栏打开。所有预引用平铺在同一列表中，每行显示标题或日期、目标笔记本和引用处数。点击一行可查看来源、新建文档或引用已有块。加密笔记本中的预引用仅在原笔记本内查看。"
+					"Data": "。再次输入部分标题就能复用这条预引用。"
 				}
 			]
 		},
 		{
-			"ID": "20261219162727-t4iey08",
+			"ID": "20261226081200-iptjww9",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261219162727-t4iey08",
-				"updated": "20261219162727"
+				"id": "20261226081200-iptjww9",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在目标笔记本中创建唯一一篇同名文档后，其他文档里的同组预引用会自动变为块引用。目标文档里的同名预引用会保留。点击预引用即可查看来源，来源较多时可在列表内滚动。点铅笔可修改目标或锚文本。有重名时，先按路径选文档，再确认只转换此处、所选来源或全部来源。勾选一个来源块会转换块内所有同组预引用。改在另一个普通笔记本新建文档时，默认只转换此处。"
+					"Data": "也可以选中同一块内的文字，在工具栏中选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，再选 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。修改搜索词可指定不同的目标标题，正文仍显示选中的文字。"
 				}
 			]
 		},
@@ -281,12 +267,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261219162727-pb0lj6f",
-				"updated": "20261219162727"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "输入 "
+					"Data": "要提前引用明天的日记，输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -295,7 +281,82 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 后，选择带日历图标的「预引用」即可提前引用明天的日记。日期在插入时确定，到当天也不会自动创建日记。加密笔记本解锁后，只能在本笔记本内使用预引用。"
+					"Data": "，选择带日历图标的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。日期在插入时确定。到了这一天，仍需自行创建日记。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-s9tqckm",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-s9tqckm",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查看来源并创建文档"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261220152315-bj6rk6e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261220152315-bj6rk6e",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "预引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 面板中，目标笔记本和标题相同的预引用会归为一组。日记按目标日期分组。可以查看每组的引用来源，并将预引用指向已有块，或新建文档。加密笔记本中的预引用不会出现在这个面板里。解锁后，可在原文中处理，目标须在同一笔记本内。"
+				}
+			]
+		},
+		{
+			"ID": "20261219162727-t4iey08",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261219162727-t4iey08",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "目标笔记本中出现唯一一篇同名文档时，其他文档里的同组预引用会自动转为块引用。目标文档自身的同名预引用会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-hceamsf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-hceamsf",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "遇到重名时，先按路径选文档，再决定只转换此处、所选来源或全部来源。选中一个来源块会转换其中所有同组预引用。如果改在另一个普通笔记本中新建文档，默认只转换此处。"
 				}
 			]
 		},
@@ -304,7 +365,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261123123905-o8d029n",
-				"updated": "20261128041434"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -312,19 +373,55 @@
 					"Data": "删除或剪切前检查"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 2
 		},
 		{
 			"ID": "20261123123905-1hr7zqn",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261123123905-1hr7zqn",
-				"updated": "20261128041434"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在编辑器设置中开启「删除或剪切前检查块引用」后，如果要删除或剪切的块已被引用或绑定到数据库，思源会先提醒你。检查期间点「取消」可中止这次操作。默认不检查。"
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "编辑器"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双向链接"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中启用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "删除或剪切前检查块引用"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，删除或剪切已被引用或绑定到数据库的块时会收到提醒。检查期间可以取消操作。此项默认关闭。"
 				}
 			]
 		},
@@ -533,7 +630,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20220623194755-30vtsr7",
-				"updated": "20260820190627"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -562,7 +659,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220623195050-mpcd3br",
-				"updated": "20220623195233"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -602,7 +699,7 @@
 					},
 					"Properties": {
 						"id": "20220623195125-kapn1my",
-						"updated": "20220623195233"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -610,7 +707,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220623195125-51yt5os",
-								"updated": "20220623195328"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -630,6 +727,15 @@
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
 									"TextMarkTextContent": "编辑器"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " - "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "双向链接"
 								},
 								{
 									"Type": "NodeText",
@@ -660,26 +766,12 @@
 			]
 		},
 		{
-			"ID": "20220623195419-mc5y2rl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220623195419-mc5y2rl",
-				"updated": "20220623195748"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "已经插入的引用也可以调整。"
-				}
-			]
-		},
-		{
 			"ID": "20220623195559-r0greck",
 			"Type": "NodeList",
 			"ListData": {},
 			"Properties": {
 				"id": "20220623195559-r0greck",
-				"updated": "20260820190627"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -705,34 +797,6 @@
 								{
 									"Type": "NodeText",
 									"Data": "直接编辑引用中的文字，就会改用静态锚文本"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20220623195701-obv1sdb",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220623195701-obv1sdb",
-						"updated": "20260820190627"
-					},
-					"Children": [
-						{
-							"ID": "20220623195701-akeq453",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220623195701-akeq453",
-								"updated": "20260820190627"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "也可以右键点击引用，在菜单中指定固定的文字"
 								}
 							]
 						}
@@ -773,12 +837,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230420185651-fqx6ww6",
-				"updated": "20230420185832"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "插入引用时，选中文字和直接输入 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -787,7 +851,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 搜索结果列表中："
+					"Data": " 的默认行为有所不同。"
 				}
 			]
 		},
@@ -797,7 +861,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230420185742-g0vtyx7",
-				"updated": "20250311200002"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -809,7 +873,7 @@
 					},
 					"Properties": {
 						"id": "20230420185742-14djxj3",
-						"updated": "20250311200000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -817,30 +881,48 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185742-brqgayg",
-								"updated": "20250311200000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "直接 "
+									"Data": "输入 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": "(("
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 搜索，点击候选项或按 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "回车"
+									"TextMarkTextContent": "Enter"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 或者 "
+									"Data": " 会使用动态锚文本。按住 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "点击"
+									"TextMarkTextContent": "Ctrl"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 将使用动态锚文本"
+									"Data": "（macOS 为 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "⌘"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "）选择，可把搜索词保留为静态锚文本"
 								}
 							]
 						}
@@ -855,7 +937,7 @@
 					},
 					"Properties": {
 						"id": "20230420185748-ehr9h7w",
-						"updated": "20250311200002"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -863,12 +945,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230420185748-sb1thir",
-								"updated": "20250311200002"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "按住 "
+									"Data": "选中文字后用工具栏的 "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "引用"
+								},
+								{
+									"Type": "NodeText",
+									"Data": "，默认保留选中文字。桌面端按住 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -877,34 +968,16 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​+"
+									"Data": "（macOS 为 "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "kbd",
-									"TextMarkTextContent": "回车"
+									"TextMarkTextContent": "⌘"
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ 或者 "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Ctrl"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​+"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "点击"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​ 将使用静态锚文本"
+									"Data": "）选择已有块，可改用动态锚文本"
 								}
 							]
 						}
@@ -917,7 +990,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128142011-c783rdr",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -932,7 +1005,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261024163828-kskidea",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1025,87 +1098,17 @@
 			]
 		},
 		{
-			"ID": "20261022133332-njjdkzb",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261022133332-njjdkzb",
-				"updated": "20261128142011"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "按数据库字段筛选反链"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-yn53f3z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-yn53f3z",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在侧栏或文档底部的反链面板打开 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "筛选反链来源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "数据库字段"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。选定数据库后，只会看到已绑定到这个库的来源块。还可以按字段进一步筛选。筛选结果不影响数据库视图或提及。"
-				}
-			]
-		},
-		{
-			"ID": "20261022133332-p6btymk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261022133332-p6btymk",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在数据库菜单中选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "重置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 可清除数据库条件，其他来源筛选保持不变。"
-				}
-			]
-		},
-		{
 			"ID": "20230420122954-zw10k6f",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20230420122954-zw10k6f",
-				"updated": "20261128142011"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "筛选"
+					"Data": "限定引用搜索范围"
 				}
 			]
 		},
@@ -1114,7 +1117,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230518100357-4wadf96",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1137,6 +1140,15 @@
 				},
 				{
 					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "双向链接"
+				},
+				{
+					"Type": "NodeText",
 					"Data": " 中启用 "
 				},
 				{
@@ -1146,7 +1158,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "​ 后："
+					"Data": " 后，两种输入方式的搜索范围如下。"
 				}
 			]
 		},

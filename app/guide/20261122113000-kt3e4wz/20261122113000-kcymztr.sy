@@ -7,55 +7,16 @@
 		"id": "20261122113000-kcymztr",
 		"title": "Глоссарий",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20261122113000-fpujdu7",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-fpujdu7",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## ",
-					"Properties": {
-						"id": ""
-					}
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Обзор",
-					"Properties": {
-						"id": ""
-					}
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2vohjl7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-2vohjl7",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Здесь объясняются термины из руководства. В примерах в основном используется настольное приложение."
-				}
-			]
-		},
 		{
 			"ID": "20261122113000-am61qc6",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-am61qc6",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -70,7 +31,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-ai5yfvj",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -84,26 +45,37 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-jgc94zc",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-qlfbj9o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-qlfbj9o",
-				"updated": "20261122113000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Цепочка со стрелками вверху редактора показывает текущий блок и его родителей. Нажмите на нужный уровень, чтобы перейти к нему, или наведите указатель на значок для предпросмотра."
+					"ID": "20261122113000-qlfbj9o",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-qlfbj9o",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Путь вверху редактора показывает текущий блок и его родителей. Если включить "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-kngxm6u",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "глобальную навигационную цепочку"
+						},
+						{
+							"Type": "NodeText",
+							"Data": ", в пути появятся родительские документы и блокнот."
+						}
+					]
 				}
 			]
 		},
@@ -113,7 +85,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-sdcvvcn",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -134,37 +106,37 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-ogk0mfu",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-o0gmst1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-o0gmst1",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Видимый текст гиперссылки, ссылки на блок или на аннотацию PDF. У ссылки на блок он может оставаться неизменным или обновляться вместе с оригиналом. Подробнее см. в разделе "
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-pvaomg1",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Текст ссылки на блок"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"ID": "20261122113000-o0gmst1",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-o0gmst1",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Видимый текст гиперссылки, ссылки на блок или на аннотацию PDF. У ссылки на блок он может оставаться неизменным или обновляться вместе с оригиналом. Подробнее см. в разделе "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-pvaomg1",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Текст ссылки на блок"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "."
+						}
+					]
 				}
 			]
 		},
@@ -174,7 +146,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-n2zoll0",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -251,35 +223,12 @@
 			]
 		},
 		{
-			"ID": "20261122113000-we0epsh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-we0epsh",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В меню "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " вверху справа переключайтесь между WYSIWYG и предпросмотром экспорта. Переключатель режима чтения находится справа на верхней панели."
-				}
-			]
-		},
-		{
 			"ID": "20261122113000-vn34vxh",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-vn34vxh",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -293,35 +242,33 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-ogv1zyh",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-gaiir70",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-gaiir70",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Ссылка на конкретный блок. Введите "
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы найти нужный блок. Нажмите на ссылку, чтобы перейти к оригиналу, или наведите на неё указатель для предпросмотра."
+					"ID": "20261122113000-gaiir70",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-gaiir70",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-369mcst",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Ссылка на блок"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " ведёт к конкретному блоку. Например, фраза «Взять второй вариант» в плане проекта может вести к абзацу протокола встречи, где записано это решение."
+						}
+					]
 				}
 			]
 		},
@@ -331,7 +278,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-4uqj7te",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -345,26 +292,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-4tlp9uq",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-etl5bbx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-etl5bbx",
-				"updated": "20261122113000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Если план проекта ссылается на решение из протокола встречи, на панели обратных ссылок у решения виден нужный фрагмент плана. Панель также показывает возможные упоминания."
+					"ID": "20261122113000-etl5bbx",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-etl5bbx",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Если план проекта ссылается на решение из протокола встречи, на панели обратных ссылок у решения виден нужный фрагмент плана. Панель также показывает возможные упоминания."
+						}
+					]
 				}
 			]
 		},
@@ -374,7 +321,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-k9sbis9",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -388,26 +335,80 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-qltwdvh",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
+				},
+				{
+					"ID": "20261122113000-95z1bm3",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-95z1bm3",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Упоминание — это текст, совпадающий с именем, псевдонимом блока или текстом ссылки на него. Если речь идёт об одном и том же, превратите упоминание в ссылку на блок."
+						}
+					]
 				}
 			]
 		},
 		{
-			"ID": "20261122113000-95z1bm3",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-2evc2qi",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261122113000-95z1bm3",
-				"updated": "20261122113000"
+				"id": "20261226081200-2evc2qi",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Упоминание — это текст, совпадающий с именем, псевдонимом блока или текстом ссылки на него. Если речь идёт об одном и том же, превратите упоминание в ссылку на блок."
+					"Data": "Предварительная ссылка"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-rj5gvwv",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20261226081200-rj5gvwv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20261226081200-qn0e7dk",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261226081200-qn0e7dk",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Ссылка на будущий документ, заданная заголовком или датой. Условия автоматического преобразования и выбор из одноимённых документов описаны в разделе "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261219162727-h06ejqj",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Предварительные ссылки"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "."
+						}
+					]
 				}
 			]
 		},
@@ -417,7 +418,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-rpfky6k",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -431,7 +432,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-30q65cp",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -443,39 +444,21 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-2nnd9ax",
-						"updated": "20261201155052"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-cxkeoqx",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "Виртуальные ссылки"
+						},
+						{
 							"Type": "NodeText",
-							"Data": "Пунктирное подчёркивание указывает, что слово в заметке совпало с именем блока, его псевдонимом или текстом существующей ссылки. Так можно заметить связанные записи."
+							"Data": " отмечают пунктиром совпадения с заголовком документа, именем блока, псевдонимом или текстом ссылки. Подсказка не меняет исходный текст и не создаёт ссылку на блок."
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-atjqzr4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-atjqzr4",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На компьютере наведите указатель на подчёркнутый текст для просмотра подходящих блоков. На мобильном устройстве коснитесь текста, чтобы открыть найденный блок. О настройке см. "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-cxkeoqx",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Виртуальные ссылки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
 				}
 			]
 		},
@@ -485,7 +468,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-bdd0jx1",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -510,7 +493,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-dov0z6z",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -520,27 +503,37 @@
 			]
 		},
 		{
-			"ID": "20261122113000-8avcxd3",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-145kg8a",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-8avcxd3",
-				"updated": "20261217152720"
+				"id": "20261226081200-145kg8a",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Ключ репозитория используется для шифрования снимков. На всех устройствах нужен один и тот же ключ. Импортируйте его с другого устройства или создайте с той же парольной фразой. См. раздел "
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-cbmg6ql",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Инициализация ключа"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Храните ключ отдельно от мастер-пароля зашифрованных блокнотов."
+					"ID": "20261122113000-8avcxd3",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-8avcxd3",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-k065dzo",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Ключ репозитория"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " шифрует снимки. На синхронизируемых устройствах используется один и тот же ключ. Храните его отдельно от мастер-пароля зашифрованных блокнотов."
+						}
+					]
 				}
 			]
 		},
@@ -550,7 +543,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-0ku2sjo",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -560,45 +553,37 @@
 			]
 		},
 		{
-			"ID": "20261122113000-13bmw56",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-119w877",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-13bmw56",
-				"updated": "20261122113000"
+				"id": "20261226081200-119w877",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Снимок данных, сохранённый на локальном устройстве."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-40yr5sp",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-40yr5sp",
-				"updated": "20261122113000"
-			},
-			"Children": [
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Локально помеченный снимок"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-qh8g326",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-qh8g326",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Локальный снимок с меткой, которую вы добавили для поиска, например «До перестройки блокнота»."
+					"ID": "20261122113000-13bmw56",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-13bmw56",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-n08nhqf",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Снимок"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " фиксирует состояние данных на определённый момент. Метка, например «До сортировки заметок», защищает локальный снимок при очистке. Одного комментария для этого недостаточно."
+						}
+					]
 				}
 			]
 		},
@@ -608,7 +593,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-yahh43s",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -622,49 +607,41 @@
 			]
 		},
 		{
-			"ID": "20261122113000-nuezo88",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-lfsqatb",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-nuezo88",
-				"updated": "20261122113000"
+				"id": "20261226081200-lfsqatb",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Снимок данных, сохранённый в облачном хранилище."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-c07wxkz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261122113000-c07wxkz",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Облачный "
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
 				},
 				{
-					"Type": "NodeText",
-					"Data": "помеченный снимок"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-asergru",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-asergru",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Резервная копия помеченного снимка, которую вы загрузили в облако."
+					"ID": "20261122113000-nuezo88",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-nuezo88",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Версия данных в облаке. Синхронизация обновляет последнюю версию. Чтобы отдельно сохранить данные на определённый момент, загрузите помеченный снимок как "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-9p4zt5b",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "облачную резервную копию"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "."
+						}
+					]
 				}
 			]
 		},
@@ -674,7 +651,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-yiae8yl",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -689,7 +666,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-23ouxt0",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -699,16 +676,30 @@
 			]
 		},
 		{
-			"ID": "20261122113000-flfagp2",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-p6yn5nz",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-flfagp2",
-				"updated": "20261122113000"
+				"id": "20261226081200-p6yn5nz",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Панели значков слева, справа и внизу главного окна. Значки открывают и скрывают соответствующие панели."
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20261122113000-flfagp2",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-flfagp2",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Панели значков слева, справа и внизу главного окна. Значки открывают и скрывают соответствующие панели."
+						}
+					]
 				}
 			]
 		},
@@ -718,7 +709,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-0zqqero",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -728,16 +719,30 @@
 			]
 		},
 		{
-			"ID": "20261122113000-jg8pgjc",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-za0yh42",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-jg8pgjc",
-				"updated": "20261122113000"
+				"id": "20261226081200-za0yh42",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Область, которую открывают с док-панели, например дерево документов, структура или обратные ссылки."
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20261122113000-jg8pgjc",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-jg8pgjc",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Область, которую открывают с док-панели, например дерево документов, структура или обратные ссылки."
+						}
+					]
 				}
 			]
 		},
@@ -747,7 +752,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-au65mto",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -757,132 +762,52 @@
 			]
 		},
 		{
-			"ID": "20261122113000-er9488s",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-w0a6zzp",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-er9488s",
-				"updated": "20261126195512"
+				"id": "20261226081200-w0a6zzp",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Вкладки позволяют переключаться между документами, PDF и результатами поиска в одном окне."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-xzz3upr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20261122113000-xzz3upr",
-				"updated": "20261122113000"
-			},
-			"Children": [
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Вкладка редактора"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ftzmq42",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-ftzmq42",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Здесь можно читать и редактировать документ."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ofqppcr",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20261122113000-ofqppcr",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вкладка PDF"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-wt80jpn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-wt80jpn",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Здесь можно читать PDF, делать пометки и копировать ссылки на них в заметки."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-y2u0bd1",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20261122113000-y2u0bd1",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вкладка поиска"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-3ire9az",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-3ire9az",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Результаты поиска остаются в отдельной вкладке. Можно перейти в документ, сделать запись и вернуться к результатам."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-26bnbc8",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"id": "20261122113000-26bnbc8",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вкладка интервального повторения"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9owlru7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-9owlru7",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Повторяйте карточки в отдельной вкладке. Можно перейти в другой документ и затем вернуться к текущей карточке."
+					"ID": "20261122113000-er9488s",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-er9488s",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Во "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-tezfxb2",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "вкладках окна"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " открываются документы, PDF, результаты поиска и сеансы повторения. "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-dtlfu70",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Блок вкладок"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " группирует содержимое внутри одного документа."
+						}
+					]
 				}
 			]
 		},
@@ -892,7 +817,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-988lwpx",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -902,16 +827,30 @@
 			]
 		},
 		{
-			"ID": "20261122113000-xgbqkcg",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-bjcqoh6",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-xgbqkcg",
-				"updated": "20261122113000"
+				"id": "20261226081200-bjcqoh6",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Переместите вкладку в отдельное окно, чтобы сравнить два документа. Окно можно закрепить поверх остальных."
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20261122113000-xgbqkcg",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-xgbqkcg",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Переместите вкладку в отдельное окно, чтобы сравнить два документа. Окно можно закрепить поверх остальных."
+						}
+					]
 				}
 			]
 		},
@@ -921,7 +860,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-7hemtkq",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -931,16 +870,37 @@
 			]
 		},
 		{
-			"ID": "20261122113000-uz7evjx",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-9kk0kgh",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-uz7evjx",
-				"updated": "20261122113000"
+				"id": "20261226081200-9kk0kgh",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Макет определяет расположение док-панелей, вкладок и панелей. Сохранить или сменить макет можно в меню рабочего пространства в левом верхнем углу."
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
+				},
+				{
+					"ID": "20261122113000-uz7evjx",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-uz7evjx",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-tezfxb2",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Макет окна"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " сохраняет расположение док-панелей, панелей, вкладок и областей редактора. Макеты главного и дополнительных окон хранятся отдельно."
+						}
+					]
 				}
 			]
 		},
@@ -950,7 +910,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-0n93xwu",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -960,48 +920,30 @@
 			]
 		},
 		{
-			"ID": "20261122113000-7h9l2qf",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-p3ssulh",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-7h9l2qf",
-				"updated": "20261122113000"
+				"id": "20261226081200-p3ssulh",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Значок рядом с блоком. На панелях структуры и обратных ссылок наведите на него указатель, чтобы увидеть содержимое блока."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-yjothyj",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-yjothyj",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Чтобы открыть блок с окружающим текстом во вкладке, нажмите на значок, удерживая "
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". В macOS используйте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"ID": "20261122113000-7h9l2qf",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-7h9l2qf",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Значок рядом с блоком. На панелях структуры и обратных ссылок наведите на него указатель, чтобы увидеть содержимое блока."
+						}
+					]
 				}
 			]
 		},
@@ -1011,7 +953,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-jwhrwbz",
-				"updated": "20261126150544"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1025,26 +967,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-mqryud4",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-0rjhqpx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-0rjhqpx",
-				"updated": "20261122113000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "В магазине можно найти, установить и обновить плагины, темы, значки, шаблоны и виджеты сообщества."
+					"ID": "20261122113000-0rjhqpx",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-0rjhqpx",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "В магазине можно найти, установить и обновить плагины, темы, значки, шаблоны и виджеты сообщества."
+						}
+					]
 				}
 			]
 		},
@@ -1054,7 +996,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-g1wkctf",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1068,26 +1010,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-2c2w7id",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4q7jzif",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-4q7jzif",
-				"updated": "20261122113000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "С подпиской можно отправить материалы в облачные «Входящие» через API или WeChat и позже перенести их в заметки."
+					"ID": "20261122113000-4q7jzif",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-4q7jzif",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "С подпиской можно отправить материалы в облачные «Входящие» через API или WeChat и позже перенести их в заметки."
+						}
+					]
 				}
 			]
 		},
@@ -1097,7 +1039,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-9lzowi3",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1111,26 +1053,33 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-fxziw03",
-				"updated": "20261126195512"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-fb7zd47",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-fb7zd47",
-				"updated": "20261128162031"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Карточка для повторения изученного. Её можно сделать из блока или использовать источники и шаблоны для разных типов вопросов. От вашей оценки зависит время следующего повторения."
+					"ID": "20261122113000-fb7zd47",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-fb7zd47",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-l7t5898",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "Флеш-карточки"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " превращают записи в вопросы для повторения. При обычном повторении оценка влияет на дату следующего показа. Закрепляющее повторение не меняет расписание."
+						}
+					]
 				}
 			]
 		},
@@ -1140,7 +1089,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-yt8oh2o",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1154,80 +1103,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-tv6qgs0",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-2ghjbyi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-2ghjbyi",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Введите ключевое слово, чтобы найти и выполнить доступную здесь команду. Для открытия палитры нажмите "
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "P"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", в macOS — "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Option"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "P"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"ID": "20261122113000-2ghjbyi",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-2ghjbyi",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "В палитре команд можно найти действие по названию. Доступные команды зависят от того, где вы работаете и что выделено."
+						}
+					]
 				}
 			]
 		},
@@ -1237,7 +1132,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261122113000-5nlqaor",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1262,7 +1157,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-xggvqp3",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1272,27 +1167,41 @@
 			]
 		},
 		{
-			"ID": "20261122113000-0zzzmcb",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-acbiovc",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"id": "20261122113000-0zzzmcb",
-				"updated": "20261217152720"
+				"id": "20261226081200-acbiovc",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Веб-сервер ядра SiYuan даёт доступ к рабочему пространству через браузер. Как настроить доступ, описано в разделе "
+					"Type": "NodeBlockquoteMarker",
+					"Data": ">"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-xxln1bs",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Использование в браузере"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
+					"ID": "20261122113000-0zzzmcb",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-0zzzmcb",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Веб-сервер ядра SiYuan даёт доступ к рабочему пространству через браузер. Как настроить доступ, описано в разделе "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-xxln1bs",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "Использование в браузере"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "."
+						}
+					]
 				}
 			]
 		},
@@ -1302,7 +1211,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-rdnsr9u",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1316,26 +1225,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-8l1kkj5",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-b0pijtx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-b0pijtx",
-				"updated": "20261122113000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Ядро читает и записывает заметки, индексирует их для поиска, отвечает за синхронизацию и резервное копирование. В настольное и мобильное приложения оно встроено. В Docker оно работает внутри контейнера."
+					"ID": "20261122113000-b0pijtx",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-b0pijtx",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "Ядро читает и записывает заметки, индексирует их для поиска, отвечает за синхронизацию и резервное копирование. В настольное и мобильное приложения оно встроено. В Docker оно работает внутри контейнера."
+						}
+					]
 				}
 			]
 		},
@@ -1345,7 +1254,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261122113000-e55bmca",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1359,36 +1268,35 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-lwn39rf",
-				"updated": "20261122113000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": ">"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-h7swg5t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-h7swg5t",
-				"updated": "20261122113000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "Рабочее пространство — папка с блокнотами, документами, файлами ресурсов, настройками и историей. У каждого рабочего пространства своя папка. Одновременно её может открыть только одно ядро."
+					"ID": "20261122113000-h7swg5t",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261122113000-h7swg5t",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261122113000-vc9iauc",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "Рабочее пространство"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " — это папка с блокнотами, документами, вложениями, настройками и историей. Она может содержать несколько блокнотов. Одновременно с ней может работать только одно ядро."
+						}
+					]
 				}
 			]
-		},
-		{
-			"ID": "20261122113000-szvw442",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-szvw442",
-				"updated": "20261122113000"
-			}
 		}
 	]
 }

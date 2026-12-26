@@ -7,91 +7,30 @@
 		"id": "20240530101000-3ourzoa",
 		"title": "タイポグラフィの最適化",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-s7xycmj",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-i4b82rm",
-				"id": "20240530101000-s7xycmj",
-				"updated": "20261128154408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-ba01vo3",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-5dtpccq",
 				"id": "20240530101000-ba01vo3",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "タイポグラフィの最適化は、インライン要素の前後や CJK 文字と欧文の間にスペースを補い、ドキュメント内の間隔を整えます。表のリッチテキストセル内の文字にも適用されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261128154110-w8ykz67",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128154110-w8ykz67",
-				"updated": "20261128154110"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "この操作で本文の空白が変わります。手作業で整えた箇所は実行後に確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-lb5vvru",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-tsz7bp8",
-				"id": "20240530101000-lb5vvru",
-				"updated": "20260613191918"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使い方"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ce8zphf",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-6tolftk",
-				"id": "20240530101000-ce8zphf",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エディタ右上の "
+					"Data": "エディタの "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
+					"TextMarkTextContent": "詳細"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " メニューから "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -100,107 +39,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を選ぶと、次の要素の前後に空白が入ります。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-rgj3lrw",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"ID": "20240530101000-vvre67v",
-				"id": "20240530101000-rgj3lrw",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-7la5n8q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-k9wc86o",
-						"id": "20240530101000-7la5n8q",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-v6397jq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-p8iczka",
-								"id": "20240530101000-v6397jq",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "インラインコード"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "Code"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								}
-							]
-						}
-					]
+					"Data": " は、一つの節にフォーカスしていても、表のセル内のリッチテキストを含めた"
 				},
 				{
-					"ID": "20240530101000-cds0o5x",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-kkkeexb",
-						"id": "20240530101000-cds0o5x",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-y3nhdbe",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-nz4ucn9",
-								"id": "20240530101000-y3nhdbe",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "インライン数式"
-								},
-								{
-									"Type": "NodeText",
-									"Data": ": "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "inline-math",
-									"TextMarkInlineMathContent": "a^2 + b^2 = \\color{red}c^2"
-								},
-								{
-									"Type": "NodeText",
-									"Data": "\n"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "strong",
+					"TextMarkTextContent": "文書全体"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "の空白を直接調整します。"
 				}
 			]
 		},
@@ -210,227 +58,30 @@
 			"Properties": {
 				"ID": "20240530101000-3w17xut",
 				"id": "20240530101000-3x582l7",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "さらに、以下の要素で日本語と欧文の間にスペースが挿入されます:"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-pemrcgc",
-			"Type": "NodeList",
-			"ListData": {},
-			"Properties": {
-				"id": "20240530101000-pemrcgc",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"ID": "20240530101000-7toqlf0",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-7toqlf0",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-c4gqtrz",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-c4gqtrz",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "mark",
-									"TextMarkTextContent": "ハイライト"
-								}
-							]
-						}
-					]
+					"Data": "たとえば "
 				},
 				{
-					"ID": "20240530101000-m9rweex",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-m9rweex",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-qdkoxvl",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-qdkoxvl",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "s",
-									"TextMarkTextContent": "取り消し線"
-								}
-							]
-						}
-					]
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SiYuanでメモ"
 				},
-				{
-					"ID": "20240530101000-7tvcy9q",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-7tvcy9q",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-59s9idy",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-59s9idy",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "a",
-									"TextMarkAHref": "https://liuyun.io",
-									"TextMarkTextContent": "ハイパーリンク"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-luc23wv",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-luc23wv",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-trp3psi",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-trp3psi",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "通常テキスト"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-ssgh677",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-ssgh677",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-7jfli3d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-7jfli3d",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "em",
-									"TextMarkTextContent": "斜体"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-b9ums6v",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-b9ums6v",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-e0ugnl3",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-e0ugnl3",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "strong",
-									"TextMarkTextContent": "太字"
-								}
-							]
-						}
-					]
-				}
-			]
-		},
-		{
-			"ID": "20260613191918-slmftxi",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260613191918-slmftxi",
-				"updated": "20260613191918"
-			},
-			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "最適化は現在開いているドキュメントのみを処理し、複数ドキュメントの一括処理には対応していません。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-37tww9e",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-4qpn99w",
-				"id": "20240530101000-37tww9e",
-				"updated": "20261217152720"
-			},
-			"Children": [
+					"Data": " は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "SiYuan でメモ"
+				},
 				{
 					"Type": "NodeText",
-					"Data": "自動バックアップ"
+					"Data": " になります。和文と欧文の間に空白が入り、太字、斜体、ハイライト、取り消し線、リンクの文字も対象になります。インラインコードとインライン数式の前後にも空白が入ります。"
 				}
 			]
 		},
@@ -459,14 +110,6 @@
 					"Data": "を開いてください。"
 				}
 			]
-		},
-		{
-			"ID": "20240530101000-b3dsa37",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-gr55ph7",
-				"id": "20240530101000-b3dsa37"
-			}
 		}
 	]
 }

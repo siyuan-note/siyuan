@@ -4,26 +4,11 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20230506210010-houyyvy",
-		"title": "插件",
+		"title": "插件和集市",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20230506210021-udp6q1j",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230506210021-udp6q1j",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概述"
-				}
-			]
-		},
 		{
 			"ID": "20230506210021-1ngx24g",
 			"Type": "NodeParagraph",
@@ -69,12 +54,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506210021-04aesus",
-				"updated": "20261128150307"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "使用方式"
+					"Data": "安装集市包"
 				}
 			]
 		},
@@ -83,7 +68,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506210021-tk7w2m5",
-				"updated": "20261016191345"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -106,34 +91,165 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " 中可以安装插件、主题、图标、模板和挂件。第三方扩展可能读取或修改笔记，请只安装来源可信的包。"
+				}
+			]
+		},
+		{
+			"ID": "20261128150301-5g6gp98",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128150301-5g6gp98",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "已有集市包的 ZIP 文件时，在 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插件"
+					"TextMarkTextContent": "已下载"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中安装插件，再到 "
+					"Data": " 中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
+					"TextMarkTextContent": "安装本地包"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": "，无需解压。单个压缩包不超过 128 MiB。思源会根据 ZIP 根目录或唯一顶层文件夹中的清单识别包类型。同名包已安装时，确认更新会替换本地版本。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-cirleg6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cirleg6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "插件保存在工作空间的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "data/plugins/"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中。同步到另一台设备后，如果该设备上的思源版本过低，插件不会加载，启用设置仍会保留。"
+				}
+			]
+		},
+		{
+			"ID": "20261108053000-8towi1r",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261108053000-8towi1r",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "不想让某个插件跟着「全部更新」一起升级，可以在更新列表中为它开启「跳过全部更新」。你仍可以单独更新它。主题、图标、模板和挂件也能这样设置。这项偏好只保存在当前设备的工作空间中。"
+				}
+			]
+		},
+		{
+			"ID": "20261128154110-84rk3e5",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128154110-84rk3e5",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "集市筛选和排序"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261107023948-th6r631",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-th6r631",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在线列表里找不到某个包时，检查是否开启了 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
-					"TextMarkTextContent": "集市"
+					"TextMarkTextContent": "隐藏版本不支持的包"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "隐藏平台不兼容的包"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。两项默认不勾选，可以分别或同时启用。筛选条件按包类型保存，不影响已下载和更新列表。"
+				}
+			]
+		},
+		{
+			"ID": "20261107023948-one75ce",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261107023948-one75ce",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "发布时间降序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 和 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "发布时间升序"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 都按包在集市的首次收录时间排序。缺失或无效的时间排在末尾。"
+				}
+			]
+		},
+		{
+			"ID": "20261222004314-1nxzwd7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261222004314-1nxzwd7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -151,30 +267,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中启用或停用。插件保存在 "
+					"Data": " 中，清空搜索框并选择 "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "工作空间/data/plugins/"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "自定义排序"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。如果当前设备的思源版本过低，集市会提示所需版本。这台设备暂时不会加载插件，已同步的启用设置会保留。"
-				}
-			]
-		},
-		{
-			"ID": "20261128150301-5g6gp98",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128150301-5g6gp98",
-				"updated": "20261128150301"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各插件的入口和支持平台不同，详见插件说明。"
+					"Data": " 后才能调整顺序。除了拖动手柄，也可以让手柄获得焦点后用上下方向键移动。顺序只保存在本机，启用、停用或更新插件都不会改变它的位置。"
 				}
 			]
 		},
@@ -183,12 +285,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128150301-obuuvhe",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "更新与停用"
+					"Data": "停用和卸载有什么区别？"
 				}
 			],
 			"HeadingLevel": 2
@@ -208,16 +310,27 @@
 			]
 		},
 		{
-			"ID": "20261108053000-8towi1r",
+			"ID": "20261226081200-axhr2tc",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261108053000-8towi1r",
-				"updated": "20261128150307"
+				"id": "20261226081200-axhr2tc",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "不想让某个插件跟着「全部更新」一起升级，可以在更新列表中为它开启「跳过全部更新」。你仍可以单独更新它。主题、图标、模板和挂件也能这样设置。这项偏好只保存在当前设备的工作空间中。"
+					"Data": "启用插件后界面异常或无法进入设置时，可用"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200813093015-u6bopdt",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "安全模式排查"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
 				}
 			]
 		},
@@ -227,7 +340,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20230506210021-f12gucj",
-				"updated": "20261128150301"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -241,18 +354,29 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20230506210021-jimdgxy",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "请参考"
+					"Data": "开发插件可从 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "a",
-					"TextMarkAHref": "https://github.com/siyuan-note/bazaar",
-					"TextMarkTextContent": "社区集市仓库"
+					"TextMarkAHref": "https://github.com/siyuan-note/plugin-sample",
+					"TextMarkTextContent": "siyuan-note/plugin-sample"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 开始。文件访问和上架要求参见"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240317200013-fim8wm8",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "扩展开发"
 				},
 				{
 					"Type": "NodeText",

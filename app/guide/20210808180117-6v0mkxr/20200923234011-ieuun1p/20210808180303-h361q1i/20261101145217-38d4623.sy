@@ -6,7 +6,7 @@
 		"id": "20261101145217-38d4623",
 		"title": "Standalone Markdown editor",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-3a481f4",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -98,12 +98,41 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-639d4db",
-				"updated": "20261101145217"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This editor opens ordinary UTF-8 .md and .markdown files. It does not import them into a notebook, convert them to .sy documents, or add them to workspace search, block references, or sync."
+					"Data": "The standalone editor works directly on UTF-8 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " and "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".markdown"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " files. Opening an external file leaves it outside the workspace and SiYuan sync. Existing Markdown attachments remain assets. To reference individual paragraphs, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200924100808-j9sddk9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "import the file"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " as a SiYuan document."
 				}
 			]
 		},
@@ -131,117 +160,17 @@
 			]
 		},
 		{
-			"ID": "20261128140431-mh39zu7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261128140431-mh39zu7",
-				"updated": "20261128140431"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Editing mode"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to choose instant rendering, WYSIWYG, or split preview. Switching modes does not itself save the file; editing may normalize Markdown formatting. Adjust the display in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Appearance"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". See “Appearance and font reference” below for workspace sources, font order, and platform differences."
-				}
-			]
-		},
-		{
 			"ID": "20261113111930-09936a4",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261113111930-09936a4",
-				"updated": "20261113111930"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
 					"Data": "Find and replace"
-				}
-			]
-		},
-		{
-			"ID": "20261113111930-a57d6b4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261113111930-a57d6b4",
-				"updated": "20261113111930"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Open "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "More"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " or press "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cmd+F"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " on macOS) to find text."
 				}
 			]
 		},
@@ -395,7 +324,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20261101145217-73f343e",
-				"updated": "20261103224054"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -483,12 +412,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-340865b",
-				"updated": "20261101175356"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Existing UTF-8 BOM and the selected newline convention are retained when saving. A file with mixed newlines may be normalized on the first actual edit. Opening, viewing, and switching modes do not rewrite the original file."
+					"Data": "Viewing a file or switching modes leaves the original file untouched. Editing can reformat the Markdown source. The editor preserves the original UTF-8 BOM and your chosen line endings, but may normalize mixed line endings on the first edit."
 				}
 			]
 		},
@@ -716,7 +645,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261110151447-ps0vv48",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -731,12 +660,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261110151447-efrjijg",
-				"updated": "20261110151447"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Select a Markdown file in Finder and press Space to preview it. If you have several Quick Look extensions, macOS may choose another one."
+					"Data": "If Finder uses a different preview for Markdown files, check for other Quick Look extensions. macOS may give one of them priority."
 				}
 			]
 		},

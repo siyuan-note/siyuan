@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20260830213256-fgl32qu",
-		"title": "Select and operate content blocks",
+		"title": "Select and work with blocks",
 		"type": "doc",
-		"updated": "20260903165745"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -29,7 +29,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-5do6z3r",
-				"updated": "20260903165745"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -102,12 +102,12 @@
 			"ID": "20260830213256-03duw1y",
 			"Properties": {
 				"id": "20260830213256-03duw1y",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Press "
+					"Data": "In an editable block, press "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -116,7 +116,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to exit and place the caret at the end of the current block when it is editable. Typing other text also exits the mode and edits the current block. In this mode, "
+					"Data": " to return to the end of the block or start typing to resume editing. Exit block selection first if you want to type A or B. In this mode, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -134,7 +134,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " inserts one before it. To enter either letter as text, exit block selection mode first."
+					"Data": " inserts one before it."
 				}
 			]
 		},
@@ -144,7 +144,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-9z618x3",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -158,7 +158,7 @@
 			"ID": "20260830213256-fuhxdnf",
 			"Properties": {
 				"id": "20260830213256-fuhxdnf",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -172,7 +172,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to mark or unmark the current block without moving away from it. Switch the current block with the arrow keys and repeat this action to mark any number of blocks, including non-contiguous blocks. Use "
+					"Data": " to mark or unmark the current block. To mark blocks that are apart, use the arrow keys to reach the next block and press "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Space"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " again. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -208,7 +217,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to create a contiguous selection."
+					"Data": " for a continuous range."
 				}
 			]
 		},
@@ -217,12 +226,12 @@
 			"ID": "20260830213256-xkf9bt3",
 			"Properties": {
 				"id": "20260830213256-xkf9bt3",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When one or more blocks are marked, copying, deleting, cutting, and moving apply only to the marked blocks; an unmarked current block is not implicitly included. When no blocks are marked, the current block is the operation target."
+					"Data": "Copy, cut, delete and move apply only to the marked blocks. If none are marked, they apply to the current block with the light border."
 				}
 			]
 		},
@@ -232,7 +241,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260830213256-7sdato5",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -246,12 +255,12 @@
 			"ID": "20260830213256-ernfh4j",
 			"Properties": {
 				"id": "20260830213256-ernfh4j",
-				"updated": "20260830213256"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Use "
+					"Data": "If you delete the current block, "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -260,7 +269,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " or "
+					"Data": " selects the next block when possible. "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -269,25 +278,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to remove marked blocks, or the current block if none are marked. If the current block is removed, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Delete"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " favors the next block and "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Backspace"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " the previous one."
+					"Data": " selects the previous one."
 				}
 			]
 		},

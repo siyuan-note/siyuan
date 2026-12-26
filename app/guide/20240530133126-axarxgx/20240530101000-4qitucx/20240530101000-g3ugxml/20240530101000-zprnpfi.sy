@@ -7,34 +7,45 @@
 		"id": "20240530101000-zprnpfi",
 		"title": "ブロックハイパーリンク",
 		"type": "doc",
-		"updated": "20261211132203"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-1d00f3r",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-p3shnw1",
-				"id": "20240530101000-1d00f3r",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-mcr1380",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"ID": "20240530101000-cw7ccbj",
 				"id": "20240530101000-mcr1380",
-				"updated": "20261211132203"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ブロックアイコンメニュー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "コピー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "ハイパーリンクとしてコピー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で取得した "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -42,23 +53,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で始まるリンクをブラウザーや別のアプリに貼り付けると、そこから思源のデスクトップ版を開き、該当するブロックに移動できます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-7tdwl9i",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-hjna0sl",
-				"id": "20240530101000-7tdwl9i",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ブロックのリンクをコピーして開く"
+					"Data": " リンクをカレンダーやタスクに貼ると、ほかのアプリからノートのその箇所に直接戻れます。"
 				}
 			]
 		},
@@ -67,94 +62,178 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128151639-o8u4xye",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "リンクを開く前に、対象ブロックのノートブックを開いてください。リンクを送ってもノートへのアクセス権は付与されません。"
+					"Data": "先にリンク先のブロックがあるノートブックを開いてください。リンクを送っても、受け取った人にノートへのアクセス権は付与されません。Web でノートを公開するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240610233601-ylh1mvk",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "サービスを公開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "を参照してください。"
 				}
 			]
 		},
 		{
-			"ID": "20261128151639-m8xztjf",
-			"Type": "NodeList",
+			"ID": "20240530101000-atz1u4t",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20261128151639-m8xztjf",
-				"updated": "20261128151639"
+				"ID": "20240530101000-s870g9d",
+				"id": "20240530101000-atz1u4t",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"ID": "20240530101000-1cgvrp3",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"ID": "20240530101000-oqj9m0v",
-						"id": "20240530101000-1cgvrp3",
-						"updated": "20261128151654"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-dxmqbet",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"ID": "20240530101000-95qb9b9",
-								"id": "20240530101000-dxmqbet",
-								"updated": "20261128151654"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": ""
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ブロックアイコンメニュー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "コピー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "ハイパーリンクとしてコピー"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " でリンクをコピーします"
-								}
-							]
-						}
-					]
+					"Type": "NodeText",
+					"Data": "ブロックやデータベースの項目へのリンク"
 				}
-			],
-			"ListData": {}
+			]
+		},
+		{
+			"ID": "20240530101000-ryg6y11",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-saqs1jz",
+				"id": "20240530101000-ryg6y11",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ブロックのリンクは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "siyuan://blocks/{id}"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " という形式です。末尾に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?focus=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を付けるとブロックにフォーカスし、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を付けると全画面で開きます。併用する場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "?focus=1&fullscreen=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " とします。"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "たとえば、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "a",
+					"TextMarkAHref": "siyuan://blocks/20240530101000-ocvz556?focus=1&fullscreen=1",
+					"TextMarkTextContent": "このリンク"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "で入門の練習に全画面でフォーカスします。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-ttimz1h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-y7kv4lp",
+				"id": "20240530101000-ttimz1h",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベース内の特定の項目を単独で開くには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "項目のハイパーリンクをコピー"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使います。リンクの "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avItemID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が項目を指定し、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avStandalone=1"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で単独表示になります。ビューやグループを示す "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avViewID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " や "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "avGroupID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " もそのまま残してください。"
+				}
+			]
 		},
 		{
 			"ID": "20261128151639-6uvi2zn",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128151639-6uvi2zn",
-				"updated": "20261128151639"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "開けない場合：プロトコル登録を確認する"
+					"Data": "ほかのアプリからリンクを開けないとき"
 				}
 			],
 			"HeadingLevel": 2
@@ -166,7 +245,7 @@
 			"Properties": {
 				"ID": "20240530101000-x3tl5bx",
 				"id": "20240530101000-s94kv5d",
-				"updated": "20261128151654"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -218,7 +297,7 @@
 					"Properties": {
 						"ID": "20240530101000-9xkdp7w",
 						"id": "20240530101000-bxuweaf",
-						"updated": "20261016202856"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -227,12 +306,12 @@
 							"Properties": {
 								"ID": "20240530101000-tnbropu",
 								"id": "20240530101000-sn6l0x8",
-								"updated": "20240530101000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Linux では以下の手順を実行してください"
+									"Data": "Linux では、SiYuan のデスクトップエントリーと既定のプロトコルハンドラーを確認します"
 								}
 							]
 						},
@@ -243,7 +322,7 @@
 							"Properties": {
 								"ID": "20240530101000-09b87b5",
 								"id": "20240530101000-8x55r7l",
-								"updated": "20261016202856"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -256,7 +335,7 @@
 									"Properties": {
 										"ID": "20240530101000-x8iytyu",
 										"id": "20240530101000-pz8o8kg",
-										"updated": "20261016111305"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -265,12 +344,30 @@
 											"Properties": {
 												"ID": "20240530101000-bgha12g",
 												"id": "20240530101000-f0wsvfd",
-												"updated": "20240530101000"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "​"
+													"Data": "SiYuan の "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": ".desktop"
+												},
+												{
+													"Type": "NodeText",
+													"Data": " ファイルをユーザーのアプリケーションディレクトリ（通常は "
+												},
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "code",
+													"TextMarkTextContent": "$HOME/.local/share/applications"
+												},
+												{
+													"Type": "NodeText",
+													"Data": "）にコピーし、コピーを編集します。以下では "
 												},
 												{
 													"Type": "NodeTextMark",
@@ -279,7 +376,7 @@
 												},
 												{
 													"Type": "NodeText",
-													"Data": "​ ファイルを作成するか既存のものを編集用として開きます:"
+													"Data": " を例にします"
 												}
 											]
 										},
@@ -290,7 +387,7 @@
 											"Properties": {
 												"ID": "20240530101000-6ufghzs",
 												"id": "20240530101000-brxc3a1",
-												"updated": "20261016111305"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
@@ -356,7 +453,7 @@
 													"Properties": {
 														"ID": "20240530101000-a6sl35d",
 														"id": "20240530101000-rbwsif1",
-														"updated": "20240530101000"
+														"updated": "20261226081200"
 													},
 													"Children": [
 														{
@@ -365,13 +462,9 @@
 															"Properties": {
 																"ID": "20240530101000-0zyqusx",
 																"id": "20240530101000-m1yqkf2",
-																"updated": "20240530101000"
+																"updated": "20261226081200"
 															},
 															"Children": [
-																{
-																	"Type": "NodeText",
-																	"Data": "​"
-																},
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
@@ -379,7 +472,7 @@
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "​ の末尾に "
+																	"Data": " 行に "
 																},
 																{
 																	"Type": "NodeTextMark",
@@ -388,16 +481,61 @@
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "​ を追加します。つまり "
+																	"Data": " または "
 																},
 																{
 																	"Type": "NodeTextMark",
 																	"TextMarkType": "code",
-																	"TextMarkTextContent": "Exec=実行ファイルのパス %u"
+																	"TextMarkTextContent": "%U"
 																},
 																{
 																	"Type": "NodeText",
-																	"Data": "​ となります"
+																	"Data": " があればそのままにします。"
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%f"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " や "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%F"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " がある場合は "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%u"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " や "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%U"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " に置き換え、どちらもなければ末尾に空白と "
+																},
+																{
+																	"Type": "NodeTextMark",
+																	"TextMarkType": "code",
+																	"TextMarkTextContent": "%u"
+																},
+																{
+																	"Type": "NodeText",
+																	"Data": " を追加します"
 																}
 															]
 														}
@@ -417,7 +555,7 @@
 									"Properties": {
 										"ID": "20240530101000-ayrtz86",
 										"id": "20240530101000-nlxjqxc",
-										"updated": "20261016202856"
+										"updated": "20261226081200"
 									},
 									"Children": [
 										{
@@ -426,12 +564,12 @@
 											"Properties": {
 												"ID": "20240530101000-0wo6e9v",
 												"id": "20240530101000-jrbis41",
-												"updated": "20240530101000"
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
 													"Type": "NodeText",
-													"Data": "以下のコマンドを実行します:"
+													"Data": "保存後、ファイル名を実際の名前に置き換えて、端末で次のコマンドを実行します"
 												}
 											]
 										},
@@ -441,7 +579,8 @@
 											"IsFencedCodeBlock": true,
 											"Properties": {
 												"ID": "20240530101000-03q3owh",
-												"id": "20240530101000-0ijiroc"
+												"id": "20240530101000-0ijiroc",
+												"updated": "20261226081200"
 											},
 											"Children": [
 												{
@@ -450,11 +589,11 @@
 												},
 												{
 													"Type": "NodeCodeBlockFenceInfoMarker",
-													"CodeBlockInfo": "amF2YQ=="
+													"CodeBlockInfo": "YmFzaA=="
 												},
 												{
 													"Type": "NodeCodeBlockCode",
-													"Data": "sudo update-desktop-database\nxdg-mime default siyuan.desktop x-scheme-handler/siyuan\nxdg-settings set default-url-scheme-handler siyuan siyuan.desktop\n"
+													"Data": "update-desktop-database \"${XDG_DATA_HOME:-$HOME/.local/share}/applications\"\nxdg-mime default siyuan.desktop x-scheme-handler/siyuan\nxdg-settings set default-url-scheme-handler siyuan siyuan.desktop\n"
 												},
 												{
 													"Type": "NodeCodeBlockFenceCloseMarker",
@@ -492,115 +631,6 @@
 							]
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-atz1u4t",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-s870g9d",
-				"id": "20240530101000-atz1u4t",
-				"updated": "20261128151639"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "参考：リンク形式"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ryg6y11",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-saqs1jz",
-				"id": "20240530101000-ryg6y11",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "siyuan://blocks/{id}"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​: コンテンツブロックを直接開きます。ブロックが存在するノートブックがすでに開かれている必要があります。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ttimz1h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-y7kv4lp",
-				"id": "20240530101000-ttimz1h",
-				"updated": "20260809232000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "対応するクエリパラメータには、フォーカスして開く "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "focus=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " と、全画面で開く "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "fullscreen=1"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " があります。データベース項目のハイパーリンクには "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avItemID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avViewID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "avGroupID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " も含まれます。これらは通常、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "項目のハイパーリンクをコピー"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " によって自動生成されます。"
 				}
 			]
 		},

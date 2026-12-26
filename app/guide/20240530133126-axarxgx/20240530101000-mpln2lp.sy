@@ -8,40 +8,9 @@
 		"id": "20240530101000-mpln2lp",
 		"title": "用語集",
 		"type": "doc",
-		"updated": "20261217152720"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20240530101000-jvis6t0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-jq8jkpa",
-				"id": "20240530101000-jvis6t0",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "概要"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-dsq1inp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-0czawoj",
-				"id": "20240530101000-dsq1inp",
-				"updated": "20261211132203"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ガイドで使う用語を説明します。操作例は主にデスクトップ版のものです。"
-				}
-			]
-		},
 		{
 			"ID": "20240530101000-fidycup",
 			"Type": "NodeHeading",
@@ -49,7 +18,7 @@
 			"Properties": {
 				"ID": "20240530101000-232agxh",
 				"id": "20240530101000-fidycup",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -65,7 +34,7 @@
 			"Properties": {
 				"ID": "20240530101000-7h710cb",
 				"id": "20240530101000-xrjohag",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -80,27 +49,38 @@
 			"Properties": {
 				"ID": "20240530101000-2b9mh4i",
 				"id": "20240530101000-6wzp9bk",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-mwlyp22",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-no1adfs",
-				"id": "20240530101000-mwlyp22",
-				"updated": "20240530101000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "エディター上部に矢印でつながったパスが表示され、現在のブロックとその親が分かります。各階層を選ぶと移動でき、アイコンにマウスを合わせると内容をプレビューできます。"
+					"ID": "20240530101000-mwlyp22",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-no1adfs",
+						"id": "20240530101000-mwlyp22",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "エディター上部に、上位のブロックから現在のブロックまでを順に示すパスです。"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-boiita2",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "グローバルパンくずリスト"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "を有効にすると、親ドキュメントやノートブックも表示されます。"
+						}
+					]
 				}
 			]
 		},
@@ -111,7 +91,7 @@
 			"Properties": {
 				"ID": "20240530101000-7x1rsjj",
 				"id": "20240530101000-qgxgqf9",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -126,38 +106,38 @@
 			"Properties": {
 				"ID": "20240530101000-8err3nm",
 				"id": "20240530101000-ep8q9yc",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-f0sz19e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-ue7k9hj",
-				"id": "20240530101000-f0sz19e",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リンク、ブロック参照、PDF 注釈への参照で表示される文字です。ブロック参照の文字は固定することも、参照先の変更に合わせて更新することもできます。詳しくは"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-k5rp4xa",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "ブロック参照のアンカーテキスト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "をご覧ください。"
+					"ID": "20240530101000-f0sz19e",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-ue7k9hj",
+						"id": "20240530101000-f0sz19e",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "リンク、ブロック参照、PDF 注釈への参照で表示される文字です。ブロック参照の文字は固定することも、参照先の変更に合わせて更新することもできます。詳しくは"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-k5rp4xa",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "ブロック参照のアンカーテキスト"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "をご覧ください。"
+						}
+					]
 				}
 			]
 		},
@@ -168,7 +148,7 @@
 			"Properties": {
 				"ID": "20240530101000-96ap24d",
 				"id": "20240530101000-urpx8am",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -260,35 +240,12 @@
 			]
 		},
 		{
-			"ID": "20240530101000-17rtvfz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-17rtvfz",
-				"updated": "20261128162031"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エディター右上の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "︙"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " メニューで WYSIWYG とプレビューを切り替えます。編集可能と読み取り専用の切り替えは上部バーの右側にあります。"
-				}
-			]
-		},
-		{
 			"ID": "20260614111408-vk0xmpd",
 			"Type": "NodeHeading",
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111408-vk0xmpd",
-				"updated": "20260614111408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -302,35 +259,37 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111408-qzyyj71",
-				"updated": "20260614111408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111408-9gv28yr",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111408-9gv28yr",
-				"updated": "20260614111408"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "特定のブロックに移動できるリンクです。"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を入力して参照先を検索します。参照をクリックすると元のブロックに移動し、マウスを合わせるとプレビューできます。"
+					"ID": "20260614111408-9gv28yr",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111408-9gv28yr",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "特定のブロックへの"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-uxno1yp",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "参照"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "です。たとえば計画書の「第 2 案を採用」から、議事録で決定を記録した段落へリンクできます。"
+						}
+					]
 				}
 			]
 		},
@@ -340,7 +299,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111408-sm0q0gi",
-				"updated": "20260614111408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -354,26 +313,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111408-qny0eh7",
-				"updated": "20260614111408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111408-qpnxtl5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111408-qpnxtl5",
-				"updated": "20260614111408"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "プロジェクト計画から議事録の決定事項を参照すると、その決定事項のバックリンクパネルに計画書の該当箇所が表示されます。関連しそうなメンションも一覧できます。"
+					"ID": "20260614111408-qpnxtl5",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111408-qpnxtl5",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "プロジェクト計画から議事録の決定事項を参照すると、その決定事項のバックリンクパネルに計画書の該当箇所が表示されます。関連しそうなメンションも一覧できます。"
+						}
+					]
 				}
 			]
 		},
@@ -383,7 +342,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111408-aut68xk",
-				"updated": "20260614111408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -397,26 +356,80 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111408-b4jqt4a",
-				"updated": "20260614111408"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
+				},
+				{
+					"ID": "20260614111408-eyflmhq",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111408-eyflmhq",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "ほかのノートにブロック名、別名、アンカーテキストと一致する文字があると、メンションとして表示されることがあります。同じ内容を指していれば、ブロック参照に変換できます。"
+						}
+					]
 				}
 			]
 		},
 		{
-			"ID": "20260614111408-eyflmhq",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-kbfdbov",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20260614111408-eyflmhq",
-				"updated": "20260614111408"
+				"id": "20261226081200-kbfdbov",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ほかのノートにブロック名、別名、アンカーテキストと一致する文字があると、メンションとして表示されることがあります。同じ内容を指していれば、ブロック参照に変換できます。"
+					"Data": "事前参照"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226081200-0u0sbah",
+			"Type": "NodeBlockquote",
+			"Properties": {
+				"id": "20261226081200-0u0sbah",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20261226081200-8sduv6n",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20261226081200-8sduv6n",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "これから作る文書のタイトルや日付を指定する参照です。自動変換の条件や同名の文書がある場合の操作は "
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20261219162727-w45pinl",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "事前参照"
+						},
+						{
+							"Type": "NodeText",
+							"Data": " を参照してください。"
+						}
+					]
 				}
 			]
 		},
@@ -426,7 +439,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111408-8a0yvi6",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -440,7 +453,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111408-aupje3s",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -452,39 +465,21 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111408-4qsmcdm",
-						"updated": "20261201155052"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-0zd9si2",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "仮想参照"
+						},
+						{
 							"Type": "NodeText",
-							"Data": "ブロックの名前や別名、既存の参照の表示文字列と一致する語句には、破線の下線が付きます。関連するノートがあることを示す目印です。"
+							"Data": "では、ドキュメント名、ブロック名、別名、アンカーテキストに一致する語句に破線の下線が付きます。関連する候補が表示されるだけで、ブロック参照は挿入されません。"
 						}
 					]
-				}
-			]
-		},
-		{
-			"ID": "20260614111408-guewqrn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111408-guewqrn",
-				"updated": "20261217152720"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デスクトップでは下線の付いた語句にポインターを合わせると候補をプレビューできます。モバイルではタップすると該当するブロックが開きます。設定方法は"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-0zd9si2",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "仮想参照"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "をご覧ください。"
 				}
 			]
 		},
@@ -495,7 +490,7 @@
 			"Properties": {
 				"ID": "20240530101000-5kjhu1a",
 				"id": "20240530101000-s5b0r81",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -511,7 +506,7 @@
 			"Properties": {
 				"ID": "20240530101000-7yi55my",
 				"id": "20240530101000-r7jdcms",
-				"updated": "20261217152720"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -521,28 +516,38 @@
 			]
 		},
 		{
-			"ID": "20240530101000-hillvxs",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-l5arfem",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-c3oimhp",
-				"id": "20240530101000-hillvxs",
-				"updated": "20261217152720"
+				"id": "20261226081200-l5arfem",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "スナップショットを暗号化するためのキーです。同期する端末では同じキーを使います。別の端末からインポートするか、同じパスフレーズで生成できます。詳しくは"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-gohibke",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "キーの初期化"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "をご覧ください。暗号化ノートブックのマスターパスワードとは別に保管してください。"
+					"ID": "20240530101000-hillvxs",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-c3oimhp",
+						"id": "20240530101000-hillvxs",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-0fn4grk",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "リポジトリキー"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "はスナップショットの暗号化に使います。同期するすべての端末で同じキーを使います。暗号化ノートブックのマスターパスワードとは別に保管してください。"
+						}
+					]
 				}
 			]
 		},
@@ -553,7 +558,7 @@
 			"Properties": {
 				"ID": "20240530101000-0ile6s4",
 				"id": "20240530101000-nrw2esd",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -563,48 +568,38 @@
 			]
 		},
 		{
-			"ID": "20240530101000-tkpujkm",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-nsxvsyf",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-yj5dhex",
-				"id": "20240530101000-tkpujkm",
-				"updated": "20240530101000"
+				"id": "20261226081200-nsxvsyf",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "ローカルデバイスに保存されているデータスナップショットです。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ptjbd3x",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"ID": "20240530101000-v1cozc4",
-				"id": "20240530101000-ptjbd3x",
-				"updated": "20240530101000"
-			},
-			"Children": [
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
 				{
-					"Type": "NodeText",
-					"Data": "ローカルのタグ付きスナップショット"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-41itaql",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-xbyaini",
-				"id": "20240530101000-41itaql",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "後から見つけやすいように「ノートを整理する前」などのタグを付けたローカルスナップショットです。"
+					"ID": "20240530101000-tkpujkm",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-yj5dhex",
+						"id": "20240530101000-tkpujkm",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-sy5cmkg",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "スナップショット"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "は、ある時点のデータの状態を記録したものです。「整理前」などのタグを付けたローカルスナップショットは、クリーンアップ時にも残ります。メモを書いただけでは保護されません。"
+						}
+					]
 				}
 			]
 		},
@@ -615,7 +610,7 @@
 			"Properties": {
 				"ID": "20240530101000-wo555lc",
 				"id": "20240530101000-67aciwk",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -625,47 +620,42 @@
 			]
 		},
 		{
-			"ID": "20240530101000-r46grsh",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-fv584sw",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-uutjkg6",
-				"id": "20240530101000-r46grsh",
-				"updated": "20240530101000"
+				"id": "20261226081200-fv584sw",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "クラウドストレージに保存されているデータスナップショットです。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-rturqxy",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"ID": "20240530101000-i9ge6g3",
-				"id": "20240530101000-rturqxy",
-				"updated": "20260614111431"
-			},
-			"Children": [
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
 				{
-					"Type": "NodeText",
-					"Data": "クラウドのタグ付きスナップショット"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-ppikiul",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-ppikiul",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "タグを付けたローカルスナップショットをバックアップ用にクラウドにアップロードしたものです。"
+					"ID": "20240530101000-r46grsh",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-uutjkg6",
+						"id": "20240530101000-r46grsh",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "クラウドに保存されたデータの版です。同期によって最新版が更新されます。特定の時点の状態を別に残すには、タグを付けたスナップショットを"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-gc0tuyd",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "クラウドバックアップ"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "としてアップロードします。"
+						}
+					]
 				}
 			]
 		},
@@ -676,7 +666,7 @@
 			"Properties": {
 				"ID": "20240530101000-3p714h4",
 				"id": "20240530101000-cuzmq47",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -692,7 +682,7 @@
 			"Properties": {
 				"ID": "20240530101000-qzz0e3u",
 				"id": "20240530101000-lro6ixm",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -702,17 +692,31 @@
 			]
 		},
 		{
-			"ID": "20240530101000-1ycubqa",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-wwn54qh",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-bk56nwf",
-				"id": "20240530101000-1ycubqa",
-				"updated": "20240530101000"
+				"id": "20261226081200-wwn54qh",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "メイン画面の左右と下部にあるバーです。アイコンで各パネルを開閉します。"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20240530101000-1ycubqa",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-bk56nwf",
+						"id": "20240530101000-1ycubqa",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "メイン画面の左右と下部にあるバーです。アイコンで各パネルを開閉します。"
+						}
+					]
 				}
 			]
 		},
@@ -723,7 +727,7 @@
 			"Properties": {
 				"ID": "20240530101000-e26sr7g",
 				"id": "20240530101000-ssty64i",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -733,17 +737,31 @@
 			]
 		},
 		{
-			"ID": "20240530101000-7sl1svq",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-ioq1iek",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-o6uzq8h",
-				"id": "20240530101000-7sl1svq",
-				"updated": "20240530101000"
+				"id": "20261226081200-ioq1iek",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "ドックから開く領域です。ドキュメントツリー、アウトライン、バックリンクなどがあります。"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
+				{
+					"ID": "20240530101000-7sl1svq",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-o6uzq8h",
+						"id": "20240530101000-7sl1svq",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "ドックから開く領域です。ドキュメントツリー、アウトライン、バックリンクなどがあります。"
+						}
+					]
 				}
 			]
 		},
@@ -754,7 +772,7 @@
 			"Properties": {
 				"ID": "20240530101000-tvnywd0",
 				"id": "20240530101000-wn4yzvj",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -764,141 +782,49 @@
 			]
 		},
 		{
-			"ID": "20240530101000-wye0icf",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-rgzmekf",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-6mb8m13",
-				"id": "20240530101000-wye0icf",
-				"updated": "20240530101000"
+				"id": "20261226081200-rgzmekf",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "1 つのウィンドウでドキュメント、PDF、検索結果などを切り替えるためのタブです。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-0zkran0",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"ID": "20240530101000-7dv3cdv",
-				"id": "20240530101000-0zkran0",
-				"updated": "20240530101000"
-			},
-			"Children": [
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
+				},
 				{
-					"Type": "NodeText",
-					"Data": "エディタタブ"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-msdw4r8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-vgr5ors",
-				"id": "20240530101000-msdw4r8",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ドキュメントを読んだり編集したりするタブです。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-3z9dhh2",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"ID": "20240530101000-fm58z1l",
-				"id": "20240530101000-3z9dhh2",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "PDF タブ"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-402bzze",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-47a6znc",
-				"id": "20240530101000-402bzze",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "PDF を読み、注釈を付けたり、注釈への参照をノートにコピーしたりできます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-leoj76n",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"ID": "20240530101000-ynd8yr6",
-				"id": "20240530101000-leoj76n",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "検索タブ"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-mywe0w2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-pkiiolv",
-				"id": "20240530101000-mywe0w2",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "検索結果を一つのタブに残せます。文書に切り替えてメモを書いた後も、そのタブに戻って検索を続けられます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-aig5rgo",
-			"Type": "NodeHeading",
-			"HeadingLevel": 4,
-			"Properties": {
-				"ID": "20240530101000-7qfeahc",
-				"id": "20240530101000-aig5rgo",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "復習タブ"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-97xnyw6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-fbo9bs1",
-				"id": "20240530101000-97xnyw6",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "専用タブでフラッシュカードを復習します。別の文書を開いた後も、タブに戻れば続きから復習できます。"
+					"ID": "20240530101000-wye0icf",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-6mb8m13",
+						"id": "20240530101000-wye0icf",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-7yv4y5z",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "ウィンドウのタブ"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "にはドキュメント、PDF、検索結果、復習画面などを開けます。本文中の"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20260905124213-rmj1ui2",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "タブブロック"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "は 1 つのドキュメント内で内容をグループに分けます。"
+						}
+					]
 				}
 			]
 		},
@@ -909,7 +835,7 @@
 			"Properties": {
 				"ID": "20240530101000-ilqxitl",
 				"id": "20240530101000-uodm275",
-				"updated": "20260930224728"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -919,26 +845,31 @@
 			]
 		},
 		{
-			"ID": "20240530101000-0ert27u",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-4trn8w4",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-gexmcsc",
-				"id": "20240530101000-0ert27u",
-				"updated": "20240530101000"
+				"id": "20261226081200-4trn8w4",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "タブのメニューで "
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "新しいウィンドウに移動"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を選ぶと、2 つのドキュメントを並べて読めます。ウィンドウを最前面に固定すると、ほかのウィンドウに隠れません。"
+					"ID": "20240530101000-0ert27u",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-gexmcsc",
+						"id": "20240530101000-0ert27u",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "タブを独立したウィンドウに移すと、2 つの文書を並べて読めます。ウィンドウを最前面に固定すると、ほかのウィンドウに隠れません。"
+						}
+					]
 				}
 			]
 		},
@@ -949,7 +880,7 @@
 			"Properties": {
 				"ID": "20240530101000-zu4jzku",
 				"id": "20240530101000-unjptfm",
-				"updated": "20240530101000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -959,26 +890,38 @@
 			]
 		},
 		{
-			"ID": "20240530101000-pwg15ok",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-r5iajhy",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-xj16s65",
-				"id": "20240530101000-pwg15ok",
-				"updated": "20240530101000"
+				"id": "20261226081200-r5iajhy",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "現在のインターフェースのドック、タブ、パネルの状態がレイアウトを構成し、メインメニューの "
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "レイアウト"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​ から保存と切り替えができます。"
+					"ID": "20240530101000-pwg15ok",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-xj16s65",
+						"id": "20240530101000-pwg15ok",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-7yv4y5z",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "ウィンドウのレイアウト"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "は、ドック、パネル、タブ、分割ペインの配置です。メインウィンドウと新しいウィンドウのレイアウトは別々に保存されます。"
+						}
+					]
 				}
 			]
 		},
@@ -989,7 +932,7 @@
 			"Properties": {
 				"ID": "20240530101000-n230loy",
 				"id": "20240530101000-b4l3ltr",
-				"updated": "20250115163249"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -999,49 +942,31 @@
 			]
 		},
 		{
-			"ID": "20240530101000-91br7eq",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-i04mwmf",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-au8qnky",
-				"id": "20240530101000-91br7eq",
-				"updated": "20240530101000"
+				"id": "20261226081200-i04mwmf",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "ブロックの横に表示されるアイコンです。アウトラインやバックリンクなどのパネルでは、アイコンにマウスを合わせるとブロックをプレビューできます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-0svfhj0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20240530101000-0svfhj0",
-				"updated": "20250115163249"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "前後の文章も読むには、"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ctrl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押しながらアイコンをクリックしてタブで開きます。macOS では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "⌘"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使います。"
+					"ID": "20240530101000-91br7eq",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-au8qnky",
+						"id": "20240530101000-91br7eq",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "ブロックの横に表示されるアイコンです。アウトラインやバックリンクなどのパネルでは、アイコンにマウスを合わせるとブロックをプレビューできます。"
+						}
+					]
 				}
 			]
 		},
@@ -1051,7 +976,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111431-taubi38",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1065,26 +990,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111431-9qypo5g",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111431-f1sre8s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111431-f1sre8s",
-				"updated": "20260809232000"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "コミュニティが提供するプラグイン、テーマ、アイコン、テンプレート、ウィジェットの検索、インストール、更新ができます。"
+					"ID": "20260614111431-f1sre8s",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111431-f1sre8s",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "コミュニティが提供するプラグイン、テーマ、アイコン、テンプレート、ウィジェットの検索、インストール、更新ができます。"
+						}
+					]
 				}
 			]
 		},
@@ -1094,7 +1019,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111431-lt22acr",
-				"updated": "20260614111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1108,26 +1033,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111431-hf09vm3",
-				"updated": "20260614111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111431-rtrcw9g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111431-rtrcw9g",
-				"updated": "20260614111431"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "サブスクリプションを利用すると、API や対応地域の WeChat から資料をクラウドの受信トレイに送れます。後で受信トレイからノートに取り込みます。"
+					"ID": "20260614111431-rtrcw9g",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111431-rtrcw9g",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "サブスクリプションを利用すると、API や対応地域の WeChat から資料をクラウドの受信トレイに送れます。後で受信トレイからノートに取り込みます。"
+						}
+					]
 				}
 			]
 		},
@@ -1137,7 +1062,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111431-4r2ugxx",
-				"updated": "20261128162557"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1151,26 +1076,33 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111431-nhrve6j",
-				"updated": "20260614111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111431-elxwoq9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111431-elxwoq9",
-				"updated": "20261128162031"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "学習内容を復習するためのカードです。ブロックから直接作成したり、カードソースとテンプレートでさまざまな形式の問題を作成したりできます。復習時の評価に応じて次の復習日が決まります。"
+					"ID": "20260614111431-elxwoq9",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111431-elxwoq9",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-ynpmvl7",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "フラッシュカード"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "はノートを使って作る復習用の問題です。通常復習では評価に応じて次回の予定が決まります。強化復習では予定は変わりません。"
+						}
+					]
 				}
 			]
 		},
@@ -1180,7 +1112,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111431-r7qhatv",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1194,80 +1126,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111431-qmhrbd1",
-				"updated": "20260614111431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111431-0jjd1x6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111431-0jjd1x6",
-				"updated": "20261024161440"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "キーワードで、今の画面やカーソル位置で使えるコマンドを検索して実行します。"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Alt"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "P"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、macOS では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Option"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Shift"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "+"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "P"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で開きます。"
+					"ID": "20260614111431-0jjd1x6",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111431-0jjd1x6",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "コマンドパレットでは操作を名前で探せます。表示されるコマンドは現在の場所と選択内容によって変わります。"
+						}
+					]
 				}
 			]
 		},
@@ -1278,7 +1156,7 @@
 			"Properties": {
 				"ID": "20240530101000-3m9drx0",
 				"id": "20240530101000-9mcnl5p",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1294,7 +1172,7 @@
 			"Properties": {
 				"ID": "20240530101000-a3ifxlm",
 				"id": "20240530101000-yikp9my",
-				"updated": "20260614111442"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1304,28 +1182,42 @@
 			]
 		},
 		{
-			"ID": "20240530101000-r6ymde7",
-			"Type": "NodeParagraph",
+			"ID": "20261226081200-ikotik5",
+			"Type": "NodeBlockquote",
 			"Properties": {
-				"ID": "20240530101000-zanjben",
-				"id": "20240530101000-r6ymde7",
-				"updated": "20240530101000"
+				"id": "20261226081200-ikotik5",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "カーネルがワークスペースをネットワーク経由で提供する機能です。設定すると SiYuan を"
+					"Type": "NodeBlockquoteMarker",
+					"Data": "\u003e"
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-40hohog",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "ブラウザで開く"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "ことができます。"
+					"ID": "20240530101000-r6ymde7",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"ID": "20240530101000-zanjben",
+						"id": "20240530101000-r6ymde7",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "カーネルがワークスペースをネットワーク経由で提供する機能です。設定すると SiYuan を"
+						},
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-40hohog",
+							"TextMarkBlockRefSubtype": "s",
+							"TextMarkTextContent": "ブラウザで開く"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "ことができます。"
+						}
+					]
 				}
 			]
 		},
@@ -1335,7 +1227,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111442-uzd7ap4",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1349,26 +1241,26 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111442-r76ira9",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111442-xfcnmf9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111442-xfcnmf9",
-				"updated": "20260614111442"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "ノートの読み書き、検索用インデックスの作成、同期、バックアップを担当するプログラムです。デスクトップ版とモバイル版には内蔵されており、Docker ではコンテナ内で動作します。"
+					"ID": "20260614111442-xfcnmf9",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111442-xfcnmf9",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeText",
+							"Data": "ノートの読み書き、検索用インデックスの作成、同期、バックアップを担当するプログラムです。デスクトップ版とモバイル版には内蔵されており、Docker ではコンテナ内で動作します。"
+						}
+					]
 				}
 			]
 		},
@@ -1378,7 +1270,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260614111442-1h0w47v",
-				"updated": "20260614111442"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1392,26 +1284,33 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111442-ykut5zd",
-				"updated": "20260614111442"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeBlockquoteMarker",
 					"Data": "\u003e"
-				}
-			]
-		},
-		{
-			"ID": "20260614111442-2c8f039",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614111442-2c8f039",
-				"updated": "20260614111442"
-			},
-			"Children": [
+				},
 				{
-					"Type": "NodeText",
-					"Data": "ノートブック、ドキュメント、リソースファイル、設定、履歴を保存するフォルダーです。ワークスペースごとにフォルダーが分かれています。同じワークスペースを同時に開けるカーネルは 1 つだけです。"
+					"ID": "20260614111442-2c8f039",
+					"Type": "NodeParagraph",
+					"Properties": {
+						"id": "20260614111442-2c8f039",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"Type": "NodeTextMark",
+							"TextMarkType": "block-ref",
+							"TextMarkBlockRefID": "20240530101000-4p096e8",
+							"TextMarkBlockRefSubtype": "d",
+							"TextMarkTextContent": "ワークスペース"
+						},
+						{
+							"Type": "NodeText",
+							"Data": "はノートブック、ドキュメント、添付ファイル、設定、履歴を保存するフォルダーです。複数のノートブックを入れられますが、同時に使えるカーネルは 1 つだけです。"
+						}
+					]
 				}
 			]
 		}

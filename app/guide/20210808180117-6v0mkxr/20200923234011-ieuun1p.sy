@@ -5,9 +5,9 @@
 	"Properties": {
 		"icon": "1f389",
 		"id": "20200923234011-ieuun1p",
-		"title": "Please Start Here",
+		"title": "Getting started",
 		"type": "doc",
-		"updated": "20261201172039"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"Type": "NodeCallout",
 			"Properties": {
 				"id": "20251209212043-iea22ml",
-				"updated": "20261024163013"
+				"updated": "20261226081200"
 			},
 			"CalloutType": "TIP",
 			"CalloutTitle": "Tip",
@@ -26,12 +26,12 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20251209212048-wngov6k",
-						"updated": "20261024163013"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "SiYuan removes this copy of the guide when you quit. To open it again, choose "
+							"Data": "Keep your notes in your own notebook. When you quit SiYuan, it removes this copy of the guide along with any edits you make here. Open a fresh copy from "
 						},
 						{
 							"Type": "NodeTextMark",
@@ -56,31 +56,17 @@
 			]
 		},
 		{
-			"ID": "20260614115050-7gcj2yx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260614115050-7gcj2yx",
-				"updated": "20261129084508"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "New to SiYuan? Write a short note, then link to it from another document."
-				}
-			]
-		},
-		{
 			"ID": "20201225220954-keui8uy",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225220954-keui8uy",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "🚀 Quick Start"
+					"Data": "🚀 Try linking two notes"
 				}
 			]
 		},
@@ -90,7 +76,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20201225220954-dlgzk1o",
-				"updated": "20261128140431"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -102,7 +88,7 @@
 					},
 					"Properties": {
 						"id": "20201225220954-e913snx",
-						"updated": "20261024163013"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -110,115 +96,23 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210131161940-kfs31q6",
-								"updated": "20261024163013"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Create a notebook from the "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "︙"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " menu in the document panel on desktop or from "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Right Sidebar"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " - "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "kbd",
-									"TextMarkTextContent": "Create"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " on mobile"
+									"Data": "In your own notebook, write a decision in a document called “Meeting notes”. Try “Send the first draft on Friday”"
 								}
 							]
 						}
 					]
-				},
-				{
-					"ID": "20201225220954-ygz217h",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20201225220954-ygz217h",
-						"updated": "20261024160716"
-					},
-					"Children": [
-						{
-							"ID": "20210131161940-eo0riwq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210131161940-eo0riwq",
-								"updated": "20261024160716"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Create a document in the notebook, give it a title and write down something you want to remember"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20261128140431-zvdlepn",
-					"Type": "NodeListItem",
-					"Properties": {
-						"id": "20261128140431-zvdlepn",
-						"updated": "20261128140431"
-					},
-					"Children": [
-						{
-							"ID": "20261128140431-25c84ih",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261128140431-25c84ih",
-								"updated": "20261128140431"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "To make a list, type "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": "/"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " on desktop and choose a list type, or use the editing toolbar on mobile"
-								}
-							]
-						}
-					],
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					}
 				},
 				{
 					"ID": "20261128140431-jv73ty9",
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-jv73ty9",
-						"updated": "20261128140431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -226,21 +120,21 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-vxhkftn",
-								"updated": "20261128140431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "In a second document, type "
+									"Data": "In a second document called “Project plan”, type "
 								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
-									"TextMarkTextContent": "(("
+									"TextMarkTextContent": "((draft"
 								},
 								{
 									"Type": "NodeText",
-									"Data": " followed by the first document’s title. Select it in the results"
+									"Data": " and choose the paragraph you just wrote"
 								}
 							]
 						}
@@ -255,7 +149,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-ntnw50e",
-						"updated": "20261128140431"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -263,12 +157,34 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-98rvvcf",
-								"updated": "20261128140431"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "Follow the reference to return to your first note"
+									"Data": "Follow the "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "reference"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " back to “Meeting notes”. The "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200924101210-3qfiiat",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "backlinks"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " panel shows where “Project plan” refers to this paragraph"
 								}
 							]
 						}
@@ -285,12 +201,12 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261128140431-29jo7lv",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Next steps"
+					"Data": "Common tasks"
 				}
 			],
 			"HeadingLevel": 2
@@ -300,40 +216,9 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-i9np2aq",
-				"updated": "20261201172039"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20261201172039-y1cnt0g",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261201172039-y1cnt0g",
-						"updated": "20261201172039"
-					},
-					"Children": [
-						{
-							"ID": "20261201172039-t0r4zgr",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201172039-t0r4zgr",
-								"updated": "20261201172039"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261024163828-j5aiqzx",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Refer to a meeting decision in a project plan"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261201172039-rbbqj27",
 					"Type": "NodeListItem",
@@ -405,7 +290,7 @@
 					},
 					"Properties": {
 						"id": "20201225220954-875yybt",
-						"updated": "20261128144607"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -413,7 +298,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210131161940-b5uow2h",
-								"updated": "20261128144607"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -421,69 +306,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260830213256-fgl32qu",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Block selection, movement, and editing"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260729215152-2r2kgwe",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260729215152-2r2kgwe",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20240508004543-kn90x5t",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240508004543-kn90x5t",
-								"updated": "20261128144607"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20200924100906-0u4zfq3",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Window and Tab"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20260729215152-17j01s7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260729215152-17j01s7",
-						"updated": "20261128144607"
-					},
-					"Children": [
-						{
-							"ID": "20240508004543-qddu66f",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240508004543-qddu66f",
-								"updated": "20261128144607"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20200924100950-9op5xi1",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Shortcuts"
+									"TextMarkTextContent": "Move a paragraph or select several blocks"
 								}
 							]
 						}
@@ -493,85 +316,63 @@
 			"ListData": {}
 		},
 		{
-			"ID": "20261128140431-8tczaqz",
+			"ID": "20261226081200-pd874or",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128140431-8tczaqz",
-				"updated": "20261128140431"
+				"id": "20261226081200-pd874or",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "To find a command by name, press "
+				},
+				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240208172514-9dsv6na",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Database"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Alt+Shift+P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": " on desktop ("
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20221223221636-ms2b4w9",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Flashcards"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "⌥⇧P"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": " on macOS) or open "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210808180303-l3qg72k",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Advanced search"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Main Menu"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": " - "
 				},
 				{
 					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210721112206-mhr9wxi",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Data sync"
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Command Palette"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
+					"Data": " on mobile. If a menu item or button is hidden, check your "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefID": "20261024163013-3cctil8",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Data history"
+					"TextMarkTextContent": "menu profile"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " · "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261101145217-38d4623",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Standalone Markdown editor"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " · "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240113110040-7sgw8kl",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Mobile App"
+					"Data": "."
 				}
 			]
 		},
@@ -582,12 +383,12 @@
 			"Properties": {
 				"bookmark": "✨",
 				"id": "20210428222013-0afj8vn",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "🍫 Core Concepts"
+					"Data": "🍫 Core concepts"
 				}
 			]
 		},
@@ -596,7 +397,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210428222033-bhbz6yg",
-				"updated": "20261201155052"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -612,7 +413,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", each paragraph, heading, or list is a content block. For example, you can move a paragraph to the top of your meeting notes or reference it directly from a project plan."
+					"Data": ", each paragraph, heading or list is a block. Move the decision to the top of your meeting notes and the reference in your project plan will still lead to it."
 				}
 			]
 		},
@@ -622,9 +423,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-3unakdr",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20261226081200-krbhgjz",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-krbhgjz",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-81fff11",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-81fff11",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210808180303-6yi0dv5",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Content blocks"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20260729215152-zwc6d2s",
 					"Type": "NodeListItem",
@@ -634,7 +466,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-zwc6d2s",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -642,7 +474,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004053-23sp6iw",
-								"updated": "20210714093108"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -650,7 +482,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924101106-19z4kaa",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "What is a Content Block"
+									"TextMarkTextContent": "What is a content block?"
 								}
 							]
 						}
@@ -665,7 +497,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-cleh9mu",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -673,7 +505,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004057-27hg4zs",
-								"updated": "20210714093108"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -681,7 +513,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924101225-k254i8g",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Content Block Type"
+									"TextMarkTextContent": "Content block types"
 								}
 							]
 						}
@@ -719,6 +551,37 @@
 					]
 				},
 				{
+					"ID": "20261226081200-2bclx1v",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-2bclx1v",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-lhre6ce",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-lhre6ce",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200924101200-gss5vee",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Navigate between content blocks"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20260729215152-377ke8b",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -727,7 +590,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-377ke8b",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -735,7 +598,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004106-6z3jk3i",
-								"updated": "20210714093108"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -743,7 +606,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20201210233038-3xr19g5",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Conversion of Document and Heading"
+									"TextMarkTextContent": "Convert between documents, headings and list items"
 								}
 							]
 						}
@@ -819,12 +682,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240508004114-zn2t3on",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "✍️ Editing and Formatting"
+					"Data": "✍️ Editing and formatting"
 				}
 			]
 		},
@@ -834,9 +697,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-7bv9edo",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20261226081200-h57kfo9",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-h57kfo9",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-uvakftw",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-uvakftw",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210808180303-h361q1i",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Editor"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20260729215152-pd8bety",
 					"Type": "NodeListItem",
@@ -908,7 +802,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-32hkp4q",
-						"updated": "20260809232000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -916,7 +810,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004210-lvupv6g",
-								"updated": "20260809232000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -924,7 +818,69 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20221016204105-qx2aq0g",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Heading and list layout"
+									"TextMarkTextContent": "Combine headings and lists"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-9b5mq2h",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-9b5mq2h",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-8waeam4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-8waeam4",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261226081200-6anianf",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Mind maps"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-pup1e44",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-pup1e44",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-1q10k6x",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-1q10k6x",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261101145217-38d4623",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Standalone Markdown editor"
 								}
 							]
 						}
@@ -938,7 +894,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240508004228-cwlpmtu",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -953,7 +909,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-2bhuj94",
-				"updated": "20261024163828"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -992,7 +948,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261024161816-rg09a0i",
-						"updated": "20261024161816"
+						"updated": "20261226081200"
 					},
 					"ListData": {
 						"BulletChar": 42,
@@ -1004,7 +960,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261024161816-l9euvti",
-								"updated": "20261024161816"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1012,7 +968,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260804171005-semnt03",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Semantic Search"
+									"TextMarkTextContent": "Semantic search"
 								}
 							]
 						}
@@ -1089,7 +1045,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-sd5gpn6",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1097,7 +1053,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004252-hgv349i",
-								"updated": "20240508004310"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1105,7 +1061,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20201222100222-q47d64s",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Type filtering"
+									"TextMarkTextContent": "Filter by block type"
 								}
 							]
 						}
@@ -1120,7 +1076,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-zzyf57l",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1128,7 +1084,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004255-y2r70ft",
-								"updated": "20240508004310"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1136,7 +1092,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240119211017-1vbbt95",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Ignore indexing"
+									"TextMarkTextContent": "Exclude documents from the index"
 								}
 							]
 						}
@@ -1151,7 +1107,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-4fxasx1",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1159,7 +1115,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004258-7yqtcel",
-								"updated": "20240508004310"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1167,7 +1123,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240119212048-0huuevw",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Ignore search"
+									"TextMarkTextContent": "Exclude content from search"
 								}
 							]
 						}
@@ -1181,12 +1137,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240508004417-t2m67b4",
-				"updated": "20261128164546"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "🧭 Common Features"
+					"Data": "🧭 Common tasks"
 				}
 			]
 		},
@@ -1196,12 +1152,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260729215152-xsnqfsa",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Basic Operations"
+					"Data": "Getting around"
 				}
 			]
 		},
@@ -1211,9 +1167,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-2lztfc6",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20261226081200-jfi9xzk",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-jfi9xzk",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-69ut88d",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-69ut88d",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210808180303-xaduj2o",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Common tasks"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20260729215152-1zr7uui",
 					"Type": "NodeListItem",
@@ -1223,7 +1210,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-1zr7uui",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1231,7 +1218,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-h478jut",
-								"updated": "20240508004552"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1239,7 +1226,38 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230106104821-9nfphwm",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Workspace"
+									"TextMarkTextContent": "Workspaces"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-evd2gat",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-evd2gat",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-1afgwwy",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-1afgwwy",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261226081200-jb1m11r",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Notebooks and documents"
 								}
 							]
 						}
@@ -1254,7 +1272,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3aep7v6",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1262,7 +1280,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-3auu6pm",
-								"updated": "20240508004552"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1270,7 +1288,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924100808-j9sddk9",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Import and Export"
+									"TextMarkTextContent": "Import and export"
 								}
 							]
 						}
@@ -1285,7 +1303,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-1z42fij",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1293,7 +1311,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-ziqud0l",
-								"updated": "20240508004552"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1301,7 +1319,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210505164949-c085p1d",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Web Clipping"
+									"TextMarkTextContent": "Web clipping"
 								}
 							]
 						}
@@ -1316,7 +1334,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-36zsu0k",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1324,7 +1342,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614115122-9gaqfap",
-								"updated": "20260614115123"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1332,7 +1350,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260613212028-gozdm4e",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Content Statistics"
+									"TextMarkTextContent": "Content statistics"
 								}
 							]
 						}
@@ -1399,6 +1417,68 @@
 							]
 						}
 					]
+				},
+				{
+					"ID": "20260729215152-2r2kgwe",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260729215152-2r2kgwe",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20240508004543-kn90x5t",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240508004543-kn90x5t",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200924100906-0u4zfq3",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Windows and tabs"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260729215152-17j01s7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260729215152-17j01s7",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20240508004543-qddu66f",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240508004543-qddu66f",
+								"updated": "20261128144607"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200924100950-9op5xi1",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Shortcuts"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -1408,12 +1488,12 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260729215152-1rlwyf9",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Content Organization"
+					"Data": "Organize your notes"
 				}
 			]
 		},
@@ -1423,7 +1503,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-17dplt1",
-				"updated": "20260809232000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1435,7 +1515,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-qjun9hn",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1443,7 +1523,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-scr4y91",
-								"updated": "20240508004552"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1451,7 +1531,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924100635-ms0p9lb",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Bookmark and Tag"
+									"TextMarkTextContent": "Bookmarks and tags"
 								}
 							]
 						}
@@ -1466,7 +1546,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-wbryvwf",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1483,6 +1563,172 @@
 									"TextMarkBlockRefID": "20240208172514-9dsv6na",
 									"TextMarkBlockRefSubtype": "d",
 									"TextMarkTextContent": "Database"
+								}
+							]
+						},
+						{
+							"ID": "20261226081200-zs72eut",
+							"Type": "NodeList",
+							"ListData": {},
+							"Properties": {
+								"id": "20261226081200-zs72eut",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"ID": "20261226081200-45kycj1",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-45kycj1",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-yzrw4eo",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-yzrw4eo",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261226081200-g3bth29",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Database views"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-pecv8kl",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-pecv8kl",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-9tnjoef",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-9tnjoef",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20260613155453-sgecaav",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Field types"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-wvu2whk",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-wvu2whk",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-gbufk6t",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-gbufk6t",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20260617123409-cmygnqa",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Table calculations"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-q4r7qj7",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-q4r7qj7",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-8mrnew8",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-8mrnew8",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261226081200-09rtxg4",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Database automations"
+												}
+											]
+										}
+									]
+								},
+								{
+									"ID": "20261226081200-auzr00x",
+									"Type": "NodeListItem",
+									"ListData": {
+										"BulletChar": 42,
+										"Marker": "Kg=="
+									},
+									"Properties": {
+										"id": "20261226081200-auzr00x",
+										"updated": "20261226081200"
+									},
+									"Children": [
+										{
+											"ID": "20261226081200-iu4rxc7",
+											"Type": "NodeParagraph",
+											"Properties": {
+												"id": "20261226081200-iu4rxc7",
+												"updated": "20261226081200"
+											},
+											"Children": [
+												{
+													"Type": "NodeTextMark",
+													"TextMarkType": "block-ref",
+													"TextMarkBlockRefID": "20261226081200-0ur3d1q",
+													"TextMarkBlockRefSubtype": "d",
+													"TextMarkTextContent": "Collect blocks automatically"
+												}
+											]
+										}
+									]
 								}
 							]
 						}
@@ -1520,6 +1766,37 @@
 					]
 				},
 				{
+					"ID": "20261226081200-pfbz960",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-pfbz960",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-m5nx2do",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-m5nx2do",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20230805232134-3d6mx2k",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Search inside attachments"
+								}
+							]
+						}
+					]
+				},
+				{
 					"ID": "20260729215152-3pnjfq6",
 					"Type": "NodeListItem",
 					"ListData": {
@@ -1528,7 +1805,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3pnjfq6",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1536,7 +1813,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-y178vv5",
-								"updated": "20240508004552"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1544,7 +1821,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20201204184532-3qm9l8n",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Template snippet"
+									"TextMarkTextContent": "Template snippets"
 								}
 							]
 						}
@@ -1559,7 +1836,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3qmkgxq",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1567,7 +1844,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-g6832ai",
-								"updated": "20240508004552"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1575,7 +1852,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210127203829-qe2mzof",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "PDF annotation"
+									"TextMarkTextContent": "PDF annotations"
 								}
 							]
 						}
@@ -1590,7 +1867,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-20455sv",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1598,7 +1875,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-p6tu7uy",
-								"updated": "20260614115109"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1606,7 +1883,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20211010212318-3wx2kqb",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Virtual reference"
+									"TextMarkTextContent": "Virtual references"
 								}
 							]
 						}
@@ -1621,7 +1898,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-k2rlntv",
-						"updated": "20260809232000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1629,7 +1906,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-241br2d",
-								"updated": "20260809232000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1637,7 +1914,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210331201142-4g923es",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Block hyperlink"
+									"TextMarkTextContent": "Block hyperlinks"
 								}
 							]
 						}
@@ -1651,7 +1928,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260729215152-9xgtctk",
-				"updated": "20261128164546"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1666,7 +1943,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-14dakmz",
-				"updated": "20261128164546"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1709,7 +1986,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3jkt0ss",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1717,7 +1994,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-4s1mizv",
-								"updated": "20240508004556"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1725,7 +2002,131 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230304000547-ibldj1z",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Artificial Intelligence"
+									"TextMarkTextContent": "Artificial intelligence"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-09b0ahi",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-09b0ahi",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-3i0jhyu",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-3i0jhyu",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260804171004-aiagt03",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "AI agent"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-9styl41",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-9styl41",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-rg9wi3a",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-rg9wi3a",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260804223002-mcpsv03",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "MCP service"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-xvcg4i1",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-xvcg4i1",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-4r5s3tl",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-4r5s3tl",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260920123707-taf3ttd",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Decision model"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-8db2lzy",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-8db2lzy",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-h6a2a7r",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-h6a2a7r",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261029135500-sc9beol",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Long-term memory"
 								}
 							]
 						}
@@ -1740,7 +2141,7 @@
 					},
 					"Properties": {
 						"id": "20261128164351-y8e9axr",
-						"updated": "20261128164351"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1748,7 +2149,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128164351-o039s88",
-								"updated": "20261128164351"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1756,7 +2157,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261126135802-v44o7n2",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "External Connections"
+									"TextMarkTextContent": "External connections"
 								}
 							]
 						}
@@ -1770,7 +2171,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240508004300-d3v6hg4",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1785,46 +2186,15 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-bgws24k",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
-				{
-					"ID": "20260729215152-41boseh",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20260729215152-41boseh",
-						"updated": "20260729215152"
-					},
-					"Children": [
-						{
-							"ID": "20240508004328-x7976xv",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240508004328-x7976xv",
-								"updated": "20240508004348"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20200924100110-vcg96wy",
-									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Icon"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261024161816-eow11gz",
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261024161816-eow11gz",
-						"updated": "20261024161816"
+						"updated": "20261226081200"
 					},
 					"ListData": {
 						"BulletChar": 42,
@@ -1836,7 +2206,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261024161816-9wxl20t",
-								"updated": "20261024161816"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1844,7 +2214,38 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210808180303-axh6q1d",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Custom Appearance"
+									"TextMarkTextContent": "Customize the appearance"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20260729215152-41boseh",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20260729215152-41boseh",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20240508004328-x7976xv",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240508004328-x7976xv",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20200924100110-vcg96wy",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Icon packs"
 								}
 							]
 						}
@@ -1859,7 +2260,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-1m1ispf",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1867,7 +2268,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004331-ij4vblk",
-								"updated": "20240508004348"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1875,7 +2276,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924095938-a9p5450",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Theme"
+									"TextMarkTextContent": "Themes"
 								}
 							]
 						}
@@ -1921,7 +2322,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-16uvrv5",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -1929,7 +2330,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-vllbxoj",
-								"updated": "20240508004552"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1937,7 +2338,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230506205948-yah52eb",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Plugins"
+									"TextMarkTextContent": "Plugins and the marketplace"
 								}
 							]
 						}
@@ -1951,12 +2352,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20260729215152-q5y6yiz",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "🌐 Share & Deploy"
+					"Data": "🌐 Sharing and deployment"
 				}
 			]
 		},
@@ -1966,7 +2367,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-1mtl70f",
-				"updated": "20261024161816"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -1974,7 +2375,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261024161816-gupl6qe",
-						"updated": "20261024161816"
+						"updated": "20261226081200"
 					},
 					"ListData": {
 						"BulletChar": 42,
@@ -1986,7 +2387,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261024161816-atwgg9w",
-								"updated": "20261024161816"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -1994,7 +2395,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260903150000-s4hctea",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Connect to a Remote Kernel"
+									"TextMarkTextContent": "Connect to a remote kernel"
 								}
 							]
 						}
@@ -2009,7 +2410,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-11hi6dr",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2017,7 +2418,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-exg51k2",
-								"updated": "20240508004556"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2025,7 +2426,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20201004194026-s8h2cog",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Use on browser"
+									"TextMarkTextContent": "Use SiYuan in a browser"
 								}
 							]
 						}
@@ -2071,7 +2472,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3o3eifu",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2079,7 +2480,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-84ynmw9",
-								"updated": "20240508004556"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2087,7 +2488,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20201227201128-m1wrouw",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Docker hosting"
+									"TextMarkTextContent": "Run SiYuan in Docker"
 								}
 							]
 						}
@@ -2102,7 +2503,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-1lp3s2s",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2110,7 +2511,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-yxe52c8",
-								"updated": "20240508004556"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2118,7 +2519,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924100717-yzwzn64",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Kernel parameter"
+									"TextMarkTextContent": "Kernel parameters"
 								}
 							]
 						}
@@ -2164,7 +2565,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-1clj4l7",
-						"updated": "20260809232000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2172,7 +2573,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004543-wimlvp6",
-								"updated": "20260809232000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2180,7 +2581,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230104152135-1iei0xa",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Share a document to the community"
+									"TextMarkTextContent": "Share a document with the community"
 								}
 							]
 						}
@@ -2195,7 +2596,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-jcaqrsl",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2203,7 +2604,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240612234732-kw45lzg",
-								"updated": "20240612234733"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2211,7 +2612,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240517031132-jmr5ihm",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Publish service"
+									"TextMarkTextContent": "Publishing service"
 								}
 							]
 						}
@@ -2226,7 +2627,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3mgr9ut",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2234,7 +2635,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614115057-b7fornl",
-								"updated": "20260614115057"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2242,7 +2643,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260612192252-sgw2paw",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Command Line Interface"
+									"TextMarkTextContent": "Command line interface"
 								}
 							]
 						}
@@ -2257,7 +2658,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-2wow00r",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2265,7 +2666,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260614115052-6xf9p0o",
-								"updated": "20260614115052"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2273,7 +2674,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260614104204-staofnm",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Network Proxy"
+									"TextMarkTextContent": "Network proxy"
 								}
 							]
 						}
@@ -2288,7 +2689,7 @@
 					},
 					"Properties": {
 						"id": "20260804233322-secenli",
-						"updated": "20260804233500"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2296,7 +2697,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260804233323-secenpa",
-								"updated": "20260804233500"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2304,7 +2705,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260804185002-secvr03",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Secrets and Variables"
+									"TextMarkTextContent": "Secrets and variables"
 								}
 							]
 						}
@@ -2318,12 +2719,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240508004554-za06znm",
-				"updated": "20260729220614"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "☁️ Apps & Services"
+					"Data": "☁️ Apps and services"
 				}
 			]
 		},
@@ -2333,7 +2734,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-1p1te0h",
-				"updated": "20260729215152"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2345,7 +2746,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-yw15wry",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2353,7 +2754,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508005217-h15f775",
-								"updated": "20240508005246"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2361,7 +2762,38 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240113110040-7sgw8kl",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Mobile App"
+									"TextMarkTextContent": "Mobile app"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-ea84j0w",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-ea84j0w",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-no7yjr8",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-no7yjr8",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20230805231614-vqn28eh",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Subscriptions and one-time purchases"
 								}
 							]
 						}
@@ -2375,7 +2807,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240508004633-yrzdlss",
-				"updated": "20260729215152"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2383,7 +2815,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20210808180303-v9awwp0",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Cloud Services"
+					"TextMarkTextContent": "Cloud services"
 				}
 			]
 		},
@@ -2393,7 +2825,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-10uvvff",
-				"updated": "20260729215152"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2498,7 +2930,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-4yl9u6g",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2506,7 +2938,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508005055-nr82tqg",
-								"updated": "20240508005122"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2514,7 +2946,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210721160238-yvhbh0h",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Assets hosting"
+									"TextMarkTextContent": "Asset hosting"
 								}
 							]
 						}
@@ -2560,7 +2992,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3e9g607",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2568,7 +3000,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508005101-7j199k7",
-								"updated": "20240508005122"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2576,7 +3008,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20220105101227-n5zpr1a",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Limitations"
+									"TextMarkTextContent": "Cloud service limits"
 								}
 							]
 						}
@@ -2590,7 +3022,7 @@
 			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20240508005104-8y513nu",
-				"updated": "20260810212846"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2598,7 +3030,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20230805231816-h1z9mpc",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Function Features"
+					"TextMarkTextContent": "Paid features"
 				}
 			]
 		},
@@ -2608,7 +3040,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-2b920y9",
-				"updated": "20260810212846"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2620,7 +3052,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-u3luh9y",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2628,7 +3060,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508005111-n1v8118",
-								"updated": "20240508005126"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2636,7 +3068,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230805232018-hgrq0ju",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Connect with third-party cloud storage"
+									"TextMarkTextContent": "Connect to third-party cloud storage"
 								}
 							]
 						}
@@ -2650,12 +3082,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20201225220954-qtw7nfl",
-				"updated": "20260907120000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "❓ Help and Security"
+					"Data": "❓ Help and security"
 				}
 			]
 		},
@@ -2665,7 +3097,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20201225220954-kjfoqak",
-				"updated": "20260907120000"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2708,7 +3140,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-194a7wg",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2716,7 +3148,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508005227-q719pb5",
-								"updated": "20240508005246"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2724,7 +3156,38 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20210117215840-jcl17fx",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Data Security"
+									"TextMarkTextContent": "Data security"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226081200-pfrqmkq",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-pfrqmkq",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-ydr0tvo",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-ydr0tvo",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20230422120504-ns837kr",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Recover notes and check backups"
 								}
 							]
 						}
@@ -2739,7 +3202,7 @@
 					},
 					"Properties": {
 						"id": "20260907120000-en00075",
-						"updated": "20260907120000"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2747,7 +3210,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20260907120000-en00076",
-								"updated": "20260907120000"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2755,7 +3218,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260907120000-cryen01",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Encrypted Notebook"
+									"TextMarkTextContent": "Encrypted notebooks"
 								}
 							]
 						}
@@ -2801,7 +3264,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-3u8qsuo",
-						"updated": "20260729215152"
+						"updated": "20261226081200"
 					},
 					"Children": [
 						{
@@ -2809,7 +3272,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508005233-vb4puk4",
-								"updated": "20240508005250"
+								"updated": "20261226081200"
 							},
 							"Children": [
 								{
@@ -2817,7 +3280,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20230405172236-pg3l9eu",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Performance Optimization"
+									"TextMarkTextContent": "Performance tips"
 								}
 							]
 						}
@@ -2863,7 +3326,7 @@
 			"Properties": {
 				"id": "20201225220954-s2g98gd",
 				"name": "Community",
-				"updated": "20260729215152"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -2878,9 +3341,40 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20200923234102-ysbri6o",
-				"updated": "20260729215152"
+				"updated": "20261226081200"
 			},
 			"Children": [
+				{
+					"ID": "20261226081200-ywzd6on",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261226081200-ywzd6on",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20261226081200-z2pt4ag",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226081200-z2pt4ag",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20260614113113-ss78888",
+									"TextMarkBlockRefSubtype": "d",
+									"TextMarkTextContent": "Latest updates"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20201225220954-d10tcsj",
 					"Type": "NodeListItem",

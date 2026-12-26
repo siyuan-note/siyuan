@@ -5,9 +5,9 @@
 	"Properties": {
 		"icon": "1f680",
 		"id": "20230405172236-pg3l9eu",
-		"title": "Performance Optimization",
+		"title": "Performance tips",
 		"type": "doc",
-		"updated": "20261201155052"
+		"updated": "20261226081200"
 	},
 	"Children": [
 		{
@@ -421,12 +421,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20250825114750-j9t49j2",
-				"updated": "20261024161440"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Optimizing the Index"
+					"Data": "Optimize or rebuild the index?"
 				}
 			]
 		},
@@ -435,12 +435,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20250825114750-qtm8i82",
-				"updated": "20261016191102"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can periodically run "
+					"Data": "Open "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -467,7 +467,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": ". Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -476,7 +476,52 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": " to check and compact the existing index. For missing results, check the search scope, block types and exclusion rules first. If a document still exists but cannot be found, try "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Rebuild Index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Rebuilding a large index can take time."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-dif5vor",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-dif5vor",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Attachment text and file history have separate indexes. If only those results are missing, follow "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20230805232134-3d6mx2k",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Search inside attachments"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " or "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Data history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to rebuild the affected index."
 				}
 			]
 		},

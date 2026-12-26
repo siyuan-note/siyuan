@@ -6,24 +6,9 @@
 		"id": "20211226120055-9mityht",
 		"title": "什麼是內容區塊",
 		"type": "doc",
-		"updated": "20261217152626"
+		"updated": "20261226081200"
 	},
 	"Children": [
-		{
-			"ID": "20211226120120-jm4t451",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226120120-jm4t451",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "內容區塊定義"
-				}
-			]
-		},
 		{
 			"ID": "20261128142011-fwk5rsa",
 			"Type": "NodeParagraph",
@@ -39,21 +24,6 @@
 			]
 		},
 		{
-			"ID": "20211226120120-es5r7jz",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20211226120120-es5r7jz",
-				"updated": "20261217152626"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "內容區塊類型"
-				}
-			]
-		},
-		{
 			"ID": "20211226120120-mabxgr7",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -64,20 +34,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "每另起一段，就會多一個段落區塊。寫會議紀錄時，可以把每個議題寫成一段，方便日後分別引用。"
-				}
-			]
-		},
-		{
-			"ID": "20211226120120-o6vc62t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20211226120120-o6vc62t",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "用標題劃分章節，用無序清單列出重點，用有序清單記錄步驟。比較幾組資料時可以用表格，摘錄原話時可以用引述區塊。"
 				}
 			]
 		},
@@ -166,7 +122,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120120-a9g5s86",
-				"updated": "20261128144607"
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
@@ -248,29 +204,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 後，可在編輯器中顯示命名、別名和備註。文件區塊設定命名或備註後，將滑鼠懸浮在文件樹中的文件上可檢視這些資訊。"
-				}
-			]
-		},
-		{
-			"ID": "20230419153659-0rxrgc6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230419153659-0rxrgc6",
-				"updated": "20261128144607"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "​"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "tag",
-					"TextMarkTextContent": "注意"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "​："
 				}
 			]
 		},

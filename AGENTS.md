@@ -106,9 +106,14 @@ Follow [the header definitions and scope](scripts/license-header.mjs) for adding
 
 ### Bundled guides
 
-- For feature changes, update guides only for outdated instructions or new workflows needing explanation. When editing, enumerate `app/guide/` and align English, Simplified Chinese, Traditional Chinese, Japanese and Russian using [`Constants.HELP_PATH`](app/src/constants.ts).
-- Explain tasks plainly in the relevant section's tone. Include prerequisites, non-obvious steps, limitations and relevant platform differences. Preserve warnings about irreversible actions and data loss. Skip obvious details, implementation notes and changelog prose.
-- Follow the [`.sy` format](docs/SY-FORMAT.md). Preserve existing IDs, give new blocks fresh IDs and validate edited JSON.
+- For feature changes, update guides only when instructions become outdated or new workflows need explanation.
+- Enumerate `app/guide/` using [`Constants.HELP_PATH`](app/src/constants.ts). Align coverage, detail and warnings across English, Simplified Chinese, Traditional Chinese, Japanese and Russian.
+- Organize by task. Match each section's tone and write naturally in each language. Use searchable headings, answer questions first and put advanced details last.
+- Explain prerequisites, non-obvious steps, scope, limitations and relevant platform differences. Preserve warnings about irreversible actions and data loss.
+- Skip routine actions and obvious UI details such as visible defaults and step order unless they affect a choice or prevent mistakes. Omit implementation notes and changelog prose.
+- Reuse realistic examples across related sections. Use short tables when they clarify a choice.
+- Link directly to the relevant section or block. Check backlinks for stale wording and verify behavior, UI labels and menu paths against the app.
+- Follow the [`.sy` format](docs/SY-FORMAT.md). Preserve existing IDs, give new blocks fresh IDs and validate edited JSON. Run the [guide reference](app/tests/guideIsolation.test.js) and [media](app/tests/guideMediaAssets.test.js) tests.
 - Omit final periods from list items. Punctuate prose, headings, labels, standalone links and technical syntax naturally.
 - Use one `NodeTextMark` with `TextMarkType: "kbd"` per UI path level and `NodeText` for separators. Separate paths from prose with one ASCII space except at block boundaries, after full-width punctuation or before punctuation.
 

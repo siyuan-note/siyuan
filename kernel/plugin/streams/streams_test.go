@@ -666,3 +666,43 @@ func TestIsReadableAndWritableStreamIdentity(t *testing.T) {
 		t.Fatal("plain object misidentified as a stream")
 	}
 }
+
+func TestInternalRejectionsAreMarkedHandled(t *testing.T) {
+	for _, test := range []struct {
+		name, script string
+		want         int
+	}{
+		{"errored while reading", `let c; const s = new ReadableStream({start(x) { c = x; }}); s.getReader(); c.error(new Error("x"));`, 0},
+		{"reader of errored stream", `new ReadableStream({start(c) { c.error(new Error("x")); }}).getReader();`, 0},
+		{"released reader", `const r = new ReadableStream().getReader(); r.releaseLock();`, 0},
+		{"released reader of closed stream", `const r = new ReadableStream({start(c) { c.close(); }}).getReader(); r.releaseLock();`, 0},
+		{"errored while writing", `let c; const s = new WritableStream({start(x) { c = x; }}); s.getWriter(); c.error(new Error("x"));`, 0},
+		{"writer of errored stream", `const s = new WritableStream({start(c) { c.error(new Error("x")); }}); s.getWriter();`, 0},
+		{"released writer", `const w = new WritableStream().getWriter(); w.releaseLock();`, 0},
+		{"pipeThrough", `new ReadableStream({start(c) { c.error(new Error("x")); }}).pipeThrough(new TransformStream()).getReader();`, 0},
+		{"handled pipeTo", `new ReadableStream({start(c) { c.error(new Error("x")); }}).pipeTo(new WritableStream()).catch(() => {});`, 0},
+		{"tee", `new ReadableStream({start(c) { c.error(new Error("x")); }}).tee();`, 0},
+		// 交给脚本的操作结果仍需由脚本处理。
+		{"unhandled read", `new ReadableStream({start(c) { c.error(new Error("x")); }}).getReader().read();`, 1},
+		{"unhandled pipeTo", `new ReadableStream({start(c) { c.error(new Error("x")); }}).pipeTo(new WritableStream());`, 1},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			rt, _ := newTestRuntime(t)
+			unhandled := map[*goja.Promise]struct{}{}
+			rt.SetPromiseRejectionTracker(func(p *goja.Promise, operation goja.PromiseRejectionOperation) {
+				if operation == goja.PromiseRejectionHandle {
+					delete(unhandled, p)
+				} else {
+					unhandled[p] = struct{}{}
+				}
+			})
+			run(t, rt, "(() => {"+test.script+"})()")
+			if len(unhandled) != test.want {
+				for p := range unhandled {
+					t.Logf("unhandled: %v", p.Result())
+				}
+				t.Fatalf("%d unhandled rejections, want %d", len(unhandled), test.want)
+			}
+		})
+	}
+}

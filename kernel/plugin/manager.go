@@ -299,6 +299,16 @@ func (m *PluginManager) stopLocked(name string) (ok bool) {
 	return success
 }
 
+// failPlugin 使运行中的插件转入错误状态，释放其运行时与全部资源。不能在插件的事件循环上调用。
+func (m *PluginManager) failPlugin(p *KernelPlugin) {
+	pluginMu := m.getPluginMu(p.Name)
+	pluginMu.Lock()
+	defer pluginMu.Unlock()
+	if p.State() == PluginStateRunning {
+		p.error()
+	}
+}
+
 // getPluginMu returns the per-plugin mutex for the given name, creating it if needed.
 func (m *PluginManager) getPluginMu(name string) *sync.Mutex {
 	v, _ := m.pluginsMu.LoadOrStore(name, &sync.Mutex{})

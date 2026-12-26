@@ -163,14 +163,18 @@ func injectRpc(p *KernelPlugin, rt *goja.Runtime, siyuan *goja.Object) (err erro
 				err = argErr
 				return
 			}
-			p.BroadcastNotification(method, params)
+			// 只在事件循环上序列化与排队：等待网络写入会让一个停止读取的客户端阻塞整个插件。
+			p.BroadcastNotification(method, params, func() {
+				p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+					if resolveErr := resolve(nil); resolveErr != nil {
+						logging.LogErrorf("[plugin:%s] siyuan.rpc.broadcast resolve: %v", p.Name, resolveErr)
+					}
+					return
+				}, nil)
+			})
 			return
-		}, func(rt *goja.Runtime, result any, err error) {
-			if lo.IsNil(err) {
-				if resolveErr := resolve(result); resolveErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.rpc.broadcast resolve: %v", p.Name, resolveErr)
-				}
-			} else {
+		}, func(rt *goja.Runtime, _ any, err error) {
+			if !lo.IsNil(err) {
 				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
 					logging.LogErrorf("[plugin:%s] siyuan.rpc.broadcast reject: %v", p.Name, rejectErr)
 				}

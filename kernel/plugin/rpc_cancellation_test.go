@@ -25,7 +25,7 @@ func newRPCCancellationTestPlugin(t *testing.T) *KernelPlugin {
 	ctx, cancel := context.WithCancel(context.Background())
 	p := &KernelPlugin{
 		Petal: &model.Petal{Name: "rpc-cancellation"}, context: ctx, cancel: cancel,
-		runtime: eventloop.NewEventLoop(), sockets: map[*gws.Conn]bool{},
+		runtime: eventloop.NewEventLoop(), sockets: map[*gws.Conn]*rpcSocket{},
 	}
 	p.worker.Start(p.runtime)
 	p.runtime.Start()

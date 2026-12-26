@@ -12,6 +12,7 @@ import (
 	"io"
 	"math"
 	"net/http"
+	"runtime"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -103,6 +104,12 @@ func (b *fetchResponseBody) finish() {
 	b.cancel()
 }
 
+// releaseUnreachable 使响应对象被垃圾回收时释放请求的 ctx，从而关闭连接。脚本只检查 ok 或 status 而不读取响应体时，没有其他
+// 路径会调用 finish，连接与传输 goroutine 会一直保留到插件停止。读取期间 b 由读取方引用，不会提前释放。
+func (b *fetchResponseBody) releaseUnreachable() {
+	runtime.AddCleanup(b, func(cancel context.CancelFunc) { cancel() }, b.cancel)
+}
+
 // setFetchResponseBodyMethods 给 fetch 的响应对象设置 body 属性与 text()/json()/buffer()/arrayBuffer()/
 // bytes()/blob() 方法。body 是一个按需、分块读取 resp.Body 的 ReadableStream<Uint8Array>；六个数据方法里
 // 最先被调用的一个会把响应体整体读入内存后再转换成对应形式，和 body 的流式读取互斥，谁先开始读谁赢。
@@ -113,6 +120,7 @@ func setFetchResponseBodyMethods(p *KernelPlugin, rt *goja.Runtime, response *go
 		}
 	}()
 
+	body.releaseUnreachable()
 	lo.Must0(response.Set("body", newFetchResponseBodyStream(p, rt, body)))
 
 	contentType := body.resp.Header.Get("Content-Type")
@@ -482,11 +490,10 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 		if argErr == nil {
 			if proto := call.Argument(1); gojaext.IsValueNotNull(proto) {
 				if protoObj := proto.ToObject(rt); protoObj != nil && protoObj.ClassName() == "Array" {
-					if arr, ok := proto.Export().([]any); ok {
-						for _, v := range arr {
-							protocols = append(protocols, fmt.Sprintf("%v", v))
-						}
-					}
+					rt.ForOf(proto, func(item goja.Value) bool {
+						protocols = append(protocols, item.String())
+						return true
+					})
 				} else {
 					protocols = []string{proto.String()}
 				}

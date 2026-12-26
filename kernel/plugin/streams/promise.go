@@ -25,6 +25,18 @@ func (d deferred) value(rt *goja.Runtime) goja.Value { return rt.ToValue(d.promi
 // isPending 返回该 Promise 当前是否仍处于 pending 状态。
 func (d deferred) isPending() bool { return d.promise.State() == goja.PromiseStatePending }
 
+// rejectHandled 以 reason 拒绝该 Promise 并将它标记为已处理。规范对 reader/writer 的 closed、ready 有此要求：脚本可以不关心
+// 它们，流出错或锁被释放时不应该报告未处理的拒绝。
+func (d deferred) rejectHandled(rt *goja.Runtime, reason goja.Value) {
+	must0(d.reject(reason))
+	markHandled(rt, rt.ToValue(d.promise))
+}
+
+// markHandled 对应规范中把 Promise 的 [[PromiseIsHandled]] 置为 true：goja 没有提供接口，注册空回调的效果相同。
+func markHandled(rt *goja.Runtime, promise goja.Value) {
+	awaitResult(rt, promise, func(goja.Value) {}, func(goja.Value) {})
+}
+
 // newResolvedPromise 返回一个已经以 value 兑定的 Promise 值。
 func newResolvedPromise(rt *goja.Runtime, value goja.Value) goja.Value {
 	p, resolve, _ := rt.NewPromise()

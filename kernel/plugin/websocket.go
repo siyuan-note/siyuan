@@ -64,9 +64,16 @@ func (h *WsEventHandler) OnMessage(socket *gws.Conn, message *gws.Message) {
 	}
 }
 
+// invoke 在事件循环上执行 WebSocket 事件的脚本回调并等待结束。插件停止时会关闭全部连接，事件循环随后不再接受任务，不视为错误。
+func (h *WsEventHandler) invoke(event string, executor TaskExecutor) {
+	if _, err := h.p.worker.RunSync(executor); err != nil && !h.p.stopped() {
+		logging.LogErrorf("[plugin:%s] invoke websocket.%s handler error: %v", h.p.Name, event, err)
+	}
+}
+
 func (h *WsEventHandler) BindOnOpen(manager *WsManager) {
 	h.onOpen = func(conn *gws.Conn) {
-		_, runErr := h.p.worker.RunSync(func(rt *goja.Runtime) (_ any, _ error) {
+		h.invoke("onopen", func(rt *goja.Runtime) (_ any, _ error) {
 			manager.SetProtocol(rt, conn.SubProtocol())
 			manager.SetReadyState(rt, WebSocketReadyStateOpen)
 			event := rt.NewObject()
@@ -74,15 +81,12 @@ func (h *WsEventHandler) BindOnOpen(manager *WsManager) {
 			manager.InvokeHook(rt, "onopen", event)
 			return
 		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] invoke websocket.onopen handler error: %v", h.p.Name, runErr)
-		}
 	}
 }
 
 func (h *WsEventHandler) BindOnClose(manager *WsManager) {
 	h.onClose = func(conn *gws.Conn, err error) {
-		_, runErr := h.p.worker.RunSync(func(rt *goja.Runtime) (_ any, _ error) {
+		h.invoke("onclose", func(rt *goja.Runtime) (_ any, _ error) {
 			if err != nil {
 				errEvent := rt.NewObject()
 				errEvent.Set("type", rt.ToValue("error"))
@@ -102,39 +106,30 @@ func (h *WsEventHandler) BindOnClose(manager *WsManager) {
 			manager.SetReadyState(rt, WebSocketReadyStateClosed)
 			return
 		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] invoke websocket.onclose handler error: %v", h.p.Name, runErr)
-		}
 	}
 }
 
 func (h *WsEventHandler) BindOnPing(manager *WsManager) {
 	h.onPing = func(conn *gws.Conn, payload []byte) {
-		_, runErr := h.p.worker.RunSync(func(rt *goja.Runtime) (_ any, _ error) {
+		h.invoke("onping", func(rt *goja.Runtime) (_ any, _ error) {
 			event := rt.NewObject()
 			event.Set("type", rt.ToValue("ping"))
 			event.Set("data", rt.ToValue(string(payload)))
 			manager.InvokeHook(rt, "onping", event)
 			return
 		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] invoke websocket.onping handler error: %v", h.p.Name, runErr)
-		}
 	}
 }
 
 func (h *WsEventHandler) BindOnPong(manager *WsManager) {
 	h.onPong = func(conn *gws.Conn, payload []byte) {
-		_, runErr := h.p.worker.RunSync(func(rt *goja.Runtime) (_ any, _ error) {
+		h.invoke("onpong", func(rt *goja.Runtime) (_ any, _ error) {
 			event := rt.NewObject()
 			event.Set("type", rt.ToValue("pong"))
 			event.Set("data", rt.ToValue(string(payload)))
 			manager.InvokeHook(rt, "onpong", event)
 			return
 		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] invoke websocket.onpong handler error: %v", h.p.Name, runErr)
-		}
 	}
 }
 
@@ -143,7 +138,7 @@ func (h *WsEventHandler) BindOnMessage(manager *WsManager) {
 		opcode := message.Opcode
 		data := make([]byte, message.Data.Len())
 		copy(data, message.Bytes()) // message.Bytes() points into gws-managed memory reclaimed by message.Close() (deferred above)
-		_, runErr := h.p.worker.RunSync(func(rt *goja.Runtime) (_ any, _ error) {
+		h.invoke("onmessage", func(rt *goja.Runtime) (_ any, _ error) {
 			event := rt.NewObject()
 			switch opcode {
 			case gws.OpcodeText:
@@ -158,8 +153,5 @@ func (h *WsEventHandler) BindOnMessage(manager *WsManager) {
 			manager.InvokeHook(rt, "onmessage", event)
 			return
 		})
-		if runErr != nil {
-			logging.LogErrorf("[plugin:%s] invoke websocket.onmessage handler error: %v", h.p.Name, runErr)
-		}
 	}
 }

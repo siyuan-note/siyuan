@@ -12,7 +12,6 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/samber/lo"
-	"github.com/siyuan-note/filelock"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
@@ -221,7 +220,7 @@ func bindStorageGet(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 					})
 				}()
 
-				data, readErr := filelock.ReadFile(abs)
+				data, readErr := readStorageFile(abs)
 				if readErr != nil {
 					err = readErr
 					return
@@ -280,43 +279,31 @@ func bindStoragePut(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, res
 				return
 			}
 
-			done, admissionErr := p.beginStorageWrite()
-			if admissionErr != nil {
-				return nil, admissionErr
+			if abs == p.storageDir {
+				err = fmt.Errorf("cannot write to storage root")
+				return
 			}
-			go func() (result any, err error) {
-				defer done()
-				defer func() {
-					if r := recover(); r != nil {
-						err = fmt.Errorf("panic during siyuan.storage.put: %v", r)
-					}
 
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-						if lo.IsNil(err) {
-							if resolveErr := resolve(result); resolveErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.put resolve: %v", p.Name, resolveErr)
-							}
-						} else {
-							if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.put reject: %v", p.Name, rejectErr)
-							}
-						}
-						return
-					}, nil)
-				}()
-
-				if mkdirErr := os.MkdirAll(filepath.Dir(abs), 0755); mkdirErr != nil {
-					err = fmt.Errorf("failed to make directory: %w", mkdirErr)
-					return
-				}
-				if writeErr := filelock.WriteFile(abs, []byte(content)); writeErr != nil {
-					err = fmt.Errorf("failed to write file: %w", writeErr)
-					return
+			err = p.changeStorage(abs, false, func() error {
+				if writeErr := writeStorageFile(abs, []byte(content)); writeErr != nil {
+					return writeErr
 				}
 				model.IncSyncIfNeeded(abs)
-				return
-			}()
-
+				return nil
+			}, func(err error) {
+				p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+					if lo.IsNil(err) {
+						if resolveErr := resolve(nil); resolveErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.put resolve: %v", p.Name, resolveErr)
+						}
+					} else {
+						if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.put reject: %v", p.Name, rejectErr)
+						}
+					}
+					return
+				}, nil)
+			})
 			return
 		}, func(rt *goja.Runtime, result any, err error) {
 			if !lo.IsNil(err) {
@@ -369,31 +356,7 @@ func bindStorageRemove(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, 
 				return
 			}
 
-			done, admissionErr := p.beginStorageWrite()
-			if admissionErr != nil {
-				return nil, admissionErr
-			}
-			go func() (result any, err error) {
-				defer done()
-				defer func() {
-					if r := recover(); r != nil {
-						err = fmt.Errorf("panic during siyuan.storage.remove: %v", r)
-					}
-
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-						if lo.IsNil(err) {
-							if resolveErr := resolve(result); resolveErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.remove resolve: %v", p.Name, resolveErr)
-							}
-						} else {
-							if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
-								logging.LogErrorf("[plugin:%s] siyuan.storage.remove reject: %v", p.Name, rejectErr)
-							}
-						}
-						return
-					}, nil)
-				}()
-
+			err = p.changeStorage(abs, true, func() error {
 				_, statErr := os.Lstat(abs)
 				affectsSync := !os.IsNotExist(statErr) && model.PathsAffectSync(abs)
 				// 删除可能部分成功，提前记录目录内是否存在参与同步的文件。
@@ -403,12 +366,23 @@ func bindStorageRemove(p *KernelPlugin, rt *goja.Runtime, storage *goja.Object, 
 					}
 				}()
 				if removeErr := os.RemoveAll(abs); removeErr != nil {
-					err = fmt.Errorf("failed to remove: %w", removeErr)
-					return
+					return fmt.Errorf("failed to remove: %w", removeErr)
 				}
-				return
-			}()
-
+				return nil
+			}, func(err error) {
+				p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+					if lo.IsNil(err) {
+						if resolveErr := resolve(nil); resolveErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.remove resolve: %v", p.Name, resolveErr)
+						}
+					} else {
+						if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+							logging.LogErrorf("[plugin:%s] siyuan.storage.remove reject: %v", p.Name, rejectErr)
+						}
+					}
+					return
+				}, nil)
+			})
 			return
 		}, func(rt *goja.Runtime, result any, err error) {
 			if !lo.IsNil(err) {

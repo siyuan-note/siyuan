@@ -505,7 +505,7 @@ func writableStreamRejectCloseAndClosedPromiseIfNeeded(stream *writableState) {
 		stream.closeRequest = nil
 	}
 	if writer := stream.writer; writer != nil {
-		must0(writer.closed.reject(stream.storedError))
+		writer.closed.rejectHandled(writer.host.rt, stream.storedError)
 	}
 }
 
@@ -568,7 +568,7 @@ func acquireWritableStreamDefaultWriter(h *Host, stream *writableState) *writabl
 		writer.closed = newDeferred(h.rt)
 	case writableErroring:
 		writer.ready = newDeferred(h.rt)
-		must0(writer.ready.reject(stream.storedError))
+		writer.ready.rejectHandled(h.rt, stream.storedError)
 		writer.closed = newDeferred(h.rt)
 	case writableClosed:
 		writer.ready = newDeferred(h.rt)
@@ -577,31 +577,27 @@ func acquireWritableStreamDefaultWriter(h *Host, stream *writableState) *writabl
 		must0(writer.closed.resolve(goja.Undefined()))
 	default: // writableErrored
 		writer.ready = newDeferred(h.rt)
-		must0(writer.ready.reject(stream.storedError))
+		writer.ready.rejectHandled(h.rt, stream.storedError)
 		writer.closed = newDeferred(h.rt)
-		must0(writer.closed.reject(stream.storedError))
+		writer.closed.rejectHandled(h.rt, stream.storedError)
 	}
 	return writer
 }
 
 // writableWriterEnsureReadyPromiseRejected 对应 WritableStreamDefaultWriterEnsureReadyPromiseRejected。
 func writableWriterEnsureReadyPromiseRejected(writer *writableWriterState, reason goja.Value) {
-	if writer.ready.isPending() {
-		must0(writer.ready.reject(reason))
-	} else {
+	if !writer.ready.isPending() {
 		writer.ready = newDeferred(writer.host.rt)
-		must0(writer.ready.reject(reason))
 	}
+	writer.ready.rejectHandled(writer.host.rt, reason)
 }
 
 // writableWriterEnsureClosedPromiseRejected 对应 WritableStreamDefaultWriterEnsureClosedPromiseRejected。
 func writableWriterEnsureClosedPromiseRejected(writer *writableWriterState, reason goja.Value) {
-	if writer.closed.isPending() {
-		must0(writer.closed.reject(reason))
-	} else {
+	if !writer.closed.isPending() {
 		writer.closed = newDeferred(writer.host.rt)
-		must0(writer.closed.reject(reason))
 	}
+	writer.closed.rejectHandled(writer.host.rt, reason)
 }
 
 // writableWriterDesiredSize 返回 writer 的 desiredSize：writer 已释放时 panic TypeError；流已出错/正在出错时

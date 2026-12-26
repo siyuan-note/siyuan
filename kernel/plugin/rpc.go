@@ -208,8 +208,9 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 	}
 
 	h := &WsEventHandler{p: p}
+	rpcConn := &rpcSocket{name: name}
 
-	h.onMessage = func(socket *gws.Conn, message *gws.Message) {
+	h.onMessage = func(_ *gws.Conn, message *gws.Message) {
 		defer message.Close()
 
 		request, err := apicontract.DecodePluginRPC(bytes.NewReader(message.Bytes()))
@@ -231,11 +232,7 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 			logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
 			return
 		}
-		socket.WriteAsync(gws.OpcodeText, responseBytes, func(err error) {
-			if err != nil {
-				logging.LogWarnf("[plugin:%s] RPC WebSocket response write failed: %s", name, err)
-			}
-		})
+		rpcConn.send(responseBytes, nil)
 	}
 
 	upgrader := gws.NewUpgrader(h, &gws.ServerOption{
@@ -250,6 +247,8 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 		return
 	}
 
+	rpcConn.conn = socket // 握手完成后才开始读取消息，此前不会调用 onMessage
+
 	ctx, cancel := context.WithCancel(p.context)
 
 	var openOnce sync.Once
@@ -257,7 +256,7 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 
 	doOpen := func() {
 		go openOnce.Do(func() {
-			p.TrackRpcSocket(socket)
+			p.TrackRpcSocket(rpcConn)
 			socket.ReadLoop()
 			cancel()
 		})

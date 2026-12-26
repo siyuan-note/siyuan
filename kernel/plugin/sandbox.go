@@ -5,6 +5,7 @@
 package plugin
 
 import (
+	"bytes"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -13,6 +14,7 @@ import (
 	"net/http"
 	"os"
 	"path/filepath"
+	"reflect"
 	"strconv"
 	"strings"
 	"time"
@@ -69,11 +71,40 @@ type FunctionResult[T any] struct {
 
 type CallResult FunctionResult[goja.Value]
 
+// TaskResult 把脚本的返回值转换为可以交给其他 goroutine 的结果：简单的值保持原样，其余编码为 json.RawMessage，必须在事件循环上
+// 调用。导出的 map 与切片可能仍由脚本持有（例如 data.json() 的结果与 RPC 参数），在事件循环之外遍历它们会与脚本的写入并发，触发 Go
+// 无法恢复的 concurrent map 错误而使内核退出。浮点数可能是 JSON 不支持的 NaN 或 Infinity，同样在此编码以便单独报告错误。
 func (r *CallResult) TaskResult() *TaskResult {
 	if r.Error != nil {
 		return &TaskResult{err: r.Error}
 	}
-	return &TaskResult{value: r.Value.Export()}
+	value := r.Value.Export()
+	switch value.(type) {
+	case nil, bool, string, int64:
+		return &TaskResult{value: value}
+	}
+	data, err := json.Marshal(value)
+	if err != nil {
+		return &TaskResult{err: fmt.Errorf("failed to serialize the result: %w", err)}
+	}
+	return &TaskResult{value: json.RawMessage(data)}
+}
+
+// detachEventData 在事件循环上完成 SSE 事件数据的编码，原因同 CallResult.TaskResult。gin 在请求的 goroutine 中渲染事件：结构体、
+// 切片与 map 写为 JSON，[]byte 与其他值写为文本，这里保持相同的输出。
+func detachEventData(value any) (any, error) {
+	if data, ok := value.([]byte); ok {
+		return bytes.Clone(data), nil
+	}
+	switch reflect.Indirect(reflect.ValueOf(value)).Kind() {
+	case reflect.Struct, reflect.Slice, reflect.Map:
+		data, err := json.Marshal(value)
+		if err != nil {
+			return nil, fmt.Errorf("failed to serialize event.data: %w", err)
+		}
+		return string(data), nil
+	}
+	return value, nil
 }
 
 // EnableExtendModules registers extended modules (e.g. url, buffer) to the plugin's goja runtime.
@@ -99,6 +130,7 @@ func EnableExtendModules(p *KernelPlugin, rt *goja.Runtime) (err error) {
 	abort.Enable(rt)
 	p.formDataHost = formdata.Enable(rt)
 	p.streamsHost = streams.Enable(rt)
+	guardRuntime(p, rt)
 	return
 }
 
@@ -464,7 +496,8 @@ func invokeFunction(callback func(rt *goja.Runtime, result *CallResult), rt *goj
 	}
 
 	if invokeErr != nil {
-		callback(rt, &CallResult{Error: invokeErr})
+		// goja 在调用 Error() 时才读取抛出的对象并执行它的 toString，因此在事件循环上取得文本后再交给其他 goroutine。
+		callback(rt, &CallResult{Error: fmt.Errorf("%v", describeScriptError(invokeErr))})
 		return
 	}
 
@@ -508,13 +541,15 @@ func invokeFunction(callback func(rt *goja.Runtime, result *CallResult), rt *goj
 				// Error 的 message 通常不可枚举，导出对象时需保留其错误文本。
 				if object, ok := call.Argument(0).(*goja.Object); ok && object.ClassName() == "Error" {
 					reason = object.String()
+				} else if _, err := json.Marshal(reason); err != nil {
+					reason = call.Argument(0).String() // fmt 格式化含循环引用的 map 或切片时无限递归，使内核退出
 				}
 				callback(rt, &CallResult{Error: fmt.Errorf("promise rejected: %v", reason)})
 			})
 			return goja.Undefined()
 		}))
 		if thenErr != nil {
-			callback(rt, &CallResult{Error: thenErr})
+			callback(rt, &CallResult{Error: fmt.Errorf("%v", describeScriptError(thenErr))})
 		}
 	} else {
 		callback(rt, &CallResult{Value: resultJs})

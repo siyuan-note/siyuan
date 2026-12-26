@@ -145,9 +145,12 @@ func pluginRPCRequests(calls []apicontract.PluginRPCParsedCall) ([]*JsonRpcProce
 func pluginRPCReply(response *JsonRpcProcessingResponse) (apicontract.PluginRPCReply, error) {
 	if response.Response != nil {
 		value := response.Response
-		result, err := json.Marshal(value.Result)
-		if err != nil {
-			return apicontract.PluginRPCReply{}, err
+		result, ok := value.Result.(json.RawMessage) // 脚本返回的对象与数组已在事件循环上编码，见 CallResult.TaskResult
+		if !ok {
+			var err error
+			if result, err = json.Marshal(value.Result); err != nil {
+				return apicontract.PluginRPCReply{}, err
+			}
 		}
 		encoded, err := apicontract.EncodedJSONValue(result)
 		if err != nil {

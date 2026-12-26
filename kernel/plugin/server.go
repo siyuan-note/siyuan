@@ -360,7 +360,9 @@ func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, respo
 				err = fmt.Errorf("panic while starting response stream: %v", r)
 			}
 		}()
-		consumer, err = p.streamsHost.OpenReadableStreamConsumer(response.Stream)
+		if consumer, err = p.streamsHost.OpenReadableStreamConsumer(response.Stream); err != nil {
+			err = fmt.Errorf("%v", err) // 在事件循环上取得错误文本，见 invokeFunction
+		}
 		return
 	})
 	if runErr != nil {

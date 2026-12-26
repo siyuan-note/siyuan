@@ -269,7 +269,7 @@ func readableStreamPipeThrough(h *Host, source *readableState, transformValue, o
 	if isWritableStreamLocked(transform.writable) {
 		panic(typeErrorf(rt, "ReadableStream.prototype.pipeThrough's argument cannot be used on a locked stream"))
 	}
-	readableStreamPipeTo(h, source, transform.writable.self, optionsValue)
+	markHandled(rt, readableStreamPipeTo(h, source, transform.writable.self, optionsValue))
 	return transform.readable.self
 }
 

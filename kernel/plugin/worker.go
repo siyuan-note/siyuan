@@ -17,7 +17,8 @@ type TaskExecutor func(rt *goja.Runtime) (result any, err error)
 type TaskCallback func(rt *goja.Runtime, result any, err error)
 
 type Worker struct {
-	loop *eventloop.EventLoop
+	loop      *eventloop.EventLoop
+	afterTask func() // 每个任务结束后在事件循环上调用，见 detectBrokenRuntime
 }
 
 type TaskResult struct {
@@ -53,6 +54,9 @@ func (w *Worker) Run(executor TaskExecutor, callback TaskCallback) error {
 			}
 			if callback != nil {
 				callback(rt, result, err)
+			}
+			if w.afterTask != nil {
+				w.afterTask()
 			}
 		}()
 

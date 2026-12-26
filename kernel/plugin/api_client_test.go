@@ -13,9 +13,11 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"net/url"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -641,5 +643,43 @@ func TestClientFetchSharedClientHasNoTimeout(t *testing.T) {
 	// 共享客户端的整体超时会截断比它更长的请求时限。
 	if timeout := httpClient.GetClient().Timeout; timeout != 0 {
 		t.Fatalf("shared client timeout = %v, want 0", timeout)
+	}
+}
+
+func TestClientFetchReleasesConnectionWhenBodyIsNotRead(t *testing.T) {
+	const count = 10
+	var handled, released atomic.Int64
+	p := startClientFetchTest(t, func(w http.ResponseWriter, r *http.Request) {
+		handled.Add(1)
+		w.WriteHeader(http.StatusOK)
+		w.(http.Flusher).Flush()
+		<-r.Context().Done() // 响应体一直没有结束，只有客户端放弃连接才会返回
+		released.Add(1)
+	})
+	settled := runClientFetchScript(t, p, fmt.Sprintf(`
+		(async () => {
+			for (let i = 0; i < %d; i++) {
+				const response = await siyuan.client.fetch("/", {});
+				if (!response.ok) { throw new Error("status " + response.status); }
+			}
+			// 仍被引用的响应不能提前释放。
+			globalThis.kept = await siyuan.client.fetch("/", {});
+		})().then(() => settle(""), (e) => settle(String(e)));
+	`, count))
+	if reason := waitClientFetchSettled(t, settled); reason != "" {
+		t.Fatal(reason)
+	}
+	for deadline := time.Now().Add(5 * time.Second); released.Load() < count; time.Sleep(5 * time.Millisecond) {
+		if time.Now().After(deadline) {
+			t.Fatalf("%d of %d unread responses released", released.Load(), count)
+		}
+		runtime.GC()
+	}
+	for range 5 {
+		runtime.GC()
+		time.Sleep(5 * time.Millisecond)
+	}
+	if got := released.Load(); got != count || handled.Load() != count+1 {
+		t.Fatalf("%d responses released, want only the %d unreachable ones", got, count)
 	}
 }

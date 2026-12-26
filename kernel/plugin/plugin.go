@@ -24,7 +24,6 @@ import (
 	"github.com/lxzan/gws"
 	"github.com/samber/lo"
 	"github.com/siyuan-note/logging"
-	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/mcp/tools"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/formdata"
@@ -97,13 +96,17 @@ type KernelPlugin struct {
 	formDataHost *formdata.Host // 当前 runtime 中 Blob、File 与 FormData 的宿主状态，由 EnableExtendModules 设置
 	streamsHost  *streams.Host  // 当前 runtime 中 ReadableStream/WritableStream/TransformStream 的宿主状态，由 EnableExtendModules 设置
 
-	watcherMu   sync.Mutex
-	watcher     *fsnotify.Watcher // watcher for kernel plugin storage file changes
-	watcherDone chan struct{}
+	watcherMu    sync.Mutex
+	watcher      *fsnotify.Watcher // watcher for kernel plugin storage file changes
+	watcherDone  chan struct{}
+	watchedPaths sync.Map // 脚本监听的路径，见 removeStorageWatch；不受 watcherMu 保护，因为 Add 期间也需要读取
 
 	storageWritesMu     sync.Mutex
 	storageWrites       sync.WaitGroup
 	storageWritesClosed bool
+
+	storageChangesMu sync.Mutex
+	storageChanges   map[string]<-chan struct{} // 存储路径（小写） -> 该路径上最后登记的修改的结束信号，见 changeStorage
 
 	state atomic.Int64 //  PluginState
 
@@ -116,8 +119,8 @@ type KernelPlugin struct {
 	rpcWriteLeases    sync.Map // *rpcWriteLease -> struct{}, pending RPC executions
 	agentCapabilities sync.Map // string -> *tools.Tool, Agent capabilities registered by this plugin
 
-	socketsMu sync.RWMutex       // mutex for gwsSockets map
-	sockets   map[*gws.Conn]bool // tracked gws WebSocket connections (true: RPC server, false: regular)
+	socketsMu sync.RWMutex             // mutex for sockets map
+	sockets   map[*gws.Conn]*rpcSocket // tracked inbound RPC WebSocket connections
 }
 
 func NewKernelPlugin(ctx context.Context, petal *model.Petal) *KernelPlugin {
@@ -141,7 +144,7 @@ func NewKernelPlugin(ctx context.Context, petal *model.Petal) *KernelPlugin {
 
 		bus: EventBus.New(),
 
-		sockets: make(map[*gws.Conn]bool),
+		sockets: make(map[*gws.Conn]*rpcSocket),
 	}
 
 	plugin.updateState(PluginStateReady)
@@ -160,6 +163,11 @@ func createEventMessage(eventType string, detail any) R {
 // State returns the current plugin state (safe for concurrent reads).
 func (p *KernelPlugin) State() PluginState {
 	return PluginState(p.state.Load())
+}
+
+// stopped 返回插件是否已开始关闭连接并取消未完成的操作。
+func (p *KernelPlugin) stopped() bool {
+	return p.context != nil && p.context.Err() != nil
 }
 
 // Clear 移除插件注册的所有 Agent 能力和 RPC 方法，避免插件停止后在全局注册表中残留。
@@ -181,18 +189,15 @@ func (p *KernelPlugin) updateState(state PluginState) {
 	util.PushKernelPluginState(p.Name, int(state))
 }
 
-// InitRuntime initializes the goja runtime and evaluates kernel.js.
+// InitRuntime 创建 goja 运行时并求值 kernel.js，顶层代码执行完毕即返回，不等待它创建的定时器。
 func (p *KernelPlugin) InitRuntime() (err error) {
 	p.runtime = eventloop.NewEventLoop(eventloop.EnableConsole(true))
 	p.worker.Start(p.runtime)
+	p.runtime.Start()
 
-	p.runtime.Run(func(rt *goja.Runtime) {
-		defer func() {
-			if r := recover(); r != nil {
-				err = fmt.Errorf("goja panic during event loop run: %v", r)
-			}
-		}()
-
+	// 不能用 EventLoop.Run 求值：它在没有待执行的定时器时才返回，顶层的 setTimeout 会推迟启动，setInterval 会使启动永不完成，
+	// 并一直占用插件管理器的生命周期锁，使停用插件与退出内核也无法完成。
+	_, err = p.worker.RunSync(func(rt *goja.Runtime) (_ any, err error) {
 		// Use JSON struct tags for field name mapping, with fallback to original names if "json" tag is absent.
 		rt.SetFieldNameMapper(goja.TagFieldNameMapper("json", true))
 
@@ -207,11 +212,15 @@ func (p *KernelPlugin) InitRuntime() (err error) {
 		}
 
 		if _, runErr := rt.RunScript(p.file, p.Kernel.JS); runErr != nil {
-			err = fmt.Errorf("RunScript: %v", runErr)
+			err = fmt.Errorf("RunScript: %v", describeScriptError(runErr))
 			return
 		}
+		return
 	})
-	p.runtime.Start()
+	if err == nil {
+		// 等待顶层代码已排队的任务执行完毕，使 await siyuan.rpc.bind() 之后才设置的 onload 等钩子先于钩子的调用生效。
+		_, _ = p.worker.RunSync(func(*goja.Runtime) (_ any, _ error) { return })
+	}
 	return
 }
 
@@ -235,9 +244,12 @@ func (p *KernelPlugin) close() (err error) {
 	runtime := p.runtime
 	p.runtime = nil
 	if runtime != nil {
-		runtime.Stop() // Stops the event loop and waits for it to finish.
-		// p.runtime.Terminate() // Interrupts the runtime and causes all executing code to throw an exception.
+		// Terminate 等待正在执行的任务结束，执行已经排队的任务，取消全部定时器，并拒绝此后提交的任务。只调用 Stop 时，未取消的
+		// setInterval 与停止后才提交的 RunSync（例如连接关闭回调）会永久占用 goroutine，并保留整个运行时。
+		runtime.Terminate()
 	}
+	// 停止前已经排队的任务仍可能注册 RPC 方法或 Agent 能力。
+	p.Clear()
 	// Detached file I/O can continue after the event loop stops. Keep the stop
 	// boundary (and pending RPC leases) until every admitted mutation has ended.
 	p.storageWrites.Wait()
@@ -298,6 +310,9 @@ func (p *KernelPlugin) start() (err error) {
 	}
 
 	p.onLoad()
+	if p.stopped() {
+		return fmt.Errorf("plugin stopped while loading")
+	}
 	p.updateState(PluginStateRunning)
 	p.onRunning()
 
@@ -418,6 +433,19 @@ func (p *KernelPlugin) invokeAgentCapability(handler goja.Callable, args map[str
 		}, nil
 	}
 
+	// 脚本持有的参数是一份副本：处理函数返回或等待结束后脚本仍可能修改它，而调用方也还会读取原参数。
+	argsJson, err := json.Marshal(args)
+	if err == nil {
+		args = nil
+		err = json.Unmarshal(argsJson, &args)
+	}
+	if err != nil {
+		return tools.CallToolResult{
+			IsError: true,
+			Content: []tools.ContentItem{{Type: "text", Text: fmt.Sprintf("error copying Agent capability arguments: %v", err)}},
+		}, nil
+	}
+
 	done := make(chan *TaskResult, 1)
 
 	runErr := p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
@@ -426,7 +454,12 @@ func (p *KernelPlugin) invokeAgentCapability(handler goja.Callable, args map[str
 			done <- result.TaskResult()
 		}, rt, true, handler, rt.GlobalObject(), jsArgs)
 		return
-	}, nil)
+	}, func(_ *goja.Runtime, _ any, err error) {
+		// 导出结果时抛出的错误只在这里可见，不交回时调用方会一直等待到插件停止。
+		if err != nil {
+			done <- &TaskResult{err: err}
+		}
+	})
 	if runErr != nil {
 		return tools.CallToolResult{
 			IsError: true,
@@ -460,7 +493,7 @@ func (p *KernelPlugin) invokeAgentCapability(handler goja.Callable, args map[str
 
 		return tools.CallToolResult{
 			Content:              []tools.ContentItem{{Type: "text", Text: string(jsonBytes)}},
-			StructuredContent:    taskResult.value,
+			StructuredContent:    json.RawMessage(jsonBytes),
 			StructuredContentSet: true,
 		}, nil
 
@@ -476,12 +509,20 @@ func (p *KernelPlugin) invokeAgentCapability(handler goja.Callable, args map[str
 func (p *KernelPlugin) runtimeEventHandler(event any) {
 	p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
 		return dispatchEvent(p, rt, event)
-	}, nil)
+	}, func(_ *goja.Runtime, _ any, err error) {
+		if err != nil {
+			logging.LogErrorf("[plugin:%s] uncaught error in event handler: %s", p.Name, scriptErrorText(err))
+		}
+	})
 }
 
 // pluginEventHandler handles events sent to the plugin
 func (p *KernelPlugin) pluginEventHandler(event any) {
-	logging.LogDebugf("[plugin:%s] receive event: %#v", p.Name, event)
+	data, err := json.Marshal(event) // fmt 格式化含循环引用的 map 或切片时无限递归，使内核退出
+	if err != nil {
+		data = []byte(err.Error())
+	}
+	logging.LogDebugf("[plugin:%s] receive event: %s", p.Name, data)
 }
 
 // subscribeEventHandlers subscribes to plugin lifecycle and RPC events, dispatching them to the plugin's JS runtime.
@@ -530,44 +571,6 @@ func (p *KernelPlugin) GetRpcMethodsInfo() (methods []*RpcMethodInfo) {
 		return true
 	})
 	return
-}
-
-// BroadcastNotification sends a JSON-RPC 2.0 notification to all inbound RPC WebSocket clients.
-func (p *KernelPlugin) BroadcastNotification(method string, params util.Optional[any]) {
-	notification, err := pluginRPCNotification(method, params)
-	if err != nil {
-		logging.LogWarnf("[plugin:%s] broadcast marshal: %s", p.Name, err)
-		return
-	}
-	data, err := json.Marshal(apicontract.RPCNotificationMessage(notification))
-	if err != nil {
-		logging.LogWarnf("[plugin:%s] broadcast marshal: %s", p.Name, err)
-		return
-	}
-
-	p.socketsMu.RLock()
-	conns := make([]*gws.Conn, 0, len(p.sockets))
-	for conn, isRpcConnection := range p.sockets {
-		if isRpcConnection {
-			conns = append(conns, conn)
-		}
-	}
-	p.socketsMu.RUnlock()
-
-	var wg sync.WaitGroup
-	for _, conn := range conns {
-		wg.Add(1)
-		c := conn
-		payload := make([]byte, len(data))
-		copy(payload, data) // each conn needs its own copy; WriteAsync is async and all conns share the same source slice
-		c.WriteAsync(gws.OpcodeText, payload, func(writeErr error) {
-			defer wg.Done()
-			if writeErr != nil {
-				logging.LogWarnf("[plugin:%s] RPC WebSocket notification write failed: %s", p.Name, writeErr)
-			}
-		})
-	}
-	wg.Wait()
 }
 
 // dispatchRpcRequests dispatches multiple JSON-RPC requests concurrently.
@@ -777,13 +780,10 @@ func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params 
 }
 
 // TrackRpcSocket adds a RPC WebSocket connection to the plugin's tracked list.
-func (p *KernelPlugin) TrackRpcSocket(conn *gws.Conn) {
-	if conn == nil {
-		return
-	}
+func (p *KernelPlugin) TrackRpcSocket(socket *rpcSocket) {
 	p.socketsMu.Lock()
 	defer p.socketsMu.Unlock()
-	p.sockets[conn] = true
+	p.sockets[socket.conn] = socket
 }
 
 // UntrackRpcSocket removes a gws WebSocket connection from the plugin's tracked list.
@@ -798,22 +798,25 @@ func (p *KernelPlugin) UntrackRpcSocket(conn *gws.Conn) {
 
 // startStorageWatch starts a goroutine to watch for file changes in the plugin's storage directory and dispatches events to the plugin.
 func (p *KernelPlugin) startStorageWatch(watcher *fsnotify.Watcher, done chan struct{}) {
-	defer p.finishStorageWatcher(watcher, done)
+	defer close(done)
 
+	// 只在 closeStorageWatcher 关闭监听器后退出：事件无人接收时 fsnotify 不再应答 Add，而 Add 期间持有 watcherMu。
 	for {
 		select {
-		case <-p.context.Done():
-			return
 		case event, ok := <-watcher.Events:
 			if !ok {
 				return
+			}
+			_, watched := p.watchedPaths.Load(event.Name)
+			if _, parentWatched := p.watchedPaths.Load(filepath.Dir(event.Name)); !watched && !parentWatched {
+				continue
 			}
 
 			for _, operation := range storageWatchOperations(event) {
 				path, relErr := filepath.Rel(p.storageDir, event.Name)
 				if relErr != nil {
 					logging.LogErrorf("[plugin:%s] failed to get relative storage path for [%s]: %v", p.Name, event.Name, relErr)
-					return
+					continue
 				}
 				p.bus.Publish(EventBusTopicRuntime, createEventMessage("fs-notify", R{
 					"operation": operation,
@@ -850,11 +853,15 @@ func (p *KernelPlugin) addStorageWatch(path string) (err error) {
 		go p.startStorageWatch(p.watcher, p.watcherDone)
 	}
 
-	err = p.watcher.Add(path)
+	_, watched := p.watchedPaths.LoadOrStore(path, struct{}{})
+	if err = p.watcher.Add(path); err != nil && !watched {
+		p.watchedPaths.Delete(path)
+	}
 	return
 }
 
-// removeStorageWatch removes a path from the fsnotify watcher to stop watching for storage file/directory changes.
+// removeStorageWatch 停止向脚本通知 path 的变更，系统资源在关闭监听器时释放。不调用 fsnotify 的 Remove：在 Windows 上，如果此时有
+// 尚未处理的变更，它会重复关闭目录句柄，可能误关进程中的其他句柄，并使之后的 Close 永远等不到应答，插件无法停用，内核无法退出。
 func (p *KernelPlugin) removeStorageWatch(path string) (err error) {
 	if !isPluginFileWatchSupported() {
 		return errPluginFileWatchUnsupported
@@ -868,7 +875,9 @@ func (p *KernelPlugin) removeStorageWatch(path string) (err error) {
 		return
 	}
 
-	err = p.watcher.Remove(path)
+	if _, watched := p.watchedPaths.LoadAndDelete(path); !watched {
+		err = fmt.Errorf("%w: %s", fsnotify.ErrNonExistentWatch, path)
+	}
 	return
 }
 
@@ -878,26 +887,14 @@ func (p *KernelPlugin) closeStorageWatcher() {
 	done := p.watcherDone
 	p.watcher = nil
 	p.watcherDone = nil
+	if watcher != nil {
+		watcher.Close() // 持有 watcherMu 时关闭：与 Add 同时进行时，Add 可能永远等不到应答
+	}
 	p.watcherMu.Unlock()
 
-	if watcher != nil {
-		watcher.Close()
-	}
 	if done != nil {
 		<-done
 	}
-}
-
-func (p *KernelPlugin) finishStorageWatcher(watcher *fsnotify.Watcher, done chan struct{}) {
-	watcher.Close()
-
-	p.watcherMu.Lock()
-	if p.watcher == watcher {
-		p.watcher = nil
-		p.watcherDone = nil
-	}
-	p.watcherMu.Unlock()
-	close(done)
 }
 
 func storageWatchOperations(event fsnotify.Event) (ret []string) {
@@ -952,7 +949,7 @@ func (p *KernelPlugin) invokeHook(name string) {
 		}
 
 		invokeFunction(func(_ *goja.Runtime, result *CallResult) {
-			done <- *result.TaskResult()
+			done <- TaskResult{err: result.Error}
 		}, rt, true, hook, lifecycle)
 		return
 	}, func(_ *goja.Runtime, _ any, err error) {
@@ -964,9 +961,15 @@ func (p *KernelPlugin) invokeHook(name string) {
 		done <- TaskResult{err: runErr}
 	}
 
-	result := <-done
-	if result.err != nil {
+	var stopped <-chan struct{}
+	if p.context != nil {
+		stopped = p.context.Done()
+	}
+	select {
+	case result := <-done:
 		err = result.err
+	case <-stopped:
+		err = p.context.Err() // 事件循环已无法继续执行 Promise，钩子不会再完成，见 detectBrokenRuntime
 	}
 }
 
@@ -1045,7 +1048,7 @@ func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope
 
 			resultJson, marshalErr := responseObj.MarshalJSON()
 			if marshalErr != nil {
-				done <- &handleResult{Error: marshalErr}
+				done <- &handleResult{Error: fmt.Errorf("%v", marshalErr)} // 在事件循环上取得错误文本，见 invokeFunction
 				return
 			}
 
@@ -1083,6 +1086,9 @@ func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope
 		}
 	case <-c.Request.Context().Done():
 		// err = c.Request.Context().Err()
+	case <-p.context.Done():
+		// 插件停止后处理函数返回的 Promise 不会再完成，不能一直等到客户端断开连接。
+		err = fmt.Errorf("plugin stopped while handling the request")
 	}
 	return
 }
@@ -1468,7 +1474,11 @@ func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Req
 					e := sse.Event{}
 
 					if data := eventObj.Get("data"); gojaext.IsValueNotUndefined(data) {
-						e.Data = data.Export()
+						encoded, encodeErr := detachEventData(data.Export())
+						if encodeErr != nil {
+							panic(rt.NewGoError(encodeErr))
+						}
+						e.Data = encoded
 					} else {
 						panic(rt.NewGoError(fmt.Errorf("event.data is required")))
 					}

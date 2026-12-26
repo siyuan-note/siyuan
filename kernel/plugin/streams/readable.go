@@ -403,16 +403,14 @@ func readableStreamClose(h *Host, stream *readableState) {
 
 // readableStreamError 对应 ReadableStreamError：置为 errored，拒绝 reader 的 closed Promise，并以同一 reason
 // 拒绝所有挂起的 read() 请求。
-func readableStreamError(_ *Host, stream *readableState, reason goja.Value) {
+func readableStreamError(h *Host, stream *readableState, reason goja.Value) {
 	stream.status = statusErrored
 	stream.storedError = reason
 	reader := stream.reader
 	if reader == nil {
 		return
 	}
-	if err := reader.closed.reject(reason); err != nil {
-		panic(err)
-	}
+	reader.closed.rejectHandled(h.rt, reason)
 	for _, request := range reader.readRequests {
 		if err := request.reject(reason); err != nil {
 			panic(err)
@@ -503,7 +501,7 @@ func readableStreamReaderGenericInitialize(h *Host, reader *readableReaderState,
 		must0(reader.closed.resolve(goja.Undefined()))
 	default:
 		reader.closed = newDeferred(h.rt)
-		must0(reader.closed.reject(stream.storedError))
+		reader.closed.rejectHandled(h.rt, stream.storedError)
 	}
 }
 
@@ -513,12 +511,10 @@ func readableStreamReaderGenericInitialize(h *Host, reader *readableReaderState,
 func readableStreamReaderGenericRelease(h *Host, reader *readableReaderState) {
 	stream := reader.stream
 	releaseErr := typeErrorf(h.rt, "Reader was released")
-	if stream.status == statusReadable {
-		must0(reader.closed.reject(releaseErr))
-	} else {
+	if stream.status != statusReadable {
 		reader.closed = newDeferred(h.rt)
-		must0(reader.closed.reject(releaseErr))
 	}
+	reader.closed.rejectHandled(h.rt, releaseErr)
 	stream.reader = nil
 	reader.stream = nil
 }

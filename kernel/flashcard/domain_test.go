@@ -815,3 +815,102 @@ func TestMembershipBeforeCardArrival(t *testing.T) {
 		t.Fatalf("expected dangling membership error, got %v", err)
 	}
 }
+
+func TestUnresolvedSourceDoesNotBlockReview(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 1)
+	if _, err := store.CreateQuickSources(ctx, QuickSourceRequest{OperationID: "cards",
+		BlockIDs: []string{"ready", "pending"}, CreatedAt: 2}); err != nil {
+		t.Fatal(err)
+	}
+	sourceID := LegacyQuickSourceID("pending")
+	refs, err := store.Projection().CardSourceReferences(ctx, sourceID)
+	if err != nil || len(refs) != 1 {
+		t.Fatalf("missing primary reference: %+v, %v", refs, err)
+	}
+	ref := refs[0]
+	revision, found, err := store.Projection().CurrentEntity(ctx, EntityCardSourceRef, ref.ID)
+	if err != nil || !found {
+		t.Fatal("missing reference revision", err)
+	}
+	if _, err = store.MutateEntities(ctx, "invalid-delete", []EntityMutation{{EntityType: EntityCardSourceRef,
+		EntityID: ref.ID, Deleted: true, UpdatedAt: 3}}); err == nil {
+		t.Fatal("allowed local deletion of a primary reference")
+	}
+
+	moved := ref
+	moved.SourceID = LegacyQuickSourceID("ready")
+	if _, err = store.MutateEntities(ctx, "invalid-transfer", []EntityMutation{{EntityType: EntityCardSourceRef,
+		EntityID: ref.ID, Payload: mustCanonicalJSON(t, moved), UpdatedAt: 3}}); err == nil {
+		t.Fatal("allowed moving a primary reference to a different source")
+	}
+	prior, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "prior", SessionID: "prior",
+		CardIDs: []string{LegacyQuickCardID("pending")}, Now: 3, ReviewMode: "reinforcement", ReinforcementLimit: 1})
+	if err != nil || len(prior.SessionCards) != 1 {
+		t.Fatalf("failed to start prior session: %+v, %v", prior.SessionCards, err)
+	}
+
+	// 模拟同步后卡源的主引用暂时缺失，重建投影也不能补齐该引用。
+	missing, err := NewOperationEntityRevision("sync", EntityCardSourceRef, ref.ID, []string{revision.RevisionID}, 3, true, struct{}{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = store.Apply(ctx, "sync", []Change{{Kind: RecordEntityRevision, Revision: &missing}}); err != nil {
+		t.Fatal(err)
+	}
+	if err = store.RebuildProjection(ctx); err != nil {
+		t.Fatal(err)
+	}
+	queue, err := store.Projection().SessionQueue(ctx, "prior")
+	if err != nil || len(queue) != 1 || queue[0].Card.GenerationStatus != GenerationOrphaned {
+		t.Fatalf("existing session did not isolate incomplete card: %+v, %v", queue, err)
+	}
+	session, err := store.StartStudySession(ctx, StudyQueueRequest{OperationID: "start", SessionID: "session",
+		Now: 1000, NewLimit: 20, ReviewLimit: 20})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(session.SessionCards) != 1 || session.SessionCards[0].CardID != LegacyQuickCardID("ready") {
+		t.Fatalf("expected only the complete card, got %+v", session.SessionCards)
+	}
+	result, err := store.ReviewCard(ctx, ReviewRequest{OperationID: "review", SessionID: "session",
+		CardID: LegacyQuickCardID("ready"), Rating: ReviewGood, ReviewedAt: 2000, ReviewMode: "normal"})
+	if err != nil || result.AfterState == nil || result.AfterState.Reps != 1 {
+		t.Fatalf("review of unrelated card failed: %+v, %v", result, err)
+	}
+	if _, err = store.MutateEntities(ctx, "restore", []EntityMutation{{EntityType: EntityCardSourceRef, EntityID: ref.ID,
+		Payload: mustCanonicalJSON(t, ref), UpdatedAt: 3000}}); err != nil {
+		t.Fatal(err)
+	}
+	cards, err := store.Projection().SearchCards(ctx, nil, CardSearchOptions{Now: 4000, ForStudy: true})
+	if err != nil || len(cards) != 2 {
+		t.Fatalf("restored source did not return to study: %+v, %v", cards, err)
+	}
+}
+
+func TestSourceBeforeSchemaArrival(t *testing.T) {
+	ctx := context.Background()
+	store := newGenerationTestStore(t, ctx)
+	defer store.Close()
+	source := testGenerationSource("pending", "late-schema", "qa", json.RawMessage(`{}`))
+	applyGenerationEntities(t, ctx, store, "sync-source", 100, source)
+	setupLegacyCompatibilityBuiltins(t, ctx, store, 101)
+	projection := store.Projection()
+	if _, deps, err := projection.BlockMetadataInputs(ctx); err != nil || len(deps) != 0 {
+		t.Fatalf("incomplete source included in block reconciliation: %+v, %v", deps, err)
+	}
+	if _, err := store.MutateEntities(ctx, "invalid-edit", []EntityMutation{{EntityType: EntityCardSource,
+		EntityID: source.ID, Payload: mustCanonicalJSON(t, source), UpdatedAt: 102}}); err == nil {
+		t.Fatal("accepted an edit with a missing schema")
+	}
+	applyGenerationEntities(t, ctx, store, "sync-schema", 103, testGenerationSchema(source.SchemaID, nil))
+	if _, deps, err := projection.BlockMetadataInputs(ctx); err != nil || len(deps) != 1 || deps[0].SourceID != source.ID {
+		t.Fatalf("schema arrival did not restore source dependencies: %+v, %v", deps, err)
+	}
+	if _, err := store.MutateEntities(ctx, "delete-schema", []EntityMutation{{EntityType: EntityCardSchema,
+		EntityID: source.SchemaID, Deleted: true, UpdatedAt: 104}}); err == nil {
+		t.Fatal("allowed local deletion of a schema in use")
+	}
+}

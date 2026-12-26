@@ -213,12 +213,12 @@ func (projection *Projection) requiredBlockMetadataIDs(ctx context.Context) ([]s
 
 // SourceBlockDependencies 返回活动或孤立卡源的主引用和必需普通块引用。
 func (projection *Projection) SourceBlockDependencies(ctx context.Context) ([]SourceBlockDependency, error) {
-	rows, err := projection.db.QueryContext(ctx, `SELECT source.id, source.status, source.revision_id, ref.entity_id
-		FROM card_sources source
-		JOIN card_source_refs ref ON ref.source_id = source.id AND ref.entity_type = 'block'
-			AND (ref.required = 1 OR ref.id = source.primary_ref_id)
-		WHERE source.status IN ('active', 'orphaned')
-		ORDER BY source.id, ref.entity_id`)
+	rows, err := projection.db.QueryContext(ctx, `SELECT s.id, s.status, s.revision_id, ref.entity_id
+		FROM card_sources s
+		JOIN card_source_refs ref ON ref.source_id = s.id AND ref.entity_type = 'block'
+			AND (ref.required = 1 OR ref.id = s.primary_ref_id)
+		WHERE s.status IN ('active', 'orphaned') AND `+sourceReferencesReadySQL+`
+		ORDER BY s.id, ref.entity_id`)
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard source block dependencies: %w", err)
 	}

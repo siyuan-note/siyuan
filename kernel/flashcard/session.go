@@ -800,14 +800,13 @@ func studyQueueResultFromBatch(batch OperationBatch, request StudyQueueRequest) 
 // SessionQueue 返回会话被冻结的稳定顺序和卡片当前状态。
 func (projection *Projection) SessionQueue(ctx context.Context, sessionID string) ([]SessionQueueCard, error) {
 	rows, err := projection.db.QueryContext(ctx, `SELECT sce.payload, ce.payload, rse.payload,
-		COALESCE(availability.available, 1), COALESCE(source.status, '')
+		`+sourceAvailableSQL+`, COALESCE(s.status, '')
 		FROM session_cards sc
 		JOIN entities sce ON sce.entity_type = ? AND sce.entity_id = sc.id AND sce.deleted = 0
 		JOIN entities ce ON ce.entity_type = ? AND ce.entity_id = sc.card_id AND ce.deleted = 0
 		JOIN entities rse ON rse.entity_type = ? AND rse.entity_id = sc.card_id AND rse.deleted = 0
-		JOIN cards card ON card.id = sc.card_id
-		LEFT JOIN card_sources source ON source.id = card.source_id
-		LEFT JOIN source_availability availability ON availability.source_id = card.source_id
+		JOIN cards c ON c.id = sc.card_id
+		LEFT JOIN card_sources s ON s.id = c.source_id
 		WHERE sc.session_id = ? ORDER BY sc.sort, sc.id`, EntitySessionCard, EntityCard, EntityReviewState, sessionID)
 	if err != nil {
 		return nil, fmt.Errorf("query flashcard study session queue: %w", err)

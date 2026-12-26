@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "Cari dek",
+	"flashcardSearchTags": "Cari label",
 	"compactionThreshold": "Ambang pemadatan otomatis (token)",
 	"compactionThresholdTip": "Agen mencoba memadatkan riwayat percakapan jika perkiraan masukan melebihi nilai ini. Kosongkan atau masukkan 0 untuk pengaturan otomatis. Pemadatan dapat menggunakan token tambahan",
 	"flashcardAddOption": "Tambah opsi",

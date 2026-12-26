@@ -688,6 +688,11 @@
   block-size: 60px;
 }
 
+.card__manage-sections input[type="search"] {
+  box-sizing: border-box;
+  margin-block-end: 4px;
+}
+
 .card__manage-section-header {
   display: flex;
   align-items: center;
@@ -762,15 +767,18 @@
 
   .card__manage-sections {
     &:not([data-stack-sections]) {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
 
       > .card__manage-section-header {
         grid-row: 2;
         border: 0;
 
-        &:first-child {
+        &:nth-child(-n+3) {
           grid-row: 1;
-          grid-column: 1 / -1;
+        }
+
+        &:first-child {
+          position: static;
         }
 
         > .card__manage-section {

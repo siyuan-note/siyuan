@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "Search decks",
+	"flashcardSearchTags": "Search tags",
 	"compactionThreshold": "Auto-compaction threshold (tokens)",
 	"compactionThresholdTip": "The agent tries to compact the conversation history when the estimated input exceeds this value. Leave blank or enter 0 for automatic sizing. Compaction may use additional tokens",
 	"flashcardAddOption": "Add option",

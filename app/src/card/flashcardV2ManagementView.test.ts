@@ -491,7 +491,7 @@ test("deck settings stay visible while toggling and scrolling the four filter se
                 throw Error("No space for sidebar items below the sticky deck header at " + width +
                     ": " + groups.clientHeight + "px for groups, " + gear.offsetHeight + "px for the gear");
             }
-            for (const button of [gear, toggle]) {
+            for (const button of [gear, toggle, sidebar.querySelector<HTMLButtonElement>('[data-section-search="decks"]')]) {
                 const rect = button.getBoundingClientRect();
                 if (!groups.scrollTop || !rect.width || rect.top < bounds.top || rect.bottom > bounds.bottom ||
                     rect.right > bounds.right || getComputedStyle(button).opacity === "0") {
@@ -522,6 +522,42 @@ test("deck settings stay visible while toggling and scrolling the four filter se
             if (management.querySelector('[data-type="deckSettings"]') || !management.querySelector("[data-section-toggle-all]")) {
                 throw Error("Unexpected read-only controls");
             }
+            const readonlyGroups = management.querySelector<HTMLElement>(".card__manage-sections");
+            const layout = {} as typeof import("./flashcardV2ManagementLayout");
+            new Function("exports", "require", data.layout)(layout, () => ({escapeAttr: identity, escapeHtml: identity}));
+            const tags = readonlyGroups.querySelector<HTMLElement>('[data-section-panel="tags"]');
+            tags.lastElementChild.innerHTML = layout.renderFlashcardManagementTagTree([
+                {id: "a", name: "Science"}, {id: "b", name: "Botany", parentID: "a"}, {id: "c", name: "Physics", parentID: "a"},
+            ], [], new Set(), "Tags");
+            const expanded = new Set<string>();
+            const refresh = layout.bindFlashcardSidebarSearch(readonlyGroups, expanded, lang.close, new AbortController().signal);
+            const search = (key: string, query: string) => {
+                readonlyGroups.querySelector<HTMLButtonElement>(`[data-section-search="${key}"]`).click();
+                const input = readonlyGroups.querySelector<HTMLInputElement>(`[data-section-panel="${key}"] input`);
+                if (document.activeElement !== input || !input.offsetHeight || readonlyGroups.scrollWidth > readonlyGroups.clientWidth) {
+                    throw Error("Search field not usable at " + width);
+                }
+                input.value = query;
+                input.dispatchEvent(new Event("input"));
+                return input;
+            };
+            const deckInput = search("decks", " GEO ");
+            const results = deckInput.parentElement.lastElementChild;
+            results.innerHTML = '<button data-deck-id="1" title="Geography"></button><button data-deck-id="2" title="Biology"></button>';
+            refresh();
+            if (!results.firstElementChild.clientWidth || results.lastElementChild.clientWidth) { throw Error("Late deck load ignored query"); }
+            deckInput.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape", bubbles: true}));
+            if (deckInput.offsetHeight || deckInput.value || !results.lastElementChild.clientWidth) { throw Error("Deck search did not reset"); }
+            const tagInput = search("tags", "bot");
+            const branch = tags.querySelector("details");
+            await new Promise(resolve => setTimeout(resolve, 10));
+            if (!branch.open || expanded.size || !tags.querySelector('[data-tag-id="b"]').clientWidth ||
+                tags.querySelector('[data-tag-id="c"]').clientWidth) { throw Error("Incorrect filtered tag path"); }
+            tagInput.value = "missing";
+            tagInput.dispatchEvent(new Event("input"));
+            if (!tags.querySelector<HTMLElement>('[role="status"]').offsetHeight) { throw Error("Missing empty state"); }
+            readonlyGroups.querySelector<HTMLButtonElement>('[data-section-search="tags"]').click();
+            if (branch.open || tagInput.value || tagInput.offsetHeight || expanded.size) { throw Error("Tag tree did not reset"); }
         }
         return "ok";
     }, {
@@ -531,13 +567,15 @@ test("deck settings stay visible while toggling and scrolling the four filter se
             const sidebarID = "test";
             ${section}
             const html = ["decks", "status", "flags", "tags"].map(key => section(key, key, "<div style='height:150px'></div>",
-                key === "status" ? undefined : {type: key === "decks" ? "deckSettings" : key, label: key})).join("");
+                key === "status" ? undefined : {type: key === "decks" ? "deckSettings" : key, label: key},
+                key === "decks" || key === "tags" ? "Search " + key : undefined)).join("");
             management.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar">' + groupsHeader +
                 '<div class="card__manage-sections" id="test">' + html + '</div><label class="card__v2-checkbox"><input type="checkbox"><span>' +
                 lang.flashcardGroupBySource + '</span></label></aside></div>';
             ${binding}
             updateSections();
         `, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText,
+        ...browserSources({layout: "src/card/flashcardV2ManagementLayout.ts"}),
         languages: readFileSync("appearance/langs/en.json", "utf8"),
         mobileCSS: styles("mobile"),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),

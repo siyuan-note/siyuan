@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "חיפוש חפיסות",
+	"flashcardSearchTags": "חיפוש תגיות",
 	"compactionThreshold": "סף דחיסה אוטומטית (טוקנים)",
 	"compactionThresholdTip": "הסוכן מנסה לדחוס את היסטוריית השיחה כשהקלט המשוער חורג מערך זה. להגדרה אוטומטית יש להשאיר ריק או להזין 0. הדחיסה עשויה לצרוך טוקנים נוספים",
 	"flashcardAddOption": "הוספת אפשרות",

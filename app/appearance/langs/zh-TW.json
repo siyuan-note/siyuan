@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "搜尋卡包",
+	"flashcardSearchTags": "搜尋標籤",
 	"compactionThreshold": "自動壓縮閾值（Token）",
 	"compactionThresholdTip": "預估輸入超過此值時，智能體會嘗試壓縮歷史對話。留空或設為 0 時自動計算。壓縮可能產生額外用量",
 	"flashcardAddOption": "新增選項",

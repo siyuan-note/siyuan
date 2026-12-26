@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "Destelerde ara",
+	"flashcardSearchTags": "Etiketlerde ara",
 	"compactionThreshold": "Otomatik sıkıştırma eşiği (token)",
 	"compactionThresholdTip": "Tahmini girdi bu değeri aştığında aracı konuşma geçmişini sıkıştırmayı dener. Otomatik ayar için boş bırakın veya 0 girin. Sıkıştırma ek token tüketebilir",
 	"flashcardAddOption": "Seçenek ekle",

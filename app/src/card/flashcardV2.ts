@@ -40,7 +40,7 @@ import {markFlashcardV2SourceBlock, refreshFlashcardV2Badges} from "./flashcardV
 import {readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {captureFlashcardManagementScroll, FlashcardV2ManagementView, type IFlashcardManagementScroll} from "./flashcardV2ManagementView";
 import {
-    bindFlashcardManagementColumns, countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, flashcardManagementSortColumns,
+    bindFlashcardManagementColumns, bindFlashcardSidebarSearch, countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, flashcardManagementSortColumns,
     flashcardManagementSortOptions, flashcardManagementTitle, normalizeFlashcardManagementColumns, normalizeFlashcardManagementSort,
     renderFlashcardManagementTagTree, type IFlashcardManagementColumnLayout, type IFlashcardManagementSort,
 } from "./flashcardV2ManagementLayout";
@@ -3082,12 +3082,15 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
             const shown = () => lang.flashcardCardsShown.replace("${count}", total === undefined ?
                 cards.length.toLocaleString() : `${cards.length.toLocaleString()} / ${total.toLocaleString()}`);
             const sidebarID = Lute.NewNodeID();
-            const section = (key: string, title: string, contents: string, settings?: {type: string; label: string}) =>
+            const section = (key: string, title: string, contents: string, settings?: {type: string; label: string}, searchLabel?: string) =>
                 `<div class="card__manage-section-header">
 <button type="button" class="b3-button b3-button--text card__manage-section" data-section-toggle="${key}" aria-controls="${sidebarID}-${key}">
 <svg aria-hidden="true"><use xlink:href="#iconRight"></use></svg><span>${escapeHtml(title)}</span></button>
+${searchLabel ? `<button type="button" class="block__icon block__icon--show block__icon--touch ariaLabel" data-section-search="${key}" aria-controls="${sidebarID}-${key}-search" aria-expanded="false" aria-label="${escapeAttr(searchLabel)}"><svg aria-hidden="true"><use href="#iconSearch"></use></svg></button>` : ""}
 ${settings && !window.siyuan.config.readonly ? `<button type="button" data-type="${settings.type}" class="block__icon block__icon--show block__icon--touch ariaLabel" aria-label="${escapeAttr(settings.label)}"><svg aria-hidden="true"><use xlink:href="#iconSettings"></use></svg></button>` : ""}
-</div><div id="${sidebarID}-${key}" data-section-panel="${key}">${contents}</div>`;
+</div><div id="${sidebarID}-${key}" data-section-panel="${key}">
+${searchLabel ? `<input type="search" id="${sidebarID}-${key}-search" class="b3-text-field fn__block fn__none" placeholder="${escapeAttr(searchLabel)}" aria-label="${escapeAttr(searchLabel)}">
+<span class="ft__on-surface fn__none" role="status">${escapeHtml(lang.emptyContent)}</span>` : ""}${contents}</div>`;
             const groupsHeader = `<div class="card__manage-section-header">
 <button type="button" class="b3-button b3-button--text card__manage-section" data-groups-toggle aria-controls="${sidebarID}">
 <svg aria-hidden="true"><use xlink:href="#iconRight"></use></svg><span>${escapeHtml(lang.groups)}</span></button>
@@ -3142,13 +3145,13 @@ ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.langu
 <aside class="card__manage-sidebar">
 ${groupsHeader}
 <div class="card__manage-sections" id="${sidebarID}">
-${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`, {type: "deckSettings", label: lang.flashcardManageDecks})}
+${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`, {type: "deckSettings", label: lang.flashcardManageDecks}, lang.flashcardSearchDecks)}
 ${section("status", lang.cardStatus, `<div class="card__manage-statuses">${managementStateShortcuts(filters)}</div>`)}
 ${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.from({length: 8}, (_, flag) => {
         const label = flashcardV2FlagLabel(flag, flagDefinitions);
         return `<button data-type="managementFlagFilter" data-flag="${flag}" type="button" class="b3-button b3-button--text" aria-pressed="${filters.flag === String(flag)}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}"><svg aria-hidden="true"${flashcardFlagStyle(flag)}><use xlink:href="#${flashcardV2FlagIcon(flag)}"></use></svg><span>${escapeHtml(label)}</span><small data-sidebar-count="flag:${flag}"></small></button>`;
     }).join("")}</div>`, {type: "flagDefinitions", label: lang.flashcardFlagSettings})}
-${section("tags", lang.tag, managementOptions.tags.length ? renderFlashcardManagementTagTree(managementOptions.tags, selection, owner.expandedTags, lang.tag) : `<span class="ft__on-surface">${escapeHtml(lang.emptyContent)}</span>`, {type: "tagDefinitions", label: lang.flashcardTagSettings})}
+${section("tags", lang.tag, managementOptions.tags.length ? renderFlashcardManagementTagTree(managementOptions.tags, selection, owner.expandedTags, lang.tag) : `<span class="ft__on-surface">${escapeHtml(lang.emptyContent)}</span>`, {type: "tagDefinitions", label: lang.flashcardTagSettings}, managementOptions.tags.length ? lang.flashcardSearchTags : undefined)}
 </div>
 <label class="card__v2-checkbox"><input data-type="group" type="checkbox"${grouped ? " checked" : ""}><span>${escapeHtml(lang.flashcardGroupBySource)}</span></label>
 </aside>
@@ -3330,12 +3333,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
             };
             bindFlashcardManagementColumns(list, columns,
                 () => saveLayout({managementColumns: columns.map(column => ({...column}))}), listenerOptions.signal);
-            management.querySelectorAll<HTMLDetailsElement>("[data-management-tag]").forEach(details => {
-                details.addEventListener("toggle", () => {
-                    if (details.open) { owner.expandedTags.add(details.dataset.managementTag); }
-                    else { owner.expandedTags.delete(details.dataset.managementTag); }
-                }, listenerOptions);
-            });
+            const refreshDeckSearch = bindFlashcardSidebarSearch(groups, owner.expandedTags, lang.close, listenerOptions.signal);
 
             const visibleCards = new Map(cards.map(card => [card.card.id, card]));
             const deckNames = new Map<string, string>();
@@ -3367,6 +3365,7 @@ ${escapeHtml(lang.more)}</button></li></ul>
             void owner.decks.then(decks => {
                 if (!listenerOptions.signal.aborted && deck.isConnected) {
                     renderDecks(decks);
+                    refreshDeckSearch();
                     decks.forEach(item => deckNames.set(item.id, item.name));
                     list.querySelectorAll<HTMLElement>(".card__v2-managed-card").forEach(fillDeck);
                 }

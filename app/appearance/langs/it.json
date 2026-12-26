@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "Cerca mazzi",
+	"flashcardSearchTags": "Cerca tag",
 	"compactionThreshold": "Soglia di compressione automatica (token)",
 	"compactionThresholdTip": "L’agente prova a comprimere la cronologia se l’input stimato supera questo valore. Lascia vuoto o inserisci 0 per la regolazione automatica. La compressione può consumare token aggiuntivi",
 	"flashcardAddOption": "Aggiungi opzione",

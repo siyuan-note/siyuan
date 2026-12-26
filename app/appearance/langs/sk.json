@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "Hľadať balíčky",
+	"flashcardSearchTags": "Hľadať tagy",
 	"compactionThreshold": "Prah automatickej kompresie (tokeny)",
 	"compactionThresholdTip": "Ak odhadovaný vstup prekročí túto hodnotu, agent sa pokúsi skomprimovať históriu konverzácie. Pre automatické nastavenie nechajte pole prázdne alebo zadajte 0. Kompresia môže spotrebovať ďalšie tokeny",
 	"flashcardAddOption": "Pridať možnosť",

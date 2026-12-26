@@ -1,4 +1,6 @@
 {
+	"flashcardSearchDecks": "Sök kortlekar",
+	"flashcardSearchTags": "Sök taggar",
 	"compactionThreshold": "Tröskel för automatisk komprimering (token)",
 	"compactionThresholdTip": "Agenten försöker komprimera konversationshistoriken när den uppskattade inmatningen överstiger detta värde. Lämna tomt eller ange 0 för automatisk inställning. Komprimering kan förbruka extra token",
 	"flashcardAddOption": "Lägg till alternativ",

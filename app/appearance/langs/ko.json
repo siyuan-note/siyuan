@@ -1,4 +1,6 @@
 {
+	"flashcardManagement": "플래시카드 관리",
+	"flashcardReviewCards": "플래시카드 복습",
 	"flashcardRoundComplete": "이번 복습을 완료했습니다",
 	"flashcardSetDisplayFields": "표시할 필드 설정",
 	"flashcardManageTags": "카드 태그 관리",

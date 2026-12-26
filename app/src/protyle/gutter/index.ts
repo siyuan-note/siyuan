@@ -2947,24 +2947,26 @@ export class Gutter {
         if (type !== "NodeThematicBreak" && !window.siyuan.config.readonly && !isEncryptedBox(protyle.notebookId)) {
             window.siyuan.menus.menu.append(new MenuItem(flashcardCreationMenu([id])).element);
             window.siyuan.menus.menu.append(new MenuItem({
-                id: "flashcardReviewSubtree",
-                icon: "iconPlayOutline",
-                label: window.siyuan.languages.flashcardReviewSubtree,
-                click: () => openFlashcardV2BlockScope(protyle.app, id, type, "review"),
-            }).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "flashcardManageSubtree",
+                id: "flashcardManagement",
                 icon: "iconList",
-                label: window.siyuan.languages.flashcardManageSubtree,
-                click: () => openFlashcardV2BlockScope(protyle.app, id, type, "manage"),
-            }).element);
-            window.siyuan.menus.menu.append(new MenuItem({
-                id: "removeCard",
-                icon: "iconTrashcan",
-                label: window.siyuan.languages.removeCard,
-                click() {
-                    confirmFlashcardV2RemovalByBlocks([id]);
-                }
+                label: window.siyuan.languages.flashcardManagement,
+                type: "submenu",
+                submenu: [{
+                    id: "flashcardReviewSubtree",
+                    icon: "iconPlayOutline",
+                    label: window.siyuan.languages.flashcardReviewCards,
+                    click: () => openFlashcardV2BlockScope(protyle.app, id, type, "review"),
+                }, {
+                    id: "flashcardManageSubtree",
+                    icon: "iconList",
+                    label: window.siyuan.languages.flashcardManageCards,
+                    click: () => openFlashcardV2BlockScope(protyle.app, id, type, "manage"),
+                }, {
+                    id: "removeCard",
+                    icon: "iconTrashcan",
+                    label: window.siyuan.languages.removeCard,
+                    click: () => confirmFlashcardV2RemovalByBlocks([id]),
+                }],
             }).element);
             window.siyuan.menus.menu.append(new MenuItem({id: "separator_5", type: "separator"}).element);
         }

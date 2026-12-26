@@ -1633,7 +1633,12 @@ test("block menus place removal after the other flashcard actions", () => {
     const entries = getEntryCatalogChildren("gutter.single").map(item => item.key);
     const source = entries.indexOf("addToDeck");
     assert.ok(source >= 0);
-    assert.deepEqual(entries.slice(source + 1, source + 4), ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"]);
+    assert.deepEqual(entries.slice(source + 1, source + 3), ["flashcardManagement", "separator_5"]);
+    const path = "gutter.single.flashcardManagement";
+    assert.equal(getEntryCatalogNode(path).simple, false);
+    const actions = getEntryCatalogChildren(path);
+    assert.deepEqual(actions.map(item => item.key), ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"]);
+    assert.ok(actions.every(item => !item.simple && item.type === "entry"));
     assert.deepEqual(getEntryCatalogChildren("gutter.multi").map(item => item.key).slice(-3),
         ["flashcardManageSelectedBlocks", "addToDeck", "removeCard"]);
     assert.equal(getEntryCatalogNode("gutter.multi.flashcardReviewSubtree"), undefined);

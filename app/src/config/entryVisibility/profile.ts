@@ -225,6 +225,28 @@ export const normalizeEntryVisibilityImportProfile = (
     if (version < 8) {
         migrateFlashcardCreationMenu({entries, orders, defaults});
     }
+    if (version < 9) {
+        const parent = "gutter.single";
+        const menu = "flashcardManagement";
+        const target = parent + "." + menu;
+        const actions = ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"];
+        for (const key of actions) {
+            const legacy = parent + "." + key;
+            if (legacy in entries) {
+                entries[target + "." + key] = entries[legacy];
+                delete entries[legacy];
+            }
+        }
+        if (defaults === "simple" && actions.some(key => entries[target + "." + key])) {
+            entries[target] = true;
+        }
+        const order = orders[parent];
+        const children = order?.filter(key => actions.includes(key));
+        if (children?.length) {
+            orders[target] = children;
+            orders[parent] = order.flatMap(key => key === children[0] ? [menu] : actions.includes(key) ? [] : [key]);
+        }
+    }
     if (!defaults) {
         entries["editor.slash.menu.frequent"] ??= true;
     }

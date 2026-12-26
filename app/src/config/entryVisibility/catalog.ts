@@ -526,9 +526,11 @@ const gutterSingle = () => [
     separator("separator_4"),
     node("wechatReminder", lang("wechatReminder"), false),
     flashcardCreationEntry(false),
-    node("flashcardReviewSubtree", lang("flashcardReviewSubtree"), false),
-    node("flashcardManageSubtree", lang("flashcardManageSubtree"), false),
-    node("removeCard", lang("removeCard"), false),
+    node("flashcardManagement", lang("flashcardManagement"), false, [
+        node("flashcardReviewSubtree", lang("flashcardReviewCards"), false),
+        node("flashcardManageSubtree", lang("flashcardManageCards"), false),
+        node("removeCard", lang("removeCard"), false),
+    ]),
     separator("separator_5"),
     node("updateAndCreatedAt", () => `${window.siyuan.languages.modifiedAt} / ${window.siyuan.languages.createdAt}`, false),
 ];

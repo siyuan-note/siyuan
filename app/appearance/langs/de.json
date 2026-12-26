@@ -1,4 +1,6 @@
 {
+	"flashcardManagement": "Karteikartenverwaltung",
+	"flashcardReviewCards": "Karteikarten wiederholen",
 	"flashcardRoundComplete": "Diese Wiederholungsrunde ist abgeschlossen",
 	"flashcardSetDisplayFields": "Angezeigte Felder auswählen",
 	"flashcardManageTags": "Karten-Tags verwalten",

@@ -1,4 +1,6 @@
 {
+	"flashcardManagement": "Управление карточками",
+	"flashcardReviewCards": "Повторить карточки",
 	"flashcardRoundComplete": "Этот круг повторения завершён",
 	"flashcardSetDisplayFields": "Выбрать видимые поля",
 	"flashcardManageTags": "Управление тегами карточек",

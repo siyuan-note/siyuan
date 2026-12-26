@@ -31,9 +31,23 @@ test("pre-v8 visibility and ordering follow block flashcards into the card creat
     }, 7, {});
     assert.deepEqual(imported.entries, {"gutter.single.addToDeck": true, "gutter.single.addToDeck.quickMakeCard": true,
         "gutter.single.addToDeck.basic": false, "gutter.single.addToDeck.advanced": false, "gutter.multi.addToDeck.quickMakeCard": false});
-    assert.deepEqual(imported.orders, {"gutter.single": ["plugin:before", "addToDeck", "removeCard"],
+    assert.deepEqual(imported.orders, {"gutter.single": ["plugin:before", "addToDeck", "flashcardManagement"],
+        "gutter.single.flashcardManagement": ["removeCard"],
         "gutter.multi": ["plugin:before", "addToDeck", "removeCard"]});
     assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 8, {}), imported);
+});
+
+test("block flashcard actions keep hidden entries, custom order and plugin slots", () => {
+    const parent = "gutter.single";
+    const target = parent + ".flashcardManagement";
+    const imported = normalizeEntryVisibilityImportProfile({name: "Custom", defaults: "simple",
+        entries: {"gutter.single.removeCard": false, "gutter.single.flashcardReviewSubtree": true},
+        orders: {[parent]: ["removeCard", "plugin:missing", "flashcardReviewSubtree", "addToDeck", "flashcardManageSubtree"]},
+    }, 8, {});
+    assert.deepEqual(imported.entries, {[target]: true, [target + ".removeCard"]: false, [target + ".flashcardReviewSubtree"]: true});
+    assert.deepEqual(imported.orders, {[parent]: ["flashcardManagement", "plugin:missing", "addToDeck"],
+        [target]: ["removeCard", "flashcardReviewSubtree", "flashcardManageSubtree"]});
+    assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 9, {}), imported);
 });
 
 test("version 7 profiles preserve sparse defaults and old profiles remain independent", () => {

@@ -71,8 +71,9 @@ test("source editor opens distinct blocks in card order, saves them on close and
     const flushed: string[] = [];
     let failSave = false;
     const open = runInNewContext(script, {
-        window: {siyuan: {languages: {edit: "Edit"}}}, isMobile: () => false,
-        escapeHtml: String, registerEditorSave: () => ({dispose() {}}), showMessage() {},
+        window: {siyuan: {languages: {edit: "Edit", contentBlock: "Block", flashcardCardSource: "Source", flashcardManagementAnswer: "Answer"}}},
+        isMobile: () => false,
+        escapeHtml: (value: string) => value.replaceAll("<", "&lt;"), registerEditorSave: () => ({dispose() {}}), showMessage() {},
         bindFlashcardV2EditorSaveKey: () => () => {},
         flushSecondaryEditorSave: async (editor: {id: string}) => {
             if (failSave) { throw new Error("save failed"); }
@@ -106,7 +107,8 @@ test("source editor opens distinct blocks in card order, saves them on close and
     assert.equal(destroyed, 2);
     assert.equal(returned, 2);
     const ref = (id: string, sort: number) => ({entityType: "block" as const, entityID: id, role: "back", sort});
-    open(null, "q", () => { returned++; }, false, [ref("a", 2), ref("q", 1), ref("a", 3)]);
+    open(null, "q", () => { returned++; }, false, {references: [ref("a", 2), ref("q", 1), ref("a", 3)]});
+    assert.match(dialogOptions.content, />Answer 2</);
     assert.deepEqual(mounted.slice(2), ["q", "a"]);
     failSave = true;
     dialogOptions.beforeClose();
@@ -118,4 +120,16 @@ test("source editor opens distinct blocks in card order, saves them on close and
     assert.deepEqual(flushed, ["q", "a"]);
     assert.equal(returned, 3);
     assert.equal(destroyed, 4);
+
+    open(null, "note", () => {}, false, {
+        references: [
+            {...ref("note", 0), role: "container"},
+            {...ref("word", 1), role: "field", fieldID: "f1"},
+            {...ref("missing", 2), role: "field", fieldID: "f2"},
+        ],
+        schema: {fields: [{id: "f1", name: "Word <audio>"}]},
+    });
+    assert.deepEqual(mounted.slice(-3), ["note", "word", "missing"]);
+    assert.match(dialogOptions.content, />Source<.*>Word &lt;audio><.*>Block 3</);
+    assert.doesNotMatch(dialogOptions.content, /undefined/);
 });

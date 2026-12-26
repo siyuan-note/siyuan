@@ -1461,16 +1461,18 @@ ${draft ? `<button data-type="back" class="b3-button b3-button--outline">${windo
 };
 
 export const openFlashcardV2SourceEditor = (app: App, blockID: string, callback: () => void, locate = false,
-    references: readonly IFlashcardV2SourceReference[] = [], focusEditor = false) => {
+    model?: Pick<IFlashcardV2RenderModel, "references" | "schema">, focusEditor = false) => {
     const lang = window.siyuan.languages;
     const blocks = new Map<string, string>();
-    for (const ref of references.filter(ref => ref.entityType === "block").sort((a, b) => a.sort - b.sort)) {
-        if (!blocks.has(ref.entityID)) {
-            blocks.set(ref.entityID, ref.role === "front" || ref.role === "question" ? lang.flashcardQuestion :
-                ref.role === "back" || ref.role.startsWith("answer:") ? lang.flashcardManagementAnswer : lang.block);
-        }
+    const fields = new Map(model?.schema?.fields.map(field => [field.id, field.name]));
+    for (const ref of (model?.references || []).filter(ref => ref.entityType === "block").sort((a, b) => a.sort - b.sort)) {
+        if (blocks.has(ref.entityID)) { continue; }
+        const label = ref.role === "front" || ref.role === "question" ? lang.flashcardQuestion :
+            ref.role === "back" || ref.role.startsWith("answer:") ? lang.flashcardManagementAnswer : lang.contentBlock;
+        const name = ref.role === "container" ? lang.flashcardCardSource : ref.role === "field" && fields.get(ref.fieldID);
+        blocks.set(ref.entityID, name || `${label} ${blocks.size + 1}`);
     }
-    if (!blocks.size) { blocks.set(blockID, lang.block); }
+    if (!blocks.size) { blocks.set(blockID, lang.contentBlock); }
     const multiple = blocks.size > 1;
     const mobile = isMobile();
     const saves = new Map<Protyle, ReturnType<typeof registerEditorSave>>();
@@ -1481,8 +1483,8 @@ export const openFlashcardV2SourceEditor = (app: App, blockID: string, callback:
         title: lang.edit,
         width: mobile ? "100vw" : "80vw",
         height: mobile ? "100dvh" : "78vh",
-        content: `<div class="card__v2-source-editor">${Array.from(blocks.values(), (label, index) =>
-            (multiple ? `<div class="card__v2-source-label ft__smaller">${escapeHtml(label)} ${index + 1}</div>` : "") +
+        content: `<div class="card__v2-source-editor">${Array.from(blocks.values(), label =>
+            (multiple ? `<div class="card__v2-source-label ft__smaller ft__breakword">${escapeHtml(label)}</div>` : "") +
             '<div class="card__v2-source-editor-body"></div>').join("")}</div>`,
         beforeClose: () => {
             if (saved) { return true; }
@@ -3352,7 +3354,7 @@ ${sessionCompletionActions(waiting.due ? weakCount : 0, true, waiting.canLearnAh
                         dialog.element.focus({preventScroll: true});
                     };
                     if (!singleBlockSource) {
-                        openFlashcardV2SourceEditor(app, sourceBlockID, onClose, false, currentModel?.references, true);
+                        openFlashcardV2SourceEditor(app, sourceBlockID, onClose, false, currentModel, true);
                     } else if (mobile) {
                         void openMobileReferencedBlock({app, isCurrent, onClose, title: window.siyuan.languages.edit,
                             focusOnOpen: true, bindKeys: (element, close) => {

@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .layout {
   overflow-y: hidden; // https://github.com/siyuan-note/siyuan/issues/6706
 
@@ -253,6 +255,10 @@
       border-bottom: 1px solid var(--b3-theme-background-light);
       padding: 0 4px;
 
+      &:not(.layout-tab-bar--readonly) {
+        @include mixin.scroll-fade;
+      }
+
       &::-webkit-scrollbar {
         display: none;
       }
@@ -420,7 +426,10 @@
           padding: var(--b3-ui-tab-text-padding, 0 8px);
           white-space: nowrap;
           overflow: hidden;
-          text-overflow: ellipsis;
+
+          &:not(.item__text--split, .item__text--fade) {
+            @include mixin.overflow-fade;
+          }
 
           &--fade {
             text-overflow: clip;

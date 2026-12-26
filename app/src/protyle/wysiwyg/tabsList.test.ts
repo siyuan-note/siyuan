@@ -6,6 +6,7 @@ const {createMockRequire} = require("../../../tests/fixtures/mockModules.cjs");
 
 const {isEmptyTabPlaceholder} = loadModule<typeof import("./tabsList")>("src/protyle/wysiwyg/tabsList.ts", {
     require: createMockRequire({
+        "../../constants": {Constants: {CUSTOM_SY_TABS_WRAP: "custom-sy-tabs-wrap"}},
         "../render/tabsRender": {},
         "../render/listMindmap/model": {},
         "../render/listMindmap/preferences": {},

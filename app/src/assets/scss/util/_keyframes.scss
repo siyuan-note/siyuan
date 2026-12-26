@@ -80,3 +80,17 @@
     mask-image: none;
   }
 }
+
+@keyframes scroll-fade {
+  from {
+    mask-image: linear-gradient(var(--scroll-fade-start, to left), transparent, #000 12px);
+  }
+
+  0.001% {
+    mask-image: linear-gradient(var(--scroll-fade-end, to right), transparent, #000 12px, #000 calc(100% - 12px), transparent);
+  }
+
+  to {
+    mask-image: linear-gradient(var(--scroll-fade-end, to right), transparent, #000 12px);
+  }
+}

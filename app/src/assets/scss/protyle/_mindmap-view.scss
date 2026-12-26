@@ -1028,6 +1028,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     align-items: center;
+    @include scroll-fade;
     flex-wrap: nowrap;
 
     > button,
@@ -1136,6 +1137,7 @@
     min-width: 0;
     overflow-x: auto;
     flex-shrink: 1;
+    @include scroll-fade;
 
     .color__square {
       flex-shrink: 0;

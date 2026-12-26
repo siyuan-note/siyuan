@@ -519,6 +519,7 @@
 
       .fn__ellipsis {
         white-space: nowrap;
+        @include mixin.overflow-fade;
       }
     }
 
@@ -2136,6 +2137,7 @@
   flex-wrap: nowrap;
   overflow-x: auto;
   padding-block: 2px;
+  @include mixin.scroll-fade;
 
   > * {
     flex-shrink: 0;
@@ -2445,6 +2447,7 @@
   flex-wrap: nowrap;
   gap: 2px;
   overflow-x: auto;
+  @include mixin.scroll-fade;
   max-inline-size: 100%;
 
   > button {
@@ -2810,6 +2813,7 @@
   flex-wrap: nowrap;
   overflow-x: auto;
   padding-block-start: 8px;
+  @include mixin.scroll-fade;
   background: var(--flashcard-management-surface, var(--b3-theme-background));
 }
 

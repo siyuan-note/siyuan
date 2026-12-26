@@ -401,9 +401,8 @@ body.mobile-keyboard--open {
 
       > .document-title-preview {
         max-height: 30px;
-        overflow: hidden;
+        @include mixin.overflow-fade;
         line-height: inherit;
-        text-overflow: ellipsis;
       }
 
       > .mobile-document-title-editor {
@@ -951,8 +950,7 @@ body.mobile-topbar--merged {
   &__item-title {
     flex: 1;
     min-width: 0;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
     white-space: nowrap;
     // 行高不小于图标，保证文字基线与图标中心对齐
     line-height: 40px;
@@ -1054,6 +1052,7 @@ body.mobile-topbar--merged {
     align-items: center;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;
@@ -1162,6 +1161,7 @@ body.mobile-topbar--merged {
         .config-bazaar__tabs {
           flex-wrap: nowrap;
           overflow-x: auto;
+          @include mixin.scroll-fade;
           overscroll-behavior-x: contain;
           padding: 8px 0 12px;
           -webkit-overflow-scrolling: touch;
@@ -1556,6 +1556,7 @@ body.mobile-topbar--merged {
   &__dynamic {
     overflow: auto;
     display: flex;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;

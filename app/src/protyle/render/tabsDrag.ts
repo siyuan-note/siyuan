@@ -69,12 +69,13 @@ export const bindTabsDrag = (list: HTMLElement, options: ITabsDragOptions) => {
         event.stopPropagation();
         event.dataTransfer.dropEffect = "move";
         const vertical = options.tabs.getAttribute("data-tabs-orientation") === "vertical";
+        const wrapped = !vertical && getComputedStyle(list).flexWrap === "wrap";
         const bounds = list.getBoundingClientRect();
-        const position = vertical ? event.clientY : event.clientX;
-        const start = vertical ? bounds.top : bounds.left;
-        const end = vertical ? bounds.bottom : bounds.right;
+        const position = vertical || wrapped ? event.clientY : event.clientX;
+        const start = vertical || wrapped ? bounds.top : bounds.left;
+        const end = vertical || wrapped ? bounds.bottom : bounds.right;
         const scroll = position < start + 24 ? -16 : position > end - 24 ? 16 : 0;
-        if (vertical) {
+        if (vertical || wrapped) {
             list.scrollTop += scroll;
         } else {
             list.scrollLeft += scroll;
@@ -84,6 +85,9 @@ export const bindTabsDrag = (list: HTMLElement, options: ITabsDragOptions) => {
                 return false;
             }
             const rect = child.getBoundingClientRect();
+            if (wrapped && (event.clientY < rect.top || event.clientY >= rect.bottom)) {
+                return event.clientY < rect.top;
+            }
             return vertical ? event.clientY < rect.top + rect.height / 2 : event.clientX < rect.left + rect.width / 2;
         });
         dragging.renders.add(options.render);

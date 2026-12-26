@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .custom-attr {
 
   & > [data-av-id]:not([data-panel-show-all="true"]) .av__row[data-panel-visibility="hide"],
@@ -348,8 +350,7 @@
       }
 
       &__text {
-        overflow: hidden;
-        text-overflow: ellipsis;
+        @include mixin.overflow-fade;
         white-space: nowrap;
       }
 

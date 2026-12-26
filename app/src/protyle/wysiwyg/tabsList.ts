@@ -1,3 +1,4 @@
+import {Constants} from "../../constants";
 import {getTabTitle, getTabTitleBlock} from "../render/tabsRender";
 import {initializeListMindmapMetadata, retagMindmapBranch} from "../render/listMindmap/model";
 import {getDefaultListMindmapConnectorStyle, getLastListMindmapTheme} from "../render/listMindmap/preferences";
@@ -64,7 +65,7 @@ export const isEmptyTabPlaceholder = (paragraph: Element): boolean => {
 const convertContainer = (source: Element, target: HTMLElement): HTMLElement => {
     const result = source.cloneNode(false) as HTMLElement;
     ["data-subtype", "data-marker", "data-task", "data-tight", "fold", "data-tabs-hidden", "data-tabs-editing",
-        "tabs-active-id", "tabs-position", "tabs-task", "data-sb-layout", "data-list-index", "aria-hidden", "hidden"].forEach(name =>
+        "tabs-active-id", "tabs-position", Constants.CUSTOM_SY_TABS_WRAP, "tabs-task", "data-sb-layout", "data-list-index", "aria-hidden", "hidden"].forEach(name =>
         result.removeAttribute(name));
     Array.from(target.attributes).forEach(attr => {
         if (!["data-node-id", "updated"].includes(attr.name)) {

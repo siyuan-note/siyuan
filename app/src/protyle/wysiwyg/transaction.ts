@@ -216,7 +216,7 @@ const syncBlockAttrs = (element: Element, operation: Extract<IOperation, {action
     const hasMindmapMetadata = Object.prototype.hasOwnProperty.call(attrs, Constants.CUSTOM_SY_LIST_MINDMAP_DATA);
     const tableAttrs = [Constants.CUSTOM_SY_TABLE_HEIGHT, Constants.CUSTOM_SY_TABLE_FIT_WIDTH]
         .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
-    const tabsAttrs = ["tabs-active-id", "tabs-position", "tabs-task"]
+    const tabsAttrs = ["tabs-active-id", "tabs-position", "tabs-task", Constants.CUSTOM_SY_TABS_WRAP]
         .filter(name => Object.prototype.hasOwnProperty.call(attrs, name));
     if (!hasFold && !hasStyle && !hasMindmapView && !hasMindmapMetadata && tableAttrs.length === 0 && tabsAttrs.length === 0) {
         return;

@@ -63,7 +63,7 @@ const cases = async (source) => {
     const tabs = root.querySelector(".tabs");
     tabs.setAttribute("tabs-position", "left");
     const item = tabs.querySelector(".tab-item");
-    const constants = {ZWSP: "\u200b", SIYUAN_DROP_BLOCK: "application/siyuan-block", SIYUAN_DROP_GUTTER: "application/siyuan-gutter"};
+    const constants = {CUSTOM_SY_TABS_WRAP: "custom-sy-tabs-wrap", ZWSP: "\u200b", SIYUAN_DROP_BLOCK: "application/siyuan-block", SIYUAN_DROP_GUTTER: "application/siyuan-gutter"};
     const protyle = {lute, wysiwyg: {element: root}, notebookId: "notebook", block: {rootID: "doc"}};
     window.siyuan = {config: {system: {workspaceDir: "workspace"}}};
     let relevantIDRequests = 0;
@@ -166,14 +166,16 @@ const cases = async (source) => {
     const syncAttrs = attrs => syncBlockAttrs(stored, {
         action: "setAttrs", id: tabs.dataset.nodeId, data: JSON.stringify(attrs),
     });
-    syncAttrs({"tabs-position": "top", "tabs-task": "true", fold: "1", style: "color: red"});
+    syncAttrs({"tabs-position": "top", "custom-sy-tabs-wrap": "true", "tabs-task": "true", fold: "1", style: "color: red"});
     check.equal(restoredTabs.getAttribute("tabs-position"), "top");
+    check.equal(restoredTabs.getAttribute("custom-sy-tabs-wrap"), "true");
+    check.match(lute.SpinBlockDOM(restoredTabs.outerHTML), /custom-sy-tabs-wrap="true"/);
     check.equal(restoredTabs.getAttribute("tabs-task"), "true");
     check.equal(restoredTabs.getAttribute("fold"), "1");
     check.equal(restoredTabs.style.color, "red");
     check.equal(restoredTabs.getAttribute("tabs-active-id"), originalID);
-    syncAttrs({"tabs-position": "", "tabs-task": "", fold: "0", style: ""});
-    for (const name of ["tabs-position", "tabs-task", "fold", "style"]) {
+    syncAttrs({"tabs-position": "", "custom-sy-tabs-wrap": "", "tabs-task": "", fold: "0", style: ""});
+    for (const name of ["tabs-position", "custom-sy-tabs-wrap", "tabs-task", "fold", "style"]) {
         check.equal(restoredTabs.hasAttribute(name), false);
     }
     check.equal(restoredTabs.getAttribute("tabs-active-id"), originalID);

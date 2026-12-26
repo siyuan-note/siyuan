@@ -2155,13 +2155,18 @@ export class Gutter {
                 submenu: [{
                     id: "tabsPositionTop",
                     label: window.siyuan.languages.tabsPositionTop,
-                    checked: (nodeElement.getAttribute("tabs-position") || "top") === "top",
+                    checked: nodeElement.getAttribute("tabs-position") !== "left" && nodeElement.getAttribute(Constants.CUSTOM_SY_TABS_WRAP) !== "true",
                     click: () => setTabsPosition(protyle, nodeElement as HTMLElement, "top"),
                 }, {
                     id: "tabsPositionLeft",
                     label: window.siyuan.languages.tabsPositionLeft,
                     checked: nodeElement.getAttribute("tabs-position") === "left",
                     click: () => setTabsPosition(protyle, nodeElement as HTMLElement, "left"),
+                }, {
+                    id: "tabsPositionWrap",
+                    label: window.siyuan.languages.tabsPositionWrap,
+                    checked: nodeElement.getAttribute("tabs-position") !== "left" && nodeElement.getAttribute(Constants.CUSTOM_SY_TABS_WRAP) === "true",
+                    click: () => setTabsPosition(protyle, nodeElement as HTMLElement, "wrap"),
                 }, {
                     id: "separator_tabsTask",
                     type: "separator",

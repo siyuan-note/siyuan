@@ -692,6 +692,7 @@
       // 卡片、看板等视图没有表格的横向滚动容器，大字号或长翻译下由工具栏自身滚动。
       > .av__header > .av__views--mobile {
         overflow-x: auto;
+        @include mixin.scroll-fade;
       }
     }
   }
@@ -853,6 +854,7 @@
         flex: 1;
         text-align: left;
         white-space: nowrap;
+        @include mixin.overflow-fade;
       }
     }
 

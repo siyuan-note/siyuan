@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .block {
   &__popover {
     // 浮窗左侧为嵌入块、标题和折叠按钮预留横排空间。
@@ -121,6 +123,10 @@
     align-items: center;
     min-height: var(--b3-ui-panel-height, 42px);
     flex-shrink: 0;
+
+    &.fn__hidescrollbar {
+      @include mixin.scroll-fade;
+    }
 
     &--menu {
       background-color: var(--b3-theme-surface);

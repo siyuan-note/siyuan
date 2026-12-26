@@ -433,6 +433,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     scrollbar-width: none;
+    @include mixin.scroll-fade;
 
     &::-webkit-scrollbar {
       display: none;
@@ -470,6 +471,7 @@
 
     &--nowrap {
       flex-wrap: nowrap;
+      @include mixin.scroll-fade;
     }
 
     .b3-tooltips {
@@ -543,14 +545,12 @@
   &__text--ellipsis {
     max-width: 112px;
     white-space: nowrap;
-    text-overflow: ellipsis;
-    overflow: hidden;
+    @include mixin.overflow-fade;
   }
 
   &__text {
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
 
     &:not(:first-child) {
       margin-left: 4px;

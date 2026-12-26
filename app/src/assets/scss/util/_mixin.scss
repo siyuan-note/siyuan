@@ -68,6 +68,26 @@ $field-hover-border: var(--b3-field-hover-border-color, var(--b3-border-color));
   }
 }
 
+// 滚动条隐藏时，只在还有内容的方向渐隐。未溢出时滚动时间线不生效。
+@mixin scroll-fade($axis: inline) {
+  @supports (animation-timeline: scroll(self #{$axis})) {
+    animation: scroll-fade step-end;
+    animation-timeline: scroll(self #{$axis});
+    // 显式设置范围，避免 Chromium 在滚到末尾再缩减内容时保留最后一帧的遮罩。
+    animation-range: 0% 100%;
+
+    @if $axis == block {
+      --scroll-fade-start: to top;
+      --scroll-fade-end: to bottom;
+    } @else {
+      &:where(:dir(rtl)) {
+        --scroll-fade-start: to right;
+        --scroll-fade-end: to left;
+      }
+    }
+  }
+}
+
 @mixin text-clamp($line: 2) {
   word-break: break-all;
   -webkit-line-clamp: $line;

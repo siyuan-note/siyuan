@@ -24,6 +24,44 @@ const browserCases = async (source: string, css: string) => {
     style.textContent = css;
     document.head.append(style);
     try {
+        const paint = () => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+        editor.innerHTML = '<div class="tabs" data-tabs-ready="true" data-tabs-orientation="horizontal" style="width: 218px">' +
+            '<div class="tabs-header"><div class="tabs-list" aria-orientation="horizontal">' +
+            '<button class="tabs-tab"><span class="tabs-tab-label">Short</span></button>'.repeat(6) +
+            '</div><button class="tabs-control">+</button></div></div>';
+        const list = editor.querySelector<HTMLElement>(".tabs-list");
+        const mask = () => getComputedStyle(list).maskImage;
+        await paint();
+        check.match(mask(), /to left/);
+        check.equal(getComputedStyle(editor.querySelector(".tabs-control")).maskImage, "none");
+        list.scrollLeft = (list.scrollWidth - list.clientWidth) / 2;
+        await paint();
+        check.match(mask(), /100% - 12px/);
+        list.scrollLeft = list.scrollWidth;
+        await paint();
+        check.match(mask(), /to right/);
+        check.doesNotMatch(mask(), /100% - 12px/);
+        const buttons = Array.from(list.children);
+        list.replaceChildren(buttons[0]);
+        await paint();
+        check.equal(mask(), "none", "removing overflow at the end clears the start mask");
+        list.replaceChildren(...buttons);
+        await paint();
+        check.match(mask(), /to left/);
+        editor.firstElementChild.setAttribute("custom-sy-tabs-wrap", "true");
+        await paint();
+        check.ok(list.lastElementChild.getBoundingClientRect().top > list.firstElementChild.getBoundingClientRect().top);
+        check.equal(list.clientWidth, list.scrollWidth);
+        check.equal(mask(), "none");
+        const label = list.querySelector(".tabs-tab-label");
+        check.equal(getComputedStyle(label).maskImage, "none");
+        label.textContent = "Long title ".repeat(10);
+        await paint();
+        check.match(getComputedStyle(label).maskImage, /to left/);
+        check.equal(getComputedStyle(label.parentElement).maskImage, "none");
+        label.textContent = "Short";
+        await paint();
+        check.equal(getComputedStyle(label).maskImage, "none");
         for (const extension of ["svg", "png"]) {
             const imageHTML = "\u200b<span contenteditable=\"false\" data-type=\"img\" class=\"img\">" +
                 `<span> </span><span><img src="/assets/large.${extension}" alt=" Picture " width="600" height="900">` +
@@ -322,7 +360,8 @@ test("titles prioritize hint selection and preserve custom emoji and editing bou
             ${handler}
         };`);
     const directory = mkdtempSync(path.join(tmpdir(), "siyuan-tabs-emoji-"));
-    const css = compileSCSS("src/assets/scss/protyle/_tabs.scss", {logger: Logger.silent}).css;
+    const css = ["util/_keyframes", "protyle/_tabs"].map(name =>
+        compileSCSS("src/assets/scss/" + name + ".scss", {logger: Logger.silent}).css).join("\n");
     const script = path.join(directory, "main.cjs");
     writeFileSync(script, `const {app, BrowserWindow} = require("electron");
 app.setPath("userData", ${JSON.stringify(path.join(directory, "profile"))});

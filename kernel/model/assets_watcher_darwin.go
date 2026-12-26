@@ -7,70 +7,69 @@
 package model
 
 import (
-	"os"
-	"path/filepath"
+	"sync"
 	"time"
 
-	"github.com/88250/gulu"
 	"github.com/radovskyb/watcher"
 	"github.com/siyuan-note/logging"
-	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-var assetsWatcher *watcher.Watcher
-
-func WatchAssets() {
-	if util.IsMobileContainer() {
-		return
+func watchDataDirectory(dir string, handle func(watcher.Event)) func() {
+	w := watcher.New()
+	if err := w.Add(dir); err != nil {
+		logging.LogErrorf("watch folder [%s] failed: %s", dir, err)
+		return nil
 	}
 
-	go watchAssets()
-}
-
-func watchAssets() {
-	CloseWatchAssets()
-	assetsDir := filepath.Join(util.DataDir, "assets")
-
-	assetsWatcher = watcher.New()
-
-	if !gulu.File.IsDir(assetsDir) {
-		os.MkdirAll(assetsDir, 0755)
+	var mu sync.Mutex
+	dispatch := func(event watcher.Event) {
+		mu.Lock()
+		defer mu.Unlock()
+		if handle != nil {
+			defer logging.Recover()
+			handle(event)
+		}
 	}
-
-	if err := assetsWatcher.Add(assetsDir); err != nil {
-		logging.LogErrorf("add assets watcher for folder [%s] failed: %s", assetsDir, err)
-		return
-	}
-
-	watcherInstance := assetsWatcher
 	go func() {
 		defer logging.Recover()
-
 		for {
 			select {
-			case event, ok := <-watcherInstance.Event:
+			case event, ok := <-w.Event:
 				if !ok {
 					return
 				}
-
-				batch := assetWatchBatch{}
-				batch.addDarwinEvent(event)
-				batch.flush()
-			case err, ok := <-watcherInstance.Error:
+				dispatch(event)
+			case err, ok := <-w.Error:
 				if !ok {
 					return
 				}
-				logging.LogErrorf("watch assets failed: %s", err)
-			case <-watcherInstance.Closed:
+				logging.LogErrorf("watch folder [%s] failed: %s", dir, err)
+			case <-w.Closed:
 				return
 			}
 		}
 	}()
-
-	if err := watcherInstance.Start(10 * time.Second); err != nil {
-		logging.LogErrorf("start assets watcher for folder [%s] failed: %s", assetsDir, err)
-		return
+	go func() {
+		if err := w.Start(10 * time.Second); err != nil {
+			logging.LogErrorf("start watcher for folder [%s] failed: %s", dir, err)
+		}
+	}()
+	w.Wait()
+	return func() {
+		// 轮询库可能要等到下个周期才接收关闭信号。先等当前回调结束并停用后续回调，避免恢复被阻塞十秒。
+		mu.Lock()
+		handle = nil
+		mu.Unlock()
+		go w.Close()
 	}
+}
+
+func watchAssets(dir string) func() {
+	return watchDataDirectory(dir, func(event watcher.Event) {
+		batch := assetWatchBatch{}
+		batch.addDarwinEvent(event)
+		batch.flush()
+	})
 }
 
 func (batch assetWatchBatch) addDarwinEvent(event watcher.Event) {
@@ -82,12 +81,5 @@ func (batch assetWatchBatch) addDarwinEvent(event watcher.Event) {
 		batch.add(event.Path, true)
 	case watcher.Chmod:
 		batch.add(event.Path, false)
-	}
-}
-
-func CloseWatchAssets() {
-	if nil != assetsWatcher {
-		assetsWatcher.Close()
-		assetsWatcher = nil
 	}
 }

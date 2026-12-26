@@ -284,11 +284,11 @@ type syncPerceptionFailingCloud struct {
 	failRef bool
 }
 
-func (backend *syncPerceptionFailingCloud) UploadObject(path string, overwrite bool) (int64, error) {
+func (backend *syncPerceptionFailingCloud) UploadBytes(path string, data []byte, overwrite bool) (int64, error) {
 	if backend.failRef && filepath.ToSlash(path) == "refs/latest" {
 		return 0, errors.New("injected ref upload failure")
 	}
-	return backend.Local.UploadObject(path, overwrite)
+	return backend.Local.UploadBytes(path, data, overwrite)
 }
 
 func TestSyncPerceptionFailedPublicationCanRetry(t *testing.T) {

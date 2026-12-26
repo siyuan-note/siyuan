@@ -9,48 +9,40 @@ package model
 import (
 	"errors"
 	"os"
-	"path/filepath"
 	"time"
 
-	"github.com/88250/gulu"
 	"github.com/fsnotify/fsnotify"
 	"github.com/siyuan-note/logging"
-	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
-var assetsWatcher *fsnotify.Watcher
-
-func WatchAssets() {
-	if util.IsMobileContainer() {
-		return
+func watchDataDirectory(dir string, handle func(*fsnotify.Watcher)) func() {
+	w, err := fsnotify.NewWatcher()
+	if err != nil {
+		logging.LogErrorf("create watcher for folder [%s] failed: %s", dir, err)
+		return nil
 	}
-
-	go watchAssets()
+	if err = w.Add(dir); err != nil {
+		w.Close()
+		logging.LogErrorf("watch folder [%s] failed: %s", dir, err)
+		return nil
+	}
+	done := make(chan struct{})
+	go func() {
+		defer close(done)
+		defer logging.Recover()
+		handle(w)
+	}()
+	return func() { w.Close(); <-done }
 }
 
-func watchAssets() {
-	CloseWatchAssets()
-	assetsDir := filepath.Join(util.DataDir, "assets")
-
-	var err error
-	assetsWatcher, err = fsnotify.NewWatcher()
-	if err != nil {
-		logging.LogErrorf("add assets watcher for folder [%s] failed: %s", assetsDir, err)
-		return
-	}
-
-	if !gulu.File.IsDir(assetsDir) {
-		os.MkdirAll(assetsDir, 0755)
-	}
-
-	if err = assetsWatcher.Add(assetsDir); err != nil {
-		logging.LogErrorf("add assets watcher for folder [%s] failed: %s", assetsDir, err)
-		CloseWatchAssets()
-		return
-	}
-
-	recovery := newAssetWatchRecovery(assetsWatcher, assetsDir)
-	go watchAssetEvents(assetsWatcher, recovery)
+func watchAssets(dir string) func() {
+	return watchDataDirectory(dir, func(w *fsnotify.Watcher) {
+		recovery := newAssetWatchRecovery(w, dir)
+		processAssetWatchEventsWithRecovery(w.Events, w.Errors, func(batch assetWatchBatch) {
+			recovery.remember(batch)
+			batch.flush()
+		}, recovery.recover)
+	})
 }
 
 func (batch assetWatchBatch) addFSNotifyEvent(event fsnotify.Event) {
@@ -58,14 +50,6 @@ func (batch assetWatchBatch) addFSNotifyEvent(event fsnotify.Event) {
 	if event.Op&(changes|fsnotify.Chmod) != 0 {
 		batch.add(event.Name, event.Op&changes != 0)
 	}
-}
-
-func watchAssetEvents(watcher *fsnotify.Watcher, recovery *assetWatchRecovery) {
-	defer logging.Recover()
-	processAssetWatchEventsWithRecovery(watcher.Events, watcher.Errors, func(batch assetWatchBatch) {
-		recovery.remember(batch)
-		batch.flush()
-	}, recovery.recover)
 }
 
 func processAssetWatchEvents(events <-chan fsnotify.Event, errors <-chan error, flush func(assetWatchBatch)) {
@@ -138,12 +122,5 @@ func processAssetWatchEventsWithRecovery(events <-chan fsnotify.Event, watchErro
 		case <-deadline.C:
 			flushBatch()
 		}
-	}
-}
-
-func CloseWatchAssets() {
-	if nil != assetsWatcher {
-		assetsWatcher.Close()
-		assetsWatcher = nil
 	}
 }

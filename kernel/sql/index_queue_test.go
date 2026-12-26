@@ -359,11 +359,37 @@ func TestIndexQueueAppendFailureKeepsLiveOperation(t *testing.T) {
 	}
 }
 
+func TestIndexQueueLocksCurrentQueueDirectory(t *testing.T) {
+	prepareIndexQueueTest(t)
+	previous := util.QueueDir
+	if err := appendToIndexQueue(&dbQueueOperation{action: "delete_box", box: "previous"}); err != nil {
+		t.Fatal(err)
+	}
+	closeIndexQueue()
+	if err := os.Mkdir(filepath.Join(previous, "index.queue.lock"), 0755); err != nil {
+		t.Fatal(err)
+	}
+
+	util.QueueDir = t.TempDir()
+	if err := appendToIndexQueue(&dbQueueOperation{action: "delete_box", box: "current"}); err != nil {
+		t.Fatal(err)
+	}
+	if entries := loadIndexQueue(); len(entries) != 1 || entries[0].Box != "current" {
+		t.Fatalf("unexpected current entries: %#v", entries)
+	}
+	if !clearIndexQueue(indexQueueSize.Load()) || len(loadIndexQueue()) != 0 {
+		t.Fatal("current queue was not checkpointed")
+	}
+	util.QueueDir = previous
+	if entries := loadIndexQueue(); len(entries) != 1 || entries[0].Box != "previous" {
+		t.Fatalf("previous queue changed: %#v", entries)
+	}
+}
+
 func prepareIndexQueueTest(t *testing.T) {
 	t.Helper()
 
 	oldQueueDir := util.QueueDir
-	oldIndexFlock := indexFlock
 	oldIndexQueueSize := indexQueueSize.Load()
 	oldIndexRecoveryRemaining := indexRecoveryRemaining.Load()
 	oldIndexRecoveryCheckpoint := indexRecoveryCheckpoint
@@ -380,7 +406,6 @@ func prepareIndexQueueTest(t *testing.T) {
 		operationQueue = oldOperationQueue
 		dbQueueLock.Unlock()
 		util.QueueDir = oldQueueDir
-		indexFlock = oldIndexFlock
 		indexQueueSize.Store(oldIndexQueueSize)
 		indexRecoveryRemaining.Store(oldIndexRecoveryRemaining)
 		indexRecoveryCheckpoint = oldIndexRecoveryCheckpoint

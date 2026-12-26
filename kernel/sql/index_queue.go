@@ -30,7 +30,6 @@ import (
 var (
 	indexMu                 sync.Mutex
 	indexQueueSize          atomic.Int64
-	indexFlock              *flock.Flock
 	indexQueueWriteFailed   atomic.Bool
 	indexRecoveryRemaining  atomic.Int64
 	indexRecoveryCheckpoint int64 // 由 initDatabaseLock 保护
@@ -56,12 +55,14 @@ type indexQueueRecord struct {
 }
 
 func initIndexQueue() {
+	indexMu.Lock()
+	defer indexMu.Unlock()
+
 	indexQueueSize.Store(0)
 	indexRecoveryRemaining.Store(0)
 	indexRecoveryCheckpoint = 0
 	indexQueuePath := filepath.Join(util.QueueDir, "index.queue")
 	os.MkdirAll(util.QueueDir, 0755)
-	indexFlock = flock.New(indexQueuePath + ".lock")
 	fi, err := os.Stat(indexQueuePath)
 	if err != nil {
 		if !os.IsNotExist(err) {
@@ -73,7 +74,24 @@ func initIndexQueue() {
 }
 
 func closeIndexQueue() {
-	os.Remove(filepath.Join(util.QueueDir, "index.queue.lock"))
+	indexMu.Lock()
+	defer indexMu.Unlock()
+	if util.QueueDir != "" {
+		os.Remove(filepath.Join(util.QueueDir, "index.queue.lock"))
+	}
+}
+
+// 调用方持有 indexMu。队列与锁必须使用同一目录，不能沿用上次打开数据库时的锁。
+func lockIndexQueue() (string, *flock.Flock, error) {
+	if util.QueueDir == "" {
+		return "", nil, errors.New("index queue directory is not configured")
+	}
+	path := filepath.Join(util.QueueDir, "index.queue")
+	lock := flock.New(path + ".lock")
+	if err := lock.Lock(); err != nil {
+		return "", nil, err
+	}
+	return path, lock, nil
 }
 
 func appendToIndexQueue(op *dbQueueOperation) error {
@@ -88,15 +106,15 @@ func appendToIndexQueue(op *dbQueueOperation) error {
 	}
 	data = append(data, '\n')
 
-	if err = indexFlock.Lock(); err != nil {
-		return fmt.Errorf("lock index queue: %w", err)
-	}
-	defer func() { _ = indexFlock.Unlock() }()
-
 	indexMu.Lock()
 	defer indexMu.Unlock()
 
-	indexQueuePath := filepath.Join(util.QueueDir, "index.queue")
+	indexQueuePath, lock, err := lockIndexQueue()
+	if err != nil {
+		return fmt.Errorf("lock index queue: %w", err)
+	}
+	defer func() { _ = lock.Unlock() }()
+
 	f, err := os.OpenFile(indexQueuePath, os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0644)
 	if err != nil {
 		return fmt.Errorf("open index queue for append: %w", err)
@@ -181,16 +199,15 @@ func dbOpToIndexEntry(op *dbQueueOperation) *indexEntry {
 }
 
 func clearIndexQueue(snapshotSize int64) bool {
-	if err := indexFlock.Lock(); err != nil {
-		logging.LogErrorf("lock index queue for checkpoint failed: %s", err)
-		return false
-	}
-	defer func() { _ = indexFlock.Unlock() }()
-
 	indexMu.Lock()
 	defer indexMu.Unlock()
 
-	indexQueuePath := filepath.Join(util.QueueDir, "index.queue")
+	indexQueuePath, lock, err := lockIndexQueue()
+	if err != nil {
+		logging.LogErrorf("lock index queue for checkpoint failed: %s", err)
+		return false
+	}
+	defer func() { _ = lock.Unlock() }()
 
 	data, err := os.ReadFile(indexQueuePath)
 	if err != nil {

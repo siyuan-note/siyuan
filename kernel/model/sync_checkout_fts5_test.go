@@ -50,6 +50,7 @@ func TestSyncCheckoutCancellationRefreshesDocumentIndex(t *testing.T) {
 	sql.InitHistoryDatabase(true)
 	sql.InitAssetContentDatabase(true)
 	t.Cleanup(sql.CloseDatabase)
+	t.Cleanup(backgroundRefreshWaitGroup.Wait)
 	tree := treenode.NewTree(fixture.box.ID, "/20261020220000-cancel1.sy", "/BeforeCancel", "BeforeCancel")
 	writeAssetDownloadDocumentTest(t, tree)
 	doc := filepath.Join(util.DataDir, tree.Box, tree.Path)
@@ -115,6 +116,7 @@ func TestSyncCheckoutCompletesIndexesBeforeResuming(t *testing.T) {
 	sql.InitHistoryDatabase(true)
 	sql.InitAssetContentDatabase(true)
 	t.Cleanup(sql.CloseDatabase)
+	t.Cleanup(backgroundRefreshWaitGroup.Wait)
 	const parentID, movedID = "20261021090000-parent1", "20261021090001-moved01"
 	parent := treenode.NewTree(fixture.box.ID, "/"+parentID+".sy", "/Parent", "Parent")
 	tree := treenode.NewTree(fixture.box.ID, "/"+movedID+".sy", "/Moved", "Moved")
@@ -192,6 +194,7 @@ func TestSyncCheckoutNotebookSettingsPreserveIndex(t *testing.T) {
 	sql.InitHistoryDatabase(true)
 	sql.InitAssetContentDatabase(true)
 	t.Cleanup(sql.CloseDatabase)
+	t.Cleanup(backgroundRefreshWaitGroup.Wait)
 
 	settings := conf.NewBoxConf()
 	settings.Closed = false

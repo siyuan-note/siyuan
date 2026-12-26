@@ -39,6 +39,7 @@ func TestSyncIgnoreRemovesRestoredAppearanceIsolation(t *testing.T) {
 	oldWorking := util.WorkingDir
 	util.WorkingDir = t.TempDir()
 	t.Cleanup(func() { util.WorkingDir = oldWorking })
+	t.Cleanup(CloseWatchThemes)
 	block := "# siyuan-appearance-isolation:v1:begin\n/themes/\n/icons/\n/storage/bazaar/themes/\n/storage/bazaar/icons/\n# siyuan-appearance-isolation:v1:end\n"
 	userRules := "# local packages\n/themes/local/\n/icons/local/\n"
 	rule := filepath.Join(util.DataDir, syncIgnoreRulePath)

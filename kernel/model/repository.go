@@ -14,7 +14,6 @@ import (
 	"errors"
 	"fmt"
 	"math"
-	mathRand "math/rand"
 	"mime"
 	"net/url"
 	"os"
@@ -70,125 +69,63 @@ var (
 	purgeCancel   context.CancelFunc
 )
 
+// 同步后的任务和定时任务可能同时到达。取消只发信号，任务退出前仍占有清理资格。
+func beginAutoPurge(cron bool) context.Context {
+	purgeCancelMu.Lock()
+	defer purgeCancelMu.Unlock()
+	if purgeCancel != nil || cron && !autoPurgeRepoAfterFirstSync || time.Since(lastAutoPurgeRepo) < 6*time.Hour {
+		return nil
+	}
+	// 退出开始后不再注册新任务，以免错过 closeKernel 发出的取消信号。
+	if !exitLock.TryLock() {
+		return nil
+	}
+	defer exitLock.Unlock()
+	if util.IsExiting.Load() {
+		return nil
+	}
+	autoPurgeRepoAfterFirstSync = true
+	var ctx context.Context
+	ctx, purgeCancel = context.WithCancel(context.Background())
+	return ctx
+}
+
 func autoPurgeRepo(cron bool) {
-	confRepoReadSnapshot := Conf.LoadRepo()
+	ctx := beginAutoPurge(cron)
+	if ctx == nil {
+		return
+	}
+	defer func() {
+		purgeCancelMu.Lock()
+		purgeCancel()
+		purgeCancel = nil
+		lastAutoPurgeRepo = time.Now()
+		purgeCancelMu.Unlock()
+	}()
 
 	assetDownloadSourceMu.RLock()
 	defer assetDownloadSourceMu.RUnlock()
-	if cron && !autoPurgeRepoAfterFirstSync {
+	if ctx.Err() != nil {
 		return
 	}
-	if time.Since(lastAutoPurgeRepo) < 6*time.Hour {
+	settings := Conf.LoadRepo()
+	if len(settings.Key) == 0 {
 		return
 	}
-
-	autoPurgeRepoAfterFirstSync = true
-	defer func() {
-		lastAutoPurgeRepo = time.Now()
-	}()
-
-	if 1 > len(confRepoReadSnapshot.Key) {
-		return
-	}
-
 	repo, err := newRepositoryWithAssetSourceLocked()
 	if err != nil {
 		return
 	}
-
-	now := time.Now()
-
-	dateGroupedIndexes := map[string][]*entity.Index{} // 按照日期分组
-	// 收集指定日期内需要保留的索引
-	var date string
-	page := 1
-	for {
-		indexes, pageCount, _, err := repo.GetIndexes(page, 512)
-		if nil != err {
-			logging.LogErrorf("get data repo index logs failed: %s", err)
-			return
-		}
-		if 1 > len(indexes) {
-			break
-		}
-
-		tooOld := false
-		for _, index := range indexes {
-			if now.UnixMilli()-index.Created <= int64(confRepoReadSnapshot.IndexRetentionDays)*24*60*60*1000 {
-				date = time.UnixMilli(index.Created).Format("2006-01-02")
-				if _, ok := dateGroupedIndexes[date]; !ok {
-					dateGroupedIndexes[date] = []*entity.Index{}
-				}
-				dateGroupedIndexes[date] = append(dateGroupedIndexes[date], index)
-			} else {
-				tooOld = true
-				break
-			}
-		}
-		if tooOld {
-			break
-		}
-		page++
-		if page > pageCount {
-			break
-		}
+	if _, err = repo.PurgeWithRetention(ctx, settings.IndexRetentionDays, settings.RetentionIndexesDaily); err != nil {
+		logging.LogErrorf("auto purge data repo failed: %s", err)
 	}
-
-	todayDate := now.Format("2006-01-02")
-	// 过滤出每日需要保留的索引
-	var retentionIndexIDs []string
-	for date, indexes := range dateGroupedIndexes {
-		if len(indexes) <= confRepoReadSnapshot.RetentionIndexesDaily || todayDate == date {
-			for _, index := range indexes {
-				retentionIndexIDs = append(retentionIndexIDs, index.ID)
-			}
-			continue
-		}
-
-		keepIndexes := hashset.New()
-		keepIndexes.Add(indexes[0]) // 每天最后一个固定保留
-		// 随机保留指定数量的索引
-		for i := 0; i < confRepoReadSnapshot.RetentionIndexesDaily*7; i++ {
-			keepIndexes.Add(indexes[mathRand.Intn(len(indexes)-1)])
-			if keepIndexes.Size() >= confRepoReadSnapshot.RetentionIndexesDaily {
-				break
-			}
-		}
-
-		for _, keepIndex := range keepIndexes.Values() {
-			retentionIndexIDs = append(retentionIndexIDs, keepIndex.(*entity.Index).ID)
-		}
-	}
-
-	retentionIndexIDs = gulu.Str.RemoveDuplicatedElem(retentionIndexIDs)
-	if 3 > len(retentionIndexIDs) {
-		logging.LogInfof("no index to purge [ellapsed=%.2fs]", time.Since(now).Seconds())
-		return
-	}
-
-	purgeCancelMu.Lock()
-	var ctx context.Context
-	ctx, purgeCancel = context.WithCancel(context.Background())
-	cancelCtx := ctx
-	purgeCancelMu.Unlock()
-	defer func() {
-		purgeCancelMu.Lock()
-		if nil != purgeCancel {
-			purgeCancel()
-			purgeCancel = nil
-		}
-		purgeCancelMu.Unlock()
-	}()
-
-	_, err = repo.Purge(cancelCtx, retentionIndexIDs...)
 }
 
 func cancelPurge() {
 	purgeCancelMu.Lock()
 	defer purgeCancelMu.Unlock()
-	if nil != purgeCancel {
+	if purgeCancel != nil {
 		purgeCancel()
-		purgeCancel = nil
 	}
 }
 
@@ -2550,12 +2487,12 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 		indexElapsed.Seconds(), cloudElapsed.Seconds(), postProcessElapsed.Seconds(), time.Since(start).Seconds(), preflightElapsed.Seconds())
 
 	if !exit {
-		go func() {
+		backgroundRefreshWaitGroup.Go(func() {
 			// 首次数据同步执行完成后再执行索引订正 Index fixing should not be performed before data synchronization https://github.com/siyuan-note/siyuan/issues/10761
 			checkIndex()
 			// 索引订正结束后执行数据仓库清理 Automatic purge for local data repo https://github.com/siyuan-note/siyuan/issues/13091
 			autoPurgeRepo(false)
-		}()
+		})
 	}
 	return
 }

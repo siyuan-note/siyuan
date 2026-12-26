@@ -128,25 +128,30 @@ test("mobile drag targets follow recycled rows while the pointer stays at the ed
     const row = (key: string) => {
         const classes = new Set<string>();
         return {key, classes, closest() { return this; },
-            classList: {add: (value: string) => classes.add(value)},
+            classList: {add: (value: string) => classes.add(value), remove: () => classes.clear()},
             getBoundingClientRect: () => ({top: 0, bottom: 40, height: 40})};
     };
     const source = row("source");
     const first = row("first");
     const second = row("second");
     let hit = first;
-    const adapter = loadMethods(["updateTouchDrop"], {document: {elementFromPoint: () => hit}}) as {
+    const adapter = loadMethods(["updateTouchDrop", "clearDragIndicators"], {document: {elementFromPoint: () => hit}}) as {
+        element: {querySelectorAll: () => ReturnType<typeof row>[]};
+        touchDragState: {selectedElement: ReturnType<typeof row>, pointerX: number, pointerY: number, overPinned?: boolean};
         docTree: {getItemFromElement: (element: ReturnType<typeof row>) => {kind: string, occurrenceKey: string}};
-        pinnedDocs: {element: {contains: () => boolean}, clearDrop: () => void};
+        pinnedDocs: {element: {contains: () => boolean}, clearDrop: () => void, previewDrop: () => void};
         getTouchDragSource: () => {kind: string, occurrenceKey: string};
         clearDragIndicators: () => void;
         updateTouchDrop: (state: object) => void;
     };
     adapter.docTree = {getItemFromElement: element => element && ({kind: "document", occurrenceKey: element.key})};
     adapter.getTouchDragSource = () => ({kind: "document", occurrenceKey: source.key});
-    adapter.pinnedDocs = {element: {contains: () => false}, clearDrop() {}};
-    adapter.clearDragIndicators = () => [source, first, second].forEach(element => element.classes.clear());
+    let pinned = false;
+    let stops = 0;
+    adapter.pinnedDocs = {element: {contains: () => pinned}, clearDrop() { stops++; }, previewDrop() {}};
+    adapter.element = {querySelectorAll: () => [source, first, second]};
     const state = {selectedElement: source, pointerX: 12, pointerY: 39};
+    adapter.touchDragState = state;
     adapter.updateTouchDrop(state);
     assert.ok(first.classes.has("dragover__bottom"));
     hit = second;
@@ -156,6 +161,16 @@ test("mobile drag targets follow recycled rows while the pointer stays at the ed
     hit = source;
     adapter.updateTouchDrop(state);
     assert.equal(source.classes.size + first.classes.size + second.classes.size, 0);
+    assert.equal(stops, 0, "Repainting the tree must not stop edge scrolling");
+    pinned = true;
+    adapter.updateTouchDrop(state);
+    assert.ok(adapter.touchDragState.overPinned);
+    pinned = false;
+    hit = first;
+    adapter.updateTouchDrop(state);
+    assert.equal(stops, 1, "Leaving pinned documents must release their scroll animation");
+    assert.equal(adapter.touchDragState.overPinned, false);
+    assert.ok(first.classes.has("dragover__bottom"));
 });
 
 test("mobile multi-selection menus mount one anchor and reject a changed selection", async () => {

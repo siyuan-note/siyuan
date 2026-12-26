@@ -80,6 +80,7 @@ export class MobileFiles extends Model {
         pointerX: number;
         pointerY: number;
         isDragging: boolean;
+        overPinned?: boolean;
         ghostElement: HTMLElement;
         mouse: boolean;
         armed: boolean;
@@ -484,10 +485,10 @@ export class MobileFiles extends Model {
                 state.ghostElement.style.left = `${touch.clientX}px`;
                 state.ghostElement.style.top = `${touch.clientY}px`;
 
-                // 手指接近列表上下边缘时自动滚动，避免拖拽时触不到屏外目标
-                dragOverScroll({clientY: touch.clientY} as MouseEvent, this.scrollElement.getBoundingClientRect(), this.scrollElement);
-
                 this.updateTouchDrop(state);
+                if (!state.overPinned) {
+                    dragOverScroll(touch, this.scrollElement.getBoundingClientRect(), this.scrollElement);
+                }
             }
         }, {passive: false});
 
@@ -582,12 +583,14 @@ export class MobileFiles extends Model {
         const source = this.getTouchDragSource(state);
         if (!source) { return; }
         if (target && this.pinnedDocs.element.contains(target)) {
+            state.overPinned = true;
             if (source.kind === "document") {
                 this.pinnedDocs.previewDrop(state.pointerX, state.pointerY);
+            } else {
+                stopScrollAnimation();
             }
             return;
         }
-        this.pinnedDocs.clearDrop();
         const row = target?.closest<HTMLElement>("li[data-tree-key]");
         const item = this.docTree.getItemFromElement(row);
         if (!item || item.unavailable || item.occurrenceKey === source.occurrenceKey ||
@@ -645,8 +648,12 @@ export class MobileFiles extends Model {
     }
 
     private clearDragIndicators = () => {
-        this.pinnedDocs.clearDrop();
         if (!this.touchDragState) return;
+        // clearDrop 会停止共用的滚动动画，文档树滚动重绘时只清除自身的落点标记。
+        if (this.touchDragState.overPinned) {
+            this.pinnedDocs.clearDrop();
+            this.touchDragState.overPinned = false;
+        }
         this.element.querySelectorAll(".dragover__top, .dragover__bottom, .dragover").forEach(el => {
             el.classList.remove("dragover__top", "dragover__bottom", "dragover");
         });

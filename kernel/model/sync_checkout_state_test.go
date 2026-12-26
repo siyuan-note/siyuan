@@ -66,6 +66,7 @@ func TestSyncCheckoutLegacyVerificationProgress(t *testing.T) {
 	task := prepareSyncCheckoutStateTest(t)
 	task.repo = &dejavu.Repo{}
 	util.Langs["en"][509] = "Verifying legacy file records %v/%v"
+	util.Langs["en"][210] = "Verifying cloud data %v/%v"
 	task.message = "Downloading snapshot"
 	ctx := repoProgressContext(task.repo, map[string]any{eventbus.CtxPushMsg: eventbus.CtxPushMsgToNone})
 	for _, count := range []int{0, 8} {
@@ -74,6 +75,13 @@ func TestSyncCheckoutLegacyVerificationProgress(t *testing.T) {
 		state := GetSyncCheckout("", "").Task
 		if state.Message != fmt.Sprintf(Conf.Language(509), count, 8) {
 			t.Fatalf("stale sync stage: %+v", state)
+		}
+	}
+	for _, count := range []int{0, 10, 20} {
+		eventbus.Publish(eventbus.EvtCloudBeforeFixObjects, ctx, count, 20)
+		task.push()
+		if state := GetSyncCheckout("", "").Task; state.Message != fmt.Sprintf(Conf.Language(210), count, 20) {
+			t.Fatalf("stale object verification progress: %+v", state)
 		}
 	}
 }

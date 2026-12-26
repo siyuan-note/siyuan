@@ -36,6 +36,33 @@ test("card creation offers block cards and preserves the question-answer handler
     }
 });
 
+test("block flashcards put creation, management and removal in one menu without changing their scope", () => {
+    const source = readFileSync("src/card/makeCard.ts", "utf8");
+    const code = transpileModule(source.slice(source.indexOf("const flashcardCreationMenuItems"),
+        source.indexOf("export const openFlashcardCreationMenu")).replaceAll("export const", "const") +
+        "\nflashcardBlockMenu(ids, block);", {compilerOptions: {target: ScriptTarget.ES2021}}).outputText;
+    for (const single of [true, false]) {
+        const ids = single ? ["a"] : ["a", "b"];
+        const block = single ? {app: {}, type: "NodeParagraph"} : undefined;
+        const calls: unknown[][] = [];
+        const record = (...args: unknown[]) => { calls.push(args); };
+        const menu: IMenu = runInNewContext(code, {
+            ids, block, window: {siyuan: {languages: {riffCard: "Flashcards", flashcardManageSelectedBlocks: "Selected"}}},
+            openFlashcardV2BlockScope: record, openFlashcardV2ManagementByBlocks: record, confirmFlashcardV2RemovalByBlocks: record,
+        });
+        assert.equal(menu.id, "riffCard");
+        assert.equal(menu.label, "Flashcards");
+        const items = Array.from(menu.submenu).filter(item => !item.ignore);
+        assert.deepEqual(items.map(item => item.id), ["quickMakeCard", ...(single ? [] : ["basic"]), "advanced", "separator_manage",
+            ...(single ? ["flashcardReviewSubtree", "flashcardManageSubtree"] : ["flashcardManageSelectedBlocks"]), "separator_remove", "removeCard"]);
+        for (const item of items.filter(item => item.id.startsWith("flashcard") || item.id === "removeCard")) {
+            item.click(null, null);
+        }
+        assert.deepEqual(calls, single ? [[block.app, "a", block.type, "review"], [block.app, "a", block.type, "manage"], [ids]] :
+            [[ids, "Selected"], [ids]]);
+    }
+});
+
 test("quick creation toggles card sources and reports removal or empty content", () => {
     const source = readFileSync("src/card/makeCard.ts", "utf8");
     const snippet = source.slice(source.indexOf("const createBlockFlashcards"), source.indexOf("const flashcardCreationMenuItems"));

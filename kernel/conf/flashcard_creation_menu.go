@@ -116,3 +116,78 @@ func migrateFlashcardManagementMenu(profile *EntryVisibilityProfile) {
 		profile.Orders[target] = children
 	}
 }
+
+// 合并块标的制卡和管理入口。旧父菜单隐藏时，其子项不能随另一组操作一起显示。
+func migrateBlockFlashcardMenu(profile *EntryVisibilityProfile) {
+	for _, parent := range []string{"gutter.single", "gutter.multi"} {
+		target := parent + ".riffCard"
+		multi := parent == "gutter.multi"
+		managed := []string{"flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"}
+		previous := []string{"addToDeck", "flashcardManagement"}
+		if multi {
+			managed = []string{"flashcardManageSelectedBlocks", "removeCard"}
+			previous = append([]string{"addToDeck"}, managed...)
+		}
+		var order, actions []string
+		inserted := false
+		for _, key := range profile.Orders[parent] {
+			if !slices.Contains(previous, key) {
+				order = append(order, key)
+				continue
+			}
+			if !inserted {
+				order = append(order, "riffCard")
+				inserted = true
+			}
+			if multi && slices.Contains(managed, key) {
+				actions = append(actions, key)
+			}
+		}
+		if inserted {
+			profile.Orders[parent] = order
+		}
+		defaultVisible := profile.Defaults != EntryVisibilityProfileSimple
+		visible := false
+		move := func(group string, keys []string) {
+			path := parent
+			enabled := true
+			if group != "" {
+				path += "." + group
+				var ok bool
+				if enabled, ok = profile.Entries[path]; !ok {
+					enabled = defaultVisible
+				}
+				delete(profile.Entries, path)
+			}
+			for _, key := range keys {
+				old := path + "." + key
+				child, ok := profile.Entries[old]
+				if !ok {
+					child = defaultVisible
+				}
+				child = enabled && child
+				visible = visible || child
+				if ok || !enabled && defaultVisible {
+					profile.Entries[target+"."+key] = child
+					delete(profile.Entries, old)
+				}
+			}
+		}
+		move("addToDeck", []string{"quickMakeCard", "basic", "advanced"})
+		if multi {
+			move("", managed)
+		} else {
+			move("flashcardManagement", managed)
+			actions = profile.Orders[parent+".flashcardManagement"]
+		}
+		children := append(profile.Orders[parent+".addToDeck"], actions...)
+		if len(children) > 0 {
+			profile.Orders[target] = children
+		}
+		delete(profile.Orders, parent+".addToDeck")
+		delete(profile.Orders, parent+".flashcardManagement")
+		if visible != defaultVisible {
+			profile.Entries[target] = visible
+		}
+	}
+}

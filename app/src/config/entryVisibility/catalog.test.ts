@@ -1587,7 +1587,7 @@ test("the built-in Markdown asset action has a stable nested link menu identity"
 
 test("card creation submenu includes block cards and follows its parent profile", () => {
     const paths = getEntryPaths().filter(path => path.endsWith(".addToDeck"));
-    assert.equal(paths.length, 5);
+    assert.equal(paths.length, 3);
     for (const path of paths) {
         const parent = getEntryCatalogNode(path);
         const children = getEntryCatalogChildren(path);
@@ -1629,17 +1629,22 @@ test("workspace and document flashcard menus give global and scoped actions sepa
         ["spaceRepetition", "flashcardSessionMode", "manage", "statistics", "flashcardScopeSettings"]);
 });
 
-test("block menus place removal after the other flashcard actions", () => {
-    const entries = getEntryCatalogChildren("gutter.single").map(item => item.key);
-    const source = entries.indexOf("addToDeck");
-    assert.ok(source >= 0);
-    assert.deepEqual(entries.slice(source + 1, source + 3), ["flashcardManagement", "separator_5"]);
-    const path = "gutter.single.flashcardManagement";
-    assert.equal(getEntryCatalogNode(path).simple, false);
-    const actions = getEntryCatalogChildren(path);
-    assert.deepEqual(actions.map(item => item.key), ["flashcardReviewSubtree", "flashcardManageSubtree", "removeCard"]);
-    assert.ok(actions.every(item => !item.simple && item.type === "entry"));
-    assert.deepEqual(getEntryCatalogChildren("gutter.multi").map(item => item.key).slice(-3),
-        ["flashcardManageSelectedBlocks", "addToDeck", "removeCard"]);
-    assert.equal(getEntryCatalogNode("gutter.multi.flashcardReviewSubtree"), undefined);
+test("block flashcards share one menu with creation, scope actions and removal separated", () => {
+    for (const scope of ["single", "multi"]) {
+        const parent = "gutter." + scope;
+        const path = parent + ".riffCard";
+        const entries = getEntryCatalogChildren(parent).map(item => item.key);
+        assert.ok(!entries.some(key => ["addToDeck", "flashcardManagement", "flashcardManageSelectedBlocks", "removeCard"].includes(key)));
+        assert.equal(entries.filter(key => key === "riffCard").length, 1);
+        assert.equal(getEntryCatalogNode(path).simple, false);
+        const actions = getEntryCatalogChildren(path);
+        assert.deepEqual(actions.map(item => item.key), ["quickMakeCard", "basic", "advanced", "separator_manage",
+            ...(scope === "single" ? ["flashcardReviewSubtree", "flashcardManageSubtree"] : ["flashcardManageSelectedBlocks"]),
+            "separator_remove", "removeCard"]);
+        for (const item of actions) {
+            assert.equal(item.type, item.key.startsWith("separator_") ? "separator" : "entry");
+            if (item.type === "entry") { assert.equal(item.simple, false); }
+            assert.equal(getEntryParentPath(path + "." + item.key), path);
+        }
+    }
 });

@@ -29,25 +29,44 @@ test("pre-v8 visibility and ordering follow block flashcards into the card creat
         orders: {"gutter.single": ["plugin:before", "quickMakeCard", "addToDeck", "removeCard"],
             "gutter.multi": ["plugin:before", "quickMakeCard", "removeCard"]},
     }, 7, {});
-    assert.deepEqual(imported.entries, {"gutter.single.addToDeck": true, "gutter.single.addToDeck.quickMakeCard": true,
-        "gutter.single.addToDeck.basic": false, "gutter.single.addToDeck.advanced": false, "gutter.multi.addToDeck.quickMakeCard": false});
-    assert.deepEqual(imported.orders, {"gutter.single": ["plugin:before", "addToDeck", "flashcardManagement"],
-        "gutter.single.flashcardManagement": ["removeCard"],
-        "gutter.multi": ["plugin:before", "addToDeck", "removeCard"]});
-    assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 8, {}), imported);
+    assert.deepEqual(imported.entries, {"gutter.single.riffCard.quickMakeCard": true,
+        "gutter.single.riffCard.basic": false, "gutter.single.riffCard.advanced": false, "gutter.multi.riffCard.quickMakeCard": false});
+    assert.deepEqual(imported.orders, {"gutter.single": ["plugin:before", "riffCard"],
+        "gutter.single.riffCard": ["removeCard"], "gutter.multi": ["plugin:before", "riffCard"],
+        "gutter.multi.riffCard": ["removeCard"]});
+    assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 10, {}), imported);
 });
 
 test("block flashcard actions keep hidden entries, custom order and plugin slots", () => {
     const parent = "gutter.single";
-    const target = parent + ".flashcardManagement";
+    const target = parent + ".riffCard";
     const imported = normalizeEntryVisibilityImportProfile({name: "Custom", defaults: "simple",
         entries: {"gutter.single.removeCard": false, "gutter.single.flashcardReviewSubtree": true},
         orders: {[parent]: ["removeCard", "plugin:missing", "flashcardReviewSubtree", "addToDeck", "flashcardManageSubtree"]},
     }, 8, {});
     assert.deepEqual(imported.entries, {[target]: true, [target + ".removeCard"]: false, [target + ".flashcardReviewSubtree"]: true});
-    assert.deepEqual(imported.orders, {[parent]: ["flashcardManagement", "plugin:missing", "addToDeck"],
+    assert.deepEqual(imported.orders, {[parent]: ["riffCard", "plugin:missing"],
         [target]: ["removeCard", "flashcardReviewSubtree", "flashcardManageSubtree"]});
-    assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 9, {}), imported);
+    assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 10, {}), imported);
+});
+
+test("version 9 block menus preserve disabled groups and both sets of child orders", () => {
+    const imported = normalizeEntryVisibilityImportProfile({name: "Custom", defaults: "full", entries: {
+        "gutter.single.flashcardManagement": false, "gutter.single.flashcardManagement.removeCard": true,
+        "gutter.multi.addToDeck": false, "gutter.multi.removeCard": false, "document.title.riffCard.addToDeck": false,
+    }, orders: {"gutter.single": ["addToDeck", "plugin:missing", "flashcardManagement"],
+        "gutter.single.addToDeck": ["advanced", "quickMakeCard"], "gutter.single.flashcardManagement": ["removeCard", "flashcardReviewSubtree"],
+        "gutter.multi": ["removeCard", "plugin:missing", "addToDeck", "flashcardManageSelectedBlocks"]}}, 9, {});
+    assert.deepEqual(imported.entries, {
+        "gutter.single.riffCard.flashcardReviewSubtree": false, "gutter.single.riffCard.flashcardManageSubtree": false,
+        "gutter.single.riffCard.removeCard": false, "gutter.multi.riffCard.quickMakeCard": false,
+        "gutter.multi.riffCard.basic": false, "gutter.multi.riffCard.advanced": false,
+        "gutter.multi.riffCard.removeCard": false, "document.title.riffCard.addToDeck": false,
+    });
+    assert.deepEqual(imported.orders, {"gutter.single": ["riffCard", "plugin:missing"],
+        "gutter.single.riffCard": ["advanced", "quickMakeCard", "removeCard", "flashcardReviewSubtree"],
+        "gutter.multi": ["riffCard", "plugin:missing"], "gutter.multi.riffCard": ["removeCard", "flashcardManageSelectedBlocks"]});
+    assert.deepEqual(normalizeEntryVisibilityImportProfile(imported, 10, {}), imported);
 });
 
 test("version 7 profiles preserve sparse defaults and old profiles remain independent", () => {

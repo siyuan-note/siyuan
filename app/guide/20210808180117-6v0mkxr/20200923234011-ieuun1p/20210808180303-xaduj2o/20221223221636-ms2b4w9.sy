@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261226142921"
 	},
 	"Children": [
 		{
@@ -1509,7 +1509,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205120000-1d24ce3",
-				"updated": "20261226112200"
+				"updated": "20261226142921"
 			},
 			"Children": [
 				{
@@ -1523,7 +1523,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " before the countdown ends updates the schedule based on the time you actually answer."
+					"Data": " before the countdown ends updates the schedule based on the time you actually answer. To start a new round, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Next round"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to end the current round and pick eligible cards from the same scope. Daily limits still apply."
 				}
 			]
 		},

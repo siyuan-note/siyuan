@@ -7,7 +7,7 @@
 		"id": "20221223221501-mops33i",
 		"title": "閃卡",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261226142921"
 	},
 	"Children": [
 		{
@@ -1513,7 +1513,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205120000-683d4d6",
-				"updated": "20261226112200"
+				"updated": "20261226142921"
 			},
 			"Children": [
 				{
@@ -1527,7 +1527,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，排程會依實際作答時間更新。"
+					"Data": "，排程會依實際作答時間更新。若想換一批卡片，選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "下一輪"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可結束本輪，依原範圍重新選取符合條件的卡片。每日限額仍然有效。"
 				}
 			]
 		},

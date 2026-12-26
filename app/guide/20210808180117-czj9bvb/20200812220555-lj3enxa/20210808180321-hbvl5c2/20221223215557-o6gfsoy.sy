@@ -7,7 +7,7 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261226140651"
+		"updated": "20261226142921"
 	},
 	"Children": [
 		{
@@ -1513,7 +1513,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261205120000-14aa534",
-				"updated": "20261226112200"
+				"updated": "20261226142921"
 			},
 			"Children": [
 				{
@@ -1527,7 +1527,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，排期会按实际作答时间更新。"
+					"Data": "，排期会按实际作答时间更新。要换一批卡片，选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "下一轮"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 即可结束本轮，按原范围重新选取符合条件的卡片。每日限额仍然有效。"
 				}
 			]
 		},

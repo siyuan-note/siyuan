@@ -1230,7 +1230,7 @@ test("real waiting completion chain clears the previous locate target and invali
             updatePendingEditCount: () => {},
             nextCard: () => assert.fail("not due yet"), Date: {now: () => 1000},
             window: {setInterval: () => 1, siyuan: {config: {readonly: false}, languages: {
-                flashcardRetryWeak: "Retry ${count}", flashcardLearnAhead: "Study ahead",
+                flashcardRetryWeak: "Retry ${count}", flashcardLearnAhead: "Study ahead", nextRound: "Next round",
                 flashcardFinishSession: "Finish", loading: "Loading", flashcardWaitingDue: "Next in ${time}",
             }}},
         };
@@ -1250,6 +1250,7 @@ test("real waiting completion chain clears the previous locate target and invali
         assert.match(front.innerHTML, /card__v2-completion-actions/);
         assert.match(front.innerHTML, /data-type="finish"/);
         assert.equal(front.innerHTML.includes('data-type="learn-ahead"'), Boolean(due));
+        assert.equal(front.innerHTML.includes('data-type="next-round"'), Boolean(due));
         assert.equal(front.innerHTML.includes('data-type="practice-weak"'), Boolean(due));
         assert.equal(label.textContent, due ? "Next in 1:00" : "Loading");
     }
@@ -1260,7 +1261,7 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
     const start = source.indexOf("const sessionCompletionActions =");
     const end = source.indexOf("const sessionContent =", start);
     assert.ok(start > 0 && end > start);
-    const script = transpileModule(`${source.slice(start, end)}\nsessionCompletionContent(mode, weakCount);`, {
+    const script = transpileModule(`${source.slice(start, end)}\nsessionCompletionContent(mode, {weakCount});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText;
     for (const mode of ["normal", "reinforcement"]) {
@@ -1277,13 +1278,14 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
             assert.doesNotMatch(html, /OLD_ALL_DONE/);
             assert.match(html, /data-type="pending-edits"/);
             assert.match(html, /data-type="finish"/);
+            assert.doesNotMatch(html, /data-type="next-round"/);
             assert.doesNotMatch(html, /data-type="undo-review"/);
             assert.equal(html.includes('data-type="practice-weak"'), weakCount > 0);
             assert.equal(html.includes("Practice tip"), weakCount > 0);
         }
     }
     const blocked = runInNewContext(transpileModule(`${source.slice(start, end)}
-        sessionCompletionContent("normal", 0, false, true);`, {
+        sessionCompletionContent("normal", {conflictBlocked: true});`, {
         compilerOptions: {target: ScriptTarget.ES2021},
     }).outputText, {escapeHtml, window: {siyuan: {languages: {
         flashcardManageCards: "Manage <cards>", conflict: "Conflict", flashcardReviewConflictBlocked: "Blocked. See ${path}",
@@ -1291,10 +1293,72 @@ test("v2 completion explains normal eligibility and keeps the finish and practic
     }}}}) as string;
     assert.ok(blocked.includes(escapeHtml("Blocked. See Manage <cards> - Conflict")));
     assert.doesNotMatch(blocked, /Empty|Rules/);
-    assert.match(source, /sessionCompletionContent\(options.reviewMode, 0, initiallyLimited, conflictBlocked\)/);
+    for (const limited of [false, true]) {
+        const completed = runInNewContext(transpileModule(`${source.slice(start, end)}
+            sessionCompletionContent("normal", {nextRound: true, presetDailyLimited: limited});`, {
+            compilerOptions: {target: ScriptTarget.ES2021},
+        }).outputText, {limited, escapeHtml, window: {siyuan: {languages: {
+            flashcardRoundComplete: "Round complete", flashcardPresetDailyLimited: "Daily limit",
+            flashcardNoEligibleCards: "Empty", flashcardNoEligibleCardsTip: "Rules", nextRound: "Next round",
+        }}}}) as string;
+        assert.ok(completed.includes(limited ? "Daily limit" : "Round complete"));
+        assert.doesNotMatch(completed, /Empty|Rules/);
+        assert.match(completed, /data-type="next-round"/);
+    }
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, \{presetDailyLimited: initiallyLimited, conflictBlocked}\)/);
     assert.match(source, /response\?\.data\?\.migrationLimitConflict && !mount\?\.signal.aborted/);
     assert.match(source, /showMessage\(sessionConflictMessage\(window.siyuan.languages.flashcardMigrationLimitConflict\)/);
-    assert.match(source, /sessionCompletionContent\(options.reviewMode, weakCount, queueHasDailyLimit\(\)\)/);
+    assert.match(source, /sessionCompletionContent\(options.reviewMode, \{weakCount, presetDailyLimited: queueHasDailyLimit\(\), nextRound}\)/);
+});
+
+test("next round ends a resumed review once and reopens the same scope after disposal", async () => {
+    const source = readFileSync("src/card/flashcardV2Session.ts", "utf8");
+    const options = source.slice(source.indexOf("const checkpointOptions ="), source.indexOf("let replacement:"));
+    const start = source.indexOf("const practiceWeak =");
+    const handler = source.slice(start, source.indexOf("if (target.closest('[data-type=\"read-aloud\"]'))", start));
+    const script = transpileModule(`${options}\n() => { ${handler} };`, {
+        compilerOptions: {target: ScriptTarget.ES2021},
+    }).outputText;
+    for (const waiting of [true, false]) {
+        const scope = {reviewMode: "normal", reviewSetIDs: ["a", "b"], normalOrder: "due", query: {version: 1}};
+        const requests: Array<{success: () => void, resolve: () => void}> = [];
+        const reopened: unknown[][] = [];
+        const mount = {};
+        let disposed: () => void;
+        let ended = 0;
+        const context = {
+            app: {}, sessionID: "old", reviewSetID: "deck", name: "Name", options: {...scope, resumeSessionID: "old"},
+            waitingForLearning: waiting, completedPending: !waiting, reinforcement: false,
+            sessionFinished: false, requestPending: false, reviewDisposed: false,
+            window: {siyuan: {config: {readonly: true}}},
+            target: {closest: (selector: string) => selector === '[data-type="next-round"]'},
+            trackReviewWrite: (operation: Promise<void>) => operation,
+            finishSession: (id: string, status: string, success: () => void) => {
+                assert.deepEqual([id, status], ["old", "completed"]);
+                return new Promise<void>(resolve => requests.push({success, resolve}));
+            },
+            emitSessionEnded: () => { ended++; },
+            dialog: {mount, dispose: (callback: () => void) => { disposed = callback; }},
+            openFlashcardV2ReviewSession: (...args: unknown[]) => reopened.push(args.slice(0, 5)),
+        };
+        const click = runInNewContext(script, context);
+        click();
+        assert.equal(requests.length, 0);
+        context.window.siyuan.config.readonly = false;
+        click();
+        click();
+        assert.equal(requests.length, 1);
+        requests[0].resolve();
+        await new Promise(resolve => setImmediate(resolve));
+        assert.equal(typeof disposed, "undefined");
+        click();
+        requests[1].success();
+        requests[1].resolve();
+        assert.equal(ended, 1);
+        assert.equal(reopened.length, 0);
+        disposed();
+        assert.deepEqual(structuredClone(reopened), [[{}, "deck", "Name", scope, mount]]);
+    }
 });
 
 test("undo walks this session's ratings in reverse and retries the same event after a failure", async () => {

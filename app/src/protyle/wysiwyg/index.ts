@@ -3836,6 +3836,7 @@ export class WYSIWYG {
         /// #if MOBILE
         let lastTouchPointerDown = -Infinity;
         let androidTouchDoubleClick = false;
+        let androidWordBlock: HTMLElement;
         const isRecentTouch = (event: MouseEvent) => event.timeStamp >= lastTouchPointerDown &&
             event.timeStamp - lastTouchPointerDown < Constants.TIMEOUT_LONGPRESS;
         const isAndroidTouchDoubleClick = (event: MouseEvent) => event.button === 0 && event.detail === 2 &&
@@ -3870,12 +3871,23 @@ export class WYSIWYG {
             /// #if MOBILE
             // Android WebView 双击选词时会派发无鼠标按钮的 contextmenu，指针类型却是 mouse。
             const mouseContextMenu = event instanceof PointerEvent && event.pointerType === "mouse" &&
-                (event.button !== -1 || !isRecentTouch(event));
+                (event.button !== -1 || (!isRecentTouch(event) && !androidWordBlock));
             if (!event.detail.target && !mouseContextMenu &&
                 selectElements.length === 0 && !isInEmbedBlock(target) && shouldUseNativeTextMenu(target, this.element)) {
-                if (androidTouchDoubleClick && isRecentTouch(event) && getMobileWordSelection(target)) {
-                    // 保留 WebView 已建立的选区，由后续 dblclick 显示思源工具栏。
+                const word = getMobileWordSelection(target);
+                if (word && word.nodeElement === androidWordBlock) {
+                    // 原生分词完成和拖动选择手柄后 WebView 会再次请求菜单，此时直接使用实时选区。
                     event.preventDefault();
+                    protyle.toolbar.range = word.range;
+                    contentMenu(protyle, word.nodeElement);
+                    return;
+                }
+                if (word && androidTouchDoubleClick && isRecentTouch(event)) {
+                    androidWordBlock = word.nodeElement;
+                    // 放行首次分词请求，由 WebView 调整选区，避免脚本替换选区后丢失手柄。
+                    if (!event.isTrusted || protyle.disabled || !expandAndroidWordSelection(word.nodeElement, true)) {
+                        event.preventDefault();
+                    }
                     return;
                 }
                 // 长按沿用系统文字菜单和选择手柄。
@@ -4142,6 +4154,7 @@ export class WYSIWYG {
             /// #if MOBILE
             lastTouchPointerDown = event.pointerType === "touch" ? event.timeStamp : -Infinity;
             androidTouchDoubleClick = false;
+            androidWordBlock = undefined;
             /// #endif
             clearTouchBlockSelection(protyle, event);
             if (getSelection().rangeCount > 0) {
@@ -5037,7 +5050,11 @@ export class WYSIWYG {
             const wordSelection = getMobileWordSelection(target);
             if (wordSelection && !isAndroidWordSelectionPending(wordSelection.nodeElement)) {
                 const {nodeElement, range} = wordSelection;
-                protyle.toolbar.range = expandAndroidWordSelection(nodeElement) || range;
+                if (isAndroidTouchDoubleClick(event)) {
+                    androidWordBlock = nodeElement;
+                }
+                protyle.toolbar.range = androidWordBlock && window.JSAndroid?.prepareWordSelection ? range :
+                    expandAndroidWordSelection(nodeElement) || range;
                 contentMenu(protyle, nodeElement);
             }
             /// #endif

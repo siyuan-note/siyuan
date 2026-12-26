@@ -277,11 +277,17 @@ body.body--harmony {
   }
 }
 
-:root[data-harmony-window-controls="movable"] .body--harmony #toolbar >
-#drag:not(.fn__hidden):not([data-topbar-reordering="true"]) ~ .toolbar__window-gap {
-  display: block;
-  flex: 0 0 24px;
-  align-self: stretch;
+:root[data-harmony-window-controls="movable"] .body--harmony #toolbar {
+  > #drag:not(.fn__hidden) ~ .toolbar__window-gap {
+    display: block;
+    flex: 0 0 24px;
+    align-self: stretch;
+  }
+
+  // 鼠标按下时就会准备排序。只清零拖动区域的高度，避免右侧按钮在松开前移位。
+  > #drag[data-topbar-reordering="true"] ~ .toolbar__window-gap {
+    height: 0;
+  }
 }
 
 .toolbar {

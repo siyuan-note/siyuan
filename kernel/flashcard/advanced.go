@@ -113,6 +113,7 @@ type AdvancedClozeGroup struct {
 
 // AdvancedInlineOcclusion 将内容中的稳定文本标记映射到卡源挖空。
 type AdvancedInlineOcclusion struct {
+	JoinPrevious bool   `json:"joinPrevious,omitempty"`
 	ID           string `json:"id"`
 	BlockID      string `json:"blockID"`
 	DisplayOrder int    `json:"displayOrder"`
@@ -650,7 +651,7 @@ func (request *AdvancedSourceRequest) validateDraft() error {
 			return err
 		}
 		if err := validateAdvancedInlineOcclusions(request.BlockIDs, request.InlineOcclusions,
-			request.ClozeGroups); err != nil {
+			request.ClozeGroups, false); err != nil {
 			return err
 		}
 	case AdvancedModeOrderedSingle, AdvancedModeOrderedCards:
@@ -658,7 +659,7 @@ func (request *AdvancedSourceRequest) validateDraft() error {
 			request.DistractorQuery != nil || request.DynamicDistractors != 0 || request.RandomizeOptions {
 			return errors.New("ordered flashcard mode must not contain cloze, image or choice configuration")
 		}
-		if err := validateAdvancedInlineOcclusions(request.BlockIDs, request.InlineOcclusions, nil); err != nil {
+		if err := validateAdvancedInlineOcclusions(request.BlockIDs, request.InlineOcclusions, nil, true); err != nil {
 			return err
 		}
 	case AdvancedModeImageOcclusion:
@@ -790,7 +791,7 @@ func validateAdvancedClozeGroups(blockIDs, contextBlockIDs []string, groups []Ad
 }
 
 func validateAdvancedInlineOcclusions(blockIDs []string, occlusions []AdvancedInlineOcclusion,
-	groups []AdvancedClozeGroup) error {
+	groups []AdvancedClozeGroup, ordered bool) error {
 	if len(occlusions) == 0 {
 		for _, group := range groups {
 			if len(group.OcclusionIDs) != 0 {
@@ -802,7 +803,11 @@ func validateAdvancedInlineOcclusions(blockIDs []string, occlusions []AdvancedIn
 	availableBlocks := stringSet(blockIDs)
 	occlusionIDs := map[string]struct{}{}
 	orders := map[int]struct{}{}
-	for _, occlusion := range occlusions {
+	for index, occlusion := range occlusions {
+		if occlusion.JoinPrevious && (!ordered || index == 0 || occlusions[index-1].BlockID != occlusion.BlockID ||
+			occlusions[index-1].DisplayOrder+1 != occlusion.DisplayOrder) {
+			return errors.New("only consecutive ordered inline occlusions in the same block may share a step")
+		}
 		if strings.TrimSpace(occlusion.ID) == "" || strings.TrimSpace(occlusion.BlockID) == "" ||
 			occlusion.DisplayOrder < 0 {
 			return errors.New("advanced inline occlusion identity, block and order are required")
@@ -901,12 +906,18 @@ func buildAdvancedSource(request AdvancedSourceRequest) (CardSource, []CardSourc
 				}
 			}
 		} else {
-			ordered.Steps = make([]OrderedStep, len(request.InlineOcclusions))
-			for index, occlusion := range request.InlineOcclusions {
-				ordered.Steps[index] = OrderedStep{
+			ordered.Steps = make([]OrderedStep, 0, len(request.InlineOcclusions))
+			for _, occlusion := range request.InlineOcclusions {
+				// 同一步保留各段独立的标记 ID，步骤身份始终由首段决定。
+				if occlusion.JoinPrevious {
+					last := &ordered.Steps[len(ordered.Steps)-1]
+					last.OcclusionIDs = append(last.OcclusionIDs, occlusion.ID)
+					continue
+				}
+				ordered.Steps = append(ordered.Steps, OrderedStep{
 					ID:           DeterministicID("advanced-ordered-step", request.SourceID, occlusion.ID),
 					DisplayOrder: occlusion.DisplayOrder, OcclusionIDs: []string{occlusion.ID}, RevealBehavior: "append",
-				}
+				})
 			}
 		}
 		config = ordered

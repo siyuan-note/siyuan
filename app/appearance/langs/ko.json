@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "선택한 태그와 하위 태그",
 	"flashcardInheritedPreset": "상속: ${name}",
 	"flashcardInheritedPresetTip": "카드 소스의 사전 설정을 상속합니다. 다른 사전 설정을 선택하면 이 카드에만 적용됩니다.",
-	"flashcardDraftPreviewUnsupported": "플러그인, 동적 오답 선택지 및 본문에 아직 저장하지 않은 새 빈칸 표시는 초안 미리보기를 지원하지 않습니다.",
+	"flashcardDraftPreviewUnsupported": "플러그인과 동적 오답 선택지는 초안 미리보기를 지원하지 않습니다",
 	"flashcardConflictMissingValue": "이 버전에 없음",
 	"flashcardSuspendUntilResumed": "수동으로 재개할 때까지 복습 중단",
 	"flashcardResumeReview": "복습 재개",

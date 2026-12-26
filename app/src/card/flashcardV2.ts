@@ -82,6 +82,7 @@ import {flashcardV2FlagColors, flashcardV2FlagIcon, flashcardV2FlagLabel, flashc
 import {
     appendFlashcardV2ClozeTargets,
     flashcardV2MarkUpdates,
+    flashcardV2OrderedOcclusions,
     prepareFlashcardV2InlineOcclusions,
     type IFlashcardV2InlineOcclusion,
 } from "./flashcardV2Occlusion";
@@ -7437,7 +7438,6 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         imageMode && !imageEditor?.hasShapes() ||
                         choiceMode && !choices?.correctOptionIndexes().length;
                     const unavailable = modeElement.value.startsWith("plugin:") || choiceMode && dynamicChoice?.checked ||
-                        usesInlineMarks(modeElement.value) && hasUnwrittenMarks() ||
                         imageMode && imageEditor?.getConfig().assetID !== persistedImageAsset;
                     previewButton.disabled = buttons[1].disabled || previewButton.dataset.busy === "true" || unavailable;
                     previewButton.title = unavailable ? window.siyuan.languages.flashcardDraftPreviewUnsupported : "";
@@ -7642,7 +7642,6 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                     })) : undefined;
                     if (preview && (mode.startsWith("plugin:") ||
                         (mode === "choiceSingle" || mode === "choiceMultiple") && dynamicChoice?.checked ||
-                        usesInlineMarks(mode) && hasUnwrittenMarks() ||
                         mode === "imageOcclusion" && imageEditor.getConfig().assetID !== persistedImageAsset)) {
                         showMessage(window.siyuan.languages.flashcardDraftPreviewUnsupported);
                         return;
@@ -7666,9 +7665,10 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         blockIDs: mode === "imageOcclusion" ? [imageSource.blockID] : selectedIDs(),
                         contextBlockIDs: contextBlockIDs.length ? contextBlockIDs : undefined,
                         clozeGroups,
-                        inlineOcclusions: usesInlineMarks(mode) && clozeTargets.length > 0 ?
+                        inlineOcclusions: !usesInlineMarks(mode) || !clozeTargets.length ? undefined : mode === "cloze" ?
                             clozeTargets.map(({id, blockID, displayOrder}) => ({id, blockID, displayOrder})) :
-                            undefined,
+                            flashcardV2OrderedOcclusions(clozeTargets, preparedInline.previousIDs,
+                                edit ? edit.generationConfig.steps || [] : undefined),
                         imageConfig: mode === "imageOcclusion" ? imageEditor.getConfig() : undefined,
                         correctOptionIndexes: mode === "choiceSingle" || mode === "choiceMultiple" ?
                             choices.correctOptionIndexes() :
@@ -7698,7 +7698,9 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                         previewButton.dataset.busy = "true";
                         previewButton.disabled = true;
                         void draftPreview.run(async () => {
-                            const request = {...payload};
+                            const pending = payload.inlineOcclusions?.map(mark => mark.id).filter(id =>
+                                preparedInline.pending.has(id) || clozePending && id === clozeDraft.occlusionID);
+                            const request = {...payload, pendingInlineOcclusionIDs: pending?.length ? pending : undefined};
                             delete request.expectedRevisionID;
                             delete request.reviewSetIDs;
                             let result: {models: ReturnType<typeof readFlashcardV2RenderModel>[], doms: Record<string, string>};
@@ -7706,8 +7708,24 @@ ${edit ? "" : `<label class="b3-label b3-label--inner card__v2-advanced-field">
                             await fetchPost("/api/flashcard/previewAdvancedSource", request, (response) => {
                                 result = {models: response.data.models.map(readFlashcardV2RenderModel), doms: response.data.doms};
                             }, undefined, () => { failed = true; }, undefined, 30000);
+                            if (result && pending?.length) {
+                                let snapshots = result.doms;
+                                if (clozePending) {
+                                    const id = clozeDraft.blockID;
+                                    if (!clozeDraft.isCurrent() || snapshots[id] !== doms[id]) {
+                                        return {changed: true};
+                                    }
+                                    snapshots = {...snapshots, [id]: clozeDraft.dom};
+                                }
+                                result.doms = preparedInline.previewDOMs(new Set(pending), snapshots);
+                                if (!result.doms) { return {changed: true}; }
+                            }
                             return {result, failed};
-                        }, ({result, failed}) => {
+                        }, ({result, failed, changed}) => {
+                            if (changed) {
+                                showMessage(window.siyuan.languages.flashcardMarksChanged);
+                                return;
+                            }
                             if (failed) {
                                 showMessage(window.siyuan.languages.flashcardLoadFailed);
                                 return;

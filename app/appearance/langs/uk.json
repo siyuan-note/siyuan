@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Вибраний тег і вкладені теги",
 	"flashcardInheritedPreset": "Успадкувати: ${name}",
 	"flashcardInheritedPresetTip": "Успадкувати налаштування джерела картки. Інший набір налаштувань застосовується лише до цієї картки.",
-	"flashcardDraftPreviewUnsupported": "Перегляд чернетки недоступний для плагінів, динамічних хибних варіантів і нових позначок пропусків, ще не збережених у тексті.",
+	"flashcardDraftPreviewUnsupported": "Перегляд чернетки недоступний для плагінів і динамічних хибних варіантів",
 	"flashcardConflictMissingValue": "Відсутнє в цій версії",
 	"flashcardSuspendUntilResumed": "Призупинити до ручного відновлення",
 	"flashcardResumeReview": "Відновити повторення",

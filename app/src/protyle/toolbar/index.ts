@@ -484,7 +484,7 @@ export class Toolbar {
             block.closest(".protyle-wysiwyg") !== protyle.wysiwyg.element) {
             return;
         }
-        if (![...block.querySelectorAll('[data-occlusion-id], [contenteditable="false"]:not(.protyle-attr)')]
+        if (![...block.querySelectorAll('[data-type~="mark"][data-occlusion-id], [contenteditable="false"]:not(.protyle-attr)')]
             .some(element => range.intersectsNode(element))) {
             return block;
         }
@@ -1233,6 +1233,9 @@ export class Toolbar {
                             item.style.unicodeBidi = "";
                         }
                         item.setAttribute("data-type", types.join(" "));
+                        if (!types.includes("mark")) {
+                            delete item.dataset.occlusionId;
+                        }
                         if (hasSemanticInlineType(types.join(" "))) {
                             setSemanticInlineElementMarker(item, "canonical");
                         } else if (wasSemanticInline) {
@@ -1324,6 +1327,10 @@ export class Toolbar {
                                 types.splice(i, 1);
                                 i--;
                             }
+                        }
+                        // 旧数据取消标记后可能仍带有挖空 ID，重新标记时不能把文字加回原卡。
+                        if (type === "mark" && !types.includes("mark")) {
+                            delete item.dataset.occlusionId;
                         }
                         if (!types.includes("img")) {
                             types.push(type);

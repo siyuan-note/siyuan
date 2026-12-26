@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Ausgewähltes Tag und Untertags",
 	"flashcardInheritedPreset": "Übernehmen: ${name}",
 	"flashcardInheritedPresetTip": "Die Voreinstellung der Kartenquelle übernehmen. Eine andere Voreinstellung gilt nur für diese Karte.",
-	"flashcardDraftPreviewUnsupported": "Die Entwurfsvorschau unterstützt keine Plugins, dynamischen Ablenkantworten oder neuen, noch nicht im Text gespeicherten Lückenmarkierungen.",
+	"flashcardDraftPreviewUnsupported": "Die Entwurfsvorschau unterstützt keine Plugins oder dynamischen Ablenkantworten",
 	"flashcardConflictMissingValue": "In dieser Version nicht vorhanden",
 	"flashcardSuspendUntilResumed": "Bis zur manuellen Fortsetzung aussetzen",
 	"flashcardResumeReview": "Wiederholung fortsetzen",

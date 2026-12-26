@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "此標籤及子標籤",
 	"flashcardInheritedPreset": "繼承：${name}",
 	"flashcardInheritedPresetTip": "繼承卡片來源預設；選擇其他預設僅覆寫此卡。",
-	"flashcardDraftPreviewUnsupported": "外掛、動態干擾選項及尚未儲存至正文的新挖空標記暫不支援草稿預覽。",
+	"flashcardDraftPreviewUnsupported": "外掛和動態干擾選項暫不支援草稿預覽",
 	"flashcardConflictMissingValue": "此版本未設定此欄位",
 	"flashcardSuspendUntilResumed": "暫停複習，直到手動恢復",
 	"flashcardResumeReview": "恢復複習",

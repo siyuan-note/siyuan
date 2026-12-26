@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "選択したタグと子タグ",
 	"flashcardInheritedPreset": "継承：${name}",
 	"flashcardInheritedPresetTip": "カードソースのプリセットを継承します。別のプリセットを選ぶと、このカードだけに適用されます。",
-	"flashcardDraftPreviewUnsupported": "プラグイン、動的な誤答選択肢、本文に未保存の新しい穴埋めマークは下書きプレビューに未対応です。",
+	"flashcardDraftPreviewUnsupported": "プラグインと動的な誤答選択肢は下書きプレビューに未対応です",
 	"flashcardConflictMissingValue": "このバージョンにはありません",
 	"flashcardSuspendUntilResumed": "手動で再開するまで復習を停止",
 	"flashcardResumeReview": "復習を再開",

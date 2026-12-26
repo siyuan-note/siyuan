@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Selected tag and subtags",
 	"flashcardInheritedPreset": "Inherit: ${name}",
 	"flashcardInheritedPresetTip": "Inherit the source preset. Selecting another preset overrides it for this card only.",
-	"flashcardDraftPreviewUnsupported": "Draft preview is unavailable for plugins, dynamic distractors, or new inline marks that have not been saved.",
+	"flashcardDraftPreviewUnsupported": "Draft preview is unavailable for plugins and dynamic distractors",
 	"flashcardConflictMissingValue": "Not present in this version",
 	"flashcardSuspendUntilResumed": "Suspend until manually resumed",
 	"flashcardResumeReview": "Resume reviewing",

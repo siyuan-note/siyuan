@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Etiqueta selecionada e subetiquetas",
 	"flashcardInheritedPreset": "Herdar: ${name}",
 	"flashcardInheritedPresetTip": "Herdar a predefinição da fonte. Outra predefinição a substitui apenas para este cartão.",
-	"flashcardDraftPreviewUnsupported": "A prévia do rascunho não oferece suporte a plugins, distratores dinâmicos ou novas marcações de lacunas ainda não salvas no texto.",
+	"flashcardDraftPreviewUnsupported": "A prévia do rascunho não oferece suporte a plugins nem a distratores dinâmicos",
 	"flashcardConflictMissingValue": "Ausente nesta versão",
 	"flashcardSuspendUntilResumed": "Suspender até retomar manualmente",
 	"flashcardResumeReview": "Retomar revisão",

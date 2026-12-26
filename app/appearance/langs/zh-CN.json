@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "此标签及子标签",
 	"flashcardInheritedPreset": "继承：${name}",
 	"flashcardInheritedPresetTip": "继承卡源预设；选择其他预设仅覆盖此卡。",
-	"flashcardDraftPreviewUnsupported": "插件、动态干扰项及尚未保存到正文的新挖空标记暂不支持草稿预览。",
+	"flashcardDraftPreviewUnsupported": "插件和动态干扰项暂不支持草稿预览",
 	"flashcardConflictMissingValue": "此版本未设置此字段",
 	"flashcardSuspendUntilResumed": "暂停复习，直到手动恢复",
 	"flashcardResumeReview": "恢复复习",

@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Etiqueta seleccionada y subetiquetas",
 	"flashcardInheritedPreset": "Heredar: ${name}",
 	"flashcardInheritedPresetTip": "Heredar el preajuste de la fuente. Otro preajuste solo lo sustituye para esta tarjeta.",
-	"flashcardDraftPreviewUnsupported": "La vista previa del borrador no admite complementos, distractores dinámicos ni nuevas marcas de huecos aún no guardadas en el texto.",
+	"flashcardDraftPreviewUnsupported": "La vista previa del borrador no admite complementos ni distractores dinámicos",
 	"flashcardConflictMissingValue": "No está presente en esta versión",
 	"flashcardSuspendUntilResumed": "Suspender hasta reanudar manualmente",
 	"flashcardResumeReview": "Reanudar el repaso",

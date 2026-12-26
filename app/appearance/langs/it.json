@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Tag selezionato e sottotag",
 	"flashcardInheritedPreset": "Eredita: ${name}",
 	"flashcardInheritedPresetTip": "Eredita la preimpostazione della fonte. Un’altra preimpostazione la sostituisce solo per questa scheda.",
-	"flashcardDraftPreviewUnsupported": "L’anteprima della bozza non supporta plugin, distrattori dinamici o nuovi marcatori di omissione non ancora salvati nel testo.",
+	"flashcardDraftPreviewUnsupported": "L’anteprima della bozza non supporta i plugin né i distrattori dinamici",
 	"flashcardConflictMissingValue": "Non presente in questa versione",
 	"flashcardSuspendUntilResumed": "Sospendi fino alla ripresa manuale",
 	"flashcardResumeReview": "Riprendi il ripasso",

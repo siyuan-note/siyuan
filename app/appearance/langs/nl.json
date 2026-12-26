@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Geselecteerde tag en subtags",
 	"flashcardInheritedPreset": "Overnemen: ${name}",
 	"flashcardInheritedPresetTip": "Neem de voorinstelling van de kaartbron over. Een andere voorinstelling vervangt deze alleen voor deze kaart.",
-	"flashcardDraftPreviewUnsupported": "Conceptvoorbeelden zijn niet beschikbaar voor plug-ins, dynamische afleiders of nieuwe invulmarkeringen die nog niet in de tekst zijn opgeslagen.",
+	"flashcardDraftPreviewUnsupported": "Conceptvoorbeelden zijn niet beschikbaar voor plug-ins en dynamische afleiders",
 	"flashcardConflictMissingValue": "Niet aanwezig in deze versie",
 	"flashcardSuspendUntilResumed": "Opschorten tot handmatig hervat",
 	"flashcardResumeReview": "Herhalen hervatten",

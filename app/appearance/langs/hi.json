@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "चुना गया टैग और उपटैग",
 	"flashcardInheritedPreset": "विरासत में लें: ${name}",
 	"flashcardInheritedPresetTip": "कार्ड स्रोत का प्रीसेट अपनाएँ। दूसरा प्रीसेट चुनने पर केवल इस कार्ड के लिए यह बदलता है।",
-	"flashcardDraftPreviewUnsupported": "प्लगइन, डायनेमिक गलत विकल्पों या टेक्स्ट में अभी तक सेव न किए गए नए रिक्त स्थान चिह्नों के लिए ड्राफ़्ट पूर्वावलोकन उपलब्ध नहीं है।",
+	"flashcardDraftPreviewUnsupported": "प्लगइन और डायनेमिक गलत विकल्पों के लिए ड्राफ़्ट पूर्वावलोकन उपलब्ध नहीं है",
 	"flashcardConflictMissingValue": "इस संस्करण में मौजूद नहीं है",
 	"flashcardSuspendUntilResumed": "मैन्युअल रूप से फिर शुरू करने तक रोकें",
 	"flashcardResumeReview": "दोहराना फिर शुरू करें",

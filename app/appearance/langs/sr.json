@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Изабрана ознака и подознаке",
 	"flashcardInheritedPreset": "Наследи: ${name}",
 	"flashcardInheritedPresetTip": "Наследи подешавање извора картице. Друго подешавање га замењује само за ову картицу.",
-	"flashcardDraftPreviewUnsupported": "Преглед нацрта није доступан за додатке, динамичке нетачне одговоре или нове ознаке празнина које још нису сачуване у тексту.",
+	"flashcardDraftPreviewUnsupported": "Преглед нацрта није доступан за додатке и динамичке нетачне одговоре",
 	"flashcardConflictMissingValue": "Није присутно у овој верзији",
 	"flashcardSuspendUntilResumed": "Паузирај до ручног наставка",
 	"flashcardResumeReview": "Настави понављање",

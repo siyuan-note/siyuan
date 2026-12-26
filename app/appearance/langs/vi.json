@@ -466,7 +466,7 @@
 	"flashcardTagWithChildren": "Thẻ gắn đã chọn và các thẻ con",
 	"flashcardInheritedPreset": "Kế thừa: ${name}",
 	"flashcardInheritedPresetTip": "Dùng cấu hình lịch ôn của nguồn. Nếu chọn cấu hình khác, lựa chọn đó chỉ áp dụng cho thẻ này",
-	"flashcardDraftPreviewUnsupported": "Không thể xem trước bản nháp đối với plugin, phương án nhiễu động hoặc dấu nội tuyến mới chưa lưu",
+	"flashcardDraftPreviewUnsupported": "Không thể xem trước bản nháp có plugin hoặc phương án nhiễu động",
 	"flashcardConflictMissingValue": "Không có trong phiên bản này",
 	"flashcardSuspendUntilResumed": "Tạm ngừng cho đến khi tiếp tục thủ công",
 	"flashcardResumeReview": "Tiếp tục ôn tập",

@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Wybrany tag i podtagi",
 	"flashcardInheritedPreset": "Dziedzicz: ${name}",
 	"flashcardInheritedPresetTip": "Dziedzicz ustawienia źródła karty. Inny zestaw ustawień zastąpi je tylko dla tej karty.",
-	"flashcardDraftPreviewUnsupported": "Podgląd szkicu nie obsługuje wtyczek, dynamicznych odpowiedzi mylących ani nowych oznaczeń luk niezapisanych jeszcze w tekście.",
+	"flashcardDraftPreviewUnsupported": "Podgląd szkicu nie obsługuje wtyczek ani dynamicznych odpowiedzi mylących",
 	"flashcardConflictMissingValue": "Brak w tej wersji",
 	"flashcardSuspendUntilResumed": "Wstrzymaj do ręcznego wznowienia",
 	"flashcardResumeReview": "Wznów powtórki",

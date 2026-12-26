@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Vald tagg och undertaggar",
 	"flashcardInheritedPreset": "Ärv: ${name}",
 	"flashcardInheritedPresetTip": "Ärv källans förval. Om du väljer ett annat förval åsidosätts det endast för det här kortet.",
-	"flashcardDraftPreviewUnsupported": "Det går inte att förhandsgranska utkast med plugins, dynamiska felalternativ eller nya markeringar i texten som ännu inte har sparats.",
+	"flashcardDraftPreviewUnsupported": "Det går inte att förhandsgranska utkast med insticksprogram eller dynamiska felalternativ",
 	"flashcardConflictMissingValue": "Finns inte i den här versionen",
 	"flashcardSuspendUntilResumed": "Stäng av tills du återupptar manuellt",
 	"flashcardResumeReview": "Återuppta repetition",

@@ -155,7 +155,7 @@ describe("flashcardV2Render", () => {
             ],
         }, {mode: "progressive", stepID: "s2", contextStepIDs: ["s1"]}));
 
-        assert.deepEqual(plan, {steps: [["o2"]], persistent: ["o3"]});
+        assert.deepEqual(plan, {steps: [["o2"]], persistent: [["o3"]]});
     });
 
     it("renders fixed choices in the order frozen by the session", () => {

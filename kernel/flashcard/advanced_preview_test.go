@@ -41,6 +41,38 @@ func TestPreviewAdvancedSourceWithoutStore(t *testing.T) {
 	}
 }
 
+func TestPreviewOrderedInlineSteps(t *testing.T) {
+	for _, mode := range []string{AdvancedModeOrderedSingle, AdvancedModeOrderedCards} {
+		request := AdvancedSourceRequest{SourceID: "draft", Mode: mode, BlockIDs: []string{"a", "b"},
+			InlineOcclusions: []AdvancedInlineOcclusion{
+				{ID: "red", BlockID: "a"}, {ID: "bold", BlockID: "a", DisplayOrder: 1, JoinPrevious: true},
+				{ID: "plain", BlockID: "a", DisplayOrder: 2, JoinPrevious: true}, {ID: "next", BlockID: "b", DisplayOrder: 3},
+			}}
+		models, err := PreviewAdvancedSource(request)
+		if err != nil || len(models) != 1 && mode == AdvancedModeOrderedSingle || len(models) != 2 && mode == AdvancedModeOrderedCards {
+			t.Fatalf("unexpected %s cards: %d %v", mode, len(models), err)
+		}
+		var config OrderedGenerationConfig
+		if err = decodeStrictJSON(models[0].Source.GenerationConfig, &config); err != nil || len(config.Steps) != 2 ||
+			!reflect.DeepEqual(config.Steps[0].OcclusionIDs, []string{"red", "bold", "plain"}) ||
+			config.Steps[0].ID != DeterministicID("advanced-ordered-step", request.SourceID, "red") {
+			t.Fatalf("unexpected steps: %+v %v", config, err)
+		}
+		for _, index := range []int{0, 3} {
+			request.InlineOcclusions[index].JoinPrevious = true
+			if _, err = PreviewAdvancedSource(request); err == nil {
+				t.Fatalf("invalid join at %d", index)
+			}
+			request.InlineOcclusions[index].JoinPrevious = false
+		}
+		request.Mode = AdvancedModeCloze
+		request.ClozeGroups = []AdvancedClozeGroup{{ID: "g", OcclusionIDs: []string{"red", "bold", "plain", "next"}}}
+		if _, err = PreviewAdvancedSource(request); err == nil {
+			t.Fatal("grouped cloze accepted ordered joins")
+		}
+	}
+}
+
 func TestPreviewAdvancedSourceRejectsUnsupportedDrafts(t *testing.T) {
 	base := AdvancedSourceRequest{SourceID: "draft", Mode: AdvancedModeCloze, BlockIDs: []string{"a"}}
 	cases := []AdvancedSourceRequest{base, base, base, base, base}

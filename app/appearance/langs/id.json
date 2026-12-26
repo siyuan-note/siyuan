@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Tag terpilih dan subtag",
 	"flashcardInheritedPreset": "Warisi: ${name}",
 	"flashcardInheritedPresetTip": "Warisi preset sumber. Memilih preset lain hanya menggantinya untuk kartu ini.",
-	"flashcardDraftPreviewUnsupported": "Pratinjau draf tidak tersedia untuk plugin, pengecoh dinamis, atau penanda isian baru yang belum disimpan dalam teks.",
+	"flashcardDraftPreviewUnsupported": "Pratinjau draf tidak tersedia untuk plugin dan pengecoh dinamis",
 	"flashcardConflictMissingValue": "Tidak ada dalam versi ini",
 	"flashcardSuspendUntilResumed": "Tangguhkan sampai dilanjutkan secara manual",
 	"flashcardResumeReview": "Lanjutkan ulasan",

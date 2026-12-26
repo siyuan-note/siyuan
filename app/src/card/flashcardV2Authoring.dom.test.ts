@@ -581,7 +581,8 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
         note: "<p>Use the side lengths</p>"};
     let saved: {blockIDs: string[], contextBlockIDs?: string[], inlineOcclusions: {id: string}[],
         clozeGroups: {id: string, occlusionIDs: string[], blockIDs: string[]}[]};
-    let previewed: typeof saved;
+    let previewed: typeof saved & {pendingInlineOcclusionIDs?: string[]};
+    let previewDOM: string;
     const marked: string[] = [];
     window.siyuan.languages.flashcardMarksChanged = "reopen";
     window.siyuan.languages.flashcardSaveFailed = "retry";
@@ -595,9 +596,13 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
         refreshFlashcardV2Badges: () => {},
         FlashcardV2DraftPreview: class {
             invalidate() {}
-            run(request: () => Promise<unknown>) { return request(); }
+            run(request: () => Promise<unknown>, ready: (value: unknown) => void) { return request().then(ready); }
         },
         readFlashcardV2RenderModel: (model: unknown) => model,
+        openFlashcardV2Preview: (_ids: string[], _index: number, preview: {doms: Record<string, string>}) => {
+            previewDOM = preview.doms.block;
+        },
+        showMessage: (message: string) => errors.push(message),
         Dialog: class {
             element = document.createElement("div");
             constructor({content}: {content: string}) {
@@ -622,7 +627,9 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
             switch (url) {
                 case "/api/flashcard/listEntities": return reply({data: {entities: []}});
                 case "/api/block/getBlockDOMs": return reply({data: {block: dom, ...blocks}});
-                case "/api/flashcard/previewAdvancedSource": previewed = request; return reply({data: {models: [], doms: blocks}});
+                case "/api/flashcard/previewAdvancedSource":
+                    previewed = request;
+                    return reply({data: {models: [{card: {id: "draft"}}], doms: {block: dom, ...blocks}}});
                 case "/api/flashcard/updateAdvancedSource":
                 case "/api/flashcard/createAdvancedSource":
                     if (rejectSource) { return; }
@@ -639,6 +646,21 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     const preview = () => document.querySelector<HTMLButtonElement>('[data-type="draftPreview"]');
     const toggle = (target: number, group: number) => choices()[target].nextElementSibling.querySelectorAll("input")[group].click();
     open(["block"]);
+    const tryPreview = async () => {
+        previewDOM = undefined;
+        if (preview().disabled) { throw new Error("Preview disabled"); }
+        preview().click();
+        await new Promise(resolve => setTimeout(resolve, 0));
+        return previewDOM;
+    };
+    const original = dom;
+    const draftDOM = await tryPreview();
+    const draftIDs = previewed.pendingInlineOcclusionIDs;
+    if (draftIDs.length !== 6 || !draftIDs.every(id => draftDOM.includes(`data-occlusion-id="${id}"`)) ||
+        saved || batches.length || dom !== original) { throw new Error("Preview wrote or omitted the draft marks"); }
+    dom = paragraph("block", phrase);
+    if (await tryPreview() || errors.pop() !== "reopen") { throw new Error("Stale draft opened"); }
+    dom = original;
     const defaults = groups();
     const groupCount = choices()[0].length;
     const moveGroup = (index: number, key: string) => document.querySelectorAll('[data-group-id] [data-type="reorder"]')[index]
@@ -663,6 +685,14 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
             groupIDs: saved.clozeGroups.filter(group => group.occlusionIDs.includes(id)).map(group => group.id)})),
     }});
     const reopened = groups();
+    open(["block"], undefined, undefined, undefined, "orderedSingle");
+    await tryPreview();
+    const reused = previewed.inlineOcclusions;
+    open(["block"], {sourceType: "ordered", references: [], generationConfig: {
+        steps: ids.map((id, displayOrder) => ({id, displayOrder, occlusionIDs: [id]})),
+    }});
+    await tryPreview();
+    const existing = previewed.inlineOcclusions;
     dom = '<div><span data-type="mark" data-occlusion-id="old">old</span>' + phrase + " " + phrase +
         "<br>" + phrase + "</div>";
     open(["block"]);
@@ -697,7 +727,7 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     mode.dispatchEvent(new Event("change"));
     confirm().click();
     await new Promise(resolve => setTimeout(resolve, 0));
-    const previous = {defaults, groupCount, split, ids, written, reopened, separated, inlineBlocked,
+    const previous = {defaults, groupCount, split, ids, written, reopened, reused, existing, separated, inlineBlocked, draftIDs,
         marked: [...marked], blockDefaults, formulaLabel, emptyBlocked, clozePreview, orderedPreview: previewed, created, reopenedBlocks, updated: saved};
 
     const save = async () => {
@@ -759,12 +789,35 @@ const clozeAuthoringCase = async (program: string, occlusion: string, form: stri
     changeMode("typedAnswer");
     const otherMode = !confirm().disabled && document.querySelector('[data-type="richCellWarning"]').classList.contains("fn__none");
     const rich = {blocked, otherMode, writes: batches.length, saved: !!saved};
-    dom = container;
-    current.nested = nested;
+    dom = paragraph("block", "one two");
+    let selectionCurrent = true;
+    const selection = {blockID: "block", occlusionID: "selection", isCurrent: () => selectionCurrent,
+        dom: paragraph("block", '<span data-type="mark" data-occlusion-id="selection">one</span> two'),
+        save: () => { throw new Error("Preview saved a selection"); }};
+    open(["block"], undefined, undefined, undefined, "cloze", selection);
+    if (await tryPreview() !== selection.dom || previewed.pendingInlineOcclusionIDs.join() !== "selection") {
+        throw new Error("Missing selection preview");
+    }
+    selectionCurrent = false;
+    if (await tryPreview() || errors.pop() !== "reopen") { throw new Error("Stale selection preview"); }
+    document.querySelector<HTMLButtonElement>(".b3-dialog__action .b3-button--cancel").click();
+    if (saved || batches.length || dom !== paragraph("block", "one two")) { throw new Error("Cancel wrote the draft"); }
+
+    dom = container.replace(mark("three"), phrase + " " + phrase);
+    current.nested = paragraph("nested", phrase + " " + phrase);
     open(["block"]);
-    changeMode("orderedCards");
+    const orderedDrafts = [];
+    for (const value of ["orderedSingle", "orderedCards"]) {
+        changeMode(value);
+        const snapshot = await tryPreview();
+        if (!snapshot.includes('data-node-id="list"') || !snapshot.includes('data-node-id="nested"') ||
+            !previewed.pendingInlineOcclusionIDs.every(id => snapshot.includes(id)) || batches.length || saved) {
+            throw new Error("Nested preview did not preserve the source");
+        }
+        orderedDrafts.push(previewed.inlineOcclusions);
+    }
     await save();
-    return {...previous, stale, failed, documentSave, rejected, rich, mobileWrites: batches.map(batch => batch.map(item => item.id))};
+    return {...previous, stale, failed, documentSave, rejected, rich, orderedDrafts, orderedSaved: saved, mobileWrites: batches.map(batch => batch.map(item => item.id))};
 };
 
 test("cloze editing preserves groups and context and writes only to unchanged content blocks", async () => {
@@ -791,12 +844,23 @@ test("cloze editing preserves groups and context and writes only to unchanged co
     assert.match(batches[0][2].data, /data-sy-table-cell-rich="original">context/);
     assert.deepEqual(result.rich, {blocked: [true, true, true], otherMode: true, writes: 0, saved: false});
     assert.deepEqual(result.mobileWrites, [["nested"]]);
+    for (const draft of result.orderedDrafts) {
+        assert.deepEqual(draft.map((item: {joinPrevious?: boolean}) => !!item.joinPrevious),
+            [false, true, true, false, true, true]);
+        assert.deepEqual(result.orderedSaved.inlineOcclusions, draft);
+    }
+    assert.equal(result.orderedSaved.pendingInlineOcclusionIDs, undefined);
     assert.deepEqual(result.defaults, [0, 0, 0, 1, 1, 1]);
     assert.equal(result.groupCount, 2);
     assert.deepEqual(result.split, [0, 2, 0, 1, 1, 1]);
     assert.equal(new Set(result.ids).size, 6);
     assert.deepEqual(result.written, result.ids);
+    assert.deepEqual(result.draftIDs, result.ids);
     assert.deepEqual(result.reopened, result.split);
+    assert.deepEqual(result.reused.map((item: {joinPrevious?: boolean}) => !!item.joinPrevious),
+        [false, true, true, false, true, true]);
+    assert.deepEqual(result.existing.map((item: {id: string}) => item.id), result.ids);
+    assert.ok(result.existing.every((item: {joinPrevious?: boolean}) => !item.joinPrevious));
     assert.deepEqual(result.separated, [0, 1, 1, 1, 2, 2, 2, 3, 3, 3]);
     assert.equal(result.inlineBlocked, true);
     assert.deepEqual(result.marked.slice(-6), ["heading", "formula", "note", "heading", "formula", "note"]);
@@ -1254,6 +1318,7 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
         "../util/inlineElementMarker": marker,
         "../wysiwyg/getBlock": load("getBlock", {"../util/hasClosest": closest}),
         "./inlineRangeBoundary": load("inlineRangeBoundary"),
+        "./inlineFormat": {INLINE_FORMAT_TYPES: ["mark"], getRangeInlineFormats: () => ["mark"]},
         "./fontFamilyCore": load("fontFamilyCore"),
         "./Font": {setFontStyle: (): void => undefined, hasSameTextStyle: () => true},
         "./util": load("toolbarUtil", {"../util/inlineElementMarker": marker,
@@ -1268,6 +1333,7 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
             draft = staged;
         }},
         "../wysiwyg/transaction": {
+            updateTransaction: () => {},
             transaction: async (_editor: unknown, operations: {data: string}[], undo: {data: string}[],
                 options: {callback: () => void}) => {
                 if (rejectWrite) { throw new Error("transaction failed"); }
@@ -1341,7 +1407,17 @@ const clozeSelectionCase = async (sources: Record<string, string>) => {
     selectionDraft.innerHTML = draft.dom;
     const marks = [...selectionDraft.content.querySelectorAll<HTMLElement>('span[data-type~="mark"]')]
         .map(mark => [mark.textContent, mark.dataset.occlusionId === draft.occlusionID]);
-    return {outcomes, staleRejected, marks, writes: transactions.length};
+    block.firstElementChild.innerHTML = '<span data-type="strong mark" data-occlusion-id="original">加快传统产业改造升级</span>';
+    for (const [start, end] of [[0, 2], [4, 8]]) {
+        const marked = block.querySelector('[data-type~="mark"]').firstChild;
+        toolbar.range = document.createRange();
+        toolbar.range.setStart(marked, start);
+        toolbar.range.setEnd(marked, end);
+        toolbar.setInlineMark(protyle, "mark", "range", undefined, false);
+    }
+    const trimmed = [...block.querySelectorAll("span")].map(span =>
+        [span.textContent, span.dataset.type, span.dataset.occlusionId || ""]);
+    return {outcomes, staleRejected, marks, trimmed, writes: transactions.length};
 };
 
 test("selected cloze text is staged through cancellation and written only on confirmation", async () => {
@@ -1356,6 +1432,7 @@ test("selected cloze text is staged through cancellation and written only on con
     assert.deepEqual(result, {outcomes: [false, true].map(mobile => ({mobile, stagedText: "answer", stagedStrong: true,
         cancelled: true, unchangedAfterFailure: true, confirmed: true, undo: true, savedOnce: true,
         storedMatchesEditor: true, rendered: "answer", text: "before answer after"})), staleRejected: true,
+        trimmed: [["加快", "strong", ""], ["传统产业", "strong mark", "original"], ["改造升级", "strong", ""]],
         marks: [["ab", false], ["cde plain", true], ["untouched", false]], writes: 4});
 });
 

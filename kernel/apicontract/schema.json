@@ -33331,6 +33331,9 @@
               "type": "null"
             }
           ]
+        },
+        "joinPrevious": {
+          "type": "boolean"
         }
       },
       "additionalProperties": false
@@ -33429,6 +33432,12 @@
         },
         "mode": {
           "type": "string"
+        },
+        "pendingInlineOcclusionIDs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
         },
         "randomizeOptions": {
           "type": "boolean"

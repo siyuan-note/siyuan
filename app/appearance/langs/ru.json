@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Выбранный тег и вложенные теги",
 	"flashcardInheritedPreset": "Наследовать: ${name}",
 	"flashcardInheritedPresetTip": "Наследовать настройки источника карточки. Другой набор настроек применяется только к этой карточке.",
-	"flashcardDraftPreviewUnsupported": "Предпросмотр черновика недоступен для плагинов, динамических отвлекающих вариантов и новых отметок пропусков, ещё не сохранённых в тексте.",
+	"flashcardDraftPreviewUnsupported": "Предпросмотр черновика недоступен для плагинов и динамических отвлекающих вариантов",
 	"flashcardConflictMissingValue": "Отсутствует в этой версии",
 	"flashcardSuspendUntilResumed": "Приостановить до ручного возобновления",
 	"flashcardResumeReview": "Возобновить повторение",

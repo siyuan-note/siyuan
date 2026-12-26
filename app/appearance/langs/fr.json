@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Étiquette sélectionnée et sous-étiquettes",
 	"flashcardInheritedPreset": "Hériter : ${name}",
 	"flashcardInheritedPresetTip": "Hériter du préréglage de la source. Un autre préréglage ne remplace celui-ci que pour cette carte.",
-	"flashcardDraftPreviewUnsupported": "L’aperçu du brouillon ne prend pas en charge les plugins, les distracteurs dynamiques ni les nouveaux masquages non enregistrés dans le texte.",
+	"flashcardDraftPreviewUnsupported": "L’aperçu du brouillon ne prend pas en charge les plugins ni les distracteurs dynamiques",
 	"flashcardConflictMissingValue": "Absent de cette version",
 	"flashcardSuspendUntilResumed": "Suspendre jusqu’à la reprise manuelle",
 	"flashcardResumeReview": "Reprendre la révision",

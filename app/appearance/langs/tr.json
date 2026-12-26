@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Seçili etiket ve alt etiketler",
 	"flashcardInheritedPreset": "Devral: ${name}",
 	"flashcardInheritedPresetTip": "Kart kaynağının önayarını devral. Başka bir önayar seçmek yalnızca bu kart için geçerli olur.",
-	"flashcardDraftPreviewUnsupported": "Taslak önizlemesi eklentileri, dinamik çeldiricileri veya metne henüz kaydedilmemiş yeni boşluk işaretlerini desteklemez.",
+	"flashcardDraftPreviewUnsupported": "Taslak önizlemesi eklentileri ve dinamik çeldiricileri desteklemez",
 	"flashcardConflictMissingValue": "Bu sürümde mevcut değil",
 	"flashcardSuspendUntilResumed": "Elle sürdürülene kadar askıya al",
 	"flashcardResumeReview": "Tekrarı sürdür",

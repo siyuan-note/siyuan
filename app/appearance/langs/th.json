@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "แท็กที่เลือกและแท็กย่อย",
 	"flashcardInheritedPreset": "สืบทอด: ${name}",
 	"flashcardInheritedPresetTip": "สืบทอดค่าที่ตั้งไว้ของแหล่งการ์ด การเลือกค่าอื่นจะแทนที่เฉพาะการ์ดนี้เท่านั้น",
-	"flashcardDraftPreviewUnsupported": "ตัวอย่างฉบับร่างยังไม่รองรับปลั๊กอิน ตัวเลือกลวงแบบไดนามิก หรือเครื่องหมายเติมคำใหม่ที่ยังไม่ได้บันทึกในเนื้อหา",
+	"flashcardDraftPreviewUnsupported": "ตัวอย่างฉบับร่างยังไม่รองรับปลั๊กอินและตัวเลือกลวงแบบไดนามิก",
 	"flashcardConflictMissingValue": "ไม่มีในเวอร์ชันนี้",
 	"flashcardSuspendUntilResumed": "พักการทบทวนจนกว่าจะกลับมาทบทวนด้วยตนเอง",
 	"flashcardResumeReview": "กลับมาทบทวน",

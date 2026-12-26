@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "Vybraná značka a podznačky",
 	"flashcardInheritedPreset": "Zdediť: ${name}",
 	"flashcardInheritedPresetTip": "Zdediť predvoľbu zdroja karty. Iná predvoľba ju nahradí iba pre túto kartu.",
-	"flashcardDraftPreviewUnsupported": "Náhľad konceptu nepodporuje doplnky, dynamické rušivé odpovede ani nové značky medzier, ktoré ešte neboli uložené do textu.",
+	"flashcardDraftPreviewUnsupported": "Náhľad konceptu nepodporuje doplnky ani dynamické rušivé odpovede",
 	"flashcardConflictMissingValue": "V tejto verzii nie je prítomné",
 	"flashcardSuspendUntilResumed": "Pozastaviť až do manuálneho obnovenia",
 	"flashcardResumeReview": "Obnoviť opakovanie",

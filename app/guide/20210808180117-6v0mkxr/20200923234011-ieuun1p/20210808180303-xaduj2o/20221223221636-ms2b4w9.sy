@@ -1082,7 +1082,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Draft preview in the advanced card editor shows static cards without saving them or changing scheduling or history. Plugins, dynamic distractors, and new inline cloze marks not yet saved in the text are not supported; the button explains this limitation. Draft preview omits surrounding context and uses a read-only snapshot of open, unencrypted source notebooks."
+					"Data": "In the advanced card editor, you can preview new cloze marks without changing the text, saving cards, or affecting schedules and review history. The preview omits surrounding context and requires open, unencrypted source notebooks. Plugins and dynamic distractors are not supported."
 				}
 			]
 		},
@@ -1096,7 +1096,7 @@
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Reordering steps in the card menu preserves the schedule and review history. If the source or note changes, reload before reordering. Reloading discards unsaved ordering changes. View template shows the configuration without running code or verifying the author or plugin."
+					"Data": "When you create an ordered cloze card, a continuous highlight is revealed in one step even if the text changes color or weight. Reordering steps in the card menu preserves the schedule and review history. If the source or note changes, reload before reordering. Reloading discards unsaved ordering changes. View template shows the configuration without running code or verifying the author or plugin."
 				}
 			]
 		},

@@ -496,7 +496,7 @@
 	"flashcardTagWithChildren": "התגית שנבחרה ותגיות המשנה",
 	"flashcardInheritedPreset": "ירושה: ${name}",
 	"flashcardInheritedPresetTip": "ירושת ההגדרה המוכנה של המקור. בחירת הגדרה אחרת מחליפה אותה לכרטיס זה בלבד.",
-	"flashcardDraftPreviewUnsupported": "תצוגה מקדימה של טיוטה אינה זמינה לתוספים, למסיחים דינמיים או לסימוני השלמה חדשים שטרם נשמרו בטקסט.",
+	"flashcardDraftPreviewUnsupported": "תצוגה מקדימה של טיוטה אינה זמינה לתוספים או למסיחים דינמיים",
 	"flashcardConflictMissingValue": "לא קיים בגרסה זו",
 	"flashcardSuspendUntilResumed": "השהיה עד לחידוש ידני",
 	"flashcardResumeReview": "חידוש החזרה",

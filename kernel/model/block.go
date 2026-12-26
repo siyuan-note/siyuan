@@ -1228,20 +1228,24 @@ func GetBlockDOMsInBox(ids []string, boxID string, access *BlockDOMPublishAccess
 			continue
 		}
 
-		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if !entering || !n.IsBlock() {
-				return ast.WalkContinue
-			}
-
-			if parentFoldedHeading := treenode.GetParentFoldedHeading(n); nil != parentFoldedHeading {
-				n.SetIALAttr("parent-heading", parentFoldedHeading.ID)
-			}
-			return ast.WalkContinue
-		})
-
-		ret[id] = renderCleanBlockDOM(node, luteEngine, false, access)
+		ret[id] = renderSourceBlockDOM(node, luteEngine, access)
 	}
 	return
+}
+
+// 制卡和预览需要相同的正文结构，包括折叠标题下的块属性。
+func renderSourceBlockDOM(node *ast.Node, luteEngine *lute.Lute, access *BlockDOMPublishAccess) string {
+	ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
+		if !entering || !n.IsBlock() {
+			return ast.WalkContinue
+		}
+
+		if parentFoldedHeading := treenode.GetParentFoldedHeading(n); nil != parentFoldedHeading {
+			n.SetIALAttr("parent-heading", parentFoldedHeading.ID)
+		}
+		return ast.WalkContinue
+	})
+	return renderCleanBlockDOM(node, luteEngine, false, access)
 }
 
 // EmbedBlockAccessChecker 判断嵌入查询结果块是否允许返回。
@@ -1279,19 +1283,7 @@ func GetBlockDOMsWithEmbedInBox(ids []string, boxID string, access *BlockDOMPubl
 
 		resolveEmbedContentInBox(node, luteEngine, boxID, access)
 
-		// 处理折叠标题
-		ast.Walk(node, func(n *ast.Node, entering bool) ast.WalkStatus {
-			if !entering || !n.IsBlock() {
-				return ast.WalkContinue
-			}
-
-			if parentFoldedHeading := treenode.GetParentFoldedHeading(n); nil != parentFoldedHeading {
-				n.SetIALAttr("parent-heading", parentFoldedHeading.ID)
-			}
-			return ast.WalkContinue
-		})
-
-		htmlContent := renderCleanBlockDOM(node, luteEngine, false, access)
+		htmlContent := renderSourceBlockDOM(node, luteEngine, access)
 
 		htmlContent = processEmbedHTML(htmlContent)
 

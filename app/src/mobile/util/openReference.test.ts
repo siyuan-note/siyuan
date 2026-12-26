@@ -394,6 +394,26 @@ test("reference editors load whole blocks or ordinary documents and preserve rea
     }
 });
 
+test("following a reference in a flashcard saves the source and returns to review only after closing the target", async () => {
+    const fixture = setup();
+    let closed = 0;
+    const opening = fixture.openMobileReferencedBlock({
+        app: fixture.source.app, isCurrent: () => true, onClose: () => { closed++; },
+        title: "Edit", focusOnOpen: true,
+    }, "source");
+    fixture.answer(0);
+    await opening;
+    await fixture.open("referenced", fixture.editors[0].protyle, "other-root");
+    fixture.finishDestroy();
+    assert.deepEqual(fixture.flushes, [fixture.editors[0]]);
+    assert.equal(closed, 0);
+    assert.equal(fixture.editors[1].options.blockId, "referenced");
+    assert.deepEqual(Array.from(fixture.editors[1].options.action), ["all"]);
+    await fixture.dialogs[1].close();
+    fixture.finishDestroy();
+    assert.equal(closed, 1);
+});
+
 test("nested reference replacement waits for save and preserves the original reading position", async () => {
     const fixture = setup();
     await fixture.open();

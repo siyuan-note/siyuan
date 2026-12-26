@@ -103,6 +103,9 @@ import {ipcRenderer} from "electron";
 import {getEnableHTML, removeEmbed} from "./removeEmbed";
 import {keydown} from "./keydown";
 import {openMobileFileById} from "../../mobile/editor";
+/// #if MOBILE
+import {openMobileReference} from "../../mobile/util/openReference";
+/// #endif
 import {
     getImageBlockRefCheckTargets,
     getRangeBlockRefCheckTargets,
@@ -5248,6 +5251,14 @@ export class WYSIWYG {
                     } else if (aElement) {
                         refBlockId = aLink.substring(16, 38);
                     }
+                    /// #if MOBILE
+                    // 闪卡复习会遮住主编辑器，在当前抽屉中查看引用，关闭后仍可继续复习。
+                    if (protyle.element.closest("[data-flashcard-source-editor], [data-flashcard-inline-editor]")) {
+                        mobileBlur = true;
+                        void openMobileReference(protyle, refBlockId);
+                        return;
+                    }
+                    /// #endif
                     checkReferenceFold(refBlockId, (zoomIn, action, isRoot) => {
                         // 块引用跳转后需要短暂高亮目标块 https://github.com/siyuan-note/siyuan/issues/11542
                         if (!isRoot) {

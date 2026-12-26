@@ -6,7 +6,7 @@
 		"id": "20200910201551-h4twhas",
 		"title": "书签和标签",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,12 +14,185 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-vw2mmhg",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "经常要回看某段内容，可以给它加个书签。想把不同笔记里的内容按主题归类，可以用标签。"
+					"Data": "以读书笔记为例，同一段书摘可以加书签、打标签，也可以在"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210613004126-79loyta",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "块属性"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "里设置命名和别名。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-k4yqt1x",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-k4yqt1x",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什么"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "用什么"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "收藏经常重读的段落"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091316-ltmnzg9",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "书签"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "把不同笔记里的书摘按主题归类"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210104091316-zxotarc",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "标签"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "给一段长文取个简短的名字，保留原文"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210613004126-79loyta",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "命名"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "用几个不同的叫法查找同一段文字"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261012014537-q7fxlnn",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "别名"
+								}
+							]
+						}
+					]
 				}
 			]
 		},

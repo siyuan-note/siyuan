@@ -7,7 +7,7 @@
 		"id": "20211226120854-dr1jfx2",
 		"title": "編輯器",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -67,7 +67,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508002750-y6o1hwr",
-				"updated": "20240508002750"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226121319-emrk2yy",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "排版元素"
+					"TextMarkTextContent": "Markdown 與排版元素"
 				}
 			]
 		},
@@ -359,7 +359,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226120929-w3xe2c2",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -371,7 +371,7 @@
 					},
 					"Properties": {
 						"id": "20211226120929-ix7bsgq",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -379,7 +379,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226120929-j8rvpt2",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -389,7 +389,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20211226120422-bkzsd2e",
+									"TextMarkBlockRefID": "20211226120500-5g12nsc",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "併入另一份文件"
 								}
@@ -484,7 +484,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-9t3nle6",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -494,7 +494,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226120349-rbkmozu",
+					"TextMarkBlockRefID": "20211226120415-oalx1x3",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "聚焦"
 				},

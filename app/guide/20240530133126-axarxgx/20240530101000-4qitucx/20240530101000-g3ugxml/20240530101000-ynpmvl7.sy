@@ -8,7 +8,7 @@
 		"id": "20240530101000-ynpmvl7",
 		"title": "フラッシュカード",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -149,12 +149,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-wme6s7v",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "通常のノートブックの編集可能な文書で、見出しに問題、その下に答えを書きます。たとえば、見出しを「中国の首都は？」とし、次の段落に「北京」と書きます。"
+					"Data": "通常のノートブックの編集可能な文書で、見出しに問題、その下に答えを書きます。たとえば読書ノートなら、見出しを「『三体』の作者は？」とし、次の段落に「劉 慈欣」と書きます。"
 				}
 			]
 		},
@@ -210,12 +210,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-wej8vdp",
-				"updated": "20261128033010"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「中国の首都」と「北京」の 2 ブロックで双方向の問答を作ってみます。どのブロックを使い、どんな問題を作るかを記録した設定が「カードソース」です。この場合は一つのソースから正方向と逆方向の 2 枚ができます。ノートを直すと両方に反映されますが、評価と進捗は別々に記録されます。同じブロックをほかのソースでも使えます。"
+					"Data": "『三体』と「劉 慈欣」の 2 ブロックで双方向の問答を作ってみます。どのブロックを使い、どんな問題を作るかを記録した設定が「カードソース」です。この場合は一つのソースから正方向と逆方向の 2 枚ができます。ノートを直すと両方に反映されますが、評価と進捗は別々に記録されます。同じブロックをほかのソースでも使えます。"
 				}
 			]
 		},
@@ -1707,27 +1707,69 @@
 			]
 		},
 		{
-			"ID": "20261128033010-os1do2i",
+			"ID": "20260614194342-yipnx6o",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128033010-os1do2i",
-				"updated": "20261201110352"
+				"id": "20260614194342-yipnx6o",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カードで指定したプリセットが優先され、次にカードソースで指定したプリセットが使われます。どちらも未指定の場合、組み込みカードは主参照ブロックの現在の文書、最も近い設定済みの上位文書、ノートブック、ワークスペースの既定値の順に従います。ブロックの移動後は次回の評価から新しいプリセットを使い、既存の期日と復習履歴は変わりません。デッキではプリセットを指定しません。元のブロック横のフラッシュカードアイコンから、カードソースのスケジュールプリセットを変更できます。"
+					"Data": "まず復習範囲と期限を確認してください。一時停止中のカードや埋めたカードは通常の復習には出ません。期限が来ていても、1 日の上限やデッキの 1 回あたりの上限を超えた分は今回の復習に含まれません。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-89h6v0s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-89h6v0s",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "順方向のカードを復習した後に逆方向のカードが出ないときは、同じソースのカードを自動で保留する設定を確認してください。次の復習日に戻りますが、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "カードの埋めを解除"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ですぐに戻すこともできます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-980bbmc",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-980bbmc",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "1 日と 1 回あたりの上限"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261206093000-bz5n3p3",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206093000-bz5n3p3",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同じプリセットのカードは、デッキが違っても 1 日の上限を共有します。目標記憶保持率と 1 日の上限は "
+				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1762,7 +1804,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で目標記憶保持率と 1 日の上限を設定します。同じプリセットのカードは別のデッキでも枠を共有します。"
+					"Data": " で設定します。"
 				}
 			]
 		},
@@ -1786,17 +1828,13 @@
 			]
 		},
 		{
-			"ID": "20260614194342-yipnx6o",
+			"ID": "20261226140651-6d0q1rf",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194342-yipnx6o",
-				"updated": "20261226081200"
+				"id": "20261226140651-6d0q1rf",
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "デッキごとに 1 回の枚数にも上限があります。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1822,30 +1860,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の既定値は新しいデッキとデッキ以外から始めた復習に適用されます。カードが出ないときは範囲と期限、一時停止や保留の状態も確認してください。"
+					"Data": " の 1 回あたりの上限の既定値は、新しいデッキとデッキ以外から始めた復習に適用されます。"
 				}
 			]
 		},
 		{
-			"ID": "20261226081200-89h6v0s",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-19lsqwd",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261226081200-89h6v0s",
-				"updated": "20261226081200"
+				"id": "20261226140651-19lsqwd",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "順方向のカードを復習した後に逆方向のカードが出ないときは、同じソースのカードを自動で保留する設定を確認してください。次の復習日に戻りますが、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "カードの埋めを解除"
-				},
+					"Data": "カードにはどのプリセットが適用される？"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128033010-os1do2i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-os1do2i",
+				"updated": "20261201110352"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": " ですぐに戻すこともできます。"
+					"Data": "カードで指定したプリセットが優先され、次にカードソースで指定したプリセットが使われます。どちらも未指定の場合、組み込みカードは主参照ブロックの現在の文書、最も近い設定済みの上位文書、ノートブック、ワークスペースの既定値の順に従います。ブロックの移動後は次回の評価から新しいプリセットを使い、既存の期日と復習履歴は変わりません。デッキではプリセットを指定しません。元のブロック横のフラッシュカードアイコンから、カードソースのスケジュールプリセットを変更できます。"
 				}
 			]
 		},
@@ -2136,12 +2180,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-1acrff4",
-				"updated": "20261226112200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "復習中に "
+					"Data": "復習中は "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2150,25 +2194,212 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " から現在のカードを埋めるか、一時停止できます。どちらも元のノートと復習履歴を残し、ほかのカードには影響しません。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-ir3i66o",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-ir3i66o",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "やりたいこと"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "操作"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "復習への影響"
+										}
+									]
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "埋める"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "今日はこのカードを飛ばす"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "埋める"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "翌日から通常の復習対象に戻る"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": " を使うと、そのカードは翌日から通常の復習対象に戻ります。"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "再開する日を自分で決める"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "一時停止"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "手動で再開するまで復習に出ない"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "一時停止"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "選んだカードだけを削除する"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "フラッシュカードを削除"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "コレクション全体から消える。ソース、ほかのカード、復習履歴は残る"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": " の場合は手動で再開します。元のノートやほかのカード、これまでの復習記録は残ります。"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "同じソースの全カードを復習から外す"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "カードソースを削除"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "双方向のカードは表裏ともに対象外になる"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -2227,12 +2458,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-nfhtgc0",
-				"updated": "20261204114824"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "カードを削除すると、コレクション全体からそのカードが消えます。ソース、ほかのカード、復習履歴は残ります。文書ツリーやタイトルのメニューで "
+					"Data": "文書ツリーやタイトルのメニューで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2259,12 +2490,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211132321-ns15tlh",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ソースを削除すると、そこから作られたカードがすべて復習の対象から外れます。ソースを復元すると、以前の履歴とスケジュールが戻ります。"
+					"Data": "ソースを復元すると、そこから作られたカードは以前の履歴とスケジュールを引き継ぎます。"
 				}
 			]
 		},
@@ -2273,7 +2504,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-q4pk53q",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -2292,8 +2523,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-txrc7z1",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20261128140431-b6493wo",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "データ履歴"
 				},
 				{

@@ -7,7 +7,7 @@
 		"id": "20261122113000-r4qe8qg",
 		"title": "Мобильное приложение",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -789,7 +789,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-j9hfjgi",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -931,7 +931,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-ecybscs",
+									"TextMarkBlockRefID": "20261128154110-cs7p0ap",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "В новый документ или в конец открытого"
 								}

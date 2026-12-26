@@ -6,7 +6,7 @@
 		"id": "20260903150000-hpfmx4t",
 		"title": "リモートカーネルへの接続",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -268,7 +268,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213163000-t824hkp",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -292,7 +292,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-1vvnhju",
+					"TextMarkBlockRefID": "20260612202513-yhlrbpu",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "クエリスクリプト"
 				},

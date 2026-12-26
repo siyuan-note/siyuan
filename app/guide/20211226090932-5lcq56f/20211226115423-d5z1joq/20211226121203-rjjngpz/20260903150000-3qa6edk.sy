@@ -6,7 +6,7 @@
 		"id": "20260903150000-3qa6edk",
 		"title": "連線至遠端核心",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -240,7 +240,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213163000-l2nobxg",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -264,7 +264,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226120508-yzh70eh",
+					"TextMarkBlockRefID": "20260612202457-cgu87b8",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "查詢指令碼"
 				},

@@ -8,7 +8,7 @@
 		"id": "20240530101000-mpln2lp",
 		"title": "用語集",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -49,7 +49,7 @@
 			"Properties": {
 				"ID": "20240530101000-2b9mh4i",
 				"id": "20240530101000-6wzp9bk",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -62,7 +62,7 @@
 					"Properties": {
 						"ID": "20240530101000-no1adfs",
 						"id": "20240530101000-mwlyp22",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -72,7 +72,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20240530101000-boiita2",
+							"TextMarkBlockRefID": "20240530101000-2orq4in",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "グローバルパンくずリスト"
 						},
@@ -259,7 +259,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111408-qzyyj71",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -271,7 +271,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111408-9gv28yr",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -281,13 +281,13 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20240530101000-uxno1yp",
+							"TextMarkBlockRefID": "20261024163828-8mhlmac",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "参照"
 						},
 						{
 							"Type": "NodeText",
-							"Data": "です。たとえば計画書の「第 2 案を採用」から、議事録で決定を記録した段落へリンクできます。"
+							"Data": "です。たとえば「プロジェクト計画」の「金曜日に初稿を提出する」から、「議事録」でその決定を記録した段落にリンクできます。"
 						}
 					]
 				}
@@ -624,7 +624,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-fv584sw",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -637,7 +637,7 @@
 					"Properties": {
 						"ID": "20240530101000-uutjkg6",
 						"id": "20240530101000-r46grsh",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -647,7 +647,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20240530101000-gc0tuyd",
+							"TextMarkBlockRefID": "20240530101000-k3k2ztd",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "クラウドバックアップ"
 						},
@@ -894,7 +894,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-r5iajhy",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -907,13 +907,13 @@
 					"Properties": {
 						"ID": "20240530101000-xj16s65",
 						"id": "20240530101000-pwg15ok",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20240530101000-7yv4y5z",
+							"TextMarkBlockRefID": "20260922155242-vua2yiz",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "ウィンドウのレイアウト"
 						},

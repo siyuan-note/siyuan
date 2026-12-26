@@ -8,7 +8,7 @@
 		"id": "20240530101000-e6z5okf",
 		"title": "モバイルアプリ",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -797,7 +797,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20260613174259-buz8iza",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -939,7 +939,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-vql5s27",
+									"TextMarkBlockRefID": "20261128154110-oyhlf5j",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "新規文書にするか現在の文書に追記"
 								}

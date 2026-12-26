@@ -7,7 +7,7 @@
 		"id": "20221223215557-o6gfsoy",
 		"title": "闪卡",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -148,12 +148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-j2cvvc2",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在普通笔记本的可编辑文档中，用标题块写问题，在标题下写答案。例如，标题是「中国的首都是什么？」，下一段是「北京」。"
+					"Data": "在普通笔记本的可编辑文档中，用标题块写问题，在标题下写答案。例如，在读书笔记中用「《三体》的作者是谁？」做标题，下一段写「刘慈欣」。"
 				}
 			]
 		},
@@ -209,12 +209,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-8drq2c3",
-				"updated": "20261128033010"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "假设你用「中国的首都」和「北京」两个块做双向问答。思源会记下用哪些块、做什么题，这份设置叫作「卡源」。一个卡源可以生成正反两张卡。改动笔记后，两张卡都会更新，但各自的评分和复习进度互不影响。同一个块还可以用来制作其他题型。"
+					"Data": "假设你把书名《三体》和作者刘慈欣分写在两个块里，用它们做双向问答。思源会记下用哪些块、做什么题，这份设置叫作「卡源」。一个卡源可以生成正反两张卡。改动笔记后，两张卡都会更新，但各自的评分和复习进度互不影响。同一个块还可以用来制作其他题型。"
 				}
 			]
 		},
@@ -1730,30 +1730,68 @@
 			]
 		},
 		{
-			"ID": "20261128033010-wa5rgir",
+			"ID": "20260614194151-ff1fphj",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128033010-wa5rgir",
-				"updated": "20261201110352"
+				"id": "20260614194151-ff1fphj",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "排期优先用单张卡的预设，其次用卡源的预设。两处都没设置时，思源会从主引用块所在的文档开始，逐级查找上级文档和笔记本的预设，最后才用工作空间的默认值。移动原块后，新的预设从下次评分起生效，已定的复习日期和历史记录保持不变。卡包不分配预设。要修改卡源的预设，点来源块旁的闪卡图标。"
+					"Data": "本轮能复习多少张卡，取决于复习范围、到期时间、每日额度和卡包的单轮上限。已暂停或搁置的卡片不会参加本轮间隔复习。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-cojzol3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-cojzol3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果刚复习了正向卡，却看不到反向卡，检查排期预设是否自动搁置了同源卡片。它们会在下一个复习日恢复，也可提前选择 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "取消搁置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-1pwuutd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-1pwuutd",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每日额度和单轮上限"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261206093000-bz5n3p0",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206093000-bz5n3p0",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "使用同一排期预设的卡片共用每日额度，即使分属不同卡包。目标记忆率和每日额度在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1789,7 +1827,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中设置目标记忆率和每日额度。使用同一预设的卡片共用额度，即使分属不同卡包。"
+					"Data": " 中设置。"
 				}
 			]
 		},
@@ -1817,17 +1855,13 @@
 			]
 		},
 		{
-			"ID": "20260614194151-ff1fphj",
+			"ID": "20261226140651-msckjx0",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194151-ff1fphj",
-				"updated": "20261226081200"
+				"id": "20261226140651-msckjx0",
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "卡包的单轮上限还会限制本轮的数量。在 "
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1853,30 +1887,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中设置的默认单轮上限用于新建卡包和从卡包之外开始的复习。没有可复习卡片时，也请检查所选范围、到期时间、暂停和搁置状态。"
+					"Data": " 中的默认单轮上限用于新建卡包和从卡包以外开始的复习。"
 				}
 			]
 		},
 		{
-			"ID": "20261226081200-cojzol3",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-rjl57p4",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261226081200-cojzol3",
-				"updated": "20261226081200"
+				"id": "20261226140651-rjl57p4",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "如果刚复习了正向卡，却看不到反向卡，检查排期预设是否自动搁置了同源卡片。它们会在下一个复习日恢复，也可提前选择 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "取消搁置"
-				},
+					"Data": "一张卡用哪套排期预设？"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128033010-wa5rgir",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-wa5rgir",
+				"updated": "20261201110352"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "排期优先用单张卡的预设，其次用卡源的预设。两处都没设置时，思源会从主引用块所在的文档开始，逐级查找上级文档和笔记本的预设，最后才用工作空间的默认值。移动原块后，新的预设从下次评分起生效，已定的复习日期和历史记录保持不变。卡包不分配预设。要修改卡源的预设，点来源块旁的闪卡图标。"
 				}
 			]
 		},
@@ -2171,12 +2211,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-3ey9pwy",
-				"updated": "20261226112200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "复习时，在 "
+					"Data": "复习时可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2185,25 +2225,212 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中选择 "
+					"Data": " 中搁置或暂停当前卡片。两种操作都保留原笔记和复习记录，不影响其他卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-9g05aac",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-9g05aac",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什么"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "操作"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "对复习的影响"
+										}
+									]
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搁置"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "今天跳过这张卡"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "搁置"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "从下一个复习日起重新纳入间隔复习"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": "，这张卡从次日起可再次参加间隔复习。选择 "
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "自己决定何时再复习"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "暂停"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "手动恢复后才会参加复习"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "暂停"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "只移除选中的卡片"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "移除闪卡"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "从整个卡库移除，保留卡源、其他卡片和复习记录"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": " 后需要手动恢复。原笔记、其他卡片和已有的复习记录都会保留。"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "同时移除一组正反向卡"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "移除卡源"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "这个卡源生成的所有卡片都退出复习"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -2262,12 +2489,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-yu86adl",
-				"updated": "20261204114824"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「移除闪卡」会把所选卡片从整个卡库移除，卡源、其他卡片和复习记录仍会保留。在文档树或文档标题菜单中选择 "
+					"Data": "在文档树或文档标题菜单中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2294,12 +2521,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211132321-3q3c72t",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移除卡源会让它生成的所有卡片退出复习。之后恢复卡源时，卡片会沿用原有记录和排期。"
+					"Data": "恢复卡源时，它生成的卡片会沿用原有的复习记录和排期。"
 				}
 			]
 		},
@@ -2308,7 +2535,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-i4jgk53",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -2327,8 +2554,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615211733-v6rzowm",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20261128140431-9l0hjbx",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "数据历史"
 				},
 				{

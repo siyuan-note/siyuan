@@ -6,7 +6,7 @@
 		"id": "20261122113000-maoruzg",
 		"title": "Плагины и магазин",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -318,7 +318,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-kld1q3i",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -328,7 +328,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-2zeo2e3",
+					"TextMarkBlockRefID": "20261226081200-vlhrlpj",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "устранение неполадок в безопасном режиме"
 				},

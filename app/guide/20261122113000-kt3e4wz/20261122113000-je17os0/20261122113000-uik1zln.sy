@@ -6,7 +6,7 @@
 		"id": "20261122113000-uik1zln",
 		"title": "Восстановление заметок и проверка резервных копий",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -29,34 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-ohho0u9",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Чтобы вернуть фрагмент текста, документ или вложение, сначала проверьте "
+					"Data": "Если нужен только фрагмент, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-lz910jw",
+					"TextMarkBlockRefID": "20261128140431-rjq1aau",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "историю файлов"
+					"TextMarkTextContent": "скопируйте его из предпросмотра истории файлов"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Для восстановления нескольких файлов на один момент времени используйте "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-n08nhqf",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "снимок данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Откат заменит текущие версии. Заранее сохраните изменения, которые хотите оставить."
+					"Data": ". Так сохранятся последующие правки. При откате текущая версия заменяется, поэтому заранее сохраните нужные изменения отдельно."
 				}
 			]
 		},
@@ -65,7 +54,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-4wt0jvs",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -75,7 +64,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-9p4zt5b",
+					"TextMarkBlockRefID": "20261122113000-48l5kun",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "облачной резервной копии"
 				},
@@ -97,13 +86,194 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-3uk67ci",
+					"TextMarkBlockRefID": "20261122113000-s6pt5yr",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "зашифрованного блокнота"
 				},
 				{
 					"Type": "NodeText",
 					"Data": " также подготовьте исходный мастер-пароль и соответствующую резервную копию ключей."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-jxdch31",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-jxdch31",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Когда использовать историю файлов, снимки, синхронизацию и резервные копии?"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226140651-i0qvhz8",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-i0qvhz8",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Задача"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Что использовать"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Вернуть прежнюю версию документа или вложения"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-lz910jw",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "История файлов"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Вернуть несколько файлов к состоянию на один момент времени"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-n08nhqf",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Снимок данных"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Продолжить работу на другом устройстве"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-6wglw65",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Синхронизация данных"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Удаления тоже синхронизируются"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Сохранить в облаке отдельную копию на выбранный момент"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-u71zttg",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Облачная резервная копия"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -261,37 +431,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20261122113000-1scixnj",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20261122113000-2a8o52d",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261122113000-2a8o52d",
-						"updated": "20261122113000"
-					},
-					"Children": [
-						{
-							"ID": "20261122113000-srq9y0d",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261122113000-srq9y0d",
-								"updated": "20261122113000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Перед синхронизацией SiYuan создаёт снимок, к которому можно вернуться"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261122113000-7bfpzpn",
 					"Type": "NodeListItem",
@@ -386,6 +528,34 @@
 											]
 										}
 									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261122113000-2a8o52d",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261122113000-2a8o52d",
+						"updated": "20261122113000"
+					},
+					"Children": [
+						{
+							"ID": "20261122113000-srq9y0d",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261122113000-srq9y0d",
+								"updated": "20261122113000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Перед синхронизацией SiYuan создаёт снимок, к которому можно вернуться"
 								}
 							]
 						}

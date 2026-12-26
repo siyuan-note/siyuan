@@ -8,7 +8,7 @@
 		"id": "20240530101000-4qitucx",
 		"title": "スタートガイド",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -77,7 +77,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-jrj1ipn",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -151,7 +151,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-x8zafrs",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -159,13 +159,13 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-5l4j0yg",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-uxno1yp",
+									"TextMarkBlockRefID": "20261024163828-8mhlmac",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "参照"
 								},
@@ -214,40 +214,9 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-9fto48q",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20261201172039-nsmyt2w",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261201172039-nsmyt2w",
-						"updated": "20261201172039"
-					},
-					"Children": [
-						{
-							"ID": "20261201172039-7vpyq86",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201172039-7vpyq86",
-								"updated": "20261201172039"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261128140431-b6493wo",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "昨日削除した段落を取り戻す"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261201172039-cur20k6",
 					"Type": "NodeListItem",
@@ -257,7 +226,7 @@
 					},
 					"Properties": {
 						"id": "20261201172039-cur20k6",
-						"updated": "20261201172039"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -265,15 +234,15 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261201172039-r82sqc6",
-								"updated": "20261201172039"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261201155052-1acrff4",
+									"TextMarkBlockRefID": "20261226081200-7ch8my5",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "カードを1枚だけ一時停止する"
+									"TextMarkTextContent": "ノートブックと文書をどう整理する？"
 								}
 							]
 						}
@@ -289,7 +258,7 @@
 					"Properties": {
 						"ID": "20240530101000-m0js63w",
 						"id": "20240530101000-8v1heve",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -297,15 +266,108 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240530101000-xhkw4lc",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260830213256-014vk79",
+									"TextMarkBlockRefID": "20240530101000-ggy8jav",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "段落の移動と複数ブロックの選択"
+									"TextMarkTextContent": "2 つのノートをつなぐには？"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226140651-p65rcf2",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261226140651-p65rcf2",
+						"updated": "20261226140651"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261226140651-kstqma6",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226140651-kstqma6",
+								"updated": "20261226140651"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-ighjxaw",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "パソコンとスマートフォンでノートを同期するには？"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-nsmyt2w",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-nsmyt2w",
+						"updated": "20261226140651"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-7vpyq86",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-7vpyq86",
+								"updated": "20261226140651"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128142011-iu8ufqj",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "誤って削除した内容を取り戻すには？"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226140651-v0gfjul",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261226140651-v0gfjul",
+						"updated": "20261226140651"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261226140651-e9tj1or",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226140651-e9tj1or",
+								"updated": "20261226140651"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261226081200-73oxt00",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "新しい端末にノートを移すには？"
 								}
 							]
 						}
@@ -417,7 +479,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-3u97l9n",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -556,7 +618,7 @@
 					},
 					"Properties": {
 						"id": "20261226081200-vyn60kk",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -564,7 +626,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261226081200-zlyr9kw",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -572,7 +634,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-boiita2",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "コンテンツブロックのナビゲーション"
+									"TextMarkTextContent": "フォーカス、グラフ、バックリンク"
 								}
 							]
 						}
@@ -697,7 +759,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-2xrzv3t",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -740,7 +802,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-28wl6ll",
-						"updated": "20260729215152"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -749,7 +811,7 @@
 							"Properties": {
 								"ID": "20240530101000-4tkne5m",
 								"id": "20240530101000-xf0nn9v",
-								"updated": "20240530101000"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -757,7 +819,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20240530101000-3qhz7br",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "書式要素"
+									"TextMarkTextContent": "Markdown と書式要素"
 								}
 							]
 						}
@@ -1516,7 +1578,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-39tvtd6",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1560,7 +1622,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-2hlosqw",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -1587,7 +1649,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20261226081200-p6nck03",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -1661,7 +1723,7 @@
 									},
 									"Properties": {
 										"id": "20261226081200-dbzn08o",
-										"updated": "20261226081200"
+										"updated": "20261226140651"
 									},
 									"Children": [
 										{
@@ -1669,7 +1731,7 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261226081200-cd9wyux",
-												"updated": "20261226081200"
+												"updated": "20261226140651"
 											},
 											"Children": [
 												{
@@ -1677,7 +1739,7 @@
 													"TextMarkType": "block-ref",
 													"TextMarkBlockRefID": "20260617123701-ju7eee5",
 													"TextMarkBlockRefSubtype": "d",
-													"TextMarkTextContent": "テーブル計算"
+													"TextMarkTextContent": "データベースの列計算"
 												}
 											]
 										}
@@ -1963,7 +2025,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-1svfseh",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -2163,7 +2225,7 @@
 					},
 					"Properties": {
 						"id": "20261128164351-s2xfgf0",
-						"updated": "20261128164351"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -2172,7 +2234,7 @@
 							"Properties": {
 								"ID": "20240530101000-nrwy09q",
 								"id": "20261128164351-ymmjhtg",
-								"updated": "20261128164351"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -2180,7 +2242,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261126135802-pext2ie",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "外部サービスとの連携"
+									"TextMarkTextContent": "他の AI アプリで思源を使う"
 								}
 							]
 						}
@@ -3387,7 +3449,7 @@
 			"Properties": {
 				"ID": "20240530101000-g56oxuj",
 				"id": "20240530101000-htcbkml",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -3399,7 +3461,7 @@
 					},
 					"Properties": {
 						"id": "20261226081200-n5ehfxb",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -3407,7 +3469,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261226081200-pxp26l5",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -3415,7 +3477,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260614113219-gcm8mer",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "最新情報"
+									"TextMarkTextContent": "思源の公式アカウントと最新情報"
 								}
 							]
 						}

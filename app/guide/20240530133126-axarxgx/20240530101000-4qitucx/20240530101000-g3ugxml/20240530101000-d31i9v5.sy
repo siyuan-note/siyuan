@@ -7,7 +7,7 @@
 		"id": "20240530101000-d31i9v5",
 		"title": "インポートとエクスポート",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -171,7 +171,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-z7xic79",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -190,8 +190,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-na9sys7",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20261226081200-8b2zzjk",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "サードパーティのクラウドストレージへの接続"
 				},
 				{
@@ -505,7 +505,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-3x80zxy",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -560,7 +560,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-4p096e8",
+					"TextMarkBlockRefID": "20261226081200-73oxt00",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "ワークスペース全体"
 				},
@@ -803,7 +803,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-gkdwi03",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -831,8 +831,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260907120000-cryja01",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20260907120000-ja00042",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "暗号化ノートブック"
 				},
 				{

@@ -7,7 +7,7 @@
 		"id": "20240530101000-6x9ivi7",
 		"title": "テンプレートスニペット",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -63,12 +63,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024161058-00chqab",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "議事録を文書メニューの "
+					"Data": "空の文書に「決定事項」「タスク」など、毎回の議事録で使う見出しを書き、文書メニューの "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -86,7 +86,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で書き出すと、新しい文書で "
+					"Data": " でテンプレートとして保存します。次の議事録で "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -95,7 +95,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " から挿入できます。元の文書の変更をテンプレートに反映するには、もう一度書き出します。"
+					"Data": " を入力すると挿入できます。元の文書の変更を反映するには、もう一度エクスポートします。"
 				}
 			]
 		},
@@ -249,245 +249,6 @@
 					"Data": "選択はテンプレート内のすべてのデータベースに適用されます。ミラーを挿入するには、挿入先の文書から元のデータベースにアクセスでき、暗号化の範囲が同じである必要があります。"
 				}
 			]
-		},
-		{
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "サブドキュメントツリーの作成"
-				}
-			],
-			"ID": "20261012014537-2ursx4t",
-			"Properties": {
-				"id": "20261012014537-2ursx4t",
-				"updated": "20261226122605"
-			}
-		},
-		{
-			"Type": "NodeParagraph",
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テンプレートを手動で挿入すると、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は同名の文書があっても上書きせず、新しいサブドキュメントを作成します。1 回の取り消しで、挿入した内容と新しいサブドキュメントがすべて削除されます。1 回に最大 128 件、テンプレート内で最大 16 階層まで作成できます。実際の深さは「7レベルより深いサブドキュメントの作成を許可」の設定にも従います。"
-				}
-			],
-			"ID": "20261012014537-x0gt42s",
-			"Properties": {
-				"id": "20261012014537-x0gt42s",
-				"updated": "20261226122605"
-			}
-		},
-		{
-			"ID": "20261024161058-c8a2amg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024161058-c8a2amg",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "この例を実行する前に、現在のテンプレートパッケージ内に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を作成してください。子ドキュメントの内容に使うテンプレートです。既存のテンプレートへのパスに変更しても構いません。"
-				}
-			]
-		},
-		{
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{define \"child-review\"}\n## 振り返り\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"資料\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"抜粋\")))\n  (dict \"title\" \"振り返り\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			],
-			"ID": "20261012014537-9zcms5z",
-			"Properties": {
-				"id": "20261012014537-9zcms5z",
-				"updated": "20261128144608"
-			}
-		},
-		{
-			"Type": "NodeParagraph",
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各サブドキュメントのコンテンツテンプレートは、そのサブドキュメントをコンテキストとしてレンダリングされ、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".title"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".parentID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".rootID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".hPath"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を使用できます。"
-				}
-			],
-			"ID": "20261012014537-lw2s7uo",
-			"Properties": {
-				"id": "20261012014537-lw2s7uo",
-				"updated": "20261128144608"
-			}
-		},
-		{
-			"Type": "NodeParagraph",
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"children\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は作成予定の子文書の一覧を返します。その中の文書を参照するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"id\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " に ID を渡して静的なブロック参照を作ります。パスで探す場合は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " も使えます。"
-				}
-			],
-			"ID": "20261012014537-eegumh4",
-			"Properties": {
-				"id": "20261012014537-eegumh4",
-				"updated": "20261128144608"
-			}
-		},
-		{
-			"Type": "NodeParagraph",
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各ノードでは、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "define"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で現在のテンプレートファイル内の名前付きテンプレートを指定するか、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で現在のテンプレートパッケージからの相対パスを使って外部テンプレートを参照できます。外部テンプレートが 1 つでも見つからないか解析できない場合、操作全体がキャンセルされ、コンテンツの挿入やサブドキュメントの一部だけの作成は行われません。"
-				}
-			],
-			"ID": "20261012014537-4unmxo1",
-			"Properties": {
-				"id": "20261012014537-4unmxo1",
-				"updated": "20261128144608"
-			}
-		},
-		{
-			"Type": "NodeParagraph",
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文書、デイリーノート、データベース項目の作成時に自動で適用されるテンプレートでは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は実行されません。データベースやアセットの一括保存、文書ツリー全体のテンプレートへの書き出しにも対応していません。"
-				}
-			],
-			"ID": "20261012014537-w9qbm3j",
-			"Properties": {
-				"id": "20261012014537-w9qbm3j",
-				"updated": "20261128144608"
-			}
 		},
 		{
 			"ID": "20240530101000-pi05yzt",
@@ -2189,6 +1950,245 @@
 			]
 		},
 		{
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "サブドキュメントツリーの作成"
+				}
+			],
+			"ID": "20261012014537-2ursx4t",
+			"Properties": {
+				"id": "20261012014537-2ursx4t",
+				"updated": "20261226122605"
+			}
+		},
+		{
+			"Type": "NodeParagraph",
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テンプレートを手動で挿入すると、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は同名の文書があっても上書きせず、新しいサブドキュメントを作成します。1 回の取り消しで、挿入した内容と新しいサブドキュメントがすべて削除されます。1 回に最大 128 件、テンプレート内で最大 16 階層まで作成できます。実際の深さは「7レベルより深いサブドキュメントの作成を許可」の設定にも従います。"
+				}
+			],
+			"ID": "20261012014537-x0gt42s",
+			"Properties": {
+				"id": "20261012014537-x0gt42s",
+				"updated": "20261226122605"
+			}
+		},
+		{
+			"ID": "20261024161058-c8a2amg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024161058-c8a2amg",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "この例を実行する前に、現在のテンプレートパッケージ内に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/material.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を作成してください。子ドキュメントの内容に使うテンプレートです。既存のテンプレートへのパスに変更しても構いません。"
+				}
+			]
+		},
+		{
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{define \"child-review\"}\n## 振り返り\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"資料\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"抜粋\")))\n  (dict \"title\" \"振り返り\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			],
+			"ID": "20261012014537-9zcms5z",
+			"Properties": {
+				"id": "20261012014537-9zcms5z",
+				"updated": "20261128144608"
+			}
+		},
+		{
+			"Type": "NodeParagraph",
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各サブドキュメントのコンテンツテンプレートは、そのサブドキュメントをコンテキストとしてレンダリングされ、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".title"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".parentID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".rootID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".hPath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を使用できます。"
+				}
+			],
+			"ID": "20261012014537-lw2s7uo",
+			"Properties": {
+				"id": "20261012014537-lw2s7uo",
+				"updated": "20261128144608"
+			}
+		},
+		{
+			"Type": "NodeParagraph",
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"children\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は作成予定の子文書の一覧を返します。その中の文書を参照するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"id\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に ID を渡して静的なブロック参照を作ります。パスで探す場合は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " も使えます。"
+				}
+			],
+			"ID": "20261012014537-eegumh4",
+			"Properties": {
+				"id": "20261012014537-eegumh4",
+				"updated": "20261128144608"
+			}
+		},
+		{
+			"Type": "NodeParagraph",
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各ノードでは、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "define"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で現在のテンプレートファイル内の名前付きテンプレートを指定するか、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で現在のテンプレートパッケージからの相対パスを使って外部テンプレートを参照できます。外部テンプレートが 1 つでも見つからないか解析できない場合、操作全体がキャンセルされ、コンテンツの挿入やサブドキュメントの一部だけの作成は行われません。"
+				}
+			],
+			"ID": "20261012014537-4unmxo1",
+			"Properties": {
+				"id": "20261012014537-4unmxo1",
+				"updated": "20261128144608"
+			}
+		},
+		{
+			"Type": "NodeParagraph",
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文書、デイリーノート、データベース項目の作成時に自動で適用されるテンプレートでは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は実行されません。データベースやアセットの一括保存、文書ツリー全体のテンプレートへの書き出しにも対応していません。"
+				}
+			],
+			"ID": "20261012014537-w9qbm3j",
+			"Properties": {
+				"id": "20261012014537-w9qbm3j",
+				"updated": "20261128144608"
+			}
+		},
+		{
 			"ID": "20261030003500-hhftroa",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -2387,20 +2387,6 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261103231923-agnfsh0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261103231923-agnfsh0",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "データベースのテンプレート列で通信を拒否すると、今回の実行では同じ列のほかの行も通信を行いません。次回の実行時には改めて選べます。"
-				}
-			]
-		},
-		{
 			"ID": "20261201155052-0haru0j",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -2411,6 +2397,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "テンプレート列に定期更新はありません。参照している値を変えたり、手動で更新したり、データベースを開き直したりすると再計算されます。無関係な列の変更では通常は前の結果が使われます。行全体、ほかのブロック、SQL の結果を参照する場合は再計算されることがあります。"
+				}
+			]
+		},
+		{
+			"ID": "20261103231923-agnfsh0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261103231923-agnfsh0",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "データベースのテンプレート列で通信を拒否すると、今回の実行では同じ列のほかの行も通信を行いません。次回の実行時には改めて選べます。"
 				}
 			]
 		},

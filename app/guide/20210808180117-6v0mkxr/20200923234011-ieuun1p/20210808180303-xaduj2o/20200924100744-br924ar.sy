@@ -6,7 +6,7 @@
 		"id": "20200924100744-br924ar",
 		"title": "Assets",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -290,138 +290,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "When inserting an existing asset, keywords also match image titles, tooltip text, and existing OCR text. The same image may have different titles or tooltip text in different documents; any matching reference can locate the asset. Encrypted notebook assets are excluded from this global search."
-				}
-			]
-		},
-		{
-			"ID": "20261210215500-h4s8f2k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210215500-h4s8f2k",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Inline previews of JPEG XL ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".jxl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ") images require a compatible browser or system WebView. The desktop app supports them with Electron 45 or later."
-				}
-			]
-		},
-		{
-			"ID": "20261021003402-19jkwn2",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261021003402-19jkwn2",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "TIFF images"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261021003402-g6tlloh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021003402-g6tlloh",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "TIFF images (.tif/.tiff) inserted as assets display the first frame. The original file is preserved for download; switching frames is not currently supported. Preview brightness for 16-bit grayscale images follows a valid ImageJ display range, or the actual grayscale range of the first frame when no display range is available."
-				}
-			]
-		},
-		{
-			"ID": "20261021003402-up66rhq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021003402-up66rhq",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Previews accept files up to 64 MiB and frames up to 50 million pixels on desktop or 12.5 million pixels on mobile. BigTIFF, floating-point, CMYK, and JPEG-compressed TIFF images are not supported."
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-70wtkp3",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261018221152-70wtkp3",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Live Photos"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261018221152-5v49fj9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-5v49fj9",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On iOS, adding a Live Photo via "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Insert image"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " preserves both the photo and its paired video, including the original metadata."
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-wun4xf3",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-wun4xf3",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can play Live Photos in the image preview on any platform. If the device cannot play the original video, the first playback may take longer while SiYuan creates a compatible preview. This lossy copy is cached locally and never synced. The original stays intact."
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-qkagk4i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-qkagk4i",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HDR and some uncommon encodings currently cannot be converted for compatible playback. The still image and original files remain available. Android Motion Photo import and restoring a system Live Photo from exported files are not supported yet."
 				}
 			]
 		},
@@ -714,6 +582,126 @@
 				{
 					"Type": "NodeText",
 					"Data": " in the block menu."
+				}
+			]
+		},
+		{
+			"ID": "20230604120616-qjigoyt",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20230604120616-qjigoyt",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "List missing assets"
+				}
+			]
+		},
+		{
+			"ID": "20230604120616-95dv931",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230604120616-95dv931",
+				"updated": "20261024163013"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can view the missing resources in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", and you can find the references in the global search after copying the path."
+				}
+			]
+		},
+		{
+			"ID": "20230604120616-tjs4mx0",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230604120616-tjs4mx0",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a path returns no matches, check that "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Index"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Asset path"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " is enabled."
+				}
+			]
+		},
+		{
+			"ID": "20261105133656-ez7ztx2",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105133656-ez7ztx2",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In document and database previews, Copy image URL returns a local image’s "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " path."
 				}
 			]
 		},
@@ -1015,6 +1003,21 @@
 			]
 		},
 		{
+			"ID": "20261226140651-bkiwqp0",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-bkiwqp0",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Keep specific files during cleanup"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261112034624-1efeafc",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1095,198 +1098,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "The rule file participates in data synchronization by default, unless excluded by syncignore. Before cleaning on another device, synchronize the rules and verify that the client supports this protection: older kernels ignore the rules. If the rule file cannot be read or its rules cannot be parsed, cleanup stops with an error; correct the file before retrying."
-				}
-			]
-		},
-		{
-			"ID": "20230604120616-qjigoyt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230604120616-qjigoyt",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "List missing assets"
-				}
-			]
-		},
-		{
-			"ID": "20230604120616-95dv931",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230604120616-95dv931",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "You can view the missing resources in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", and you can find the references in the global search after copying the path."
-				}
-			]
-		},
-		{
-			"ID": "20230604120616-tjs4mx0",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230604120616-tjs4mx0",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If a path returns no matches, check that "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Index"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Asset path"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " is enabled."
-				}
-			]
-		},
-		{
-			"ID": "20261105133656-ez7ztx2",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105133656-ez7ztx2",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "In document and database previews, Copy image URL returns a local image’s "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets/..."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " path."
-				}
-			]
-		},
-		{
-			"ID": "20220503122349-eacedlu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20220503122349-eacedlu",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Notebook-level assets"
-				}
-			]
-		},
-		{
-			"ID": "20220503122349-0xq3b7m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220503122349-0xq3b7m",
-				"updated": "20220503122433"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Create an "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " folder next to the document file to store new assets there by default."
-				}
-			]
-		},
-		{
-			"ID": "20220503122349-b6tsifa",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220503122349-b6tsifa",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Notebook-level assets can’t be found through the slash menu or renamed, and their file history is unavailable in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Data history"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". When you delete a document, SiYuan copies the notebook-level assets it uses to the shared "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " folder so references from other notebooks keep working."
 				}
 			]
 		},
@@ -1956,6 +1767,225 @@
 				{
 					"Type": "NodeText",
 					"Data": " to update search results."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-vij7l61",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-vij7l61",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Special image formats"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261210215500-h4s8f2k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-h4s8f2k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Inline previews of JPEG XL ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".jxl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") images require a compatible browser or system WebView. The desktop app supports them with Electron 45 or later."
+				}
+			]
+		},
+		{
+			"ID": "20261021003402-19jkwn2",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261021003402-19jkwn2",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "TIFF images"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261021003402-g6tlloh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021003402-g6tlloh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "TIFF images (.tif/.tiff) inserted as assets display the first frame. The original file is preserved for download; switching frames is not currently supported. Preview brightness for 16-bit grayscale images follows a valid ImageJ display range, or the actual grayscale range of the first frame when no display range is available."
+				}
+			]
+		},
+		{
+			"ID": "20261021003402-up66rhq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021003402-up66rhq",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Previews accept files up to 64 MiB and frames up to 50 million pixels on desktop or 12.5 million pixels on mobile. BigTIFF, floating-point, CMYK, and JPEG-compressed TIFF images are not supported."
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-70wtkp3",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261018221152-70wtkp3",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Live Photos"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261018221152-5v49fj9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-5v49fj9",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On iOS, adding a Live Photo via "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Insert image"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " preserves both the photo and its paired video, including the original metadata."
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-wun4xf3",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-wun4xf3",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "You can play Live Photos in the image preview on any platform. If the device cannot play the original video, the first playback may take longer while SiYuan creates a compatible preview. This lossy copy is cached locally and never synced. The original stays intact."
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-qkagk4i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-qkagk4i",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HDR and some uncommon encodings currently cannot be converted for compatible playback. The still image and original files remain available. Android Motion Photo import and restoring a system Live Photo from exported files are not supported yet."
+				}
+			]
+		},
+		{
+			"ID": "20220503122349-eacedlu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220503122349-eacedlu",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Notebook-level assets"
+				}
+			]
+		},
+		{
+			"ID": "20220503122349-0xq3b7m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220503122349-0xq3b7m",
+				"updated": "20220503122433"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Create an "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " folder next to the document file to store new assets there by default."
+				}
+			]
+		},
+		{
+			"ID": "20220503122349-b6tsifa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220503122349-b6tsifa",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Notebook-level assets can’t be found through the slash menu or renamed, and their file history is unavailable in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "Data history"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". When you delete a document, SiYuan copies the notebook-level assets it uses to the shared "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " folder so references from other notebooks keep working."
 				}
 			]
 		}

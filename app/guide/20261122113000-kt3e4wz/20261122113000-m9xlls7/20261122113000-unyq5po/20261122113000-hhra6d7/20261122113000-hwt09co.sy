@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20261122113000-hwt09co",
-		"title": "Вычисления в таблице",
+		"title": "Вычисления в столбцах базы данных",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{

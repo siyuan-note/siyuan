@@ -6,7 +6,7 @@
 		"id": "20260804171000-aiagt01",
 		"title": "AI 智能体",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170024-gjy30mg",
-				"updated": "20260804180000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "你可以让智能体从会议记录里找出待办，整理成清单，再写进项目计划。它能使用思源的内置工具、技能、MCP 服务和插件。是否需要确认，取决于操作和你的权限设置。"
+					"Data": "你可以让智能体把会议记录里「周五提交初稿」这样的待办按截止日期整理成清单，写进项目计划。智能体可以使用思源的内置工具、技能、MCP 服务和插件。是否需要确认，取决于操作和你的权限设置。"
 				}
 			]
 		},
@@ -836,11 +836,254 @@
 			]
 		},
 		{
+			"ID": "20261128151227-vd2y4fa",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-vd2y4fa",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "图片输入与生成"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804180000-imgzh01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804180000-imgzh01",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "智能体可以分析文档中的图片，图片理解能力取决于当前模型。如需生成图片，请在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "图片生成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中配置支持图片输出的模型。通过 MiniMax 官方 API 使用 MiniMax-H3-Image 或 MiniMax-H3-Image-Highspeed 时，请按 MiniMax 的建议将图片生成超时设为 600 秒。"
+				}
+			]
+		},
+		{
+			"ID": "20261122115000-7j0em3k",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115000-7j0em3k",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Android 端可以从相册或文件夹一次选取多张 PNG、JPEG、GIF 或 WebP 图片。"
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-ch6z3dh",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261018102417-ch6z3dh",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "网页搜索与抓取"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261018102417-czenpo4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-czenpo4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "让智能体搜索公开网页时，"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "web_search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 会返回链接和摘要。需要核对原文时，可以让它用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "web_fetch"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 读取指定网页。直接抓取不会执行 JavaScript。如果正文由脚本生成，可以在桌面应用中试试渲染抓取。"
+				}
+			]
+		},
+		{
+			"ID": "20261018104335-uga4jno",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018104335-uga4jno",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "人工智能"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "网页搜索与抓取"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中，DeepSeek 的搜索和抓取共用一把 API 密钥，与对话模型分开设置。"
+				}
+			]
+		},
+		{
+			"ID": "20261028114540-78xw9yq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028114540-78xw9yq",
+				"updated": "20261028114540"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Exa 密钥留空时，可以匿名搜索，但有频率限制。填写密钥后会使用你的账号额度，可能产生费用。搜索词会发给 Exa。切换服务时，两家的密钥都会保留。密钥在本机加密保存，导出设置时不包含密钥。带密钥的请求失败后不会自动改用匿名搜索。要恢复匿名搜索，请清空 Exa 密钥。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-irl18e8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-irl18e8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "DeepSeek Search 的搜索词最多 128 个字符。一次最多返回 5 条结果，每条摘要最多 800 个字符，包含链接、标题等信息的总长度不超过 8,000 个字符。"
+				}
+			]
+		},
+		{
+			"ID": "20261018104335-gteywdk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018104335-gteywdk",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "DeepSeek Search 会把搜索词发给 DeepSeek，DeepSeek Fetch 会发送目标网址。两者都不带浏览器 Cookie 或登录状态，且可能产生费用。请求失败时不会自动切换服务。DeepSeek Fetch 只能读取网页正文，要下载文件请用直接抓取。"
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-fykajop",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-fykajop",
+				"updated": "20261018102417"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "渲染抓取会运行网页脚本。即使连接了远程内核，请求也会从本机桌面应用发出，沿用当前窗口的代理设置。抓取时使用独立的临时会话，不带已有的 Cookie 或登录状态。请先核对网址。渲染抓取不支持内网地址和文件下载。"
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-770stzg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-770stzg",
+				"updated": "20261018104335"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "使用渲染抓取时，请保持桌面应用连接。浏览器端、移动端和外部 MCP 客户端使用你配置的抓取服务。正文超过 50,000 个字符时会截断。没有正文、连接超时或需要登录的网页可能无法读取。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-223kb0e",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-223kb0e",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "进阶用法与扩展"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261010113646-kdzs7xm",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261010113646-kdzs7xm",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -848,7 +1091,7 @@
 					"Data": "SQL 查询、搜索与动态嵌入"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261010113646-xl27dnz",
@@ -921,82 +1164,12 @@
 			]
 		},
 		{
-			"ID": "20261128151227-vd2y4fa",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-vd2y4fa",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "图片输入与生成"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260804180000-imgzh01",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804180000-imgzh01",
-				"updated": "20261128151248"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "智能体可以分析文档中的图片，图片理解能力取决于当前模型。如需生成图片，请在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "图片生成"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中配置支持图片输出的模型。通过 MiniMax 官方 API 使用 MiniMax-H3-Image 或 MiniMax-H3-Image-Highspeed 时，请按 MiniMax 的建议将图片生成超时设为 600 秒。"
-				}
-			]
-		},
-		{
-			"ID": "20261122115000-7j0em3k",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115000-7j0em3k",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Android 端可以从相册或文件夹一次选取多张 PNG、JPEG、GIF 或 WebP 图片。"
-				}
-			]
-		},
-		{
 			"ID": "20260926163337-jwclkdq",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260926163337-jwclkdq",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1123,10 +1296,10 @@
 		{
 			"ID": "20260804170050-qxi11l2",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170050-qxi11l2",
-				"updated": "20261226112200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1263,7 +1436,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261102182306-1riwqwy",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1271,7 +1444,7 @@
 					"Data": "从仓库或文件安装技能"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 4
 		},
 		{
 			"ID": "20261102182306-tr4vch2",
@@ -1500,10 +1673,10 @@
 		{
 			"ID": "20260804170054-w5eqebc",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170054-w5eqebc",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1677,170 +1850,12 @@
 			]
 		},
 		{
-			"ID": "20261018102417-ch6z3dh",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261018102417-ch6z3dh",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "网页搜索与抓取"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261018102417-czenpo4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-czenpo4",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "让智能体搜索公开网页时，"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "web_search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 会返回链接和摘要。需要核对原文时，可以让它用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "web_fetch"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 读取指定网页。直接抓取不会执行 JavaScript。如果正文由脚本生成，可以在桌面应用中试试渲染抓取。"
-				}
-			]
-		},
-		{
-			"ID": "20261018104335-uga4jno",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018104335-uga4jno",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "人工智能"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "网页搜索与抓取"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中，DeepSeek 的搜索和抓取共用一把 API 密钥，与对话模型分开设置。"
-				}
-			]
-		},
-		{
-			"ID": "20261028114540-78xw9yq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028114540-78xw9yq",
-				"updated": "20261028114540"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Exa 密钥留空时，可以匿名搜索，但有频率限制。填写密钥后会使用你的账号额度，可能产生费用。搜索词会发给 Exa。切换服务时，两家的密钥都会保留。密钥在本机加密保存，导出设置时不包含密钥。带密钥的请求失败后不会自动改用匿名搜索。要恢复匿名搜索，请清空 Exa 密钥。"
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-irl18e8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-irl18e8",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "DeepSeek Search 的搜索词最多 128 个字符。一次最多返回 5 条结果，每条摘要最多 800 个字符，包含链接、标题等信息的总长度不超过 8,000 个字符。"
-				}
-			]
-		},
-		{
-			"ID": "20261018104335-gteywdk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018104335-gteywdk",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "DeepSeek Search 会把搜索词发给 DeepSeek，DeepSeek Fetch 会发送目标网址。两者都不带浏览器 Cookie 或登录状态，且可能产生费用。请求失败时不会自动切换服务。DeepSeek Fetch 只能读取网页正文，要下载文件请用直接抓取。"
-				}
-			]
-		},
-		{
-			"ID": "20261018102417-fykajop",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-fykajop",
-				"updated": "20261018102417"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "渲染抓取会运行网页脚本。即使连接了远程内核，请求也会从本机桌面应用发出，沿用当前窗口的代理设置。抓取时使用独立的临时会话，不带已有的 Cookie 或登录状态。请先核对网址。渲染抓取不支持内网地址和文件下载。"
-				}
-			]
-		},
-		{
-			"ID": "20261018102417-770stzg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-770stzg",
-				"updated": "20261018104335"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "使用渲染抓取时，请保持桌面应用连接。浏览器端、移动端和外部 MCP 客户端使用你配置的抓取服务。正文超过 50,000 个字符时会截断。没有正文、连接超时或需要登录的网页可能无法读取。"
-				}
-			]
-		},
-		{
 			"ID": "20261008115720-018i6d2",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261008115720-018i6d2",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1908,10 +1923,10 @@
 		{
 			"ID": "20261115153000-c2172f9",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261115153000-c2172f9",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{

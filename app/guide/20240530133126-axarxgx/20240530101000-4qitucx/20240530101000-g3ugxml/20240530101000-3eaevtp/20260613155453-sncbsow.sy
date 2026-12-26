@@ -6,7 +6,7 @@
 		"id": "20260613155453-sncbsow",
 		"title": "フィールドタイプ",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -37,7 +37,7 @@
 			],
 			"Properties": {
 				"id": "20260613155453-r3i5h0s",
-				"updated": "20261024163013"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -86,8 +86,11 @@
 									"Type": "NodeTableCell",
 									"Children": [
 										{
-											"Type": "NodeText",
-											"Data": "テーブル計算"
+											"Type": "NodeTextMark",
+											"TextMarkType": "block-ref",
+											"TextMarkBlockRefID": "20260617123957-1ylgn0m",
+											"TextMarkBlockRefSubtype": "s",
+											"TextMarkTextContent": "列計算"
 										}
 									]
 								},
@@ -1786,7 +1789,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613155453-fi7a8kj",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1798,7 +1801,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260617123701-ju7eee5",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "テーブル計算"
+					"TextMarkTextContent": "データベースの列計算"
 				},
 				{
 					"Type": "NodeText",

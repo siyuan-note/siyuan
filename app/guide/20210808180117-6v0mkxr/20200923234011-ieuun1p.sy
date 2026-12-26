@@ -7,7 +7,7 @@
 		"id": "20200923234011-ieuun1p",
 		"title": "Getting started",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -76,7 +76,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20201225220954-dlgzk1o",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -149,7 +149,7 @@
 					"Type": "NodeListItem",
 					"Properties": {
 						"id": "20261128140431-ntnw50e",
-						"updated": "20261226122605"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -157,7 +157,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128140431-98rvvcf",
-								"updated": "20261226122605"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -167,7 +167,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+									"TextMarkBlockRefID": "20261024163828-2skrjys",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "reference"
 								},
@@ -216,40 +216,9 @@
 			"Type": "NodeList",
 			"Properties": {
 				"id": "20261128140431-i9np2aq",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20261201172039-rbbqj27",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20261201172039-rbbqj27",
-						"updated": "20261201172039"
-					},
-					"Children": [
-						{
-							"ID": "20261201172039-p1i7kg4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20261201172039-p1i7kg4",
-								"updated": "20261201172039"
-							},
-							"Children": [
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261128140431-ceheg3j",
-									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Recover a paragraph deleted yesterday"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20261201172039-3cyhfic",
 					"Type": "NodeListItem",
@@ -259,7 +228,7 @@
 					},
 					"Properties": {
 						"id": "20261201172039-3cyhfic",
-						"updated": "20261201172039"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -267,15 +236,15 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261201172039-yzlowil",
-								"updated": "20261201172039"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261201155052-aoy16s7",
+									"TextMarkBlockRefID": "20261226081200-uavx58w",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Pause just one flashcard"
+									"TextMarkTextContent": "How should I organize my notebooks and documents?"
 								}
 							]
 						}
@@ -290,7 +259,7 @@
 					},
 					"Properties": {
 						"id": "20201225220954-875yybt",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -298,15 +267,108 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210131161940-b5uow2h",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20260830213256-fgl32qu",
+									"TextMarkBlockRefID": "20200924101312-jj4e0v3",
 									"TextMarkBlockRefSubtype": "s",
-									"TextMarkTextContent": "Move a paragraph or select several blocks"
+									"TextMarkTextContent": "How can I connect two notes?"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226140651-wrxc4dg",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261226140651-wrxc4dg",
+						"updated": "20261226140651"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261226140651-97ybcx4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226140651-97ybcx4",
+								"updated": "20261226140651"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-ulx7ax3",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I sync notes between my computer and phone?"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261201172039-rbbqj27",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20261201172039-rbbqj27",
+						"updated": "20261226140651"
+					},
+					"Children": [
+						{
+							"ID": "20261201172039-p1i7kg4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261201172039-p1i7kg4",
+								"updated": "20261226140651"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128142011-w8md43t",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How can I recover something I deleted by mistake?"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20261226140651-u7itvz1",
+					"Type": "NodeListItem",
+					"Properties": {
+						"id": "20261226140651-u7itvz1",
+						"updated": "20261226140651"
+					},
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Children": [
+						{
+							"ID": "20261226140651-96by034",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20261226140651-96by034",
+								"updated": "20261226140651"
+							},
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261226081200-6leibrr",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "How do I move my notes to a new device?"
 								}
 							]
 						}
@@ -423,7 +485,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-3unakdr",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -559,7 +621,7 @@
 					},
 					"Properties": {
 						"id": "20261226081200-2bclx1v",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -567,7 +629,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261226081200-lhre6ce",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -575,7 +637,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924101200-gss5vee",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Navigate between content blocks"
+									"TextMarkTextContent": "Focus, graphs and backlinks"
 								}
 							]
 						}
@@ -697,7 +759,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-7bv9edo",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -740,7 +802,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-pd8bety",
-						"updated": "20260729215152"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -748,7 +810,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20240508004204-2lttxxo",
-								"updated": "20240508004223"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -756,7 +818,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20200924093441-ft2rhps",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Formatting elements"
+									"TextMarkTextContent": "Markdown and formatting"
 								}
 							]
 						}
@@ -1503,7 +1565,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-17dplt1",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1546,7 +1608,7 @@
 					},
 					"Properties": {
 						"id": "20260729215152-wbryvwf",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -1572,7 +1634,7 @@
 							"ListData": {},
 							"Properties": {
 								"id": "20261226081200-zs72eut",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -1646,7 +1708,7 @@
 									},
 									"Properties": {
 										"id": "20261226081200-wvu2whk",
-										"updated": "20261226081200"
+										"updated": "20261226140651"
 									},
 									"Children": [
 										{
@@ -1654,7 +1716,7 @@
 											"Type": "NodeParagraph",
 											"Properties": {
 												"id": "20261226081200-gbufk6t",
-												"updated": "20261226081200"
+												"updated": "20261226140651"
 											},
 											"Children": [
 												{
@@ -1662,7 +1724,7 @@
 													"TextMarkType": "block-ref",
 													"TextMarkBlockRefID": "20260617123409-cmygnqa",
 													"TextMarkBlockRefSubtype": "d",
-													"TextMarkTextContent": "Table calculations"
+													"TextMarkTextContent": "Database column calculations"
 												}
 											]
 										}
@@ -1943,7 +2005,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20260729215152-14dakmz",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -2141,7 +2203,7 @@
 					},
 					"Properties": {
 						"id": "20261128164351-y8e9axr",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -2149,7 +2211,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261128164351-o039s88",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -2157,7 +2219,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20261126135802-v44o7n2",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "External connections"
+									"TextMarkTextContent": "Use SiYuan in other AI apps"
 								}
 							]
 						}
@@ -3341,7 +3403,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20200923234102-ysbri6o",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -3353,7 +3415,7 @@
 					},
 					"Properties": {
 						"id": "20261226081200-ywzd6on",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -3361,7 +3423,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261226081200-z2pt4ag",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -3369,7 +3431,7 @@
 									"TextMarkType": "block-ref",
 									"TextMarkBlockRefID": "20260614113113-ss78888",
 									"TextMarkBlockRefSubtype": "d",
-									"TextMarkTextContent": "Latest updates"
+									"TextMarkTextContent": "Follow SiYuan"
 								}
 							]
 						}

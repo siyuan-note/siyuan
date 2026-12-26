@@ -8,7 +8,7 @@
 		"id": "20240530101000-jp793ic",
 		"title": "よくある質問",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -690,13 +690,9 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183337-nn3vxwi",
-				"updated": "20261201183337"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "パソコンで画像のリンク先を確認します。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
@@ -704,18 +700,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で始まる場合は、パソコン内のファイルを参照しています。"
+					"Data": " で始まるリンクはパソコン内のファイルを指します。パソコンで元の画像を"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-m11xu1w",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "画像やファイルの挿入"
+					"TextMarkTextContent": "アセット"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " の手順で元画像をアセットとしてコピーして挿入し、両方の端末を同期してください。"
+					"Data": "としてノートに挿入し直し、スマートフォンに同期してください。"
 				}
 			]
 		},
@@ -801,7 +797,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260807094000-faqja03",
-				"updated": "20261217152720"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -838,9 +834,9 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-txrc7z1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "データ履歴"
+					"TextMarkBlockRefID": "20240530101000-tqz9ub5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ファイル履歴"
 				},
 				{
 					"Type": "NodeText",
@@ -1212,7 +1208,7 @@
 			"Properties": {
 				"ID": "20240530101000-fzhenyg",
 				"id": "20240530101000-4bed6jj",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1244,7 +1240,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-4p096e8",
+					"TextMarkBlockRefID": "20261226081200-73oxt00",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "ワークスペース全体"
 				},

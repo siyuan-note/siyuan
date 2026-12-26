@@ -7,7 +7,7 @@
 		"id": "20200924100950-9op5xi1",
 		"title": "Shortcuts",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -2769,7 +2769,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240112150534-wiik5sl",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -4101,7 +4101,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261226081200-jb1m11r",
+									"TextMarkBlockRefID": "20261226081200-95q01fp",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "where new documents go"
 								},
@@ -10208,13 +10208,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-x1fq1xm",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-6anianf",
+					"TextMarkBlockRefID": "20261024161816-00aln26",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Moving and copying groups of nodes"
 				}
@@ -13690,7 +13690,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20220619002135-s399g7e",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -14140,7 +14140,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20201210233038-3xr19g5",
+									"TextMarkBlockRefID": "20210104091550-5sh49go",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "convert the document to a heading"
 								}

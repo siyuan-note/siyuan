@@ -6,7 +6,7 @@
 		"id": "20200924101256-f8b1sbi",
 		"title": "Reference content blocks",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200924101312-jj4e0v3",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -24,35 +24,198 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "Overview"
+					"Data": "How can I connect two notes?"
 				}
 			]
 		},
 		{
-			"ID": "20220623200920-67ob14v",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-5d1quj8",
+			"Type": "NodeTable",
 			"Properties": {
-				"id": "20220623200920-67ob14v",
-				"updated": "20261226112200"
+				"id": "20261226140651-5d1quj8",
+				"updated": "20261226140651"
 			},
+			"TableAligns": [
+				0,
+				0
+			],
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "Referencing a decision in your project plan gives you a link back to the original passage in the meeting notes. The visible text of the reference is its anchor text."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-4mt6tvs",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-4mt6tvs",
-				"updated": "20261201155052"
-			},
-			"Children": [
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What you want to do"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What to use"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
 				{
-					"Type": "NodeText",
-					"Data": "If the target block is hidden inside a folded section, SiYuan opens it in focus. If the heading, list item or first paragraph of a list item is still visible, the link takes you to it in context."
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Jump from the project plan to a paragraph in the meeting notes"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-2skrjys",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Block reference"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Show tasks from several notes in the project plan"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210630172523-9xe9jj2",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Embedded block"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Refer to a document before you create it"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261219162727-uxc77yh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Pre-reference"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "See possible connections without changing the text"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211010212318-3wx2kqb",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Virtual reference"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Return to a paragraph from another app, such as your calendar"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210331201142-4g923es",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Block hyperlink"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -72,25 +235,39 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261024163828-j5aiqzx",
+			"ID": "20220623200920-67ob14v",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024163828-j5aiqzx",
-				"updated": "20261226122605"
+				"id": "20220623200920-67ob14v",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In your project plan, type "
+					"Data": "A block reference links to a specific block. The words you see in the reference are its anchor text."
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-j5aiqzx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024163828-j5aiqzx",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Suppose “Meeting notes” contains the decision “Send the first draft on Friday”. Type "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
+					"TextMarkTextContent": "((draft"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " followed by a few words from the decision to find and reference that paragraph."
+					"Data": " in “Project plan” to find and reference that paragraph."
 				}
 			]
 		},
@@ -120,6 +297,20 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "Content Block/Reference"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-4mt6tvs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-4mt6tvs",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If the target block is hidden inside a folded section, SiYuan opens it in focus. If the heading, list item or first paragraph of a list item is still visible, the link takes you to it in context."
 				}
 			]
 		},

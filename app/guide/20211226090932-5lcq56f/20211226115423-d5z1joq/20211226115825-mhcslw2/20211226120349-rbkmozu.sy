@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20211226120349-rbkmozu",
-		"title": "在內容區塊中遨遊",
+		"title": "聚焦、關係圖與反向連結",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,23 +14,34 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120415-kniu1ri",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從一則"
+					"Data": "從「專案計畫」裡的"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226120247-63nd8y5",
+					"TextMarkBlockRefID": "20261024163828-9fltrh3",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "區塊引用"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "可以跳到原文。若想知道還有哪些筆記引用了這段話，可以在原文查看反向連結。"
+					"Data": "可以回到「會議紀錄」中寫著「週五提交初稿」的那一段。查看這段話的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20211226120415-p3ajlx2",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "反向連結"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，就能看到「專案計畫」和其他引用它的筆記。"
 				}
 			]
 		},

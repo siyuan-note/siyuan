@@ -6,7 +6,7 @@
 		"id": "20261122113000-0h1oeqd",
 		"title": "Закладки и теги",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,12 +14,185 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-yp7e4ig",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Добавьте в закладки блок, к которому часто возвращаетесь. Чтобы объединить по теме блоки из разных заметок, используйте теги."
+					"Data": "Один и тот же отрывок из книги можно добавить в закладки и отметить тегами, а в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-71i6v6y",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "атрибутах блока"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " задать имя и псевдонимы."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-4p3vo42",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-4p3vo42",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Задача"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Что использовать"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Собрать любимые отрывки на панели закладок"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-l9mopsg",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Закладка"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Сгруппировать отрывки из разных заметок по темам"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-8w86a1g",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Тег"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Дать длинному отрывку короткое имя, сохранив текст"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-71i6v6y",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Имя"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Находить один отрывок по разным названиям"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261122113000-pfxzt5a",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Псевдоним"
+								}
+							]
+						}
+					]
 				}
 			]
 		},

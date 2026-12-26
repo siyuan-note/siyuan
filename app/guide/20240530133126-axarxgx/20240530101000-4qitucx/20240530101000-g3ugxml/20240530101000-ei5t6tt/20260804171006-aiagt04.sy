@@ -6,7 +6,7 @@
 		"id": "20260804171006-aiagt04",
 		"title": "AI エージェント",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170024-9lvjy1x",
-				"updated": "20260804180000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "エージェントに、会議録から作業を拾い出して一覧にし、プロジェクト計画に追記するよう頼めます。組み込みツール、スキル、MCP サービス、プラグインを利用できます。確認が必要かどうかは操作と権限設定によって決まります。"
+					"Data": "たとえば議事録の「金曜日に初稿を提出する」などのタスクを期限順に並べてプロジェクト計画に追記するよう、エージェントに頼めます。エージェントは組み込みツール、スキル、MCP サービス、プラグインを利用できます。確認が必要かどうかは操作と権限設定によって決まります。"
 				}
 			]
 		},
@@ -815,11 +815,250 @@
 			]
 		},
 		{
+			"ID": "20261128151227-0pa1kiv",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-0pa1kiv",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "画像の入力と生成"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804180003-imgja01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804180003-imgja01",
+				"updated": "20261128151249"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エージェントはドキュメント内の画像を分析できます。画像理解の能力は現在のモデルによって異なります。画像を生成するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "画像生成"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で画像出力に対応するモデルを設定します。MiniMax の公式 API で MiniMax-H3-Image または MiniMax-H3-Image-Highspeed を使う場合は、MiniMax の推奨に従い、画像生成のタイムアウトを 600 秒に設定してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261122115000-sf8z62m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115000-sf8z62m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Android ではアルバムやフォルダーから PNG、JPEG、GIF、WebP の画像を複数まとめて添付できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-5r3z242",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261018102417-5r3z242",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Web 検索と取得"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261018102417-kbspy6l",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-kbspy6l",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エージェントに公開 Web ページの検索を頼むと、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "web_search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " がリンクと要約を返します。原文を確認するには、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "web_fetch"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で指定のページを読むように依頼します。直接取得では JavaScript は実行されません。スクリプトで本文が生成される場合は、デスクトップ版でレンダリングによる取得を試してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261018104335-h974oif",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018104335-h974oif",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "AI を呼び出す"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Web 検索と取得"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " では DeepSeek Search と Fetch が同じ API キーを使います。対話モデルとは別に設定してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261028114540-s2hs8vm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028114540-s2hs8vm",
+				"updated": "20261028114540"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Exa API キーが空欄の場合は、レート制限付きの匿名サービスを使用します。自分のキーを入力すると、そのアカウントの利用枠を使用します。検索語は Exa に送信され、料金が発生する場合があります。Exa と DeepSeek のキーは別々に保存され、サービスを切り替えても保持されます。Exa のキーを消去すると匿名モードに戻ります。キーを使用したリクエストが失敗した場合はエラーを返し、匿名モードや別のサービスに自動で切り替えません。キーはローカル設定に暗号化して保存され、設定のエクスポートには含まれません。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-omb0uex",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-omb0uex",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "DeepSeek Search の検索語は 128 文字までです。結果は最大 5 件で、要約は各 800 文字、タイトルやリンクを含む全体は 8,000 文字が上限です。"
+				}
+			]
+		},
+		{
+			"ID": "20261018104335-6bib27g",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018104335-6bib27g",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "DeepSeek Search は検索語を、DeepSeek Fetch は対象 URL を DeepSeek に送信します。ブラウザーの Cookie やログイン状態は送信しません。いずれも料金が発生する場合があります。失敗しても別のサービスには自動で切り替わりません。DeepSeek Fetch で取得できるのは本文だけです。ファイルのダウンロードには直接取得を使用してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-zew7i8y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-zew7i8y",
+				"updated": "20261018102417"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "レンダリングによる取得では、ページのスクリプトを実行し、ローカルのデスクトップからネットワークリクエストを送信します。リモートカーネルへの接続時も同様です。現在のウィンドウのプロキシ設定を使い、既存の Cookie やログイン状態を引き継がない独立した一時セッションを使用します。対象の URL を確認し、ツールの権限設定に従って操作を承認してください。内部アドレスへのアクセスとダウンロードは拒否されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-o7p27lp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-o7p27lp",
+				"updated": "20261018104335"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "レンダリング取得には、デスクトップインスタンスの接続を維持する必要があります。ブラウザー版、モバイル版、外部 MCP クライアントは、設定された取得サービスを使用します。本文が空の場合やタイムアウト時はエラーを返し、長い結果は 50,000 文字で切り詰めます。ログイン、埋め込みページ、ワーカー、継続的なブラウザー接続が必要なページは、取得できない場合があります。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-w8sk709",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-w8sk709",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "応用と拡張"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261010113646-e4bfwsj",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261010113646-e4bfwsj",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -827,7 +1066,7 @@
 					"Data": "SQL クエリ、検索、動的埋め込み"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261010113646-71xuifp",
@@ -900,82 +1139,12 @@
 			]
 		},
 		{
-			"ID": "20261128151227-0pa1kiv",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-0pa1kiv",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "画像の入力と生成"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260804180003-imgja01",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804180003-imgja01",
-				"updated": "20261128151249"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エージェントはドキュメント内の画像を分析できます。画像理解の能力は現在のモデルによって異なります。画像を生成するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "画像生成"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で画像出力に対応するモデルを設定します。MiniMax の公式 API で MiniMax-H3-Image または MiniMax-H3-Image-Highspeed を使う場合は、MiniMax の推奨に従い、画像生成のタイムアウトを 600 秒に設定してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261122115000-sf8z62m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115000-sf8z62m",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Android ではアルバムやフォルダーから PNG、JPEG、GIF、WebP の画像を複数まとめて添付できます。"
-				}
-			]
-		},
-		{
 			"ID": "20260926163337-49n3p0a",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260926163337-49n3p0a",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1089,10 +1258,10 @@
 		{
 			"ID": "20260804170050-7cf4sou",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170050-7cf4sou",
-				"updated": "20261226112200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1225,7 +1394,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261102182306-mpfox5j",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1233,7 +1402,7 @@
 					"Data": "リポジトリやファイルからのインストール"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 4
 		},
 		{
 			"ID": "20261102182306-7npg8sf",
@@ -1445,10 +1614,10 @@
 		{
 			"ID": "20260804170054-qfoixg9",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170054-qfoixg9",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1618,166 +1787,12 @@
 			]
 		},
 		{
-			"ID": "20261018102417-5r3z242",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261018102417-5r3z242",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Web 検索と取得"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261018102417-kbspy6l",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-kbspy6l",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "エージェントに公開 Web ページの検索を頼むと、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "web_search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " がリンクと要約を返します。原文を確認するには、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "web_fetch"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " で指定のページを読むように依頼します。直接取得では JavaScript は実行されません。スクリプトで本文が生成される場合は、デスクトップ版でレンダリングによる取得を試してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261018104335-h974oif",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018104335-h974oif",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "AI を呼び出す"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Web 検索と取得"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " では DeepSeek Search と Fetch が同じ API キーを使います。対話モデルとは別に設定してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261028114540-s2hs8vm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028114540-s2hs8vm",
-				"updated": "20261028114540"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Exa API キーが空欄の場合は、レート制限付きの匿名サービスを使用します。自分のキーを入力すると、そのアカウントの利用枠を使用します。検索語は Exa に送信され、料金が発生する場合があります。Exa と DeepSeek のキーは別々に保存され、サービスを切り替えても保持されます。Exa のキーを消去すると匿名モードに戻ります。キーを使用したリクエストが失敗した場合はエラーを返し、匿名モードや別のサービスに自動で切り替えません。キーはローカル設定に暗号化して保存され、設定のエクスポートには含まれません。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-omb0uex",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-omb0uex",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "DeepSeek Search の検索語は 128 文字までです。結果は最大 5 件で、要約は各 800 文字、タイトルやリンクを含む全体は 8,000 文字が上限です。"
-				}
-			]
-		},
-		{
-			"ID": "20261018104335-6bib27g",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018104335-6bib27g",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "DeepSeek Search は検索語を、DeepSeek Fetch は対象 URL を DeepSeek に送信します。ブラウザーの Cookie やログイン状態は送信しません。いずれも料金が発生する場合があります。失敗しても別のサービスには自動で切り替わりません。DeepSeek Fetch で取得できるのは本文だけです。ファイルのダウンロードには直接取得を使用してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261018102417-zew7i8y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-zew7i8y",
-				"updated": "20261018102417"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "レンダリングによる取得では、ページのスクリプトを実行し、ローカルのデスクトップからネットワークリクエストを送信します。リモートカーネルへの接続時も同様です。現在のウィンドウのプロキシ設定を使い、既存の Cookie やログイン状態を引き継がない独立した一時セッションを使用します。対象の URL を確認し、ツールの権限設定に従って操作を承認してください。内部アドレスへのアクセスとダウンロードは拒否されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261018102417-o7p27lp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-o7p27lp",
-				"updated": "20261018104335"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "レンダリング取得には、デスクトップインスタンスの接続を維持する必要があります。ブラウザー版、モバイル版、外部 MCP クライアントは、設定された取得サービスを使用します。本文が空の場合やタイムアウト時はエラーを返し、長い結果は 50,000 文字で切り詰めます。ログイン、埋め込みページ、ワーカー、継続的なブラウザー接続が必要なページは、取得できない場合があります。"
-				}
-			]
-		},
-		{
 			"ID": "20261008115720-n4ciuhi",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261008115720-n4ciuhi",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1845,10 +1860,10 @@
 		{
 			"ID": "20261115153000-8e0d87b",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261115153000-8e0d87b",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{

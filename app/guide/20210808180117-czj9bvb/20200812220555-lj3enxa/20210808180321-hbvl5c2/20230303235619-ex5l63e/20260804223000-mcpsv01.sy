@@ -6,7 +6,7 @@
 		"id": "20260804223000-mcpsv01",
 		"title": "MCP 服务",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -673,7 +673,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223013-mcpcn13",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -696,7 +696,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-quhjq75",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外部连接"
+					"TextMarkTextContent": "在其他 AI 应用中使用思源"
 				},
 				{
 					"Type": "NodeText",

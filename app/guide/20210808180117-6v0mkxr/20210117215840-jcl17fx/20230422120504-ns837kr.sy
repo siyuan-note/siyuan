@@ -6,7 +6,7 @@
 		"id": "20230422120504-ns837kr",
 		"title": "Recover notes and check backups",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -29,34 +29,23 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-x2gdib3",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "To recover a passage, a document or an attachment, start with "
+					"Data": "To recover a passage and keep later edits, "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20220615120326-oxyzckb",
+					"TextMarkBlockRefID": "20261128140431-ceheg3j",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "file history"
+					"TextMarkTextContent": "copy it from the file history preview"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Use a "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20220615120602-drz9hwc",
-					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "data snapshot"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to restore several files to the same point in time. Rolling back overwrites current versions. Save any changes you want to keep first."
+					"Data": ". A rollback overwrites the current version. Save a separate copy of any changes you want to keep first."
 				}
 			]
 		},
@@ -65,7 +54,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-fk47zll",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -75,7 +64,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20220708103401-mgydrfg",
+					"TextMarkBlockRefID": "20220708103921-xy155ga",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "cloud backup"
 				},
@@ -97,13 +86,194 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260907120000-cryen01",
+					"TextMarkBlockRefID": "20260907120000-en00031",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "encrypted notebook"
 				},
 				{
 					"Type": "NodeText",
 					"Data": ", also have the original master password and matching key backup ready."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-rka8tyj",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-rka8tyj",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When should I use file history, snapshots, sync or backups?"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261226140651-fc6mm3v",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-fc6mm3v",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What you want to do"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What to use"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Recover an earlier version of a document or attachment"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220615120326-oxyzckb",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "File history"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Restore several files to the same point in time"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220615120602-drz9hwc",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Data snapshot"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Keep editing on another device"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261128140431-ulx7ax3",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Data sync"
+								},
+								{
+									"Type": "NodeText",
+									"Data": ". Deletions sync too"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Keep a separate copy in the cloud as of a specific date"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20220708103921-qto3e6p",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "Cloud backup"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -261,37 +431,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230422120505-g2ke8sd",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20230422120505-4wsflto",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20230422120505-4wsflto",
-						"updated": "20230422120505"
-					},
-					"Children": [
-						{
-							"ID": "20230422120505-7ckz0sn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20230422120505-7ckz0sn",
-								"updated": "20230422120505"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "SiYuan creates a snapshot before syncing. You can roll back to that snapshot"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20230422120505-5ca5hhc",
 					"Type": "NodeListItem",
@@ -390,6 +532,34 @@
 											]
 										}
 									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20230422120505-4wsflto",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20230422120505-4wsflto",
+						"updated": "20230422120505"
+					},
+					"Children": [
+						{
+							"ID": "20230422120505-7ckz0sn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20230422120505-7ckz0sn",
+								"updated": "20230422120505"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "SiYuan creates a snapshot before syncing. You can roll back to that snapshot"
 								}
 							]
 						}

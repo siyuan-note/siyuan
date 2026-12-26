@@ -7,7 +7,7 @@
 		"id": "20261122113000-je17os0",
 		"title": "Безопасность данных",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -235,7 +235,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-t433nno",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -251,7 +251,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-pki96hq",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -259,7 +259,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-b1sfhwh",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -278,7 +278,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-49pabw0",
+									"TextMarkBlockRefID": "20261226081200-xp6xd0u",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "экспорт настроек"
 								},

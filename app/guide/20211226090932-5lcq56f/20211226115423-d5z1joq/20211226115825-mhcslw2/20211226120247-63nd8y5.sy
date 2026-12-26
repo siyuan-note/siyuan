@@ -6,7 +6,7 @@
 		"id": "20211226120247-63nd8y5",
 		"title": "引用內容區塊",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,40 +15,203 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20211226120337-x5qwass",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "如何連結兩篇筆記？"
 				}
 			]
 		},
 		{
-			"ID": "20220623200737-sx458du",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-9ad5pip",
+			"Type": "NodeTable",
 			"Properties": {
-				"id": "20220623200737-sx458du",
-				"updated": "20261226112200"
+				"id": "20261226140651-9ad5pip",
+				"updated": "20261226140651"
 			},
+			"TableAligns": [
+				0,
+				0
+			],
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "在專案計畫裡引用一項會議決議，以後就能從計畫回到會議記錄中的原文。引用中顯示的文字叫「錨文字」。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-iaf0onu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-iaf0onu",
-				"updated": "20261201155052"
-			},
-			"Children": [
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什麼"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "使用哪項功能"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
 				{
-					"Type": "NodeText",
-					"Data": "如果引用的區塊藏在摺疊的內容裡，思源會單獨顯示這個區塊。如果引用的是摺疊後仍可見的標題、清單項或清單項目的首段，就會直接跳到原文所在的位置。"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "從專案計畫跳回會議紀錄中的一段話"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-9fltrh3",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "區塊引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在專案計畫中直接顯示各篇筆記裡的待辦事項"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226120744-9fcpf0i",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "嵌入區塊"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "先寫下尚未建立的文件標題，稍後再關聯"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261219162727-tfqr73e",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "預引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "自動找出文字之間可能的關聯"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226122814-r1rdpcx",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "虛擬引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "從行事曆等其他應用程式跳回筆記中的一段話"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211226122728-cnqf7rz",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "區塊超連結"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -68,25 +231,39 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261024163828-qflzhzm",
+			"ID": "20220623200737-sx458du",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024163828-qflzhzm",
-				"updated": "20261226122605"
+				"id": "20220623200737-sx458du",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在專案計畫中輸入 "
+					"Data": "區塊引用指向原文中的某個區塊，引用上顯示的文字稱為「錨文字」。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-qflzhzm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024163828-qflzhzm",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "假設「會議紀錄」裡寫著「週五提交初稿」。在「專案計畫」中輸入 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
+					"TextMarkTextContent": "((初稿"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 和會議決定裡的幾個關鍵詞，就能找到並引用那段話。"
+					"Data": "，就能找到並引用這段話。"
 				}
 			]
 		},
@@ -95,12 +272,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128142011-mhnx5fd",
-				"updated": "20261128142011"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "以後修改會議記錄時，引用仍然指向原來的段落。"
+					"Data": "以後修改會議紀錄時，引用仍然指向原來的段落。"
 				}
 			]
 		},
@@ -116,6 +293,20 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "內容區塊/引用"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-iaf0onu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-iaf0onu",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果引用的區塊藏在摺疊的內容裡，思源會單獨顯示這個區塊。如果引用的是摺疊後仍可見的標題、清單項或清單項目的首段，就會直接跳到原文所在的位置。"
 				}
 			]
 		},

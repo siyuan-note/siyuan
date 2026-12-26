@@ -6,7 +6,7 @@
 		"id": "20261122113000-mg7cuep",
 		"title": "Ресурсы",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -294,138 +294,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "При вставке уже существующего ресурса поиск по ключевым словам также охватывает заголовок изображения, текст подсказки и распознанный OCR-текст. Одно и то же изображение в разных документах может иметь разные заголовки или подсказки — ресурс будет найден при совпадении по любой из ссылок. Этот глобальный поиск не включает ресурсы из зашифрованных блокнотов."
-				}
-			]
-		},
-		{
-			"ID": "20261210215500-th2mz7v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210215500-th2mz7v",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Для просмотра изображений JPEG XL ("
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".jxl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ") в документе требуется браузер или системный WebView с поддержкой формата. Просмотр доступен в настольном приложении на Electron 45 и новее."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ixiddzd",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-ixiddzd",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Изображения TIFF"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-u0cbke7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-u0cbke7",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Изображения TIFF (.tif/.tiff), вставленные как файлы ресурсов, отображают первый кадр; при скачивании сохраняется исходный файл, а переключение кадров пока не поддерживается. Яркость предпросмотра 16-битных изображений в оттенках серого в первую очередь использует корректный диапазон отображения ImageJ, а если он не задан — подстраивается под фактический диапазон градаций серого первого кадра."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-4byfde1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-4byfde1",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Предпросмотр поддерживает файлы размером до 64 MiB с ограничением на один кадр в 50 мегапикселей на настольных устройствах и 12,5 мегапикселя на мобильных. Форматы BigTIFF, изображения с плавающей запятой, CMYK и TIFF со сжатием JPEG пока не поддерживаются."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-ms94mak",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261122113000-ms94mak",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Live Photo"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261122113000-f5lq9w5",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-f5lq9w5",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На iOS при добавлении Live Photo через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Вставить изображение"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " сохраняются исходная фотография, парное видео и их метаданные."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-55ycw5n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-55ycw5n",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "На любой платформе Live Photo можно воспроизводить при просмотре изображения. Если устройство не поддерживает исходное видео, при первом запуске потребуется время на преобразование. Копия для просмотра создаётся с потерей качества, хранится в кэше устройства и не синхронизируется. Оригинал остаётся без изменений."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-uo2xmfe",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-uo2xmfe",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HDR и некоторые специальные кодеки пока не удаётся преобразовать в совместимый предпросмотр, однако статичное изображение и исходные файлы сохраняются. Импорт динамических фото с Android и восстановление системных Live Photo из экспортированных файлов пока не поддерживаются."
 				}
 			]
 		},
@@ -718,6 +586,126 @@
 				{
 					"Type": "NodeText",
 					"Data": " меню блока."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-5afv266",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-5afv266",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Просмотр потерянных ресурсов"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-a276g50",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-a276g50",
+				"updated": "20261126150544"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "В "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Ресурсы"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " можно просматривать отсутствующие ресурсы; скопировав путь, можно найти места их упоминания через глобальный поиск."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-9jrh9xc",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-9jrh9xc",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если поиск по пути не даёт результатов, проверьте, включён ли параметр "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поиск"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Индекс"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Путь к активу"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-50r62hg",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-50r62hg",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При копировании адреса локального изображения в предпросмотре документа или базы данных вы получите путь вида "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
@@ -1019,6 +1007,21 @@
 			]
 		},
 		{
+			"ID": "20261226140651-jqrjvfb",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-jqrjvfb",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Как сохранить нужные файлы при очистке"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261122113000-n4ar6bn",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1099,198 +1102,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Файл правил по умолчанию участвует в синхронизации данных, однако на него также действуют исключения syncignore. Перед очисткой на другом устройстве синхронизируйте правила и убедитесь, что клиент поддерживает эту защиту: старые версии ядра не распознают данные правила. Если не удаётся прочитать файл или разобрать правила, очистка завершится с ошибкой — исправьте файл правил и повторите попытку."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-5afv266",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-5afv266",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Просмотр потерянных ресурсов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-a276g50",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-a276g50",
-				"updated": "20261126150544"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "В "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Ресурсы"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " можно просматривать отсутствующие ресурсы; скопировав путь, можно найти места их упоминания через глобальный поиск."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-9jrh9xc",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-9jrh9xc",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если поиск по пути не даёт результатов, проверьте, включён ли параметр "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Настройки"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Поиск"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Индекс"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Путь к активу"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-50r62hg",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-50r62hg",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При копировании адреса локального изображения в предпросмотре документа или базы данных вы получите путь вида "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets/..."
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-z5tjqtq",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-z5tjqtq",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Файлы ресурсов уровня блокнота"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-vcd2ngz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-vcd2ngz",
-				"updated": "20261122113000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Создайте папку "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " рядом с файлом документа. Новые ресурсы будут по умолчанию сохраняться в ней."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-f8hblow",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-f8hblow",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Ресурсы блокнота нельзя переименовать или найти через меню косой черты. Их история недоступна в разделе «"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-36a05no",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "История данных"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "». При удалении документа SiYuan копирует используемые им ресурсы блокнота в общую папку "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", чтобы сохранить ссылки из других блокнотов."
 				}
 			]
 		},
@@ -1932,6 +1743,225 @@
 				{
 					"Type": "NodeText",
 					"Data": ", чтобы обновить результаты поиска."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-51gud6e",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-51gud6e",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Особые форматы изображений"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261210215500-th2mz7v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-th2mz7v",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для просмотра изображений JPEG XL ("
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".jxl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ") в документе требуется браузер или системный WebView с поддержкой формата. Просмотр доступен в настольном приложении на Electron 45 и новее."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ixiddzd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-ixiddzd",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Изображения TIFF"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-u0cbke7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-u0cbke7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Изображения TIFF (.tif/.tiff), вставленные как файлы ресурсов, отображают первый кадр; при скачивании сохраняется исходный файл, а переключение кадров пока не поддерживается. Яркость предпросмотра 16-битных изображений в оттенках серого в первую очередь использует корректный диапазон отображения ImageJ, а если он не задан — подстраивается под фактический диапазон градаций серого первого кадра."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-4byfde1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-4byfde1",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Предпросмотр поддерживает файлы размером до 64 MiB с ограничением на один кадр в 50 мегапикселей на настольных устройствах и 12,5 мегапикселя на мобильных. Форматы BigTIFF, изображения с плавающей запятой, CMYK и TIFF со сжатием JPEG пока не поддерживаются."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-ms94mak",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261122113000-ms94mak",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Live Photo"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261122113000-f5lq9w5",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-f5lq9w5",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На iOS при добавлении Live Photo через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Вставить изображение"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " сохраняются исходная фотография, парное видео и их метаданные."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-55ycw5n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-55ycw5n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "На любой платформе Live Photo можно воспроизводить при просмотре изображения. Если устройство не поддерживает исходное видео, при первом запуске потребуется время на преобразование. Копия для просмотра создаётся с потерей качества, хранится в кэше устройства и не синхронизируется. Оригинал остаётся без изменений."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-uo2xmfe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-uo2xmfe",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HDR и некоторые специальные кодеки пока не удаётся преобразовать в совместимый предпросмотр, однако статичное изображение и исходные файлы сохраняются. Импорт динамических фото с Android и восстановление системных Live Photo из экспортированных файлов пока не поддерживаются."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-z5tjqtq",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-z5tjqtq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Файлы ресурсов уровня блокнота"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-vcd2ngz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-vcd2ngz",
+				"updated": "20261122113000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Создайте папку "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " рядом с файлом документа. Новые ресурсы будут по умолчанию сохраняться в ней."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-f8hblow",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-f8hblow",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Ресурсы блокнота нельзя переименовать или найти через меню косой черты. Их история недоступна в разделе «"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-36a05no",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "История данных"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "». При удалении документа SiYuan копирует используемые им ресурсы блокнота в общую папку "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", чтобы сохранить ссылки из других блокнотов."
 				}
 			]
 		}

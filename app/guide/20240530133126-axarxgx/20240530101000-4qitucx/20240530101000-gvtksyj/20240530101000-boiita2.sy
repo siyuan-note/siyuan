@@ -5,9 +5,9 @@
 	"Properties": {
 		"ID": "20240530101000-oskxx6c",
 		"id": "20240530101000-boiita2",
-		"title": "コンテンツブロックのナビゲーション",
+		"title": "フォーカス、グラフ、バックリンク",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -16,19 +16,34 @@
 			"Properties": {
 				"ID": "20240530101000-r3xx4o3",
 				"id": "20240530101000-3kuklim",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
+					"Type": "NodeText",
+					"Data": "「プロジェクト計画」の"
+				},
+				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-uxno1yp",
+					"TextMarkBlockRefID": "20261024163828-8mhlmac",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "ブロック参照"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "から元の文章に移動できます。その文章を参照しているほかのノートは、参照先のバックリンクで確認できます。"
+					"Data": "から、「議事録」の「金曜日に初稿を提出する」に戻れます。この段落の"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-mclq02e",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "バックリンク"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "には「プロジェクト計画」や、同じ段落を参照するほかのノートが表示されます。"
 				}
 			]
 		},

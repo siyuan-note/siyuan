@@ -7,7 +7,7 @@
 		"id": "20230429115206-ob8nl8t",
 		"title": "術語表",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -45,7 +45,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20230429115345-9t42vsu",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -57,7 +57,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429115345-pwclyrj",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -67,7 +67,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20211226120349-rbkmozu",
+							"TextMarkBlockRefID": "20211226120415-oalx1x3",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "全域導覽路徑"
 						},
@@ -235,7 +235,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111457-blivagz",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -247,23 +247,23 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111457-el5qnm3",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
 							"Type": "NodeText",
-							"Data": "指向特定區塊的連結。例如，專案計畫裡的「採用第二版」可以"
+							"Data": "指向特定區塊的連結。例如，「專案計畫」裡的「週五提交初稿」可以"
 						},
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20211226120247-63nd8y5",
+							"TextMarkBlockRefID": "20261024163828-9fltrh3",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "引用"
 						},
 						{
 							"Type": "NodeText",
-							"Data": "會議紀錄中載明這項決定的段落。"
+							"Data": "「會議紀錄」中記下這項決議的段落。"
 						}
 					]
 				}
@@ -594,7 +594,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-zv1j6fd",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -606,7 +606,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429115527-d5adyki",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -616,7 +616,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20220708102441-u6wopo9",
+							"TextMarkBlockRefID": "20220708102537-lsmjxx1",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "雲端備份"
 						},
@@ -857,7 +857,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-o0xouyw",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -869,13 +869,13 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429115527-a6wzl4m",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20211226123216-tlxw66f",
+							"TextMarkBlockRefID": "20260922155242-cvaq88b",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "視窗版面配置"
 						},

@@ -7,7 +7,7 @@
 		"id": "20211226121203-rjjngpz",
 		"title": "通用作業",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -30,15 +30,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-9gy37vp",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-6uluru1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "筆記本和文件"
+					"TextMarkBlockRefID": "20261226081200-inq48qr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "整理筆記本和文件"
 				}
 			]
 		},
@@ -47,15 +47,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003036-ngvfniv",
-				"updated": "20240508003036"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123302-akitvb1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "匯入和匯出"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "匯入或匯出筆記"
 				}
 			]
 		},
@@ -64,15 +64,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003039-ssunw2g",
-				"updated": "20261016191102"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123241-51pujtr",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "剪藏"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "剪藏網頁內容"
 				}
 			]
 		},
@@ -81,15 +81,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003041-rjcjjju",
-				"updated": "20240508003041"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226123216-tlxw66f",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "視窗和分頁"
+					"TextMarkBlockRefID": "20260809170000-3a8f750",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "並排對照兩份文件"
 				}
 			]
 		},
@@ -98,15 +98,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614115224-gzluk00",
-				"updated": "20260614115224"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260613211829-rjgkboa",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "內容統計"
+					"TextMarkBlockRefID": "20260613211901-8a7oa2s",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "統計字數和字元數"
 				}
 			]
 		},
@@ -115,15 +115,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003043-wrkhg1c",
-				"updated": "20240508003044"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226123154-fd5e001",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "日記"
+					"TextMarkBlockRefID": "20260613181022-txx9v8s",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "設定日記的路徑和範本"
 				}
 			]
 		},
@@ -132,15 +132,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003046-8eqp4ro",
-				"updated": "20240508003046"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123130-jpeg5b2",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "書籤和標籤"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "用書籤和標籤整理筆記"
 				}
 			]
 		},
@@ -149,15 +149,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003101-sda446g",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226123038-4umgpxy",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "資源檔案"
+					"TextMarkBlockRefID": "20211226123051-ddr3yub",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "插入圖片或附件"
 				}
 			]
 		},
@@ -166,15 +166,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003104-25j0vfc",
-				"updated": "20240508003104"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226123004-dplpw0o",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "範本片段"
+					"TextMarkBlockRefID": "20261024161058-f1zrm53",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "將會議紀錄存為範本"
 				}
 			]
 		},
@@ -183,15 +183,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003106-totmvjc",
-				"updated": "20240508003107"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226122943-st7fpcj",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "PDF 標注"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "在筆記中引用 PDF 標註"
 				}
 			]
 		},
@@ -200,15 +200,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003109-1469xk1",
-				"updated": "20240508003109"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226122814-r1rdpcx",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "虛擬引用"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "用虛擬引用發現筆記間的關聯"
 				}
 			]
 		},
@@ -217,15 +217,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003112-jnd84rf",
-				"updated": "20260809232000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226122728-cnqf7rz",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "區塊超連結"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "從其他應用程式連到筆記中的一段話"
 				}
 			]
 		},
@@ -234,15 +234,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003123-capfvnu",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226122549-jktxego",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "快捷鍵"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "查詢快速鍵"
 				}
 			]
 		},
@@ -266,15 +266,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003049-fk0qyhi",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240208171522-y7dxcno",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "資料庫"
+					"TextMarkBlockRefID": "20261128140431-inanuoq",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "用資料庫管理閱讀清單"
 				}
 			]
 		},
@@ -283,15 +283,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003117-14opi70",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20221223221501-mops33i",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "閃卡"
+					"TextMarkBlockRefID": "20261128140431-vy8tbsn",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "將筆記製成閃卡"
 				}
 			]
 		},
@@ -315,15 +315,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226121203-2lvm3hr",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230106104645-o838uew",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "工作空間"
+					"TextMarkBlockRefID": "20261226081200-9pf2fef",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "移轉或備份工作空間"
 				}
 			]
 		},
@@ -332,15 +332,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003115-7iqbc49",
-				"updated": "20260809170000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226122707-8cr09co",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "資料歷史"
+					"TextMarkBlockRefID": "20261128140431-pfklw19",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "從資料歷史找回內容"
 				}
 			]
 		},
@@ -349,15 +349,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016191102-4rsg5bn",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260907120000-crytw01",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "加密筆記本"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "使用加密筆記本"
 				}
 			]
 		},
@@ -381,15 +381,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003051-720d9zi",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123101-qjw03ab",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "小工具"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "在筆記中插入小工具"
 				}
 			]
 		},
@@ -398,15 +398,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003054-1b4hauq",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506211210-1roopyo",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外掛與集市"
+					"TextMarkBlockRefID": "20230506211224-q293o5x",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "從集市安裝外掛"
 				}
 			]
 		},
@@ -415,15 +415,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003120-00umppc",
-				"updated": "20240508003121"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230304000829-9jwu3po",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "人工智能"
+					"TextMarkBlockRefID": "20260804170000-wwy3fg7",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "依任務選擇 AI 功能"
 				}
 			]
 		},
@@ -432,7 +432,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-7hepzqq",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -440,7 +440,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-pxs2cpw",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外部連線"
+					"TextMarkTextContent": "在其他 AI 應用程式中使用思源"
 				}
 			]
 		},
@@ -449,15 +449,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016191102-bhcobzb",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804185001-secvr02",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "金鑰和變數"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "管理金鑰和變數"
 				}
 			]
 		},
@@ -481,15 +481,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003127-4m1c9pv",
-				"updated": "20240508003127"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226122523-rl8356a",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "在瀏覽器上使用"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "在瀏覽器中使用思源"
 				}
 			]
 		},
@@ -515,15 +515,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508003130-2qsc91w",
-				"updated": "20240508003130"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226122459-08mi5cq",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Docker 伺服"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "用 Docker 部署思源"
 				}
 			]
 		},
@@ -549,15 +549,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240612234710-b6wmah7",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240517031052-mgoxs16",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "發布服務"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "在區域網路內發布唯讀筆記"
 				}
 			]
 		},
@@ -566,15 +566,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614115236-jmnrtbu",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260614104322-shrqj15",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "網路代理"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "設定網路代理"
 				}
 			]
 		},
@@ -583,15 +583,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016191102-qjp4p0l",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804190001-oidctw1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "OIDC 登入"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "設定 OIDC 登入"
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20260613155453-sgecaav",
 		"title": "Field types",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -41,7 +41,7 @@
 			],
 			"Properties": {
 				"id": "20260613155453-ga53qn2",
-				"updated": "20261024163013"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -90,8 +90,11 @@
 									"Type": "NodeTableCell",
 									"Children": [
 										{
-											"Type": "NodeText",
-											"Data": "Table calculations"
+											"Type": "NodeTextMark",
+											"TextMarkType": "block-ref",
+											"TextMarkBlockRefID": "20260617123606-x0dt9wd",
+											"TextMarkBlockRefSubtype": "s",
+											"TextMarkTextContent": "Column calculations"
 										}
 									]
 								},
@@ -1790,7 +1793,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613155453-xkqnioo",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1802,7 +1805,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260617123409-cmygnqa",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Table calculations"
+					"TextMarkTextContent": "Database column calculations"
 				},
 				{
 					"Type": "NodeText",

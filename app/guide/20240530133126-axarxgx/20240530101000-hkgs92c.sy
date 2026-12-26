@@ -8,7 +8,7 @@
 		"id": "20240530101000-hkgs92c",
 		"title": "データセキュリティ",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -229,7 +229,7 @@
 			"Properties": {
 				"ID": "20240530101000-13eu4m7",
 				"id": "20240530101000-0z456vo",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -242,7 +242,7 @@
 					"Properties": {
 						"ID": "20240530101000-ngscwsq",
 						"id": "20240530101000-6jiq6li",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -251,7 +251,7 @@
 							"Properties": {
 								"ID": "20240530101000-lvbzzaf",
 								"id": "20240530101000-gy37xgn",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -270,7 +270,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-d31i9v5",
+									"TextMarkBlockRefID": "20261226081200-cuv9a2y",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "設定のエクスポート"
 								},

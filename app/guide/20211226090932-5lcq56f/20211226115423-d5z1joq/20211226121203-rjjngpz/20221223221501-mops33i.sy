@@ -7,7 +7,7 @@
 		"id": "20221223221501-mops33i",
 		"title": "閃卡",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -148,12 +148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-1prq8sj",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在一般筆記本的可編輯文件中，用標題區塊寫問題，在標題下寫答案。例如，標題是「中國的首都是哪裡？」，下一段是「北京」。"
+					"Data": "在一般筆記本的可編輯文件中，用標題區塊寫問題，在標題下寫答案。例如，在閱讀筆記中以「《三體》的作者是誰？」為標題，下一段寫「劉慈欣」。"
 				}
 			]
 		},
@@ -209,12 +209,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-ehc859t",
-				"updated": "20261128033010"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "假設你用「中國的首都」和「北京」兩個區塊做雙向問答。思源會記下使用哪些區塊、製作什麼題型，這份設定稱為「卡片來源」。一個來源可以產生正反兩張卡。修改筆記後，兩張卡都會更新，但各自的評分和複習進度互不影響。同一個區塊也能用來製作其他題型。"
+					"Data": "假設你把書名《三體》和作者劉慈欣分別寫在兩個區塊裡，用它們做雙向問答。思源會記下使用哪些區塊、製作什麼題型，這份設定稱為「卡片來源」。一個來源可以產生正反兩張卡。修改筆記後，兩張卡都會更新，但各自的評分和複習進度互不影響。同一個區塊也能用來製作其他題型。"
 				}
 			]
 		},
@@ -1730,30 +1730,68 @@
 			]
 		},
 		{
-			"ID": "20261128033010-5g0c88v",
+			"ID": "20260614194439-2ltr340",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128033010-5g0c88v",
-				"updated": "20261201110352"
+				"id": "20260614194439-2ltr340",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "排程優先使用單張卡的預設，其次使用卡片來源的預設。兩處都沒設定時，思源會從主要引用區塊所在的文件開始，逐層尋找上層文件和筆記本的預設，最後才用工作空間的預設值。移動原區塊後，新預設從下次評分起生效，已定的複習日期和歷史記錄維持不變。卡包不分配預設。若要修改卡片來源的預設，點選來源區塊旁的閃卡圖示。"
+					"Data": "本輪能複習多少張卡片，取決於複習範圍、到期時間、每日額度和卡包的單輪上限。已暫停或擱置的卡片不會參與本輪間隔複習。"
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-4zn5uzl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-4zn5uzl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若剛複習了正向卡卻看不到反向卡，請檢查排程預設是否自動擱置了同來源卡片。它們會在下一個複習日恢復，也可提前選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "取消擱置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-f2umw03",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-f2umw03",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "每日額度和單輪上限"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261206093000-bz5n3p1",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206093000-bz5n3p1",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在 "
+					"Data": "使用同一排程預設的卡片共用每日額度，即使分屬不同卡包。目標記憶率和每日額度可在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1789,7 +1827,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定目標記憶率與每日額度。使用同一預設的卡片共用額度，即使分屬不同卡包。"
+					"Data": " 中設定。"
 				}
 			]
 		},
@@ -1817,17 +1855,13 @@
 			]
 		},
 		{
-			"ID": "20260614194439-2ltr340",
+			"ID": "20261226140651-vc1irk7",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194439-2ltr340",
-				"updated": "20261226081200"
+				"id": "20261226140651-vc1irk7",
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "卡包的單輪上限還會限制這一輪的數量。"
-				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "kbd",
@@ -1853,30 +1887,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中設定的預設單輪上限適用於新建卡包和從卡包外開始的複習。沒有可複習的卡片時，也請檢查選取範圍、到期時間、暫停及擱置狀態。"
+					"Data": " 中的預設單輪上限適用於新建的卡包和從卡包以外開始的複習。"
 				}
 			]
 		},
 		{
-			"ID": "20261226081200-4zn5uzl",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-4mq289r",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261226081200-4zn5uzl",
-				"updated": "20261226081200"
+				"id": "20261226140651-4mq289r",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若剛複習了正向卡卻看不到反向卡，請檢查排程預設是否自動擱置了同來源卡片。它們會在下一個複習日恢復，也可提前選擇 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "取消擱置"
-				},
+					"Data": "一張卡片使用哪一組排程預設？"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128033010-5g0c88v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-5g0c88v",
+				"updated": "20261201110352"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "排程優先使用單張卡的預設，其次使用卡片來源的預設。兩處都沒設定時，思源會從主要引用區塊所在的文件開始，逐層尋找上層文件和筆記本的預設，最後才用工作空間的預設值。移動原區塊後，新預設從下次評分起生效，已定的複習日期和歷史記錄維持不變。卡包不分配預設。若要修改卡片來源的預設，點選來源區塊旁的閃卡圖示。"
 				}
 			]
 		},
@@ -2171,12 +2211,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-z7a3hk5",
-				"updated": "20261226112200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "複習時，在 "
+					"Data": "複習時可以在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2185,25 +2225,212 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 中選擇 "
+					"Data": " 中擱置或暫停目前的卡片。兩種操作都會保留原筆記和複習記錄，不影響其他卡片。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-sv87oid",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-sv87oid",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什麼"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "操作"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "對複習的影響"
+										}
+									]
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "擱置"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "今天先跳過這張卡片"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "擱置"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "下個複習日起可再次參與間隔複習"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": "，這張卡片從隔天起可再次參與間隔複習。選擇 "
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "自己決定何時再複習"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "暫停"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "手動恢復後才會參與複習"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "暫停"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "只移除選取的卡片"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "移除閃卡"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "從整個卡庫移除，保留卡片來源、其他卡片和複習記錄"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": " 後需要手動恢復。原筆記、其他卡片和已有的複習記錄都會保留。"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "同時移除一組正反向卡片"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "移除卡源"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "這個來源產生的所有卡片都會退出複習"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -2262,12 +2489,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-m13c3jc",
-				"updated": "20261204114824"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "「移除閃卡」會從整個卡庫移除所選卡片，卡片來源、其他卡片和複習記錄仍會保留。在文件樹或文件標題選單中選擇 "
+					"Data": "在文件樹或文件標題選單中選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2294,12 +2521,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211132321-yxi20v4",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "移除卡片來源會讓它產生的所有卡片退出複習。之後恢復來源時，卡片會沿用原有紀錄和排程。"
+					"Data": "恢復卡片來源時，它產生的卡片會沿用原有的複習記錄和排程。"
 				}
 			]
 		},
@@ -2308,7 +2535,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-jrndvw4",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -2327,8 +2554,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226122707-8cr09co",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20261128140431-asj3k7z",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "資料歷史"
 				},
 				{

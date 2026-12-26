@@ -7,7 +7,7 @@
 		"id": "20221223221636-ms2b4w9",
 		"title": "Flashcards",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -148,12 +148,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-z5x2v44",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "In an editable document in a regular notebook, use a heading for the question and the text below it for the answer. For example, write “What is the capital of China?” as the heading and “Beijing” in the paragraph below."
+					"Data": "In an editable document in a regular notebook, use a heading for the question and the text below it for the answer. For example, in your reading notes, write “Who wrote The Three-Body Problem?” as the heading and “Liu Cixin” in the next paragraph."
 				}
 			]
 		},
@@ -209,12 +209,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128033010-h56n817",
-				"updated": "20261128033010"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Suppose you use two blocks, “Capital of China” and “Beijing”, for a two-way quiz. A card source records which blocks to use and what kind of question to ask. This source creates two cards, one for each direction. Editing your notes updates both cards. Each keeps its own ratings and progress. You can reuse the same blocks in other sources."
+					"Data": "Suppose you use two blocks, “The Three-Body Problem” and “Liu Cixin”, for a two-way quiz. A card source records which blocks to use and what kind of question to ask. This source creates two cards, one for each direction. Editing your notes updates both cards. Each keeps its own ratings and progress. You can reuse the same blocks in other sources."
 				}
 			]
 		},
@@ -1726,30 +1726,68 @@
 			]
 		},
 		{
-			"ID": "20261128033010-6p25hfe",
+			"ID": "20260614194307-5nme9tg",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261128033010-6p25hfe",
-				"updated": "20261201110352"
+				"id": "20260614194307-5nme9tg",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A card's own scheduling preset comes first, followed by the card source's preset. When neither is set, a built-in card follows its primary block's current document, nearest parent document, notebook, and workspace default, in that order. Moving the block uses the new preset for future ratings without changing existing due dates or review history. Decks do not assign presets. Use the flashcard badge beside the source to change its scheduling preset."
+					"Data": "Check the review scope and due dates first. Suspended and buried cards are left out of spaced review. A daily limit or the deck’s session limit can also keep due cards out of this session."
 				}
 			]
+		},
+		{
+			"ID": "20261226081200-bfqtdr4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-bfqtdr4",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If you’ve just reviewed the forward card and the reverse card disappears, check whether the preset automatically buries sibling cards. They return the next study day. To restore them sooner, use "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Unbury card"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-1k448li",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-1k448li",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Daily and session limits"
+				}
+			],
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261206093000-bz5n3p2",
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261206093000-bz5n3p2",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Set target retention and daily limits under "
+					"Data": "Cards with the same scheduling preset share its daily limits, even across decks. Set target retention and daily limits under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1785,7 +1823,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Cards using the same preset share its limits across decks."
+					"Data": "."
 				}
 			]
 		},
@@ -1813,16 +1851,16 @@
 			]
 		},
 		{
-			"ID": "20260614194307-5nme9tg",
+			"ID": "20261226140651-fw7wwsb",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20260614194307-5nme9tg",
-				"updated": "20261226081200"
+				"id": "20261226140651-fw7wwsb",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "A deck can also limit the number of cards in a single session. The defaults under "
+					"Data": "The default session limits under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -1849,30 +1887,36 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " apply to new decks and reviews started outside a deck. If the queue is empty, check the scope, due dates and whether the cards are suspended or buried."
+					"Data": " apply to new decks and reviews started outside a deck."
 				}
 			]
 		},
 		{
-			"ID": "20261226081200-bfqtdr4",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-49r2qg8",
+			"Type": "NodeHeading",
 			"Properties": {
-				"id": "20261226081200-bfqtdr4",
-				"updated": "20261226081200"
+				"id": "20261226140651-49r2qg8",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If you’ve just reviewed the forward card and the reverse card disappears, check whether the preset automatically buries sibling cards. They return the next study day. To restore them sooner, use "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Unbury card"
-				},
+					"Data": "Which scheduling preset applies to a card?"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261128033010-6p25hfe",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261128033010-6p25hfe",
+				"updated": "20261201110352"
+			},
+			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "."
+					"Data": "A card's own scheduling preset comes first, followed by the card source's preset. When neither is set, a built-in card follows its primary block's current document, nearest parent document, notebook, and workspace default, in that order. Moving the block uses the new preset for future ratings without changing existing due dates or review history. Decks do not assign presets. Use the flashcard badge beside the source to change its scheduling preset."
 				}
 			]
 		},
@@ -2167,12 +2211,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-aoy16s7",
-				"updated": "20261226112200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "During review, "
+					"Data": "During review, use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2181,25 +2225,212 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " - "
+					"Data": " to bury or suspend the current card. Both actions keep the original note and review history and leave other cards alone."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-rsy0c9z",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-rsy0c9z",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What you want to do"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Action"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Effect on review"
+										}
+									]
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Bury"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Skip this card for today"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Bury"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Eligible for spaced review again from the next review day"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": " sets the current card aside until tomorrow’s spaced review. With "
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Decide when to resume"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Suspend"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Stays out of review until you resume it"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Suspend"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Remove only the selected cards"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Remove flashcard"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Removes them from the entire collection. Sources, other cards and review history remain"
+								}
+							]
+						}
+					]
 				},
 				{
-					"Type": "NodeText",
-					"Data": ", you decide when to resume. The original note, other cards, and past reviews are preserved."
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Stop reviewing all cards from one source"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "kbd",
+									"TextMarkTextContent": "Remove card source"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Includes both directions of a two-way pair"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -2258,12 +2489,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201155052-62yhzuv",
-				"updated": "20261204114824"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Removing a card removes it from the entire collection. Its source, other cards and review history remain. When using "
+					"Data": "When using "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -2290,12 +2521,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261211132321-eh2uoio",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Removing a source takes all its cards out of review. Restoring the source brings back their history and schedules."
+					"Data": "Restoring a source brings back its cards with their original review history and schedules."
 				}
 			]
 		},
@@ -2304,7 +2535,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-7vf06tg",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -2323,8 +2554,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20261128140431-ceheg3j",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Data history"
 				},
 				{

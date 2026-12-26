@@ -7,7 +7,7 @@
 		"id": "20261122113000-448rhte",
 		"title": "Горячие клавиши",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -2767,7 +2767,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-9imaz0w",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -4061,7 +4061,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261226081200-6pvizn3",
+									"TextMarkBlockRefID": "20261226081200-96s3s4g",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "место сохранения документов"
 								},
@@ -10274,13 +10274,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-nfc7gjz",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-rzapzkm",
+					"TextMarkBlockRefID": "20261122113000-ty90b78",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Перемещение и копирование группы узлов"
 				}
@@ -13724,7 +13724,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20261122113000-cg5urem",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -14185,7 +14185,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-oey5dc8",
+									"TextMarkBlockRefID": "20261122113000-2qmcwqh",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "преобразовать документ в заголовок"
 								}

@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20261122113000-kngxm6u",
-		"title": "Навигация по блокам контента",
+		"title": "Фокусировка, графы и обратные ссылки",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,7 +14,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-zxxhq18",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -24,13 +24,24 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-369mcst",
+					"TextMarkBlockRefID": "20261122113000-les5pqn",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "ссылке на блок"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " можно перейти к исходному фрагменту. Обратные ссылки покажут, в каких ещё заметках он упоминается."
+					"Data": " в плане проекта можно вернуться к фразе «Сдать черновик в пятницу» в итогах встречи. В "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20261122113000-ng4nveh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "обратных ссылках"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " этого абзаца видны план проекта и другие заметки, которые на него ссылаются."
 				}
 			]
 		},

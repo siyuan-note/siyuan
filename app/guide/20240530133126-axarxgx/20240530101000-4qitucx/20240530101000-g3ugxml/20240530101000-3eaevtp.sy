@@ -8,7 +8,7 @@
 		"id": "20240530101000-3eaevtp",
 		"title": "データベース",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -56,7 +56,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-ut3zdfj",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -66,7 +66,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " でデータベースを挿入できます。読書リストなら、本 1 冊が 1 項目です。主キーに書名を入れ、単一選択フィールド「読書状況」で「未読」と「既読」を区別します。"
+					"Data": " でデータベースを挿入します。読書リストでは本 1 冊が 1 項目です。主キーに『三体』などの書名を入れ、単一選択フィールド「読書状況」で「未読」と「既読」を区別します。"
 				}
 			]
 		},
@@ -100,7 +100,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-fg8d16i",
-				"updated": "20261024161058"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -123,7 +123,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260617123701-ju7eee5",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "テーブル計算"
+					"TextMarkTextContent": "データベースの列計算"
 				},
 				{
 					"Type": "NodeText",
@@ -254,12 +254,180 @@
 			"Properties": {
 				"ID": "20240530101000-gibuum4",
 				"id": "20240530101000-nfsvrj5",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ミラーと完全なコピー"
+					"Data": "ビュー、ミラー、完全なコピー"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-p8s53jv",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-p8s53jv",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "やりたいこと"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "使う機能"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "項目を編集すると"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "読書リストを別の条件で絞り込む、並べ替える"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024161058-y2nsz1y",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ビュー"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "項目は共通で、絞り込みと並び順はビューごとに保持"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "別の文書でも同じリストを使う"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "ミラー"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "元のデータベースとすべてのミラーに反映"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "今のリストをもとに別のリストを作る"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "完全なコピー"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "編集したリストだけに反映"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -269,12 +437,12 @@
 			"Properties": {
 				"ID": "20240530101000-ux6yzwj",
 				"id": "20240530101000-26x3p6o",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "データベースブロックを別の文書にコピーするとミラーになります。どこで項目を編集しても全ミラーに反映されます。"
+					"Data": "データベースブロックをコピーするとミラーになります。"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -283,7 +451,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を使うと、貼り付け先では選んだビューだけが表示されます。別々の読書リストとして管理するには、ブロックメニューの "
+					"Data": " を使うと、選んだビューだけを表示できます。データを分けるには、データベースのブロックメニューで "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -677,7 +845,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-ug0d39v",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -705,7 +873,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " データベースとつなぐと、著者ごとの作品を一覧にできます。"
+					"Data": " データベースとつなぎます。たとえば劉 慈欣の「作品」には『三体』と『流浪地球』があります。"
 				}
 			]
 		},
@@ -766,7 +934,7 @@
 			"Properties": {
 				"ID": "20240530101000-ajd29mr",
 				"id": "20240530101000-snvlmxi",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -776,7 +944,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " ごとの冊数は、"
+					"Data": " データベースで、関連フィールド "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -785,7 +953,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を対象に "
+					"Data": " を "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -794,7 +962,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で集計し、結果を "
+					"Data": " で集計すると、劉 慈欣の行の "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -803,7 +971,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " に表示できます。"
+					"Data": " は 2 になります。"
 				}
 			]
 		},

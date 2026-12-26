@@ -6,7 +6,7 @@
 		"id": "20230304000829-9jwu3po",
 		"title": "人工智能",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -154,7 +154,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804233211-mcptwp1",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -177,7 +177,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-pxs2cpw",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外部連線"
+					"TextMarkTextContent": "在其他 AI 應用程式中使用思源"
 				},
 				{
 					"Type": "NodeText",

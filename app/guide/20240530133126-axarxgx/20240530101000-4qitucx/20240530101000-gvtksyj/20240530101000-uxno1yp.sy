@@ -7,7 +7,7 @@
 		"id": "20240530101000-uxno1yp",
 		"title": "コンテンツブロックの参照",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -17,41 +17,203 @@
 			"Properties": {
 				"ID": "20240530101000-3mutq27",
 				"id": "20240530101000-ggy8jav",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "概要"
+					"Data": "2 つのノートをつなぐには？"
 				}
 			]
 		},
 		{
-			"ID": "20240530101000-l17d6vk",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-gydf3h6",
+			"Type": "NodeTable",
 			"Properties": {
-				"ID": "20240530101000-dfzn09m",
-				"id": "20240530101000-l17d6vk",
-				"updated": "20261226112200"
+				"id": "20261226140651-gydf3h6",
+				"updated": "20261226140651"
 			},
+			"TableAligns": [
+				0,
+				0
+			],
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "プロジェクト計画から議事録の決定事項を参照すると、計画から元の記述に戻れます。参照として表示される文字列をアンカーテキストと呼びます。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-0hca8ya",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-0hca8ya",
-				"updated": "20261201155052"
-			},
-			"Children": [
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "やりたいこと"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "使う機能"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
 				{
-					"Type": "NodeText",
-					"Data": "折りたたみで隠れているブロックは、そこだけにフォーカスして表示します。折りたたんでも見えている見出し、リスト項目、項目の先頭段落には、文書内のその位置に移動します。"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "プロジェクト計画から議事録の該当箇所に戻る"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-8mhlmac",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ブロック参照"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "複数のノートのタスクをプロジェクト計画にまとめて表示する"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-liqp77v",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "埋め込みブロック"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "まだ作っていない文書のタイトルを先に書いておく"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261219162727-w45pinl",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "事前参照"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "本文を変えずに関連しそうな箇所を見つける"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-0zd9si2",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "仮想参照"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "カレンダーなど別のアプリからノートの特定の段落に戻る"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20240530101000-zprnpfi",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "ブロックハイパーリンク"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -71,25 +233,40 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261024163828-rxliabj",
+			"ID": "20240530101000-l17d6vk",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024163828-rxliabj",
-				"updated": "20261226122605"
+				"ID": "20240530101000-dfzn09m",
+				"id": "20240530101000-l17d6vk",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "プロジェクト計画に "
+					"Data": "ブロック参照は原文の特定のブロックを指します。参照に表示される文字を「アンカーテキスト」と呼びます。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-rxliabj",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024163828-rxliabj",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "「議事録」に「金曜日に初稿を提出する」と書いたとします。「プロジェクト計画」で "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
+					"TextMarkTextContent": "((初稿"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " と決定事項の一部を入力すると、該当の段落を探して参照できます。"
+					"Data": " と入力すると、その段落を探して参照できます。"
 				}
 			]
 		},
@@ -119,6 +296,20 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "コンテンツブロック/参照"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-0hca8ya",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-0hca8ya",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "折りたたみで隠れているブロックは、そこだけにフォーカスして表示します。折りたたんでも見えている見出し、リスト項目、項目の先頭段落には、文書内のその位置に移動します。"
 				}
 			]
 		},

@@ -7,7 +7,7 @@
 		"id": "20261122113000-ksfk668",
 		"title": "Редактор",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -67,7 +67,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-nye9p47",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -75,7 +75,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-vajyl16",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Элементы форматирования"
+					"TextMarkTextContent": "Markdown и элементы оформления"
 				}
 			]
 		},
@@ -365,7 +365,7 @@
 			},
 			"Properties": {
 				"id": "20261122113000-uvekc9a",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -381,7 +381,7 @@
 					},
 					"Properties": {
 						"id": "20261122113000-vamozil",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -389,7 +389,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261122113000-wd7873m",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -399,7 +399,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261122113000-oey5dc8",
+									"TextMarkBlockRefID": "20261122113000-2qmcwqh",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "объедините два документа"
 								}
@@ -500,7 +500,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-oey0uxr",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -510,7 +510,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-kngxm6u",
+					"TextMarkBlockRefID": "20261122113000-lqrsah1",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "сфокусируйтесь на его заголовке"
 				},

@@ -7,7 +7,7 @@
 		"id": "20261122113000-unyq5po",
 		"title": "Общие операции",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -30,15 +30,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-tuqzy9g",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-6pvizn3",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Блокноты и документы"
+					"TextMarkBlockRefID": "20261226081200-kiqhdyx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Упорядочить блокноты и документы"
 				}
 			]
 		},
@@ -47,15 +47,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-wvhe3v9",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-49pabw0",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Импорт и экспорт"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Импортировать или экспортировать заметки"
 				}
 			]
 		},
@@ -64,15 +64,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-6mp0d5z",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-b11aeur",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Веб-клиппинг"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Сохранить фрагмент веб-страницы"
 				}
 			]
 		},
@@ -81,15 +81,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-dfrlt6u",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-tezfxb2",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Окна и вкладки"
+					"TextMarkBlockRefID": "20261122113000-kc1onkr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Сравнить два документа рядом"
 				}
 			]
 		},
@@ -98,15 +98,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-h7m8hvn",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-lkstmvr",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Статистика содержимого"
+					"TextMarkBlockRefID": "20261122113000-g2164gy",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Узнать число слов и символов"
 				}
 			]
 		},
@@ -115,15 +115,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-nmy4f02",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-hh13dzg",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Дневник"
+					"TextMarkBlockRefID": "20261122113000-q9sxm6r",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Задать путь и шаблон для дневника"
 				}
 			]
 		},
@@ -132,15 +132,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-fxhovsb",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-0h1oeqd",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Закладки и теги"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Упорядочить заметки с помощью закладок и тегов"
 				}
 			]
 		},
@@ -149,15 +149,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-eqi2dq3",
-				"updated": "20261126150544"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-mg7cuep",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Ресурсы"
+					"TextMarkBlockRefID": "20261122113000-4q67bom",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Вставить изображение или вложение"
 				}
 			]
 		},
@@ -166,15 +166,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-95jlnjx",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-9f33l0j",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Фрагменты шаблонов"
+					"TextMarkBlockRefID": "20261122113000-1e9g7v7",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Сохранить итоги встречи как шаблон"
 				}
 			]
 		},
@@ -183,15 +183,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-spnx77z",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-uju9nzx",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Аннотации PDF"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Сослаться в заметке на аннотацию PDF"
 				}
 			]
 		},
@@ -200,15 +200,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-l3zkqgv",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-cxkeoqx",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Виртуальные ссылки"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Найти связи между заметками с помощью виртуальных ссылок"
 				}
 			]
 		},
@@ -217,15 +217,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-v0lal6x",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-hiyijl2",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Гиперссылка на блок"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Сослаться на абзац из другого приложения"
 				}
 			]
 		},
@@ -234,15 +234,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-nd8nlpk",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-448rhte",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Горячие клавиши"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Найти сочетание клавиш"
 				}
 			]
 		},
@@ -266,15 +266,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-qpwlbsx",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-hhra6d7",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "База данных"
+					"TextMarkBlockRefID": "20261128140431-0w4lpmd",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Вести список чтения в базе данных"
 				}
 			]
 		},
@@ -283,15 +283,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-xyeh4g2",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-l7t5898",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Флеш-карточки"
+					"TextMarkBlockRefID": "20261128140431-ui2f1rp",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Сделать карточки из заметок"
 				}
 			]
 		},
@@ -315,15 +315,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-se6kg64",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-vc9iauc",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Рабочее пространство"
+					"TextMarkBlockRefID": "20261226081200-b503tgn",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Перенести рабочее пространство или создать его резервную копию"
 				}
 			]
 		},
@@ -332,15 +332,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-3gmzikc",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-36a05no",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "История данных"
+					"TextMarkBlockRefID": "20261128140431-9t1vdm6",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Восстановить данные из истории"
 				}
 			]
 		},
@@ -349,15 +349,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-803kise",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-3uk67ci",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Шифрование блокнотов"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Использовать зашифрованный блокнот"
 				}
 			]
 		},
@@ -381,15 +381,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-wxwt9tf",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-opvetg2",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Виджеты"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Вставить виджет в заметку"
 				}
 			]
 		},
@@ -398,15 +398,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-auzk35k",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-maoruzg",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Плагины и магазин"
+					"TextMarkBlockRefID": "20261122113000-15di5w4",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Установить плагин из магазина"
 				}
 			]
 		},
@@ -415,15 +415,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-a809fye",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-bc92ann",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Искусственный интеллект"
+					"TextMarkBlockRefID": "20261122113000-qy90342",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Выбрать функцию ИИ для своей задачи"
 				}
 			]
 		},
@@ -432,7 +432,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-oyk7gr0",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -440,7 +440,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-hu8m57i",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Внешние подключения"
+					"TextMarkTextContent": "Как использовать SiYuan в других ИИ-приложениях"
 				}
 			]
 		},
@@ -449,15 +449,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-yzzn0pv",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-p07mwqn",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Секреты и переменные"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Управлять секретами и переменными"
 				}
 			]
 		},
@@ -481,15 +481,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-orawass",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-xxln1bs",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Использование в браузере"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Работать в SiYuan через браузер"
 				}
 			]
 		},
@@ -515,15 +515,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-6cxot1q",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-57z646l",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Сервер Docker"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Развернуть SiYuan в Docker"
 				}
 			]
 		},
@@ -549,15 +549,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-m3rp28p",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-pppdnqf",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Служба публикации"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Опубликовать заметки только для чтения в локальной сети"
 				}
 			]
 		},
@@ -566,15 +566,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-4furis1",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-r3g4gkl",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Сетевой прокси"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Настроить сетевой прокси"
 				}
 			]
 		},
@@ -583,15 +583,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-2gdlrhh",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-8q8xgxj",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Вход через OIDC"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Настроить вход через OIDC"
 				}
 			]
 		},

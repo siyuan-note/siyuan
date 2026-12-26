@@ -7,7 +7,7 @@
 		"id": "20261122113000-2zeo2e3",
 		"title": "Частые вопросы",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -634,12 +634,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183337-ap8bguh",
-				"updated": "20261217152720"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Проверьте ссылку на изображение на компьютере. Если она начинается с "
+					"Data": "Ссылка, которая начинается с "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -648,18 +648,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", то ведёт к локальному файлу. Снова вставьте оригинал с копированием в ресурсы, как описано в разделе "
+					"Data": ", ведёт к файлу на компьютере. На компьютере заново вставьте изображение в заметку как "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-4q67bom",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Вставка изображений или файлов"
+					"TextMarkTextContent": "ресурс"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", затем синхронизируйте оба устройства."
+					"Data": ". Затем синхронизируйте заметку с телефоном."
 				}
 			]
 		},
@@ -745,7 +745,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-wy2iztl",
-				"updated": "20261217152720"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -782,9 +782,9 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-36a05no",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "История данных"
+					"TextMarkBlockRefID": "20261122113000-6hdj7yl",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "«История файлов»"
 				},
 				{
 					"Type": "NodeText",
@@ -1144,7 +1144,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-lnfdpyd",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1165,7 +1165,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-vc9iauc",
+					"TextMarkBlockRefID": "20261226081200-b503tgn",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "всего рабочего пространства"
 				},

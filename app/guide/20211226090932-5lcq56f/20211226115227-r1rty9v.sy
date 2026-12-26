@@ -7,7 +7,7 @@
 		"id": "20211226115227-r1rty9v",
 		"title": "常見問題",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -634,12 +634,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183337-afwdmfm",
-				"updated": "20261201183337"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "先在電腦上查看圖片連結。若以 "
+					"Data": "以 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -648,18 +648,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 開頭，它指向電腦上的原始檔案。回到電腦上的筆記，依"
+					"Data": " 開頭的連結指向電腦上的原始檔案。請在電腦上將原圖以"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211226123051-ddr3yub",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "插入圖片或文件"
+					"TextMarkTextContent": "資源檔案"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "中的步驟，把原圖複製為資源檔案並插入，再讓兩台裝置完成同步。"
+					"Data": "的形式重新插入筆記，再同步到手機。"
 				}
 			]
 		},
@@ -745,7 +745,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260807094000-faqtw03",
-				"updated": "20261217152626"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -782,9 +782,9 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226122707-8cr09co",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "資料歷史"
+					"TextMarkBlockRefID": "20211226122720-u1qd8zw",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "文件歷史"
 				},
 				{
 					"Type": "NodeText",
@@ -1144,7 +1144,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221112210626-qd92a19",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1165,7 +1165,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230106104645-o838uew",
+					"TextMarkBlockRefID": "20261226081200-9pf2fef",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "工作空間"
 				},

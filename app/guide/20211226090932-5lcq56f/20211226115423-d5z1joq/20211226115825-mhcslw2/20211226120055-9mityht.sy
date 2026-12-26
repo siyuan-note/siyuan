@@ -6,7 +6,7 @@
 		"id": "20211226120055-9mityht",
 		"title": "什麼是內容區塊",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -28,12 +28,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120120-mabxgr7",
-				"updated": "20261201155052"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "每另起一段，就會多一個段落區塊。寫會議紀錄時，可以把每個議題寫成一段，方便日後分別引用。"
+					"Data": "另起一段就會建立一個段落區塊。在會議紀錄中把「週五提交初稿」單獨寫成一段，日後就能從專案計畫裡只引用這項決議。"
 				}
 			]
 		},
@@ -96,7 +96,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20211226120120-l22275a",
-				"updated": "20261024160716"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -106,7 +106,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226120247-63nd8y5",
+					"TextMarkBlockRefID": "20261024163828-9fltrh3",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "區塊引用"
 				},

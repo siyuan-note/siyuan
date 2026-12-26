@@ -4,9 +4,9 @@
 	"Type": "NodeDocument",
 	"Properties": {
 		"id": "20200813131152-0wk5akh",
-		"title": "在内容块中遨游",
+		"title": "聚焦、关系图与反链",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14,23 +14,34 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090757-ajr6umn",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "从一条"
+					"Data": "从「项目计划」里的"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200813013559-sgbzl5k",
+					"TextMarkBlockRefID": "20261024163828-jmzh0ft",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "块引用"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "可以跳到原文。想知道还有哪些笔记引用了这段话，可以在原文查看反链。"
+					"Data": "可以回到「会议记录」中写着「周五提交初稿」的那一段。查看这段话的"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20200920194146-psjundj",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "反链"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，就能看到「项目计划」和其他引用它的笔记。"
 				}
 			]
 		},

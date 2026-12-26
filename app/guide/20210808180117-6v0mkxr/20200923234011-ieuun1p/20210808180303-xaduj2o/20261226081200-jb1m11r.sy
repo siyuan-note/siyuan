@@ -7,7 +7,7 @@
 		"title": "Notebooks and documents",
 		"type": "doc",
 		"id": "20261226081200-jb1m11r",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -188,12 +188,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-uavx58w",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Moving a parent also moves its children."
+					"Data": "A notebook can hold many documents, and each document can have subdocuments. For example, keep each meeting’s notes under “Project plan”. Moving the plan also moves the meeting notes."
 				}
 			]
 		},

@@ -9,7 +9,7 @@
 		"id": "20240530101000-xsbxokr",
 		"title": "ショートカット",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -2779,7 +2779,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240530101000-1isfzez",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -4111,7 +4111,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261226081200-en119g4",
+									"TextMarkBlockRefID": "20261226081200-vn8m5xj",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "新しい文書の保存先"
 								},
@@ -10247,13 +10247,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-ml39zp0",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-ei84323",
+					"TextMarkBlockRefID": "20261024161816-g3z3u4n",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "ノードをまとめて移動・コピーする"
 				}
@@ -13768,7 +13768,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240530101000-4iuhg30",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -14202,7 +14202,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-dro2zi9",
+									"TextMarkBlockRefID": "20240530101000-7z8z1w9",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "文書を見出しに変換する"
 								}

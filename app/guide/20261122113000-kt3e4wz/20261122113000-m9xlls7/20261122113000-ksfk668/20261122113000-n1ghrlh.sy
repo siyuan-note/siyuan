@@ -6,7 +6,7 @@
 		"id": "20261122113000-n1ghrlh",
 		"title": "Автономный редактор Markdown",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -98,7 +98,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-jbm6n2n",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -126,7 +126,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-49pabw0",
+					"TextMarkBlockRefID": "20261122113000-80jsnig",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "импортируйте файл"
 				},

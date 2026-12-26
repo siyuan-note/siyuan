@@ -6,7 +6,7 @@
 		"id": "20230304000547-ibldj1z",
 		"title": "Artificial intelligence",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -154,7 +154,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804233221-mcpenp1",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -177,7 +177,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-v44o7n2",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "External connections"
+					"TextMarkTextContent": "Use SiYuan in other AI apps"
 				},
 				{
 					"Type": "NodeText",

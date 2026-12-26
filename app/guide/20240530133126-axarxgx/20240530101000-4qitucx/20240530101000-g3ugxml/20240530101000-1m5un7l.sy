@@ -7,7 +7,7 @@
 		"id": "20240530101000-1m5un7l",
 		"title": "アセット",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -289,138 +289,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "既存のアセットを挿入するときは、画像のタイトル、ツールチップのテキスト、既存の OCR テキストでも検索できます。同じ画像にドキュメントごとに異なるタイトルや説明が付いている場合、いずれかの参照が一致すればアセットを検索できます。このグローバル検索には暗号化ノートブックのアセットは含まれません。"
-				}
-			]
-		},
-		{
-			"ID": "20261210215500-r9cw6pb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210215500-r9cw6pb",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "JPEG XL（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".jxl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）の画像を本文中に表示するには、この形式に対応したブラウザーまたはシステムの WebView が必要です。Electron 45 以降のデスクトップ版ではそのまま表示できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261021003402-btwcz9x",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261021003402-btwcz9x",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "TIFF 画像"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261021003402-shhaheh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021003402-shhaheh",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アセットとして挿入した TIFF 画像（.tif/.tiff）は最初のフレームを表示します。元のファイルはそのままダウンロードでき、フレームの切り替えには現在対応していません。16 ビットのグレースケール画像は、有効な ImageJ 表示範囲を優先してプレビューの明るさを調整します。表示範囲がない場合は、最初のフレームの実際の階調範囲を使用します。"
-				}
-			]
-		},
-		{
-			"ID": "20261021003402-ot30fxh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021003402-ot30fxh",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "プレビューできるファイルは 64 MiB 以下で、1 フレームの上限はデスクトップで 5,000 万画素、モバイルで 1,250 万画素です。BigTIFF、浮動小数点、CMYK、JPEG 圧縮の TIFF 画像には対応していません。"
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-s6uge4s",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261018221152-s6uge4s",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Live Photos"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261018221152-6f3mr7h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-6f3mr7h",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "iOS で "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "画像を挿入"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " から Live Photos を追加すると、元の写真とペアの動画、元のメタデータが保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-g7c8fdh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-g7c8fdh",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "どの端末でも画像プレビューで Live Photos を再生できます。元の動画を直接再生できない場合は、初回に変換時間がかかります。変換したプレビューは画質が低下することがあります。端末内にのみキャッシュされ、同期されません。元のファイルは変わりません。"
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-pjjd5rh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-pjjd5rh",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HDR や一部の特殊なエンコード形式は、現在、互換プレビューに変換できません。静止画像と元のファイルは保持されます。Android のモーションフォトの読み込み、および書き出したファイルからシステムの Live Photo を復元する機能は、まだサポートされていません。"
 				}
 			]
 		},
@@ -714,6 +582,129 @@
 				{
 					"Type": "NodeText",
 					"Data": " にあります。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-dl9pwqt",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-9ybzlvk",
+				"id": "20240530101000-dl9pwqt",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "不足しているアセットの一覧表示"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-1h6xzu1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-132d6d5",
+				"id": "20240530101000-1h6xzu1",
+				"updated": "20261024163013"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": ""
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アセット"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から不足しているアセットを確認でき、パスをコピーしてグローバル検索から参照箇所を見つけられます。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-z96h4jo",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-xy6c9gw",
+				"id": "20240530101000-z96h4jo",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "パスで検索しても見つからない場合は、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "インデックス"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アセットパス"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " が有効か確認してください。"
+				}
+			]
+		},
+		{
+			"ID": "20261105133656-xww8fyq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105133656-xww8fyq",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文書やデータベースの画像プレビューでローカル画像のアドレスをコピーすると、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 形式のパスが得られます。"
 				}
 			]
 		},
@@ -1018,6 +1009,21 @@
 			]
 		},
 		{
+			"ID": "20261226140651-mgf73w1",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-mgf73w1",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クリーンアップ時に特定のファイルを残す"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261112034624-44c416a",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1098,204 +1104,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "ルールファイルは通常のデータ同期の対象ですが、syncignore による除外が適用されます。他の端末で削除を実行する前にルールを同期し、そのクライアントがこの保護に対応していることを確認してください。古いカーネルはルールを認識しません。ルールファイルを読み取れない場合やルールを解析できない場合、削除処理はエラーで停止します。ファイルを修正してから再試行してください。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-dl9pwqt",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-9ybzlvk",
-				"id": "20240530101000-dl9pwqt",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "不足しているアセットの一覧表示"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-1h6xzu1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-132d6d5",
-				"id": "20240530101000-1h6xzu1",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": ""
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "アセット"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " から不足しているアセットを確認でき、パスをコピーしてグローバル検索から参照箇所を見つけられます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-z96h4jo",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-xy6c9gw",
-				"id": "20240530101000-z96h4jo",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "パスで検索しても見つからない場合は、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "検索"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "インデックス"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "アセットパス"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " が有効か確認してください。"
-				}
-			]
-		},
-		{
-			"ID": "20261105133656-xww8fyq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105133656-xww8fyq",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文書やデータベースの画像プレビューでローカル画像のアドレスをコピーすると、"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets/..."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 形式のパスが得られます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-e91yggl",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"ID": "20240530101000-nmkttsp",
-				"id": "20240530101000-e91yggl",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ノートブックレベルのアセット"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-pfa7l4e",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-2ccszjl",
-				"id": "20240530101000-pfa7l4e",
-				"updated": "20240530101000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "文書と同じ場所に "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " フォルダを作成すると、新しいアセットはそこに優先して保存されます。"
-				}
-			]
-		},
-		{
-			"ID": "20240530101000-4ujfpwl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"ID": "20240530101000-0bwee2e",
-				"id": "20240530101000-4ujfpwl",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ノートブック内のアセットはスラッシュメニューで検索できず、名前の変更もできません。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-txrc7z1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "データ履歴"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "にもファイルの履歴は表示されません。文書を削除すると、ほかのノートブックからの参照を保つため、その文書が参照するアセットは共有の "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " フォルダーにコピーされます。"
 				}
 			]
 		},
@@ -1977,6 +1785,228 @@
 				{
 					"Type": "NodeText",
 					"Data": " で検索結果を更新します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-6j6i2kd",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-6j6i2kd",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "特殊な画像形式"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261210215500-r9cw6pb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-r9cw6pb",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "JPEG XL（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".jxl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）の画像を本文中に表示するには、この形式に対応したブラウザーまたはシステムの WebView が必要です。Electron 45 以降のデスクトップ版ではそのまま表示できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261021003402-btwcz9x",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261021003402-btwcz9x",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "TIFF 画像"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261021003402-shhaheh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021003402-shhaheh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "アセットとして挿入した TIFF 画像（.tif/.tiff）は最初のフレームを表示します。元のファイルはそのままダウンロードでき、フレームの切り替えには現在対応していません。16 ビットのグレースケール画像は、有効な ImageJ 表示範囲を優先してプレビューの明るさを調整します。表示範囲がない場合は、最初のフレームの実際の階調範囲を使用します。"
+				}
+			]
+		},
+		{
+			"ID": "20261021003402-ot30fxh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021003402-ot30fxh",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "プレビューできるファイルは 64 MiB 以下で、1 フレームの上限はデスクトップで 5,000 万画素、モバイルで 1,250 万画素です。BigTIFF、浮動小数点、CMYK、JPEG 圧縮の TIFF 画像には対応していません。"
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-s6uge4s",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261018221152-s6uge4s",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Live Photos"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261018221152-6f3mr7h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-6f3mr7h",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "iOS で "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "画像を挿入"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " から Live Photos を追加すると、元の写真とペアの動画、元のメタデータが保持されます。"
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-g7c8fdh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-g7c8fdh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "どの端末でも画像プレビューで Live Photos を再生できます。元の動画を直接再生できない場合は、初回に変換時間がかかります。変換したプレビューは画質が低下することがあります。端末内にのみキャッシュされ、同期されません。元のファイルは変わりません。"
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-pjjd5rh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-pjjd5rh",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HDR や一部の特殊なエンコード形式は、現在、互換プレビューに変換できません。静止画像と元のファイルは保持されます。Android のモーションフォトの読み込み、および書き出したファイルからシステムの Live Photo を復元する機能は、まだサポートされていません。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-e91yggl",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-nmkttsp",
+				"id": "20240530101000-e91yggl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートブックレベルのアセット"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-pfa7l4e",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-2ccszjl",
+				"id": "20240530101000-pfa7l4e",
+				"updated": "20240530101000"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "文書と同じ場所に "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " フォルダを作成すると、新しいアセットはそこに優先して保存されます。"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-4ujfpwl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-0bwee2e",
+				"id": "20240530101000-4ujfpwl",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ノートブック内のアセットはスラッシュメニューで検索できず、名前の変更もできません。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20240530101000-txrc7z1",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "データ履歴"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "にもファイルの履歴は表示されません。文書を削除すると、ほかのノートブックからの参照を保つため、その文書が参照するアセットは共有の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " フォルダーにコピーされます。"
 				}
 			]
 		}

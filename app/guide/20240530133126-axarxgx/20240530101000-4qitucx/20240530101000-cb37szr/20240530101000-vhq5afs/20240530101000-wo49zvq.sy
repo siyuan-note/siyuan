@@ -7,7 +7,7 @@
 		"id": "20240530101000-wo49zvq",
 		"title": "データ同期",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -137,23 +137,23 @@
 			"Properties": {
 				"ID": "20240530101000-gkwbso0",
 				"id": "20240530101000-sotxylv",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "ワークスペースの一般設定、現在のウィンドウの状態、ファイル履歴は各端末に保存されます。設定の移行は "
+					"Data": "ワークスペースの一般設定、ウィンドウの状態、ファイル履歴は各端末に保存されます。新しい端末に設定を引き継ぐには、"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-d31i9v5",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "インポートとエクスポート"
+					"TextMarkBlockRefID": "20261226081200-cuv9a2y",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "設定の移行"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " を参照してください。"
+					"Data": "を参照してください。"
 				}
 			]
 		},
@@ -164,9 +164,46 @@
 			"Properties": {
 				"ID": "20240530101000-ha2h5uo",
 				"id": "20240530101000-tj09nja",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
+				{
+					"ID": "20240530101000-qa5ly1a",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20240530101000-qa5ly1a",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-efjn8rn",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240530101000-efjn8rn",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "シンボリックリンク、隠しファイル、名前がドットで始まるほとんどのフォルダーは同期されません。"
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".siyuan"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " 内のファイルはルールに従って同期対象になります"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20240530101000-7vuijma",
 					"Type": "NodeListItem",
@@ -338,438 +375,6 @@
 			]
 		},
 		{
-			"ID": "20261011151543-f2vsvp5",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261011151543-f2vsvp5",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "サードパーティ同期の設定"
-				}
-			]
-		},
-		{
-			"ID": "20261011151543-94ddrfk",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011151543-94ddrfk",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ローカルファイルシステムはデスクトップ標準カーネルと Docker カーネルで利用できます。macOS または Linux でローカルにマウントした exFAT ボリュームを使う場合は、SiYuan 専用の同期フォルダーを作成し、ほかのアプリが書き込まないようにしてください。"
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-45see8h",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-45see8h",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "指定するのはカーネルが動作するマシンまたはコンテナ内のパスであり、ブラウザーを開いている端末のパスではありません。"
-				}
-			]
-		},
-		{
-			"ID": "20261020224352-291guwm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020224352-291guwm",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "WebDAV のディレクトリが表示されないときは "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "クラウド同期ディレクトリ"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " の一覧を更新します。"
-				}
-			]
-		},
-		{
-			"ID": "20261102160000-6e272ad",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102160000-6e272ad",
-				"updated": "20261102160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "S3 と WebDAV のエンドポイントでプロトコルを省略すると、ドットを含むホスト名には HTTPS、IP アドレス、localhost、単一ラベルのホスト名には HTTP を使用します。ドットを含むホスト名のサービスが HTTP のみに対応する場合は、http:// を明示してください。明示された http:// と https:// は保存済みの設定も含めて保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261122184916-auu8nag",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122184916-auu8nag",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "WebDAV では "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を明記し、信頼できるサーバー証明書を使用してください。"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "TLS Verify"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " は "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Verify"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " に設定します。"
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-11u25nq",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261226081200-11u25nq",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同期設定の変更と消去"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261102113000-6392ac9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102113000-6392ac9",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同期先を変える前に、思源は編集中の内容を保存し、ローカルのスナップショットを作ります。空の同期先への初回同期では、手元のデータをアップロードします。同期先にデータがある場合は、送信、上書き、削除の対象をプレビューで確認してから、手元のデータを送るか、同期先から復元するかを選びます。プレビューが変わった場合は再確認してください。切り替え前の状態はデータ履歴から復元できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261011151543-pf8uunp",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011151543-pf8uunp",
-				"updated": "20261011151543"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "サービスの利用をやめる場合は、設定ダイアログで "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定を消去"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " を押して確認します。保存されたアドレスと認証情報が削除され、現在の同期サービスの場合は同期も無効になります。ローカルのノートとクラウド上のデータは残ります。"
-				}
-			]
-		},
-		{
-			"ID": "20261011151543-ykfoii4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011151543-ykfoii4",
-				"updated": "20261011151543"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "現在の同期元のリソースや履歴スナップショットが完全にダウンロードされていない場合、同期元の変更や設定の消去はできません。元の同期先へのアクセスを復旧し、すべてのリソースをダウンロードしてから再試行してください。保存や消去に失敗しても、有効な設定と下書きは保持されます。"
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-jiqcys8",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261226081200-jiqcys8",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "進行状況の確認と同期の再開"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261020231029-1j1jsub",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020231029-1j1jsub",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同期は通常バックグラウンドで進みます。ファイルの書き込み、文書の再読み込み、キャンセル後の復旧中は編集が一時停止します。転送済みのファイルは残り、次回の同期で続きから再開できます。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-b2m0pwb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-b2m0pwb",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "雲だけの表示では前回の同期結果は不明です。エラー表示は、直前の同期失敗または自動同期の一時停止を示します。"
-				}
-			]
-		},
-		{
-			"ID": "20261020231029-f8dbg1y",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020231029-f8dbg1y",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ウィンドウの保存確認がタイムアウトした場合は、そのウィンドウを前面に戻します。手動で同期するか、5 分後の自動再試行を待ちます。"
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-1j5ui0z",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-1j5ui0z",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "クラウドの状態が変わった、または他の端末がディレクトリをロックしていると表示されたら、他の端末の同期が終わってからこの端末で手動同期します。失敗が続いて自動同期が一時停止した場合も、問題を解消してから一度手動同期します。"
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-i25rm9n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-i25rm9n",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "クラウド上のデータが見つからない場合や検証に失敗した場合は、各端末のワークスペースと元のバックアップを残し、同期先のディレクトリを確認します。新しいディレクトリに変更する前に、ノートが最もそろっている端末で文書と添付ファイルを確認し、完全なコピーを端末に用意して別途バックアップしてください。"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-ntlbfyd",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260905184908-ntlbfyd",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "リソースファイルのダウンロード"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-civg0pm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-civg0pm",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "設定"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "アカウントと同期"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "同期"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "リソースファイルのダウンロード"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " の設定は端末ごとに保存されます。"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-8ks0rt1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-8ks0rt1",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "必要時にダウンロードするモードでも、ドキュメント、データベース定義、リソースファイルの一覧は完全に同期されます。画像、音声、動画、PDF などの表示時やリソースへのリンクを開く際に、必要なファイルがダウンロードされます。暗号化ノートブックのリソースにアクセスするには、引き続きロック解除が必要です。"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-hudbk6s",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-hudbk6s",
-				"updated": "20260905184908"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "ダウンロード済みのリソースファイルは端末に保持され、その後の同期時にも更新されます。必要時にダウンロードするモードを有効にしても、既存のファイルは削除されず、使用中の容量がすぐに解放されることはありません。"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-yksntn7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-yksntn7",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "必要時にダウンロードする場合、ローカルのスナップショットはクラウド上のファイルに依存することがあり、完全なオフラインバックアップにはなりません。スナップショット全体のダウンロードやデータのエクスポート、復元には必要なリソースを取得できることが条件です。"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-3g7irb7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-3g7irb7",
-				"updated": "20260905184908"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "同期先の変更、データリポジトリのリセット、旧バージョンでのワークスペースの使用前に、「すべてダウンロード」に切り替えてください。現在のファイルとローカルスナップショットに必要な旧版のダウンロードが終わるまで待ちます。失敗すると元の設定が維持されるので、再接続してやり直してください。"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-qdp3vo4",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-qdp3vo4",
-				"updated": "20261105042900"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "アカウントやリージョンを間違えただけなら、元のリージョンで元のアカウントにログインしてから切り替えます。ダウンロード状態が正常で必要なデータがすべて端末にあれば、ログアウト中や同期が無効なときも切り替えられます。クラウドディレクトリやキーの変更、ダウンロード状態の消失や破損は再ログインでは直りません。ワークスペースと元のバックアップを保管し、確認を省くために状態ファイルやリポジトリのマーカーを削除しないでください。"
-				}
-			]
-		},
-		{
-			"ID": "20261012014537-ttz9852",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-ttz9852",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テーマとアイコン"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260917190844-vilhr3p",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260917190844-vilhr3p",
-				"updated": "20260918195936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "テーマやアイコンパックのインストール、更新、削除は同期されますが、使うテーマやアイコンは端末ごとに選べます。パックの画像やフォントは常にすべてダウンロードされます。パックを含まないスナップショットに戻すと、そのパックは削除されます。"
-				}
-			]
-		},
-		{
 			"ID": "20240530101000-01df0kh",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -930,6 +535,51 @@
 			]
 		},
 		{
+			"ID": "20240530101000-2pxbi4l",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"ID": "20240530101000-vbzlluh",
+				"id": "20240530101000-2pxbi4l",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別の端末でノートの続きを書く"
+				}
+			]
+		},
+		{
+			"ID": "20240530101000-xdkiwt8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"ID": "20240530101000-50zbg4m",
+				"id": "20240530101000-xdkiwt8",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "別の端末で続きを書くときは、元の端末の変更を同期してから、次の端末で同期します。リアルタイム同期や LAN 同期アクセラレーションを使っていても、同じノートを 2 台で同時に編集すると競合することがあります。"
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-05w7ogx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-05w7ogx",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "前回の同期後に一方のデバイスだけでファイルを編集した場合、ファイルの更新日時が古くても、その編集内容が保持されます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-ayipniy",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -986,7 +636,7 @@
 			"Properties": {
 				"ID": "20240530101000-3quvavd",
 				"id": "20240530101000-q0xdonu",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -999,7 +649,7 @@
 					"Properties": {
 						"ID": "20240530101000-7lnae2y",
 						"id": "20240530101000-5dmwlq3",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -1008,7 +658,7 @@
 							"Properties": {
 								"ID": "20240530101000-zwjlslj",
 								"id": "20240530101000-a04kcnp",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -1018,8 +668,8 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-txrc7z1",
-									"TextMarkBlockRefSubtype": "d",
+									"TextMarkBlockRefID": "20240530101000-rwtz5xw",
+									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "データ履歴"
 								},
 								{
@@ -1039,7 +689,7 @@
 					},
 					"Properties": {
 						"id": "20261226081200-r7ju29m",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -1047,7 +697,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261226081200-4kr6t0x",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -1093,8 +743,8 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-txrc7z1",
-									"TextMarkBlockRefSubtype": "d",
+									"TextMarkBlockRefID": "20240530101000-rwtz5xw",
+									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "データ履歴"
 								},
 								{
@@ -1227,6 +877,318 @@
 			]
 		},
 		{
+			"ID": "20260905184908-ntlbfyd",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260905184908-ntlbfyd",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "リソースファイルのダウンロード"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-civg0pm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-civg0pm",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "アカウントと同期"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "同期"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "リソースファイルのダウンロード"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の設定は端末ごとに保存されます。"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-8ks0rt1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-8ks0rt1",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "必要時にダウンロードするモードでも、ドキュメント、データベース定義、リソースファイルの一覧は完全に同期されます。画像、音声、動画、PDF などの表示時やリソースへのリンクを開く際に、必要なファイルがダウンロードされます。暗号化ノートブックのリソースにアクセスするには、引き続きロック解除が必要です。"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-hudbk6s",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-hudbk6s",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ダウンロード済みのリソースファイルは端末に保持され、その後の同期時にも更新されます。必要時にダウンロードするモードを有効にしても、既存のファイルは削除されず、使用中の容量がすぐに解放されることはありません。"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-yksntn7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-yksntn7",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "必要時にダウンロードする場合、ローカルのスナップショットはクラウド上のファイルに依存することがあり、完全なオフラインバックアップにはなりません。スナップショット全体のダウンロードやデータのエクスポート、復元には必要なリソースを取得できることが条件です。"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-3g7irb7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-3g7irb7",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同期先の変更、データリポジトリのリセット、旧バージョンでのワークスペースの使用前に、「すべてダウンロード」に切り替えてください。現在のファイルとローカルスナップショットに必要な旧版のダウンロードが終わるまで待ちます。失敗すると元の設定が維持されるので、再接続してやり直してください。"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-qdp3vo4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-qdp3vo4",
+				"updated": "20261105042900"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "アカウントやリージョンを間違えただけなら、元のリージョンで元のアカウントにログインしてから切り替えます。ダウンロード状態が正常で必要なデータがすべて端末にあれば、ログアウト中や同期が無効なときも切り替えられます。クラウドディレクトリやキーの変更、ダウンロード状態の消失や破損は再ログインでは直りません。ワークスペースと元のバックアップを保管し、確認を省くために状態ファイルやリポジトリのマーカーを削除しないでください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-jiqcys8",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-jiqcys8",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "進行状況の確認と同期の再開"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261020231029-1j1jsub",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020231029-1j1jsub",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同期は通常バックグラウンドで進みます。ファイルの書き込み、文書の再読み込み、キャンセル後の復旧中は編集が一時停止します。転送済みのファイルは残り、次回の同期で続きから再開できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-b2m0pwb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-b2m0pwb",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "雲だけの表示では前回の同期結果は不明です。エラー表示は、直前の同期失敗または自動同期の一時停止を示します。"
+				}
+			]
+		},
+		{
+			"ID": "20261020231029-f8dbg1y",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020231029-f8dbg1y",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ウィンドウの保存確認がタイムアウトした場合は、そのウィンドウを前面に戻します。手動で同期するか、5 分後の自動再試行を待ちます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-1j5ui0z",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-1j5ui0z",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クラウドの状態が変わった、または他の端末がディレクトリをロックしていると表示されたら、他の端末の同期が終わってからこの端末で手動同期します。失敗が続いて自動同期が一時停止した場合も、問題を解消してから一度手動同期します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-i25rm9n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-i25rm9n",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "クラウド上のデータが見つからない場合や検証に失敗した場合は、各端末のワークスペースと元のバックアップを残し、同期先のディレクトリを確認します。新しいディレクトリに変更する前に、ノートが最もそろっている端末で文書と添付ファイルを確認し、完全なコピーを端末に用意して別途バックアップしてください。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-q0t38by",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261226140651-q0t38by",
+				"updated": "20261226140651"
+			},
+			"ListData": {},
+			"Children": [
+				{
+					"ID": "20240530101000-c9q7obp",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20240530101000-c9q7obp",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-h8hzdf2",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240530101000-h8hzdf2",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "スリープやシャットダウン、通信の切断で同期が中断したときは、再接続後に手動で同期してください"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20240530101000-11n6jg5",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20240530101000-11n6jg5",
+						"updated": "20240530101000"
+					},
+					"Children": [
+						{
+							"ID": "20240530101000-tr5niom",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20240530101000-tr5niom",
+								"updated": "20240530101000"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "終了時に同期するには、通常の手順で SiYuan を終了してください。モバイルアプリをスワイプで終了したり、プロセスを強制終了したりすると同期されないことがあります"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-ttz9852",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261012014537-ttz9852",
+				"updated": "20261012014859"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーマとアイコン"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260917190844-vilhr3p",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260917190844-vilhr3p",
+				"updated": "20260918195936"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "テーマやアイコンパックのインストール、更新、削除は同期されますが、使うテーマやアイコンは端末ごとに選べます。パックの画像やフォントは常にすべてダウンロードされます。パックを含まないスナップショットに戻すと、そのパックは削除されます。"
+				}
+			]
+		},
+		{
 			"ID": "20261016111431-ku2g3co",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -1348,47 +1310,189 @@
 			]
 		},
 		{
-			"ID": "20240530101000-2pxbi4l",
+			"ID": "20261011151543-f2vsvp5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"ID": "20240530101000-vbzlluh",
-				"id": "20240530101000-2pxbi4l",
+				"id": "20261011151543-f2vsvp5",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "サードパーティ同期の設定"
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-94ddrfk",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-94ddrfk",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "ローカルファイルシステムはデスクトップ標準カーネルと Docker カーネルで利用できます。macOS または Linux でローカルにマウントした exFAT ボリュームを使う場合は、SiYuan 専用の同期フォルダーを作成し、ほかのアプリが書き込まないようにしてください。"
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-45see8h",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-45see8h",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "指定するのはカーネルが動作するマシンまたはコンテナ内のパスであり、ブラウザーを開いている端末のパスではありません。"
+				}
+			]
+		},
+		{
+			"ID": "20261020224352-291guwm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020224352-291guwm",
 				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "別の端末でノートの続きを書く"
+					"Data": "WebDAV のディレクトリが表示されないときは "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "クラウド同期ディレクトリ"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " の一覧を更新します。"
 				}
 			]
 		},
 		{
-			"ID": "20240530101000-xdkiwt8",
+			"ID": "20261102160000-6e272ad",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"ID": "20240530101000-50zbg4m",
-				"id": "20240530101000-xdkiwt8",
-				"updated": "20261226122605"
+				"id": "20261102160000-6e272ad",
+				"updated": "20261102160000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "別の端末で続きを書くときは、元の端末の変更を同期してから、次の端末で同期します。リアルタイム同期や LAN 同期アクセラレーションを使っていても、同じノートを 2 台で同時に編集すると競合することがあります。"
+					"Data": "S3 と WebDAV のエンドポイントでプロトコルを省略すると、ドットを含むホスト名には HTTPS、IP アドレス、localhost、単一ラベルのホスト名には HTTP を使用します。ドットを含むホスト名のサービスが HTTP のみに対応する場合は、http:// を明示してください。明示された http:// と https:// は保存済みの設定も含めて保持されます。"
 				}
 			]
 		},
 		{
-			"ID": "20261202233240-05w7ogx",
+			"ID": "20261122184916-auu8nag",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261202233240-05w7ogx",
-				"updated": "20261202233240"
+				"id": "20261122184916-auu8nag",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "前回の同期後に一方のデバイスだけでファイルを編集した場合、ファイルの更新日時が古くても、その編集内容が保持されます。"
+					"Data": "WebDAV では "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を明記し、信頼できるサーバー証明書を使用してください。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "TLS Verify"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " は "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Verify"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " に設定します。"
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-11u25nq",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-11u25nq",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同期設定の変更と消去"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261102113000-6392ac9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102113000-6392ac9",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "同期先を変える前に、思源は編集中の内容を保存し、ローカルのスナップショットを作ります。空の同期先への初回同期では、手元のデータをアップロードします。同期先にデータがある場合は、送信、上書き、削除の対象をプレビューで確認してから、手元のデータを送るか、同期先から復元するかを選びます。プレビューが変わった場合は再確認してください。切り替え前の状態はデータ履歴から復元できます。"
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-pf8uunp",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-pf8uunp",
+				"updated": "20261011151543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "サービスの利用をやめる場合は、設定ダイアログで "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定を消去"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を押して確認します。保存されたアドレスと認証情報が削除され、現在の同期サービスの場合は同期も無効になります。ローカルのノートとクラウド上のデータは残ります。"
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-ykfoii4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-ykfoii4",
+				"updated": "20261011151543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "現在の同期元のリソースや履歴スナップショットが完全にダウンロードされていない場合、同期元の変更や設定の消去はできません。元の同期先へのアクセスを復旧し、すべてのリソースをダウンロードしてから再試行してください。保存や消去に失敗しても、有効な設定と下書きは保持されます。"
 				}
 			]
 		},
@@ -1399,12 +1503,12 @@
 			"Properties": {
 				"ID": "20240530101000-swfnh4f",
 				"id": "20240530101000-vqxael9",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同期の中断と所要時間の通知"
+					"Data": "スナップショットの作成時間に関する通知を調整する"
 				}
 			]
 		},
@@ -1414,102 +1518,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20240530101000-b9usy7v",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20240530101000-c9q7obp",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-c9q7obp",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-h8hzdf2",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-h8hzdf2",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "スリープやシャットダウン、通信の切断で同期が中断したときは、再接続後に手動で同期してください"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-qa5ly1a",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-qa5ly1a",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-efjn8rn",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-efjn8rn",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "シンボリックリンク、隠しファイル、名前がドットで始まるほとんどのフォルダーは同期されません。"
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".siyuan"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " 内のファイルはルールに従って同期対象になります"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20240530101000-11n6jg5",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20240530101000-11n6jg5",
-						"updated": "20240530101000"
-					},
-					"Children": [
-						{
-							"ID": "20240530101000-tr5niom",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20240530101000-tr5niom",
-								"updated": "20240530101000"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "終了時に同期するには、通常の手順で SiYuan を終了してください。モバイルアプリをスワイプで終了したり、プロセスを強制終了したりすると同期されないことがあります"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20240530101000-bm1ml3x",
 					"Type": "NodeListItem",

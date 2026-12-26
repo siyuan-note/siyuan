@@ -6,7 +6,7 @@
 		"id": "20200924101106-19z4kaa",
 		"title": "What is a content block?",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -28,12 +28,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-6ark8fi",
-				"updated": "20261201155052"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When writing body text, starting a new paragraph creates a paragraph block. In meeting notes, for example, you can give each topic its own paragraph."
+					"Data": "Starting a new paragraph creates a paragraph block. Give “Send the first draft on Friday” its own paragraph in the meeting notes so you can reference just that decision in the project plan."
 				}
 			]
 		},
@@ -100,7 +100,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104091535-11dba0r",
-				"updated": "20261024160716"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -110,7 +110,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+					"TextMarkBlockRefID": "20261024163828-2skrjys",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "block references"
 				},

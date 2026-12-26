@@ -6,7 +6,7 @@
 		"id": "20200915214115-42b8zma",
 		"title": "资源文件",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -299,156 +299,6 @@
 			]
 		},
 		{
-			"ID": "20261210215500-k7s6d3m",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261210215500-k7s6d3m",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "要在正文中预览 JPEG XL（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".jxl"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）图片，浏览器或系统 WebView 需支持这种格式。使用 Electron 45 或更高版本的思源桌面端可以直接预览。"
-				}
-			]
-		},
-		{
-			"ID": "20261021003402-yv0wj4m",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261021003402-yv0wj4m",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "TIFF 图片"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261021003402-jm550cy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021003402-jm550cy",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "TIFF 图片（"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".tif"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 或 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".tiff"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "）只预览第一帧，下载的仍是原文件。对于 16 位灰度图，思源按 ImageJ 指定的范围显示亮度。没有可用的设置时，按第一帧的实际灰度范围显示。"
-				}
-			]
-		},
-		{
-			"ID": "20261021003402-g9phpj1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261021003402-g9phpj1",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "预览支持不超过 64 MiB 的文件，单帧上限为桌面端 5000 万像素、移动端 1250 万像素。暂不支持 BigTIFF、浮点、CMYK 和 JPEG 压缩的 TIFF 图片。"
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-tpxbk0c",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261018221152-tpxbk0c",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "实况照片"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261018221152-76xy9qt",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-76xy9qt",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 iOS 上用 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "插入图片"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 添加实况照片时，思源会保留原图、配对视频和原始元数据。"
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-p3gr5em",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-p3gr5em",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "各端都能在图片预览中播放实况照片。如果设备不能直接播放原视频，首次播放时需等待思源转换格式。转换后的预览可能损失画质，只缓存在本机，不参与同步，也不会改动原文件。"
-				}
-			]
-		},
-		{
-			"ID": "20261018221152-3qje4cz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018221152-3qje4cz",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "HDR 和部分特殊编码目前无法转换为兼容预览，静态图片和原始文件仍会保留。暂不支持 Android 动态照片导入，以及从导出文件还原系统实况照片。"
-				}
-			]
-		},
-		{
 			"ID": "20261010134815-nlwueda",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -737,6 +587,126 @@
 				{
 					"Type": "NodeText",
 					"Data": " 里。"
+				}
+			]
+		},
+		{
+			"ID": "20230604115545-plxx5iu",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20230604115545-plxx5iu",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "查看丢失资源"
+				}
+			]
+		},
+		{
+			"ID": "20230604115552-qqg9s4j",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230604115552-qqg9s4j",
+				"updated": "20261024163013"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "资源"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 中可以查看丢失的资源，复制路径后可以在全局搜索中找到引用处。"
+				}
+			]
+		},
+		{
+			"ID": "20230604115950-hru51yy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20230604115950-hru51yy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "搜不到路径时，请检查是否开启了 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "索引"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "资源文件路径"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "。"
+				}
+			]
+		},
+		{
+			"ID": "20261105133656-ue5qny7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261105133656-ue5qny7",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文档或数据库的图片预览中，「复制图片地址」可取得本地图片的 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets/..."
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 路径。"
 				}
 			]
 		},
@@ -1038,6 +1008,21 @@
 			]
 		},
 		{
+			"ID": "20261226140651-csvfmag",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-csvfmag",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "清理时保留指定文件"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
 			"ID": "20261112034624-f426c36",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -1136,198 +1121,6 @@
 				{
 					"Type": "NodeText",
 					"Data": " 排除。旧版思源可能会忽略保护规则。思源读不到规则文件或无法解析时会停止清理，请修正后再试。"
-				}
-			]
-		},
-		{
-			"ID": "20230604115545-plxx5iu",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20230604115545-plxx5iu",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "查看丢失资源"
-				}
-			]
-		},
-		{
-			"ID": "20230604115552-qqg9s4j",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230604115552-qqg9s4j",
-				"updated": "20261024163013"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "资源"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 中可以查看丢失的资源，复制路径后可以在全局搜索中找到引用处。"
-				}
-			]
-		},
-		{
-			"ID": "20230604115950-hru51yy",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20230604115950-hru51yy",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "搜不到路径时，请检查是否开启了 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "设置"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "搜索"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "索引"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "资源文件路径"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "。"
-				}
-			]
-		},
-		{
-			"ID": "20261105133656-ue5qny7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261105133656-ue5qny7",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在文档或数据库的图片预览中，「复制图片地址」可取得本地图片的 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets/..."
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 路径。"
-				}
-			]
-		},
-		{
-			"ID": "20210615102657-kampx8a",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20210615102657-kampx8a",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "笔记本级资源文件"
-				}
-			]
-		},
-		{
-			"ID": "20210615102703-7wghhgm",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20210615102703-7wghhgm",
-				"updated": "20210626153454"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "在文档所在的目录中手动创建 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 文件夹，思源就会优先把新插入的资源保存到这里。"
-				}
-			]
-		},
-		{
-			"ID": "20220503120950-4e9vwxq",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20220503120950-4e9vwxq",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "这类资源不能通过斜杠菜单搜索或重命名，也无法在"
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615211733-v6rzowm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "数据历史"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "中查看文件历史。删除文档时，思源会把它引用的笔记本级资源复制到全局 "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "assets"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " 目录，以保留跨笔记本的引用。"
 				}
 			]
 		},
@@ -1969,6 +1762,243 @@
 				{
 					"Type": "NodeText",
 					"Data": " 更新搜索结果。"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-33i2q70",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-33i2q70",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "特殊图片格式"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261210215500-k7s6d3m",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261210215500-k7s6d3m",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "要在正文中预览 JPEG XL（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".jxl"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）图片，浏览器或系统 WebView 需支持这种格式。使用 Electron 45 或更高版本的思源桌面端可以直接预览。"
+				}
+			]
+		},
+		{
+			"ID": "20261021003402-yv0wj4m",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261021003402-yv0wj4m",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "TIFF 图片"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261021003402-jm550cy",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021003402-jm550cy",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "TIFF 图片（"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tif"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 或 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".tiff"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "）只预览第一帧，下载的仍是原文件。对于 16 位灰度图，思源按 ImageJ 指定的范围显示亮度。没有可用的设置时，按第一帧的实际灰度范围显示。"
+				}
+			]
+		},
+		{
+			"ID": "20261021003402-g9phpj1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261021003402-g9phpj1",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "预览支持不超过 64 MiB 的文件，单帧上限为桌面端 5000 万像素、移动端 1250 万像素。暂不支持 BigTIFF、浮点、CMYK 和 JPEG 压缩的 TIFF 图片。"
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-tpxbk0c",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261018221152-tpxbk0c",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "实况照片"
+				}
+			],
+			"HeadingLevel": 3
+		},
+		{
+			"ID": "20261018221152-76xy9qt",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-76xy9qt",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在 iOS 上用 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "插入图片"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 添加实况照片时，思源会保留原图、配对视频和原始元数据。"
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-p3gr5em",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-p3gr5em",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "各端都能在图片预览中播放实况照片。如果设备不能直接播放原视频，首次播放时需等待思源转换格式。转换后的预览可能损失画质，只缓存在本机，不参与同步，也不会改动原文件。"
+				}
+			]
+		},
+		{
+			"ID": "20261018221152-3qje4cz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018221152-3qje4cz",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "HDR 和部分特殊编码目前无法转换为兼容预览，静态图片和原始文件仍会保留。暂不支持 Android 动态照片导入，以及从导出文件还原系统实况照片。"
+				}
+			]
+		},
+		{
+			"ID": "20210615102657-kampx8a",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20210615102657-kampx8a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "笔记本级资源文件"
+				}
+			]
+		},
+		{
+			"ID": "20210615102703-7wghhgm",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20210615102703-7wghhgm",
+				"updated": "20210626153454"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在文档所在的目录中手动创建 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 文件夹，思源就会优先把新插入的资源保存到这里。"
+				}
+			]
+		},
+		{
+			"ID": "20220503120950-4e9vwxq",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220503120950-4e9vwxq",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "这类资源不能通过斜杠菜单搜索或重命名，也无法在"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "block-ref",
+					"TextMarkBlockRefID": "20210615211733-v6rzowm",
+					"TextMarkBlockRefSubtype": "d",
+					"TextMarkTextContent": "数据历史"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "中查看文件历史。删除文档时，思源会把它引用的笔记本级资源复制到全局 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "assets"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 目录，以保留跨笔记本的引用。"
 				}
 			]
 		}

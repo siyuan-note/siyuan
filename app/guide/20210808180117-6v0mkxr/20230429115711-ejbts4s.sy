@@ -7,7 +7,7 @@
 		"id": "20230429115711-ejbts4s",
 		"title": "Glossary",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -45,7 +45,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20230429115740-fnmy34z",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -57,7 +57,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429115740-u7ka7oi",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -67,7 +67,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20200924101200-gss5vee",
+							"TextMarkBlockRefID": "20210428225947-bkizd86",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "Global breadcrumb"
 						},
@@ -235,7 +235,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20260614111229-2ogahww",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -247,7 +247,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20260614111229-pgtjgxi",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -257,13 +257,13 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20200924101256-f8b1sbi",
+							"TextMarkBlockRefID": "20261024163828-2skrjys",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "block reference"
 						},
 						{
 							"Type": "NodeText",
-							"Data": " links to a specific block. For example, “Use the second draft” in a project plan can link to the paragraph recording that decision in the meeting notes."
+							"Data": " links to a specific block. For example, “Send the first draft on Friday” in “Project plan” can link to the paragraph recording that decision in “Meeting notes”."
 						}
 					]
 				}
@@ -602,7 +602,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-xkvgc0j",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -614,7 +614,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429115927-bb5x5s1",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -624,7 +624,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20220708103401-mgydrfg",
+							"TextMarkBlockRefID": "20220708103921-qto3e6p",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "cloud backup"
 						},
@@ -861,7 +861,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-1gpowrf",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -873,7 +873,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20230429120050-vx2ae03",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -883,7 +883,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20200924100906-0u4zfq3",
+							"TextMarkBlockRefID": "20260922155242-zq7j067",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "window layout"
 						},

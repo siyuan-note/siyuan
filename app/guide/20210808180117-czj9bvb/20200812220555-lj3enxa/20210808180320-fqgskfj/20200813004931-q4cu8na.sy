@@ -6,7 +6,7 @@
 		"id": "20200813004931-q4cu8na",
 		"title": "什么是内容块",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -28,12 +28,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090752-98ivtnt",
-				"updated": "20261201155052"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "每另起一段，就多了一个段落块。写会议记录时，可以把每个议题写成一段，方便以后分别引用。"
+					"Data": "另起一段就会创建一个段落块。在会议记录里把「周五提交初稿」单独写成一段，以后就能从项目计划里只引用这一项决定。"
 				}
 			]
 		},
@@ -100,7 +100,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210104090752-hjcn822",
-				"updated": "20261024160716"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -110,7 +110,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200813013559-sgbzl5k",
+					"TextMarkBlockRefID": "20261024163828-jmzh0ft",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "内容块引用"
 				},

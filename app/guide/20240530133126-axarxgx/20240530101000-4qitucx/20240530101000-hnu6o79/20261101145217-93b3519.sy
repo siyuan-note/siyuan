@@ -6,7 +6,7 @@
 		"id": "20261101145217-93b3519",
 		"title": "独立した Markdown エディタ",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -98,7 +98,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261101145217-eb6880e",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -126,7 +126,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-d31i9v5",
+					"TextMarkBlockRefID": "20240530101000-3sblps4",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "インポート"
 				},

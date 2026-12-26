@@ -8,7 +8,7 @@
 		"id": "20240530101000-g3ugxml",
 		"title": "基本操作",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -31,15 +31,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-5c7zn27",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-en119g4",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ノートブックとドキュメント"
+					"TextMarkBlockRefID": "20261226081200-7ch8my5",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ノートブックと文書を整理する"
 				}
 			]
 		},
@@ -49,15 +49,15 @@
 			"Properties": {
 				"ID": "20240530101000-oeepxd3",
 				"id": "20240530101000-21ggoen",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-d31i9v5",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "インポートとエクスポート"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ノートをインポート、エクスポートする"
 				}
 			]
 		},
@@ -67,15 +67,15 @@
 			"Properties": {
 				"ID": "20240530101000-o6n6awj",
 				"id": "20240530101000-61q5p5y",
-				"updated": "20260809170000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-odye3ea",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Web クリッピング"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ウェブページの内容を保存する"
 				}
 			]
 		},
@@ -84,15 +84,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240530101000-4hjmzhr",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-7yv4y5z",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ウィンドウとタブ"
+					"TextMarkBlockRefID": "20260809170000-5b80d49",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "文書を並べて見比べる"
 				}
 			]
 		},
@@ -101,15 +101,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614115734-dwabovh",
-				"updated": "20260614115734"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260613211946-ods0v99",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "コンテンツ統計"
+					"TextMarkBlockRefID": "20260613212017-4f7aqex",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "単語数と文字数を調べる"
 				}
 			]
 		},
@@ -119,15 +119,15 @@
 			"Properties": {
 				"ID": "20240530101000-7dt4tvm",
 				"id": "20240530101000-0u1u8lt",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-scr2p21",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "デイリーノート"
+					"TextMarkBlockRefID": "20260613180757-yov9hyx",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "デイリーノートの保存先とテンプレートを設定する"
 				}
 			]
 		},
@@ -137,15 +137,15 @@
 			"Properties": {
 				"ID": "20240530101000-2j0jzhb",
 				"id": "20240530101000-rfxabdp",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-xc13cm6",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ブックマークとタグ"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ブックマークとタグで整理する"
 				}
 			]
 		},
@@ -155,15 +155,15 @@
 			"Properties": {
 				"ID": "20240530101000-sghd3zc",
 				"id": "20240530101000-ns6hfdg",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-1m5un7l",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "アセット"
+					"TextMarkBlockRefID": "20240530101000-m11xu1w",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "画像や添付ファイルを挿入する"
 				}
 			]
 		},
@@ -173,15 +173,15 @@
 			"Properties": {
 				"ID": "20240530101000-fqczpy3",
 				"id": "20240530101000-k4uomo4",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-6x9ivi7",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "テンプレートスニペット"
+					"TextMarkBlockRefID": "20261024161058-xi49soa",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "議事録をテンプレートにする"
 				}
 			]
 		},
@@ -191,15 +191,15 @@
 			"Properties": {
 				"ID": "20240530101000-aq4es7f",
 				"id": "20240530101000-22e8rha",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-to5uvpi",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "PDF 注釈"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ノートから PDF の注釈を参照する"
 				}
 			]
 		},
@@ -209,15 +209,15 @@
 			"Properties": {
 				"ID": "20240530101000-sdld712",
 				"id": "20240530101000-v5nt7fn",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-0zd9si2",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "仮想参照"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "仮想参照でノートのつながりを探す"
 				}
 			]
 		},
@@ -227,15 +227,15 @@
 			"Properties": {
 				"ID": "20240530101000-8uim2ps",
 				"id": "20240530101000-cfu9ut4",
-				"updated": "20260809232000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-zprnpfi",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ブロックハイパーリンク"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "別のアプリから特定の段落にリンクする"
 				}
 			]
 		},
@@ -245,15 +245,15 @@
 			"Properties": {
 				"ID": "20240530101000-2ahplon",
 				"id": "20240530101000-6951gf1",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-xsbxokr",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ショートカット"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ショートカットを調べる"
 				}
 			]
 		},
@@ -278,15 +278,15 @@
 			"Properties": {
 				"ID": "20240530101000-4462mdi",
 				"id": "20240530101000-8lqk1oa",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-3eaevtp",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "データベース"
+					"TextMarkBlockRefID": "20261128140431-yupl1kp",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データベースで読書リストを管理する"
 				}
 			]
 		},
@@ -296,15 +296,15 @@
 			"Properties": {
 				"ID": "20240530101000-4w6fc6z",
 				"id": "20240530101000-5rz0b7q",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-ynpmvl7",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "フラッシュカード"
+					"TextMarkBlockRefID": "20261128140431-y7vq5d9",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ノートからフラッシュカードを作る"
 				}
 			]
 		},
@@ -329,15 +329,15 @@
 			"Properties": {
 				"ID": "20240530101000-cu3rb1y",
 				"id": "20240530101000-cpfac4u",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-4p096e8",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ワークスペース"
+					"TextMarkBlockRefID": "20261226081200-73oxt00",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ワークスペースを移行、バックアップする"
 				}
 			]
 		},
@@ -347,15 +347,15 @@
 			"Properties": {
 				"ID": "20240530101000-ccn336t",
 				"id": "20240530101000-fe87gta",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-txrc7z1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "データ履歴"
+					"TextMarkBlockRefID": "20261128140431-7uup3rf",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "データ履歴から復元する"
 				}
 			]
 		},
@@ -365,15 +365,15 @@
 			"Properties": {
 				"ID": "20240530101000-cu3rb1y",
 				"id": "20261016191102-yto8mow",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260907120000-cryja01",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "暗号化ノートブック"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "暗号化ノートブックを使う"
 				}
 			]
 		},
@@ -398,15 +398,15 @@
 			"Properties": {
 				"ID": "20240530101000-1vktdy0",
 				"id": "20240530101000-0pjd4dh",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-5gi76ax",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ウィジェット"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ノートにウィジェットを挿入する"
 				}
 			]
 		},
@@ -416,15 +416,15 @@
 			"Properties": {
 				"ID": "20240530101000-ch008by",
 				"id": "20240530101000-xo2gl2a",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-8m2dowc",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "プラグインとマーケットプレイス"
+					"TextMarkBlockRefID": "20240530101000-qt554cl",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "マーケットプレイスからプラグインをインストールする"
 				}
 			]
 		},
@@ -434,15 +434,15 @@
 			"Properties": {
 				"ID": "20240530101000-gs6qi8r",
 				"id": "20240530101000-dzufgn3",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-ei5t6tt",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "人工知能"
+					"TextMarkBlockRefID": "20260804170000-bsl73zy",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "目的に合った AI 機能を選ぶ"
 				}
 			]
 		},
@@ -451,7 +451,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-tfb4n70",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -459,7 +459,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-pext2ie",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外部サービスとの連携"
+					"TextMarkTextContent": "他の AI アプリで思源を使う"
 				}
 			]
 		},
@@ -469,15 +469,15 @@
 			"Properties": {
 				"ID": "20240530101000-cu3rb1y",
 				"id": "20261016191102-44pp333",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804185003-secvr04",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "シークレットと変数"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "シークレットと変数を管理する"
 				}
 			]
 		},
@@ -502,15 +502,15 @@
 			"Properties": {
 				"ID": "20240530101000-7yy4oqc",
 				"id": "20240530101000-vk11ycj",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-40hohog",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ブラウザ"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ブラウザーで思源を使う"
 				}
 			]
 		},
@@ -537,15 +537,15 @@
 			"Properties": {
 				"ID": "20240530101000-ud4as7y",
 				"id": "20240530101000-0pkmezm",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-f16hpct",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Docker サーバー"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Docker で思源を運用する"
 				}
 			]
 		},
@@ -572,15 +572,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240612234752-ut9yarx",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240610233601-ylh1mvk",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "サービスを公開"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ローカルネットワークでノートを閲覧専用で公開する"
 				}
 			]
 		},
@@ -589,15 +589,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614115755-uzkirsi",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260614104715-xe51jlk",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "ネットワークプロキシ"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "ネットワークプロキシを設定する"
 				}
 			]
 		},
@@ -607,15 +607,15 @@
 			"Properties": {
 				"ID": "20240530101000-cu3rb1y",
 				"id": "20261016191102-az1ed1n",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804190003-oidcja1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "OIDC ログイン"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "OIDC ログインを設定する"
 				}
 			]
 		},

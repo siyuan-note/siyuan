@@ -7,7 +7,7 @@
 		"id": "20211226122549-jktxego",
 		"title": "快捷鍵",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -2757,7 +2757,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20240112151141-ggglv0f",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -4074,7 +4074,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261226081200-6uluru1",
+									"TextMarkBlockRefID": "20261226081200-6pjsnwi",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "新文件的存放位置"
 								},
@@ -10259,13 +10259,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-6eou5f4",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-kpyvho8",
+					"TextMarkBlockRefID": "20261024161816-sr7kbls",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "移動或複製多個節點的注意事項"
 				}
@@ -13729,7 +13729,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20220619002223-xwob5s8",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -14183,7 +14183,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20211226120422-bkzsd2e",
+									"TextMarkBlockRefID": "20211226120500-5g12nsc",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "將文件轉為標題"
 								}

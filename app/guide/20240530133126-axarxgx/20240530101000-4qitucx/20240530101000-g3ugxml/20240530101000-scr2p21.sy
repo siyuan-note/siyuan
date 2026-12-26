@@ -7,7 +7,7 @@
 		"id": "20240530101000-scr2p21",
 		"title": "デイリーノート",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -235,12 +235,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613180757-oo56ugn",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "毎日のノートに"
+					"Data": "議事録のタスクをデイリーノートにも表示するには、"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -251,12 +251,12 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "を入れるには、埋め込みクエリを"
+					"Data": "の埋め込みクエリを"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-6x9ivi7",
+					"TextMarkBlockRefID": "20261024161058-xi49soa",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "テンプレート"
 				},
@@ -271,7 +271,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " なら、デイリーノートのテンプレートパスには "
+					"Data": " なら、テンプレートのパスには "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -447,12 +447,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613180757-iu677jw",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "メニューやショートカットから開く場合は、選択したノートブック内のパスと文書名でデイリーノートを探します。ノートブックの切り替え、移動、名前の変更によって、同じ日付でも別のノートが作られることがあります。"
+					"Data": "ノートブックを切り替えたり、デイリーノートを移動、改名したりすると、同じ日付でも別のノートが作られることがあります。メニューやショートカットから開くときは、選択したノートブック内のパスと文書名で探すためです。"
 				}
 			]
 		}

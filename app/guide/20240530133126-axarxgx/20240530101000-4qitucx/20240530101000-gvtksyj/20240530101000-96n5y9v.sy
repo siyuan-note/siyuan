@@ -7,7 +7,7 @@
 		"id": "20240530101000-96n5y9v",
 		"title": "コンテンツブロックの紹介",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -30,12 +30,12 @@
 			"Properties": {
 				"ID": "20240530101000-yvxmi71",
 				"id": "20240530101000-r951ojk",
-				"updated": "20261201155052"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "本文で新しい段落を始めると、段落ブロックができます。たとえば議事録では、議題ごとに段落を分けられます。"
+					"Data": "段落を分けると、それぞれが段落ブロックになります。議事録で「金曜日に初稿を提出する」を独立した段落にすると、プロジェクト計画からその決定だけを参照できます。"
 				}
 			]
 		},
@@ -102,7 +102,7 @@
 			"Properties": {
 				"ID": "20240530101000-zb3qw5d",
 				"id": "20240530101000-m8ovgeq",
-				"updated": "20261024160716"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -112,7 +112,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-uxno1yp",
+					"TextMarkBlockRefID": "20261024163828-8mhlmac",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "ブロック参照"
 				},

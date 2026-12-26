@@ -6,7 +6,7 @@
 		"id": "20261122113000-4x02oe8",
 		"title": "Типы полей",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -41,7 +41,7 @@
 			],
 			"Properties": {
 				"id": "20261122113000-lchem7m",
-				"updated": "20261122113000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -90,8 +90,11 @@
 									"Type": "NodeTableCell",
 									"Children": [
 										{
-											"Type": "NodeText",
-											"Data": "Вычисления в таблице"
+											"Type": "NodeTextMark",
+											"TextMarkType": "block-ref",
+											"TextMarkBlockRefID": "20261122113000-3rrt9sm",
+											"TextMarkBlockRefSubtype": "s",
+											"TextMarkTextContent": "Вычисления в столбце"
 										}
 									]
 								},
@@ -1790,7 +1793,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-bbi9nr1",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1802,7 +1805,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261122113000-hwt09co",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Вычисления в таблице"
+					"TextMarkTextContent": "Вычисления в столбцах базы данных"
 				},
 				{
 					"Type": "NodeText",

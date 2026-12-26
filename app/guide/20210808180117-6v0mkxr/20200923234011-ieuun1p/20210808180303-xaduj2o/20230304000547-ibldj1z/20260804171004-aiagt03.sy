@@ -6,7 +6,7 @@
 		"id": "20260804171004-aiagt03",
 		"title": "AI agent",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -29,12 +29,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804170024-uta8c8r",
-				"updated": "20260804180000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "You can ask the agent to find action items in meeting notes and add them to a project plan. It can use built-in tools, skills, MCP services and plugins. The action and your permission settings determine when it asks for confirmation."
+					"Data": "Ask the agent to find tasks such as “Send the first draft on Friday” in your meeting notes and list them by deadline in the project plan. The agent can use built-in tools, skills, MCP services and plugins. The action and your permission settings determine when it asks for confirmation."
 				}
 			]
 		},
@@ -850,11 +850,254 @@
 			]
 		},
 		{
+			"ID": "20261128151227-zx2rvza",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261128151227-zx2rvza",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Image input and generation"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260804180002-imgen01",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260804180002-imgen01",
+				"updated": "20261128151248"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The agent can analyze images in documents; image understanding depends on the current model. To generate images, configure a model that supports image output in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Image Generation"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". If you use MiniMax-H3-Image or MiniMax-H3-Image-Highspeed with MiniMax’s official API, set the image generation timeout to 600 seconds as MiniMax recommends."
+				}
+			]
+		},
+		{
+			"ID": "20261122115000-5j2n0xw",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122115000-5j2n0xw",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On Android, you can attach several PNG, JPEG, GIF, or WebP images at once from your photo library or a folder."
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-6nqgr74",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261018102417-6nqgr74",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Web search and fetch"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261018102417-l4q1ks8",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-l4q1ks8",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "When you ask the agent to search public pages, "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "web_search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " returns links and summaries. To check the original text, ask it to read a specific page with "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "web_fetch"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Direct fetching skips JavaScript. For pages that rely on scripts, try rendered fetching in the desktop app."
+				}
+			]
+		},
+		{
+			"ID": "20261018104335-58saaee",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018104335-58saaee",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "DeepSeek Search and Fetch share one API key in "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Artificial Intelligence"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Web search and fetch"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Configure it separately from the chat model."
+				}
+			]
+		},
+		{
+			"ID": "20261028114540-vrw37hz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261028114540-vrw37hz",
+				"updated": "20261028114540"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Exa uses rate-limited anonymous access when its API Key is empty. Enter your own Exa API Key to use your account quota; queries are sent to Exa and charges may apply. Exa and DeepSeek keys are stored separately and retained when switching providers. Clear the Exa key to return to anonymous access. If an authenticated request fails, SiYuan reports the error without falling back to anonymous access or another provider. API keys are encrypted in local configuration and excluded from configuration exports."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-p3pr7o6",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-p3pr7o6",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "DeepSeek Search accepts queries of up to 128 characters. It returns up to 5 results, with up to 800 characters per summary and 8,000 characters in total, including titles and links."
+				}
+			]
+		},
+		{
+			"ID": "20261018104335-3wpzxw1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018104335-3wpzxw1",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "DeepSeek Search sends the query to DeepSeek and DeepSeek Fetch sends the target URL. Both omit browser cookies and login state and may incur charges. SiYuan does not switch providers automatically on failure. DeepSeek Fetch reads page text only. Use direct fetching to download files."
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-kn7rx7c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-kn7rx7c",
+				"updated": "20261018102417"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Rendered fetching executes page scripts and makes network requests from your local desktop, including when connected to a remote kernel. It follows the current window's proxy configuration and uses a separate temporary session without your existing cookies or login state. Review the requested URL and approve the operation according to your tool permission settings. Internal addresses and downloads are blocked."
+				}
+			]
+		},
+		{
+			"ID": "20261018102417-e6hvavx",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261018102417-e6hvavx",
+				"updated": "20261018104335"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Rendered fetching requires the desktop instance to remain connected. Browser, mobile, and external MCP clients use the configured fetch provider. Empty pages and timeouts return errors; long results are truncated to 50,000 characters. Pages requiring login, embedded frames, workers, or persistent browser connections may still be unavailable."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-gkxyz2v",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226140651-gkxyz2v",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Advanced tasks and extensions"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
 			"ID": "20261010113646-aewwqju",
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261010113646-aewwqju",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -862,7 +1105,7 @@
 					"Data": "SQL queries, search and dynamic embeds"
 				}
 			],
-			"HeadingLevel": 2
+			"HeadingLevel": 3
 		},
 		{
 			"ID": "20261010113646-f4xjowe",
@@ -935,82 +1178,12 @@
 			]
 		},
 		{
-			"ID": "20261128151227-zx2rvza",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261128151227-zx2rvza",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Image input and generation"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260804180002-imgen01",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260804180002-imgen01",
-				"updated": "20261128151248"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The agent can analyze images in documents; image understanding depends on the current model. To generate images, configure a model that supports image output in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Image Generation"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". If you use MiniMax-H3-Image or MiniMax-H3-Image-Highspeed with MiniMax’s official API, set the image generation timeout to 600 seconds as MiniMax recommends."
-				}
-			]
-		},
-		{
-			"ID": "20261122115000-5j2n0xw",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122115000-5j2n0xw",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On Android, you can attach several PNG, JPEG, GIF, or WebP images at once from your photo library or a folder."
-				}
-			]
-		},
-		{
 			"ID": "20260926163337-6d5c7t2",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260926163337-6d5c7t2",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1156,10 +1329,10 @@
 		{
 			"ID": "20260804170050-oqdi4d2",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170050-oqdi4d2",
-				"updated": "20261226112200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1296,7 +1469,7 @@
 			"Type": "NodeHeading",
 			"Properties": {
 				"id": "20261102182306-o2wjkat",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1304,7 +1477,7 @@
 					"Data": "Install skills from a repository or file"
 				}
 			],
-			"HeadingLevel": 3
+			"HeadingLevel": 4
 		},
 		{
 			"ID": "20261102182306-5s5zhgw",
@@ -1524,10 +1697,10 @@
 		{
 			"ID": "20260804170054-1c4wqjk",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20260804170054-1c4wqjk",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1701,170 +1874,12 @@
 			]
 		},
 		{
-			"ID": "20261018102417-6nqgr74",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261018102417-6nqgr74",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Web search and fetch"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261018102417-l4q1ks8",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-l4q1ks8",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "When you ask the agent to search public pages, "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "web_search"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " returns links and summaries. To check the original text, ask it to read a specific page with "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "web_fetch"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Direct fetching skips JavaScript. For pages that rely on scripts, try rendered fetching in the desktop app."
-				}
-			]
-		},
-		{
-			"ID": "20261018104335-58saaee",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018104335-58saaee",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "DeepSeek Search and Fetch share one API key in "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Artificial Intelligence"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Web search and fetch"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Configure it separately from the chat model."
-				}
-			]
-		},
-		{
-			"ID": "20261028114540-vrw37hz",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261028114540-vrw37hz",
-				"updated": "20261028114540"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Exa uses rate-limited anonymous access when its API Key is empty. Enter your own Exa API Key to use your account quota; queries are sent to Exa and charges may apply. Exa and DeepSeek keys are stored separately and retained when switching providers. Clear the Exa key to return to anonymous access. If an authenticated request fails, SiYuan reports the error without falling back to anonymous access or another provider. API keys are encrypted in local configuration and excluded from configuration exports."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-p3pr7o6",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-p3pr7o6",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "DeepSeek Search accepts queries of up to 128 characters. It returns up to 5 results, with up to 800 characters per summary and 8,000 characters in total, including titles and links."
-				}
-			]
-		},
-		{
-			"ID": "20261018104335-3wpzxw1",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018104335-3wpzxw1",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "DeepSeek Search sends the query to DeepSeek and DeepSeek Fetch sends the target URL. Both omit browser cookies and login state and may incur charges. SiYuan does not switch providers automatically on failure. DeepSeek Fetch reads page text only. Use direct fetching to download files."
-				}
-			]
-		},
-		{
-			"ID": "20261018102417-kn7rx7c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-kn7rx7c",
-				"updated": "20261018102417"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rendered fetching executes page scripts and makes network requests from your local desktop, including when connected to a remote kernel. It follows the current window's proxy configuration and uses a separate temporary session without your existing cookies or login state. Review the requested URL and approve the operation according to your tool permission settings. Internal addresses and downloads are blocked."
-				}
-			]
-		},
-		{
-			"ID": "20261018102417-e6hvavx",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261018102417-e6hvavx",
-				"updated": "20261018104335"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Rendered fetching requires the desktop instance to remain connected. Browser, mobile, and external MCP clients use the configured fetch provider. Empty pages and timeouts return errors; long results are truncated to 50,000 characters. Pages requiring login, embedded frames, workers, or persistent browser connections may still be unavailable."
-				}
-			]
-		},
-		{
 			"ID": "20261008115720-pkk1ilo",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261008115720-pkk1ilo",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1932,10 +1947,10 @@
 		{
 			"ID": "20261115153000-9d2f24d",
 			"Type": "NodeHeading",
-			"HeadingLevel": 2,
+			"HeadingLevel": 3,
 			"Properties": {
 				"id": "20261115153000-9d2f24d",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{

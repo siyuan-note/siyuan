@@ -6,7 +6,7 @@
 		"id": "20201117112518-dott91x",
 		"title": "Embed content blocks",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -188,12 +188,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128153026-mokjmh5",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "This query brings together tasks with an empty checkbox. Each task stays in its original note."
+					"Data": "Add “Send the first draft on Friday” as a task in “Meeting notes”. Embed the query below in “Project plan” to see it alongside unchecked tasks from other notes. Each task stays in its original note."
 				}
 			]
 		},

@@ -6,7 +6,7 @@
 		"id": "20261122113000-bc92ann",
 		"title": "Искусственный интеллект",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -142,7 +142,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-sgiwc79",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -165,7 +165,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-hu8m57i",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Внешние подключения"
+					"TextMarkTextContent": "Как использовать SiYuan в других ИИ-приложениях"
 				},
 				{
 					"Type": "NodeText",

@@ -7,7 +7,7 @@
 		"id": "20211226115043-afhev0g",
 		"title": "資料安全",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -217,7 +217,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20211226115155-z39qt19",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -229,7 +229,7 @@
 					},
 					"Properties": {
 						"id": "20211226115155-h7jnnu0",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -237,7 +237,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226115155-vyt8fzz",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -256,7 +256,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20211226123302-akitvb1",
+									"TextMarkBlockRefID": "20261226081200-lzbek69",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "匯出設定"
 								},

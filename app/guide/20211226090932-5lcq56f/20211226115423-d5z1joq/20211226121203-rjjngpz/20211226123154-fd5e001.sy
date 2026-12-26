@@ -6,7 +6,7 @@
 		"id": "20211226123154-fd5e001",
 		"title": "日記",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -238,12 +238,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613181022-uaec1xi",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "若要在每天的日記中加入"
+					"Data": "想在日記裡看到開會時記下的待辦事項，可以將"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -254,18 +254,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "，先將嵌入查詢存為"
+					"Data": "裡的嵌入查詢存為"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20211226123004-dplpw0o",
+					"TextMarkBlockRefID": "20261024161058-f1zrm53",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "範本"
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。例如，檔案儲存在 "
+					"Data": "。如果檔案儲存在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -274,7 +274,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 時，日記範本路徑只填 "
+					"Data": "，日記範本路徑只填 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -283,7 +283,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。內文範本只在建立日記時套用。"
+					"Data": "。內文範本只在新建日記時套用。"
 				}
 			]
 		},
@@ -450,12 +450,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613181022-2uvw34h",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "從選單或用快速鍵開啟日記時，思源依所選筆記本中的路徑和文件名稱尋找。切換筆記本、移動日記或改名後，即使日期相同，也可能新增一篇日記。"
+					"Data": "切換筆記本、移動日記或改名後，同一天也可能新增一篇日記。從選單或用快速鍵開啟日記時，思源會依所選筆記本中的路徑和文件名稱尋找。"
 				}
 			]
 		}

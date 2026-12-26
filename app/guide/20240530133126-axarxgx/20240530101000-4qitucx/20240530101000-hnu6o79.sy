@@ -8,7 +8,7 @@
 		"id": "20240530101000-hnu6o79",
 		"title": "エディタ",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -69,7 +69,7 @@
 			"Properties": {
 				"ID": "20240530101000-0qvec9m",
 				"id": "20240530101000-nsk2raj",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -77,7 +77,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-3qhz7br",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "書式要素"
+					"TextMarkTextContent": "Markdown と書式要素"
 				}
 			]
 		},
@@ -392,7 +392,7 @@
 			"Properties": {
 				"ID": "20240530101000-ymnekuv",
 				"id": "20240530101000-hx763vk",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -405,7 +405,7 @@
 					"Properties": {
 						"ID": "20240530101000-fsmcqt6",
 						"id": "20240530101000-k48srqh",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -414,7 +414,7 @@
 							"Properties": {
 								"ID": "20240530101000-8b4h0yg",
 								"id": "20240530101000-yji6o2e",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -424,7 +424,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20240530101000-dro2zi9",
+									"TextMarkBlockRefID": "20240530101000-7z8z1w9",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "別の文書にまとめる"
 								}
@@ -521,7 +521,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-66wd41w",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -531,7 +531,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-boiita2",
+					"TextMarkBlockRefID": "20240530101000-2orq4in",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "見出しにフォーカス"
 				},

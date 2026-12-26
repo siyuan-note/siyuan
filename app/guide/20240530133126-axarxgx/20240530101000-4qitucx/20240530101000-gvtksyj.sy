@@ -8,7 +8,7 @@
 		"id": "20240530101000-gvtksyj",
 		"title": "コンテンツブロック",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -107,7 +107,7 @@
 			"Properties": {
 				"ID": "20240530101000-cp9oqyu",
 				"id": "20240530101000-z6ckz4y",
-				"updated": "20240530101000"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -115,7 +115,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240530101000-boiita2",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "コンテンツブロックのナビゲーション"
+					"TextMarkTextContent": "フォーカス、グラフ、バックリンク"
 				}
 			]
 		},

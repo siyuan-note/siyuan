@@ -6,7 +6,7 @@
 		"id": "20260804223003-mcpsv04",
 		"title": "MCP サービス",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -634,7 +634,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260804223313-mcpja13",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -657,7 +657,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-pext2ie",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "外部サービスとの連携"
+					"TextMarkTextContent": "他の AI アプリで思源を使う"
 				},
 				{
 					"Type": "NodeText",

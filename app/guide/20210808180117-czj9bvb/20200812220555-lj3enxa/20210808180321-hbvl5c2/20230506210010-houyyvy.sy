@@ -6,7 +6,7 @@
 		"id": "20230506210010-houyyvy",
 		"title": "插件和集市",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -314,7 +314,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-axhr2tc",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -324,7 +324,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200813093015-u6bopdt",
+					"TextMarkBlockRefID": "20261226081200-vt7msv7",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "安全模式排查"
 				},

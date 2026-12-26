@@ -7,7 +7,7 @@
 		"title": "Database views",
 		"type": "doc",
 		"id": "20261226081200-g3bth29",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -346,12 +346,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613162855-3g52lzy",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "When a board is grouped by a select or multi-select field, creating a card in a column or moving it to another column updates the field value."
+					"Data": "When a board is grouped by a select or multi-select field, creating a card in a column or moving it to another column updates the field value. For example, moving The Three-Body Problem from Unread to Read sets its Reading status to Read."
 				}
 			]
 		},

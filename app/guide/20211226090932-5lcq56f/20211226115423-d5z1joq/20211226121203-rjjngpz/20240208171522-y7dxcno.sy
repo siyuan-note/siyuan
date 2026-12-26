@@ -7,7 +7,7 @@
 		"id": "20240208171522-y7dxcno",
 		"title": "資料庫",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-dlppni5",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -69,7 +69,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 插入資料庫。例如，閱讀清單裡每本書是一個項目，主鍵欄填書名，單選欄位「閱讀狀態」區分「未讀」和「已讀」。"
+					"Data": " 插入資料庫。閱讀清單裡每本書是一個項目，主鍵欄填書名，例如《三體》。用單選欄位「閱讀狀態」區分「未讀」和「已讀」。"
 				}
 			]
 		},
@@ -103,12 +103,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-wuukhda",
-				"updated": "20261217152626"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "各列可以存放哪些內容，見"
+					"Data": "各欄可以存放哪些內容，見"
 				},
 				{
 					"Type": "NodeTextMark",
@@ -119,14 +119,14 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。想在列底部計數或求和，見"
+					"Data": "。想在欄底部計數或求和，見"
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260617124140-ttdzn7n",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "表格計算"
+					"TextMarkTextContent": "資料庫欄計算"
 				},
 				{
 					"Type": "NodeText",
@@ -256,12 +256,180 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208171620-kdmsvx8",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "鏡像與完整副本"
+					"Data": "檢視、鏡像和完整副本"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-b88lj3s",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-b88lj3s",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什麼"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "使用哪項功能"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "變更會影響哪裡"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "用不同條件篩選、排序閱讀清單"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024161058-ua2g4rk",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "檢視"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "項目同步更新，篩選和排序各自獨立"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在另一份文件中維護同一份清單"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "鏡像"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "原資料庫和所有鏡像一起更新"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "以現有清單為基礎，另建一份清單"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "完整副本"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "兩份清單互不影響"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -270,12 +438,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208171620-3oc3qf5",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "把閱讀清單的資料庫區塊複製到另一篇文件，就會得到鏡像。在任何一處修改項目，所有鏡像都會更新。用 "
+					"Data": "複製資料庫區塊得到的是鏡像。用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,7 +452,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可以讓貼上的鏡像只顯示指定檢視。若要讓兩份清單各自記錄資料，請在資料庫區塊的區塊標選單中選擇 "
+					"Data": " 可以讓鏡像只顯示指定檢視。若要單獨保存一份資料，請在資料庫區塊的區塊標選單中選擇 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -681,12 +849,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208171620-h5pdt3a",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "例如，在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -695,7 +863,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 資料庫中，透過名為「作品」的 "
+					"Data": " 資料庫中，用名為「作品」的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -713,7 +881,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 資料庫，就能列出每位作者的作品。"
+					"Data": " 資料庫。例如，劉慈欣的「作品」裡有《三體》和《流浪地球》。"
 				}
 			]
 		},
@@ -757,7 +925,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208171846-ym84dpx",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -780,7 +948,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 統計的是每位作者關聯的書籍數量。關聯欄位選 "
+					"Data": " 統計每位作者關聯的書籍數量。關聯欄位選 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -798,7 +966,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "，劉慈欣這一列的結果就是 2。"
 				}
 			]
 		},

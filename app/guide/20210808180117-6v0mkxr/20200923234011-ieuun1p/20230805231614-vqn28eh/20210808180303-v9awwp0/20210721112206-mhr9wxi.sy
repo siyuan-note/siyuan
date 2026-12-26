@@ -6,7 +6,7 @@
 		"id": "20210721112206-mhr9wxi",
 		"title": "Data sync",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -134,19 +134,19 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20220831004158-x62olku",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Workspace preferences, current window state and file history stay on each device. To transfer preferences, see "
+					"Data": "Workspace preferences, window state and file history stay on each device. To copy preferences to a new device, see "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200924100808-j9sddk9",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Import and export"
+					"TextMarkBlockRefID": "20261226081200-b043ppo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Migrate settings"
 				},
 				{
 					"Type": "NodeText",
@@ -160,9 +160,46 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20230220103708-l6sdi3r",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
+				{
+					"ID": "20210930212724-54kv4ez",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20210930212724-54kv4ez",
+						"updated": "20261226081200"
+					},
+					"Children": [
+						{
+							"ID": "20210930212724-tzon0le",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20210930212724-tzon0le",
+								"updated": "20261226081200"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Sync skips symbolic links, hidden files and most folders starting with a dot. Files in "
+								},
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "code",
+									"TextMarkTextContent": ".siyuan"
+								},
+								{
+									"Type": "NodeText",
+									"Data": " folders are still considered for sync according to the rules"
+								}
+							]
+						}
+					]
+				},
 				{
 					"ID": "20210721160159-gc5tin2",
 					"Type": "NodeListItem",
@@ -328,442 +365,6 @@
 			]
 		},
 		{
-			"ID": "20261011151543-4pvea6y",
-			"Type": "NodeHeading",
-			"HeadingLevel": 3,
-			"Properties": {
-				"id": "20261011151543-4pvea6y",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Configure third-party sync"
-				}
-			]
-		},
-		{
-			"ID": "20261011151543-l4oq2bn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011151543-l4oq2bn",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Local file system is available only with the standard desktop and Docker kernels. Enter a path on the machine or inside the container running the kernel."
-				}
-			]
-		},
-		{
-			"ID": "20261024164212-ztfy57c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261024164212-ztfy57c",
-				"updated": "20261024164212"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On macOS or Linux, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
-				}
-			]
-		},
-		{
-			"ID": "20261020224352-z87gp3i",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020224352-z87gp3i",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If WebDAV directories are missing, refresh the list under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Cloud sync directory"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261102160000-9592b55",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102160000-9592b55",
-				"updated": "20261102160000"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For S3 and WebDAV endpoints without a protocol, dotted hostnames use HTTPS by default; IP addresses, localhost, and single-label hostnames use HTTP. To connect to an HTTP-only service using a dotted hostname, enter http:// explicitly. Explicit http:// and https:// addresses are preserved, including saved configurations."
-				}
-			]
-		},
-		{
-			"ID": "20261122184916-ucidw1n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122184916-ucidw1n",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "For WebDAV, specify "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "https://"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", use a trusted server certificate and set "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "TLS Verify"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " to "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Verify"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-lgyz0dg",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261226081200-lgyz0dg",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Change or clear a sync connection"
-				}
-			],
-			"HeadingLevel": 3
-		},
-		{
-			"ID": "20261102113000-c64909d",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261102113000-c64909d",
-				"updated": "20261211131818"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before changing the sync location, SiYuan saves open edits and takes a local snapshot. The first sync to an empty location uploads local data. If the new location already contains data, review what will be uploaded, replaced, or deleted, then choose to upload local data or restore from the new location. If the preview changes, check it and confirm again. The pre-switch snapshot is available in Data history."
-				}
-			]
-		},
-		{
-			"ID": "20261011151543-h1km9eh",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011151543-h1km9eh",
-				"updated": "20261011151543"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "To stop using a service, click "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Clear configuration"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " in its configuration dialog and confirm. This removes the saved address and credentials, and disables sync if this is the current service. Local notes and cloud data remain intact."
-				}
-			]
-		},
-		{
-			"ID": "20261011151543-hbd6s1c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261011151543-hbd6s1c",
-				"updated": "20261011151543"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If changing or clearing the current source is blocked because resources or historical snapshots are incomplete, restore access to the original source and finish downloading all resources before trying again. A failed save or clear keeps the effective configuration and the draft."
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-vpmlr9w",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261226081200-vpmlr9w",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Check progress and resume an interrupted sync"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20261020231029-lr7z60a",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020231029-lr7z60a",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Sync usually runs in the background. Editing pauses while SiYuan applies changes, refreshes documents or recovers after cancellation. Canceling keeps the files already transferred. The next sync can pick up where it left off."
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-fm1y55t",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-fm1y55t",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "A plain cloud means the last sync result is unknown. An error mark can mean the last sync failed or automatic sync is paused."
-				}
-			]
-		},
-		{
-			"ID": "20261020231029-kuhlekv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261020231029-kuhlekv",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If a window times out before it can confirm that edits are saved, bring it to the foreground. Sync manually or allow five minutes for an automatic retry."
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-fxhzmut",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-fxhzmut",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If SiYuan says the cloud state changed or another device holds the directory lock, wait for the other devices to finish and sync manually on this one. If repeated failures paused automatic sync, fix the problem and sync manually once."
-				}
-			]
-		},
-		{
-			"ID": "20261226081200-0zurl2b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261226081200-0zurl2b",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If cloud data is missing or a file fails verification, keep the workspaces on all devices and the original backups. Check the sync directory. Before switching to a new one, inspect the documents and attachments on the device with the most complete notes. Make sure the local copy is complete and back it up separately."
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-022q2es",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20260905184908-022q2es",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Asset downloads"
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-jpha7l7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-jpha7l7",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "The setting under "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Settings"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Account & Sync"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Sync"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " - "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "kbd",
-					"TextMarkTextContent": "Asset downloads"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " applies only to this device."
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-5jlxwbn",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-5jlxwbn",
-				"updated": "20261226112200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "On-demand mode still fully syncs documents, database definitions, and the asset list. Required assets are downloaded when displaying images, audio, video, PDFs, or other content, or when opening asset links. Encrypted notebook assets still require the notebook to be unlocked."
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-2t2p88b",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-2t2p88b",
-				"updated": "20260905184908"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Downloaded assets remain on this device and continue to receive updates during subsequent syncs. Enabling on-demand downloads does not remove existing files or immediately free their storage space."
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-bb2w63n",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-bb2w63n",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "With download on demand, local snapshots may depend on the cloud and are unsuitable as complete offline backups. To download a full snapshot, export or restore data, SiYuan needs access to all required assets."
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-yzvkosv",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-yzvkosv",
-				"updated": "20260905184908"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Before changing the sync destination, resetting the repository, or opening this workspace in an older version of SiYuan, switch to “Download all”. Wait for current assets and older versions needed by local snapshots to finish downloading. If the download fails, the current mode stays in effect. Reconnect and try again."
-				}
-			]
-		},
-		{
-			"ID": "20260905184908-1wxzlh9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260905184908-1wxzlh9",
-				"updated": "20261105042900"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "If only the account or cloud region is wrong, sign in to the original account in its original region and try again. You can switch while signed out or with sync off if the download state is valid and all required data is local. Signing in cannot fix a changed cloud directory or repository key, or a missing or damaged download state. Keep the workspace and original backups. Never delete state files or repository markers to bypass checks."
-				}
-			]
-		},
-		{
-			"ID": "20261012014537-ws3euhl",
-			"Type": "NodeHeading",
-			"Properties": {
-				"id": "20261012014537-ws3euhl",
-				"updated": "20261012014859"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Themes and icons"
-				}
-			],
-			"HeadingLevel": 2
-		},
-		{
-			"ID": "20260917190844-p6hrspl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20260917190844-p6hrspl",
-				"updated": "20260918195936"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Installing, updating, or removing a theme or icon pack affects all synced devices. Each device can choose which theme and icons to use. Images, fonts, and other files in each pack always download in full. Rolling back to a snapshot that lacks a pack removes it."
-				}
-			]
-		},
-		{
 			"ID": "20230219121305-3yj6w9y",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -916,6 +517,49 @@
 			]
 		},
 		{
+			"ID": "20220307095105-is2jz8h",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20220307095105-is2jz8h",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Continue a note on another device"
+				}
+			]
+		},
+		{
+			"ID": "20220307095105-pdveh7f",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20220307095105-pdveh7f",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before continuing on another device, sync your edits from the first device and then sync the second. Editing the same note on two devices at once can cause a conflict even with sync perception and LAN acceleration enabled."
+				}
+			]
+		},
+		{
+			"ID": "20261202233240-7bl63bn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261202233240-7bl63bn",
+				"updated": "20261202233240"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If only one device has changed a file since the last sync, its edit is kept even if the file has an older modification time."
+				}
+			]
+		},
+		{
 			"ID": "20230219121305-n0v0nlb",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
@@ -968,7 +612,7 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20220703232248-kl3io11",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -980,7 +624,7 @@
 					},
 					"Properties": {
 						"id": "20220703232248-jneoxfm",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -988,7 +632,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20220703232248-x7l12qz",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -998,8 +642,8 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20210615213222-vs5tzbd",
-									"TextMarkBlockRefSubtype": "d",
+									"TextMarkBlockRefID": "20220501135308-2rn9rgb",
+									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Data history"
 								},
 								{
@@ -1019,7 +663,7 @@
 					},
 					"Properties": {
 						"id": "20261226081200-sshnu7f",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -1027,7 +671,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20261226081200-i3su5kb",
-								"updated": "20261226081200"
+								"updated": "20261226140651"
 							},
 							"Children": [
 								{
@@ -1073,8 +717,8 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20210615213222-vs5tzbd",
-									"TextMarkBlockRefSubtype": "d",
+									"TextMarkBlockRefID": "20220501135308-2rn9rgb",
+									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "Data history"
 								}
 							]
@@ -1193,6 +837,322 @@
 							]
 						}
 					]
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-022q2es",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20260905184908-022q2es",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Asset downloads"
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-jpha7l7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-jpha7l7",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "The setting under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Account & Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Sync"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Asset downloads"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " applies only to this device."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-5jlxwbn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-5jlxwbn",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On-demand mode still fully syncs documents, database definitions, and the asset list. Required assets are downloaded when displaying images, audio, video, PDFs, or other content, or when opening asset links. Encrypted notebook assets still require the notebook to be unlocked."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-2t2p88b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-2t2p88b",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Downloaded assets remain on this device and continue to receive updates during subsequent syncs. Enabling on-demand downloads does not remove existing files or immediately free their storage space."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-bb2w63n",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-bb2w63n",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "With download on demand, local snapshots may depend on the cloud and are unsuitable as complete offline backups. To download a full snapshot, export or restore data, SiYuan needs access to all required assets."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-yzvkosv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-yzvkosv",
+				"updated": "20260905184908"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before changing the sync destination, resetting the repository, or opening this workspace in an older version of SiYuan, switch to “Download all”. Wait for current assets and older versions needed by local snapshots to finish downloading. If the download fails, the current mode stays in effect. Reconnect and try again."
+				}
+			]
+		},
+		{
+			"ID": "20260905184908-1wxzlh9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260905184908-1wxzlh9",
+				"updated": "20261105042900"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If only the account or cloud region is wrong, sign in to the original account in its original region and try again. You can switch while signed out or with sync off if the download state is valid and all required data is local. Signing in cannot fix a changed cloud directory or repository key, or a missing or damaged download state. Keep the workspace and original backups. Never delete state files or repository markers to bypass checks."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-vpmlr9w",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-vpmlr9w",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Check progress and resume an interrupted sync"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261020231029-lr7z60a",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020231029-lr7z60a",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Sync usually runs in the background. Editing pauses while SiYuan applies changes, refreshes documents or recovers after cancellation. Canceling keeps the files already transferred. The next sync can pick up where it left off."
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-fm1y55t",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-fm1y55t",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "A plain cloud means the last sync result is unknown. An error mark can mean the last sync failed or automatic sync is paused."
+				}
+			]
+		},
+		{
+			"ID": "20261020231029-kuhlekv",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020231029-kuhlekv",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If a window times out before it can confirm that edits are saved, bring it to the foreground. Sync manually or allow five minutes for an automatic retry."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-fxhzmut",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-fxhzmut",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If SiYuan says the cloud state changed or another device holds the directory lock, wait for the other devices to finish and sync manually on this one. If repeated failures paused automatic sync, fix the problem and sync manually once."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-0zurl2b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226081200-0zurl2b",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If cloud data is missing or a file fails verification, keep the workspaces on all devices and the original backups. Check the sync directory. Before switching to a new one, inspect the documents and attachments on the device with the most complete notes. Make sure the local copy is complete and back it up separately."
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-47rlmit",
+			"Type": "NodeList",
+			"Properties": {
+				"id": "20261226140651-47rlmit",
+				"updated": "20261226140651"
+			},
+			"ListData": {},
+			"Children": [
+				{
+					"ID": "20220420100320-of55n1f",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20220420100320-of55n1f",
+						"updated": "20220420100331"
+					},
+					"Children": [
+						{
+							"ID": "20220420100320-uqsflw4",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20220420100320-uqsflw4",
+								"updated": "20220420100331"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Sleep, shutdown, or a lost connection can interrupt sync. Sync manually after reconnecting"
+								}
+							]
+						}
+					]
+				},
+				{
+					"ID": "20231120213145-qvushc7",
+					"Type": "NodeListItem",
+					"ListData": {
+						"BulletChar": 42,
+						"Marker": "Kg=="
+					},
+					"Properties": {
+						"id": "20231120213145-qvushc7",
+						"updated": "20231120213145"
+					},
+					"Children": [
+						{
+							"ID": "20231120213145-xe9nogq",
+							"Type": "NodeParagraph",
+							"Properties": {
+								"id": "20231120213145-xe9nogq",
+								"updated": "20231120213148"
+							},
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Quit SiYuan normally to sync on exit. Swiping away the mobile app or forcing the process to stop can skip sync"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		{
+			"ID": "20261012014537-ws3euhl",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261012014537-ws3euhl",
+				"updated": "20261012014859"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Themes and icons"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20260917190844-p6hrspl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20260917190844-p6hrspl",
+				"updated": "20260918195936"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Installing, updating, or removing a theme or icon pack affects all synced devices. Each device can choose which theme and icons to use. Images, fonts, and other files in each pack always download in full. Rolling back to a snapshot that lacks a pack removes it."
 				}
 			]
 		},
@@ -1326,45 +1286,189 @@
 			]
 		},
 		{
-			"ID": "20220307095105-is2jz8h",
+			"ID": "20261011151543-4pvea6y",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,
 			"Properties": {
-				"id": "20220307095105-is2jz8h",
+				"id": "20261011151543-4pvea6y",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Configure third-party sync"
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-l4oq2bn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-l4oq2bn",
+				"updated": "20261226112200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Local file system is available only with the standard desktop and Docker kernels. Enter a path on the machine or inside the container running the kernel."
+				}
+			]
+		},
+		{
+			"ID": "20261024164212-ztfy57c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024164212-ztfy57c",
+				"updated": "20261024164212"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "On macOS or Linux, use a dedicated sync folder on a locally mounted exFAT volume and keep other apps from writing to it."
+				}
+			]
+		},
+		{
+			"ID": "20261020224352-z87gp3i",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261020224352-z87gp3i",
 				"updated": "20261226122605"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Continue a note on another device"
+					"Data": "If WebDAV directories are missing, refresh the list under "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Cloud sync directory"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},
 		{
-			"ID": "20220307095105-pdveh7f",
+			"ID": "20261102160000-9592b55",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20220307095105-pdveh7f",
-				"updated": "20261226122605"
+				"id": "20261102160000-9592b55",
+				"updated": "20261102160000"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Before continuing on another device, sync your edits from the first device and then sync the second. Editing the same note on two devices at once can cause a conflict even with sync perception and LAN acceleration enabled."
+					"Data": "For S3 and WebDAV endpoints without a protocol, dotted hostnames use HTTPS by default; IP addresses, localhost, and single-label hostnames use HTTP. To connect to an HTTP-only service using a dotted hostname, enter http:// explicitly. Explicit http:// and https:// addresses are preserved, including saved configurations."
 				}
 			]
 		},
 		{
-			"ID": "20261202233240-7bl63bn",
+			"ID": "20261122184916-ucidw1n",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261202233240-7bl63bn",
-				"updated": "20261202233240"
+				"id": "20261122184916-ucidw1n",
+				"updated": "20261226081200"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "If only one device has changed a file since the last sync, its edit is kept even if the file has an older modification time."
+					"Data": "For WebDAV, specify "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "https://"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", use a trusted server certificate and set "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "TLS Verify"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Verify"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261226081200-lgyz0dg",
+			"Type": "NodeHeading",
+			"Properties": {
+				"id": "20261226081200-lgyz0dg",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Change or clear a sync connection"
+				}
+			],
+			"HeadingLevel": 2
+		},
+		{
+			"ID": "20261102113000-c64909d",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261102113000-c64909d",
+				"updated": "20261211131818"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Before changing the sync location, SiYuan saves open edits and takes a local snapshot. The first sync to an empty location uploads local data. If the new location already contains data, review what will be uploaded, replaced, or deleted, then choose to upload local data or restore from the new location. If the preview changes, check it and confirm again. The pre-switch snapshot is available in Data history."
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-h1km9eh",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-h1km9eh",
+				"updated": "20261011151543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "To stop using a service, click "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Clear configuration"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " in its configuration dialog and confirm. This removes the saved address and credentials, and disables sync if this is the current service. Local notes and cloud data remain intact."
+				}
+			]
+		},
+		{
+			"ID": "20261011151543-hbd6s1c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261011151543-hbd6s1c",
+				"updated": "20261011151543"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "If changing or clearing the current source is blocked because resources or historical snapshots are incomplete, restore access to the original source and finish downloading all resources before trying again. A failed save or clear keeps the effective configuration and the draft."
 				}
 			]
 		},
@@ -1374,12 +1478,12 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20210721112403-b62c3ph",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Sync interruptions and timing alerts"
+					"Data": "Change the warning threshold for slow snapshots"
 				}
 			]
 		},
@@ -1389,102 +1493,9 @@
 			"ListData": {},
 			"Properties": {
 				"id": "20210721112403-th2r6zf",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
-				{
-					"ID": "20220420100320-of55n1f",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20220420100320-of55n1f",
-						"updated": "20220420100331"
-					},
-					"Children": [
-						{
-							"ID": "20220420100320-uqsflw4",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20220420100320-uqsflw4",
-								"updated": "20220420100331"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Sleep, shutdown, or a lost connection can interrupt sync. Sync manually after reconnecting"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20210930212724-54kv4ez",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20210930212724-54kv4ez",
-						"updated": "20261226081200"
-					},
-					"Children": [
-						{
-							"ID": "20210930212724-tzon0le",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20210930212724-tzon0le",
-								"updated": "20261226081200"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Sync skips symbolic links, hidden files and most folders starting with a dot. Files in "
-								},
-								{
-									"Type": "NodeTextMark",
-									"TextMarkType": "code",
-									"TextMarkTextContent": ".siyuan"
-								},
-								{
-									"Type": "NodeText",
-									"Data": " folders are still considered for sync according to the rules"
-								}
-							]
-						}
-					]
-				},
-				{
-					"ID": "20231120213145-qvushc7",
-					"Type": "NodeListItem",
-					"ListData": {
-						"BulletChar": 42,
-						"Marker": "Kg=="
-					},
-					"Properties": {
-						"id": "20231120213145-qvushc7",
-						"updated": "20231120213145"
-					},
-					"Children": [
-						{
-							"ID": "20231120213145-xe9nogq",
-							"Type": "NodeParagraph",
-							"Properties": {
-								"id": "20231120213145-xe9nogq",
-								"updated": "20231120213148"
-							},
-							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "Quit SiYuan normally to sync on exit. Swiping away the mobile app or forcing the process to stop can skip sync"
-								}
-							]
-						}
-					]
-				},
 				{
 					"ID": "20231120213153-tpjbi5o",
 					"Type": "NodeListItem",

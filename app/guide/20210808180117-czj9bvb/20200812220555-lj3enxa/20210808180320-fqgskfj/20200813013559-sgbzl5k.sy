@@ -6,7 +6,7 @@
 		"id": "20200813013559-sgbzl5k",
 		"title": "引用内容块",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -15,7 +15,7 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20200817123136-in6y5m1",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -24,35 +24,198 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "概述"
+					"Data": "怎样连接两篇笔记？"
 				}
 			]
 		},
 		{
-			"ID": "20210104090557-575kpbp",
-			"Type": "NodeParagraph",
+			"ID": "20261226140651-u8224x8",
+			"Type": "NodeTable",
 			"Properties": {
-				"id": "20210104090557-575kpbp",
-				"updated": "20261226112200"
+				"id": "20261226140651-u8224x8",
+				"updated": "20261226140651"
 			},
+			"TableAligns": [
+				0,
+				0
+			],
 			"Children": [
 				{
-					"Type": "NodeText",
-					"Data": "在项目计划里引用一项会议决定，以后就能从计划回到会议记录中的原文。引用中显示的文字叫「锚文本」。"
-				}
-			]
-		},
-		{
-			"ID": "20261201155052-8zo2k9o",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261201155052-8zo2k9o",
-				"updated": "20261201155052"
-			},
-			"Children": [
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什么"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "用什么"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
 				{
-					"Type": "NodeText",
-					"Data": "如果引用的块藏在折叠的内容里，思源会单独显示这个块。如果引用的是折叠后仍可见的标题、列表项或列表项的首段，就会直接跳到原文所在的位置。"
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "从项目计划跳回会议记录中的某一段"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024163828-jmzh0ft",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "块引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在项目计划里直接显示各篇笔记中的待办"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210630172050-m3pgmkt",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "嵌入块"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "先写下还没创建的文档标题，以后再关联"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261219162727-beybdpo",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "预引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "自动发现文字间可能的联系"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20211010211311-ffz0wbu",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "虚拟引用"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "从日历等其他应用跳回笔记中的某一段"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20210331200042-94gs1hh",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "块超链接"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -72,25 +235,39 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261024163828-zqubvif",
+			"ID": "20210104090557-575kpbp",
 			"Type": "NodeParagraph",
 			"Properties": {
-				"id": "20261024163828-zqubvif",
-				"updated": "20261226122605"
+				"id": "20210104090557-575kpbp",
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "在项目计划中输入 "
+					"Data": "块引用指向原文中的某个块，引用上显示的文字叫「锚文本」。"
+				}
+			]
+		},
+		{
+			"ID": "20261024163828-zqubvif",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261024163828-zqubvif",
+				"updated": "20261226140651"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "假设「会议记录」里写着「周五提交初稿」。在「项目计划」中输入 "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "code",
-					"TextMarkTextContent": "(("
+					"TextMarkTextContent": "((初稿"
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 和会议决定里的几个关键词，就能找到并引用那段话。"
+					"Data": "，就能找到并引用这段话。"
 				}
 			]
 		},
@@ -120,6 +297,20 @@
 					"Type": "NodeTextMark",
 					"TextMarkType": "tag",
 					"TextMarkTextContent": "内容块/引用"
+				}
+			]
+		},
+		{
+			"ID": "20261201155052-8zo2k9o",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261201155052-8zo2k9o",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果引用的块藏在折叠的内容里，思源会单独显示这个块。如果引用的是折叠后仍可见的标题、列表项或列表项的首段，就会直接跳到原文所在的位置。"
 				}
 			]
 		},

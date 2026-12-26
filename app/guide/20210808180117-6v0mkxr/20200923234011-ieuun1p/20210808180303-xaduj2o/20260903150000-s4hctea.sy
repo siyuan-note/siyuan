@@ -6,7 +6,7 @@
 		"id": "20260903150000-s4hctea",
 		"title": "Connect to a remote kernel",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -268,7 +268,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261213163000-ell2yjy",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -292,7 +292,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20201117112518-dott91x",
+					"TextMarkBlockRefID": "20260612202529-iytdii0",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "query scripts"
 				},

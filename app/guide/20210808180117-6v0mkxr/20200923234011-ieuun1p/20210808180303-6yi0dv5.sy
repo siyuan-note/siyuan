@@ -7,7 +7,7 @@
 		"id": "20210808180303-6yi0dv5",
 		"title": "Content blocks",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -102,7 +102,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004133-5dhbqvk",
-				"updated": "20261024163828"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -110,7 +110,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924101200-gss5vee",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Navigate between content blocks"
+					"TextMarkTextContent": "Focus, graphs and backlinks"
 				}
 			]
 		},

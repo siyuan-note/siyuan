@@ -6,7 +6,7 @@
 		"id": "20261122113000-ytl8rub",
 		"title": "Интерфейс командной строки",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -14395,7 +14395,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-pmjfgp9",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -14414,7 +14414,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-l7t5898",
+					"TextMarkBlockRefID": "20261128033010-riindy6",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "исходные блоки карточки"
 				},

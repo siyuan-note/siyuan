@@ -7,7 +7,7 @@
 		"id": "20200923234731-h3zkwm2",
 		"title": "FAQ",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -634,12 +634,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261201183337-zda3vv1",
-				"updated": "20261201183337"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "On the computer, check the image link. If it starts with "
+					"Data": "A link starting with "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -648,18 +648,18 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", it points to a file on that computer. Reinsert the original image as a copied asset using the steps in "
+					"Data": " points to a file on your computer. On that computer, reinsert the image as an "
 				},
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201210194734-v2rmiaq",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Insert picture or file"
+					"TextMarkTextContent": "asset"
 				},
 				{
 					"Type": "NodeText",
-					"Data": ", then sync both devices."
+					"Data": " in the note. Then sync the note to your phone."
 				}
 			]
 		},
@@ -745,7 +745,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260807094000-faqen03",
-				"updated": "20261128162557"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -782,9 +782,9 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Data history"
+					"TextMarkBlockRefID": "20210104091559-kgrtuyh",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "file history"
 				},
 				{
 					"Type": "NodeText",
@@ -1144,7 +1144,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20221112210525-icjpxq3",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1165,7 +1165,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230106104821-9nfphwm",
+					"TextMarkBlockRefID": "20261226081200-6leibrr",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "workspace"
 				},

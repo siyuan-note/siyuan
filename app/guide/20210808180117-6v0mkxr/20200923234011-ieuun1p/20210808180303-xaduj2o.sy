@@ -7,7 +7,7 @@
 		"id": "20210808180303-xaduj2o",
 		"title": "Common tasks",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -30,15 +30,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-cvq85e5",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-jb1m11r",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Notebooks and documents"
+					"TextMarkBlockRefID": "20261226081200-uavx58w",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Organize notebooks and documents"
 				}
 			]
 		},
@@ -47,15 +47,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004438-d49y0r5",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924100808-j9sddk9",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Import and export"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Import or export notes"
 				}
 			]
 		},
@@ -64,15 +64,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004440-0kxbkre",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20210505164949-c085p1d",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Web clipping"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Clip content from the web"
 				}
 			]
 		},
@@ -81,15 +81,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004443-yduv1h7",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200924100906-0u4zfq3",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Windows and tabs"
+					"TextMarkBlockRefID": "20260809170000-fdf0e30",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Compare documents side by side"
 				}
 			]
 		},
@@ -98,15 +98,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614115137-e4l62jg",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20260613212028-gozdm4e",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Content statistics"
+					"TextMarkBlockRefID": "20260613212037-yliukdo",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Count words and characters"
 				}
 			]
 		},
@@ -115,15 +115,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004445-8fs1grc",
-				"updated": "20240508004446"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210110181011-fbhoesf",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Daily notes"
+					"TextMarkBlockRefID": "20260613180619-9fh070b",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Set the daily note path and template"
 				}
 			]
 		},
@@ -132,15 +132,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004448-m5bxg49",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924100635-ms0p9lb",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Bookmarks and tags"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Organize notes with bookmarks and tags"
 				}
 			]
 		},
@@ -149,15 +149,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004458-8ze29km",
-				"updated": "20240508004458"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20200924100744-br924ar",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Assets"
+					"TextMarkBlockRefID": "20201210194734-v2rmiaq",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Insert an image or attachment"
 				}
 			]
 		},
@@ -166,15 +166,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004501-dsk470r",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20201204184532-3qm9l8n",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Template snippets"
+					"TextMarkBlockRefID": "20261024161058-7td9kf1",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Turn meeting notes into a template"
 				}
 			]
 		},
@@ -183,15 +183,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004503-igouzyi",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20210127203829-qe2mzof",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "PDF annotations"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Refer to a PDF annotation in a note"
 				}
 			]
 		},
@@ -200,15 +200,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004506-l1o6uga",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20211010212318-3wx2kqb",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Virtual references"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Find connections with virtual references"
 				}
 			]
 		},
@@ -217,15 +217,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004508-qssxra9",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20210331201142-4g923es",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Block hyperlinks"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Link to a paragraph from another app"
 				}
 			]
 		},
@@ -234,15 +234,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004522-vujpuw1",
-				"updated": "20261128162556"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20200924100950-9op5xi1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Shortcuts"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Look up keyboard shortcuts"
 				}
 			]
 		},
@@ -266,15 +266,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004450-1n0jb1j",
-				"updated": "20261128162556"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240208172514-9dsv6na",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Database"
+					"TextMarkBlockRefID": "20261128140431-405ue8g",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Manage a reading list with a database"
 				}
 			]
 		},
@@ -283,15 +283,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004516-03hidmo",
-				"updated": "20261128162556"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20221223221636-ms2b4w9",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Flashcards"
+					"TextMarkBlockRefID": "20261128140431-vvoa7v8",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Make flashcards from notes"
 				}
 			]
 		},
@@ -315,15 +315,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20210808180303-1931idj",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230106104821-9nfphwm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Workspaces"
+					"TextMarkBlockRefID": "20261226081200-6leibrr",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Move or back up a workspace"
 				}
 			]
 		},
@@ -332,15 +332,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004512-8jkoaay",
-				"updated": "20240508004513"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20210615213222-vs5tzbd",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Data history"
+					"TextMarkBlockRefID": "20261128140431-ywhppg3",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Recover content from data history"
 				}
 			]
 		},
@@ -349,15 +349,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016191102-t6o363b",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260907120000-cryen01",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Encrypted notebooks"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Use an encrypted notebook"
 				}
 			]
 		},
@@ -381,15 +381,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004453-q3oc1ma",
-				"updated": "20261128162556"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20210824202056-udkf7wg",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Widgets"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Insert a widget in a note"
 				}
 			]
 		},
@@ -398,15 +398,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004456-oi2vc7t",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230506205948-yah52eb",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Plugins and the marketplace"
+					"TextMarkBlockRefID": "20230506210937-yel1yei",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Install a plugin from the marketplace"
 				}
 			]
 		},
@@ -415,15 +415,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004518-1149qu7",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230304000547-ibldj1z",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Artificial intelligence"
+					"TextMarkBlockRefID": "20260804170000-qss2syl",
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Choose an AI feature for a task"
 				}
 			]
 		},
@@ -432,7 +432,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-62lxfbp",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -440,7 +440,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20261126135802-v44o7n2",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "External connections"
+					"TextMarkTextContent": "Use SiYuan in other AI apps"
 				}
 			]
 		},
@@ -449,15 +449,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016191102-lbkdl4e",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804185002-secvr03",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Secrets and variables"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Manage secrets and variables"
 				}
 			]
 		},
@@ -481,14 +481,14 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004525-mkbjhje",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201004194026-s8h2cog",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Use SiYuan in a browser"
 				}
 			]
@@ -515,15 +515,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240508004528-jzh49m5",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20201227201128-m1wrouw",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Run SiYuan in Docker"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Deploy SiYuan with Docker"
 				}
 			]
 		},
@@ -549,15 +549,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240612234728-psk7n6y",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20240517031132-jmr5ihm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Publishing service"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Publish read-only notes on a local network"
 				}
 			]
 		},
@@ -566,15 +566,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260614115147-5yguoku",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260614104204-staofnm",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "Network proxy"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Set up a network proxy"
 				}
 			]
 		},
@@ -583,15 +583,15 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261016191102-t4inbxw",
-				"updated": "20261128162556"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260804190002-oidcen1",
-					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "OIDC login"
+					"TextMarkBlockRefSubtype": "s",
+					"TextMarkTextContent": "Set up OIDC sign-in"
 				}
 			]
 		},

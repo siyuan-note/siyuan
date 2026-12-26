@@ -7,7 +7,7 @@
 		"id": "20261122113000-kcymztr",
 		"title": "Глоссарий",
 		"type": "doc",
-		"updated": "20261226112200"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -45,7 +45,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-jgc94zc",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -57,7 +57,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-qlfbj9o",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -67,7 +67,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20261122113000-kngxm6u",
+							"TextMarkBlockRefID": "20261122113000-lqrsah1",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "глобальную навигационную цепочку"
 						},
@@ -242,7 +242,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261122113000-ogv1zyh",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -254,19 +254,19 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-gaiir70",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20261122113000-369mcst",
+							"TextMarkBlockRefID": "20261122113000-les5pqn",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "Ссылка на блок"
 						},
 						{
 							"Type": "NodeText",
-							"Data": " ведёт к конкретному блоку. Например, фраза «Взять второй вариант» в плане проекта может вести к абзацу протокола встречи, где записано это решение."
+							"Data": " ведёт к конкретному блоку. Например, фраза «Сдать черновик в пятницу» в плане проекта может вести к абзацу с этим решением в документе «Итоги встречи»."
 						}
 					]
 				}
@@ -611,7 +611,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-lfsqatb",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -623,7 +623,7 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-nuezo88",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
@@ -633,7 +633,7 @@
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20261122113000-9p4zt5b",
+							"TextMarkBlockRefID": "20261122113000-u71zttg",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "облачную резервную копию"
 						},
@@ -874,7 +874,7 @@
 			"Type": "NodeBlockquote",
 			"Properties": {
 				"id": "20261226081200-9kk0kgh",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -886,13 +886,13 @@
 					"Type": "NodeParagraph",
 					"Properties": {
 						"id": "20261122113000-uz7evjx",
-						"updated": "20261226081200"
+						"updated": "20261226140651"
 					},
 					"Children": [
 						{
 							"Type": "NodeTextMark",
 							"TextMarkType": "block-ref",
-							"TextMarkBlockRefID": "20261122113000-tezfxb2",
+							"TextMarkBlockRefID": "20261122113000-qciggi3",
 							"TextMarkBlockRefSubtype": "s",
 							"TextMarkTextContent": "Макет окна"
 						},

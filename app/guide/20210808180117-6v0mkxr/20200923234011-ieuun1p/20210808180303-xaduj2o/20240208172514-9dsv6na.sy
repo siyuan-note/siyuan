@@ -7,7 +7,7 @@
 		"id": "20240208172514-9dsv6na",
 		"title": "Database",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-z7tuv33",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -69,7 +69,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". In a reading list, each book is an entry. Use the book title as the primary key and a single-select field called Reading status for Unread or Read."
+					"Data": ". In a reading list, each book is an entry. Use the book title, such as The Three-Body Problem, as the primary key. Add a single-select field called Reading status with the options Unread and Read."
 				}
 			]
 		},
@@ -103,7 +103,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-bs9zanm",
-				"updated": "20261024161058"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -126,7 +126,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260617123409-cmygnqa",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "Table calculation"
+					"TextMarkTextContent": "Database column calculations"
 				},
 				{
 					"Type": "NodeText",
@@ -256,12 +256,180 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208172555-x0jaxkf",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Mirrors and independent copies"
+					"Data": "Views, mirrors and complete copies"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-o8ga6dq",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-o8ga6dq",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "What you want to do"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "Use"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "When you edit an entry"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Filter and sort a reading list in different ways"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024161058-v4cp9kf",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "View"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Views share entries but keep their own filters and sort orders"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Work on the same list in another document"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Mirror"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "The original database and all mirrors update together"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Start a separate list based on the current one"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Complete copy"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "Each list changes independently"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -270,12 +438,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208172555-0t0kfx3",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Copy the database block to another document to create a mirror. Changes to entries appear in every mirror. Use "
+					"Data": "Copying a database block creates a mirror. Use "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,7 +452,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to show just the selected view when you paste. To keep two independent reading lists, choose "
+					"Data": " to show only the selected view. For an independent copy, choose "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -293,7 +461,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " from the database block menu."
+					"Data": " from the database block’s icon menu."
 				}
 			]
 		},
@@ -681,7 +849,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208172555-la22eum",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -713,7 +881,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " to list each author’s books."
+					"Data": ". For example, Liu Cixin’s works include The Three-Body Problem and The Wandering Earth."
 				}
 			]
 		},
@@ -771,7 +939,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208172751-izg8evh",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -794,7 +962,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " rollup counts each author’s books by applying "
+					"Data": " rollup counts each author’s books. Applying "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -812,7 +980,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " relation."
+					"Data": " relation gives 2 for Liu Cixin."
 				}
 			]
 		},

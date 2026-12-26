@@ -6,7 +6,7 @@
 		"id": "20260613155453-pxxzmhc",
 		"title": "欄位類型",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -41,7 +41,7 @@
 			],
 			"Properties": {
 				"id": "20260613155453-19iw9k8",
-				"updated": "20261024163013"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -90,8 +90,11 @@
 									"Type": "NodeTableCell",
 									"Children": [
 										{
-											"Type": "NodeText",
-											"Data": "表格計算"
+											"Type": "NodeTextMark",
+											"TextMarkType": "block-ref",
+											"TextMarkBlockRefID": "20260617124141-b8k4gak",
+											"TextMarkBlockRefSubtype": "s",
+											"TextMarkTextContent": "欄計算"
 										}
 									]
 								},
@@ -1786,7 +1789,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613155453-93h3tzy",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -1798,7 +1801,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260617124140-ttdzn7n",
 					"TextMarkBlockRefSubtype": "d",
-					"TextMarkTextContent": "表格計算"
+					"TextMarkTextContent": "資料庫欄計算"
 				},
 				{
 					"Type": "NodeText",

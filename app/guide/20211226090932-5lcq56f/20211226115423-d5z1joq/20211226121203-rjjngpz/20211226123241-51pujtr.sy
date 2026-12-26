@@ -6,7 +6,7 @@
 		"id": "20211226123241-51pujtr",
 		"title": "剪藏",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -135,7 +135,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163429-rwhs4dy",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -145,7 +145,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240113110500-dz2ae4n",
+					"TextMarkBlockRefID": "20260613174315-dz9gat0",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "閃念速記"
 				},
@@ -156,7 +156,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240508010647-8nuyk31",
+					"TextMarkBlockRefID": "20261128154110-p2ksurx",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "收件箱"
 				},

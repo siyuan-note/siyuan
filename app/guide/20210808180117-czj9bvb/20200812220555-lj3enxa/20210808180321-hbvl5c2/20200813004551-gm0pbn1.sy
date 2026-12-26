@@ -7,7 +7,7 @@
 		"id": "20200813004551-gm0pbn1",
 		"title": "快捷键",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -2767,7 +2767,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20201227133317-vopotjc",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -4061,7 +4061,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20261226081200-hbgdw3r",
+									"TextMarkBlockRefID": "20261226081200-jb2xngq",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "新文档的存放位置"
 								},
@@ -10309,13 +10309,13 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-iaegfob",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261226081200-857pai0",
+					"TextMarkBlockRefID": "20261024161816-el0tjrv",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "移动或复制整组节点时的注意事项"
 				}
@@ -13759,7 +13759,7 @@
 			"Properties": {
 				"colgroup": "||",
 				"id": "20220619001217-e9cwukj",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -14220,7 +14220,7 @@
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "block-ref",
-									"TextMarkBlockRefID": "20201210103036-1x3vm8t",
+									"TextMarkBlockRefID": "20210104090801-tojy8es",
 									"TextMarkBlockRefSubtype": "s",
 									"TextMarkTextContent": "将文档转为标题"
 								}

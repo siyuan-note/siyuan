@@ -6,7 +6,7 @@
 		"id": "20261122113000-9f33l0j",
 		"title": "Фрагменты шаблонов",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -61,12 +61,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-jugvsit",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "Сохраните протокол встречи как шаблон через "
+					"Data": "В пустом документе добавьте постоянные заголовки, например «Решения» и «Задачи». Сохраните его через "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -84,7 +84,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " в меню документа. Вставить его в новый документ можно с помощью "
+					"Data": " в меню документа. Чтобы вставить шаблон в итоги следующей встречи, введите "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -93,7 +93,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": ". Чтобы обновить шаблон после правки оригинала, повторите экспорт."
+					"Data": ". После изменения исходного документа экспортируйте его заново, чтобы обновить шаблон."
 				}
 			]
 		},
@@ -253,253 +253,6 @@
 				{
 					"Type": "NodeText",
 					"Data": "Выбор относится ко всем базам в шаблоне. Для вставки зеркала целевой документ должен иметь доступ к исходной базе и находиться с ней в одной области шифрования."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-275aick",
-			"Type": "NodeHeading",
-			"HeadingLevel": 2,
-			"Properties": {
-				"id": "20261122113000-275aick",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeHeadingC8hMarker",
-					"Data": "## "
-				},
-				{
-					"Type": "NodeText",
-					"Data": "Создание дерева поддокументов"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-u61wj0v",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-u61wj0v",
-				"updated": "20261226122605"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При ручной вставке шаблона "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " создаёт новые поддокументы, сохраняя существующие документы с такими же именами. Одна отмена удаляет и вставленный текст, и все созданные при вставке поддокументы. За один раз можно создать до 128 документов с глубиной вложенности в шаблоне до 16 уровней. Итоговую глубину также ограничивает настройка «Разрешить создание поддокументов глубже 7 уровней»."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-axsanc7",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-axsanc7",
-				"updated": "20261226081200"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Перед запуском этого примера создайте в текущем пакете шаблонов файл "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "children/material.md"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Он используется в примере как шаблон содержимого поддокумента; при желании путь можно заменить на путь к уже существующему шаблону."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-rwj5anb",
-			"Type": "NodeCodeBlock",
-			"IsFencedCodeBlock": true,
-			"Properties": {
-				"id": "20261122113000-rwj5anb",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeCodeBlockFenceOpenMarker",
-					"Data": "```"
-				},
-				{
-					"Type": "NodeCodeBlockFenceInfoMarker",
-					"CodeBlockInfo": "dGVtcGxhdGU="
-				},
-				{
-					"Type": "NodeCodeBlockCode",
-					"Data": ".action{define \"child-review\"}\n## Разбор\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"Материалы\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"Выдержки\")))\n  (dict \"title\" \"Разбор\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
-				},
-				{
-					"Type": "NodeCodeBlockFenceCloseMarker",
-					"Data": "```"
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-b4to75c",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-b4to75c",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Каждый шаблон содержимого поддокумента выполняется в контексте этого поддокумента и может использовать "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".title"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".id"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".parentID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ", "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".rootID"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " и "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": ".hPath"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-n1tqkpl",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-n1tqkpl",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Вызов "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"children\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " возвращает список запланированных дочерних документов. Чтобы сослаться на один из них, передайте его ID в "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"id\" <id>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": ". Получится статическая ссылка на блок. Для поиска по пути можно использовать "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
-				},
-				{
-					"Type": "NodeText",
-					"Data": "."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-x9dq6mu",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-x9dq6mu",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Для каждого узла можно через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "define"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " использовать именованный шаблон из текущего файла шаблона или через "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "template"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " ссылаться на внешний шаблон относительно текущего пакета шаблонов. Если какой-либо внешний шаблон отсутствует или не может быть разобран, отменяется вся операция целиком — без вставки содержимого и частичного создания поддокументов."
-				}
-			]
-		},
-		{
-			"ID": "20261122113000-j55g4m9",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-j55g4m9",
-				"updated": "20261128144608"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "При автоматическом применении шаблонов к новым документам, дневникам и элементам базы данных "
-				},
-				{
-					"Type": "NodeTextMark",
-					"TextMarkType": "code",
-					"TextMarkTextContent": "createDocTree"
-				},
-				{
-					"Type": "NodeText",
-					"Data": " не выполняется. Функция не упаковывает базы и ресурсы и не экспортирует дерево документов как шаблон."
 				}
 			]
 		},
@@ -2199,6 +1952,253 @@
 			]
 		},
 		{
+			"ID": "20261122113000-275aick",
+			"Type": "NodeHeading",
+			"HeadingLevel": 2,
+			"Properties": {
+				"id": "20261122113000-275aick",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeHeadingC8hMarker",
+					"Data": "## "
+				},
+				{
+					"Type": "NodeText",
+					"Data": "Создание дерева поддокументов"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-u61wj0v",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-u61wj0v",
+				"updated": "20261226122605"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При ручной вставке шаблона "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " создаёт новые поддокументы, сохраняя существующие документы с такими же именами. Одна отмена удаляет и вставленный текст, и все созданные при вставке поддокументы. За один раз можно создать до 128 документов с глубиной вложенности в шаблоне до 16 уровней. Итоговую глубину также ограничивает настройка «Разрешить создание поддокументов глубже 7 уровней»."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-axsanc7",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-axsanc7",
+				"updated": "20261226081200"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Перед запуском этого примера создайте в текущем пакете шаблонов файл "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "children/material.md"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Он используется в примере как шаблон содержимого поддокумента; при желании путь можно заменить на путь к уже существующему шаблону."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-rwj5anb",
+			"Type": "NodeCodeBlock",
+			"IsFencedCodeBlock": true,
+			"Properties": {
+				"id": "20261122113000-rwj5anb",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeCodeBlockFenceOpenMarker",
+					"Data": "```"
+				},
+				{
+					"Type": "NodeCodeBlockFenceInfoMarker",
+					"CodeBlockInfo": "dGVtcGxhdGU="
+				},
+				{
+					"Type": "NodeCodeBlockCode",
+					"Data": ".action{define \"child-review\"}\n## Разбор\n.action{end}\n\n.action{createDocTree (list\n  (dict \"title\" \"Материалы\" \"template\" \"children/material.md\"\n    \"children\" (list (dict \"title\" \"Выдержки\")))\n  (dict \"title\" \"Разбор\" \"define\" \"child-review\")\n)}\n\n.action{range $doc := renderDocRef \"children\" .id}\n- ((.action{$doc.RootID} \".action{$doc.HPath}\"))\n.action{end}\n"
+				},
+				{
+					"Type": "NodeCodeBlockFenceCloseMarker",
+					"Data": "```"
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-b4to75c",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-b4to75c",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Каждый шаблон содержимого поддокумента выполняется в контексте этого поддокумента и может использовать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".title"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".id"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".parentID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ", "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".rootID"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " и "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": ".hPath"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-n1tqkpl",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-n1tqkpl",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Вызов "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"children\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " возвращает список запланированных дочерних документов. Чтобы сослаться на один из них, передайте его ID в "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"id\" <id>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": ". Получится статическая ссылка на блок. Для поиска по пути можно использовать "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "renderDocRef \"path\" <hPath>"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-x9dq6mu",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-x9dq6mu",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Для каждого узла можно через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "define"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " использовать именованный шаблон из текущего файла шаблона или через "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "template"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " ссылаться на внешний шаблон относительно текущего пакета шаблонов. Если какой-либо внешний шаблон отсутствует или не может быть разобран, отменяется вся операция целиком — без вставки содержимого и частичного создания поддокументов."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-j55g4m9",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-j55g4m9",
+				"updated": "20261128144608"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "При автоматическом применении шаблонов к новым документам, дневникам и элементам базы данных "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "code",
+					"TextMarkTextContent": "createDocTree"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " не выполняется. Функция не упаковывает базы и ресурсы и не экспортирует дерево документов как шаблон."
+				}
+			]
+		},
+		{
 			"ID": "20261122113000-txe1wtm",
 			"Type": "NodeHeading",
 			"Properties": {
@@ -2397,20 +2397,6 @@
 			"HeadingLevel": 3
 		},
 		{
-			"ID": "20261122113000-r9konsb",
-			"Type": "NodeParagraph",
-			"Properties": {
-				"id": "20261122113000-r9konsb",
-				"updated": "20261201155052"
-			},
-			"Children": [
-				{
-					"Type": "NodeText",
-					"Data": "Если запретить сетевой доступ для поля шаблона базы данных, остальные строки этого поля тоже пропустят сетевые запросы при текущем запуске. В следующий раз можно будет выбрать снова."
-				}
-			]
-		},
-		{
 			"ID": "20261201155052-5bs9fth",
 			"Type": "NodeParagraph",
 			"Properties": {
@@ -2421,6 +2407,20 @@
 				{
 					"Type": "NodeText",
 					"Data": "Поля шаблонов не обновляются по таймеру. Значение пересчитывается при изменении исходных данных, ручном обновлении или повторном открытии базы. Изменение постороннего поля обычно сохраняет прежний результат. Шаблоны, использующие всю строку, другие блоки или SQL-запрос, могут потребовать пересчёта."
+				}
+			]
+		},
+		{
+			"ID": "20261122113000-r9konsb",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261122113000-r9konsb",
+				"updated": "20261201155052"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Если запретить сетевой доступ для поля шаблона базы данных, остальные строки этого поля тоже пропустят сетевые запросы при текущем запуске. В следующий раз можно будет выбрать снова."
 				}
 			]
 		},

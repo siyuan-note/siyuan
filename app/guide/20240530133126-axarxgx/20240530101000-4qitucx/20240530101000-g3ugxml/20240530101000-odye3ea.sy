@@ -7,7 +7,7 @@
 		"id": "20240530101000-odye3ea",
 		"title": "Web クリッピング",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -139,7 +139,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163429-1iv2he1",
-				"updated": "20261024163429"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -149,7 +149,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-e6z5okf",
+					"TextMarkBlockRefID": "20260613174259-xwu9036",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "クイックメモ"
 				},
@@ -160,7 +160,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240530101000-vql5s27",
+					"TextMarkBlockRefID": "20261128154110-oyhlf5j",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "受信トレイ"
 				},

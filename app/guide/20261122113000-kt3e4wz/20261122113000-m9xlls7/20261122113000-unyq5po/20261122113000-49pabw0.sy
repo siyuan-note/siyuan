@@ -6,7 +6,7 @@
 		"id": "20261122113000-49pabw0",
 		"title": "Импорт и экспорт",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -169,7 +169,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-62zmc5o",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -188,8 +188,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-lef3tmo",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20261226081200-5y0w9i6",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Подключение стороннего облачного хранилища"
 				},
 				{
@@ -498,7 +498,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261122113000-es7ouq4",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -553,7 +553,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-vc9iauc",
+					"TextMarkBlockRefID": "20261226081200-b503tgn",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "рабочего пространства целиком"
 				},
@@ -788,7 +788,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261226081200-q3zjw15",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -816,8 +816,8 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20261122113000-3uk67ci",
-					"TextMarkBlockRefSubtype": "d",
+					"TextMarkBlockRefID": "20261122113000-drqouqu",
+					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "Шифрование блокнотов"
 				},
 				{

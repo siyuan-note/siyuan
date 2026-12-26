@@ -7,7 +7,7 @@
 		"id": "20240208113259-nykkvaq",
 		"title": "数据库",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -55,7 +55,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261128140431-g9x76fc",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -69,7 +69,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 插入数据库。例如，读书清单里每本书是一个条目，主键列写书名，单选字段「阅读状态」区分「未读」和「已读」。"
+					"Data": " 插入数据库。读书清单里每本书是一个条目，主键列填书名，比如《三体》。用单选字段「阅读状态」区分「未读」和「已读」。"
 				}
 			]
 		},
@@ -103,7 +103,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261012014537-er8y3wx",
-				"updated": "20261217152626"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -126,7 +126,7 @@
 					"TextMarkType": "block-ref",
 					"TextMarkBlockRefID": "20260617122823-56cr2zv",
 					"TextMarkBlockRefSubtype": "s",
-					"TextMarkTextContent": "表格计算"
+					"TextMarkTextContent": "数据库列计算"
 				},
 				{
 					"Type": "NodeText",
@@ -256,12 +256,180 @@
 			"HeadingLevel": 2,
 			"Properties": {
 				"id": "20240208115420-4440x2c",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "镜像和完整副本"
+					"Data": "视图、镜像和完整副本"
+				}
+			]
+		},
+		{
+			"ID": "20261226140651-2vr8n93",
+			"Type": "NodeTable",
+			"Properties": {
+				"id": "20261226140651-2vr8n93",
+				"updated": "20261226140651"
+			},
+			"TableAligns": [
+				0,
+				0,
+				0
+			],
+			"Children": [
+				{
+					"Type": "NodeTableHead",
+					"Data": "thead",
+					"Children": [
+						{
+							"Type": "NodeTableRow",
+							"Data": "tr",
+							"Children": [
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "想做什么"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "用什么"
+										}
+									]
+								},
+								{
+									"Type": "NodeTableCell",
+									"Data": "th",
+									"Children": [
+										{
+											"Type": "NodeText",
+											"Data": "改动会影响哪里"
+										}
+									]
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "把读书清单按不同条件筛选、排序"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeTextMark",
+									"TextMarkType": "block-ref",
+									"TextMarkBlockRefID": "20261024161058-8jwf2oj",
+									"TextMarkBlockRefSubtype": "s",
+									"TextMarkTextContent": "视图"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "条目同步更新，筛选和排序各自独立"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "在另一篇文档里维护同一份清单"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "镜像"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "原数据库和所有镜像一起更新"
+								}
+							]
+						}
+					]
+				},
+				{
+					"Type": "NodeTableRow",
+					"Data": "tr",
+					"Children": [
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "以现有清单为起点，另建一份清单"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "完整副本"
+								}
+							]
+						},
+						{
+							"Type": "NodeTableCell",
+							"Data": "td",
+							"Children": [
+								{
+									"Type": "NodeText",
+									"Data": "两份清单互不影响"
+								}
+							]
+						}
+					]
 				}
 			]
 		},
@@ -270,12 +438,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208120134-fu4vdbm",
-				"updated": "20261226081200"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "把读书清单的数据库块复制到另一篇文档，得到的是镜像。在任何一处改动条目，所有镜像都会更新。用 "
+					"Data": "复制数据库块得到的是镜像。用 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -284,7 +452,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 可以让粘贴的镜像只显示指定视图。要让两份清单各自记录数据，在数据库块的块标菜单中选择 "
+					"Data": " 可以让镜像只显示指定视图。要单独保存一份数据，在数据库块的块标菜单中选择 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -681,12 +849,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208120943-f2nyglj",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "例如，在 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -695,7 +863,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 数据库中，通过名为「作品」的 "
+					"Data": " 数据库中，用名为「作品」的 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -713,7 +881,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 数据库，就能列出每位作者的作品。"
+					"Data": " 数据库。例如，刘慈欣的「作品」里有《三体》和《流浪地球》。"
 				}
 			]
 		},
@@ -757,7 +925,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20240208161029-tbovh3b",
-				"updated": "20261226122605"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -780,7 +948,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " 统计的是每位作者关联的书籍数量。关联字段选 "
+					"Data": " 统计每位作者关联的书籍数量。关联字段选 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -798,7 +966,7 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": "，刘慈欣这一行的结果就是 2。"
 				}
 			]
 		},

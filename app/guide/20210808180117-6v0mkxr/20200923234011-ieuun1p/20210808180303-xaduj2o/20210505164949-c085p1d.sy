@@ -6,7 +6,7 @@
 		"id": "20210505164949-c085p1d",
 		"title": "Web clipping",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226140651"
 	},
 	"Children": [
 		{
@@ -135,7 +135,7 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20261024163429-j97yh5b",
-				"updated": "20261024163429"
+				"updated": "20261226140651"
 			},
 			"Children": [
 				{
@@ -145,7 +145,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20240113110040-7sgw8kl",
+					"TextMarkBlockRefID": "20260613174243-53h143k",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "mobile shorthand"
 				},
@@ -156,7 +156,7 @@
 				{
 					"Type": "NodeTextMark",
 					"TextMarkType": "block-ref",
-					"TextMarkBlockRefID": "20230802114825-2jkkct7",
+					"TextMarkBlockRefID": "20261128154110-pzgu6rl",
 					"TextMarkBlockRefSubtype": "s",
 					"TextMarkTextContent": "cloud inbox"
 				},

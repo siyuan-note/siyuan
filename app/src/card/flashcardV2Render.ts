@@ -409,7 +409,8 @@ const maximumAnswerLength = 2048;
 const maximumDiffLength = 512;
 
 const normalizeFlashcardV2Answer = (value: string, config: IFlashcardV2AnswerCheckConfig) => {
-    let normalized = value.normalize("NFKC");
+    // 在规范化前移除编辑器的零宽空格占位符，保留可能改变文字或表情含义的连接符。
+    let normalized = value.replace(/\u200b/g, "").normalize("NFKC");
     if (config.trimWhitespace !== false) {
         normalized = normalized.trim();
     }
@@ -779,7 +780,9 @@ const renderFlashcardV2AnswerResult = (input: HTMLInputElement, result: IFlashca
     result.diff.forEach((part) => {
         const element = document.createElement("span");
         element.className = `card__v2-answer-diff--${part.type}`;
-        element.textContent = part.value;
+        element.textContent = part.type === "equal" ? part.value :
+            part.value.replace(/[\p{Default_Ignorable_Code_Point}\p{Cf}\p{Cc}]/gu, (char) =>
+                `[U+${char.codePointAt(0).toString(16).toUpperCase().padStart(4, "0")}]`);
         diffElement.appendChild(element);
     });
     resultElement.appendChild(diffElement);

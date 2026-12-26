@@ -46,6 +46,17 @@ describe("flashcardV2Render", () => {
         assert.equal(result.suggestedRating, "good");
     });
 
+    it("ignores editor placeholders in both typed and accepted answers before normalization", () => {
+        const result = checkFlashcardV2Answer("111", ["112", "111\u200b"]);
+        assert.equal(result.correct, true);
+        assert.equal(result.exact, false);
+        assert.equal(result.acceptedAnswer, "111\u200b");
+        assert.equal(result.distance, 0);
+        assert.deepEqual(result.diff, [{type: "equal", value: "111"}]);
+        assert.equal(checkFlashcardV2Answer("e\u200b\u0301", ["é"]).correct, true);
+        assert.equal(checkFlashcardV2Answer("111", ["111 \u200b"], {trimWhitespace: false}).correct, false);
+    });
+
     it("selects the closest accepted answer and supports bounded fuzzy matching", () => {
         const result = checkFlashcardV2Answer("mitocondria", ["chloroplast", "mitochondria"], {
             caseSensitive: true,

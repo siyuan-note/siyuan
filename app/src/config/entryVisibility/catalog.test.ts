@@ -1613,7 +1613,11 @@ test("workspace and document flashcard menus give global and scoped actions sepa
     const path = "mainMenu.riffCard";
     assert.equal(getEntryCatalogNode(path + ".spaceRepetition").label(), "flashcardReviewPreferredDeck");
     assert.deepEqual(getEntryCatalogChildren(path).map(item => item.key),
-        ["spaceRepetition", "flashcardReviewAll", "resumeReview", "manage", "reviewSets", "manageTags", "presets", "statistics", "anki"]);
+        ["spaceRepetition", "flashcardReviewAll", "resumeReview", "chooseDeck", "manage", "reviewSets", "manageTags", "presets", "statistics", "anki"]);
+    const choose = getEntryCatalogNode(path + ".chooseDeck");
+    assert.equal(choose.label(), "flashcardChooseDeck");
+    assert.equal(choose.type, "entry");
+    assert.equal(choose.simple, true);
     const tags = getEntryCatalogNode(path + ".manageTags");
     assert.equal(tags.label(), "flashcardManageTags");
     assert.equal(tags.type, "entry");

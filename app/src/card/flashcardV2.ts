@@ -5035,7 +5035,7 @@ export const openFlashcardV2ToolbarMenu = (app: App, target: HTMLElement) => {
                 menu.addItem({icon: "iconPlayOutline", label: lang.flashcardResumePreviousReview, click: () => resumePreviousFlashcardReview(app)});
             }
             menu.addItem({icon: "iconRiffCard", label: lang.flashcardReviewAll, click: () => startAllFlashcardV2Review(app)});
-            menu.addItem({icon: "iconDeck", label: lang.flashcardChooseDeck, click: () => openFlashcardV2ReviewPicker(app)});
+            menu.addItem({icon: "iconDeckCheck", label: lang.flashcardChooseDeck, click: () => openFlashcardV2ReviewPicker(app)});
             menu.addItem({icon: "iconEdit", label: lang.flashcardPendingEdits, click: () => openFlashcardV2PendingEdits()});
             if (decks.length > 0 || selected) {
                 menu.addItem({label: lang.flashcardPreferredDeck, icon: "iconSettings", submenu: [
@@ -5086,8 +5086,8 @@ export const openFlashcardV2ReviewPicker = (app: App, mode: "choose" | "preferre
                 let multiple = false;
                 let next: (() => void) | undefined;
                 const dialog = flashcardReviewPicker = new Dialog({
-                    titleIcon: "iconRiffCard",
-                    title: window.siyuan.languages.spaceRepetition,
+                    titleIcon: "iconDeckCheck",
+                    title: window.siyuan.languages.flashcardChooseDeck,
                     width: isMobile() ? "92vw" : "520px",
                     containerClassName: "card__v2-picker-dialog",
                     destroyCallback: () => {

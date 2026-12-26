@@ -806,6 +806,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("spaceRepetition", lang("flashcardReviewPreferredDeck")),
             node("flashcardReviewAll", lang("flashcardReviewAll")),
             node("resumeReview", lang("flashcardResumePreviousReview")),
+            node("chooseDeck", lang("flashcardChooseDeck")),
             node("manage", lang("flashcardManageCards")),
             node("reviewSets", lang("flashcardManageDecks")),
             node("manageTags", lang("flashcardManageTags")),

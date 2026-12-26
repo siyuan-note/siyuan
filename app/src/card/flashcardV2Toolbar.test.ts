@@ -55,7 +55,9 @@ const launcher = (preferredReviewSetID?: string) => {
         },
         Dialog: class {
             element = {isConnected: true, querySelectorAll: (): never[] => [], querySelector: () => ({}), addEventListener() {}};
-            constructor(options: {destroyCallback: () => void}) {
+            constructor(options: {destroyCallback: () => void; title: string; titleIcon: string}) {
+                assert.equal(options.title, languages.flashcardChooseDeck);
+                assert.equal(options.titleIcon, "iconDeckCheck");
                 dialogs++;
                 close = () => { this.element.isConnected = false; options.destroyCallback(); };
             }

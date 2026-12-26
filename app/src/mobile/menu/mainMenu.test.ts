@@ -79,6 +79,8 @@ test("native mobile menus list workspaces before navigation and omit the standal
         assert.match(html, /data-menu-group="navigation"[\s\S]*?id="menuFlashcards"[\s\S]*?data-menu-group="create"/);
         exports.getMobileMainMenuHandler("menuFlashcards")({});
         assert.equal(sheetItems.length, 9);
+        assert.equal(sheetItems[2].icon, "iconDeckCheck");
+        assert.equal(sheetItems[4].icon, "iconDeck");
         assert.equal(sheetItems[5].label, "flashcardManageTags");
         assert.equal(sheetItems[5].icon, "iconTag");
         assert.deepEqual(sheetItems.slice(0, 2).map(item => item.label), ["flashcardReviewPreferredDeck", "flashcardReviewAll"]);
@@ -93,7 +95,7 @@ test("native mobile menus list workspaces before navigation and omit the standal
         resume.click();
         assert.deepEqual(flashcards.splice(0), ["resume"]);
         assert.match(html, /id="menuCard"[^>]*><svg[^>]*><use xlink:href="#iconPlayOutline"/);
-        assert.match(html, /id="menuFlashcards-chooseDeck"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
+        assert.match(html, /id="menuFlashcards-chooseDeck"[^>]*><svg[^>]*><use xlink:href="#iconDeckCheck"/);
         assert.match(html, /id="menuFlashcards-reviewSets"[^>]*><svg[^>]*><use xlink:href="#iconDeck"/);
         assert.match(html, /id="menuFlashcards-statistics"[^>]*><svg[^>]*><use xlink:href="#iconChartColumnIncreasing"/);
         for (const id of ["menuCard", "menuFlashcards-flashcardReviewAll", "menuFlashcards-chooseDeck", "menuFlashcards-manage", "menuFlashcards-reviewSets",

@@ -1,6 +1,7 @@
 import {isTableLikeView} from "./viewType";
 import {reparentSubItems} from "./subItems";
 import {Menu} from "../../../plugin/Menu";
+import {markMenuInnerScroll} from "../../../menus/Menu";
 import {hasClosestByAttribute, hasClosestByClassName, hasTopClosestByClassName} from "../../util/hasClosest";
 import {UDLRHint} from "../../../util/upDownHint";
 import {fetchPost, fetchSyncPost} from "../../../util/fetch";
@@ -258,6 +259,9 @@ export const openSearchAV = (options: IOpenSearchAVOptions) => {
             });
             loadList("", () => {
                 const rect = options.target.getBoundingClientRect();
+                if (isMobile()) {
+                    markMenuInnerScroll(menu.element);
+                }
                 menu.open(options.position || {
                     x: rect.left,
                     y: rect.bottom,

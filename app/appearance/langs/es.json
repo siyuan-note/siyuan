@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "Leer automáticamente el anverso de las tarjetas",
+	"flashcardSpeechRate": "Velocidad de lectura",
 	"tabsPositionWrap": "Pestañas en varias filas",
 	"flashcardManagement": "Gestión de tarjetas",
 	"flashcardReviewCards": "Repasar tarjetas",

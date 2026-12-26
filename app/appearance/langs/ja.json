@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "カードの表面を自動で読み上げる",
+	"flashcardSpeechRate": "読み上げ速度",
 	"tabsPositionWrap": "タブを複数行で表示",
 	"flashcardManagement": "フラッシュカード管理",
 	"flashcardReviewCards": "フラッシュカードを復習",

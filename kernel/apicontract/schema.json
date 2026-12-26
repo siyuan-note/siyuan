@@ -56406,6 +56406,16 @@
             }
           ]
         },
+        "autoRead": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "blockquote": {
           "anyOf": [
             {
@@ -56580,6 +56590,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speechRate": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"
@@ -62691,6 +62711,9 @@
         "ankiConnectNotebook": {
           "type": "string"
         },
+        "autoRead": {
+          "type": "boolean"
+        },
         "blockquote": {
           "type": "boolean"
         },
@@ -62745,6 +62768,9 @@
         "showOtherImageMasks": {
           "type": "boolean"
         },
+        "speechRate": {
+          "type": "integer"
+        },
         "superBlock": {
           "type": "boolean"
         },
@@ -62756,6 +62782,7 @@
         "ankiConnectEnabled",
         "ankiConnectLocalWithoutKey",
         "ankiConnectNotebook",
+        "autoRead",
         "blockquote",
         "callout",
         "deck",
@@ -62774,6 +62801,7 @@
         "reviewCardLimit",
         "reviewMode",
         "showOtherImageMasks",
+        "speechRate",
         "superBlock",
         "weights"
       ],
@@ -62806,6 +62834,16 @@
           "anyOf": [
             {
               "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "autoRead": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"
@@ -62986,6 +63024,16 @@
           "anyOf": [
             {
               "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "speechRate": {
+          "anyOf": [
+            {
+              "type": "integer"
             },
             {
               "type": "null"

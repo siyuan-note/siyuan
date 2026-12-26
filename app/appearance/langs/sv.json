@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "Läs upp kortens framsida automatiskt",
+	"flashcardSpeechRate": "Uppläsningshastighet",
 	"tabsPositionWrap": "Flikar på flera rader",
 	"flashcardManagement": "Hantering av minneskort",
 	"flashcardReviewCards": "Repetera minneskort",

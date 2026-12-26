@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "Lire automatiquement le recto des cartes à voix haute",
+	"flashcardSpeechRate": "Vitesse de lecture",
 	"tabsPositionWrap": "Onglets sur plusieurs lignes",
 	"flashcardManagement": "Gestion des cartes",
 	"flashcardReviewCards": "Réviser les cartes",

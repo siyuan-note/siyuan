@@ -81,6 +81,11 @@
   outline: none;
 }
 
+.card__v2-session ::highlight(flashcard-speech) {
+  background-color: var(--b3-highlight-current-background);
+  color: var(--b3-highlight-color);
+}
+
 .card__v2-session .block__icon:focus-visible {
   @include mixin.focus-ring(2px, -2px);
 }

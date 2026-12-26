@@ -58,6 +58,21 @@ const registerFlashcardReviewGroup = (tab: SettingTabBuilder) => {
         ],
     });
 
+    if (typeof window.speechSynthesis !== "undefined" && typeof SpeechSynthesisUtterance !== "undefined") {
+        group.switch("flashcard.autoRead", {
+            title: window.siyuan.languages.flashcardAutoRead,
+        });
+        group.select("flashcard.speechRate", {
+            title: window.siyuan.languages.flashcardSpeechRate,
+            options: [
+                {value: 0, label: window.siyuan.languages.default},
+                ...[50, 75, 100, 125, 150, 175, 200].map(value => ({
+                    value, label: (value / 100).toLocaleString(window.siyuan.config.appearance.lang) + "×",
+                })),
+            ],
+        });
+    }
+
     group.button({
         id: "openFlashcardSchedulingPresets",
         title: window.siyuan.languages.flashcardPreset,

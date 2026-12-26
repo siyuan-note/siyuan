@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "카드 앞면 자동으로 읽어주기",
+	"flashcardSpeechRate": "읽기 속도",
 	"tabsPositionWrap": "여러 줄 탭",
 	"flashcardManagement": "플래시카드 관리",
 	"flashcardReviewCards": "플래시카드 복습",

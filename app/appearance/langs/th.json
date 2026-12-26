@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "อ่านออกเสียงด้านหน้าบัตรโดยอัตโนมัติ",
+	"flashcardSpeechRate": "ความเร็วในการอ่าน",
 	"tabsPositionWrap": "แท็บหลายแถว",
 	"flashcardManagement": "การจัดการบัตรคำ",
 	"flashcardReviewCards": "ทบทวนบัตรคำ",

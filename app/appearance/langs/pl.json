@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "Automatycznie odczytuj przednią stronę fiszek",
+	"flashcardSpeechRate": "Szybkość czytania",
 	"tabsPositionWrap": "Karty w wielu wierszach",
 	"flashcardManagement": "Zarządzanie fiszkami",
 	"flashcardReviewCards": "Powtórz fiszki",

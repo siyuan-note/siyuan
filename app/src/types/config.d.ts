@@ -1201,6 +1201,10 @@ declare namespace Config {
         openMode: number;
         /** 本地复习评分按钮大小，0：大（默认），1：中，2：紧凑 */
         ratingButtonSize: number;
+        /** Automatically read the front during review. Defaults to false. Templates may enable autoplay or disable speech. */
+        autoRead: boolean;
+        /** Local speech speed in percent (50 to 200 in steps of 25). Zero uses the template rate or normal speed. */
+        speechRate: number;
         /**
          * Whether to enable blockquote card making
          */

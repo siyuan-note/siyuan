@@ -1682,6 +1682,9 @@ var SetSecrets = define[SetSecretsRequest, *SettingSecrets]("setSecrets", "/api/
 var SetVariables = define[SetVariablesRequest, *SettingVariables]("setVariables", "/api/setting/setVariables", AuthenticatedAccess|AdminAccess|WritableAccess, JSONBody, ResponseOptions{Setting: SettingWrite{Namespace: "variables", Merge: true}}, "POST")
 
 // SetFlashcard 使用与启动、导入相同的规范化规则；保留零张上限，非法记忆参数和权重恢复默认值。
+// autoRead 默认关闭，开启时在复习中自动朗读卡片正面，保留模板的自动播放和禁用设置。
+// speechRate 为本地朗读速度百分比，可选 50、75、100、125、150、175、200；默认 0 沿用模板速度，未设置模板速度时为原速。
+// 省略保留当前值，null 或不支持的速度恢复默认。客户端需支持语音合成。
 // ratingButtonSize 是本地复习评分按钮大小，0 为大（默认），1 为中，2 为紧凑。省略保留当前值，null 或越界值恢复默认。
 // showOtherImageMasks 仅为新建图片遮挡卡提供默认值，省略时保留当前偏好，null 恢复为 false。
 // reviewMode 仅接受 0、1、2，越界值回退 0。

@@ -288,6 +288,11 @@ func NormalizeFlashcard(flashcard *Flashcard) (*Flashcard, string) {
 	if flashcard.RatingButtonSize < 0 || flashcard.RatingButtonSize > 2 {
 		flashcard.RatingButtonSize = defaults.RatingButtonSize
 	}
+	switch flashcard.SpeechRate {
+	case 0, 50, 75, 100, 125, 150, 175, 200:
+	default:
+		flashcard.SpeechRate = defaults.SpeechRate
+	}
 	if flashcard.ReviewMode < 0 || flashcard.ReviewMode > 2 {
 		flashcard.ReviewMode = defaults.ReviewMode
 	}

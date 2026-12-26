@@ -7,7 +7,7 @@ import {runInNewContext} from "node:vm";
 import {createSourceFile, isVariableStatement, ModuleKind, ScriptTarget, transpileModule} from "../testSupport/typescript.mjs";
 import {getFlashcardLocateBlockID, isCurrentFlashcardLocateTarget, setFlashcardLocateBlockID} from "./flashcardLocate";
 import {escapeAriaLabel, escapeAttr, escapeHtml} from "../util/escape";
-import {removeHiddenFlashcardAnswers} from "./flashcardMode";
+import {getHiddenFlashcardAnswers} from "./flashcardMode";
 import {matchShortcut} from "../util/shortcut";
 import {flashcardV2CurrentCardShortcuts, getFlashcardV2ReviewShortcutAction} from "./flashcardV2State";
 
@@ -40,32 +40,30 @@ test("manual speech stops on a second click and reads only revealed answers", ()
         onend: () => void;
         constructor(readonly text: string) {}
     }
-    const spoken: Utterance[] = [];
+    const spoken: Array<Utterance & {rate?: number}> = [];
+    const flashcard = {autoRead: false, speechRate: 0};
     let stopped = 0;
     const playback = loadSurface({
-        flashcardV2SpeechText: loadSurface({removeHiddenFlashcardAnswers}, "flashcardV2SpeechText"),
+        flashcardV2SpeechText: loadSurface({getHiddenFlashcardAnswers, Node: {TEXT_NODE: 3}}, "flashcardV2SpeechText"),
         SpeechSynthesisUtterance: Utterance,
         window: {
-            siyuan: {config: {appearance: {lang: "en"}}},
+            siyuan: {config: {appearance: {lang: "en"}, flashcard}},
             speechSynthesis: {speak: (value: Utterance) => spoken.push(value), cancel: () => stopped++},
         },
     }, "prepareFlashcardV2Playback");
     let reveal = false;
     const surface = {classList: {contains: (name: string) => !reveal && name === "card__block--hidemark"}};
+    const text = (textContent: string) => ({nodeType: 3, textContent});
+    const mark = {childNodes: [text(" hidden mark")]};
+    const occlusion = {childNodes: [text(" hidden occlusion")]};
     const front = {
-        cloneNode() {
-            let mark = " hidden mark";
-            let occlusion = " hidden occlusion";
-            return {
-                get textContent() { return "Question" + mark + occlusion; },
-                querySelectorAll(selector: string) {
-                    if (selector === 'span[data-type~="mark"]') { return [{remove: () => { mark = ""; }}]; }
-                    return selector.includes("[inert]") ? [{remove: () => { occlusion = ""; }}] : [];
-                },
-            };
+        childNodes: [text("  Question   "), mark, occlusion],
+        querySelectorAll(selector: string) {
+            if (selector === 'span[data-type~="mark"]') { return [mark]; }
+            return selector.includes("[inert]") ? [occlusion] : [];
         },
     };
-    const back = {cloneNode: () => ({textContent: "", querySelectorAll: (): Element[] => []})};
+    const back = {childNodes: [] as Text[], querySelectorAll: (): Element[] => []};
     const controller = playback({template: {}}, surface, front, back, false);
     controller.speak("front");
     assert.equal(spoken[0].text, "Question");
@@ -80,6 +78,54 @@ test("manual speech stops on a second click and reads only revealed answers", ()
     reveal = true;
     controller.speak("back");
     assert.equal(spoken[2].text, "Question hidden mark");
+    controller.activate("front");
+    assert.equal(spoken.length, 3);
+    reveal = false;
+    flashcard.autoRead = true;
+    flashcard.speechRate = 150;
+    controller.activate("front");
+    assert.equal(spoken[3].text, "Question");
+    assert.equal(spoken[3].rate, 1.5);
+    controller.activate("back");
+    assert.equal(spoken.length, 4);
+    controller.speak("back");
+    assert.equal(spoken[4].rate, 1.5);
+    playback({template: {frontSpec: {tts: {enabled: false}}}}, surface, front, back, false).activate("front");
+    assert.equal(spoken.length, 5);
+    flashcard.autoRead = false;
+    flashcard.speechRate = 0;
+    playback({template: {frontSpec: {tts: {autoPlay: true, rate: 0.75}}}}, surface, front, back, false).activate("front");
+    assert.equal(spoken[5].rate, 0.75);
+});
+
+test("speech boundaries highlight visible text across formatting and clear on card changes", {
+    skip: !canRunBrowser, timeout: 45000,
+}, async () => {
+    const mode = transpileModule(readFileSync("src/card/flashcardMode.ts", "utf8"), {
+        compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2021},
+    }).outputText;
+    const result = await runBrowserCase(async ({mode, speech, playback}) => {
+        const exports = {} as typeof import("./flashcardMode");
+        new Function("exports", mode)(exports);
+        const read = new Function("getHiddenFlashcardAnswers", "return " + speech)(exports.getHiddenFlashcardAnswers);
+        let current: SpeechSynthesisUtterance;
+        const prepare = new Function("window", "flashcardV2SpeechText", "return " + playback)({
+            siyuan: {config: {flashcard: {autoRead: true}, appearance: {lang: "zh-CN"}}},
+            speechSynthesis: {cancel() {}, speak(value: SpeechSynthesisUtterance) { current = value; }},
+        }, read);
+        document.body.innerHTML = '<div class="card__block--hidemark"><p>  先读   主<b>动</b><span data-type="mark">答案</span>回忆</p></div>';
+        const surface = document.body.firstElementChild;
+        const controller = prepare({template: {}}, surface, surface.firstElementChild, document.createElement("div"), false);
+        controller.activate("front");
+        const boundary = () => current.onboundary(new SpeechSynthesisEvent("boundary", {utterance: current, charIndex: 3, charLength: 4}));
+        boundary();
+        const highlighted = Array.from(CSS.highlights.get("flashcard-speech")).join("");
+        controller.activate("back");
+        boundary();
+        return [current.text, highlighted, CSS.highlights.has("flashcard-speech")].join("|");
+    }, {mode, speech: loadSurface({}, "flashcardV2SpeechText").toString(),
+        playback: loadSurface({}, "prepareFlashcardV2Playback").toString()}, "", {show: false});
+    assert.equal(result.trim(), "先读 主动回忆|主动回忆|false");
 });
 
 test("document flashcards prepend nonempty plain and rich titles without assigning them a block ID", async () => {

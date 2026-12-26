@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "Автоматично озвучувати лицьовий бік карток",
+	"flashcardSpeechRate": "Швидкість озвучування",
 	"tabsPositionWrap": "Вкладки в кілька рядів",
 	"flashcardManagement": "Керування картками",
 	"flashcardReviewCards": "Повторити картки",

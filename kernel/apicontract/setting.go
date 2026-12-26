@@ -251,6 +251,8 @@ type SettingFlashcard struct {
 	DocumentNormalOrder        string  `json:"documentNormalOrder" api:"optional,nullable"`
 	DocumentReinforcementOrder string  `json:"documentReinforcementOrder" api:"optional,nullable"`
 	OpenMode                   int     `json:"openMode" api:"optional,nullable"`
+	AutoRead                   bool    `json:"autoRead" api:"optional,nullable"`
+	SpeechRate                 int     `json:"speechRate" api:"optional,nullable"`
 	RatingButtonSize           int     `json:"ratingButtonSize" api:"optional,nullable"`
 	NewCardLimit               int     `json:"newCardLimit" api:"optional,nullable"`
 	ReviewCardLimit            int     `json:"reviewCardLimit" api:"optional,nullable"`

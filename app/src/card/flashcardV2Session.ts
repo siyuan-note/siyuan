@@ -42,7 +42,7 @@ import {
     hasFlashcardAnswer,
     hideFlashcardAnswer,
     prepareFlashcardBlockReference,
-    removeHiddenFlashcardAnswers,
+    getHiddenFlashcardAnswers,
     shouldShowFlashcardRatingsImmediately,
     showFlashcardAnswer,
 } from "./flashcardMode";
@@ -815,20 +815,43 @@ const bindFlashcardSourcePath = (app: App, surface: HTMLElement) => {
 
 const flashcardV2SpeechText = (element: Element, surface: Element, model: IFlashcardV2RenderModel,
     spec?: IFlashcardV2RenderModel["template"]["frontSpec"]) => {
-    const clone = element.cloneNode(true) as Element;
-    removeHiddenFlashcardAnswers(clone, surface);
-    clone.querySelectorAll(".fn__none,.card__v2-multi-line-answer--hidden,[hidden],[inert],input,button,script,style,svg")
-        .forEach((item) => item.remove());
+    const hidden = getHiddenFlashcardAnswers(element, surface);
+    element.querySelectorAll(".fn__none,.card__v2-multi-line-answer--hidden,[hidden],[inert],input,button,script,style,svg")
+        .forEach((item) => hidden.add(item));
     if (spec?.tts?.fieldIDs?.length) {
         const blockIDs = new Set(model.references.filter((reference) =>
             reference.fieldID && spec.tts.fieldIDs.includes(reference.fieldID)).map((reference) => reference.entityID));
-        clone.querySelectorAll("[data-flashcard-reference]").forEach((reference) => {
+        element.querySelectorAll("[data-flashcard-reference]").forEach((reference) => {
             if (!blockIDs.has((reference as HTMLElement).dataset.flashcardReference)) {
-                reference.remove();
+                hidden.add(reference);
             }
         });
     }
-    return clone.textContent?.replace(/\s+/g, " ").trim() || "";
+    // 语音引擎返回的是合并空白后的字符位置。逐段记录原文偏移，跨格式朗读时也不选中隐藏答案。
+    let text = "";
+    let pendingSpace = false;
+    const parts: Array<{node: Text, start: number, end: number, offset: number}> = [];
+    const visit = (node: Node) => {
+        if (node.nodeType === Node.TEXT_NODE) {
+            const value = node.textContent;
+            for (const match of value.matchAll(/\s+|\S+/g)) {
+                if (/^\s/.test(match[0])) {
+                    pendingSpace = !!text;
+                    continue;
+                }
+                if (pendingSpace) {
+                    text += " ";
+                    pendingSpace = false;
+                }
+                parts.push({node: node as Text, start: text.length, end: text.length + match[0].length, offset: match.index});
+                text += match[0];
+            }
+        } else if (!hidden.has(node as Element)) {
+            node.childNodes.forEach(visit);
+        }
+    };
+    visit(element);
+    return {text, parts};
 };
 
 const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, surface: Element, front: Element, back: Element,
@@ -836,16 +859,25 @@ const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, surface: Ele
     const root = (side: "front" | "back") => side === "front" || specialFront ? front : back;
     const spec = (side: "front" | "back") => side === "front" ? model.template.frontSpec : model.template.backSpec;
     let active: SpeechSynthesisUtterance;
+    let highlight: Highlight;
+    const clearHighlight = () => {
+        if (highlight && CSS.highlights.get("flashcard-speech") === highlight) {
+            CSS.highlights.delete("flashcard-speech");
+        }
+        highlight = undefined;
+    };
     const stopSpeech = () => {
         if (active) {
             active = undefined;
+            clearHighlight();
             window.speechSynthesis.cancel();
         }
     };
     const speak = (side: "front" | "back", automatic: boolean) => {
         const tts = spec(side)?.tts;
+        const {autoRead, speechRate} = window.siyuan.config.flashcard;
         if (typeof window.speechSynthesis === "undefined" || typeof SpeechSynthesisUtterance === "undefined" ||
-            tts?.enabled === false || automatic && !tts?.autoPlay) {
+            tts?.enabled === false || automatic && !tts?.autoPlay && !(autoRead && side === "front")) {
             return;
         }
         if (!automatic && active) {
@@ -854,18 +886,44 @@ const prepareFlashcardV2Playback = (model: IFlashcardV2RenderModel, surface: Ele
         }
         const face = root(side);
         const speech = (element: Element) => flashcardV2SpeechText(element, surface, model, spec(side));
-        const text = speech(face) || (face === back ? speech(front) : "");
+        const current = speech(face);
+        const {text, parts} = !current.text && face === back ? speech(front) : current;
         if (!text) {
             return;
         }
         window.speechSynthesis.cancel();
         const utterance = new SpeechSynthesisUtterance(text);
         utterance.lang = tts?.lang?.slice(0, 35) || window.siyuan.config.appearance.lang;
-        utterance.rate = Math.min(2, Math.max(.5, tts?.rate || 1));
+        utterance.rate = Math.min(2, Math.max(.5, speechRate / 100 || tts?.rate || 1));
         utterance.pitch = Math.min(2, Math.max(.5, tts?.pitch || 1));
         active = utterance;
+        if (typeof Highlight !== "undefined" && CSS.highlights) {
+            utterance.onboundary = ({charIndex, charLength}) => {
+                if (active !== utterance) {
+                    return;
+                }
+                clearHighlight();
+                // 部分引擎只提供起始位置，此时只标记当前位置的完整字符。
+                const end = charIndex + (charLength || (text.codePointAt(charIndex) > 0xffff ? 2 : 1));
+                highlight = new Highlight();
+                for (const part of parts) {
+                    if (part.start >= end) {
+                        break;
+                    }
+                    if (part.end <= charIndex || !part.node.isConnected || part.node.length < part.offset + part.end - part.start) {
+                        continue;
+                    }
+                    const range = new Range();
+                    range.setStart(part.node, part.offset + Math.max(0, charIndex - part.start));
+                    range.setEnd(part.node, part.offset + Math.min(end, part.end) - part.start);
+                    highlight.add(range);
+                }
+                CSS.highlights.set("flashcard-speech", highlight);
+            };
+        }
         const finish = () => {
             if (active === utterance) {
+                clearHighlight();
                 active = undefined;
             }
         };

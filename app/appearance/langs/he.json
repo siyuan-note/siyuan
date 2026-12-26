@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "הקראה אוטומטית של הצד הקדמי של הכרטיסייה",
+	"flashcardSpeechRate": "מהירות ההקראה",
 	"tabsPositionWrap": "לשוניות במספר שורות",
 	"flashcardManagement": "ניהול כרטיסיות",
 	"flashcardReviewCards": "חזרה על כרטיסיות",

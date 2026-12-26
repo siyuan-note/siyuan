@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "Kartenvorderseite automatisch vorlesen",
+	"flashcardSpeechRate": "Vorlesegeschwindigkeit",
 	"tabsPositionWrap": "Mehrzeilige Tabs",
 	"flashcardManagement": "Karteikartenverwaltung",
 	"flashcardReviewCards": "Karteikarten wiederholen",

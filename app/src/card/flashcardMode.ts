@@ -85,12 +85,14 @@ export const hasFlashcardAnswer = (wysiwygElement: Element, config: FlashcardCre
     });
 };
 
-export const removeHiddenFlashcardAnswers = (copy: Element, surface: Element) => {
+export const getHiddenFlashcardAnswers = (face: Element, surface: Element) => {
+    const hidden = new Set<Element>();
     FLASHCARD_ANSWERS.forEach(([, className, selector]) => {
         if (surface.classList.contains(className)) {
-            copy.querySelectorAll(selector).forEach(answer => answer.remove());
+            face.querySelectorAll(selector).forEach(answer => hidden.add(answer));
         }
     });
+    return hidden;
 };
 
 export const shouldShowFlashcardRatingsImmediately = (hasProgressiveReveal: boolean, hasInternalAnswer: boolean,

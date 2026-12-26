@@ -1,4 +1,6 @@
 {
+	"flashcardAutoRead": "自动朗读卡片正面",
+	"flashcardSpeechRate": "朗读速度",
 	"tabsPositionWrap": "平铺页签",
 	"flashcardManagement": "闪卡管理",
 	"flashcardReviewCards": "复习闪卡",

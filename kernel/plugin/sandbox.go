@@ -52,12 +52,24 @@ const (
 )
 
 var (
-	// 请求时限由 siyuan.client.fetch 按请求设置；req.C() 默认 2 分钟的整体超时会截断更长的时限，因此关闭。
-	httpClient *req.Client = req.C().SetTimeout(0)
+	httpClient *req.Client = newLoopbackHTTPClient()
 
 	// fetchDefaultTimeout 是 siyuan.client.fetch 未指定 timeout 时的请求时限。
 	fetchDefaultTimeout = time.Minute
 )
+
+// newLoopbackHTTPClient 创建 siyuan.client.fetch 访问内核自身 API 所用的客户端。
+func newLoopbackHTTPClient() *req.Client {
+	// 请求时限由 siyuan.client.fetch 按请求设置；req.C() 默认 2 分钟的整体超时会截断更长的时限，因此关闭。
+	// 本机请求不需要压缩，否则内核先压缩、插件运行时再解压同一份数据。
+	client := req.C().SetTimeout(0).DisableCompression()
+	// 默认每个主机只保留 2 个空闲连接，并发请求结束后其余连接都被关闭，下一批请求又要重新建立。
+	client.GetTransport().MaxIdleConnsPerHost = 32
+	// 必须短于内核服务关闭连接的时限：尚未发出请求的连接为 10 秒，空闲连接为 60 秒。两端同时关闭连接时，刚发出的 POST 请求会失败且
+	// 不会自动重试。
+	client.GetTransport().IdleConnTimeout = 5 * time.Second
+	return client
+}
 
 type Promise struct {
 	Resolve func(reason any) error
@@ -501,14 +513,13 @@ func invokeFunction(callback func(rt *goja.Runtime, result *CallResult), rt *goj
 		return
 	}
 
-	result := resultJs.Export()
-	if isGoPromise(result) {
+	if isJsPromise(resultJs) {
 		if !async {
 			panic(fmt.Errorf("synchronous function returned a Promise"))
 		}
 		resultObj := resultJs.ToObject(rt)
 		if resultObj == nil {
-			callback(rt, &CallResult{Error: fmt.Errorf("expected promise object, got %T", result)})
+			callback(rt, &CallResult{Error: fmt.Errorf("expected promise object, got %T", resultJs)})
 			return
 		}
 
@@ -556,24 +567,9 @@ func invokeFunction(callback func(rt *goja.Runtime, result *CallResult), rt *goj
 	}
 }
 
-// isJsPromise checks if a goja.Value is a JavaScript Promise.
+// isJsPromise 判断 jsValue 是否为 Promise。只比较导出类型而不调用 Export：后者会深拷贝整个对象并执行其中的 getter。
 func isJsPromise(jsValue goja.Value) bool {
-	if jsValue == nil {
-		return false
-	}
-
-	goValue := jsValue.Export()
-	return isGoPromise(goValue)
-}
-
-// isGoPromise checks if a Go value is a *goja.Promise.
-func isGoPromise(goValue any) bool {
-	if goValue == nil {
-		return false
-	}
-
-	_, ok := goValue.(*goja.Promise)
-	return ok
+	return jsValue != nil && jsValue.ExportType() == reflect.TypeFor[*goja.Promise]()
 }
 
 // jsValueToBytes attempts to convert a goja.Value to a byte slice, supporting string, Buffer, ArrayBuffer, etc.

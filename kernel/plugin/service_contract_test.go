@@ -14,6 +14,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 	"time"
 
@@ -623,4 +624,236 @@ func TestPluginServiceFileConfinedToWorkspace(t *testing.T) {
 			t.Fatalf("unexpected status %d: %q", recorder.Code, recorder.Body.String())
 		}
 	})
+}
+
+func TestPluginServiceInvalidResponseFormat(t *testing.T) {
+	p, cancel := newServiceTestPlugin(t, `globalThis.siyuan={server:{private:{http:{handler:()=>({statusCode: "200"})}}}};`)
+	defer cancel()
+	c, _ := gin.CreateTestContext(httptest.NewRecorder())
+	c.Request = httptest.NewRequest("GET", "/plugin/private/"+p.Name+"/value", nil)
+	request, err := parseRequest(c)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if response, err := p.handleHttpRequest(c, request, AccessScopePrivate); response != nil || err == nil || !strings.Contains(err.Error(), "invalid response format") {
+		t.Fatalf("response = %+v, error = %v", response, err)
+	}
+}
+
+// 流还没有产生数据时，客户端应已收到响应头。
+func TestPluginServiceStreamResponseSendsHeadersFirst(t *testing.T) {
+	p, cancel := newServiceTestPlugin(t, `globalThis.siyuan={server:{private:{http:{handler:()=>({
+		statusCode: 201, body: {stream: {contentType: "text/event-stream", stream: new ReadableStream({})}},
+	})}}}};`)
+	defer cancel()
+	engine := gin.New()
+	engine.Any("/plugin/private/:name/*path", serviceTestHandler)
+	server := httptest.NewServer(engine)
+	defer server.Close()
+
+	ctx, stop := context.WithTimeout(context.Background(), 3*time.Second)
+	defer stop()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, server.URL+"/plugin/private/"+p.Name+"/events", nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		t.Fatalf("headers did not arrive before the first chunk: %v", err)
+	}
+	defer response.Body.Close()
+	if response.StatusCode != 201 || response.Header.Get("Content-Type") != "text/event-stream" {
+		t.Fatalf("stream response headers = %d %v", response.StatusCode, response.Header)
+	}
+}
+
+// startProxyTest 启动把全部请求代理到 upstream 的服务。
+func startProxyTest(t *testing.T, upstream string) (url string) {
+	t.Helper()
+	engine := gin.New()
+	engine.GET("/plugin/private/:name/*path", func(c *gin.Context) {
+		serviceTestWrite(c, pluginServiceHTTPResponse(nil, c, "test", &HttpResponse{StatusCode: 200, Body: &ResponseBody{Proxy: &ResponseProxy{URL: upstream}}}))
+	})
+	server := httptest.NewServer(engine)
+	t.Cleanup(server.Close)
+	return server.URL + "/plugin/private/test/proxy"
+}
+
+// 上游逐步产生的数据应立即转发，不能等到缓冲区写满或响应结束。
+func TestPluginServiceProxyForwardsChunksImmediately(t *testing.T) {
+	next := make(chan string)
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		w.(http.Flusher).Flush()
+		for chunk := range next {
+			io.WriteString(w, chunk)
+			w.(http.Flusher).Flush()
+		}
+	}))
+	defer upstream.Close()
+	stopUpstream := sync.OnceFunc(func() { close(next) })
+	defer stopUpstream()
+
+	ctx, stop := context.WithTimeout(context.Background(), 5*time.Second)
+	defer stop()
+	request, err := http.NewRequestWithContext(ctx, http.MethodGet, startProxyTest(t, upstream.URL), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	response, err := http.DefaultClient.Do(request)
+	if err != nil {
+		t.Fatalf("headers did not arrive before the first chunk: %v", err)
+	}
+	defer response.Body.Close()
+	for _, chunk := range []string{"data: 1\n\n", "data: 2\n\n"} {
+		next <- chunk
+		received := make([]byte, len(chunk))
+		if _, err = io.ReadFull(response.Body, received); err != nil || string(received) != chunk {
+			t.Fatalf("received %q, %v, want %q before the next chunk", received, err, chunk)
+		}
+	}
+	stopUpstream()
+	if rest, err := io.ReadAll(response.Body); err != nil || len(rest) != 0 {
+		t.Fatalf("proxied response ended with %q, %v", rest, err)
+	}
+}
+
+func TestPluginServiceProxyReusesConnections(t *testing.T) {
+	var connections sync.Map
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		connections.Store(r.RemoteAddr, true)
+		io.WriteString(w, "done")
+	}))
+	defer upstream.Close()
+	defer proxyHTTPClient.CloseIdleConnections()
+	target := startProxyTest(t, upstream.URL)
+	for range 10 {
+		response, err := http.Get(target)
+		if err != nil {
+			t.Fatal(err)
+		}
+		body, err := io.ReadAll(response.Body)
+		response.Body.Close()
+		if err != nil || string(body) != "done" {
+			t.Fatalf("proxied response = %q, %v", body, err)
+		}
+		time.Sleep(5 * time.Millisecond) // 读完响应体之后，连接稍后才放回空闲池
+	}
+	count := 0
+	connections.Range(func(any, any) bool { count++; return true })
+	if count > 3 {
+		t.Fatalf("10 sequential requests used %d upstream connections", count)
+	}
+}
+
+// HEAD 的响应头到达后上游可能仍在处理该请求，它的连接不能交给后续的请求。
+func TestPluginServiceProxyHeadDoesNotDelayNextRequest(t *testing.T) {
+	finished := make(chan struct{})
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodHead {
+			w.(http.Flusher).Flush()
+			<-finished
+			return
+		}
+		io.WriteString(w, "done")
+	}))
+	defer upstream.Close()
+	defer proxyHTTPClient.CloseIdleConnections()
+	engine := gin.New()
+	engine.Any("/proxy", func(c *gin.Context) {
+		writeProxyResponse(c, &ResponseProxy{URL: upstream.URL})
+	})
+	server := httptest.NewServer(engine)
+	defer server.Close()
+	defer close(finished) // 先结束仍在处理的请求，否则 Close 不会返回
+
+	client := &http.Client{Timeout: 3 * time.Second}
+	for range 3 {
+		response, err := client.Head(server.URL + "/proxy")
+		if err != nil {
+			t.Fatal(err)
+		}
+		response.Body.Close()
+		if response, err = client.Get(server.URL + "/proxy"); err != nil {
+			t.Fatalf("request after HEAD: %v", err)
+		}
+		body, err := io.ReadAll(response.Body)
+		response.Body.Close()
+		if err != nil || string(body) != "done" {
+			t.Fatalf("request after HEAD = %q, %v", body, err)
+		}
+	}
+}
+
+// HEAD 没有响应体，流应被取消，处理函数应立即返回，同一连接上的下一个请求不必等待。
+func TestPluginServiceHeadCancelsStream(t *testing.T) {
+	p, cancel := newServiceTestPlugin(t, `
+		globalThis.cancelled = 0;
+		globalThis.siyuan={server:{private:{http:{handler:()=>({statusCode: 200, body: {stream: {
+			contentType: "text/event-stream", stream: new ReadableStream({cancel() { cancelled++; }}),
+		}}})}}}};`)
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		w.(http.Flusher).Flush()
+		<-r.Context().Done()
+	}))
+	defer upstream.Close()
+	engine := gin.New()
+	engine.Any("/plugin/private/:name/*path", serviceTestHandler)
+	engine.Any("/proxy", func(c *gin.Context) {
+		writeProxyResponse(c, &ResponseProxy{URL: upstream.URL, Method: http.MethodGet})
+	})
+	server := httptest.NewServer(engine)
+	defer server.Close()
+	defer upstream.CloseClientConnections() // 失败时先结束仍在等待的请求，否则 Close 不会返回
+	defer cancel()
+
+	client := &http.Client{Timeout: 3 * time.Second, Transport: &http.Transport{MaxConnsPerHost: 1}}
+	defer client.CloseIdleConnections()
+	for _, path := range []string{"/plugin/private/" + p.Name + "/events", "/proxy"} {
+		for i := range 3 {
+			response, err := client.Head(server.URL + path)
+			if err != nil {
+				t.Fatalf("%s request %d: %v", path, i, err)
+			}
+			response.Body.Close()
+			if response.StatusCode != 200 || response.Header.Get("Content-Type") != "text/event-stream" {
+				t.Fatalf("%s response = %d %v", path, response.StatusCode, response.Header)
+			}
+		}
+	}
+	if cancelled := serviceTestEval(t, p, `cancelled`); cancelled != int64(3) {
+		t.Fatalf("%v of 3 streams were cancelled", cancelled)
+	}
+}
+
+// 没有声明 Content-Type 时仍由标准库根据第一块数据判断。
+func TestPluginServiceDetectsUndeclaredContentType(t *testing.T) {
+	p, cancel := newServiceTestPlugin(t, `globalThis.siyuan={server:{private:{http:{handler:()=>({statusCode: 200, body: {stream: {
+		stream: new ReadableStream({start(controller) { controller.enqueue("<!DOCTYPE html><p>text</p>"); controller.close(); }}),
+	}}})}}}};`)
+	defer cancel()
+	upstream := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header()["Content-Type"] = nil
+		w.(http.Flusher).Flush() // 长度未知
+		io.WriteString(w, "\x89PNG\x0D\x0A\x1A\x0A")
+	}))
+	defer upstream.Close()
+	engine := gin.New()
+	engine.Any("/plugin/private/:name/*path", serviceTestHandler)
+	server := httptest.NewServer(engine)
+	defer server.Close()
+	for url, want := range map[string]string{
+		server.URL + "/plugin/private/" + p.Name + "/page": "text/html; charset=utf-8",
+		startProxyTest(t, upstream.URL):                    "image/png",
+	} {
+		response, err := http.Get(url)
+		if err != nil {
+			t.Fatal(err)
+		}
+		response.Body.Close()
+		if got := response.Header.Get("Content-Type"); got != want {
+			t.Errorf("%s Content-Type = %q, want %q", url, got, want)
+		}
+	}
 }

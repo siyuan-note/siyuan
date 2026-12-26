@@ -106,7 +106,7 @@ type KernelPlugin struct {
 	storageWritesClosed bool
 
 	storageChangesMu sync.Mutex
-	storageChanges   map[string]<-chan struct{} // 存储路径（小写） -> 该路径上最后登记的修改的结束信号，见 changeStorage
+	storageChanges   map[string]*storageChange // 存储路径（小写） -> 该路径上最后登记的修改，见 changeStorage
 
 	state atomic.Int64 //  PluginState
 
@@ -124,6 +124,19 @@ type KernelPlugin struct {
 }
 
 func NewKernelPlugin(ctx context.Context, petal *model.Petal) *KernelPlugin {
+	// 插件运行期间一直持有 petal，去掉只供前端使用的代码以释放内存。传入的 petal 还可能用于接口响应，因此修改副本。
+	// 脚本可以通过 siyuan.plugin.i18n 写入界面文本，因此它也需要独立的副本。
+	kernelPetal := *petal
+	kernelPetal.JS, kernelPetal.CSS, kernelPetal.I18n = "", "", nil
+	i18n, err := json.Marshal(petal.I18n)
+	if err == nil {
+		err = json.Unmarshal(i18n, &kernelPetal.I18n)
+	}
+	if err != nil {
+		logging.LogErrorf("Failed to copy i18n for [%s]: %v", petal.Name, err)
+	}
+	petal = &kernelPetal
+
 	token, err := model.CreatePluginJWT(petal.Name)
 	if err != nil {
 		logging.LogErrorf("Failed to create plugin JWT for [%s]: %v", petal.Name, err)
@@ -975,7 +988,12 @@ func (p *KernelPlugin) invokeHook(name string) {
 
 // handleHttpRequest dispatches an HTTP request to the plugin's JS handler and returns the response.
 func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope AccessScope) (response *HttpResponse, err error) {
-	type handleResult FunctionResult[*HttpResponse]
+	type handleResult struct {
+		encoded []byte       // 响应对象的 JSON
+		raw     *[]byte      // response.body.raw.data，不经过 JSON
+		stream  *goja.Object // response.body.stream.stream，不经过 JSON
+		Error   error
+	}
 	done := make(chan *handleResult, 1)
 
 	runErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
@@ -1052,20 +1070,7 @@ func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope
 				return
 			}
 
-			response := HttpResponse{}
-			if unmarshalErr := json.Unmarshal(resultJson, &response); unmarshalErr != nil {
-				done <- &handleResult{Error: fmt.Errorf("invalid response format: %v", unmarshalErr)}
-				return
-			}
-
-			if raw != nil && response.Body != nil && response.Body.Raw != nil {
-				response.Body.Raw.Data = *raw
-			}
-			if stream != nil && response.Body != nil && response.Body.Stream != nil {
-				response.Body.Stream.Stream = stream
-			}
-
-			done <- &handleResult{Value: &response}
+			done <- &handleResult{encoded: resultJson, raw: raw, stream: stream}
 		}, rt, true, handler, handlerObj, jsRequest)
 		return
 	}, func(_ *goja.Runtime, _ any, err error) {
@@ -1081,9 +1086,21 @@ func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope
 	case result := <-done:
 		if result.Error != nil {
 			err = result.Error
-		} else {
-			response = result.Value
+			return
 		}
+		// 在请求的 goroutine 中解码，较大的响应不会在此期间占用事件循环。
+		decoded := &HttpResponse{}
+		if unmarshalErr := json.Unmarshal(result.encoded, decoded); unmarshalErr != nil {
+			err = fmt.Errorf("invalid response format: %v", unmarshalErr)
+			return
+		}
+		if result.raw != nil && decoded.Body != nil && decoded.Body.Raw != nil {
+			decoded.Body.Raw.Data = *result.raw
+		}
+		if result.stream != nil && decoded.Body != nil && decoded.Body.Stream != nil {
+			decoded.Body.Stream.Stream = result.stream
+		}
+		response = decoded
 	case <-c.Request.Context().Done():
 		// err = c.Request.Context().Err()
 	case <-p.context.Done():

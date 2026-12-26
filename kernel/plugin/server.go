@@ -224,11 +224,18 @@ func copyProxyHeaders(dst http.Header, src http.Header) {
 	}
 }
 
+// proxyHTTPClient 由全部代理响应共用。每个请求各建一个 Transport 时，读完的连接留在不会再被使用的空闲池中，既不能复用，也不会
+// 超时关闭。对内网地址的限制在建立连接时检查，复用的连接已经通过检查。
+var proxyHTTPClient = newProxyHTTPClient()
+
 func newProxyHTTPClient() *http.Client {
 	return &http.Client{
 		Transport: &http.Transport{
-			DialContext:        util.SSRFSafeDialer(30 * time.Second).DialContext,
-			DisableCompression: true,
+			DialContext:         util.SSRFSafeDialer(30 * time.Second).DialContext,
+			DisableCompression:  true,
+			MaxIdleConns:        100,
+			MaxIdleConnsPerHost: 16,
+			IdleConnTimeout:     30 * time.Second,
 		},
 		CheckRedirect: func(req *http.Request, via []*http.Request) error {
 			if len(via) >= 10 {
@@ -280,7 +287,12 @@ func writeProxyResponse(c *gin.Context, proxy *ResponseProxy) {
 		}
 	}
 
-	client := newProxyHTTPClient()
+	client := proxyHTTPClient
+	if method == http.MethodHead {
+		// HEAD 的响应头一到达，连接就回到空闲池，而上游可能仍在执行这次请求，复用该连接的下一个请求会一直等待它结束。
+		client = newProxyHTTPClient()
+		defer client.CloseIdleConnections()
+	}
 	resp, err := client.Do(req)
 	if err != nil {
 		c.String(http.StatusBadGateway, "proxy request failed: %s", err.Error())
@@ -290,12 +302,37 @@ func writeProxyResponse(c *gin.Context, proxy *ResponseProxy) {
 
 	copyProxyHeaders(c.Writer.Header(), resp.Header)
 	c.Writer.WriteHeader(resp.StatusCode)
-	if method == http.MethodHead {
+	if method == http.MethodHead || c.Request.Method == http.MethodHead {
 		return
 	}
-	if _, err = io.Copy(c.Writer, resp.Body); err != nil {
+	var writer io.Writer = c.Writer
+	if resp.ContentLength < 0 {
+		// 长度未知的响应可能是逐步产生的（例如 SSE），先发出响应头，之后每次写入都立即刷新，不等待缓冲区写满。
+		flushResponseHeader(c)
+		writer = flushWriter{c.Writer}
+	}
+	if _, err = io.Copy(writer, resp.Body); err != nil {
 		logging.LogWarnf("plugin proxy copy response failed: %s", err.Error())
 	}
+}
+
+// flushResponseHeader 在响应体产生之前发出响应头，使客户端可以开始处理响应。没有声明 Content-Type 时不提前发出，留待写入第一块数据时
+// 由标准库根据内容判断。
+func flushResponseHeader(c *gin.Context) {
+	if c.Writer.Header().Get("Content-Type") != "" {
+		c.Writer.Flush()
+	}
+}
+
+// flushWriter 在每次写入后立即刷新。
+type flushWriter struct {
+	writer gin.ResponseWriter
+}
+
+func (w flushWriter) Write(data []byte) (n int, err error) {
+	n, err = w.writer.Write(data)
+	w.writer.Flush()
+	return
 }
 
 // streamChunk 是从拉取一块数据的 Go 回调传给响应写入循环的一条消息：done 为真时表示流已经结束（err 非 nil
@@ -369,6 +406,7 @@ func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, respo
 		logging.LogErrorf("[plugin:%s] start response stream: %v", p.Name, runErr)
 		return
 	}
+	flushResponseHeader(c)
 
 	// cancelConsumer 让 reader 取消，不必等它自然读完，避免插件继续为无人读取的响应体生产数据；
 	// 写入循环的每一条退出路径（流自然结束之外）都要走这里，不止客户端断开连接那一条。
@@ -377,6 +415,11 @@ func (p *KernelPlugin) writeStreamResponse(c *gin.Context, statusCode int, respo
 			consumer.CancelOnVMThread(rt.NewTypeError(reason))
 			return nil, nil
 		}, nil)
+	}
+
+	if c.Request.Method == http.MethodHead {
+		cancelConsumer("HEAD response has no body")
+		return
 	}
 
 	pullNext()

@@ -683,3 +683,39 @@ func TestClientFetchReleasesConnectionWhenBodyIsNotRead(t *testing.T) {
 		t.Fatalf("%d responses released, want only the %d unreachable ones", got, count)
 	}
 }
+
+// 并发请求结束后保留的空闲连接应足以供下一批同样数量的请求复用；本机请求不协商压缩。
+func TestClientFetchReusesConnections(t *testing.T) {
+	const parallel, rounds = 20, 5
+	var connections, encodings sync.Map
+	var batch sync.WaitGroup
+	p := startClientFetchTest(t, func(w http.ResponseWriter, r *http.Request) {
+		connections.Store(r.RemoteAddr, true)
+		encodings.Store(r.Header.Get("Accept-Encoding"), true)
+		// 等待同一批请求全部到达，使它们同时占用各自的连接。
+		batch.Done()
+		batch.Wait()
+		io.WriteString(w, "done")
+	})
+	for range rounds {
+		batch.Add(parallel)
+		settled := runClientFetchScript(t, p, fmt.Sprintf(`
+			Promise.all(Array.from({length: %d}, async () => (await siyuan.client.fetch("/", {})).text()))
+				.then(() => settle(""), (e) => settle(String(e)));
+		`, parallel))
+		if reason := waitClientFetchSettled(t, settled); reason != "" {
+			t.Fatal(reason)
+		}
+		time.Sleep(20 * time.Millisecond) // 读完响应体之后，连接稍后才放回空闲池
+	}
+	count := func(m *sync.Map) (n int) {
+		m.Range(func(any, any) bool { n++; return true })
+		return
+	}
+	if got := count(&connections); got < parallel || got >= 2*parallel {
+		t.Fatalf("%d batches of %d requests used %d connections", rounds, parallel, got)
+	}
+	if _, identity := encodings.Load(""); !identity || count(&encodings) != 1 {
+		t.Fatal("loopback requests must not negotiate compression")
+	}
+}

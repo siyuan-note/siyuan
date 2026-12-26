@@ -242,3 +242,23 @@ func TestStopFinishesPendingHTTPRequest(t *testing.T) {
 		t.Fatalf("status = %d %s", recorder.Code, recorder.Body.String())
 	}
 }
+
+// 判断返回值是否为 Promise 时不能导出它，否则较大的结果会被多复制一次，getter 也会多执行一次。
+func TestResultIsExportedOnce(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, `
+		globalThis.reads = 0;
+		const result = () => ({get value() { return ++reads; }});
+		siyuan.rpc.bind("sync", result);
+		siyuan.rpc.bind("async", async () => result());
+	`)
+	for i, method := range []string{"sync", "async"} {
+		result, rpcError := p.callRpcMethod(context.Background(), method, nil)
+		if data, err := json.Marshal(result); rpcError != nil || err != nil || string(data) != fmt.Sprintf(`{"value":%d}`, i+1) {
+			t.Errorf("%s result = %s, %v, %+v", method, data, err, rpcError)
+		}
+	}
+	if reads := evalRuntimeTest(t, p, `String(reads)`); reads != "2" {
+		t.Errorf("getter ran %s times for 2 calls", reads)
+	}
+}

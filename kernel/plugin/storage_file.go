@@ -14,9 +14,19 @@ import (
 	"github.com/siyuan-note/filelock"
 )
 
+// storageChange 是一次已登记且尚未结束的存储修改，见 changeStorage。
+type storageChange struct {
+	abs         string
+	change      func() error
+	settles     []func(err error) // 按调用顺序排列，被替换的写入与替换它的写入一起结束
+	replaceable bool              // 尚未开始的写入，之后对同一文件的写入可以直接替换它
+	finished    chan struct{}
+}
+
 // changeStorage 登记对存储路径 abs 的一次修改并立即返回，change 在后台执行，结束后以其结果调用一次 settle。涉及同一路径或其
-// 上级目录的修改按登记顺序依次执行，否则先调用的写入可能覆盖后调用的写入；互不相关的修改并行执行。tree 表示修改会影响 abs 之下的
-// 全部路径，需要同时等待它们先前的修改结束。
+// 上级目录的修改按登记顺序依次执行，否则先调用的写入可能覆盖后调用的写入；互不相关的修改并行执行。tree 为 true 表示修改会影响 abs
+// 之下的全部路径，需要同时等待它们先前的修改结束；为 false 表示写入 abs 的全部内容，可以替换对同一文件尚未开始的写入，连续保存同一
+// 文件时不必逐次写盘。
 func (p *KernelPlugin) changeStorage(abs string, tree bool, change func() error, settle func(err error)) error {
 	finishWrite, err := p.beginStorageWrite()
 	if err != nil {
@@ -25,41 +35,55 @@ func (p *KernelPlugin) changeStorage(abs string, tree bool, change func() error,
 
 	// 部分文件系统不区分大小写，统一按小写比较；区分大小写时只是多等待仅大小写不同的路径。
 	root, key := strings.ToLower(p.storageDir), strings.ToLower(abs)
-	finished := make(chan struct{})
 	var preceding []<-chan struct{}
 
 	p.storageChangesMu.Lock()
+	defer p.storageChangesMu.Unlock()
+	if latest := p.storageChanges[key]; !tree && latest != nil && latest.replaceable && latest.abs == abs {
+		latest.change = change
+		latest.settles = append(latest.settles, settle)
+		finishWrite()
+		return nil
+	}
 	for path := key; len(path) > len(root); path = filepath.Dir(path) {
 		if earlier, ok := p.storageChanges[path]; ok {
-			preceding = append(preceding, earlier)
+			preceding = append(preceding, earlier.finished)
 		}
 	}
 	if tree {
 		for path, earlier := range p.storageChanges {
 			if strings.HasPrefix(path, key+string(filepath.Separator)) {
-				preceding = append(preceding, earlier)
+				earlier.replaceable = false // 之后的写入必须在本次修改之后执行，不能提前到先前的写入中
+				preceding = append(preceding, earlier.finished)
 			}
 		}
 	}
 	if p.storageChanges == nil {
-		p.storageChanges = map[string]<-chan struct{}{}
+		p.storageChanges = map[string]*storageChange{}
 	}
-	p.storageChanges[key] = finished
-	p.storageChangesMu.Unlock()
+	current := &storageChange{abs: abs, change: change, settles: []func(err error){settle}, replaceable: !tree, finished: make(chan struct{})}
+	p.storageChanges[key] = current
 
 	go func() {
 		defer finishWrite()
 		for _, earlier := range preceding {
 			<-earlier
 		}
-		settle(runStorageChange(change))
+		p.storageChangesMu.Lock()
+		current.replaceable = false
+		p.storageChangesMu.Unlock()
+
+		err := runStorageChange(current.change)
+		for _, settle := range current.settles {
+			settle(err)
+		}
 
 		p.storageChangesMu.Lock()
-		if p.storageChanges[key] == finished {
+		if p.storageChanges[key] == current {
 			delete(p.storageChanges, key)
 		}
 		p.storageChangesMu.Unlock()
-		close(finished)
+		close(current.finished)
 	}()
 	return nil
 }

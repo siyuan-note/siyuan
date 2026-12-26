@@ -246,6 +246,7 @@ func loadPetals(frontend string, isPublish, isKernel bool, names []string) (ret 
 
 	var petalNames []string
 	petals := getPetals()
+	pluginDirs := bazaar.ListInstalledPluginDirs()
 	for _, petal := range petals {
 		if names != nil {
 			if _, ok := selected[petal.Name]; !ok {
@@ -253,7 +254,7 @@ func loadPetals(frontend string, isPublish, isKernel bool, names []string) (ret 
 			}
 		}
 		found, version, displayName, incompatible, disabledInPublish, disallowInstall, kernelIncompatible :=
-			bazaar.ParseInstalledPlugin(petal.Name, frontend)
+			bazaar.ParseInstalledPluginIn(pluginDirs, petal.Name, frontend)
 		if !found {
 			logging.LogWarnf("plugin [%s] manifest is invalid, skip loading", petal.Name)
 			continue
@@ -295,6 +296,8 @@ func loadPetals(frontend string, isPublish, isKernel bool, names []string) (ret 
 			if !loadPluginPublishCode(petal) {
 				continue
 			}
+		} else if isKernel {
+			loadKernelCode(petal)
 		} else {
 			loadCode(petal)
 		}
@@ -328,16 +331,7 @@ func loadCode(petal *Petal) {
 	}
 	petal.JS = string(data)
 
-	kernelJsPath := filepath.Join(pluginDir, "kernel.js")
-	if filelock.IsExist(kernelJsPath) {
-		data, err = filelock.ReadFile(kernelJsPath)
-		if err != nil {
-			logging.LogErrorf("read plugin [%s] kernel.js failed: %s", petal.Name, err)
-		} else {
-			petal.Kernel.JS = string(data)
-			petal.Kernel.Existed = true
-		}
-	}
+	loadKernelJS(petal, pluginDir)
 
 	cssPath := filepath.Join(pluginDir, "index.css")
 	if filelock.IsExist(cssPath) {
@@ -349,6 +343,39 @@ func loadCode(petal *Petal) {
 		}
 	}
 
+	loadI18n(petal, pluginDir)
+}
+
+// loadKernelCode 只读取内核插件运行所需的 kernel.js 与 i18n，不读取可能有数 MB 的前端代码。与 loadCode 一致，缺少 index.js 的
+// 插件视为不完整，不加载。
+func loadKernelCode(petal *Petal) {
+	pluginDir := filepath.Join(util.DataDir, "plugins", petal.Name)
+	if !filelock.IsExist(filepath.Join(pluginDir, "index.js")) {
+		logging.LogErrorf("plugin [%s] index.js not found", petal.Name)
+		return
+	}
+	if loadKernelJS(petal, pluginDir); petal.Kernel.Existed {
+		loadI18n(petal, pluginDir)
+	}
+}
+
+// loadKernelJS 读取插件的 kernel.js，不存在时保持 petal 不变。
+func loadKernelJS(petal *Petal, pluginDir string) {
+	kernelJsPath := filepath.Join(pluginDir, "kernel.js")
+	if !filelock.IsExist(kernelJsPath) {
+		return
+	}
+	data, err := filelock.ReadFile(kernelJsPath)
+	if err != nil {
+		logging.LogErrorf("read plugin [%s] kernel.js failed: %s", petal.Name, err)
+		return
+	}
+	petal.Kernel.JS = string(data)
+	petal.Kernel.Existed = true
+}
+
+// loadI18n 读取插件的界面文本，按当前语言、英文、简体中文的顺序选取文件。
+func loadI18n(petal *Petal, pluginDir string) {
 	i18nDir := filepath.Join(pluginDir, "i18n")
 	if gulu.File.IsDir(i18nDir) {
 		langJSONs, readErr := os.ReadDir(i18nDir)
@@ -392,7 +419,7 @@ func loadCode(petal *Petal) {
 
 				langFilePath := filepath.Join(i18nDir, preferredLang)
 				if gulu.File.IsExist(langFilePath) {
-					data, err = filelock.ReadFile(langFilePath)
+					data, err := filelock.ReadFile(langFilePath)
 					if err != nil {
 						logging.LogErrorf("read plugin [%s] i18n failed: %s", petal.Name, err)
 					} else {

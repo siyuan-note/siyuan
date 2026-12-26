@@ -5,6 +5,7 @@
 package plugin
 
 import (
+	"context"
 	"os"
 	"path/filepath"
 	"strings"
@@ -59,5 +60,27 @@ func TestOptionalLifecycleHooks(t *testing.T) {
 				t.Fatalf("lifecycle error logged=%v, want %v", found, test.wantError)
 			}
 		})
+	}
+}
+
+// 运行期间只保留内核需要的代码；传入的 petal 还用于接口响应，不能修改。
+func TestNewKernelPluginDropsFrontendCode(t *testing.T) {
+	petal := &model.Petal{Name: "example", JS: "index", CSS: "style", I18n: map[string]any{"key": "text", "group": map[string]any{"key": "nested"}},
+		Kernel: model.KernelPetal{JS: "kernel", Existed: true}}
+	p := NewKernelPlugin(context.Background(), petal)
+	if p.JS != "" || p.CSS != "" {
+		t.Error("frontend code is still referenced")
+	}
+	if p.Name != "example" || p.Kernel != petal.Kernel || p.I18n["key"] != "text" {
+		t.Errorf("kernel plugin = %+v", p.Petal)
+	}
+	// 脚本可以修改 siyuan.plugin.i18n。
+	p.I18n["key"] = "changed"
+	p.I18n["group"].(map[string]any)["key"] = "changed"
+	if petal.JS != "index" || petal.CSS != "style" || petal.I18n["key"] != "text" || petal.I18n["group"].(map[string]any)["key"] != "nested" {
+		t.Errorf("the caller's petal was changed: %+v", petal)
+	}
+	if p = NewKernelPlugin(context.Background(), &model.Petal{Name: "example"}); p.I18n != nil {
+		t.Errorf("missing i18n = %v", p.I18n)
 	}
 }

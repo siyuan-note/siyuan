@@ -5,14 +5,17 @@
 package plugin
 
 import (
+	"errors"
 	"fmt"
 	"os"
 	"path/filepath"
+	"runtime"
 	"slices"
 	"strings"
 	"sync"
 	"testing"
 	"time"
+	"weak"
 
 	"github.com/dop251/goja"
 	"github.com/siyuan-note/filelock"
@@ -270,5 +273,86 @@ func TestStorageChangesOnUnrelatedPathsRunInParallel(t *testing.T) {
 	close(gates["other1"])
 	close(gates["dir/b3"])
 	close(gates["directory4"])
+	p.storageWrites.Wait()
+}
+
+// 对同一文件尚未开始的写入由之后的写入替换，每次调用仍按顺序得到结果；中间有删除时不能提前到删除之前。
+func TestStorageWritesReplaceWaitingWrites(t *testing.T) {
+	p := &KernelPlugin{storageDir: t.TempDir()}
+	var mu sync.Mutex
+	var ran, settled []string
+	failure := errors.New("write failed")
+	register := func(name string, tree bool, label string, change func() error) {
+		t.Helper()
+		if err := p.changeStorage(filepath.Join(p.storageDir, filepath.FromSlash(name)), tree, func() error {
+			mu.Lock()
+			ran = append(ran, label)
+			mu.Unlock()
+			if change != nil {
+				return change()
+			}
+			return nil
+		}, func(err error) {
+			if err != nil {
+				label += "!"
+			}
+			mu.Lock()
+			settled = append(settled, label)
+			mu.Unlock()
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	started, gate := make(chan struct{}), make(chan struct{})
+	register("dir/a", false, "1", func() error { close(started); <-gate; return nil })
+	<-started // 已经开始的写入不能替换
+	register("dir/a", false, "2", nil)
+	register("dir/a", false, "3", nil)
+	register("dir/a", false, "4", func() error { return failure })
+	register("dir", true, "remove", nil)
+	register("dir/a", false, "5", nil)
+	register("dir/a", false, "6", nil)
+	register("dir/a", true, "remove file", nil)
+	register("dir/a", false, "7", nil)
+	register("dir/A", false, "other case", nil) // 区分大小写时是另一个文件
+	register("dir/a", false, "8", nil)
+	close(gate)
+	p.storageWrites.Wait()
+
+	if got, want := strings.Join(ran, ","), "1,4,remove,6,remove file,7,other case,8"; got != want {
+		t.Errorf("ran %s, want %s", got, want)
+	}
+	if got, want := strings.Join(settled, ","), "1,2!,3!,4!,remove,5,6,remove file,7,other case,8"; got != want {
+		t.Errorf("settled %s, want %s", got, want)
+	}
+	if len(p.storageChanges) != 0 {
+		t.Errorf("%d finished changes are still tracked", len(p.storageChanges))
+	}
+}
+
+// 等待中的修改不能使已经完成的写入继续占用内存。
+func TestFinishedStorageWritesReleaseContent(t *testing.T) {
+	p := &KernelPlugin{storageDir: t.TempDir()}
+	gate := make(chan struct{})
+	register := func(name string, tree bool, change func() error) <-chan struct{} {
+		t.Helper()
+		settled := make(chan struct{})
+		if err := p.changeStorage(filepath.Join(p.storageDir, "dir", name), tree, change, func(error) { close(settled) }); err != nil {
+			t.Fatal(err)
+		}
+		return settled
+	}
+	register("slow", false, func() error { <-gate; return nil })
+	var released weak.Pointer[[1 << 16]byte]
+	write := func() func() error {
+		content := new([1 << 16]byte)
+		released = weak.Make(content)
+		return func() error { content[0]++; return nil }
+	}
+	written := register("finished", false, write())
+	register("", true, func() error { return nil }) // 等待上面两次写入
+	<-written
+	waitRuntimeTest(t, "content of the finished write", func() bool { runtime.GC(); return released.Value() == nil })
+	close(gate)
 	p.storageWrites.Wait()
 }

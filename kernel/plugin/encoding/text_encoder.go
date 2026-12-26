@@ -1,11 +1,12 @@
 // 本文件移植自 https://github.com/grafana/sobek-webapi-encoding 的 encoding/text_encoder.go（提交 5785852a34），
 // 按 Apache License 2.0 使用，许可证全文见同目录 LICENSE。
-// 修改：以 github.com/dop251/goja 替换 github.com/grafana/sobek。
+// 修改：以 github.com/dop251/goja 替换 github.com/grafana/sobek；合法的 UTF-8 不经过编码器。
 
 package encoding
 
 import (
 	"errors"
+	"unicode/utf8"
 
 	"golang.org/x/text/encoding"
 	"golang.org/x/text/encoding/unicode"
@@ -36,6 +37,11 @@ func NewTextEncoder() *TextEncoder {
 func (te *TextEncoder) Encode(text string) ([]byte, error) {
 	if te.encoder == nil {
 		return nil, errors.New("encoding not set")
+	}
+
+	// 合法的 UTF-8 编码后保持不变，其余交给编码器替换无效序列。
+	if utf8.ValidString(text) {
+		return []byte(text), nil
 	}
 
 	enc := te.encoder.NewEncoder()

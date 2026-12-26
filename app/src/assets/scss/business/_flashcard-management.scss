@@ -59,8 +59,24 @@
   --flashcard-management-surface: var(--b3-theme-surface, Canvas);
 }
 
+.card__manage-sections {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: inherit;
+  overflow: auto;
+
+  &:not([hidden]) {
+    display: grid;
+  }
+}
+
 .card__manage-sidebar {
   grid-template-columns: minmax(0, 1fr);
+
+  > label {
+    border-block-start: 1px solid var(--b3-border-color);
+    padding-block-start: 6px;
+  }
 
   .card__manage-decks,
   .card__manage-statuses,
@@ -393,6 +409,10 @@
 }
 
 @container flashcard-management (min-width: 721px) {
+  .card__manage-sections {
+    padding-inline-start: 10px;
+  }
+
   :root[data-ui-density="compact"] .card__manage-workspace {
     grid-template-columns: 15.5rem minmax(0, 1fr);
   }
@@ -735,8 +755,11 @@
   .card__manage-sidebar {
     --card-compact-sidebar: 1;
     gap: 4px;
-    max-block-size: 32dvh;
+    // 横屏时为固定的卡包标题和下方的列表项保留空间。
+    max-block-size: max(32dvh, 9em);
+  }
 
+  .card__manage-sections {
     &:not([data-stack-sections]) {
       grid-template-columns: repeat(3, minmax(0, 1fr));
 
@@ -759,14 +782,13 @@
         }
       }
 
-      > [data-section-panel],
-      > label {
+      > [data-section-panel] {
         grid-column: 1 / -1;
       }
     }
   }
 
-  .card__manage-section[aria-expanded="true"] {
+  .card__manage-sections .card__manage-section[aria-expanded="true"] {
     color: var(--b3-theme-primary-text, var(--b3-theme-primary));
     background: var(--b3-list-hover);
   }

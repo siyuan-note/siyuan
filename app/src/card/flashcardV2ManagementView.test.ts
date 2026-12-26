@@ -459,6 +459,8 @@ test("deck settings stay visible while toggling and scrolling the four filter se
             management.style.width = width + "px";
             bind(management, lang, {siyuan: {config: {readonly: false}}}, identity, identity);
             const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar");
+            const groups = sidebar.querySelector<HTMLElement>(".card__manage-sections");
+            const parent = sidebar.querySelector<HTMLButtonElement>("[data-groups-toggle]");
             const gear = sidebar.querySelector<HTMLButtonElement>('[data-type="deckSettings"]');
             const toggle = sidebar.querySelector<HTMLButtonElement>("[data-section-toggle-all]");
             const sections = [...sidebar.querySelectorAll<HTMLButtonElement>("[data-section-toggle]")];
@@ -482,11 +484,16 @@ test("deck settings stay visible while toggling and scrolling the four filter se
                 toggle.click();
             }
             check(4);
-            sidebar.scrollTop = sidebar.scrollHeight;
+            groups.scrollTop = groups.scrollHeight;
             const bounds = sidebar.getBoundingClientRect();
+            const listBottom = Math.min(bounds.bottom, groups.getBoundingClientRect().bottom);
+            if (listBottom - sections[0].parentElement.getBoundingClientRect().bottom < 28) {
+                throw Error("No space for sidebar items below the sticky deck header at " + width +
+                    ": " + groups.clientHeight + "px for groups, " + gear.offsetHeight + "px for the gear");
+            }
             for (const button of [gear, toggle]) {
                 const rect = button.getBoundingClientRect();
-                if (!sidebar.scrollTop || !rect.width || rect.top < bounds.top || rect.bottom > bounds.bottom ||
+                if (!groups.scrollTop || !rect.width || rect.top < bounds.top || rect.bottom > bounds.bottom ||
                     rect.right > bounds.right || getComputedStyle(button).opacity === "0") {
                     throw Error("Hidden sidebar action at " + width);
                 }
@@ -497,8 +504,20 @@ test("deck settings stay visible while toggling and scrolling the four filter se
             check(4);
             sections[2].click();
             check(3);
+            parent.click();
+            if (groups.offsetHeight || parent.getAttribute("aria-expanded") !== "false" ||
+                !sidebar.querySelector("label").offsetHeight || groups.contains(toggle)) {
+                throw Error("Folding groups should leave the global toggle and source grouping visible");
+            }
+            parent.click();
+            check(3);
+            if (sections[2].getAttribute("aria-expanded") !== "false" || parent.getAttribute("aria-expanded") !== "true") {
+                throw Error("Folding lost the individual section states");
+            }
+            parent.click();
             toggle.click();
             check(4);
+            if (!groups.offsetHeight) { throw Error("Expand all did not open the group"); }
             bind(management, lang, {siyuan: {config: {readonly: true}}}, identity, identity);
             if (management.querySelector('[data-type="deckSettings"]') || !management.querySelector("[data-section-toggle-all]")) {
                 throw Error("Unexpected read-only controls");
@@ -513,7 +532,9 @@ test("deck settings stay visible while toggling and scrolling the four filter se
             ${section}
             const html = ["decks", "status", "flags", "tags"].map(key => section(key, key, "<div style='height:150px'></div>",
                 key === "status" ? undefined : {type: key === "decks" ? "deckSettings" : key, label: key})).join("");
-            management.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar">' + html + '</aside></div>';
+            management.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar">' + groupsHeader +
+                '<div class="card__manage-sections" id="test">' + html + '</div><label class="card__v2-checkbox"><input type="checkbox"><span>' +
+                lang.flashcardGroupBySource + '</span></label></aside></div>';
             ${binding}
             updateSections();
         `, {compilerOptions: {target: ScriptTarget.ES2021}}).outputText,
@@ -521,7 +542,7 @@ test("deck settings stay visible while toggling and scrolling the four filter se
         mobileCSS: styles("mobile"),
         dark: readFileSync("appearance/themes/midnight/theme.css", "utf8"),
         light: readFileSync("appearance/themes/daylight/theme.css", "utf8"),
-    }, styles("base"), {show: false, width: 1200});
+    }, styles("base"), {show: false, width: 1200, height: 320});
     assert.equal(result.trim(), "ok");
 });
 
@@ -539,10 +560,11 @@ test("status and flag filters keep their counts visible across sidebar layouts",
         const style = document.head.appendChild(document.createElement("style"));
         const view = document.body.appendChild(document.createElement("div"));
         view.className = "card__v2-management";
-        view.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar"><div data-section-panel="status">' +
+        view.innerHTML = '<div class="card__manage-workspace"><aside class="card__manage-sidebar">' +
+            '<div class="card__manage-sections" data-stack-sections><div data-section-panel="status">' +
             '<div class="card__manage-statuses">' + data.buttons + '</div></div><div class="card__manage-flags">' +
             '<button type="button" class="b3-button b3-button--text" data-type="managementFlagFilter"><svg></svg><span>旗标</span><small></small></button>'.repeat(8) +
-            "</div></aside></div>";
+            "</div></div></aside></div>";
         const buttons = Array.from(view.querySelectorAll<HTMLButtonElement>('[data-type="stateShortcut"]'));
         const flags = Array.from(view.querySelectorAll<HTMLButtonElement>('[data-type="managementFlagFilter"]'));
         view.querySelectorAll("small").forEach(count => count.textContent = "≥1,234");

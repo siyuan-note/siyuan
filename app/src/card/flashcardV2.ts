@@ -2713,6 +2713,7 @@ interface IFlashcardManagementDialog {
     layout?: "table" | "gallery";
     showAnswer?: boolean;
     expandedTags?: Set<string>;
+    groupsCollapsed?: boolean;
     collapsedSections?: Set<string>;
     compactSection?: string;
     compactCollapsedSections?: Set<string>;
@@ -3086,8 +3087,12 @@ const openFlashcardV2ReviewSetCards = (reviewSetID: string, name: string, offset
 <button type="button" class="b3-button b3-button--text card__manage-section" data-section-toggle="${key}" aria-controls="${sidebarID}-${key}">
 <svg aria-hidden="true"><use xlink:href="#iconRight"></use></svg><span>${escapeHtml(title)}</span></button>
 ${settings && !window.siyuan.config.readonly ? `<button type="button" data-type="${settings.type}" class="block__icon block__icon--show block__icon--touch ariaLabel" aria-label="${escapeAttr(settings.label)}"><svg aria-hidden="true"><use xlink:href="#iconSettings"></use></svg></button>` : ""}
-${key === "decks" ? "<button type=\"button\" data-section-toggle-all class=\"block__icon block__icon--show block__icon--touch ariaLabel\"><svg aria-hidden=\"true\"><use></use></svg></button>" : ""}
 </div><div id="${sidebarID}-${key}" data-section-panel="${key}">${contents}</div>`;
+            const groupsHeader = `<div class="card__manage-section-header">
+<button type="button" class="b3-button b3-button--text card__manage-section" data-groups-toggle aria-controls="${sidebarID}">
+<svg aria-hidden="true"><use xlink:href="#iconRight"></use></svg><span>${escapeHtml(lang.groups)}</span></button>
+<button type="button" data-section-toggle-all aria-controls="${sidebarID}" class="block__icon block__icon--show block__icon--touch ariaLabel"><svg aria-hidden="true"><use></use></svg></button>
+</div>`;
             const content = `<div class="b3-dialog__content fn__flex-column card__v2-management" data-card-layout="${owner.layout || "table"}" data-answer-visible="${owner.showAnswer}">
 <div class="card__v2-management-toolbar">
 <div class="card__v2-management-tools">
@@ -3135,6 +3140,8 @@ ${escapeHtml(String(label))}<svg aria-label="${escapeAttr(lang.remove)}"><use xl
 ${filters.buried === "true" ? `<div class="b3-label__text">${window.siyuan.languages.flashcardBuriedCardsTip}</div>` : ""}
 <div class="card__manage-workspace">
 <aside class="card__manage-sidebar">
+${groupsHeader}
+<div class="card__manage-sections" id="${sidebarID}">
 ${section("decks", lang.flashcardReviewSet, `<div class="card__manage-decks" data-management-decks role="group" aria-label="${escapeAttr(lang.flashcardReviewSet)}"></div>`, {type: "deckSettings", label: lang.flashcardManageDecks})}
 ${section("status", lang.cardStatus, `<div class="card__manage-statuses">${managementStateShortcuts(filters)}</div>`)}
 ${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.from({length: 8}, (_, flag) => {
@@ -3142,6 +3149,7 @@ ${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.
         return `<button data-type="managementFlagFilter" data-flag="${flag}" type="button" class="b3-button b3-button--text" aria-pressed="${filters.flag === String(flag)}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}"><svg aria-hidden="true"${flashcardFlagStyle(flag)}><use xlink:href="#${flashcardV2FlagIcon(flag)}"></use></svg><span>${escapeHtml(label)}</span><small data-sidebar-count="flag:${flag}"></small></button>`;
     }).join("")}</div>`, {type: "flagDefinitions", label: lang.flashcardFlagSettings})}
 ${section("tags", lang.tag, managementOptions.tags.length ? renderFlashcardManagementTagTree(managementOptions.tags, selection, owner.expandedTags, lang.tag) : `<span class="ft__on-surface">${escapeHtml(lang.emptyContent)}</span>`, {type: "tagDefinitions", label: lang.flashcardTagSettings})}
+</div>
 <label class="card__v2-checkbox"><input data-type="group" type="checkbox"${grouped ? " checked" : ""}><span>${escapeHtml(lang.flashcardGroupBySource)}</span></label>
 </aside>
 <div class="card__v2-management-content">
@@ -3249,15 +3257,19 @@ ${escapeHtml(lang.more)}</button></li></ul>
             };
             updateSidebarCounts(cards);
             const sidebar = management.querySelector<HTMLElement>(".card__manage-sidebar");
-            const sectionButtons = sidebar.querySelectorAll<HTMLButtonElement>("[data-section-toggle]");
+            const groupsToggle = sidebar.querySelector<HTMLButtonElement>("[data-groups-toggle]");
+            const groups = sidebar.querySelector<HTMLElement>(".card__manage-sections");
+            const sectionButtons = groups.querySelectorAll<HTMLButtonElement>("[data-section-toggle]");
             const compactSidebar = () => getComputedStyle(sidebar).getPropertyValue("--card-compact-sidebar").trim() === "1";
             const toggleAll = sidebar.querySelector<HTMLButtonElement>("[data-section-toggle-all]");
             let allExpanded = false;
             const updateSections = () => {
                 const compact = compactSidebar();
                 const collapsed = compact ? owner.compactCollapsedSections : owner.collapsedSections;
-                sidebar.toggleAttribute("data-stack-sections", compact && !!collapsed);
-                allExpanded = true;
+                groups.hidden = !!owner.groupsCollapsed;
+                groupsToggle.setAttribute("aria-expanded", String(!groups.hidden));
+                groups.toggleAttribute("data-stack-sections", compact && !!collapsed);
+                allExpanded = !groups.hidden;
                 sectionButtons.forEach(button => {
                     const key = button.dataset.sectionToggle;
                     const expanded = collapsed ? !collapsed.has(key) : owner.compactSection === key;
@@ -3268,7 +3280,12 @@ ${escapeHtml(lang.more)}</button></li></ul>
                 toggleAll.setAttribute("aria-label", allExpanded ? lang.foldAll : lang.expandAll);
                 toggleAll.querySelector("use").setAttribute("href", allExpanded ? "#iconContract" : "#iconExpand");
             };
+            groupsToggle.addEventListener("click", () => {
+                owner.groupsCollapsed = !owner.groupsCollapsed;
+                updateSections();
+            }, listenerOptions);
             toggleAll.addEventListener("click", () => {
+                owner.groupsCollapsed = false;
                 if (compactSidebar()) {
                     // 窄屏默认一次打开一组，全部展开后改为纵向排列，全部折叠时恢复原布局。
                     owner.compactSection = "";

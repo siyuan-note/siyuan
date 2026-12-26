@@ -1908,7 +1908,7 @@ const flashcardTagPath = (tag: IFlashcardTag, tags: Map<string, IFlashcardTag>) 
 };
 
 const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>, mixed: Set<string> = new Set(),
-                                   definitionsOnly = false, search = "") => {
+                                   definitionsOnly = false, search = "", canDelete = definitionsOnly) => {
     const byID = new Map(tags.map((tag) => [tag.id, tag]));
     const query = search.trim().toLowerCase();
     return tags.map((tag) => ({id: tag.id, path: flashcardTagPath(tag, byID)}))
@@ -1918,8 +1918,8 @@ const renderFlashcardTagChoices = (tags: IFlashcardTag[], selected: Set<string>,
 ${definitionsOnly ? `<span class="b3-list-item__text">${escapeHtml(path)}</span>` : `<label class="card__v2-checkbox b3-list-item__text">
 <input type="checkbox" value="${escapeAttr(id)}" aria-label="${escapeAttr(path)}" aria-checked="${mixed.has(id) ? "mixed" : selected.has(id)}"${selected.has(id) ? " checked" : ""}><span>${escapeHtml(path)}</span>
 </label>`}
-<button type="button" data-type="editTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.edit)}"><svg aria-hidden="true"><use xlink:href="#iconEdit"></use></svg></button>
-${definitionsOnly ? `<button type="button" data-type="deleteTag" class="block__icon block__icon--show ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.delete)}" aria-description="${escapeAttr(path)}"><svg aria-hidden="true"><use xlink:href="#iconTrashcan"></use></svg></button>` : ""}
+<button type="button" data-type="editTag" class="block__icon block__icon--show block__icon--touch ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.edit)}"><svg aria-hidden="true"><use xlink:href="#iconEdit"></use></svg></button>
+${canDelete ? `<button type="button" data-type="deleteTag" class="block__icon block__icon--show block__icon--touch ariaLabel" aria-label="${escapeAttr(window.siyuan.languages.delete)}" aria-description="${escapeAttr(path)}"><svg aria-hidden="true"><use xlink:href="#iconTrashcan"></use></svg></button>` : ""}
 </div>`).join("") || `<div class="b3-list--empty">${escapeHtml(window.siyuan.languages.emptyContent)}</div>`;
 };
 
@@ -2111,6 +2111,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         const definitionsOnly = targetType === "definitions";
         const targetIDs = [...new Set(Array.isArray(targetID) ? targetID : [targetID])];
         const autoSave = !definitionsOnly && targetIDs.length === 1;
+        const canDelete = definitionsOnly || (targetType === "card" && autoSave);
         const assignments = Object.fromEntries(targetIDs.map((id) =>
             [id, [...(initialAssignments ? initialAssignments[id] || [] : selectedTagIDs)]]));
         const initialSelection = getFlashcardV2TagSelection(targetIDs, assignments);
@@ -2154,7 +2155,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
 ${inheritedTagIDs === undefined ? "" : `<div data-inherited-tags>${renderFlashcardInheritedTags(tags, inheritedTagIDs)}</div>`}
 <input data-tag-search type="search" class="b3-text-field" placeholder="${escapeAttr(lang.flashcardSearchOrCreateTag)}" aria-label="${escapeAttr(lang.flashcardSearchOrCreateTag)}">
 ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selected-tags">${renderFlashcardSelectedTags(tags, selected)}</div>`}
-<div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly)}</div>
+<div data-tag-list class="b3-list b3-list--background fn__flex-1 card__v2-panel-list">${renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly, "", canDelete)}</div>
 <div class="card__v2-tag-create">
 <label class="fn__flex-1">${lang.flashcardParentTag}<select data-type="createTagParent" class="b3-select fn__block">${flashcardTagParentOptions(tags)}</select></label>
 <button data-type="createTag" class="b3-button b3-button--outline" disabled><svg aria-hidden="true"><use xlink:href="#iconAdd"></use></svg>${lang.new}</button>
@@ -2201,7 +2202,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 });
         };
         const refreshChoices = () => {
-            tagList.innerHTML = renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly, searchInput.value);
+            tagList.innerHTML = renderFlashcardTagChoices(tags, selected, mixed, definitionsOnly, searchInput.value, canDelete);
             applyMixedState();
         };
         const refreshSelectedTags = () => {
@@ -2276,7 +2277,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             refreshChoices();
             refreshSelectedTags();
             if (inheritedTags) {
-                inheritedTags.innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs);
+                inheritedTags.innerHTML = renderFlashcardInheritedTags(tags, inheritedTagIDs.filter(id => !deletedTagIDs.has(id)));
             }
             const parentID = parent.value;
             parent.innerHTML = flashcardTagParentOptions(tags);
@@ -2350,7 +2351,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
             if (!release) {
                 return;
             }
-            if (target.dataset.type === "deleteTag" && definitionsOnly) {
+            if (target.dataset.type === "deleteTag" && canDelete) {
                 const tagID = revisions[index].entityID;
                 const path = flashcardTagPath(revisions[index].payload, new Map(tags.map(tag => [tag.id, tag])));
                 openFlashcardV2TagDeletion(tagID, path,
@@ -2359,6 +2360,11 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                         revisions.splice(index, 1);
                         tags.splice(index, 1);
                         deletedTagIDs.add(tagID);
+                        selected.delete(tagID);
+                        mixed.delete(tagID);
+                        changes.delete(tagID);
+                        // 后续勾选会提交完整集合，不能把已删除的标签重新带回。
+                        targetIDs.forEach(id => assignments[id] = assignments[id].filter(value => value !== tagID));
                         refreshTags();
                         searchInput.focus();
                         refreshOnClose = true;

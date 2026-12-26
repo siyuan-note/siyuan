@@ -188,7 +188,9 @@ class AVHorizontalScrollbar {
         this.bind(candidate?.source);
         if (candidate) {
             this.track.style.left = (candidate.left - shell.left) / scaleX - element.clientLeft + "px";
-            this.track.style.top = (candidate.bottom - shell.top) / scaleY - element.clientTop + "px";
+            // offsetHeight 会取整，用包含块的实际高度限制滚动条下沿，避免缩放后撑出外层纵向滚动条。
+            const bottom = (candidate.bottom - shell.top) / scaleY - element.clientTop;
+            this.track.style.top = `min(100%, ${bottom}px)`;
             this.track.style.width = (candidate.right - candidate.left) / scaleX + "px";
             this.spacer.style.width = this.track.clientWidth + candidate.range + "px";
             this.project();

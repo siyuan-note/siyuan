@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Seuls les paquets de la liste seront supprimés. Les cartes, la progression des révisions et les notes seront conservées",
 	"flashcardSearchDecks": "Rechercher des paquets",
 	"flashcardSearchTags": "Rechercher des étiquettes",
 	"compactionThreshold": "Seuil de compression automatique (tokens)",

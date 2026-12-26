@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Usunięte zostaną tylko wymienione talie. Fiszki, postępy powtórek i notatki zostaną zachowane",
 	"flashcardSearchDecks": "Szukaj talii",
 	"flashcardSearchTags": "Szukaj tagów",
 	"compactionThreshold": "Próg automatycznej kompresji (tokeny)",

@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Alleen de vermelde kaartensets worden verwijderd. De kaarten, leervoortgang en notities blijven behouden",
 	"flashcardSearchDecks": "Kaartensets zoeken",
 	"flashcardSearchTags": "Labels zoeken",
 	"compactionThreshold": "Drempel voor automatische compressie (tokens)",

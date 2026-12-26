@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Verranno eliminati solo i mazzi elencati. Le carte, i progressi di ripasso e le note verranno conservati",
 	"flashcardSearchDecks": "Cerca mazzi",
 	"flashcardSearchTags": "Cerca tag",
 	"compactionThreshold": "Soglia di compressione automatica (token)",

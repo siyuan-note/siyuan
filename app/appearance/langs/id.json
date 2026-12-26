@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Hanya dek dalam daftar yang akan dihapus. Kartu, kemajuan ulasan, dan catatan akan tetap tersimpan",
 	"flashcardSearchDecks": "Cari dek",
 	"flashcardSearchTags": "Cari label",
 	"compactionThreshold": "Ambang pemadatan otomatis (token)",

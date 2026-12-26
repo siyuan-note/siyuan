@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "سيتم حذف الرزم المدرجة فقط. ستبقى البطاقات وتقدّم المراجعة والملاحظات",
 	"flashcardSearchDecks": "البحث في مجموعات البطاقات",
 	"flashcardSearchTags": "البحث في الوسوم",
 	"compactionThreshold": "عتبة الضغط التلقائي (بالرموز)",

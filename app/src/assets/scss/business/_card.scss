@@ -2329,6 +2329,21 @@
   }
 }
 
+.card__v2-deck-selection {
+  padding-inline: 4px;
+}
+
+.card__v2-review-set > .card__v2-checkbox {
+  order: -1;
+}
+
+.card__v2-review-set > .card__v2-checkbox,
+.card__v2-deck-selection > .card__v2-checkbox {
+  min-height: 32px;
+  padding-inline: 6px;
+  cursor: pointer;
+}
+
 .card__v2-review-set {
   flex-wrap: wrap;
 
@@ -2933,6 +2948,13 @@
   border-inline-start: 1px solid var(--b3-border-color);
 }
 
+.card__v2-deck-removals {
+  margin-top: 8px;
+  padding-inline-start: 1.5em;
+  list-style: disc;
+}
+
+.card__v2-deck-removals,
 .card__v2-filter-tags,
 .card__v2-remove-source-cards {
   max-height: 28vh;

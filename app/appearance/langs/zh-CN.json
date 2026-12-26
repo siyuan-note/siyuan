@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "仅删除下列卡包，保留闪卡、复习进度和笔记",
 	"flashcardSearchDecks": "搜索卡包",
 	"flashcardSearchTags": "搜索标签",
 	"compactionThreshold": "自动压缩阈值（Token）",

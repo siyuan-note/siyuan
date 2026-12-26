@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Chỉ các bộ thẻ trong danh sách sẽ bị xóa. Thẻ, tiến độ ôn tập và ghi chú sẽ được giữ lại",
 	"flashcardSearchDecks": "Tìm bộ thẻ",
 	"flashcardSearchTags": "Tìm thẻ",
 	"compactionThreshold": "Ngưỡng nén tự động (token)",

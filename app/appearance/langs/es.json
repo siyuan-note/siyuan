@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Solo se eliminarán los mazos de la lista. Se conservarán las tarjetas, el progreso de repaso y las notas",
 	"flashcardSearchDecks": "Buscar mazos",
 	"flashcardSearchTags": "Buscar etiquetas",
 	"compactionThreshold": "Umbral de compactación automática (tokens)",

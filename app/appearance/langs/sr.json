@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Биће обрисани само наведени шпилови. Картице, напредак понављања и белешке ће бити сачувани",
 	"flashcardSearchDecks": "Претражи шпилове",
 	"flashcardSearchTags": "Претражи ознаке",
 	"compactionThreshold": "Праг аутоматског сажимања (токени)",

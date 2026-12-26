@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "רק החפיסות שברשימה יימחקו. הכרטיסים, התקדמות החזרה וההערות יישמרו",
 	"flashcardSearchDecks": "חיפוש חפיסות",
 	"flashcardSearchTags": "חיפוש תגיות",
 	"compactionThreshold": "סף דחיסה אוטומטית (טוקנים)",

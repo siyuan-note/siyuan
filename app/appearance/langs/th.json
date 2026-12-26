@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "จะลบเฉพาะสำรับที่แสดงในรายการ โดยเก็บบัตร ความคืบหน้าในการทบทวน และบันทึกไว้",
 	"flashcardSearchDecks": "ค้นหาสำรับ",
 	"flashcardSearchTags": "ค้นหาแท็ก",
 	"compactionThreshold": "เกณฑ์การบีบอัดอัตโนมัติ (โทเค็น)",

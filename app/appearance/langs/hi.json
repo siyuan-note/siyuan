@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "केवल सूची में दिए गए डेक हटाए जाएँगे। कार्ड, समीक्षा की प्रगति और नोट्स सुरक्षित रहेंगे",
 	"flashcardSearchDecks": "डेक खोजें",
 	"flashcardSearchTags": "टैग खोजें",
 	"compactionThreshold": "स्वचालित संक्षेपण की सीमा (टोकन)",

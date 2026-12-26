@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Буде видалено лише перелічені колоди. Картки, прогрес повторення та нотатки збережуться",
 	"flashcardSearchDecks": "Пошук колод",
 	"flashcardSearchTags": "Пошук тегів",
 	"compactionThreshold": "Поріг автоматичного стиснення (токени)",

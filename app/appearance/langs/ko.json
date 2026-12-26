@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "목록에 있는 덱만 삭제됩니다. 카드, 복습 진도 및 노트는 유지됩니다",
 	"flashcardSearchDecks": "덱 검색",
 	"flashcardSearchTags": "태그 검색",
 	"compactionThreshold": "자동 압축 기준값(토큰)",

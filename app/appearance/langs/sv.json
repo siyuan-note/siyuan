@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Endast kortlekarna i listan tas bort. Korten, repetitionsframstegen och anteckningarna sparas",
 	"flashcardSearchDecks": "Sök kortlekar",
 	"flashcardSearchTags": "Sök taggar",
 	"compactionThreshold": "Tröskel för automatisk komprimering (token)",

@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Nur die aufgeführten Stapel werden gelöscht. Karten, Lernfortschritt und Notizen bleiben erhalten",
 	"flashcardSearchDecks": "Stapel durchsuchen",
 	"flashcardSearchTags": "Tags durchsuchen",
 	"compactionThreshold": "Schwelle für automatische Komprimierung (Token)",

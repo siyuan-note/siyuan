@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Apenas os baralhos listados serão excluídos. Os cartões, o progresso das revisões e as notas serão mantidos",
 	"flashcardSearchDecks": "Pesquisar baralhos",
 	"flashcardSearchTags": "Pesquisar tags",
 	"compactionThreshold": "Limite de compactação automática (tokens)",

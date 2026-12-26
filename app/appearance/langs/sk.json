@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Odstránia sa iba uvedené balíčky. Kartičky, priebeh opakovania a poznámky zostanú zachované",
 	"flashcardSearchDecks": "Hľadať balíčky",
 	"flashcardSearchTags": "Hľadať tagy",
 	"compactionThreshold": "Prah automatickej kompresie (tokeny)",

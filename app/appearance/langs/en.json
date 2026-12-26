@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Only the listed decks will be deleted. Cards, review progress and notes will be kept",
 	"flashcardSearchDecks": "Search decks",
 	"flashcardSearchTags": "Search tags",
 	"compactionThreshold": "Auto-compaction threshold (tokens)",

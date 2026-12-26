@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "一覧のデッキのみを削除します。カード、復習の進捗、ノートは保持されます",
 	"flashcardSearchDecks": "デッキを検索",
 	"flashcardSearchTags": "タグを検索",
 	"compactionThreshold": "自動圧縮のしきい値（トークン）",

@@ -1,4 +1,5 @@
 {
+	"flashcardDeleteDecksTip": "Yalnızca listelenen desteler silinecek. Kartlar, tekrar ilerlemesi ve notlar korunacak",
 	"flashcardSearchDecks": "Destelerde ara",
 	"flashcardSearchTags": "Etiketlerde ara",
 	"compactionThreshold": "Otomatik sıkıştırma eşiği (token)",

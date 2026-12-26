@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "Campi della carta",
+	"flashcardAnkiFieldsTip": "La selezione si applica a tutte le carte di questo modello sul dispositivo senza modificare le note. Mantieni almeno un campo sul fronte",
 	"flashcardDeleteDecksTip": "Verranno eliminati solo i mazzi elencati. Le carte, i progressi di ripasso e le note verranno conservati",
 	"flashcardSearchDecks": "Cerca mazzi",
 	"flashcardSearchTags": "Cerca tag",

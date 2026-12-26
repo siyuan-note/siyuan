@@ -1346,7 +1346,7 @@ const renderFlashcardV2Card = (dialog: IFlashcardSessionSurface,
     let modelLoaded = false;
     void fetchPost("/api/flashcard/getRenderModel", {cardID: current.cardID, includeRatingIntervals}, (response) => {
         modelLoaded = true;
-        renderModel(readFlashcardV2RenderModel(response.data));
+        renderModel(readFlashcardV2RenderModel(response.data, window.siyuan?.storage?.[Constants.LOCAL_FLASHCARD]?.hiddenAnkiFields));
     }).then(() => {
         if (!modelLoaded && isCurrent()) {
             unavailable();

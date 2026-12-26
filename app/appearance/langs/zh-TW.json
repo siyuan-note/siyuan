@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "卡面欄位",
+	"flashcardAnkiFieldsTip": "本機使用此範本的所有卡片只顯示勾選的欄位，筆記原文不變。請至少保留一個題面欄位",
 	"flashcardDeleteDecksTip": "僅刪除下列卡包，保留閃卡、複習進度和筆記",
 	"flashcardSearchDecks": "搜尋卡包",
 	"flashcardSearchTags": "搜尋標籤",

@@ -733,11 +733,10 @@ func CountFlashcardV2Cards(ctx context.Context, query *flashcardv2.QueryAST, opt
 	if err != nil {
 		return 0, err
 	}
-	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, sources)
-	if err != nil {
+	if _, err = validateFlashcardV2Sources(ctx, store, sources); err != nil {
 		return 0, err
 	}
-	return total, ValidateFlashcardBlockIDs(blockIDs)
+	return total, nil
 }
 
 func decorateFlashcardV2SearchResults(ctx context.Context, store *flashcardv2.Store,
@@ -1045,38 +1044,28 @@ func UpdateFlashcardV2BasicDirection(ctx context.Context,
 }
 
 func validateFlashcardV2Source(ctx context.Context, store *flashcardv2.Store, sourceID string) error {
-	revision, found, err := store.Projection().CurrentEntity(ctx, flashcardv2.EntityCardSource, sourceID)
-	if err != nil || !found || revision.Deleted {
-		if err != nil {
-			return err
-		}
-		return flashcardv2.ErrEntityNotFound
-	}
-	var source flashcardv2.CardSource
-	if err = json.Unmarshal(revision.Payload, &source); err != nil {
-		return err
-	}
-	references, err := store.Projection().CardSourceReferences(ctx, source.ID)
+	_, err := validateFlashcardV2Sources(ctx, store, []string{sourceID})
+	return err
+}
+
+func validateFlashcardV2Sources(ctx context.Context, store *flashcardv2.Store, sourceIDs []string) (missingFields map[string]bool, err error) {
+	blocks, err := store.Projection().SourceValidationBlocks(ctx, sourceIDs)
 	if err != nil {
-		return err
+		return nil, err
 	}
-	primaryFound := false
-	blockIDs := make([]string, 0, len(references))
-	for _, reference := range references {
-		if reference.ID == source.PrimaryRefID {
-			primaryFound = true
+	for _, block := range blocks {
+		if err = ValidateFlashcardBlockIDs([]string{block.ID}); err != nil {
+			var missing flashcardBlockMissingError
+			if !block.OptionalAnkiField || !errors.As(err, &missing) {
+				return nil, err
+			}
+			if missingFields == nil {
+				missingFields = make(map[string]bool)
+			}
+			missingFields[block.ID] = true
 		}
-		if reference.EntityType == "block" {
-			blockIDs = append(blockIDs, reference.EntityID)
-		}
 	}
-	if !primaryFound {
-		return errors.New("flashcard source primary reference was not found")
-	}
-	if source.Status == "orphaned" {
-		return nil
-	}
-	return ValidateFlashcardBlockIDs(blockIDs)
+	return missingFields, nil
 }
 
 // StartFlashcardV2Session 启动复习集或临时查询会话。
@@ -1146,11 +1135,7 @@ func GetFlashcardV2SessionQueue(ctx context.Context, sessionID string,
 			sourceIDs = append(sourceIDs, card.SourceID)
 		}
 	}
-	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, sourceIDs)
-	if err != nil {
-		return nil, err
-	}
-	if err = ValidateFlashcardBlockIDs(blockIDs); err != nil {
+	if _, err = validateFlashcardV2Sources(ctx, store, sourceIDs); err != nil {
 		return nil, err
 	}
 	return queue, nil
@@ -1603,12 +1588,24 @@ func GetFlashcardV2RenderModel(ctx context.Context, cardID string, includeRating
 	if err != nil {
 		return flashcardv2.CardRenderModel{}, err
 	}
-	if err = validateFlashcardV2Card(ctx, store, cardID); err != nil {
+	renderModel, err := store.Projection().CardRenderModel(ctx, cardID)
+	if err != nil {
 		return flashcardv2.CardRenderModel{}, err
 	}
-	renderModel, err := store.Projection().CardRenderModel(ctx, cardID)
-	if err != nil || !includeRatingIntervals {
-		return renderModel, err
+	if renderModel.Card.GenerationStatus == flashcardv2.GenerationActive {
+		missing, err := validateFlashcardV2Sources(ctx, store, []string{renderModel.Card.SourceID})
+		if err != nil {
+			return flashcardv2.CardRenderModel{}, err
+		}
+		// 批量读取块 DOM 要求所有块都存在，仅从本次渲染中移除已删除的可选字段，恢复原块后即可再次显示。
+		if len(missing) > 0 {
+			renderModel.References = slices.DeleteFunc(renderModel.References, func(ref flashcardv2.CardSourceRef) bool {
+				return ref.EntityType == "block" && missing[ref.EntityID]
+			})
+		}
+	}
+	if !includeRatingIntervals {
+		return renderModel, nil
 	}
 	now := time.Now()
 	dues, err := store.PreviewReviewDues(ctx, cardID, now.UnixMilli())

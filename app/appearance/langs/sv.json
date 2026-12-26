@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "Kortfält",
+	"flashcardAnkiFieldsTip": "Valet gäller alla kort med den här mallen på den här enheten. Anteckningarna ändras inte. Behåll minst ett fält på framsidan",
 	"flashcardDeleteDecksTip": "Endast kortlekarna i listan tas bort. Korten, repetitionsframstegen och anteckningarna sparas",
 	"flashcardSearchDecks": "Sök kortlekar",
 	"flashcardSearchTags": "Sök taggar",

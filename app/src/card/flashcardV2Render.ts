@@ -107,6 +107,7 @@ interface ITypedAnswerGenerationConfig extends IFlashcardV2AnswerCheckConfig {
 }
 
 export interface IFlashcardV2RenderModel {
+    hiddenAnkiFields?: ReadonlySet<string>;
     ratingIntervals?: Record<string, string>;
     card: {
         id: string;
@@ -191,9 +192,15 @@ const isFlashcardV2ContextPolicy = (value: unknown): value is IFlashcardV2Render
 const isFlashcardV2PluginData = (value: unknown): value is IFlashcardV2RenderModel["source"]["pluginData"] =>
     isFlashcardV2Object(value) && optionalField(value.textFallback, "string");
 
+export const getHiddenAnkiFields = (hiddenByTemplate: unknown, templateID: string) => {
+    const ids = isFlashcardV2Object(hiddenByTemplate) ? hiddenByTemplate[templateID] : undefined;
+    return new Set(isFlashcardV2Strings(ids) ? ids : []);
+};
+
 // 接口的扩展 JSON 保留原值，内置渲染字段在使用前检查形状。
-export const readFlashcardV2RenderModel = (model: FlashcardV2CardRenderModel): IFlashcardV2RenderModel => ({
+export const readFlashcardV2RenderModel = (model: FlashcardV2CardRenderModel, hiddenByTemplate?: unknown): IFlashcardV2RenderModel => ({
     ...model,
+    hiddenAnkiFields: model.source.sourceType === "anki" ? getHiddenAnkiFields(hiddenByTemplate, model.template.id) : undefined,
     card: {...model.card, variantData: model.card.variantData == null ? undefined :
         readFlashcardV2Payload(model.card.variantData, isFlashcardV2Object)},
     source: {
@@ -717,8 +724,10 @@ export const renderFlashcardV2AnkiTemplate = (model: IFlashcardV2RenderModel, si
         ALLOWED_URI_REGEXP: flashcardV2TemplateURI,
     });
     const fields = new Map((model.schema?.fields || []).map((field) => [field.name, field.id]));
-    const references = new Map(model.references.filter((reference) => reference.fieldID)
-        .map((reference) => [reference.fieldID, reference]));
+    // 未显示和已删除的字段都按空值处理，条件区段、输入题和普通占位符使用同一规则。
+    const references = new Map(model.references.filter(reference => reference.fieldID &&
+        !model.hiddenAnkiFields?.has(reference.fieldID) && doms[reference.entityID])
+        .map(reference => [reference.fieldID, reference]));
     const renderNodes = (nodes: IAnkiTemplateNode[]): string => nodes.map((node) => {
         if (node.type === "text") {
             return node.value;

@@ -37,7 +37,7 @@ import {notifyFlashcardV2ReviewChange} from "./flashcardV2ReviewChanges";
 import {flashcardV2ReviewDay} from "./flashcardV2Calendar";
 import {notifyFlashcardReviewManagementChange} from "./flashcardV2ManagementWindow";
 import {markFlashcardV2SourceBlock, refreshFlashcardV2Badges} from "./flashcardV2Badge";
-import {readFlashcardV2RenderModel} from "./flashcardV2Render";
+import {getHiddenAnkiFields, readFlashcardV2RenderModel} from "./flashcardV2Render";
 import {captureFlashcardManagementScroll, FlashcardV2ManagementView, type IFlashcardManagementScroll} from "./flashcardV2ManagementView";
 import {
     bindFlashcardManagementColumns, bindFlashcardSidebarSearch, countFlashcardManagementPage, fillFlashcardDeckCell, flashcardManagementColumns, flashcardManagementSortColumns,
@@ -830,6 +830,62 @@ const flashcardManagementFilterCount = (filters: IFlashcardManagementFilters) =>
     Object.entries(filters).filter(([key, value]) =>
         !["blockIDs", "rootIDs", "documentTree", "context", "tagScope", "tagMatch"].includes(key) &&
         (Array.isArray(value) ? value.length > 0 : value !== undefined && value !== "")).length;
+
+const openFlashcardAnkiFields = (cardID: string, reload: () => void, canOpen: () => boolean) => {
+    void fetchPost("/api/flashcard/getRenderModel", {cardID}, ({data}) => {
+        if (!canOpen() || window.siyuan.config.readonly || data.card.id !== cardID || data.source.sourceType !== "anki") { return; }
+        const {template, schema} = data;
+        const model = readFlashcardV2RenderModel(data);
+        const front = new Set(model.template.frontSpec?.fieldIDs);
+        const used = new Set([...front, ...(model.template.backSpec?.fieldIDs || [])]);
+        const fields = (schema.fields || []).filter(field => used.has(field.id));
+        if (!fields.length) { showMessage(window.siyuan.languages.flashcardLoadFailed); return; }
+        const hidden = getHiddenAnkiFields(window.siyuan.storage[Constants.LOCAL_FLASHCARD]?.hiddenAnkiFields, template.id);
+        const lang = window.siyuan.languages;
+        const dialog = new Dialog({
+            titleIcon: "iconFilter",
+            title: lang.flashcardAnkiFields,
+            width: isMobile() ? "92vw" : "480px",
+            content: `<div class="b3-dialog__content card__v2-panel card__v2-panel--with-actions">
+<div class="ft__breakword">${escapeHtml(schema.name)} · ${escapeHtml(template.name)}</div>
+<div class="ft__on-surface">${escapeHtml(lang.flashcardAnkiFieldsTip)}</div>
+<div class="card__v2-checklist" data-anki-fields>
+${fields.map(field => `<label><input type="checkbox" value="${escapeAttr(field.id)}"${hidden.has(field.id) ? "" : " checked"}><span>${escapeHtml(field.name)}</span></label>`).join("")}
+</div></div>
+<div class="b3-dialog__action"><button class="b3-button b3-button--cancel">${lang.cancel}</button><div class="fn__space"></div><button class="b3-button b3-button--text">${lang.save}</button></div>`,
+        });
+        const choices = [...dialog.element.querySelectorAll<HTMLInputElement>("[data-anki-fields] input")];
+        const [cancel, save] = dialog.element.querySelectorAll<HTMLButtonElement>(".b3-dialog__action button");
+        const update = () => {
+            save.disabled = !choices.some(choice => choice.checked && front.has(choice.value));
+        };
+        update();
+        dialog.element.addEventListener("change", update);
+        cancel.addEventListener("click", () => dialog.destroy());
+        save.addEventListener("click", () => {
+            if (save.disabled || window.siyuan.config.readonly) { return; }
+            void submitFlashcardV2Form(dialog.element, async () => {
+                const layout = window.siyuan.storage[Constants.LOCAL_FLASHCARD];
+                const hiddenAnkiFields = {...layout?.hiddenAnkiFields};
+                const ids = choices.filter(choice => !choice.checked).map(choice => choice.value);
+                if (ids.length) {
+                    hiddenAnkiFields[template.id] = ids;
+                } else {
+                    delete hiddenAnkiFields[template.id];
+                }
+                const next = {...layout, hiddenAnkiFields};
+                let saved = false;
+                await setStorageVal(Constants.LOCAL_FLASHCARD, next, () => {
+                    window.siyuan.storage[Constants.LOCAL_FLASHCARD] = next;
+                    saved = true;
+                    dialog.destroy();
+                    if (canOpen()) { reload(); }
+                });
+                return saved;
+            });
+        });
+    });
+};
 
 const openFlashcardV2ReviewSetEditor = async (original: IFlashcardEntityRevision<IReviewSet> | undefined,
     callback: (saved: IFlashcardEntityRevision<IReviewSet>, canContinue: boolean) => void, initialName = "",
@@ -3842,6 +3898,14 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                             icon: "iconCode",
                             click: () => openFlashcardV2Template(card.card.id),
                         });
+                        if (card.sourceType === "anki" && !window.siyuan.config.readonly) {
+                            menu.addItem({
+                                id: "flashcardV2AnkiFields",
+                                label: lang.flashcardAnkiFields,
+                                icon: "iconFilter",
+                                click: () => openFlashcardAnkiFields(card.card.id, reloadPage, () => dialog.element.isConnected),
+                            });
+                        }
                         if (card.sourceType === "ordered") {
                             menu.addItem({
                                 id: "flashcardV2ReorderSteps",

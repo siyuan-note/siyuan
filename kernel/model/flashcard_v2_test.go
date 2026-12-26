@@ -14,6 +14,7 @@ import (
 	"github.com/88250/lute/ast"
 	flashcardv2 "github.com/siyuan-note/siyuan/kernel/flashcard"
 	"github.com/siyuan-note/siyuan/kernel/treenode"
+	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
 func TestFlashcardV2ReviewRefreshesChangedBlocks(t *testing.T) {
@@ -198,5 +199,87 @@ func TestLegacyFlashcardV2QueueCountsOnlySelectedUnreviewedCards(t *testing.T) {
 	if len(selected) != 0 || total != 0 || newCount != 0 || oldCount != 0 {
 		t.Fatalf("disabled queue limits retained pending counts: selected=%+v total=%d new=%d old=%d",
 			selected, total, newCount, oldCount)
+	}
+}
+
+func TestFlashcardV2AnkiMissingOptionalField(t *testing.T) {
+	box, _ := setupAnkiWorkspaceTest(t)
+	if box == nil {
+		return
+	}
+	util.Langs = map[string]map[int]string{"en": {180: "missing", 313: "encrypted"}}
+	ctx := context.Background()
+	preview, err := PreviewLegacyFlashcardMigration(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err = ActivateLegacyFlashcardMigration(ctx, preview.MigrationID, preview.RecordDigest); err != nil {
+		t.Fatal(err)
+	}
+	store, err := requireFlashcardV2Store(ctx, true)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UnixMilli()
+	if _, err = store.CreateAnkiConnectDeck(ctx, "Words", now); err != nil {
+		t.Fatal(err)
+	}
+	writer := &flashcardV2AnkiContentWriter{notebookID: box.ID, importedAt: now, packageTitle: "Words"}
+	if _, err = store.UpsertAnkiConnectNote(ctx, flashcardv2.AnkiConnectNoteInput{
+		DeckName: "Words", ModelName: "Basic", Fields: map[string]string{"Front": "tea", "Back": "茶"},
+	}, nil, writer, now); err != nil {
+		t.Fatal(err)
+	}
+	notes, err := store.AnkiConnectNotes(ctx)
+	if err != nil || len(notes) != 1 {
+		t.Fatalf("notes: %v, %v", notes, err)
+	}
+	note := notes[0].Content
+	field := note.ExistingFieldIDs[1]
+	if field == "" || note.ExistingContainerID == "" {
+		t.Fatalf("missing blocks: %+v", note)
+	}
+	treenode.RemoveBlockTree(box.ID, field)
+	options := flashcardv2.CardSearchOptions{Now: now + 1}
+	cards, err := QueryFlashcardV2Cards(ctx, nil, options)
+	if err != nil || len(cards) != 1 {
+		t.Fatalf("query: %v, %v", cards, err)
+	}
+	if n, err := CountFlashcardV2Cards(ctx, nil, options); err != nil || n != 1 {
+		t.Fatalf("count: %d, %v", n, err)
+	}
+	id := cards[0].Card.ID
+	model, err := GetFlashcardV2RenderModel(ctx, id, false)
+	if err != nil || len(model.References) != 2 {
+		t.Fatalf("render references: %v, %v", model.References, err)
+	}
+	for _, ref := range model.References {
+		if ref.EntityID == field {
+			t.Fatalf("render still requests deleted field %s", field)
+		}
+	}
+	if _, err = StartFlashcardV2Session(ctx, flashcardv2.StudyQueueRequest{OperationID: "start", SessionID: "session", Now: now + 2}); err != nil {
+		t.Fatal(err)
+	}
+	queue, err := GetFlashcardV2SessionQueue(ctx, "session", flashcardv2.StudyDayOptions{Now: now + 3})
+	if err != nil || len(queue) != 1 || queue[0].Card.ID != id {
+		t.Fatalf("queue: %v, %v", queue, err)
+	}
+	if _, err = ReviewFlashcardV2Card(ctx, flashcardv2.ReviewRequest{OperationID: "rate", SessionID: "session", ReviewMode: "normal", CardID: id,
+		StateRevisionID: queue[0].ReviewState.StateRevisionID, Rating: flashcardv2.ReviewEasy, ReviewedAt: now + 4}); err != nil {
+		t.Fatal(err)
+	}
+	const encryptedBoxID = "20261211000000-enctest"
+	tree := treenode.NewTree(encryptedBoxID, "/"+field+".sy", "/Private", "Private")
+	treenode.UpsertBlockTree(tree)
+	markRuntimeEncryptedBox(encryptedBoxID)
+	defer forgetRuntimeEncryptedBox(encryptedBoxID)
+	if _, err = GetFlashcardV2RenderModel(ctx, id, false); err == nil || err.Error() != "encrypted" {
+		t.Fatalf("encrypted field: %v", err)
+	}
+	treenode.RemoveBlockTree(encryptedBoxID, field)
+	treenode.RemoveBlockTree(box.ID, note.ExistingContainerID)
+	if _, err = GetFlashcardV2RenderModel(ctx, id, false); err == nil || err.Error() != "missing" {
+		t.Fatalf("missing container: %v", err)
 	}
 }

@@ -54,7 +54,7 @@ export const loadFlashcardManagementText = async (cards: Array<{card: {id: strin
                 const parentName = breadcrumb?.code === 0 && Array.isArray(breadcrumb.data) ?
                     breadcrumb.data.at(-2)?.name : undefined;
                 const parent = typeof parentName === "string" ? textContent(parentName) : undefined;
-                const model = readFlashcardV2RenderModel(response.data);
+                const model = readFlashcardV2RenderModel(response.data, window.siyuan?.storage?.[Constants.LOCAL_FLASHCARD]?.hiddenAnkiFields);
                 const references = model.references;
                 let front = selectFlashcardV2References(references, model.template.frontSpec);
                 if (front.length === 0) { front = references; }

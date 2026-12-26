@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "Polia kartičky",
+	"flashcardAnkiFieldsTip": "Výber sa na tomto zariadení vzťahuje na všetky kartičky s touto šablónou. Poznámky sa nezmenia. Na prednej strane ponechajte aspoň jedno pole",
 	"flashcardDeleteDecksTip": "Odstránia sa iba uvedené balíčky. Kartičky, priebeh opakovania a poznámky zostanú zachované",
 	"flashcardSearchDecks": "Hľadať balíčky",
 	"flashcardSearchTags": "Hľadať tagy",

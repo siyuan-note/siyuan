@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "שדות בכרטיס",
+	"flashcardAnkiFieldsTip": "הבחירה חלה על כל הכרטיסים בתבנית זו במכשיר הנוכחי בלי לשנות את ההערות. יש להשאיר לפחות שדה אחד בצד הקדמי",
 	"flashcardDeleteDecksTip": "רק החפיסות שברשימה יימחקו. הכרטיסים, התקדמות החזרה וההערות יישמרו",
 	"flashcardSearchDecks": "חיפוש חפיסות",
 	"flashcardSearchTags": "חיפוש תגיות",

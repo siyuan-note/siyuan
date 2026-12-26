@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "Pola fiszki",
+	"flashcardAnkiFieldsTip": "Wybór dotyczy wszystkich fiszek z tym szablonem na tym urządzeniu. Notatki pozostaną bez zmian. Zachowaj co najmniej jedno pole z przodu",
 	"flashcardDeleteDecksTip": "Usunięte zostaną tylko wymienione talie. Fiszki, postępy powtórek i notatki zostaną zachowane",
 	"flashcardSearchDecks": "Szukaj talii",
 	"flashcardSearchTags": "Szukaj tagów",

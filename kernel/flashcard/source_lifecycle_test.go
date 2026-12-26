@@ -40,11 +40,11 @@ func TestReconcileSourceAvailabilityBatchesSourceAndCardRevisions(t *testing.T) 
 	if err = store.ReconcileSourceAvailability(ctx, dependencies, availability); err != nil {
 		t.Fatal(err)
 	}
-	blockIDs, err := store.Projection().SourceValidationBlockIDs(ctx, append(created.SourceIDs, created.SourceIDs...))
-	if err != nil || len(blockIDs) != 1 || blockIDs[0] != "available" {
-		t.Fatalf("queue validation should check only active sources' blocks: %v, %v", blockIDs, err)
+	blocks, err := store.Projection().SourceValidationBlocks(ctx, append(created.SourceIDs, created.SourceIDs...))
+	if err != nil || len(blocks) != 1 || blocks[0].ID != "available" || blocks[0].OptionalAnkiField {
+		t.Fatalf("queue validation should check only active sources' blocks: %v, %v", blocks, err)
 	}
-	if _, err = store.Projection().SourceValidationBlockIDs(ctx, []string{"missing-source"}); !errors.Is(err, ErrEntityNotFound) {
+	if _, err = store.Projection().SourceValidationBlocks(ctx, []string{"missing-source"}); !errors.Is(err, ErrEntityNotFound) {
 		t.Fatalf("queue validation accepted a missing source: %v", err)
 	}
 	batches := store.journal.Batches()

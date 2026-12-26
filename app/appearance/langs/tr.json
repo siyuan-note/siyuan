@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "Kart alanları",
+	"flashcardAnkiFieldsTip": "Seçim bu cihazda bu şablonu kullanan tüm kartlara uygulanır. Notlar değişmez. Ön yüzde en az bir alan bırakın",
 	"flashcardDeleteDecksTip": "Yalnızca listelenen desteler silinecek. Kartlar, tekrar ilerlemesi ve notlar korunacak",
 	"flashcardSearchDecks": "Destelerde ara",
 	"flashcardSearchTags": "Etiketlerde ara",

@@ -43,8 +43,14 @@ type blockMetadataInputs struct {
 	dependencies []SourceBlockDependency
 }
 
-// SourceValidationBlockIDs 同时检查指定卡源是否存在及其主引用，并收集需要检查笔记本边界的全部块引用。
-func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sourceIDs []string) ([]string, error) {
+// SourceValidationBlock 即使允许字段缺失，仍须校验该块的笔记本边界。
+type SourceValidationBlock struct {
+	ID                string
+	OptionalAnkiField bool
+}
+
+// SourceValidationBlocks 检查卡源和主引用，并收集需要检查笔记本边界的全部块引用。
+func (projection *Projection) SourceValidationBlocks(ctx context.Context, sourceIDs []string) ([]SourceValidationBlock, error) {
 	if len(sourceIDs) == 0 {
 		return nil, nil
 	}
@@ -53,7 +59,9 @@ func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sour
 		return nil, err
 	}
 	// 用卡源索引定位引用，避免对每个卡源遍历全部普通块引用。
-	rows, err := projection.db.QueryContext(ctx, `SELECT source.id IS NOT NULL, primary_ref.id IS NOT NULL, COALESCE(ref.entity_id, '')
+	rows, err := projection.db.QueryContext(ctx, `SELECT source.id IS NOT NULL, primary_ref.id IS NOT NULL, COALESCE(ref.entity_id, ''),
+		COALESCE(source.source_type = 'anki' AND ref.role = 'field' AND ref.field_id <> ''
+			AND ref.required = 0 AND ref.id <> source.primary_ref_id, 0)
 		FROM json_each(?) ids
 		LEFT JOIN card_sources source ON source.id = ids.value
 		LEFT JOIN card_source_refs primary_ref ON primary_ref.id = source.primary_ref_id AND primary_ref.source_id = source.id
@@ -64,12 +72,12 @@ func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sour
 		return nil, fmt.Errorf("query flashcard source references for validation: %w", err)
 	}
 	defer rows.Close()
-	var blockIDs []string
-	seen := make(map[string]struct{})
+	var blocks []SourceValidationBlock
+	seen := make(map[string]int)
 	for rows.Next() {
 		var sourceFound, primaryFound bool
-		var blockID string
-		if err = rows.Scan(&sourceFound, &primaryFound, &blockID); err != nil {
+		var block SourceValidationBlock
+		if err = rows.Scan(&sourceFound, &primaryFound, &block.ID, &block.OptionalAnkiField); err != nil {
 			return nil, err
 		}
 		if !sourceFound {
@@ -78,12 +86,18 @@ func (projection *Projection) SourceValidationBlockIDs(ctx context.Context, sour
 		if !primaryFound {
 			return nil, errors.New("flashcard source primary reference was not found")
 		}
-		if _, found := seen[blockID]; blockID != "" && !found {
-			seen[blockID] = struct{}{}
-			blockIDs = append(blockIDs, blockID)
+		if block.ID == "" {
+			continue
 		}
+		if index, found := seen[block.ID]; found {
+			// 同一块还被其他卡源用作必需引用时，不能因可选字段而跳过缺失检查。
+			blocks[index].OptionalAnkiField = blocks[index].OptionalAnkiField && block.OptionalAnkiField
+			continue
+		}
+		seen[block.ID] = len(blocks)
+		blocks = append(blocks, block)
 	}
-	return blockIDs, rows.Err()
+	return blocks, rows.Err()
 }
 
 func validateBlockMetadata(values []BlockMetadata) error {

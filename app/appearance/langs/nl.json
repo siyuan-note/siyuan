@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "Kaartvelden",
+	"flashcardAnkiFieldsTip": "De selectie geldt op dit apparaat voor alle kaarten met dit sjabloon. Notities blijven ongewijzigd. Behoud minstens één veld op de voorkant",
 	"flashcardDeleteDecksTip": "Alleen de vermelde kaartensets worden verwijderd. De kaarten, leervoortgang en notities blijven behouden",
 	"flashcardSearchDecks": "Kaartensets zoeken",
 	"flashcardSearchTags": "Labels zoeken",

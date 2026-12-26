@@ -1,4 +1,6 @@
 {
+	"flashcardAnkiFields": "Champs de la carte",
+	"flashcardAnkiFieldsTip": "La sélection s’applique à toutes les cartes de ce modèle sur cet appareil sans modifier les notes. Gardez au moins un champ au recto",
 	"flashcardDeleteDecksTip": "Seuls les paquets de la liste seront supprimés. Les cartes, la progression des révisions et les notes seront conservées",
 	"flashcardSearchDecks": "Rechercher des paquets",
 	"flashcardSearchTags": "Rechercher des étiquettes",

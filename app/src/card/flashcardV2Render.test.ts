@@ -5,6 +5,7 @@ import {
     checkFlashcardV2Answer,
     flashcardV2OcclusionIDForReference,
     flashcardV2TemplateURI,
+    getHiddenAnkiFields,
     isSafeFlashcardV2CSSValue,
     prepareFlashcardV2Reveal,
     renderFlashcardV2AnkiTemplate,
@@ -247,6 +248,16 @@ describe("flashcardV2Render", () => {
             assert.match(back, /Question/);
             assert.match(back, /Answer/);
             assert.deepEqual(sanitizeOptions?.FORBID_ATTR, ["style"]);
+
+            const preferences = {one: ["back"], other: ["front"]};
+            ankiModel.template.backSpec.markup = "{{#Back}}🔴 {{Back}}{{/Back}}{{^Back}}Empty{{/Back}}{{Back}}";
+            ankiModel.hiddenAnkiFields = getHiddenAnkiFields(preferences, "one");
+            assert.doesNotMatch(renderFlashcardV2AnkiTemplate(ankiModel, "front", doms), /data-anki-type-answer/);
+            assert.equal(renderFlashcardV2AnkiTemplate(ankiModel, "back", doms), "Empty");
+            ankiModel.hiddenAnkiFields = getHiddenAnkiFields(preferences, "other");
+            assert.match(renderFlashcardV2AnkiTemplate(ankiModel, "back", doms), /Answer/);
+            assert.equal(renderFlashcardV2AnkiTemplate(ankiModel, "back", {}), "Empty");
+            assert.equal(getHiddenAnkiFields({one: "broken"}, "one").size, 0);
         } finally {
             globalThis.window = previousWindow;
         }

@@ -281,34 +281,38 @@ func TestSyncPerceptionDelayedNotificationPreservesLocalEdit(t *testing.T) {
 
 type syncPerceptionFailingCloud struct {
 	*cloud.Local
-	failRef bool
+	failPath string
 }
 
 func (backend *syncPerceptionFailingCloud) UploadBytes(path string, data []byte, overwrite bool) (int64, error) {
-	if backend.failRef && filepath.ToSlash(path) == "refs/latest" {
-		return 0, errors.New("injected ref upload failure")
+	if backend.failPath != "" && filepath.ToSlash(path) == backend.failPath {
+		return 0, errors.New("injected upload failure")
 	}
 	return backend.Local.UploadBytes(path, data, overwrite)
 }
 
 func TestSyncPerceptionFailedPublicationCanRetry(t *testing.T) {
-	previousConf := Conf
-	Conf = &AppConf{Lang: "en"}
-	t.Cleanup(func() { Conf = previousConf })
-	root := t.TempDir()
-	backend := &syncPerceptionFailingCloud{Local: cloud.NewLocal(&cloud.BaseCloud{Conf: &cloud.Conf{
-		Dir: "main", Local: &cloud.ConfLocal{Endpoint: filepath.Join(root, "cloud")},
-	}}), failRef: true}
-	client := newSyncPerceptionTestClient(t, filepath.Join(root, "client"), "client", backend, 0)
-	client.write("doc.txt", "local document", 0)
-	client.index()
-	_, traffic, published, err := syncRepoWithPublication(client.repo, client.context)
-	if err == nil || published || traffic == nil || traffic.UploadFileCount == 0 {
-		t.Fatalf("failed ref upload reported publication: %v, %+v, %v", published, traffic, err)
+	for _, failPath := range []string{"refs/latest", "indexes-v2.json"} {
+		t.Run(failPath, func(t *testing.T) {
+			previousConf := Conf
+			Conf = &AppConf{Lang: "en"}
+			t.Cleanup(func() { Conf = previousConf })
+			root := t.TempDir()
+			backend := &syncPerceptionFailingCloud{Local: cloud.NewLocal(&cloud.BaseCloud{Conf: &cloud.Conf{
+				Dir: "main", Local: &cloud.ConfLocal{Endpoint: filepath.Join(root, "cloud")},
+			}}), failPath: failPath}
+			client := newSyncPerceptionTestClient(t, filepath.Join(root, "client"), "client", backend, 0)
+			client.write("doc.txt", "local document", 0)
+			client.index()
+			_, traffic, published, err := syncRepoWithPublication(client.repo, client.context)
+			if err == nil || published || traffic == nil || traffic.UploadFileCount == 0 {
+				t.Fatalf("failed upload reported publication: %v, %+v, %v", published, traffic, err)
+			}
+			backend.failPath = ""
+			client.sync(true, 0)
+			client.sync(false, 0)
+		})
 	}
-	backend.failRef = false
-	client.sync(true, 0)
-	client.sync(false, 0)
 }
 
 func TestSyncPerceptionManualDownloadStillOverwrites(t *testing.T) {

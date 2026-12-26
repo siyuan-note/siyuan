@@ -39,6 +39,7 @@ func (t *syncWebDAVTransport) RoundTrip(req *http.Request) (*http.Response, erro
 	if err != nil {
 		return nil, err
 	}
+	cloud.ObserveWebDAVResponse(req, resp)
 	if req.Method == http.MethodHead || resp.StatusCode == http.StatusNotModified || resp.Body == nil {
 		return resp, nil
 	}

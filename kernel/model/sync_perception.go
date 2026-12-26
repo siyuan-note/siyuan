@@ -22,7 +22,7 @@ const syncCloudRefContextKey = "siyuanSyncCloudRefUpload"
 
 var errSyncRemoteRequestSkipped = errors.New("remote sync request no longer applicable")
 
-// syncRepoWithPublication 只在更新云端最新引用且同步成功后报告发布，上传对象或下载数据不代表发布。
+// syncRepoWithPublication 在本轮发布或补齐上次发布的历史且同步成功后报告发布，上传对象或下载数据不代表发布。
 func syncRepoWithPublication(repo *dejavu.Repo, context map[string]any) (*dejavu.MergeResult, *dejavu.TrafficStat, bool, error) {
 	context = maps.Clone(context)
 	if nil == context {
@@ -31,7 +31,7 @@ func syncRepoWithPublication(repo *dejavu.Repo, context map[string]any) (*dejavu
 	uploadingRef := &atomic.Bool{}
 	context[syncCloudRefContextKey] = uploadingRef
 	mergeResult, trafficStat, err := repo.Sync(context)
-	return mergeResult, trafficStat, nil == err && uploadingRef.Load(), err
+	return mergeResult, trafficStat, nil == err && (uploadingRef.Load() || mergeResult != nil && mergeResult.RecoveredPublication), err
 }
 
 // syncCloudAlreadyApplied 使用持久化同步点识别延迟通知，保留此后尚未上传的本地修改。

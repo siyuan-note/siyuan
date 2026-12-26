@@ -70,3 +70,13 @@
     background-position: 50px 50px;
   }
 }
+
+@keyframes overflow-fade {
+  from {
+    mask-image: linear-gradient(var(--overflow-fade-direction, to left), transparent, #000 12px);
+  }
+
+  to {
+    mask-image: none;
+  }
+}

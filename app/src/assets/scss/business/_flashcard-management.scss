@@ -1,3 +1,5 @@
+@use "../util/mixin";
+
 .card__manage-dialog-title {
   padding-inline-end: 48px;
 }
@@ -95,9 +97,8 @@
     min-inline-size: 0;
 
     > span {
-      overflow: hidden;
+      @include mixin.overflow-fade;
       white-space: nowrap;
-      text-overflow: ellipsis;
     }
 
     > small {
@@ -214,8 +215,7 @@
   .card__v2-managed-badge {
     max-inline-size: 100%;
     box-sizing: border-box;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
     white-space: nowrap;
     line-height: 1.5;
     color: var(--b3-theme-on-surface);
@@ -247,8 +247,7 @@
 .card__manage-row-tags {
 
   > span {
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
     max-inline-size: 100%;
     padding-inline: 6px;
     line-height: 1.5;
@@ -264,10 +263,9 @@
     max-inline-size: 100%;
     box-sizing: border-box;
     padding-inline: 6px;
-    overflow: hidden;
+    @include mixin.overflow-fade;
     vertical-align: middle;
     line-height: 1.5;
-    text-overflow: ellipsis;
     white-space: nowrap;
     border-radius: 1em;
     background: var(--b3-theme-surface);
@@ -441,8 +439,7 @@
       > small {
         margin-inline-start: 0;
         font-size: var(--b3-font-size-small, 0.875em);
-        overflow: hidden;
-        text-overflow: ellipsis;
+        @include mixin.overflow-fade;
       }
     }
 
@@ -490,8 +487,7 @@
       > span,
       > [data-type="sortColumn"] > span {
         min-inline-size: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        @include mixin.overflow-fade;
       }
 
       > [data-type="sortColumn"] {
@@ -549,7 +545,13 @@
 
     .card__v2-managed-card [data-management-cell] {
       overflow: hidden;
-      text-overflow: ellipsis;
+    }
+
+    .card__manage-row-deck,
+    [data-card-kind],
+    .card__v2-managed-details > [data-management-cell="priority"],
+    .card__v2-managed-metrics > span {
+      @include mixin.overflow-fade;
     }
 
     [data-management-cell]:not([data-management-cell="front"]) {
@@ -657,8 +659,7 @@
 
   > [data-card-back] {
     display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
+    @include mixin.overflow-fade;
     white-space: nowrap;
     color: var(--b3-theme-on-surface);
   }
@@ -821,6 +822,7 @@
       padding-block: 0;
 
       > [data-card-front] {
+        @include mixin.overflow-fade;
         display: block;
         line-height: var(--card-management-prompt-height);
         white-space: nowrap;

@@ -1062,6 +1062,26 @@ test("management gallery reserves its footer and the table keeps status badges i
         if (reps.scrollWidth > reps.clientWidth || Math.abs(center(reps) - center(value)) > 1) {
             throw new Error(`Misaligned numeric header: label ${center(reps)}, value ${center(value)}, width ${reps.clientWidth}/${reps.scrollWidth}`);
         }
+        const statusTitle = header.querySelector('[data-management-column="status"] > span');
+        const kind = row.querySelector("[data-card-kind]");
+        const sortIcon = header.querySelector('[data-sort-key="reps"] > svg');
+        const settle = () => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+        const tracks = management.style.getPropertyValue("--flashcard-management-columns");
+        for (const width of [44, 160]) {
+            management.style.setProperty("--flashcard-management-columns",
+                `38px 42px 1fr 78px ${width}px 80px ${width}px 90px ${width}px repeat(4, 64px) 72px`);
+            await settle();
+            for (const text of [statusTitle, reps, kind]) {
+                const style = getComputedStyle(text);
+                if (style.textOverflow !== "clip" || (style.maskImage !== "none") !== (width === 44)) {
+                    throw Error("Unexpected overflow fade for " + text.textContent + " at " + width);
+                }
+            }
+            if (getComputedStyle(sortIcon).maskImage !== "none" || !sortIcon.getBoundingClientRect().width) {
+                throw Error("Column text fade affected the sort icon");
+            }
+        }
+        management.style.setProperty("--flashcard-management-columns", tracks);
         management.style.width = "790px";
         const list = management.querySelector("ul");
         list.style.overflow = "auto";

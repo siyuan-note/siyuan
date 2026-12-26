@@ -53,6 +53,21 @@ $field-hover-border: var(--b3-field-hover-border-color, var(--b3-border-color));
   display: flex;
 }
 
+// 只有文字溢出时才启用滚动时间线。滚到末尾后取消渐隐，露出完整的末字。
+@mixin overflow-fade {
+  overflow: hidden;
+  text-overflow: clip;
+
+  @supports (animation-timeline: scroll(self inline)) {
+    animation: overflow-fade step-end;
+    animation-timeline: scroll(self inline);
+
+    &:dir(rtl) {
+      --overflow-fade-direction: to right;
+    }
+  }
+}
+
 @mixin text-clamp($line: 2) {
   word-break: break-all;
   -webkit-line-clamp: $line;

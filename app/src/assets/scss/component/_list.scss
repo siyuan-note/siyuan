@@ -67,24 +67,8 @@
   }
 
   > .b3-list-item__text {
-    overflow: hidden;
+    @include mixin.overflow-fade;
     white-space: nowrap;
-
-    // 标题放得下时滚动时间线不生效。滑到最右端时取消渐隐，露出完整的末字。
-    @supports (animation-timeline: scroll(self x)) {
-      animation: file-tree-title-fade step-end;
-      animation-timeline: scroll(self x);
-    }
-  }
-}
-
-@keyframes file-tree-title-fade {
-  from {
-    mask-image: linear-gradient(to left, transparent, #000 12px);
-  }
-
-  to {
-    mask-image: none;
   }
 }
 

@@ -798,6 +798,7 @@ export const entryCatalog: IEntryCatalogSection[] = [
             node("resumeReview", lang("flashcardResumePreviousReview")),
             node("manage", lang("flashcardManageCards")),
             node("reviewSets", lang("flashcardManageDecks")),
+            node("manageTags", lang("flashcardManageTags")),
             node("presets", lang("flashcardPreset")),
             node("statistics", lang("flashcardStatistics")),
             node("anki", lang("flashcardImportAnki")),

@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "Gestisci tag delle schede",
+	"flashcardTag": "Tag",
 	"flashcardAnkiFields": "Campi della carta",
 	"flashcardAnkiFieldsTip": "La selezione si applica a tutte le carte di questo modello sul dispositivo senza modificare le note. Mantieni almeno un campo sul fronte",
 	"flashcardDeleteDecksTip": "Verranno eliminati solo i mazzi elencati. Le carte, i progressi di ripasso e le note verranno conservati",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "Forma predefinita dei nuovi nodi",
 	"listMindmapShapeFollowTheme": "Segui il tema",
 	"flashcardConflictTip": "Confronta le versioni in conflitto delle schede e scegli quale conservare",
-	"flashcardTagSettings": "Impostazioni dei tag",
 	"syncManualPreview": "File locali: ${local}. File nel cloud: ${cloud}. Il caricamento invierà ${upload} file. Si prevede che il download sovrascriva ${overwrite} file locali e ne elimini ${remove}",
 	"flashcardRemoveSourceTip": "Rimuovendo questa fonte, tutte le schede che ha generato vengono escluse dal ripasso. Ripristinando la fonte, le schede mantengono la cronologia e la pianificazione dei ripassi",
 	"avChartBar": "Grafico a colonne",

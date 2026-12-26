@@ -333,7 +333,7 @@ const flashcardTagFilterFields = (tags: IFlashcardTag[], filters: Pick<IFlashcar
 <input data-tag-search type="search" class="b3-text-field fn__block" placeholder="${escapeAttr(lang.search)}" aria-label="${escapeAttr(lang.search)}"${tags.length ? "" : " disabled"}>
 <div class="card__v2-filter-tags">${tags.map(tag => `<label class="card__v2-checkbox"><input type="checkbox" data-tag-filter="${escapeAttr(tag.id)}"${selected.has(tag.id) ? " checked" : ""}><span>${escapeHtml(flashcardTagPath(tag, tagMap))}</span></label>`).join("")}
 <span data-tag-filter-empty class="${tags.length ? "fn__none" : ""}">${escapeHtml(lang.emptyContent)}</span></div>
-<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.tag}</div><select data-type="tagMatch" class="b3-select fn__block">
+<label class="b3-label b3-label--inner fn__block"><div class="b3-label__text">${lang.flashcardTag}</div><select data-type="tagMatch" class="b3-select fn__block">
 <option value="any">${lang.filterMatchAny}</option>
 <option value="all"${filters.tagMatch === "all" ? " selected" : ""}>${lang.filterMatchAll}</option>
 <option value="none"${filters.tagMatch === "none" ? " selected" : ""}>${lang.filterMatchNone}</option></select></label>
@@ -347,7 +347,7 @@ const bindFlashcardTagFilter = (element: HTMLElement, onChange?: () => void) => 
     const match = root.querySelector<HTMLSelectElement>('[data-type="tagMatch"]');
     const selected = () => inputs.filter(input => input.checked).map(input => input.dataset.tagFilter);
     const updateSummary = () => {
-        const label = window.siyuan.languages.tag;
+        const label = window.siyuan.languages.flashcardTag;
         const count = selected().length;
         root.querySelector("[data-tag-filter-summary]").textContent = count ? `${label} (${count})` : label;
     };
@@ -1423,7 +1423,7 @@ ${managedCardMetrics(result.reviewState)}
 ${result.sourceType === "qa" ? `<span data-type="direction" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardDirectionSettings}"><svg><use xlink:href="#iconBoth"></use></svg></span>` : ""}
 <span data-type="preset" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardPreset}"><svg><use xlink:href="#iconSettings"></use></svg></span>
 <span data-type="priority" class="fn__none"></span>
-<span data-type="tags" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.tag}"><svg><use xlink:href="#iconTag"></use></svg></span>
+<span data-type="tags" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.flashcardTag}"><svg><use xlink:href="#iconTag"></use></svg></span>
 
 <span data-type="bury" class="fn__none"></span>
 <span data-type="due" class="fn__none b3-list-item__action b3-tooltips b3-tooltips__w" aria-label="${window.siyuan.languages.setDueTime}"><svg><use xlink:href="#iconCalendar"></use></svg></span>
@@ -2089,7 +2089,7 @@ const openFlashcardV2TagDeletion = (tagID: string, path: string, isCurrent: () =
 };
 
 export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions", targetID: string | string[], selectedTagIDs: string[],
-    callback: (deletedTagIDs?: ReadonlySet<string>) => void,
+    callback?: (deletedTagIDs?: ReadonlySet<string>) => void,
     initialAssignments?: Readonly<Record<string, readonly string[]>>, inheritedTagIDs?: readonly string[],
     canOpen = () => true) => {
     fetchPost("/api/flashcard/listEntities", {
@@ -2121,7 +2121,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
         const lang = window.siyuan.languages;
         const dialog = new Dialog({
             titleIcon: "iconTags",
-            title: definitionsOnly ? window.siyuan.languages.flashcardTagSettings :
+            title: definitionsOnly ? window.siyuan.languages.flashcardManageTags :
                 targetType === "source" ? window.siyuan.languages.flashcardSourceTags : window.siyuan.languages.flashcardCurrentCardTags,
             beforeClose: () => {
                 if (dialog.element.getAttribute("aria-busy") === "true") {
@@ -2138,7 +2138,7 @@ export const openFlashcardV2Tags = (targetType: "source" | "card" | "definitions
                 closed = true;
                 tagSave.close();
                 if (refreshOnClose) {
-                    callback(deletedTagIDs.size ? deletedTagIDs : undefined);
+                    callback?.(deletedTagIDs.size ? deletedTagIDs : undefined);
                 }
             },
             width: isMobile() ? "92vw" : "520px",
@@ -2433,7 +2433,7 @@ ${definitionsOnly ? "" : `<div data-selected-tags class="b3-chips card__v2-selec
                 const saved = await saveAssignments();
                 if (saved) {
                     refreshOnClose = false;
-                    callback();
+                    callback?.();
                     dialog.element.removeAttribute("aria-busy");
                     dialog.destroy();
                 }
@@ -2695,7 +2695,7 @@ const openFlashcardV2Conflicts = (callback: () => void, reviewSetID?: string) =>
             schedulerPreset: window.siyuan.languages.flashcardPreset,
             cardSource: window.siyuan.languages.flashcardCardSource,
             card: window.siyuan.languages.riffCard,
-            tag: window.siyuan.languages.tag,
+            tag: window.siyuan.languages.flashcardTag,
             flagDefinition: window.siyuan.languages.flashcardFlag,
         };
         const dialog = new Dialog({
@@ -3209,7 +3209,7 @@ ${section("flags", lang.flashcardFlag, `<div class="card__manage-flags">${Array.
         const label = flashcardV2FlagLabel(flag, flagDefinitions);
         return `<button data-type="managementFlagFilter" data-flag="${flag}" type="button" class="b3-button b3-button--text" aria-pressed="${filters.flag === String(flag)}" aria-label="${escapeAttr(label)}" title="${escapeAttr(label)}"><svg aria-hidden="true"${flashcardFlagStyle(flag)}><use xlink:href="#${flashcardV2FlagIcon(flag)}"></use></svg><span>${escapeHtml(label)}</span><small data-sidebar-count="flag:${flag}"></small></button>`;
     }).join("")}</div>`, {type: "flagDefinitions", label: lang.flashcardFlagSettings})}
-${section("tags", lang.tag, managementOptions.tags.length ? renderFlashcardManagementTagTree(managementOptions.tags, selection, owner.expandedTags, lang.tag) : `<span class="ft__on-surface">${escapeHtml(lang.emptyContent)}</span>`, {type: "tagDefinitions", label: lang.flashcardTagSettings}, managementOptions.tags.length ? lang.flashcardSearchTags : undefined)}
+${section("tags", lang.flashcardTag, managementOptions.tags.length ? renderFlashcardManagementTagTree(managementOptions.tags, selection, owner.expandedTags, lang.flashcardTag) : `<span class="ft__on-surface">${escapeHtml(lang.emptyContent)}</span>`, {type: "tagDefinitions", label: lang.flashcardManageTags}, managementOptions.tags.length ? lang.flashcardSearchTags : undefined)}
 </div>
 <label class="card__v2-checkbox"><input data-type="group" type="checkbox"${grouped ? " checked" : ""}><span>${escapeHtml(lang.flashcardGroupBySource)}</span></label>
 </aside>
@@ -3820,7 +3820,7 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
                 toggleMenu({target, toggle: position ? false : undefined, build: (_menu, session) => {
                     const menu = new Menu();
                     menu.element.classList.add("b3-menu--compact-icons");
-                    menu.addItem(option("tags", lang.tag, "iconTag"));
+                    menu.addItem(option("tags", lang.flashcardTag, "iconTag"));
                     menu.addItem(option("editLater", lang.flashcardEditLater, "iconClock"));
                     menu.addItem(option("membership", reviewSetID ? lang.remove : lang.flashcardReviewSet, reviewSetID ? "iconClose" : "iconDeck"));
                     menu.addItem({label: lang.flashcardReviewState, icon: "iconPause", submenu: [
@@ -4779,6 +4779,10 @@ ${card.card.editLater?.note ? `<p class="card__v2-edit-later-note">${escapeHtml(
             showMessage(lang.flashcardLoadFailed);
         }
     });
+};
+
+export const openFlashcardV2TagManager = () => {
+    ensureFlashcardV2(() => openFlashcardV2Tags("definitions", [], []));
 };
 
 export const openFlashcardV2Management = () => {
@@ -8439,7 +8443,7 @@ ${statisticsItem(window.siyuan.languages.doc, report.notes)}
 ${statisticsItem(window.siyuan.languages.riffCard, report.cards)}
 ${statisticsItem(window.siyuan.languages.revisionCount, report.reviewEvents)}
 ${statisticsItem(window.siyuan.languages.flashcardReviewSet, report.reviewSets)}
-${statisticsItem(window.siyuan.languages.tag, report.tags)}
+${statisticsItem(window.siyuan.languages.flashcardTag, report.tags)}
 ${statisticsItem(window.siyuan.languages.assets, report.media)}
 ${statisticsItem(window.siyuan.languages.update, report.updatedSources)}
 ${statisticsItem(window.siyuan.languages.remove, report.retiredSources)}

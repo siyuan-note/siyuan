@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "카드 태그 관리",
+	"flashcardTag": "태그",
 	"flashcardAnkiFields": "카드 표시 필드",
 	"flashcardAnkiFieldsTip": "이 기기에서 이 템플릿을 쓰는 모든 카드에 선택한 필드를 표시합니다. 노트는 변경되지 않습니다. 앞면 필드를 하나 이상 선택하세요",
 	"flashcardDeleteDecksTip": "목록에 있는 덱만 삭제됩니다. 카드, 복습 진도 및 노트는 유지됩니다",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "새 노드의 기본 모양",
 	"listMindmapShapeFollowTheme": "테마 따르기",
 	"flashcardConflictTip": "충돌하는 플래시 카드 버전을 비교하고 유지할 버전을 선택합니다",
-	"flashcardTagSettings": "태그 설정",
 	"syncManualPreview": "로컬 파일 ${local}개, 클라우드 파일 ${cloud}개. 업로드하면 파일 ${upload}개를 전송합니다. 다운로드하면 로컬 파일 ${overwrite}개를 덮어쓰고 ${remove}개를 삭제할 것으로 예상됩니다",
 	"flashcardRemoveSourceTip": "이 카드 소스를 제거하면 여기에서 생성된 모든 카드가 복습 대상에서 제외됩니다. 소스를 복원하면 카드의 기존 복습 기록과 일정이 유지됩니다",
 	"avChartBar": "막대그래프",

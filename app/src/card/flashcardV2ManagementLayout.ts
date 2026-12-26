@@ -20,7 +20,7 @@ export const flashcardManagementColumns = [
     {key: "interval", label: "flashcardInterval", width: 58, min: 48, sortable: true},
     {key: "difficulty", label: "flashcardDifficulty", width: 65, min: 50, sortable: true},
     {key: "stability", label: "flashcardStability", width: 66, min: 54, sortable: true},
-    {key: "tags", label: "tag", width: 150, min: 78},
+    {key: "tags", label: "flashcardTag", width: 150, min: 78},
 ] as const;
 
 type TColumn = typeof flashcardManagementColumns[number];

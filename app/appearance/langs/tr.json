@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "Kart etiketlerini yönet",
+	"flashcardTag": "Etiket",
 	"flashcardAnkiFields": "Kart alanları",
 	"flashcardAnkiFieldsTip": "Seçim bu cihazda bu şablonu kullanan tüm kartlara uygulanır. Notlar değişmez. Ön yüzde en az bir alan bırakın",
 	"flashcardDeleteDecksTip": "Yalnızca listelenen desteler silinecek. Kartlar, tekrar ilerlemesi ve notlar korunacak",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "Yeni düğümlerin varsayılan şekli",
 	"listMindmapShapeFollowTheme": "Temayı izle",
 	"flashcardConflictTip": "Çakışan bilgi kartı sürümlerini karşılaştırın ve hangisini tutacağınızı seçin",
-	"flashcardTagSettings": "Etiket ayarları",
 	"syncManualPreview": "Yerel: ${local} dosya. Bulut: ${cloud} dosya. Yükleme ${upload} dosya gönderecek. İndirmenin ${overwrite} yerel dosyanın üzerine yazması ve ${remove} dosyayı silmesi bekleniyor",
 	"flashcardRemoveSourceTip": "Bu kaynak kaldırıldığında ürettiği tüm kartlar tekrardan çıkarılır. Kaynak geri yüklendiğinde kartların tekrar geçmişi ve programı korunur",
 	"avChartBar": "Sütun grafiği",

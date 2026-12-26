@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "Hantera korttaggar",
+	"flashcardTag": "Tagg",
 	"flashcardAnkiFields": "Kortfält",
 	"flashcardAnkiFieldsTip": "Valet gäller alla kort med den här mallen på den här enheten. Anteckningarna ändras inte. Behåll minst ett fält på framsidan",
 	"flashcardDeleteDecksTip": "Endast kortlekarna i listan tas bort. Korten, repetitionsframstegen och anteckningarna sparas",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "Standardform för nya noder",
 	"listMindmapShapeFollowTheme": "Följ tema",
 	"flashcardConflictTip": "Jämför motstridiga versioner av studiekort och välj vilken som ska behållas",
-	"flashcardTagSettings": "Tagginställningar",
 	"syncManualPreview": "Lokalt: ${local} filer. Moln: ${cloud} filer. Uppladdning skickar ${upload} filer. Nedladdning förväntas skriva över ${overwrite} lokala filer och ta bort ${remove}",
 	"flashcardRemoveSourceTip": "Om du tar bort den här källan tas alla kort som skapats från den bort från repetitionen. Om du återställer källan bevaras deras repetitionshistorik och schema",
 	"avChartBar": "Stapeldiagram",

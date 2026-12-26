@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "Kaartlabels beheren",
+	"flashcardTag": "Label",
 	"flashcardAnkiFields": "Kaartvelden",
 	"flashcardAnkiFieldsTip": "De selectie geldt op dit apparaat voor alle kaarten met dit sjabloon. Notities blijven ongewijzigd. Behoud minstens één veld op de voorkant",
 	"flashcardDeleteDecksTip": "Alleen de vermelde kaartensets worden verwijderd. De kaarten, leervoortgang en notities blijven behouden",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "Standaardvorm voor nieuwe knooppunten",
 	"listMindmapShapeFollowTheme": "Thema volgen",
 	"flashcardConflictTip": "Vergelijk conflicterende versies van flitskaarten en kies welke u wilt bewaren",
-	"flashcardTagSettings": "Taginstellingen",
 	"syncManualPreview": "Lokaal: ${local} bestanden. Cloud: ${cloud} bestanden. Bij uploaden worden ${upload} bestanden verzonden. Naar verwachting worden bij downloaden ${overwrite} lokale bestanden overschreven en ${remove} verwijderd",
 	"flashcardRemoveSourceTip": "Als je deze bron verwijdert, worden alle kaarten die eruit zijn gemaakt uitgesloten van herhaling. Bij herstel van de bron behouden de kaarten hun herhalingsgeschiedenis en planning",
 	"avChartBar": "Kolomdiagram",

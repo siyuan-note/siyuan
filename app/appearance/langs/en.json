@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "Manage card tags",
+	"flashcardTag": "Tag",
 	"flashcardAnkiFields": "Card fields",
 	"flashcardAnkiFieldsTip": "Show the selected fields on all cards using this template on this device. Notes stay unchanged. Keep at least one field on the front",
 	"flashcardDeleteDecksTip": "Only the listed decks will be deleted. Cards, review progress and notes will be kept",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "Default shape for new nodes",
 	"listMindmapShapeFollowTheme": "Follow theme",
 	"flashcardConflictTip": "Compare conflicting flashcard versions and choose which to keep",
-	"flashcardTagSettings": "Tag settings",
 	"syncManualPreview": "Local: ${local} files. Cloud: ${cloud} files. Upload will send ${upload} files. Download is expected to overwrite ${overwrite} local files and delete ${remove}",
 	"flashcardRemoveSourceTip": "Removing this source takes all cards it generated out of review. Restoring the source preserves their review history and schedule",
 	"avChartBar": "Bar chart",

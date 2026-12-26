@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "Karten-Tags verwalten",
+	"flashcardTag": "Tag",
 	"flashcardAnkiFields": "Kartenfelder",
 	"flashcardAnkiFieldsTip": "Die Auswahl gilt auf diesem Gerät für alle Karten dieser Vorlage. Notizen bleiben unverändert. Wähle mindestens ein Feld für die Vorderseite aus",
 	"flashcardDeleteDecksTip": "Nur die aufgeführten Stapel werden gelöscht. Karten, Lernfortschritt und Notizen bleiben erhalten",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "Standardform für neue Knoten",
 	"listMindmapShapeFollowTheme": "Dem Thema folgen",
 	"flashcardConflictTip": "Konfliktversionen von Lernkarten vergleichen und die gewünschte Version behalten",
-	"flashcardTagSettings": "Tag-Einstellungen",
 	"syncManualPreview": "Lokal: ${local} Dateien. Cloud: ${cloud} Dateien. Beim Hochladen werden ${upload} Dateien übertragen. Beim Herunterladen werden voraussichtlich ${overwrite} lokale Dateien überschrieben und ${remove} gelöscht",
 	"flashcardRemoveSourceTip": "Wenn du diese Kartenquelle entfernst, werden alle daraus erzeugten Karten von der Wiederholung ausgeschlossen. Nach dem Wiederherstellen der Quelle behalten die Karten ihren bisherigen Wiederholungsverlauf und Zeitplan",
 	"avChartBar": "Säulendiagramm",

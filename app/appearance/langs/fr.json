@@ -1,4 +1,6 @@
 {
+	"flashcardManageTags": "Gérer les étiquettes des cartes",
+	"flashcardTag": "Étiquette",
 	"flashcardAnkiFields": "Champs de la carte",
 	"flashcardAnkiFieldsTip": "La sélection s’applique à toutes les cartes de ce modèle sur cet appareil sans modifier les notes. Gardez au moins un champ au recto",
 	"flashcardDeleteDecksTip": "Seuls les paquets de la liste seront supprimés. Les cartes, la progression des révisions et les notes seront conservées",
@@ -260,7 +262,6 @@
 	"listMindmapDefaultNodeShape": "Forme par défaut des nouveaux nœuds",
 	"listMindmapShapeFollowTheme": "Suivre le thème",
 	"flashcardConflictTip": "Comparez les versions en conflit des cartes mémoire et choisissez celle à conserver",
-	"flashcardTagSettings": "Paramètres des étiquettes",
 	"syncManualPreview": "Fichiers locaux : ${local}. Fichiers dans le cloud : ${cloud}. L’envoi transférera ${upload} fichiers. Le téléchargement devrait écraser ${overwrite} fichiers locaux et en supprimer ${remove}",
 	"flashcardRemoveSourceTip": "Retirer cette source exclut de la révision toutes les cartes qu’elle a générées. Une fois la source restaurée, les cartes conservent leur historique et leur calendrier de révision",
 	"avChartBar": "Diagramme en colonnes",

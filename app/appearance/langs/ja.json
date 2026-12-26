@@ -3403,7 +3403,7 @@
 	"keymapTip2": "デフォルトのショートカットキーを使用する",
 	"searchLimit": "検索結果の表示件数",
 	"searchLimit1": "データ量が多い場合は値を大きく設定しないでください。デフォルトは <code class='fn__code'>64</code> です",
-	"searchLimit2": "この設定項目は、ブロック参照の検索、ファイル履歴、クエリ埋め込みブロック、タブパネル、テンプレート関数の queryBlocks/querySpans など、検索に関連するすべての機能に影響します",
+	"searchLimit2": "ブロック参照の検索、タグ検索、埋め込みクエリなどに適用されます。グローバル検索や文書内検索で 1 ページに表示される件数には影響しません",
 	"searchCaseSensitive": "大文字と小文字を区別する",
 	"searchCaseSensitive1": "有効にするとキーワード検索で大文字と小文字を区別します。正規表現検索ではパターンで区別を指定します。例えば <code>(?i)hello</code> は <code>Hello</code> にも一致します",
 	"searchHanSensitive": "簡体字・繁体字を区別",

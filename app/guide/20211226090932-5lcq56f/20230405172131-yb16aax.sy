@@ -7,7 +7,7 @@
 		"id": "20230405172131-yb16aax",
 		"title": "效能最佳化",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -79,12 +79,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172204-cm17y06",
-								"updated": "20230405172220"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜尋較慢時，可以調低 "
+									"Data": "插入區塊引用時，如果搜尋候選區塊很慢，可以調低 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -116,12 +116,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172204-jyz6cm1",
-								"updated": "20230405172204"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜尋超過 15 秒時，思源會提示減少顯示的結果。用環境變數 "
+									"Data": "全域搜尋超過 15 秒時，思源會提示你依區塊類型篩選或增加關鍵字來縮小搜尋範圍。用環境變數 "
 								},
 								{
 									"Type": "NodeTextMark",

@@ -3403,7 +3403,7 @@
 	"keymapTip2": "기본 단축키 사용",
 	"searchLimit": "표시되는 검색 결과 수",
 	"searchLimit1": "데이터 양이 많은 경우 값을 너무 크게 설정하지 마세요. 기본값은 <code class='fn__code'>64</code>입니다",
-	"searchLimit2": "이 구성 항목은 블록 참조 검색, 파일 히스토리, 쿼리 임베드 블록, 탭 패널 및 템플릿 함수 queryBlocks/querySpans와 같은 검색과 관련된 모든 기능에 영향을 미칩니다",
+	"searchLimit2": "블록 참조 검색, 태그 검색, 임베드된 쿼리 등에 적용됩니다. 전역 검색과 문서 내 검색에서 페이지당 표시되는 결과 수에는 영향을 주지 않습니다",
 	"searchCaseSensitive": "대소문자 구분",
 	"searchCaseSensitive1": "활성화하면 키워드 검색에서 대소문자를 구분합니다. 정규식 검색에서는 패턴이 대소문자 구분 여부를 결정합니다. 예를 들어 <code>(?i)hello</code>는 <code>Hello</code>와도 일치합니다",
 	"searchHanSensitive": "간체·번체 한자 구분",

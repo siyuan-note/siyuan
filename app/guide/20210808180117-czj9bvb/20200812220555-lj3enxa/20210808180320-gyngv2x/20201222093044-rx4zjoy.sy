@@ -6,7 +6,7 @@
 		"id": "20201222093044-rx4zjoy",
 		"title": "SQL 索引表",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -875,7 +875,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20210210103236-n6gscfx",
-								"updated": "20220427104619"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
@@ -889,7 +889,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 时，默认最多返回 64 条结果。要调整上限，打开 "
+									"Data": " 时，搜索面板每页最多显示 32 条结果，嵌入块查询默认最多返回 64 条结果。要调整嵌入块的默认上限，打开 "
 								},
 								{
 									"Type": "NodeTextMark",

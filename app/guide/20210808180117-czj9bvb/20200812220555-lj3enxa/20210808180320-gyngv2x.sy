@@ -7,7 +7,7 @@
 		"id": "20210808180320-gyngv2x",
 		"title": "搜索进阶",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -108,6 +108,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " 后，在全局搜索中查找识别出的文字。"
+				}
+			]
+		},
+		{
+			"ID": "20261226142817-6efu5pf",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226142817-6efu5pf",
+				"updated": "20261226142817"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在全局或当前文档中搜索关键字时，每页最多显示 32 条结果。每页条数固定，不受 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "设置"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜索结果显示数"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 影响。"
 				}
 			]
 		},

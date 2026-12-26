@@ -7,7 +7,7 @@
 		"id": "20230405172236-pg3l9eu",
 		"title": "Performance tips",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -79,12 +79,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-ppcwhih",
-								"updated": "20230405172439"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "If search is slow, reduce "
+									"Data": "If it takes a long time to find a block when inserting a reference, try lowering "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -116,12 +116,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405172238-0dl0a2a",
-								"updated": "20230405172238"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "After a search takes more than 15 seconds, SiYuan suggests displaying fewer results. The "
+									"Data": "If a global search takes more than 15 seconds, SiYuan suggests filtering by block type or adding keywords to narrow the search. The "
 								},
 								{
 									"Type": "NodeTextMark",

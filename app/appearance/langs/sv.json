@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Använd standardkortkommandon",
 	"searchLimit": "Antal visade sökresultat",
 	"searchLimit1": "Om datamängden är stor bör du inte ange ett för högt värde; standardvärdet är <code class='fn__code'>64</code>",
-	"searchLimit2": "Den här inställningen påverkar alla sökrelaterade funktioner, såsom sökning av blockreferenser, filhistorik, frågeinbäddningsblock, flikpanelen och mallfunktionerna queryBlocks/querySpans",
+	"searchLimit2": "Gränsen gäller sökningar efter blockreferenser och taggar samt inbäddade frågor. Den påverkar inte antalet resultat per sida vid global sökning eller sökning i ett dokument",
 	"searchCaseSensitive": "Skiftlägeskänslig",
 	"searchCaseSensitive1": "När detta är aktiverat är nyckelordssökningar skiftlägeskänsliga. Vid sökning med reguljära uttryck styr mönstret skiftlägeskänsligheten. Till exempel matchar <code>(?i)hello</code> även <code>Hello</code>",
 	"searchHanSensitive": "Skilj på förenklad och traditionell kinesiska",

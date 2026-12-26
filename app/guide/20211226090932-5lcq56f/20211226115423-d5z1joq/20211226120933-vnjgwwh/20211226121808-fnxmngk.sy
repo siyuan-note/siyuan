@@ -6,7 +6,7 @@
 		"id": "20211226121808-fnxmngk",
 		"title": "SQL 索引資料表",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -859,7 +859,7 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20211226121831-6cm01kl",
-								"updated": "20261024163013"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
@@ -873,7 +873,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " 時，預設最多返回 64 條結果。要調整上限，開啟 "
+									"Data": " 時，搜尋面板每頁最多顯示 32 筆結果，嵌入區塊查詢預設最多傳回 64 筆結果。要調整嵌入區塊的預設上限，開啟 "
 								},
 								{
 									"Type": "NodeTextMark",

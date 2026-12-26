@@ -7,7 +7,7 @@
 		"id": "20230405155631-leo4vc6",
 		"title": "性能优化",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -79,12 +79,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405170332-6ua0c94",
-								"updated": "20230405172057"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜索慢时，可以调小 "
+									"Data": "插入块引用时，如果搜索候选块很慢，可以调小 "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -116,12 +116,12 @@
 							"Type": "NodeParagraph",
 							"Properties": {
 								"id": "20230405170338-shctk9a",
-								"updated": "20230405170348"
+								"updated": "20261226142817"
 							},
 							"Children": [
 								{
 									"Type": "NodeText",
-									"Data": "搜索超过 15 秒时，思源会提示减少显示的结果。用环境变量 "
+									"Data": "全局搜索超过 15 秒时，思源会提示你按块类型筛选或增加关键字来缩小搜索范围。用环境变量 "
 								},
 								{
 									"Type": "NodeTextMark",

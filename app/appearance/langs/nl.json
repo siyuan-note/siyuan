@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Standaard sneltoetsen",
 	"searchLimit": "Aantal zoekresultaten",
 	"searchLimit1": "Als de hoeveelheid gegevens groot is, stel de waarde niet te hoog in; de standaardwaarde is <code class='fn__code'>64</code>",
-	"searchLimit2": "Deze instelling beïnvloedt alle zoekgerelateerde functies, zoals blokref-zoekopdracht, bestandsgeschiedenis, query-invoegblok, tagpaneel en sjabloonfunctie queryBlocks/querySpans",
+	"searchLimit2": "Deze limiet geldt voor het zoeken naar blokverwijzingen en tags en voor ingesloten query’s. De limiet heeft geen invloed op het aantal resultaten per pagina bij globaal zoeken of zoeken binnen een document",
 	"searchCaseSensitive": "Hoofdlettergevoelig",
 	"searchCaseSensitive1": "Na inschakeling maakt zoeken op trefwoord onderscheid tussen hoofdletters en kleine letters. Bij reguliere expressies bepaalt het patroon dit onderscheid. Zo vindt <code>(?i)hello</code> ook <code>Hello</code>",
 	"searchHanSensitive": "Vereenvoudigd/Traditioneel Chinees onderscheiden",

@@ -8,7 +8,7 @@
 		"id": "20240530101000-a91lmk2",
 		"title": "高度な検索",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -109,6 +109,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " で読み取った画像内の文字はグローバル検索で探せます。"
+				}
+			]
+		},
+		{
+			"ID": "20261226142817-aqw7jav",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226142817-aqw7jav",
+				"updated": "20261226142817"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "グローバル検索と文書内検索では、キーワードの検索結果が 1 ページに最大 32 件表示されます。この件数は固定で、"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "検索"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "検索結果の表示件数"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " を変更しても変わりません。"
 				}
 			]
 		},

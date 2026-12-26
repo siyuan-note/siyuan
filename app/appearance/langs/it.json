@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Usa le scorciatoie predefinite",
 	"searchLimit": "Numero massimo di risultati di ricerca visualizzati",
 	"searchLimit1": "Se ci sono molti dati, non configurare un valore troppo elevato, il valore predefinito è <code class='fn__code'>64</code>",
-	"searchLimit2": "Questo elemento di configurazione influisce su tutte le funzioni di ricerca, come la ricerca del riferimento al blocco, la cronologia dei file, il blocco di incorporazione, il pannello delle schede e la funzione di query dei blocchi/query degli span",
+	"searchLimit2": "Questo limite si applica alla ricerca di riferimenti ai blocchi e di tag e alle query incorporate. Non influisce sul numero di risultati per pagina nella ricerca globale o all’interno di un documento",
 	"searchCaseSensitive": "Distinzione maiuscole/minuscole",
 	"searchCaseSensitive1": "Dopo l’attivazione la ricerca per parola chiave distingue tra maiuscole e minuscole. Nelle espressioni regolari la distinzione dipende dal modello. Ad esempio, <code>(?i)hello</code> trova anche <code>Hello</code>",
 	"searchHanSensitive": "Distinguere cinese semplificato/tradizionale",

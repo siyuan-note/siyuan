@@ -7,7 +7,7 @@
 		"id": "20210808180303-l3qg72k",
 		"title": "Advanced search",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -108,6 +108,47 @@
 				{
 					"Type": "NodeText",
 					"Data": ", search for its recognized text in global search."
+				}
+			]
+		},
+		{
+			"ID": "20261226142817-h33jg52",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226142817-h33jg52",
+				"updated": "20261226142817"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Global and in-document keyword searches show up to 32 results per page. The page size is fixed and is unaffected by "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Settings"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Search"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "The number of search results displayed"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

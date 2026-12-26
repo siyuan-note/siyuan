@@ -7,7 +7,7 @@
 		"id": "20211226120933-vnjgwwh",
 		"title": "搜尋進階",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -108,6 +108,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " 後，可在全域搜尋中查找辨識出的文字。"
+				}
+			]
+		},
+		{
+			"ID": "20261226142817-z3pkst1",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226142817-z3pkst1",
+				"updated": "20261226142817"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在全域或目前文件中搜尋關鍵字時，每頁最多顯示 32 筆結果。每頁筆數固定，不受 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "設定"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜尋"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "搜尋結果顯示數"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 影響。"
 				}
 			]
 		},

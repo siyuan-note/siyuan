@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Usar teclas de acceso directo por defecto",
 	"searchLimit": "El número de resultados de búsqueda mostrados",
 	"searchLimit1": "Si la cantidad de datos es grande, no configure el valor demasiado grande, el valor por defecto es <code class='fn__code'>64</code>",
-	"searchLimit2": "Este elemento de configuración afecta a todas las funciones relacionadas con las búsquedas, como la búsqueda de referencias de bloques, el historial de archivos, el bloque de incrustación de consultas, el panel de pestañas y la función de plantilla queryBlocks/querySpans",
+	"searchLimit2": "Este límite se aplica a las búsquedas de referencias a bloques y de etiquetas, así como a las consultas incrustadas. No afecta al número de resultados por página en la búsqueda global ni en la búsqueda dentro de un documento",
 	"searchCaseSensitive": "Distingue mayúsculas y minúsculas",
 	"searchCaseSensitive1": "Al activar esta opción la búsqueda por palabra clave distingue entre mayúsculas y minúsculas. En las expresiones regulares, el patrón controla esta distinción. Por ejemplo, <code>(?i)hello</code> coincide con <code>Hello</code>",
 	"searchHanSensitive": "Distinguir chino simplificado/tradicional",

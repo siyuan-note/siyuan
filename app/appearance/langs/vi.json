@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Sử dụng phím tắt mặc định",
 	"searchLimit": "Số kết quả tìm kiếm được hiển thị",
 	"searchLimit1": "Nếu lượng dữ liệu lớn không nên cấu hình giá trị quá lớn, mặc định là <code class='fn__code'>64</code>",
-	"searchLimit2": "Tùy chọn này áp dụng cho mọi chức năng tìm kiếm, như tìm tham chiếu khối, lịch sử tệp, khối nhúng truy vấn, bảng thẻ và các hàm mẫu queryBlocks/querySpans",
+	"searchLimit2": "Giới hạn này áp dụng cho việc tìm tham chiếu khối, tìm thẻ và các truy vấn nhúng. Giới hạn này không ảnh hưởng đến số kết quả trên mỗi trang khi tìm kiếm toàn cục hoặc tìm kiếm trong tài liệu",
 	"searchCaseSensitive": "Phân biệt chữ hoa chữ thường",
 	"searchCaseSensitive1": "Khi bật tìm kiếm theo từ khóa sẽ phân biệt chữ hoa và chữ thường. Khi tìm bằng biểu thức chính quy, cách phân biệt phụ thuộc vào mẫu. Ví dụ, <code>(?i)hello</code> cũng khớp với <code>Hello</code>",
 	"searchHanSensitive": "Phân biệt tiếng Trung giản thể và phồn thể",

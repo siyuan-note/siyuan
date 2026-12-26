@@ -7,7 +7,7 @@
 		"id": "20240530101000-58z6rjh",
 		"title": "SQL インデックステーブル",
 		"type": "doc",
-		"updated": "20261226081200"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -883,13 +883,9 @@
 							"Properties": {
 								"ID": "20240530101000-k6kafcb",
 								"id": "20240530101000-6ujv8sp",
-								"updated": "20261024163013"
+								"updated": "20261226142817"
 							},
 							"Children": [
-								{
-									"Type": "NodeText",
-									"Data": "​"
-								},
 								{
 									"Type": "NodeTextMark",
 									"TextMarkType": "code",
@@ -897,7 +893,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": "​ が指定されていない場合は最初の 64 件の結果のみが返されます。これは "
+									"Data": " を指定しない場合、検索パネルには 1 ページに最大 32 件の結果が表示されます。埋め込みクエリの既定の上限は 64 件です。この上限は "
 								},
 								{
 									"Type": "NodeTextMark",
@@ -924,7 +920,7 @@
 								},
 								{
 									"Type": "NodeText",
-									"Data": " から調整可能です:"
+									"Data": " で変更できます"
 								}
 							]
 						}

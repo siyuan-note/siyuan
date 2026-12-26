@@ -7,7 +7,7 @@
 		"id": "20261122113000-f3c2104",
 		"title": "Расширенный поиск",
 		"type": "doc",
-		"updated": "20261226122605"
+		"updated": "20261226142817"
 	},
 	"Children": [
 		{
@@ -108,6 +108,47 @@
 				{
 					"Type": "NodeText",
 					"Data": " можно найти в глобальном поиске."
+				}
+			]
+		},
+		{
+			"ID": "20261226142817-rn4ud2b",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261226142817-rn4ud2b",
+				"updated": "20261226142817"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "Поиск по ключевым словам во всех блокнотах или в текущем документе показывает до 32 результатов на странице. Размер страницы фиксирован и не зависит от параметра "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Настройки"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Поиск"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " - "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Количество отображаемых результатов поиска"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "."
 				}
 			]
 		},

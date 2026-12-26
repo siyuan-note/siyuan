@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Standard-Tastenkombinationen verwenden",
 	"searchLimit": "Die Anzahl der angezeigten Suchergebnisse",
 	"searchLimit1": "Wenn die Datenmenge groß ist, konfigurieren Sie den Wert nicht zu groß, der Standard liegt bei <code class='fn__code'>64</code>",
-	"searchLimit2": "Dieses Konfigurationselement betrifft alle suchbezogenen Funktionen wie Blockreferenzsuche, Dateihistorie, Abfrage eingebetteter Blöcke, Tab-Panel, und Template-Funktion AbfrageBlocks/AbfrageSpans",
+	"searchLimit2": "Diese Grenze gilt für die Suche nach Blockreferenzen und Tags sowie für eingebettete Abfragen. Sie hat keinen Einfluss auf die Anzahl der Ergebnisse pro Seite bei der globalen Suche und der Suche im Dokument",
 	"searchCaseSensitive": "Groß/Kleinschreibung beachten",
 	"searchCaseSensitive1": "Nach der Aktivierung unterscheidet die Schlüsselwortsuche zwischen Groß- und Kleinschreibung. Bei regulären Ausdrücken bestimmt das Muster den Abgleich. So findet <code>(?i)hello</code> auch <code>Hello</code>",
 	"searchHanSensitive": "Vereinfachtes/Traditionelles Chinesisch unterscheiden",

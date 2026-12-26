@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Koristi podrazumevane prečice",
 	"searchLimit": "Broj prikazanih rezultata pretrage",
 	"searchLimit1": "Ako ima mnogo podataka, ne treba postavljati preveliku vrednost; podrazumevana je <code class='fn__code'>64</code>",
-	"searchLimit2": "Ovo podešavanje utiče na sve funkcije vezane za pretragu, kao što su pretraga referenci bloka, istorija fajla, upitni ugrađeni blok, panel kartica i template funkcije queryBlocks/querySpans",
+	"searchLimit2": "Ovo ograničenje važi za pretragu referenci na blokove, pretragu oznaka i ugrađene upite. Ne utiče na broj rezultata po stranici u globalnoj pretrazi ni u pretrazi unutar dokumenta",
 	"searchCaseSensitive": "Razlikuj velika i mala slova",
 	"searchCaseSensitive1": "Nakon uključivanja pretraga po ključnim rečima razlikuje velika i mala slova. Kod regularnih izraza to određuje sam obrazac. Na primer, <code>(?i)hello</code> pronalazi i <code>Hello</code>",
 	"searchHanSensitive": "Razlikovanje pojednostavljenog/tradicionalnog kineskog",

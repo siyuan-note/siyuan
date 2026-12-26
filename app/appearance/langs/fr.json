@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Utiliser les touches de raccourci par défaut",
 	"searchLimit": "Le nombre de résultats de recherche affichés",
 	"searchLimit1": "Si la quantité de données est importante, ne configurez pas la valeur trop grande, la valeur par défaut est <code class='fn__code'>64</code>",
-	"searchLimit2": "Cet élément de configuration affecte toutes les fonctions liées aux recherches, telles que la recherche de référence de bloc, l'historique des fichiers, le bloc d'intégration de requête, le panneau d'onglets et la fonction de modèle queryBlocks/querySpans",
+	"searchLimit2": "Cette limite s’applique aux recherches de références de blocs et d’étiquettes ainsi qu’aux requêtes intégrées. Elle ne change pas le nombre de résultats par page lors d’une recherche globale ou dans un document",
 	"searchCaseSensitive": "Sensible à la casse",
 	"searchCaseSensitive1": "Après activation la recherche par mot-clé est sensible à la casse. Pour les expressions régulières, la casse dépend du motif. Par exemple, <code>(?i)hello</code> trouve aussi <code>Hello</code>",
 	"searchHanSensitive": "Distinguer le chinois simplifié/traditionnel",

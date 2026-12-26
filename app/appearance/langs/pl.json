@@ -3403,7 +3403,7 @@
 	"keymapTip2": "Użyj domyślnych skrótów klawiszowych",
 	"searchLimit": "Liczba wyświetlanych wyników wyszukiwania",
 	"searchLimit1": "Jeśli ilość danych jest duża, nie konfiguruj zbyt dużej wartości, domyślna to <code class='fn__code'>64</code>",
-	"searchLimit2": "Ten element konfiguracyjny wpływa na wszystkie funkcje związane z wyszukiwaniem, takie jak wyszukiwanie odniesień bloków, historia plików, wyszukiwanie bloków osadzonych, panel kart oraz funkcja zapytania Blocks/Spans szablonów",
+	"searchLimit2": "Limit dotyczy wyszukiwania odwołań do bloków i tagów oraz zapytań osadzonych. Nie wpływa na liczbę wyników na stronie podczas wyszukiwania globalnego ani wyszukiwania w dokumencie",
 	"searchCaseSensitive": "Czułość na wielkość liter",
 	"searchCaseSensitive1": "Po włączeniu wyszukiwanie według słów kluczowych uwzględnia wielkość liter. W wyrażeniach regularnych decyduje o tym wzorzec. Na przykład <code>(?i)hello</code> pasuje także do <code>Hello</code>",
 	"searchHanSensitive": "Rozróżniaj chiński uproszczony/tradycyjny",

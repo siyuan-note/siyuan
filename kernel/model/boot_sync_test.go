@@ -190,7 +190,8 @@ func TestBootSyncStartupLifecycle(t *testing.T) {
 			"disabled", "source-changed", "reopen-failed",
 			"busy", "busy-manual", "busy-disabled", "busy-source", "busy-exhausted"} {
 			t.Run(mode, func(t *testing.T) {
-				cmd := exec.Command(os.Args[0], "-test.run=^TestBootSyncStartupLifecycle$", "-test.timeout=30s")
+				// 子进程还要创建并同步测试仓库，给准备阶段预留时间。同步本身仍受下方的等待期限约束。
+				cmd := exec.Command(os.Args[0], "-test.run=^TestBootSyncStartupLifecycle$", "-test.timeout=1m")
 				cmd.Env = append(os.Environ(), childEnv+"="+mode)
 				if output, err := cmd.CombinedOutput(); err != nil {
 					t.Fatalf("boot sync subprocess failed: %v\n%s", err, output)

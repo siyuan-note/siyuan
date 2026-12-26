@@ -64,6 +64,22 @@ func TestSyncSourcePreviewDoesNotPushNotifications(t *testing.T) {
 	}
 }
 
+func TestSyncSourcePreviewRejectsMissingPublishedIndex(t *testing.T) {
+	_, repo, _ := prepareAssetDownloadRepoTest(t)
+	UpdateSyncConf(func(s *conf.Sync) { s.Mode = 3 })
+	remote, err := repo.GetCloudLatest(nil)
+	if err != nil || remote.ID == "" {
+		t.Fatalf("missing cloud fixture: %v", err)
+	}
+	index := filepath.Join(Conf.Sync.Load().Local.Endpoint, "main", "indexes", remote.ID)
+	if err = os.Remove(index); err != nil {
+		t.Fatal(err)
+	}
+	if state, err := GetSyncSourceState(); !errors.Is(err, cloud.ErrCloudObjectNotFound) {
+		t.Fatalf("preview treated a missing published snapshot as an empty source: %+v %v", state, err)
+	}
+}
+
 func TestSyncSourcePreviewThroughWriteAdmission(t *testing.T) {
 	_, repo, _ := prepareAssetDownloadRepoTest(t)
 	if err := repo.EnsureAllAssets(nil); err != nil {

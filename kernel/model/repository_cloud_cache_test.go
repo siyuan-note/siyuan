@@ -28,6 +28,7 @@ func TestCloudRepoSnapshotCacheTimeRange(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer encoder.Close()
+	key := []byte("01234567890123456789012345678901")
 	manifest := &cloud.Indexes{}
 	objects := map[string][]byte{}
 	type entry struct {
@@ -45,7 +46,10 @@ func TestCloudRepoSnapshotCacheTimeRange(t *testing.T) {
 	for i := 1; i <= 65; i++ {
 		id := fmt.Sprintf("%040x", i)
 		manifest.Indexes = append(manifest.Indexes, &cloud.Index{ID: id})
-		data, _ := json.Marshal(&entity.Index{ID: id, Created: 1000 + int64(i), Memo: "memo", Count: 1, Size: 1024})
+		index := &entity.Index{ID: id, Created: 1000 + int64(i), Memo: "memo", Count: 1, Size: 1024,
+			Files: []string{fmt.Sprintf("%040x", i+100)}}
+		index.InitAESKeyVerifyVal(key)
+		data, _ := json.Marshal(index)
 		objects["indexes/"+id] = encoder.EncodeAll(data, nil)
 		listing.Contents = append(listing.Contents, entry{"repo/indexes/" + id, `"index-` + id + `"`, len(objects["indexes/"+id]), "2026-10-27T00:00:00Z"})
 	}
@@ -92,7 +96,7 @@ func TestCloudRepoSnapshotCacheTimeRange(t *testing.T) {
 		Endpoint: server.URL, Bucket: "bucket", Region: "us-east-1", AccessKey: "access", SecretKey: "secret", PathStyle: true, Timeout: 10,
 	}}}, server.Client())
 	repo, err := dejavu.NewRepo(filepath.Join(base, "data"), filepath.Join(base, "repo"), filepath.Join(base, "history"),
-		filepath.Join(base, "temp"), "device", "Device", "test", []byte("01234567890123456789012345678901"), nil, s3)
+		filepath.Join(base, "temp"), "device", "Device", "test", key, nil, s3)
 	if err != nil {
 		t.Fatal(err)
 	}

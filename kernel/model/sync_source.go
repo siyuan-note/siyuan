@@ -14,7 +14,6 @@ import (
 
 	"github.com/siyuan-note/dejavu"
 	"github.com/siyuan-note/dejavu/cloud"
-	"github.com/siyuan-note/dejavu/entity"
 	"github.com/siyuan-note/siyuan/kernel/apicontract"
 	"github.com/siyuan-note/siyuan/kernel/conf"
 	"github.com/siyuan-note/siyuan/kernel/util"
@@ -83,10 +82,8 @@ func GetSyncSourceState() (ret apicontract.SyncSourceState, err error) {
 	if err != nil || !sourceChanged && Conf.Sync.Load().Mode != 3 {
 		return ret, err
 	}
+	// 空目录会返回空索引。已有引用指向的快照缺失时，不能据此预览单向上传。
 	remote, err := repo.GetCloudLatest(newSyncContext())
-	if errors.Is(err, cloud.ErrCloudObjectNotFound) {
-		remote, err = &entity.Index{}, nil
-	}
 	if err != nil {
 		return ret, err
 	}

@@ -249,6 +249,7 @@ import {
     clampBlockDragSelectY,
     getBlockDragSelectBlock,
     getBlockDragSelectContentBounds,
+    getBlockDragSelectFocus,
     getBlockDragSelectProbeX,
     isBlockDragSelectBottomReached,
     isBlockDragSelectTopReached,
@@ -3204,6 +3205,15 @@ export class WYSIWYG {
                         ids.push(item.getAttribute("data-node-id"));
                     });
                     countBlockWord(ids, protyle);
+                    if (startsFromPadding && avDragSelectMode === "blocks" && !isMobile()) {
+                        // 在正文外松开时，后续 click 不会在编辑器内恢复光标，原生复制事件会发给 body。
+                        const focus = getBlockDragSelectFocus(this.element, mouseUpEvent.target as Node, selectElement,
+                            mouseUpEvent.clientY < event.clientY);
+                        if (focus) {
+                            focusBlock(focus);
+                            return;
+                        }
+                    }
                 }
                 // 修正三击及跨块选区落在块边界时的 range
                 if (getSelection().rangeCount > 0) {

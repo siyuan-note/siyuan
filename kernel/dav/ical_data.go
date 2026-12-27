@@ -316,7 +316,7 @@ func (c *icalContext) limitRecurrenceSet(calendar *ical.Component, r *TimeRange)
 		if master := findMaster(child, calendar.Children); nil != master {
 			times = c.componentTimes(master)
 		}
-		if times.hasStart && r.overlaps(child.Name, times.shift(original.Sub(times.start))) {
+		if times.hasStart && r.overlaps(child.Name, times.shiftTo(times.start, original)) {
 			limited.Children = append(limited.Children, child)
 		}
 	}

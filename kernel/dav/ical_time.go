@@ -201,7 +201,7 @@ func parseDuration(value string) (time.Duration, error) {
 type componentTimes struct {
 	start, end, due, completed, created                             time.Time
 	hasStart, hasEnd, hasDue, hasDuration, hasCompleted, hasCreated bool
-	startIsDate                                                     bool
+	startIsDate, endIsDate, dueIsDate                               bool
 	duration                                                        time.Duration
 	// recurrenceID 是实例的原定开始时间：重复实例为它在重复集合中的时间，覆盖组件为其 RECURRENCE-ID，其余为 DTSTART
 	recurrenceID time.Time
@@ -221,8 +221,8 @@ func (c *icalContext) componentTimes(comp *ical.Component) (t componentTimes) {
 		return date
 	}
 	t.startIsDate = parse(ical.PropDateTimeStart, &t.start, &t.hasStart)
-	parse(ical.PropDateTimeEnd, &t.end, &t.hasEnd)
-	parse(ical.PropDue, &t.due, &t.hasDue)
+	t.endIsDate = parse(ical.PropDateTimeEnd, &t.end, &t.hasEnd)
+	t.dueIsDate = parse(ical.PropDue, &t.due, &t.hasDue)
 	parse(ical.PropCompleted, &t.completed, &t.hasCompleted)
 	parse(ical.PropCreated, &t.created, &t.hasCreated)
 	if prop := comp.Props.Get(ical.PropDuration); nil != prop {
@@ -233,16 +233,41 @@ func (c *icalContext) componentTimes(comp *ical.Component) (t componentTimes) {
 	return
 }
 
-// shift 返回把开始、结束和到期时间平移 d 后的实例时间。
-func (t componentTimes) shift(d time.Duration) componentTimes {
+// calendarDays 返回 from 与 to 在 from 所在时区下的日历天数差，避免夏令时切换导致 23/25 小时日偏移。
+func calendarDays(from, to time.Time) int {
+	to = to.In(from.Location())
+	fromUTC := time.Date(from.Year(), from.Month(), from.Day(), 0, 0, 0, 0, time.UTC)
+	toUTC := time.Date(to.Year(), to.Month(), to.Day(), 0, 0, 0, 0, time.UTC)
+	return int(toUTC.Sub(fromUTC) / (24 * time.Hour))
+}
+
+// shiftTo 返回把基准时间从 from 平移到 to 后的实例时间；DATE 值按日历天数平移，其余按耗时平移。
+func (t componentTimes) shiftTo(from, to time.Time) componentTimes {
+	d := to.Sub(from)
+	var days int
+	if t.startIsDate || t.endIsDate || t.dueIsDate {
+		days = calendarDays(from, to)
+	}
 	if t.hasStart {
-		t.start = t.start.Add(d)
+		if t.startIsDate {
+			t.start = t.start.AddDate(0, 0, days)
+		} else {
+			t.start = t.start.Add(d)
+		}
 	}
 	if t.hasEnd {
-		t.end = t.end.Add(d)
+		if t.endIsDate {
+			t.end = t.end.AddDate(0, 0, days)
+		} else {
+			t.end = t.end.Add(d)
+		}
 	}
 	if t.hasDue {
-		t.due = t.due.Add(d)
+		if t.dueIsDate {
+			t.due = t.due.AddDate(0, 0, days)
+		} else {
+			t.due = t.due.Add(d)
+		}
 	}
 	return t
 }
@@ -503,7 +528,7 @@ func (c *icalContext) eachInstance(comp *ical.Component, siblings []*ical.Compon
 		if nil != replacedBy(overrides, instance.start) {
 			return false
 		}
-		t := times.shift(instance.start.Sub(times.start))
+		t := times.shiftTo(times.start, instance.start)
 		t.recurrenceID = instance.start
 		if !instance.periodEnd.IsZero() {
 			t = t.withEnd(comp.Name, instance.periodEnd)
@@ -545,15 +570,14 @@ func (c *icalContext) eachOverrideInstance(comp *ical.Component, prop *ical.Prop
 			break
 		}
 	}
-	offset := times.start.Sub(recurrenceID)
 	past := func(start time.Time) bool {
-		return (!until.IsZero() && !start.Before(until)) || (!stopAfter.IsZero() && start.Add(offset).After(stopAfter))
+		return (!until.IsZero() && !start.Before(until)) || (!stopAfter.IsZero() && times.shiftTo(recurrenceID, start).start.After(stopAfter))
 	}
 	return eachRecurrence(next, past, func(instance recurrenceInstance) bool {
 		if !instance.start.After(recurrenceID) || comp != replacedBy(overrides, instance.start) {
 			return false
 		}
-		t := times.shift(instance.start.Sub(recurrenceID))
+		t := times.shiftTo(recurrenceID, instance.start)
 		t.recurrenceID = instance.start
 		return fn(t)
 	})

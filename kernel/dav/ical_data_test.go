@@ -227,3 +227,49 @@ func TestFreeBusy(t *testing.T) {
 		t.Fatalf("free-busy contains an instance replaced by a THISANDFUTURE override:\n%s", got)
 	}
 }
+
+// TestCalendarDataExpandAllDayAcrossDST 验证全天重复事件跨越夏令时切换时仍按日历天保持起止日期与区间匹配（RFC 5545 §3.6.1）。
+func TestCalendarDataExpandAllDayAcrossDST(t *testing.T) {
+	ny, err := time.LoadLocation("America/New_York")
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// 2026-11-01 为夏令时结束日（25 小时），展开实例不能把 DTEND 截断回当天，且当天最后一小时仍应匹配。
+	fallBack := testCalendar(t, "BEGIN:VEVENT", "UID:dst-fall", "DTSTAMP:20261030T000000Z",
+		"DTSTART;VALUE=DATE:20261031", "DTEND;VALUE=DATE:20261101", "RRULE:FREQ=DAILY;COUNT=3", "END:VEVENT")
+	gotFall := testCalendarData(t, `<C:expand start="20261031T000000Z" end="20261104T000000Z"/>`).Render(fallBack, ny)
+	wantFall := []string{
+		"DTSTART;VALUE=DATE:20261031 DTEND;VALUE=DATE:20261101",
+		"DTSTART;VALUE=DATE:20261101 DTEND;VALUE=DATE:20261102 RECURRENCE-ID;VALUE=DATE:20261101",
+		"DTSTART;VALUE=DATE:20261102 DTEND;VALUE=DATE:20261103 RECURRENCE-ID;VALUE=DATE:20261102",
+	}
+	if instances := testExpandedSummaries(gotFall); strings.Join(instances, "\n") != strings.Join(wantFall, "\n") {
+		t.Fatalf("fall-back expanded instances:\n%s\nwant:\n%s", strings.Join(instances, "\n"), strings.Join(wantFall, "\n"))
+	}
+	// 2026-11-01 23:30-23:45 EST 对应 UTC 2026-11-02 04:30-04:45Z，仍属于 11 月 1 日全天事件。
+	fallBackSingle := testCalendar(t, "BEGIN:VEVENT", "UID:dst-fall-2", "DTSTAMP:20261030T000000Z",
+		"DTSTART;VALUE=DATE:20261031", "DTEND;VALUE=DATE:20261101", "RRULE:FREQ=DAILY;COUNT=2", "END:VEVENT")
+	if !testFilter(t, eventRange("20261102T043000Z", "20261102T044500Z")).Match(fallBackSingle, ny) {
+		t.Fatal("time-range filter missed the last hour of the fall-back day all-day instance")
+	}
+
+	// 2026-03-08 为夏令时开始日（23 小时），从该日开始的重复全天事件后续实例不能把 DTEND 缩短为同一天；
+	// 跨过该日的实例也不能向次日溢出 1 小时。
+	springStart := testCalendar(t, "BEGIN:VEVENT", "UID:dst-spring", "DTSTAMP:20260301T000000Z",
+		"DTSTART;VALUE=DATE:20260308", "DTEND;VALUE=DATE:20260309", "RRULE:FREQ=DAILY;COUNT=2", "END:VEVENT")
+	gotSpring := testCalendarData(t, `<C:expand start="20260308T000000Z" end="20260311T000000Z"/>`).Render(springStart, ny)
+	wantSpring := []string{
+		"DTSTART;VALUE=DATE:20260308 DTEND;VALUE=DATE:20260309",
+		"DTSTART;VALUE=DATE:20260309 DTEND;VALUE=DATE:20260310 RECURRENCE-ID;VALUE=DATE:20260309",
+	}
+	if instances := testExpandedSummaries(gotSpring); strings.Join(instances, "\n") != strings.Join(wantSpring, "\n") {
+		t.Fatalf("spring-forward expanded instances:\n%s\nwant:\n%s", strings.Join(instances, "\n"), strings.Join(wantSpring, "\n"))
+	}
+	// 2026-03-09 00:15-00:45 EDT 对应 UTC 2026-03-09 04:15-04:45Z，不应匹配止于 03-08 的事件。
+	springCross := testCalendar(t, "BEGIN:VEVENT", "UID:dst-spring-2", "DTSTAMP:20260301T000000Z",
+		"DTSTART;VALUE=DATE:20260307", "DTEND;VALUE=DATE:20260308", "RRULE:FREQ=DAILY;COUNT=2", "END:VEVENT")
+	if testFilter(t, eventRange("20260309T041500Z", "20260309T044500Z")).Match(springCross, ny) {
+		t.Fatal("time-range filter matched 1 hour past midnight after the spring-forward day")
+	}
+}

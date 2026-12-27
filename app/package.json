@@ -109,7 +109,7 @@
     "tsx": "^4.23.16",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
     "vditor": "4.0.2-alpha.17",
-    "webpack": "^5.113.0",
+    "webpack": "^5.114.3",
     "webpack-bundle-analyzer": "^5.4.3",
     "webpack-cli": "^7.3.1"
   },

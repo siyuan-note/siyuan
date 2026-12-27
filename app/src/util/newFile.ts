@@ -50,29 +50,17 @@ type NewDocRequest = {
 };
 
 /** 按配置路径创建文档；从聚焦编辑器或文件树推断上下文；可选 name 指定文档名 */
-export const newFile = (app: App, name?: string) => {
+export const newFile = (app: App, name?: string, onCreated?: () => void) => {
     if (getOpenNotebookCount() === 0) {
         showMessage(window.siyuan.languages.newFileTip);
         return;
     }
-    const {notebookId, currentPath, hasFocusTarget} = getNewFilePath();
-    if (name === undefined) {
-        runNewDoc({
-            app,
-            notebookId,
-            currentPath,
-            hasFocusTarget,
-        });
-    } else {
-        runNewDoc({
-            app,
-            notebookId,
-            currentPath,
-            hasFocusTarget,
-            name: normalizeDocumentTitle(name.trim()),
-            onCreated: () => hideElements(["dialog"]),
-        });
-    }
+    runNewDoc({
+        app,
+        ...getNewFilePath(),
+        name: name === undefined ? undefined : normalizeDocumentTitle(name.trim()),
+        onCreated: onCreated ?? (name === undefined ? undefined : () => hideElements(["dialog"])),
+    });
 };
 
 export const newFileInProtyle = (protyle: IProtyle, onCreated: (id: string, title: string) => void) => {

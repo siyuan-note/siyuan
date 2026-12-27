@@ -909,7 +909,7 @@ export const genSearch = (app: App, config: Config.IUILayoutTabSearchConfig, ele
                 const searchAssetInputElement = element.querySelector("#searchAssetInput") as HTMLInputElement;
                 if (type === "search-new") {
                     if (config.method == 0) {
-                        newFile(app, searchInputElement.value);
+                        newFile(app, searchInputElement.value, closeCB);
                     }
                 } else if (type === "search-item") {
                     const searchType = target.dataset.id ? "asset" : (unRefPanelElement.classList.contains("fn__none") ? "doc" : "unRef");

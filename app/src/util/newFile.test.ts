@@ -18,8 +18,14 @@ for (const mobile of [false, true]) {
             compilerOptions: {module: ModuleKind.CommonJS, target: ScriptTarget.ES2022},
         }).outputText, {
             exports: methods,
-            window: {siyuan: {menus: {menu: {remove: () => events.push("close")}}}},
+            window: {siyuan: {menus: {menu: {remove: () => events.push("close")}}, notebooks: [{id: "notebook"}], mobile: {}}},
             require: (name: string) => ({
+                "../layout/tabUtil": {getActiveTab() {}, getDockByType() {}},
+                "../layout/dock/Files": {Files: class {}},
+                "../editor": {Editor: class {}},
+                "./pathName": {getOpenNotebookCount: () => 1},
+                "../editor/rename": {normalizeDocumentTitle: (title: string) => title},
+                "../protyle/ui/hideElements": {hideElements: () => events.push("hide-all")},
                 "./documentCreate": {documentParentID},
                 "./configuredDocument": {createConfiguredDocument: (_request: unknown, options: {
                     onCreated: typeof complete,
@@ -40,6 +46,15 @@ for (const mobile of [false, true]) {
         assert.deepEqual(events, []);
         complete("created-in-editor", "Title");
         assert.deepEqual(events, ["close", "callback:created-in-editor:Title", `${platform}:created-in-editor`]);
+        events.length = 0;
+        methods.newFile({} as App, "Keyword", () => events.push("close-search"));
+        assert.deepEqual(events, [], "search remains available until creation succeeds");
+        complete("created-in-search", "Keyword");
+        assert.deepEqual(events, ["close", "close-search", `${platform}:created-in-search`]);
+        events.length = 0;
+        methods.newFile({} as App, "Keyword");
+        complete("default-search", "Keyword");
+        assert.deepEqual(events, ["close", "hide-all", `${platform}:default-search`]);
     });
 }
 

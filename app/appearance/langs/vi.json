@@ -4478,6 +4478,7 @@
 		"507": "Cùng một mục lịch sử trỏ đến các phiên bản tệp khác nhau trong không gian làm việc và trong thư mục đồng bộ",
 		"508": "Tài liệu đã thay đổi. Hãy thử tối ưu kiểu chữ lại",
 		"509": "Đang xác minh bản ghi tệp từ các phiên bản trước %v/%v",
-		"510": "Không thể xác minh dữ liệu đồng bộ"
+		"510": "Không thể xác minh dữ liệu đồng bộ",
+		"511": "Quá nhiều yêu cầu. Hãy thử lại sau hoặc giảm số yêu cầu đồng thời"
 	}
 }

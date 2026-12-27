@@ -4478,6 +4478,7 @@
 		"507": "Ten sam wpis historii wskazuje różne wersje pliku w obszarze roboczym i w folderze synchronizacji",
 		"508": "Dokument został zmieniony. Spróbuj ponownie zoptymalizować typografię",
 		"509": "Weryfikowanie wpisów plików z poprzednich wersji %v/%v",
-		"510": "Nie udało się zweryfikować danych synchronizacji"
+		"510": "Nie udało się zweryfikować danych synchronizacji",
+		"511": "Zbyt wiele żądań. Spróbuj ponownie później lub zmniejsz liczbę jednoczesnych żądań"
 	}
 }

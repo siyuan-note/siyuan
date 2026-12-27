@@ -4478,6 +4478,7 @@
 		"507": "The same history entry refers to different file versions in the workspace and the sync folder",
 		"508": "The document has changed. Try optimizing typography again",
 		"509": "Verifying legacy file records %v/%v",
-		"510": "Sync data verification failed"
+		"510": "Sync data verification failed",
+		"511": "Too many requests. Try again later or reduce the number of concurrent requests"
 	}
 }

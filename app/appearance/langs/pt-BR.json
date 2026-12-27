@@ -4478,6 +4478,7 @@
 		"507": "A mesma entrada do histórico aponta para versões diferentes do arquivo no espaço de trabalho e na pasta de sincronização",
 		"508": "O documento foi alterado. Tente otimizar a tipografia novamente",
 		"509": "Verificando registros de arquivos de versões anteriores %v/%v",
-		"510": "Falha na verificação dos dados de sincronização"
+		"510": "Falha na verificação dos dados de sincronização",
+		"511": "Muitas solicitações. Tente novamente mais tarde ou reduza o número de solicitações simultâneas"
 	}
 }

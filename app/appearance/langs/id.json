@@ -4478,6 +4478,7 @@
 		"507": "Entri riwayat yang sama merujuk ke versi berkas yang berbeda di ruang kerja dan di folder sinkronisasi",
 		"508": "Dokumen telah berubah. Coba optimalkan tipografi lagi",
 		"509": "Memverifikasi catatan file versi lama %v/%v",
-		"510": "Verifikasi data sinkronisasi gagal"
+		"510": "Verifikasi data sinkronisasi gagal",
+		"511": "Terlalu banyak permintaan. Coba lagi nanti atau kurangi jumlah permintaan serentak"
 	}
 }

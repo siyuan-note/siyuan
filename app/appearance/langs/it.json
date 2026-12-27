@@ -4478,6 +4478,7 @@
 		"507": "La stessa voce della cronologia indica versioni diverse del file nell’area di lavoro e nella cartella di sincronizzazione",
 		"508": "Il documento è stato modificato. Riprova a ottimizzare la tipografia",
 		"509": "Verifica dei record dei file delle versioni precedenti %v/%v",
-		"510": "Verifica dei dati di sincronizzazione non riuscita"
+		"510": "Verifica dei dati di sincronizzazione non riuscita",
+		"511": "Troppe richieste. Riprova più tardi o riduci il numero di richieste simultanee"
 	}
 }

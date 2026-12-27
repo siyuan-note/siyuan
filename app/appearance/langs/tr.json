@@ -4478,6 +4478,7 @@
 		"507": "Aynı geçmiş kaydı çalışma alanında ve eşitleme klasöründe farklı dosya sürümlerine işaret ediyor",
 		"508": "Belge değişti. Tipografiyi iyileştirmeyi tekrar deneyin",
 		"509": "Önceki sürümlerin dosya kayıtları doğrulanıyor %v/%v",
-		"510": "Senkronizasyon verileri doğrulanamadı"
+		"510": "Senkronizasyon verileri doğrulanamadı",
+		"511": "Çok fazla istek gönderildi. Daha sonra tekrar deneyin veya eşzamanlı istek sayısını azaltın"
 	}
 }

@@ -10,6 +10,8 @@ import (
 	"fmt"
 	"io"
 	"net"
+	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"os"
 	"strings"
@@ -49,6 +51,50 @@ func TestCloudLockErrorDetail(t *testing.T) {
 				t.Fatalf("got %q, want %q", got, tc.want)
 			}
 		})
+	}
+}
+
+func TestS3SyncHTTPError(t *testing.T) {
+	previousConf, previousLangs := Conf, util.Langs
+	t.Cleanup(func() { Conf, util.Langs = previousConf, previousLangs })
+	Conf = &AppConf{Lang: "en", Sync: NewConfSection(&conf.Sync{Provider: conf.ProviderS3})}
+	util.Langs = map[string]map[int]string{"en": {
+		28: "network error", 80: "Sync failed: %s", 188: "lock failed", 219: "unavailable", 511: "rate limited",
+	}}
+	t.Setenv("AWS_MAX_ATTEMPTS", "1")
+	for _, tc := range []struct {
+		name   string
+		status int
+		body   string
+		want   string
+	}{
+		{"HTML rate limit", 429, "<html><body><hr></body></html>", "rate limited (HTTP 429)"},
+		{"service unavailable", 503, "<Error><Code>ServiceUnavailable</Code><Message>private</Message></Error>", "unavailable (HTTP 503)"},
+		{"slow down", 503, "<Error><Code>SlowDown</Code><Message>private</Message></Error>", "rate limited (HTTP 503)"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				w.WriteHeader(tc.status)
+				_, _ = io.WriteString(w, tc.body)
+			}))
+			defer server.Close()
+			client := newS3ProbeClient(probeConfig(server.URL))
+			_, err := client.UploadBytes("test", []byte("data"), true)
+			if err == nil {
+				t.Fatal("expected S3 upload error")
+			}
+			err = fmt.Errorf("upload failed: %w", err)
+			if got := formatSyncRepoErrorMsg(err); got != "Sync failed: "+tc.want+" (Provider: S3)" {
+				t.Errorf("unexpected sync error: %q", got)
+			}
+			locked := fmt.Errorf("%w: %w", dejavu.ErrLockCloudFailed, err)
+			if got := formatRepoErrorMsg(locked); got != "lock failed: "+tc.want+" (Provider: S3)" {
+				t.Errorf("unexpected lock error: %q", got)
+			}
+		})
+	}
+	if got := formatRepoErrorMsg(errors.New("connection closed")); got != "network error (Provider: S3)" {
+		t.Errorf("unexpected network error: %q", got)
 	}
 }
 

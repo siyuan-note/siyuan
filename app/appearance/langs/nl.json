@@ -4478,6 +4478,7 @@
 		"507": "Dezelfde vermelding in de geschiedenis verwijst in de werkruimte en de synchronisatiemap naar verschillende bestandsversies",
 		"508": "Het document is gewijzigd. Probeer de typografie opnieuw te optimaliseren",
 		"509": "Bestandsgegevens van eerdere versies controleren %v/%v",
-		"510": "Verificatie van synchronisatiegegevens mislukt"
+		"510": "Verificatie van synchronisatiegegevens mislukt",
+		"511": "Te veel verzoeken. Probeer het later opnieuw of verlaag het aantal gelijktijdige verzoeken"
 	}
 }

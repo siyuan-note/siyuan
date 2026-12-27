@@ -1098,7 +1098,7 @@ func formatRepoErrorMsg(err error) string {
 		msg = Conf.language(250)
 	} else if errors.Is(err, cloud.ErrDecryptFailed) {
 		msg = Conf.Language(135)
-	} else if detail := webDAVErrorDetail(err, Conf.Language); detail != "" {
+	} else if detail := cloudHTTPErrorDetail(err, Conf.Language); detail != "" {
 		msg = detail
 	} else {
 		logging.LogErrorf("unclassified repository error: %s", msg)

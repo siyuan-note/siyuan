@@ -4478,6 +4478,7 @@
 		"507": "Samma historikpost pekar på olika filversioner i arbetsytan och i synkroniseringsmappen",
 		"508": "Dokumentet har ändrats. Försök optimera typografin igen",
 		"509": "Verifierar filposter från tidigare versioner %v/%v",
-		"510": "Det gick inte att verifiera synkroniseringsdata"
+		"510": "Det gick inte att verifiera synkroniseringsdata",
+		"511": "För många förfrågningar. Försök igen senare eller minska antalet samtidiga förfrågningar"
 	}
 }

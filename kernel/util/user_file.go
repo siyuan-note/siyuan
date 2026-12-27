@@ -26,6 +26,12 @@ func ReadUserFile(p string) ([]byte, error) {
 	if isManagedWorkspaceFile(p) {
 		return filelock.ReadFile(p)
 	}
+	return ReadFileWithoutFatal(p)
+}
+
+// ReadFileWithoutFatal 在文件锁内读取并返回错误。集市包的文件可能正在被卸载，读取被拒绝时由调用方跳过，不结束内核进程。
+// 不能省略文件锁，否则 Windows 上的读取可能使同时进行的 filelock.WriteFile 无法替换文件，转而由写入方结束内核进程。
+func ReadFileWithoutFatal(p string) ([]byte, error) {
 	filelock.Lock(p)
 	defer filelock.Unlock(p)
 	return os.ReadFile(p)

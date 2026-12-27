@@ -206,12 +206,14 @@ func TestCheckPluginAccessableInPublish(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(util.DataDir, "storage", "petal"), 0755); err != nil {
 		t.Fatal(err)
 	}
-	savePetals([]*Petal{
+	if err := savePetals0([]*Petal{
 		{Name: "allowed", Enabled: true},
 		{Name: "publish-disabled", Enabled: true},
 		{Name: "user-disabled", Enabled: true, UserDisabledInPublish: true},
 		{Name: "disabled", Enabled: false},
-	})
+	}); err != nil {
+		t.Fatal(err)
+	}
 
 	if !CheckPluginAccessableInPublish("allowed") {
 		t.Fatal("enabled plugin should be accessable in publish")

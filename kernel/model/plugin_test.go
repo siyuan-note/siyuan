@@ -5,8 +5,10 @@
 package model
 
 import (
+	"fmt"
 	"os"
 	"path/filepath"
+	"sync"
 	"testing"
 
 	"github.com/siyuan-note/siyuan/kernel/conf"
@@ -119,5 +121,54 @@ func TestIsPetalsEnabled(t *testing.T) {
 	Conf.Bazaar.Load().PetalDisabled = true
 	if IsPetalsEnabled() {
 		t.Fatal("petals should be disabled explicitly")
+	}
+}
+
+// 每个插件的启用状态只由一个协程修改，保存成功后立即读回的状态必须一致，否则就是被卸载其他插件时的写入覆盖。
+func TestUninstallPackagePreservesConcurrentPetalChanges(t *testing.T) {
+	const toggled, uninstalled = 4, 20
+	install := setupPetalFilterTest(t)
+	originalConfDir := util.ConfDir
+	util.ConfDir = t.TempDir()
+	t.Cleanup(func() { util.ConfDir = originalConfDir })
+	for i := range toggled {
+		install(fmt.Sprintf("toggled-%d", i), false, nil)
+	}
+	for i := range uninstalled {
+		install(fmt.Sprintf("uninstalled-%d", i), true, nil)
+	}
+
+	done := make(chan struct{})
+	var workers sync.WaitGroup
+	for i := range toggled {
+		name := fmt.Sprintf("toggled-%d", i)
+		workers.Go(func() {
+			for enabled := true; ; enabled = !enabled {
+				select {
+				case <-done:
+					return
+				default:
+				}
+				if _, err := SetPetalEnabled(name, enabled); err != nil {
+					t.Errorf("set [%s] enabled=%v: %v", name, enabled, err)
+					return
+				}
+				if petal := GetPetalByName(name); petal == nil || petal.Enabled != enabled {
+					t.Errorf("[%s] enabled=%v was undone: %+v", name, enabled, petal)
+					return
+				}
+			}
+		})
+	}
+	for i := range uninstalled {
+		if err := UninstallPackage("plugins", fmt.Sprintf("uninstalled-%d", i)); err != nil {
+			t.Errorf("uninstall: %v", err)
+		}
+	}
+	close(done)
+	workers.Wait()
+
+	if petals := getPetals(); len(petals) != toggled {
+		t.Fatalf("unexpected petals after uninstalling: %v", petalFilterNames(petals))
 	}
 }

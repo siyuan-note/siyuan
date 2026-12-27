@@ -324,7 +324,7 @@ func loadCode(petal *Petal) {
 		return
 	}
 
-	data, err := filelock.ReadFile(jsPath)
+	data, err := util.ReadFileWithoutFatal(jsPath)
 	if err != nil {
 		logging.LogErrorf("read plugin [%s] index.js failed: %s", petal.Name, err)
 		return
@@ -335,7 +335,7 @@ func loadCode(petal *Petal) {
 
 	cssPath := filepath.Join(pluginDir, "index.css")
 	if filelock.IsExist(cssPath) {
-		data, err = filelock.ReadFile(cssPath)
+		data, err = util.ReadFileWithoutFatal(cssPath)
 		if err != nil {
 			logging.LogErrorf("read plugin [%s] index.css failed: %s", petal.Name, err)
 		} else {
@@ -365,7 +365,7 @@ func loadKernelJS(petal *Petal, pluginDir string) {
 	if !filelock.IsExist(kernelJsPath) {
 		return
 	}
-	data, err := filelock.ReadFile(kernelJsPath)
+	data, err := util.ReadFileWithoutFatal(kernelJsPath)
 	if err != nil {
 		logging.LogErrorf("read plugin [%s] kernel.js failed: %s", petal.Name, err)
 		return
@@ -419,7 +419,7 @@ func loadI18n(petal *Petal, pluginDir string) {
 
 				langFilePath := filepath.Join(i18nDir, preferredLang)
 				if gulu.File.IsExist(langFilePath) {
-					data, err := filelock.ReadFile(langFilePath)
+					data, err := util.ReadFileWithoutFatal(langFilePath)
 					if err != nil {
 						logging.LogErrorf("read plugin [%s] i18n failed: %s", petal.Name, err)
 					} else {
@@ -436,9 +436,12 @@ func loadI18n(petal *Petal, pluginDir string) {
 
 var petalsStoreLock = sync.Mutex{}
 
-func savePetals(petals []*Petal) {
+// removePetal 在同一次加锁内读取、移除并保存，避免覆盖同时进行的其他插件的状态修改。
+func removePetal(name string) {
 	petalsStoreLock.Lock()
 	defer petalsStoreLock.Unlock()
+
+	petals := slices.DeleteFunc(getPetals0(), func(petal *Petal) bool { return petal.Name == name })
 	if err := savePetals0(petals); err == nil {
 		IncSyncIfNeeded(filepath.Join(util.DataDir, "storage", "petal", "petals.json"))
 	}

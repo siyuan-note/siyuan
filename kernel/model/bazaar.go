@@ -927,15 +927,7 @@ func UninstallPackage(pkgType, packageName string) error {
 
 	switch pkgType {
 	case "plugins":
-		petals := getPetals()
-		var tmp []*Petal
-		for i, petal := range petals {
-			if petal.Name != packageName {
-				tmp = append(tmp, petals[i])
-			}
-		}
-		petals = tmp
-		savePetals(petals)
+		removePetal(packageName)
 
 		uninstallPluginSet := hashset.New(packageName)
 		PushReloadPlugin(uninstallPluginSet, nil, nil, nil, "", "")

@@ -266,7 +266,7 @@ func (p *KernelPlugin) InitRuntime() (err error) {
 			return
 		}
 
-		if _, runErr := rt.RunScript(p.file, p.Kernel.JS); runErr != nil {
+		if _, runErr := rt.RunScript(p.file, dropBrokenSourceMap(p.Kernel.JS)); runErr != nil {
 			err = fmt.Errorf("RunScript: %s", scriptErrorText(p, runErr))
 			return
 		}

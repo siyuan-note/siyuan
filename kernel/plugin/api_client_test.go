@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"runtime"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -856,6 +857,178 @@ func TestClientFetchReadsViewAtCallTime(t *testing.T) {
 	`)
 	if request, rejection := fetch(`init`); rejection != "" || request.body != "\x01\x02\x03" {
 		t.Fatalf("body = %q, rejection %q, want the content at call time", request.body, rejection)
+	}
+}
+
+// redirectHop 是重定向测试中一台服务器收到的请求。
+type redirectHop struct {
+	server, method, token, authorization, cookie, proxyAuthorization, referer, custom, body string
+}
+
+// credentials 返回请求携带的全部凭据。
+func (h redirectHop) credentials() string {
+	return h.token + h.authorization + h.cookie + h.proxyAuthorization
+}
+
+// startRedirectTest 启动内核替身与另一来源的服务器。请求路径形如 /307/other/302/kernel/end：依次以给定状态码重定向到 other、kernel，
+// 最后由 end 处理。hops 返回并清空已收到的请求。
+func startRedirectTest(t *testing.T, end http.HandlerFunc) (hops func() []redirectHop) {
+	t.Helper()
+
+	var mutex sync.Mutex
+	var received []redirectHop
+	bases := map[string]string{"kernel": ""}
+	handler := func(server string) http.HandlerFunc {
+		return func(w http.ResponseWriter, r *http.Request) {
+			body, _ := io.ReadAll(r.Body)
+			mutex.Lock()
+			received = append(received, redirectHop{server: server, method: r.Method, token: r.Header.Get(model.XAuthTokenKey),
+				authorization: r.Header.Get("Authorization"), cookie: r.Header.Get("Cookie"),
+				proxyAuthorization: r.Header.Get("Proxy-Authorization"), referer: r.Header.Get("Referer"),
+				custom: r.Header.Get("X-Custom"), body: string(body)})
+			mutex.Unlock()
+
+			parts := strings.SplitN(strings.TrimPrefix(r.URL.Path, "/"), "/", 3)
+			if len(parts) < 3 {
+				end(w, r)
+				return
+			}
+			status, err := strconv.Atoi(parts[0])
+			if err != nil {
+				t.Errorf("unexpected path %s", r.URL.Path)
+				return
+			}
+			w.Header().Set("Set-Cookie", "session=stored")
+			http.Redirect(w, r, bases[parts[1]]+"/"+parts[2], status)
+		}
+	}
+	other := httptest.NewServer(handler("other"))
+	t.Cleanup(other.Close)
+	bases["other"] = other.URL
+	startClientFetchTest(t, handler("kernel"))
+	bases["kernel"] = "http://127.0.0.1:" + util.ServerPort
+
+	originalClient := httpClient
+	httpClient = newLoopbackHTTPClient()
+	t.Cleanup(func() {
+		httpClient.GetTransport().CloseIdleConnections()
+		httpClient = originalClient
+	})
+	return func() []redirectHop {
+		mutex.Lock()
+		defer mutex.Unlock()
+		result := received
+		received = nil
+		return result
+	}
+}
+
+func TestClientFetchRedirectsWithoutCredentialsToOtherOrigins(t *testing.T) {
+	hops := startRedirectTest(t, func(w http.ResponseWriter, _ *http.Request) { io.WriteString(w, "end") })
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, ``)
+	for _, test := range []struct {
+		path, servers string
+		method, body  string // 最后一个请求的方法与请求体
+		trusted       int    // 携带凭据的请求数量，这些请求都在最前面
+	}{
+		{"/301/other/end", "kernel,other", "GET", "", 1},
+		{"/302/other/end", "kernel,other", "GET", "", 1},
+		{"/303/other/end", "kernel,other", "GET", "", 1},
+		{"/307/other/end", "kernel,other", "POST", "data", 1},
+		{"/308/other/end", "kernel,other", "POST", "data", 1},
+		{"/307/kernel/307/other/end", "kernel,kernel,other", "POST", "data", 2},
+		{"/307/other/308/other/end", "kernel,other,other", "POST", "data", 1},
+		{"/307/other/302/kernel/end", "kernel,other,kernel", "GET", "", 1},
+		{"/307/other/307/kernel/307/kernel/end", "kernel,other,kernel,kernel", "POST", "data", 1},
+		{"/302/kernel/end", "kernel,kernel", "GET", "", 2},
+		{"/308/kernel/end", "kernel,kernel", "POST", "data", 2},
+	} {
+		t.Run(test.path, func(t *testing.T) {
+			got := evalRuntimeTestAsync(t, p, fmt.Sprintf(`siyuan.client.fetch(%q, {method: "POST", body: "data", headers: {
+				Authorization: "Basic YTpi", Cookie: "own=1", "Proxy-Authorization": "Basic Yzpk", "X-Custom": "kept",
+			}}).then((r) => r.text())`, test.path+"?query=private"))
+			if got != "end" {
+				t.Fatalf("fetch = %q, want the final response", got)
+			}
+
+			var servers []string
+			requests := hops()
+			for i, hop := range requests {
+				servers = append(servers, hop.server)
+				if hop.custom != "kept" {
+					t.Errorf("request %d lost the custom header", i)
+				}
+				if i < test.trusted {
+					if hop.token != p.token || hop.authorization == "" || !strings.Contains(hop.cookie, "own=1") {
+						t.Errorf("request %d to the kernel lost its credentials: %+v", i, hop)
+					}
+				} else if hop.credentials() != "" || hop.referer != "" {
+					t.Errorf("request %d carries credentials: %+v", i, hop)
+				}
+			}
+			if strings.Join(servers, ",") != test.servers {
+				t.Fatalf("requests went to %v, want %s", servers, test.servers)
+			}
+			if last := requests[len(requests)-1]; last.method != test.method || last.body != test.body {
+				t.Errorf("last request = %s %q, want %s %q", last.method, last.body, test.method, test.body)
+			}
+		})
+	}
+}
+
+func TestClientEventAndSocketKeepTokenWithinOrigin(t *testing.T) {
+	hops := startRedirectTest(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "text/event-stream")
+		io.WriteString(w, "data: hello\n\n")
+	})
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, ``)
+	for _, path := range []string{"/302/other/end", "/307/other/307/kernel/end"} {
+		got := evalRuntimeTestAsync(t, p, fmt.Sprintf(`siyuan.client.event(%q).then((es) => new Promise((resolve) => {
+			es.onmessage = (e) => { es.close(); resolve(String(e.data)); };
+		}))`, path))
+		if got != "hello" {
+			t.Fatalf("event = %q", got)
+		}
+		requests := hops()
+		if len(requests) < 2 || requests[0].token != p.token {
+			t.Fatalf("event requests to %s = %+v", path, requests)
+		}
+		for i, hop := range requests[1 : strings.Count(path, "30")+1] {
+			if hop.credentials() != "" || hop.referer != "" {
+				t.Errorf("event request %d for %s carries credentials: %+v", i+1, path, hop)
+			}
+		}
+	}
+
+	// WebSocket 握手不跟随重定向，凭据只发给内核。
+	got := evalRuntimeTestAsync(t, p, `siyuan.client.socket("/307/other/end").then((ws) => ws.open()).then(() => "opened", () => "rejected")`)
+	if requests := hops(); got != "rejected" || len(requests) != 1 || requests[0].server != "kernel" {
+		t.Fatalf("socket = %s, requests %+v", got, requests)
+	}
+}
+
+func TestURLOrigin(t *testing.T) {
+	for _, test := range []struct {
+		a, b string
+		same bool
+	}{
+		{"http://127.0.0.1/a", "http://127.0.0.1:80/b", true},
+		{"https://Example.com/a", "https://example.com:443/", true},
+		{"http://[::1]:6806/", "http://[::1]:6806/x", true},
+		{"http://127.0.0.1:6806/", "http://127.0.0.1:6807/", false},
+		{"http://127.0.0.1:6806/", "https://127.0.0.1:6806/", false},
+		{"http://127.0.0.1:6806/", "http://localhost:6806/", false},
+	} {
+		a, errA := url.Parse(test.a)
+		b, errB := url.Parse(test.b)
+		if errA != nil || errB != nil {
+			t.Fatal(errA, errB)
+		}
+		if got := urlOrigin(a) == urlOrigin(b); got != test.same {
+			t.Errorf("%s and %s: same origin = %v, want %v", test.a, test.b, got, test.same)
+		}
 	}
 }
 

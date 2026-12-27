@@ -11,7 +11,9 @@ import (
 	"fmt"
 	"io"
 	"io/fs"
+	"net"
 	"net/http"
+	neturl "net/url"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -20,12 +22,14 @@ import (
 	"time"
 
 	"github.com/dop251/goja"
+	"github.com/dop251/goja/parser"
 	"github.com/dop251/goja_nodejs/buffer"
 	"github.com/dop251/goja_nodejs/require"
 	"github.com/dop251/goja_nodejs/url"
 	"github.com/imroc/req/v3"
 	"github.com/samber/lo"
 	"github.com/siyuan-note/logging"
+	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/abort"
 	"github.com/siyuan-note/siyuan/kernel/plugin/encoding"
 	"github.com/siyuan-note/siyuan/kernel/plugin/formdata"
@@ -70,7 +74,48 @@ func newLoopbackHTTPClient() *req.Client {
 	// 必须短于内核服务关闭连接的时限：尚未发出请求的连接为 10 秒，空闲连接为 60 秒。两端同时关闭连接时，刚发出的 POST 请求会失败且
 	// 不会自动重试。
 	client.GetTransport().IdleConnTimeout = 5 * time.Second
+	client.GetTransport().WrapRoundTrip(func(next http.RoundTripper) http.RoundTripper {
+		return sameOriginCredentials{next: next}
+	})
 	return client
+}
+
+// sameOriginCredentials 是访问内核自身 API 的客户端所用的传输层，重定向到其他来源时不携带凭据。
+type sameOriginCredentials struct {
+	next http.RoundTripper
+}
+
+// RoundTrip 在请求曾经被重定向到其他来源时去除凭据，之后重定向回内核也不恢复，与 fetch 规范一致。http.Client 每次重定向都从首个请求
+// 重新复制头部并加上 Cookie 与 Referer，因此必须在发出每个请求时处理。
+func (t sameOriginCredentials) RoundTrip(request *http.Request) (*http.Response, error) {
+	if redirectedAcrossOrigins(request) {
+		request = request.Clone(request.Context()) // 传输层不能修改传入的请求
+		for _, name := range []string{model.XAuthTokenKey, "Authorization", "Proxy-Authorization", "Cookie", "Referer"} {
+			request.Header.Del(name)
+		}
+	}
+	return t.next.RoundTrip(request)
+}
+
+// redirectedAcrossOrigins 判断从首个请求重定向到 request 的过程中来源（协议、主机与端口）是否改变过。
+func redirectedAcrossOrigins(request *http.Request) bool {
+	for request.Response != nil && request.Response.Request != nil {
+		previous := request.Response.Request
+		if urlOrigin(previous.URL) != urlOrigin(request.URL) {
+			return true
+		}
+		request = previous
+	}
+	return false
+}
+
+// urlOrigin 返回 HTTP 地址的来源，省略的端口按协议补全。
+func urlOrigin(u *neturl.URL) string {
+	port := u.Port()
+	if port == "" {
+		port = lo.Ternary(u.Scheme == "https", "443", "80")
+	}
+	return u.Scheme + "://" + net.JoinHostPort(strings.ToLower(u.Hostname()), port)
 }
 
 type Promise struct {
@@ -147,7 +192,9 @@ func EnableExtendModules(p *KernelPlugin, rt *goja.Runtime) (err error) {
 		}
 	}()
 
-	registry := require.NewRegistry(require.WithLoader(pluginSourceLoader(p)))
+	// 对 kernel.js、eval 与 new Function 生效；模块的源映射由 require 的加载器读取。
+	rt.SetParserOptions(parser.WithSourceMapLoader(pluginSourceMapLoader(p)))
+	registry := require.NewRegistry(require.WithLoader(pluginModuleLoader(p)))
 
 	registry.Enable(rt)
 	p.formatter = newValueFormatter(rt)

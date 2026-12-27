@@ -144,7 +144,7 @@ func (s *eventStream) connect(ctx context.Context) (opened, final bool, err erro
 }
 
 // eventStreamHTTPClient 不设整体时限，事件流可以一直保持连接。
-var eventStreamHTTPClient = &http.Client{}
+var eventStreamHTTPClient = &http.Client{Transport: sameOriginCredentials{next: http.DefaultTransport}}
 
 var errEventTooLarge = errors.New("event is too large")
 

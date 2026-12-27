@@ -702,6 +702,32 @@ func TestEventStreamParsesEvents(t *testing.T) {
 	sseTestWait(t, received, "an event with CR line endings")
 }
 
+// 内核的访问令牌不能随重定向发送给其他服务。
+func TestEventStreamKeepsTokenOnRedirect(t *testing.T) {
+	tokens := make(chan string, 2)
+	record := func(w http.ResponseWriter, r *http.Request) {
+		tokens <- r.Header.Get(model.XAuthTokenKey)
+		writeEventStream(w, "data: a\n\n")
+	}
+	other := httptest.NewServer(http.HandlerFunc(record))
+	defer other.Close()
+	mux := http.NewServeMux()
+	mux.Handle("/other", http.RedirectHandler(other.URL, http.StatusFound))
+	mux.Handle("/same", http.RedirectHandler("/target", http.StatusFound))
+	mux.HandleFunc("/target", record)
+	server := httptest.NewServer(mux)
+	defer server.Close()
+	for path, want := range map[string]string{"/other": "", "/same": "secret"} {
+		var log []string
+		if opened, _, err := startEventStreamTest(server.URL+path, &log).connect(context.Background()); !opened {
+			t.Fatal(err)
+		}
+		if got := <-tokens; got != want {
+			t.Errorf("%s: token = %q, want %q", path, got, want)
+		}
+	}
+}
+
 // connectionTestServer 统计尚未结束的连接，/ws 与 /es 一直保持连接直到客户端断开。
 type connectionTestServer struct {
 	live atomic.Int64

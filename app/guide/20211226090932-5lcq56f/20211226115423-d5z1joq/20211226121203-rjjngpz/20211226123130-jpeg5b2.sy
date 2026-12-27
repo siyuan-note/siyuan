@@ -727,6 +727,29 @@
 			]
 		},
 		{
+			"ID": "20261227105513-ldudqwn",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-ldudqwn",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "在標籤面板頂端選擇 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "多選"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，一次最多可選取 100 個標籤，選取父標籤不會自動選取子標籤。刪除前請核對完整清單，包括篩選後隱藏的選項，並確認要從哪些資料庫移出自動收集的項目。可一次復原整批操作。"
+				}
+			]
+		},
+		{
 			"ID": "20230928114735-uks4kf5",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

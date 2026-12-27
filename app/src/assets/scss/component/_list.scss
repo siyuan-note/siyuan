@@ -32,9 +32,26 @@
   overflow-anchor: none;
 }
 
+.tag-tree__header {
+  // 窄面板先缩小间距，保留 7 个按钮、标题外边距和至少两个字的空间。
+  column-gap: clamp(0px, (100% - 7 * 24px - 16px - 2em) / 7, 8px);
+}
+
+.tag-tree__tools {
+  display: contents;
+}
+
 .tag-tree__list {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+}
+
+.tag-tree__removal {
+  max-height: 30vh;
+  overflow: auto;
+  margin: 0 0 8px;
+  padding-inline-start: 24px;
+  overflow-wrap: anywhere;
 }
 
 .tag-tree__drag-source {

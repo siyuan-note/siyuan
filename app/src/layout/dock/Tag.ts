@@ -2,7 +2,7 @@ import {toggleMenu} from "../../menus/menuToggle";
 import {Tab} from "../Tab";
 import {bindPanelSearch} from "./panelSearch";
 import {Model} from "../Model";
-import {TagTree} from "./TagTree";
+import {getTagSelectionHTML, TagTree} from "./TagTree";
 import {setPanelFocus} from "../util";
 import {getDockByType} from "../tabUtil";
 import {updateHotkeyAfterTip} from "../../protyle/util/compatibility";
@@ -26,25 +26,23 @@ export class Tag extends Model {
         this.element = tab.panelElement;
         this.element.classList.add("fn__flex-column", "file-tree", "sy__tag", "dockPanel");
 
-        this.element.innerHTML = `<div class="block__icons">
+        this.element.innerHTML = `<div class="block__icons tag-tree__header">
     <div class="block__logo fn__flex-1">${window.siyuan.languages.tag}</div>
     <input spellcheck="false" class="b3-text-field search__label fn__none fn__size200" placeholder="${window.siyuan.languages.searchPlaceholder}" />
     <span data-type="search" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.search}"><svg><use xlink:href='#iconSearch'></use></svg></span>
-    <span class="fn__space"></span>
-    <span data-type="refresh" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.refresh}"><svg><use xlink:href='#iconRefresh'></use></svg></span>
-    <span class="fn__space"></span>
-    <span data-type="sort" class="block__icon ariaLabel${window.siyuan.config.readonly ? " fn__none" : ""}" data-position="north" aria-label="${window.siyuan.languages.sort}">
-        <svg><use xlink:href="#iconSort"></use></svg>
-    </span>
-    <span class="fn__space${window.siyuan.config.readonly ? " fn__none" : ""}"></span>
-    <span data-type="expand" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.expand}${updateHotkeyAfterTip(window.siyuan.config.keymap.editor.general.expand.custom)}">
-        <svg><use xlink:href="#iconExpand"></use></svg>
-    </span>
-    <span class="fn__space"></span>
-    <span data-type="collapse" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.collapse}${updateHotkeyAfterTip(window.siyuan.config.keymap.editor.general.collapse.custom)}">
-        <svg><use xlink:href="#iconContract"></use></svg>
-    </span>
-    <span class="fn__space"></span>
+    ${getTagSelectionHTML(false)}
+    <div class="tag-tree__tools" data-tag-tools>
+        <span data-type="refresh" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.refresh}"><svg><use xlink:href='#iconRefresh'></use></svg></span>
+        <span data-type="sort" class="block__icon ariaLabel${window.siyuan.config.readonly ? " fn__none" : ""}" data-position="north" aria-label="${window.siyuan.languages.sort}">
+            <svg><use xlink:href="#iconSort"></use></svg>
+        </span>
+        <span data-type="expand" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.expand}${updateHotkeyAfterTip(window.siyuan.config.keymap.editor.general.expand.custom)}">
+            <svg><use xlink:href="#iconExpand"></use></svg>
+        </span>
+        <span data-type="collapse" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.collapse}${updateHotkeyAfterTip(window.siyuan.config.keymap.editor.general.collapse.custom)}">
+            <svg><use xlink:href="#iconContract"></use></svg>
+        </span>
+    </div>
     <span data-type="min" class="block__icon ariaLabel" data-position="north" aria-label="${window.siyuan.languages.min}${updateHotkeyAfterTip(window.siyuan.config.keymap.general.closeTab.custom)}"><svg><use xlink:href='#iconMin'></use></svg></span>
 </div>
 <div class="fn__flex-1" style="margin-bottom: 8px"></div>`;

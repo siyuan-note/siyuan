@@ -53,7 +53,7 @@ test("desktop tag clicks use global search and preserve modifier matching", () =
     let clickTag: (label: string, event?: Partial<MouseEvent>) => void;
     const {Tag} = load<typeof import("../layout/dock/Tag")>("../layout/dock/Tag.ts", {
         "../Model": {Model: class { public connect() {} }},
-        "./TagTree": {TagTree: class {
+        "./TagTree": {getTagSelectionHTML: () => "", TagTree: class {
             constructor(options: {open: typeof clickTag}) { clickTag = options.open; }
             public update() {}
         }},

@@ -716,6 +716,29 @@
 			]
 		},
 		{
+			"ID": "20261227105513-cbb10aa",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-cbb10aa",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "タグパネル上部の "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "複数選択"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " で、一度に最大 100 個のタグを選べます。親タグを選んでも子タグは選択されません。削除前に、絞り込みで非表示になったタグを含めて一覧を確認し、自動収集された項目をどのデータベースから除くかを選びます。操作は一括で元に戻せます。"
+				}
+			]
+		},
+		{
 			"ID": "20240530101000-stn83j3",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

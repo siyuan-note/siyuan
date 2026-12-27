@@ -734,6 +734,29 @@
 			]
 		},
 		{
+			"ID": "20261227105513-jf4tgd4",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-jf4tgd4",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "In the Tags panel, choose "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Multi-select"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to select up to 100 tags across documents. Selecting a parent leaves its subtags unchecked. Before deleting, review the full list, including selections hidden by a filter, and choose which automatic database entries to remove. You can undo the batch in one step."
+				}
+			]
+		},
+		{
 			"ID": "20230928113947-gnlob5l",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

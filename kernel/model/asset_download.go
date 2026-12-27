@@ -182,9 +182,10 @@ func EnsureAssetPrefixLocal(absPrefix string) error {
 	if err != nil || len(files) == 0 {
 		return err
 	}
+	prefixDir := strings.TrimSuffix(prefix, "/") + "/"
 	hasDeferred := false
 	for _, file := range files {
-		if file.Path == prefix || strings.HasPrefix(file.Path, strings.TrimSuffix(prefix, "/")+"/") {
+		if file.Path == prefix || strings.HasPrefix(file.Path, prefixDir) {
 			hasDeferred = true
 			break
 		}
@@ -198,31 +199,36 @@ func EnsureAssetPrefixLocal(absPrefix string) error {
 	if err != nil {
 		return err
 	}
-	var repo *dejavu.Repo
+	var paths []string
+	accessChecked := false
 	for _, file := range files {
-		if file.Path != prefix && !strings.HasPrefix(file.Path, strings.TrimSuffix(prefix, "/")+"/") {
+		if file.Path != prefix && !strings.HasPrefix(file.Path, prefixDir) {
 			continue
 		}
-		if repoFileNeedsDownload(file) {
+		if !accessChecked && repoFileNeedsDownload(file) {
 			if err = checkAssetDownloadAccess(); err != nil {
 				return err
 			}
+			accessChecked = true
 		}
-		if repo == nil {
-			repo, err = newSyncRepositoryWithAssetSourceLocked()
-			if err != nil {
-				return err
-			}
-		}
-		var downloaded bool
-		handleCloudError := cloudRepoErrorHandler()
-		if downloaded, err = repo.EnsureAsset(file.Path, newSyncContext()); err != nil {
-			handleCloudError(err)
-			return fmt.Errorf("%s: %w", Conf.Language(376), err)
-		}
-		if downloaded {
-			HandleAssetsChangeEvent(filepath.Join(util.DataDir, filepath.FromSlash(strings.TrimPrefix(file.Path, "/"))))
-		}
+		paths = append(paths, file.Path)
+	}
+	if len(paths) == 0 {
+		return nil
+	}
+	repo, err := newSyncRepositoryWithAssetSourceLocked()
+	if err != nil {
+		return err
+	}
+	handleCloudError := cloudRepoErrorHandler()
+	completed, err := repo.EnsureAssets(paths, newSyncContext())
+	// 中途失败时仍需处理已经落盘的资源。
+	for _, p := range completed {
+		HandleAssetsChangeEvent(filepath.Join(util.DataDir, filepath.FromSlash(strings.TrimPrefix(p, "/"))))
+	}
+	if err != nil {
+		handleCloudError(err)
+		return fmt.Errorf("%s: %w", Conf.Language(376), err)
 	}
 	return nil
 }

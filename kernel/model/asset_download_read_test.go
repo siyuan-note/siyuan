@@ -93,6 +93,7 @@ func TestDeferredAssetReadAndDirectoryExport(t *testing.T) {
 	files := map[string]string{
 		"seed.txt": "seed", "assets/image.png": "image bytes",
 		"assets/site/index.html": "<p>site</p>", "assets/site/style.css": "p { color: red; }",
+		"assets/site-backup/other.txt": "not part of the export",
 	}
 	for name, data := range files {
 		absPath := filepath.Join(fullDir, "data", filepath.FromSlash(name))
@@ -182,8 +183,11 @@ func TestDeferredAssetReadAndDirectoryExport(t *testing.T) {
 		t.Fatalf("directory export omitted deferred files: %+v", entries)
 	}
 	deferred, err := DeferredSyncAssets()
-	if err != nil || len(deferred) != 0 {
-		t.Fatalf("downloaded files stayed deferred: %+v, %v", deferred, err)
+	if err != nil || len(deferred) != 1 || deferred[0].Path != "/assets/site-backup/other.txt" {
+		t.Fatalf("unexpected deferred files after directory export: %+v, %v", deferred, err)
+	}
+	if _, err = os.Stat(filepath.Join(util.DataDir, "assets", "site-backup", "other.txt")); !os.IsNotExist(err) {
+		t.Fatalf("directory export fetched a sibling: %v", err)
 	}
 	if !strings.HasPrefix(uri, "temp/export/") {
 		t.Fatalf("unexpected export path: %q", uri)

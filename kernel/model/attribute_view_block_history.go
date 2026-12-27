@@ -214,12 +214,11 @@ func (tx *Transaction) restoreRetainedAttributeViewBacklinks(restored *parse.Tre
 }
 
 // 普通笔记本的数据库定义存放在全局目录，恢复笔记本时同时恢复内嵌数据库和缺失绑定条目。
-func (tx *Transaction) restoreNotebookAttributeViewHistory(historyPath, boxID string) error {
-	historyDir := filepath.Dir(historyPath)
+func (tx *Transaction) restoreNotebookAttributeViewHistory(historyDir, staging, boxID string) error {
 	if !filelock.IsExist(filepath.Join(historyDir, "storage", "av")) {
 		return nil
 	}
-	data, err := filelock.ReadFile(filepath.Join(historyPath, ".siyuan", "conf.json"))
+	data, err := filelock.ReadFile(filepath.Join(staging, ".siyuan", "conf.json"))
 	if err != nil {
 		return err
 	}
@@ -232,11 +231,12 @@ func (tx *Transaction) restoreNotebookAttributeViewHistory(historyPath, boxID st
 	if boxConf.Encrypted {
 		return nil
 	}
-	pages, err := pagedPathsWithError(historyPath, 32)
+	pages, err := pagedPathsWithError(staging, 32)
 	if err != nil {
 		return err
 	}
-	combined := &parse.Tree{Box: boxID, Root: &ast.Node{Type: ast.NodeDocument}}
+	// 逐篇收集绑定，避免恢复大笔记本时同时保留全部文档树。跨文档关联等收齐后统一恢复。
+	bound := map[string]map[string]struct{}{}
 	for _, paths := range pages {
 		for _, filename := range paths {
 			data, readErr := filelock.ReadFile(filename)
@@ -247,8 +247,7 @@ func (tx *Transaction) restoreNotebookAttributeViewHistory(historyPath, boxID st
 			if parseErr != nil {
 				return parseErr
 			}
-			tree.Box = boxID
-			combined.Root.AppendChild(tree.Root)
+			collectDeletedAttributeViewBlocks(tree.Root, true, bound)
 			for _, node := range tree.Root.ChildrenByType(ast.NodeAttributeView) {
 				if _, readErr := tx.readAttributeViewForMutation(node.AttributeViewID, "", ""); readErr == nil {
 					continue
@@ -261,7 +260,7 @@ func (tx *Transaction) restoreNotebookAttributeViewHistory(historyPath, boxID st
 			}
 		}
 	}
-	return tx.restoreBoundAttributeViewHistory(combined, historyDir)
+	return tx.restoreBoundAttributeViewItems(historyDir, boxID, bound, nil)
 }
 
 // 删除文档前备份内嵌和绑定的数据库，沿用现有历史格式与加密路径，保留同一批删除的早期快照。
@@ -324,9 +323,13 @@ func backupBoundAttributeViewHistory(tree *parse.Tree, historyDir string) error 
 func (tx *Transaction) restoreBoundAttributeViewHistory(tree *parse.Tree, historyDir string) error {
 	bound := map[string]map[string]struct{}{}
 	collectDeletedAttributeViewBlocks(tree.Root, true, bound)
+	return tx.restoreBoundAttributeViewItems(historyDir, tree.Box, bound, tree)
+}
+
+func (tx *Transaction) restoreBoundAttributeViewItems(historyDir, notebookID string, bound map[string]map[string]struct{}, document *parse.Tree) error {
 	boxID := ""
-	if IsEncryptedBox(tree.Box) {
-		boxID = tree.Box
+	if IsEncryptedBox(notebookID) {
+		boxID = notebookID
 	}
 	before, after := map[string]*av.AttributeView{}, map[string]*av.AttributeView{}
 	load := func(id string) (*av.AttributeView, error) {
@@ -378,7 +381,8 @@ func (tx *Transaction) restoreBoundAttributeViewHistory(tree *parse.Tree, histor
 				continue
 			}
 			if existing := current.GetBlockValue(primary.BlockID); existing != nil {
-				if !canRestoreListConversionBinding(tree, primary, existing) {
+				// 列表转换只适用于回滚工作区内仍然存在的同一篇文档。
+				if document == nil || !canRestoreListConversionBinding(document, primary, existing) {
 					return fmt.Errorf("database entry [%s] has a different binding", primary.BlockID)
 				}
 				block := primary.Clone().Block
@@ -392,25 +396,32 @@ func (tx *Transaction) restoreBoundAttributeViewHistory(tree *parse.Tree, histor
 		if len(itemIDs) == 0 {
 			continue
 		}
+		restoring := attributeViewItemIDSet(itemIDs)
 		for _, kv := range historical.KeyValues {
+			if !slices.ContainsFunc(kv.Values, func(value *av.Value) bool { return restoring[value.BlockID] }) {
+				continue
+			}
+			field, err := current.GetKeyValues(kv.Key.ID)
+			if err != nil || field.Key.Type != kv.Key.Type || !reflect.DeepEqual(field.Key.Relation, kv.Key.Relation) {
+				return fmt.Errorf("database field [%s] changed since document deletion", kv.Key.ID)
+			}
+			// 整本恢复时每列只扫描一次现有值。同一 ID 取首个值的位置，与 GetValue 一致。
+			positions := make(map[string]int, len(itemIDs))
+			for i, currentValue := range slices.Backward(field.Values) {
+				if restoring[currentValue.BlockID] {
+					positions[currentValue.BlockID] = i
+				}
+			}
 			for _, value := range kv.Values {
-				if !slices.Contains(itemIDs, value.BlockID) {
+				if !restoring[value.BlockID] {
 					continue
 				}
-				field, err := current.GetKeyValues(kv.Key.ID)
-				if err != nil || field.Key.Type != kv.Key.Type || !reflect.DeepEqual(field.Key.Relation, kv.Key.Relation) {
-					return fmt.Errorf("database field [%s] changed since document deletion", kv.Key.ID)
-				}
-				if field.GetValue(value.BlockID) == nil {
+				if i, found := positions[value.BlockID]; !found {
+					positions[value.BlockID] = len(field.Values)
 					field.Values = append(field.Values, value.Clone())
 				} else if field.Key.Type == av.KeyTypeRelation {
 					// 删除整篇文档会清理保留字段中的关联 ID，恢复条目时从历史还原关联值。
-					for i, currentValue := range field.Values {
-						if currentValue.BlockID == value.BlockID {
-							field.Values[i] = value.Clone()
-							break
-						}
-					}
+					field.Values[i] = value.Clone()
 				}
 			}
 		}
@@ -471,11 +482,11 @@ func (tx *Transaction) restoreBoundAttributeViewHistory(tree *parse.Tree, histor
 			}
 			changes := map[string]string{}
 			for child, parent := range index.Parents {
-				if !slices.Contains(itemIDs, parent) || current.GetBlockValue(child) == nil {
+				if !restoring[parent] || current.GetBlockValue(child) == nil {
 					continue
 				}
 				expected := index.Parents[parent]
-				for slices.Contains(itemIDs, expected) {
+				for restoring[expected] {
 					expected = index.Parents[expected]
 				}
 				actual := ""

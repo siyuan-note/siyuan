@@ -1427,7 +1427,7 @@ func prepareRepoCheckout(repo *dejavu.Repo) (*syncCheckoutTask, error) {
 	prepare := func() error { return checkout.prepareWriteProtection(false) }
 	repo.SetCheckoutHooks(dejavu.CheckoutHooks{
 		Context: checkout.ctx, Apply: prepare, Before: checkCheckoutSpace,
-		Preflight: documentAddressingPreflight(repo),
+		Preflight: documentAddressingPreflight(repo), ReloadIgnoreLines: getSyncIgnoreLines,
 	})
 	if err := prepare(); err != nil {
 		checkout.finish(repo, &err)
@@ -2029,18 +2029,18 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	}
 
 	logging.LogInfof("downloading data repo [device=%s, kernel=%s, provider=%d, mode=%s/%t]", Conf.System.Load().ID, KernelID, Conf.Sync.Load().Provider, "d", true)
-	passwordRecovery, err := preparePasswordRecoveryDownload(repo)
+	recoveryRules, err := passwordRecoveryDownloadRules()
 	if err != nil {
 		return err
 	}
 	start := time.Now()
 	defer reportSyncCompletion(start, &err)
-	checkoutTask := startSyncCheckout(repo)
+	checkoutTask := startSyncCheckout(repo, recoveryRules...)
 	defer checkoutTask.finish(repo, &err)
+	if checkoutTask == nil && (len(recoveryRules) > 0 || len(decisions) > 0) {
+		return errSyncCheckoutBusy
+	}
 	if len(decisions) > 0 {
-		if checkoutTask == nil {
-			return errSyncCheckoutBusy
-		}
 		if err = checkoutTask.prepareApply(); err != nil {
 			return
 		}
@@ -2075,6 +2075,7 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	cloudElapsed := time.Since(cloudStart)
 	elapsed := time.Since(start)
 	if err != nil {
+		indexInterruptedSyncHistory(mergeResult)
 		planSyncAfter(fixSyncInterval)
 
 		logging.LogErrorf("sync data repo download failed: %s", err)
@@ -2094,7 +2095,7 @@ func syncRepoDownloadWithDecision(decisions []SyncSourceDecision) (err error) {
 	calcPetalDiff(beforeSyncPetals, mergeResult)
 	postProcessStart := time.Now()
 	err = processAssetSyncMergeResult(repo, false, true, mergeResult, trafficStat, "d", elapsed)
-	if passwordRecovery {
+	if len(recoveryRules) > 0 {
 		// Reapply the retained envelopes to notebooks brought back by download.
 		// Final backup authentication still requires the user's new password.
 		notebookCryptoMu.Lock()
@@ -2274,16 +2275,16 @@ func bootSyncRepo(complete func(bool, error)) (scheduled bool, err error) {
 		err = cloud.ErrCloudCheckFailed
 	}
 
-	// 仅有删除、文件记录已预取或本地有待上传的变更时都可能无需下载文件记录。只有两端快照和已应用的
-	// 同步点一致时才跳过启动后的合并。空云端由仓库返回空 ID，已有引用指向缺失索引时保留读取错误。
+	// 仅有删除或本地有待上传的变更时也可能无需下载文件记录。只在已应用的同步点仍与两端匹配时跳过合并，
+	// 包括旧设备隐藏配置后，两端分别保留了不同清单的情况。
 	var upToDate bool
 	if err == nil {
 		var local *entity.Index
 		local, err = repo.Latest()
-		if err == nil && local.ID == cloudLatest.ID {
+		if err == nil && local != nil && cloudLatest.ID != "" {
 			upToDate, err = syncCloudAlreadyApplied(repo.Path, local.ID)
 			if err == nil && upToDate {
-				upToDate, err = repo.SyncHeadVerified(local.ID)
+				upToDate, err = repo.SyncViewVerified(local, cloudLatest)
 			}
 		}
 	}
@@ -2453,6 +2454,7 @@ func syncIndexedRepo(repo *dejavu.Repo, exit, byHand bool, start time.Time, inde
 	cloudElapsed := time.Since(cloudStart)
 	elapsed := time.Since(start)
 	if err != nil {
+		indexInterruptedSyncHistory(mergeResult)
 		recordAutoSyncFailure(err)
 		planSyncAfter(fixSyncInterval)
 
@@ -2530,8 +2532,26 @@ func calcPetalDiff(beforeSyncPetals []*Petal, mergeResult *dejavu.MergeResult) {
 	mergeResult.RemovePetals = gulu.Str.RemoveDuplicatedElem(removePetals)
 }
 
+// 历史先于工作区变更落盘。中断时只索引已写入的历史，不能把整个未完成计划当作已执行。
+func indexInterruptedSyncHistory(merge *dejavu.MergeResult) {
+	if merge != nil && len(merge.HistoryPaths) > 0 {
+		indexSyncHistoryDirs(merge, util.NewLute())
+	}
+}
+
+func indexSyncHistoryDirs(merge *dejavu.MergeResult, engine *lute.Lute) {
+	indexHistoryDir(merge.Time.Format("2006-01-02-150405")+"-sync", engine)
+	if !merge.AdditionalHistoryTime.IsZero() {
+		indexHistoryDir(merge.AdditionalHistoryTime.Format("2006-01-02-150405")+"-sync", engine)
+	}
+}
+
 func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, trafficStat *dejavu.TrafficStat, mode string,
 	elapsed time.Duration, immediateIndex bool, previousNotebookConfs map[string][]byte) {
+	isRule := func(file *entity.File) bool { return file.Path == "/"+syncIgnoreRulePath }
+	if slices.ContainsFunc(mergeResult.Upserts, isRule) || slices.ContainsFunc(mergeResult.Removes, isRule) {
+		invalidateSyncIgnoreRules(filepath.Join(util.DataDir, syncIgnoreRulePath))
+	}
 	memorySyncSourcesChanged(mergeResult)
 	reloadSyncedDAV(mergeResult, &calendars, &contacts)
 	if !exit {
@@ -2554,6 +2574,11 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	themes, icons := appearanceChangedPackages(mergeResult)
 	refreshAppearancePackages(themes, icons)
 
+	removedBoxConfs := removedSyncNotebookConfs(mergeResult)
+	restoredBoxConfs := recoverSyncedNotebookConfs(mergeResult.Upserts, removedBoxConfs)
+	if len(restoredBoxConfs) > 0 {
+		IncSync()
+	}
 	var needReloadFiletree bool
 	conflictCount := mergeResult.ConflictCount()
 	if 0 < conflictCount || mergeResult.HasHistory() {
@@ -2571,6 +2596,10 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 					continue
 				}
 				boxID := parts[0]
+				// 已分批完成索引的删除可能不再出现在 Removes 中。不能向已删除或缺少配置的目录写冲突副本。
+				if removedBoxConfs[boxID] || syncedBoxConfMissing(filepath.Join(util.DataDir, boxID)) {
+					continue
+				}
 
 				absPath := filepath.Join(util.TempDir, "repo", "sync", "conflicts", mergeResult.Time.Format("2006-01-02-150405"), file.Path)
 				// 加密笔记本的冲突 .sy 在临时目录里是密文，loadTree 无法从 temp 路径反推 box 解密
@@ -2625,8 +2654,7 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 		}
 
 		if mergeResult.HasHistory() {
-			historyDir := filepath.Join(util.HistoryDir, mergeResult.Time.Format("2006-01-02-150405")+"-sync")
-			indexHistoryDir(filepath.Base(historyDir), luteEngine)
+			indexSyncHistoryDirs(mergeResult, luteEngine)
 		}
 	}
 
@@ -2655,9 +2683,14 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 	reloadPluginSet := hashset.New()     // 插件代码变更 data/plugins/
 	dataChangePluginSet := hashset.New() // 插件存储数据变更 data/storage/petal/
 	needUnindexBoxes, needIndexBoxes := map[string]bool{}, map[string]bool{}
+	for _, id := range restoredBoxConfs {
+		forgetRuntimeNormalBox(id)
+		needReloadFiletree = true
+		needIndexBoxes[id] = true
+	}
 	closedSyncedBoxes := map[string]bool{}
 	refreshBoxSettings := map[string]syncedNotebookConfChange{}
-	removedBoxConfs, removedBoxCryptoBackups := map[string]bool{}, map[string]bool{}
+	removedBoxCryptoBackups := map[string]bool{}
 	for _, file := range mergeResult.Upserts {
 		upserts = append(upserts, file.Path)
 		if file.Path == "/storage/pinned-docs.json" {
@@ -2762,7 +2795,6 @@ func processSyncMergeResult(exit, byHand bool, mergeResult *dejavu.MergeResult, 
 			needReloadFiletree = true
 			if boxID := syncNotebookConfBoxID(file.Path); boxID != "" {
 				needUnindexBoxes[boxID] = true
-				removedBoxConfs[boxID] = true
 			}
 		}
 		if strings.HasSuffix(file.Path, "/.siyuan/"+notebookCryptoBackupFilename) {
@@ -3046,6 +3078,16 @@ func syncedBoxConfMissing(boxDir string) bool {
 	return errors.Is(err, os.ErrNotExist)
 }
 
+func removedSyncNotebookConfs(merge *dejavu.MergeResult) map[string]bool {
+	removed := map[string]bool{}
+	for _, file := range merge.Removes {
+		if boxID := syncNotebookConfBoxID(file.Path); boxID != "" {
+			removed[boxID] = true
+		}
+	}
+	return removed
+}
+
 // cleanupSyncedBoxResiduals 仅对同步明确移除的笔记本执行备份和整目录清理。其他目录可能仍有附件或恢复材料。
 func cleanupSyncedBoxResiduals(removedBoxIDs map[string]bool) {
 	dirs, err := os.ReadDir(util.DataDir)
@@ -3298,6 +3340,10 @@ func newRepositoryWithAssetSourceLocked() (ret *dejavu.Repo, err error) {
 		DeviceID: confSystemSnapshot.ID, DeviceName: confSystemSnapshot.Name, DeviceOS: confSystemSnapshot.OS,
 		AESKey: confRepoSnapshot.Key, IgnoreLines: ignoreLines, Cloud: cloudRepo,
 		IgnoreRulePath: syncIgnoreRulePath, HiddenDirectoryNames: []string{".siyuan"},
+		SyncDirectoryFromConfig:        syncNotebookConfBoxID,
+		SyncConfigForDocument:          syncConfigForNotebookFile,
+		SyncDirectoryMetadata:          syncNotebookDatabase,
+		OnSyncDirectoryRemoved:         archiveLocalNotebookFiles,
 		RepairWidgetPathsOnDownload:    true,
 		PreferCanonicalPathsOnDownload: true,
 		OnCloudIndexList:               newSyncCloudIndexListObserver(scope, confSyncSnapshot.Provider),

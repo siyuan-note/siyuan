@@ -5,6 +5,7 @@
 package model
 
 import (
+	"bytes"
 	"os"
 	"path/filepath"
 	"slices"
@@ -39,6 +40,7 @@ type syncIgnoreStamp struct {
 var syncIgnoreCache struct {
 	sync.Mutex
 	stamps  []syncIgnoreStamp
+	rule    []byte
 	lines   []string
 	matcher *ignore.GitIgnore
 }
@@ -71,13 +73,26 @@ func syncIgnoreStamps() (ret []syncIgnoreStamp, valid bool) {
 }
 
 func getSyncIgnoreRules() ([]string, *ignore.GitIgnore, error) {
+	return cachedSyncIgnoreRules(false)
+}
+
+func cachedSyncIgnoreRules(verifyRule bool) ([]string, *ignore.GitIgnore, error) {
 	syncIgnoreCache.Lock()
 	defer syncIgnoreCache.Unlock()
 	stamps, valid := syncIgnoreStamps()
 	if valid && syncIgnoreCache.matcher != nil && slices.Equal(stamps, syncIgnoreCache.stamps) {
-		return slices.Clone(syncIgnoreCache.lines), syncIgnoreCache.matcher, nil
+		// 同步下载和快照回滚都可能写入同大小、同时间的不同规则。打开仓库时核对正文，
+		// 日常写入的路径判断仍复用缓存，默认空规则无需额外读取。
+		matches := true
+		if verifyRule && len(syncIgnoreCache.rule) > 0 {
+			data, err := os.ReadFile(filepath.Join(util.DataDir, syncIgnoreRulePath))
+			matches = err == nil && bytes.Equal(data, syncIgnoreCache.rule)
+		}
+		if matches {
+			return slices.Clone(syncIgnoreCache.lines), syncIgnoreCache.matcher, nil
+		}
 	}
-	lines, err := loadSyncIgnoreLines()
+	lines, rule, err := loadSyncIgnoreLines()
 	if err != nil {
 		syncIgnoreCache.matcher = nil
 		return nil, nil, err
@@ -86,6 +101,7 @@ func getSyncIgnoreRules() ([]string, *ignore.GitIgnore, error) {
 	// 读取期间发生变化时不缓存，下一次调用重新读取规则。
 	after, afterValid := syncIgnoreStamps()
 	if valid && afterValid && slices.Equal(stamps, after) {
+		syncIgnoreCache.rule = rule
 		syncIgnoreCache.lines, syncIgnoreCache.matcher, syncIgnoreCache.stamps = slices.Clone(lines), matcher, after
 	} else {
 		syncIgnoreCache.matcher = nil
@@ -94,7 +110,7 @@ func getSyncIgnoreRules() ([]string, *ignore.GitIgnore, error) {
 }
 
 func getSyncIgnoreLines() ([]string, error) {
-	lines, _, err := getSyncIgnoreRules()
+	lines, _, err := cachedSyncIgnoreRules(true)
 	return lines, err
 }
 

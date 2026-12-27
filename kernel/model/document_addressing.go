@@ -184,7 +184,7 @@ func checkDocumentAddressingCheckoutSource(data []byte) error {
 }
 
 func documentAddressingCheckoutHooks(repo *dejavu.Repo) dejavu.CheckoutHooks {
-	return dejavu.CheckoutHooks{Preflight: documentAddressingPreflight(repo)}
+	return dejavu.CheckoutHooks{Preflight: documentAddressingPreflight(repo), ReloadIgnoreLines: getSyncIgnoreLines}
 }
 
 // checkImportedDocumentAddressing 在重新生成 ID 或删除档案配置前校验原始笔记本文档身份。

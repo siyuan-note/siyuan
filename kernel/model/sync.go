@@ -1212,7 +1212,7 @@ func bootSyncRepoWithDNSRetry(complete func(bool, error)) (scheduled bool, err e
 	return
 }
 
-func loadSyncIgnoreLines() (ret []string, err error) {
+func loadSyncIgnoreLines() (ret []string, data []byte, err error) {
 	// 忽略旧版同步配置，读取用户规则失败时仍需保留此规则。
 	defer func() {
 		ret = append(ret, "/.siyuan/conf.json")
@@ -1226,14 +1226,20 @@ func loadSyncIgnoreLines() (ret []string, err error) {
 	if err != nil {
 		return
 	}
-	data, err := os.ReadFile(ignore)
+	data, err = os.ReadFile(ignore)
 	if os.IsNotExist(err) {
-		var file *os.File
-		file, err = os.OpenFile(ignore, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
-		if err == nil {
-			err = file.Close()
-		} else if os.IsExist(err) {
-			data, err = os.ReadFile(ignore)
+		// 已同步的工作区可能刚收到 3.9.0 排除规则文件自身的快照。自动补建并回传空规则
+		// 会与旧设备仍在使用的本机规则冲突。初次建库仍保留空工作区的默认文件。
+		if hasLegacySyncReference() {
+			err = nil
+		} else {
+			var file *os.File
+			file, err = os.OpenFile(ignore, os.O_CREATE|os.O_EXCL|os.O_WRONLY, 0644)
+			if err == nil {
+				err = file.Close()
+			} else if os.IsExist(err) {
+				data, err = os.ReadFile(ignore)
+			}
 		}
 	}
 	if err != nil {
@@ -1254,7 +1260,7 @@ func loadSyncIgnoreLines() (ret []string, err error) {
 	// 忽略用户指南的数据库 JSON 文件
 	avNames, err := getAllUserGuideAVJSONFiles()
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	for _, avName := range avNames {
 		ret = append(ret, "/storage/av/"+avName)

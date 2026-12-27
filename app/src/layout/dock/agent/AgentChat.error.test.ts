@@ -44,6 +44,8 @@ const createChat = () => {
             showMessage: (message: string) => notices.push(message),
         }),
         window: {setTimeout: (callback: () => void) => callback(), siyuan: {languages: {
+            agentRunIncomplete: "Task incomplete",
+            agentContinueTask: "Continue where you left off",
             agentSnapshotWriteBlocked: "This workspace write was not performed",
             agentRestoreDraft: "Restore draft",
             agentRestoreDraftInUse: "Clear the current draft before restoring",
@@ -201,4 +203,25 @@ test("snapshot failure expires only pending confirmations and restores the origi
     assert.equal(draft.blockHTML, richDraft.blockHTML);
     assert.equal(draft.references, richDraft.references);
     assert.equal(runs, 0);
+});
+
+test("only a confirmed failed turn offers a continuation in its original session", async () => {
+    const {chat, sessions, elements} = createChat();
+    chat.appendError("Submission unconfirmed");
+    assert.equal(elements[0].children.length, 0);
+    chat.sessionErrors.clear();
+    Object.assign(sessions.get("first"), {lastAgentFailure: {userEntryID: "user-first", reason: "error"}});
+    await chat.reloadFromDisk(true);
+    const button = elements[0].children[0].children[0];
+    assert.equal(button.textContent, "Continue where you left off");
+    let sends = 0;
+    chat.sendMessage = (queued: unknown, error: unknown) => {
+        assert.equal(queued, undefined);
+        assert.equal(error, chat.sessionErrors.get("first"));
+        sends++;
+    };
+    button.handlers.get("click")();
+    chat.sessionId = "second";
+    button.handlers.get("click")();
+    assert.equal(sends, 1);
 });

@@ -626,6 +626,29 @@
 			]
 		},
 		{
+			"ID": "20261227105513-lfztc78",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-lfztc78",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "エラーカードに "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "中断したところから再開"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " と表示されたら、実行済みの操作を確認してから押してください。同じセッションにこのメッセージが送信され、保存済みのツールの結果が引き継がれます。入力欄の下書きは残ります。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170044-0dekacs",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

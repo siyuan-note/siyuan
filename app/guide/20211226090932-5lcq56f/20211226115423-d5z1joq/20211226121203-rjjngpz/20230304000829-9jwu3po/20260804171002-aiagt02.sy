@@ -639,6 +639,29 @@
 			]
 		},
 		{
+			"ID": "20261227105513-wp5bblz",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-wp5bblz",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "若錯誤卡片顯示 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "從中斷處繼續"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，請先核對哪些操作已生效。點選後會在原會話中傳送這則訊息，沿用已儲存的工具結果，並保留輸入框中的草稿。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170044-b8hd4oh",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

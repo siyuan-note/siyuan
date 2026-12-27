@@ -639,6 +639,29 @@
 			]
 		},
 		{
+			"ID": "20261227105513-m7b5yfs",
+			"Type": "NodeParagraph",
+			"Properties": {
+				"id": "20261227105513-m7b5yfs",
+				"updated": "20261227105513"
+			},
+			"Children": [
+				{
+					"Type": "NodeText",
+					"Data": "如果错误卡片显示 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "从中断处继续"
+				},
+				{
+					"Type": "NodeText",
+					"Data": "，请先核对哪些操作已经生效。点击后会在原会话中发送这条消息，沿用已保存的工具结果，输入框中的草稿会保留。"
+				}
+			]
+		},
+		{
 			"ID": "20260804170044-eh59up7",
 			"Type": "NodeHeading",
 			"HeadingLevel": 2,

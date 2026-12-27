@@ -411,6 +411,7 @@ func serveExport(ginServer *gin.Engine) {
 
 		// 加密导出受控路径（<boxID>/<kind>/<file>）：按注册表无条件校验，不依赖 IsEncryptedBox。
 		// 笔记本删除后 IsEncryptedBox 返回 false，若以它为门控会 fail-open 暴露明文产物。
+		encryptedPreview := false
 		if model.IsManagedEncryptedExportPath(decodedPath) {
 			boxID, artifact, ok := model.ResolveManagedEncryptedExport(decodedPath)
 			if !ok {
@@ -433,6 +434,8 @@ func serveExport(ginServer *gin.Engine) {
 				c.Status(http.StatusForbidden)
 				return
 			}
+			// PDF 预览窗口需要加载临时 HTML，其他托管导出仍作为附件下载。
+			encryptedPreview = decodedPath == path.Join(boxID, "temp", filepath.Base(artifact))
 		}
 
 		if util.IsSensitivePath(fullPath) {
@@ -456,7 +459,11 @@ func serveExport(ginServer *gin.Engine) {
 			return
 		}
 
-		c.Header("Content-Disposition", formatContentDispositionAttachment(filepath.Base(decodedPath)))
+		if encryptedPreview {
+			c.Header("Cache-Control", "private, no-store")
+		} else {
+			c.Header("Content-Disposition", formatContentDispositionAttachment(filepath.Base(decodedPath)))
+		}
 		c.File(fullPath)
 	})
 }

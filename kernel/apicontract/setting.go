@@ -467,7 +467,9 @@ type SettingFileTree struct {
 	DocCreateTemplatePath   string `json:"docCreateTemplatePath" api:"optional,nullable"`
 	ShorthandSaveBox        string `json:"shorthandSaveBox" api:"optional,nullable"`
 	ShorthandSavePath       string `json:"shorthandSavePath" api:"optional,nullable"`
-	MaxListCount            int    `json:"maxListCount" api:"optional,nullable"`
+	// 按记录日期追加到所选笔记本的日记，保留自定义路径。默认 false，省略保留现值，null 恢复默认。
+	ShorthandDailyNote bool `json:"shorthandDailyNote" api:"optional,nullable"`
+	MaxListCount       int  `json:"maxListCount" api:"optional,nullable"`
 	// 文档树单次加载数量，默认 512，范围 1..10240；省略保留现值，null 恢复默认。
 	DocTreeBatchSize         *int  `json:"docTreeBatchSize" api:"optional,nullable"`
 	MaxOpenTabCount          int   `json:"maxOpenTabCount" api:"optional,nullable"`

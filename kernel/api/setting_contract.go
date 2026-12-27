@@ -593,6 +593,7 @@ func settingFileTreePayload(value *conf.FileTree) *apicontract.SettingFileTree {
 	result.DocCreateTemplatePath = value.DocCreateTemplatePath
 	result.ShorthandSaveBox = value.ShorthandSaveBox
 	result.ShorthandSavePath = value.ShorthandSavePath
+	result.ShorthandDailyNote = value.ShorthandDailyNote
 	result.MaxListCount = value.MaxListCount
 	result.DocTreeBatchSize = value.DocTreeBatchSize
 	result.MaxOpenTabCount = value.MaxOpenTabCount

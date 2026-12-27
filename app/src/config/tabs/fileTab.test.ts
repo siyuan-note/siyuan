@@ -188,3 +188,42 @@ test("saving patches only its own mode field and refreshes the document tree", a
     assert.equal(h.saved.length, 2);
     assert.equal(h.updates.length, 2);
 });
+
+test("shorthand daily notes share the mobile kernel notebook setting and preserve the custom path", () => {
+    const code = compile("fileTab.ts", "\nexport {registerFileNewDocumentGroup};");
+    for (const container of ["android", "ios", "harmony", "std"]) {
+        const exports: {registerFileNewDocumentGroup?: (tab: unknown) => void} = {};
+        const path = {value: "", classList: {toggle: (_: string, hidden: boolean) => pathHidden = hidden}};
+        let pathHidden = false;
+        let change: () => void;
+        const toggle = {checked: true, addEventListener: (_: string, listener: () => void) => change = listener};
+        const config = {system: {container}, fileTree: {shorthandSavePath: "/Inbox"}};
+        runInNewContext(code, {exports, CSS: {escape: (id: string) => id}, window: {siyuan: {languages: {}, config}},
+            require: (name: string) => name === "../setting/control" ? require(name) : {}});
+        let found = false;
+        exports.registerFileNewDocumentGroup({group: () => ({
+            switch: () => {},
+            composite: (spec: {key: string, controls: {control: {id: string}}[], afterMount: (root: unknown) => void}) => {
+                if (spec.key !== "shorthandSavePath") {
+                    return;
+                }
+                found = true;
+                assert.deepEqual(Array.from(spec.controls, item => item.control.id),
+                    ["fileTree.shorthandDailyNote", "fileTree.shorthandSaveBox", "fileTree.shorthandSavePath"]);
+                spec.afterMount({querySelector: (selector: string) => {
+                    if (selector === "#fileTree.shorthandDailyNote") return toggle;
+                    if (selector === "#fileTree.shorthandSavePath") return path;
+                    return {classList: {toggle: () => {}}};
+                }});
+            },
+        })});
+        assert.equal(found, container !== "std");
+        if (found) {
+            assert.equal(pathHidden, true);
+            toggle.checked = false;
+            change();
+            assert.equal(pathHidden, false);
+            assert.equal(path.value, "/Inbox");
+        }
+    }
+});

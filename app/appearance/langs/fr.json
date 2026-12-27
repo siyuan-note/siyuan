@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "Enregistrer dans les notes quotidiennes",
+	"shorthandDailyNoteTip": "Si cette option est activée chaque entrée est ajoutée à la note du jour de sa saisie. Les nouvelles notes quotidiennes utilisent le modèle du carnet",
 	"agentCapabilitiesEnabled": "Activer les capacités de l’Agent",
 	"agentContinueTask": "Reprendre là où la tâche a été interrompue",
 	"numberFormatPLN": "Zloty polonais",

@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "Zapisuj w codziennych notatkach",
+	"shorthandDailyNoteTip": "Po włączeniu każdy wpis trafia na koniec notatki z dnia zapisu. Nowe codzienne notatki korzystają z szablonu notatnika",
 	"agentCapabilitiesEnabled": "Włącz możliwości agenta",
 	"agentContinueTask": "Kontynuuj od miejsca przerwania",
 	"numberFormatPLN": "Złoty polski",

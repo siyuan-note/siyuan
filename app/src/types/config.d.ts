@@ -1130,9 +1130,14 @@ declare namespace Config {
          */
         shorthandSaveBox: string;
         /**
-         * Shorthand save path
+         * Custom path, preserved and ignored while shorthandDailyNote is enabled.
          */
         shorthandSavePath: string;
+        /**
+         * Append local shorthands by capture date. Only new daily notes use the notebook's daily note template.
+         * Defaults to false. Omitting this setting preserves its value and null resets it to false.
+         */
+        shorthandDailyNote: boolean;
         docCreateSaveBox: string;
         /**
          * Close the secondary confirmation when deleting a document

@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "儲存到日記",
+	"shorthandDailyNoteTip": "啟用後依記錄日期附加至日記末尾，新增日記時使用所選筆記本的日記範本",
 	"agentCapabilitiesEnabled": "啟用智能體能力",
 	"agentContinueTask": "從中斷處繼續",
 	"numberFormatPLN": "波蘭茲羅提",

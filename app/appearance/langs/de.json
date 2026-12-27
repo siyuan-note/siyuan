@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "In Tagesnotizen speichern",
+	"shorthandDailyNoteTip": "Wenn aktiviert wird jeder Eintrag an die Notiz des Aufnahmetags angehängt. Neue Tagesnotizen verwenden die Vorlage des Notizbuchs",
 	"agentCapabilitiesEnabled": "Agent-Funktionen aktivieren",
 	"agentContinueTask": "An der unterbrochenen Stelle fortfahren",
 	"numberFormatPLN": "Polnischer Złoty",

@@ -29,6 +29,7 @@ type FileTree struct {
 	DocCreateTemplatePath      string `json:"docCreateTemplatePath"`      // 新建文档使用的模板路径
 	ShorthandSaveBox           string `json:"shorthandSaveBox"`           // 闪念速记存储笔记本
 	ShorthandSavePath          string `json:"shorthandSavePath"`          // 闪念速记存储路径
+	ShorthandDailyNote         bool   `json:"shorthandDailyNote"`         // 按记录日期保存到日记，保留原自定义路径
 	MaxListCount               int    `json:"maxListCount"`               // 最大列出数量
 	DocTreeBatchSize           *int   `json:"docTreeBatchSize"`           // 文档树单次加载数量
 	MaxOpenTabCount            int    `json:"maxOpenTabCount"`            // 最大打开页签数量

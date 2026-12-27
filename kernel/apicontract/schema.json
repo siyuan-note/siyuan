@@ -56270,6 +56270,16 @@
             }
           ]
         },
+        "shorthandDailyNote": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
         "shorthandSaveBox": {
           "anyOf": [
             {
@@ -62297,6 +62307,9 @@
             }
           ]
         },
+        "shorthandDailyNote": {
+          "type": "boolean"
+        },
         "shorthandSaveBox": {
           "type": "string"
         },
@@ -62367,6 +62380,7 @@
         "refCreateSavePath",
         "removeDocWithoutConfirm",
         "restoreDocPosition",
+        "shorthandDailyNote",
         "shorthandSaveBox",
         "shorthandSavePath",
         "showLockedNotebooks",
@@ -62631,6 +62645,16 @@
           ]
         },
         "restoreDocPosition": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "shorthandDailyNote": {
           "anyOf": [
             {
               "type": "boolean"

@@ -594,12 +594,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613174243-2fim9a2",
-				"updated": "20261226112200"
+				"updated": "20261227172300"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "The path under "
+					"Data": "Choose a notebook under "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -635,7 +635,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " determines whether notes imported together go into separate documents or a single one."
+					"Data": ". Turn on "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "Save to daily notes"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " to append each note to the daily note for the day you captured it. New daily notes use the notebook’s daily note template. With this option off, the path works as follows."
 				}
 			]
 		},

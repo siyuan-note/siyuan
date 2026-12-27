@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "Salvar nas notas diárias",
+	"shorthandDailyNoteTip": "Quando ativada esta opção adiciona cada entrada à nota do dia em que foi registrada. Novas notas diárias usam o modelo do caderno",
 	"agentCapabilitiesEnabled": "Ativar recursos do Agent",
 	"agentContinueTask": "Continue de onde parou",
 	"numberFormatPLN": "Zloty polonês",

@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "Salva nelle note giornaliere",
+	"shorthandDailyNoteTip": "Se attiva questa opzione aggiunge ogni voce alla nota del giorno di registrazione. Le nuove note giornaliere usano il modello del taccuino",
 	"agentCapabilitiesEnabled": "Abilita le funzionalità dell’Agent",
 	"agentContinueTask": "Riprendi da dove ti sei interrotto",
 	"numberFormatPLN": "Zloty polacco",

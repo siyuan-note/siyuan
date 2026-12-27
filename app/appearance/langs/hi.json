@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "दैनिक नोट में सहेजें",
+	"shorthandDailyNoteTip": "सक्षम होने पर हर प्रविष्टि उसके दर्ज होने के दिन के नोट में जुड़ती है। नए दैनिक नोट के लिए नोटबुक का टेम्पलेट इस्तेमाल होता है",
 	"agentCapabilitiesEnabled": "Agent की क्षमताएँ सक्षम करें",
 	"agentContinueTask": "जहाँ रुके थे वहाँ से जारी रखें",
 	"numberFormatPLN": "पोलिश ज़्लॉटी",

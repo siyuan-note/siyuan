@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "Opslaan in dagnotities",
+	"shorthandDailyNoteTip": "Indien ingeschakeld wordt elke invoer toegevoegd aan de dagnotitie van de opnamedatum. Nieuwe dagnotities gebruiken de sjabloon van het notitieboek",
 	"agentCapabilitiesEnabled": "Agentmogelijkheden inschakelen",
 	"agentContinueTask": "Ga verder waar je gebleven was",
 	"numberFormatPLN": "Poolse zloty",

@@ -116,6 +116,7 @@ func TestAPIContractPublishFileTreeDestinations(t *testing.T) {
 	fileTree.RefCreateSaveBox, fileTree.RefCreateSavePath = "reference-notebook", "/References"
 	fileTree.DocCreateSaveBox, fileTree.DocCreateSavePath, fileTree.DocCreateTemplatePath = "document-notebook", "/Documents", "/Templates/New"
 	fileTree.ShorthandSaveBox, fileTree.ShorthandSavePath = "shorthand-notebook", "/Shorthand"
+	fileTree.ShorthandDailyNote = true
 	fileTree.AlwaysSelectOpenedFile = true
 
 	gin.SetMode(gin.TestMode)
@@ -148,7 +149,7 @@ func TestAPIContractPublishFileTreeDestinations(t *testing.T) {
 			if model.IsReadOnlyRole(role) {
 				want = [7]string{}
 			}
-			if targets := destinations(got); targets != want {
+			if targets := destinations(got); targets != want || got.ShorthandDailyNote == model.IsReadOnlyRole(role) {
 				t.Fatalf("role %d: got file-tree destinations %v, want %v", role, targets, want)
 			}
 		}

@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "デイリーノートに保存",
+	"shorthandDailyNoteTip": "有効にすると記録した日のデイリーノートの末尾に追加します。新規作成時はノートブックのデイリーノートテンプレートを使用します",
 	"agentCapabilitiesEnabled": "Agent の機能を有効にする",
 	"agentContinueTask": "中断したところから再開",
 	"numberFormatPLN": "ポーランドズウォティ",

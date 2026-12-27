@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "Lưu vào ghi chú hàng ngày",
+	"shorthandDailyNoteTip": "Khi bật mỗi mục được thêm vào cuối ghi chú của ngày ghi chép. Ghi chú hàng ngày mới dùng mẫu của sổ ghi chép",
 	"agentCapabilitiesEnabled": "Bật khả năng của tác nhân AI",
 	"agentContinueTask": "Tiếp tục từ chỗ đã dừng",
 	"numberFormatPLN": "Zloty Ba Lan",

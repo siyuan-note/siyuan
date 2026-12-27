@@ -905,6 +905,13 @@ func getShorthandSavePathContract(c *gin.Context, request apicontract.FileTreeNo
 		return apicontract.Failure[apicontract.FileTreeSavePathData](-1, model.Conf.Language(375))
 	}
 
+	if confFileTreeSnapshot.ShorthandDailyNote {
+		hPath, err := model.GetShorthandDailyNotePath(shorthandSaveBox, time.Now())
+		if err != nil {
+			return apicontract.FailureFrom[apicontract.FileTreeSavePathData](err)
+		}
+		return apicontract.Success(apicontract.FileTreeSavePathData{Box: shorthandSaveBox, Path: hPath})
+	}
 	if shorthandSaveBox != notebook {
 		if "" != shorthandSavePathTpl && !strings.HasPrefix(shorthandSavePathTpl, "/") {
 			shorthandSavePathTpl = "/" + shorthandSavePathTpl

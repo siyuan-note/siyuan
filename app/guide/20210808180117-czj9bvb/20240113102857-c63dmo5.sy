@@ -589,12 +589,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613174109-mq2h4ye",
-				"updated": "20261226112200"
+				"updated": "20261227172300"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "同一批速记是分开保存还是合并到一篇文档，取决于 "
+					"Data": "在 "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -630,7 +630,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": "。"
+					"Data": " 中选择笔记本。开启 "
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "保存到日记"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " 后，速记会按记录日期追加到对应的日记末尾。新建日记时会应用该笔记本的日记模板。关闭此选项后，按以下路径规则保存。"
 				}
 			]
 		},

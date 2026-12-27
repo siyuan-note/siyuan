@@ -597,12 +597,12 @@
 			"Type": "NodeParagraph",
 			"Properties": {
 				"id": "20260613174259-etenqd8",
-				"updated": "20261226112200"
+				"updated": "20261227172300"
 			},
 			"Children": [
 				{
 					"Type": "NodeText",
-					"Data": "まとめて取り込んだクイックメモが別々のドキュメントに保存されるか、一つにまとまるかは、"
+					"Data": "保存先のノートブックは "
 				},
 				{
 					"Type": "NodeTextMark",
@@ -638,7 +638,16 @@
 				},
 				{
 					"Type": "NodeText",
-					"Data": " で決まります。"
+					"Data": " で選択します。"
+				},
+				{
+					"Type": "NodeTextMark",
+					"TextMarkType": "kbd",
+					"TextMarkTextContent": "デイリーノートに保存"
+				},
+				{
+					"Type": "NodeText",
+					"Data": " をオンにすると、記録した日のデイリーノートの末尾に追記します。新規作成時はそのノートブックのデイリーノートテンプレートを適用します。オフの場合は次のルールで保存します。"
 				}
 			]
 		},

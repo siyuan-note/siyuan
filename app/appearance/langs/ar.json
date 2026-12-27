@@ -1,4 +1,6 @@
 {
+	"shorthandDailyNote": "الحفظ في الملاحظات اليومية",
+	"shorthandDailyNoteTip": "عند التفعيل تُضاف كل ملاحظة إلى يوم تسجيلها، ويُستخدم قالب دفتر الملاحظات عند إنشاء ملاحظة يومية",
 	"agentCapabilitiesEnabled": "تفعيل قدرات Agent",
 	"agentContinueTask": "تابع من حيث توقفت",
 	"numberFormatPLN": "زلوتي بولندي",

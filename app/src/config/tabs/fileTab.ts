@@ -4,8 +4,8 @@ import {fetchPost} from "../../util/fetch";
 import {editorConfigApi} from "./editorRuntime";
 import {fileConfigApi} from "./fileRuntime";
 import type {SettingTabBuilder} from "../setting/builder";
-import {controlBoolean, controlNumber, controlSelect, controlString} from "../setting/control";
-import {genConfigItemName, genListSwitchItemHtml} from "../render/fragments";
+import {controlNumber, controlSelect, controlString} from "../setting/control";
+import {genConfigItemName} from "../render/fragments";
 import {genButtonHtml, genNumberInputHtml} from "../render/render";
 import {refreshDefaultFileTreeIcons} from "../../emoji/fileTreeIcon";
 /// #if !MOBILE
@@ -214,41 +214,36 @@ const registerFileNewDocumentGroup = (tab: SettingTabBuilder) => {
         // 仅移动端内核支持使用闪念速记 https://github.com/siyuan-note/siyuan/issues/14414
         const shorthandTitle = window.siyuan.languages.fileTree26;
         const shorthandDesc = window.siyuan.languages.fileTree27;
-        const daily = controlBoolean("fileTree.shorthandDailyNote");
         const {shorthandDailyNote, shorthandDailyNoteTip} = window.siyuan.languages;
+        const dailyId = "fileTree.shorthandDailyNote";
         group.composite({
             key: "shorthandSavePath",
             keywords: [shorthandTitle, shorthandDesc, shorthandDailyNote, shorthandDailyNoteTip],
-            html: () => `<div class="b3-label config-item config-item--save-path">
-    ${genConfigItemName(shorthandTitle)}
-    ${genListSwitchItemHtml(daily.id, shorthandDailyNote, Boolean(daily.readConfig()))}
-    <div class="b3-label__text" data-type="shorthandPathTip">${shorthandDesc}</div>
-    <div class="b3-label__text" data-type="shorthandDailyTip">${shorthandDailyNoteTip}</div>
-    <div class="fn__hr--small"></div>
-    <div class="fn__flex">
-        <select class="b3-select fn__size200" id="fileTree.shorthandSaveBox">${genNotebookOption(
-            window.siyuan.config.fileTree.shorthandSaveBox, undefined, true, (item) => !item.closed && !item.encrypted)}</select>
-        <div class="fn__space"></div>
-        <input spellcheck="false" class="b3-text-field fn__flex-1" id="fileTree.shorthandSavePath" value="">
-    </div>
-</div>`,
+            html: () => genNotebookSavePathHtml(
+                shorthandTitle,
+                shorthandDesc,
+                "fileTree.shorthandSaveBox",
+                "fileTree.shorthandSavePath",
+                genNotebookOption(window.siyuan.config.fileTree.shorthandSaveBox, undefined, true,
+                    (item) => !item.closed && !item.encrypted),
+            ),
             afterMount: (root) => {
                 const path = root.querySelector<HTMLInputElement>(`#${CSS.escape("fileTree.shorthandSavePath")}`);
-                const toggle = root.querySelector<HTMLInputElement>(`#${CSS.escape(daily.id)}`);
-                if (!path || !toggle) {
+                if (!path) {
                     return;
                 }
                 path.value = window.siyuan.config.fileTree.shorthandSavePath;
+                const toggle = root.querySelector<HTMLInputElement>(`#${CSS.escape(dailyId)}`);
+                const tip = path.closest(".config-item").querySelector(".b3-label__text");
                 const updateMode = () => {
-                    path.classList.toggle("fn__none", toggle.checked);
-                    root.querySelector('[data-type="shorthandPathTip"]').classList.toggle("fn__none", toggle.checked);
-                    root.querySelector('[data-type="shorthandDailyTip"]').classList.toggle("fn__none", !toggle.checked);
+                    const daily = toggle?.checked ?? window.siyuan.config.fileTree.shorthandDailyNote;
+                    path.classList.toggle("fn__none", daily);
+                    tip.classList.toggle("fn__none", daily);
                 };
                 updateMode();
-                toggle.addEventListener("change", updateMode);
+                toggle?.addEventListener("change", updateMode);
             },
             controls: [
-                {control: daily},
                 {
                     control: controlSelect("fileTree.shorthandSaveBox", {options: []}),
                 },
@@ -256,6 +251,11 @@ const registerFileNewDocumentGroup = (tab: SettingTabBuilder) => {
                     control: controlString("fileTree.shorthandSavePath"),
                 },
             ],
+        });
+        group.switch(dailyId, {
+            title: shorthandDailyNote,
+            desc: shorthandDailyNoteTip,
+            keywords: [shorthandTitle, shorthandDesc],
         });
     }
 };

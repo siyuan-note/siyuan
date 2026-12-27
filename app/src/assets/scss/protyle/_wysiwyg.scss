@@ -95,7 +95,7 @@ $block-rtl-selector: ".protyle-block--rtl" !default;
   [data-table-cell-node] {
     position: relative;
 
-    &.protyle-wysiwyg--navigation {
+    &.protyle-wysiwyg--navigation:not(.protyle-wysiwyg--select-mode) {
       outline: 2px solid var(--b3-theme-primary-lighter);
       outline-offset: -2px;
       border-radius: var(--b3-border-radius);

@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Agent की क्षमताएँ सक्षम करें",
 	"agentContinueTask": "जहाँ रुके थे वहाँ से जारी रखें",
 	"numberFormatPLN": "पोलिश ज़्लॉटी",
 	"flashcardAutoRead": "कार्ड का अगला भाग अपने आप पढ़कर सुनाएँ",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "SiYuan MCP सेवा के माध्यम से बाहरी क्लाइंट को दी जाने वाली क्षमताएँ चुनें",
 	"agentCapabilitiesScopeAgent": "Agent में उपयोग",
 	"agentCapabilitiesScopeMcp": "MCP से उपलब्ध कराएँ",
-	"agentCapabilitiesDialogTip": "Agent के लिए उपलब्ध क्षमताएँ चुनें; हर सक्षम परिभाषा token उपयोग बढ़ाती है",
+	"agentCapabilitiesDialogTip": "सक्षम होने पर Agent चुनी गई क्षमताओं का उपयोग कर सकता है। हर क्षमता की परिभाषा टोकन का उपयोग करती है। बंद करने पर आपका चयन बना रहता है",
 	"agentCapabilitiesSearch": "क्षमता के नाम या विवरण खोजें",
 	"agentCapabilitiesOnlySelected": "केवल चयनित",
 	"agentCapabilitiesAutoApprove": "स्वचालित स्वीकृति",

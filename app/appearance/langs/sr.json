@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Omogući mogućnosti Agenta",
 	"agentContinueTask": "Настави од места прекида",
 	"numberFormatPLN": "Poljski zlot",
 	"flashcardAutoRead": "Аутоматски читај наглас предњу страну картица",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Izaberite mogućnosti koje se pružaju spoljnim klijentima preko SiYuan MCP usluge",
 	"agentCapabilitiesScopeAgent": "Korišćenje u Agentu",
 	"agentCapabilitiesScopeMcp": "Pruži preko MCP-a",
-	"agentCapabilitiesDialogTip": "Izaberite mogućnosti dostupne Agentu; svaka omogućena definicija povećava potrošnju tokena",
+	"agentCapabilitiesDialogTip": "Kada je uključeno, Agent može da koristi izabrane mogućnosti. Svaka definicija troši tokene. Izbor se čuva i nakon isključivanja",
 	"agentCapabilitiesSearch": "Pretraga naziva ili opisa mogućnosti",
 	"agentCapabilitiesOnlySelected": "Samo izabrano",
 	"agentCapabilitiesAutoApprove": "Automatsko odobravanje",

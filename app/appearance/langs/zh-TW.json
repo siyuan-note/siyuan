@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "啟用智能體能力",
 	"agentContinueTask": "從中斷處繼續",
 	"numberFormatPLN": "波蘭茲羅提",
 	"flashcardAutoRead": "自動朗讀卡片正面",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "選擇透過思源 MCP 服務提供給外部客戶端的能力",
 	"agentCapabilitiesScopeAgent": "智能體使用",
 	"agentCapabilitiesScopeMcp": "MCP 對外提供",
-	"agentCapabilitiesDialogTip": "選擇智能體可以使用的能力；每個已啟用的定義都會增加 token 用量",
+	"agentCapabilitiesDialogTip": "啟用後智能體可使用所選能力，能力定義會佔用模型上下文。關閉後保留選擇",
 	"agentCapabilitiesSearch": "搜尋能力名稱或描述",
 	"agentCapabilitiesOnlySelected": "僅看已選",
 	"agentCapabilitiesAutoApprove": "自動核准",

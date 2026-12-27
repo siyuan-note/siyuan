@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Включить возможности агента",
 	"agentContinueTask": "Продолжить с места остановки",
 	"numberFormatPLN": "Польский злотый",
 	"flashcardAutoRead": "Автоматически озвучивать лицевую сторону карточек",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Выберите возможности, предоставляемые внешним клиентам через службу MCP SiYuan",
 	"agentCapabilitiesScopeAgent": "Использование Agent",
 	"agentCapabilitiesScopeMcp": "Предоставлять через MCP",
-	"agentCapabilitiesDialogTip": "Выберите доступные Agent возможности; каждое включённое определение увеличивает расход token",
+	"agentCapabilitiesDialogTip": "При включении агент может использовать выбранные возможности. Каждое определение расходует токены. При отключении выбор сохраняется",
 	"agentCapabilitiesSearch": "Поиск по названию или описанию возможности",
 	"agentCapabilitiesOnlySelected": "Только выбранные",
 	"agentCapabilitiesAutoApprove": "Одобрять автоматически",

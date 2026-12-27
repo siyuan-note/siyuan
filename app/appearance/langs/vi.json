@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Bật khả năng của tác nhân AI",
 	"agentContinueTask": "Tiếp tục từ chỗ đã dừng",
 	"numberFormatPLN": "Zloty Ba Lan",
 	"flashcardAutoRead": "Tự động đọc to mặt trước của thẻ",
@@ -1822,7 +1823,7 @@
 	"agentCapabilitiesMcpExposureTip": "Chọn các khả năng mà dịch vụ MCP của SiYuan cung cấp cho ứng dụng khách bên ngoài",
 	"agentCapabilitiesScopeAgent": "Dành cho tác nhân AI",
 	"agentCapabilitiesScopeMcp": "Cung cấp qua MCP",
-	"agentCapabilitiesDialogTip": "Chọn những khả năng tác nhân AI được dùng. Mỗi định nghĩa được bật đều làm tăng số token sử dụng",
+	"agentCapabilitiesDialogTip": "Khi bật, tác nhân AI có thể sử dụng các khả năng đã chọn. Mỗi định nghĩa tiêu tốn token. Khi tắt, các lựa chọn vẫn được giữ lại",
 	"agentCapabilitiesSearch": "Tìm kiếm tên hoặc mô tả khả năng",
 	"agentCapabilitiesOnlySelected": "Chỉ hiện mục đã chọn",
 	"agentCapabilitiesAutoApprove": "Tự động phê duyệt",

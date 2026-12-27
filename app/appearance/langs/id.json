@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Aktifkan kemampuan Agent",
 	"agentContinueTask": "Lanjutkan dari titik terakhir",
 	"numberFormatPLN": "Zloty Polandia",
 	"flashcardAutoRead": "Bacakan sisi depan kartu secara otomatis",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Pilih kemampuan yang disediakan layanan MCP SiYuan untuk klien eksternal",
 	"agentCapabilitiesScopeAgent": "Penggunaan Agent",
 	"agentCapabilitiesScopeMcp": "Sediakan melalui MCP",
-	"agentCapabilitiesDialogTip": "Pilih kemampuan yang tersedia untuk Agent; setiap definisi aktif meningkatkan penggunaan token",
+	"agentCapabilitiesDialogTip": "Jika diaktifkan, Agent dapat menggunakan kemampuan yang dipilih. Setiap definisi menggunakan token. Pilihan tetap tersimpan saat dinonaktifkan",
 	"agentCapabilitiesSearch": "Cari nama atau deskripsi kemampuan",
 	"agentCapabilitiesOnlySelected": "Hanya yang dipilih",
 	"agentCapabilitiesAutoApprove": "Setujui otomatis",

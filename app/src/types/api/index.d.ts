@@ -2648,9 +2648,9 @@ export type SettingAIWeb = { "apiKey": string; "exaApiKey": string; "fetchProvid
 
 export type SettingAIWebInput = { "apiKey"?: string | null; "exaApiKey"?: string | null; "fetchProvider"?: string | null; "searchProvider"?: string | null; "timeout"?: number | null; };
 
-export type SettingAgent = { "approvalPolicy": SettingApprovalPolicy | null; "builtinDefault": SettingBuiltinAIDefault | null; "capabilityPolicy": SettingCapabilityPolicy | null; "confirmTimeout": number; "maxCompletionTokens": number; "maxRetries": number; "maxToolCallRounds": number; "modelId": string; "sessionTimeout": number; "skills": SettingAgentSkills | null; "streamIdleTimeout": number; "streamingMarkdown": boolean; "temperature": number; };
+export type SettingAgent = { "approvalPolicy": SettingApprovalPolicy | null; "builtinDefault": SettingBuiltinAIDefault | null; "capabilitiesDisabled": boolean; "capabilityPolicy": SettingCapabilityPolicy | null; "confirmTimeout": number; "maxCompletionTokens": number; "maxRetries": number; "maxToolCallRounds": number; "modelId": string; "sessionTimeout": number; "skills": SettingAgentSkills | null; "streamIdleTimeout": number; "streamingMarkdown": boolean; "temperature": number; };
 
-export type SettingAgentInput = { "approvalPolicy"?: SettingApprovalPolicyInput | null; "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "capabilityPolicy"?: SettingCapabilityPolicyInput | null; "confirmTimeout"?: number | null; "maxCompletionTokens"?: number | null; "maxRetries"?: number | null; "maxToolCallRounds"?: number | null; "modelId"?: string | null; "sessionTimeout"?: number | null; "skills"?: SettingAgentSkillsInput | null; "streamIdleTimeout"?: number | null; "streamingMarkdown"?: boolean | null; "temperature"?: number | null; };
+export type SettingAgentInput = { "approvalPolicy"?: SettingApprovalPolicyInput | null; "builtinDefault"?: SettingBuiltinAIDefaultInput | null; "capabilitiesDisabled"?: boolean | null; "capabilityPolicy"?: SettingCapabilityPolicyInput | null; "confirmTimeout"?: number | null; "maxCompletionTokens"?: number | null; "maxRetries"?: number | null; "maxToolCallRounds"?: number | null; "modelId"?: string | null; "sessionTimeout"?: number | null; "skills"?: SettingAgentSkillsInput | null; "streamIdleTimeout"?: number | null; "streamingMarkdown"?: boolean | null; "temperature"?: number | null; };
 
 export type SettingAgentSkills = { "builtinDisabled": Array<string> | null; "userEnabled": Array<string> | null; };
 
@@ -9284,6 +9284,8 @@ export interface APIPOSTRoutes {
      * web 初始搜索为 Exa、抓取为直接请求，可独立切换到共用 apiKey 的 DeepSeek。
      * exaApiKey 是独立的 Exa 凭据，空值使用匿名模式；非空通过请求头认证，可能产生费用，失败不切换模式或服务。
      * 工具调用轮数和输出 token 上限的负数归零；温度超出 0–2 回退 1。
+     * agent.capabilitiesDisabled 为 true 时暂停智能体发现和调用所有能力，保留逐项选择和审批设置，不影响 MCP 对外提供。
+     * 省略该字段保留当前值，null 恢复默认值 false，旧配置默认不暂停。
      * 嵌入并发数和批大小省略、null 或小于 1 时分别使用 8 和 10，超过上限时分别限制为 64 和 128。
      * 旧客户端的平铺 decision.endpoint、apiKey、name、timeout 迁移到 profiles.typesafe；提交 profiles 时以该对象为准。
      * ChatGPT 账户绑定变化时与主配置一起可恢复提交，失败时回滚且不发布新配置；未变化时不访问绑定存储。

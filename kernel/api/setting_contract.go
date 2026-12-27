@@ -190,6 +190,7 @@ func settingAgentPayload(value *conf.Agent) *apicontract.SettingAgent {
 	result.Temperature = value.Temperature
 	result.MaxCompletionTokens = value.MaxCompletionTokens
 	result.MaxToolCallRounds = value.MaxToolCallRounds
+	result.CapabilitiesDisabled = value.CapabilitiesDisabled
 	result.CapabilityPolicy = settingCapabilityPolicyPayload(value.CapabilityPolicy)
 	result.ApprovalPolicy = settingApprovalPolicyPayload(value.ApprovalPolicy)
 	result.Skills = settingAgentSkillsPayload(value.Skills)

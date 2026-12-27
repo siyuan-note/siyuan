@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Abilita le funzionalità dell’Agent",
 	"agentContinueTask": "Riprendi da dove ti sei interrotto",
 	"numberFormatPLN": "Zloty polacco",
 	"flashcardAutoRead": "Leggi automaticamente ad alta voce il fronte delle schede",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Scegli le funzionalità fornite ai client esterni tramite il servizio MCP di SiYuan",
 	"agentCapabilitiesScopeAgent": "Uso dell’Agent",
 	"agentCapabilitiesScopeMcp": "Fornisci tramite MCP",
-	"agentCapabilitiesDialogTip": "Scegli le funzionalità disponibili per l’Agent; ogni definizione abilitata aumenta l’uso di token",
+	"agentCapabilitiesDialogTip": "Se abilitata, questa opzione consente all’Agent di usare le funzionalità selezionate. Ogni definizione consuma token. Disattivandola si conserva la selezione",
 	"agentCapabilitiesSearch": "Cerca nomi o descrizioni delle funzionalità",
 	"agentCapabilitiesOnlySelected": "Solo selezionate",
 	"agentCapabilitiesAutoApprove": "Approva automaticamente",

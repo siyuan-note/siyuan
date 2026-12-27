@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "เปิดใช้ความสามารถของ Agent",
 	"agentContinueTask": "ดำเนินการต่อจากจุดที่หยุดไว้",
 	"numberFormatPLN": "ซวอตีโปแลนด์",
 	"flashcardAutoRead": "อ่านออกเสียงด้านหน้าบัตรโดยอัตโนมัติ",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "เลือกความสามารถที่ให้บริการแก่ไคลเอนต์ภายนอกผ่านบริการ MCP ของ SiYuan",
 	"agentCapabilitiesScopeAgent": "ใช้โดย Agent",
 	"agentCapabilitiesScopeMcp": "ให้บริการผ่าน MCP",
-	"agentCapabilitiesDialogTip": "เลือกความสามารถที่ Agent ใช้ได้ โดยทุกข้อกำหนดที่เปิดใช้จะเพิ่มการใช้ token",
+	"agentCapabilitiesDialogTip": "เมื่อเปิดใช้งาน Agent จะใช้ความสามารถที่เลือกได้ คำจำกัดความแต่ละรายการใช้โทเค็น เมื่อปิดใช้งานจะยังคงเก็บรายการที่เลือกไว้",
 	"agentCapabilitiesSearch": "ค้นหาชื่อหรือคำอธิบายความสามารถ",
 	"agentCapabilitiesOnlySelected": "เฉพาะที่เลือก",
 	"agentCapabilitiesAutoApprove": "อนุมัติอัตโนมัติ",

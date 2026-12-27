@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Agent の機能を有効にする",
 	"agentContinueTask": "中断したところから再開",
 	"numberFormatPLN": "ポーランドズウォティ",
 	"flashcardAutoRead": "カードの表面を自動で読み上げる",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "SiYuan MCP サービスを通じて外部クライアントに提供する機能を選択します",
 	"agentCapabilitiesScopeAgent": "Agent で使用",
 	"agentCapabilitiesScopeMcp": "MCP で外部提供",
-	"agentCapabilitiesDialogTip": "Agent が使用できる機能を選択します。有効な定義ごとに token 使用量が増えます",
+	"agentCapabilitiesDialogTip": "有効にすると Agent は選択した機能を使用できます。各機能の定義はトークンを消費します。無効にしても選択は保持されます",
 	"agentCapabilitiesSearch": "機能名または説明を検索",
 	"agentCapabilitiesOnlySelected": "選択済みのみ",
 	"agentCapabilitiesAutoApprove": "自動承認",

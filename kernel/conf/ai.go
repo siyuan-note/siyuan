@@ -65,19 +65,20 @@ const DefaultAgentSessionTimeout = 1800
 const MaxAgentSessionTimeout = 3600
 
 type Agent struct {
-	StreamingMarkdown   bool              `json:"streamingMarkdown"` // 智能体流式输出时渲染 Markdown
-	ModelID             string            `json:"modelId"`
-	BuiltinDefault      *BuiltinAIDefault `json:"builtinDefault,omitempty"`
-	SessionTimeout      int               `json:"sessionTimeout"`
-	StreamIdleTimeout   int               `json:"streamIdleTimeout"`
-	ConfirmTimeout      int               `json:"confirmTimeout"`
-	MaxRetries          int               `json:"maxRetries"`
-	Temperature         float64           `json:"temperature"`
-	MaxCompletionTokens int               `json:"maxCompletionTokens"`
-	MaxToolCallRounds   int               `json:"maxToolCallRounds"`
-	CapabilityPolicy    *CapabilityPolicy `json:"capabilityPolicy"`
-	ApprovalPolicy      *ApprovalPolicy   `json:"approvalPolicy"`
-	Skills              *AgentSkills      `json:"skills"`
+	StreamingMarkdown    bool              `json:"streamingMarkdown"` // 智能体流式输出时渲染 Markdown
+	ModelID              string            `json:"modelId"`
+	BuiltinDefault       *BuiltinAIDefault `json:"builtinDefault,omitempty"`
+	SessionTimeout       int               `json:"sessionTimeout"`
+	StreamIdleTimeout    int               `json:"streamIdleTimeout"`
+	ConfirmTimeout       int               `json:"confirmTimeout"`
+	MaxRetries           int               `json:"maxRetries"`
+	Temperature          float64           `json:"temperature"`
+	MaxCompletionTokens  int               `json:"maxCompletionTokens"`
+	MaxToolCallRounds    int               `json:"maxToolCallRounds"`
+	CapabilitiesDisabled bool              `json:"capabilitiesDisabled"`
+	CapabilityPolicy     *CapabilityPolicy `json:"capabilityPolicy"`
+	ApprovalPolicy       *ApprovalPolicy   `json:"approvalPolicy"`
+	Skills               *AgentSkills      `json:"skills"`
 }
 
 type AgentSkills struct {

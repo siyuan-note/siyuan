@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Enable Agent capabilities",
 	"agentContinueTask": "Continue where you left off",
 	"numberFormatPLN": "Polish Złoty",
 	"flashcardAutoRead": "Read card fronts aloud automatically",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Choose the capabilities provided to external clients through the SiYuan MCP service",
 	"agentCapabilitiesScopeAgent": "Agent use",
 	"agentCapabilitiesScopeMcp": "Provide via MCP",
-	"agentCapabilitiesDialogTip": "Choose the capabilities available to the Agent; each enabled definition increases token usage",
+	"agentCapabilitiesDialogTip": "When enabled, the Agent can use the selected capabilities. Each definition uses tokens. Turning this off preserves your selections",
 	"agentCapabilitiesSearch": "Search capability names or descriptions",
 	"agentCapabilitiesOnlySelected": "Selected only",
 	"agentCapabilitiesAutoApprove": "Auto approve",

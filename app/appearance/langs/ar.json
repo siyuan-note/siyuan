@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "تفعيل قدرات Agent",
 	"agentContinueTask": "تابع من حيث توقفت",
 	"numberFormatPLN": "زلوتي بولندي",
 	"flashcardAutoRead": "قراءة وجه البطاقة تلقائيًا",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "اختر القدرات التي توفرها خدمة MCP في SiYuan للعملاء الخارجيين",
 	"agentCapabilitiesScopeAgent": "استخدام Agent",
 	"agentCapabilitiesScopeMcp": "التوفير عبر MCP",
-	"agentCapabilitiesDialogTip": "اختر القدرات المتاحة لـ Agent؛ كل تعريف مفعّل يزيد استخدام token",
+	"agentCapabilitiesDialogTip": "عند التفعيل يمكن للوكيل استخدام القدرات المحددة. يستهلك تعريف كل قدرة رموزًا. تُحفظ اختياراتك عند التعطيل",
 	"agentCapabilitiesSearch": "البحث في أسماء القدرات أو أوصافها",
 	"agentCapabilitiesOnlySelected": "المحددة فقط",
 	"agentCapabilitiesAutoApprove": "موافقة تلقائية",

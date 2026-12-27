@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Agent-Funktionen aktivieren",
 	"agentContinueTask": "An der unterbrochenen Stelle fortfahren",
 	"numberFormatPLN": "Polnischer Złoty",
 	"flashcardAutoRead": "Kartenvorderseite automatisch vorlesen",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Wählen Sie die Funktionen aus, die der SiYuan-MCP-Dienst externen Clients bereitstellt",
 	"agentCapabilitiesScopeAgent": "Agent-Nutzung",
 	"agentCapabilitiesScopeMcp": "Über MCP bereitstellen",
-	"agentCapabilitiesDialogTip": "Wählen Sie die für den Agent verfügbaren Funktionen; jede aktivierte Definition erhöht den token-Verbrauch",
+	"agentCapabilitiesDialogTip": "Bei aktivierter Option kann der Agent die ausgewählten Funktionen nutzen. Jede Definition verbraucht Tokens. Beim Deaktivieren bleibt die Auswahl erhalten",
 	"agentCapabilitiesSearch": "Funktionsnamen oder Beschreibungen durchsuchen",
 	"agentCapabilitiesOnlySelected": "Nur ausgewählte",
 	"agentCapabilitiesAutoApprove": "Automatisch genehmigen",

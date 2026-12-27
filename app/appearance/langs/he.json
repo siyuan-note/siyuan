@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "הפעלת יכולות הסוכן",
 	"agentContinueTask": "המשך מנקודת העצירה",
 	"numberFormatPLN": "זלוטי פולני",
 	"flashcardAutoRead": "הקראה אוטומטית של הצד הקדמי של הכרטיסייה",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "בחירת היכולות ששירות MCP של SiYuan מספק ללקוחות חיצוניים",
 	"agentCapabilitiesScopeAgent": "שימוש ה-Agent",
 	"agentCapabilitiesScopeMcp": "אספקה דרך MCP",
-	"agentCapabilitiesDialogTip": "בחירת היכולות הזמינות ל-Agent; כל הגדרה מופעלת מגדילה את השימוש ב-token",
+	"agentCapabilitiesDialogTip": "כאשר האפשרות מופעלת הסוכן יכול להשתמש ביכולות שנבחרו. כל הגדרת יכולת צורכת טוקנים. הבחירות נשמרות גם לאחר הכיבוי",
 	"agentCapabilitiesSearch": "חיפוש בשמות או בתיאורי יכולות",
 	"agentCapabilitiesOnlySelected": "רק נבחרות",
 	"agentCapabilitiesAutoApprove": "אישור אוטומטי",

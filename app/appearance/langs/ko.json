@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Agent 기능 활성화",
 	"agentContinueTask": "중단된 지점부터 계속하기",
 	"numberFormatPLN": "폴란드 즈워티",
 	"flashcardAutoRead": "카드 앞면 자동으로 읽어주기",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "SiYuan MCP 서비스를 통해 외부 클라이언트에 제공할 기능을 선택하세요",
 	"agentCapabilitiesScopeAgent": "Agent에서 사용",
 	"agentCapabilitiesScopeMcp": "MCP로 제공",
-	"agentCapabilitiesDialogTip": "Agent가 사용할 수 있는 기능을 선택하세요. 활성화된 정의마다 token 사용량이 늘어납니다",
+	"agentCapabilitiesDialogTip": "활성화하면 Agent가 선택한 기능을 사용할 수 있습니다. 각 기능 정의는 토큰을 사용합니다. 비활성화해도 선택 항목은 유지됩니다",
 	"agentCapabilitiesSearch": "기능 이름 또는 설명 검색",
 	"agentCapabilitiesOnlySelected": "선택 항목만",
 	"agentCapabilitiesAutoApprove": "자동 승인",

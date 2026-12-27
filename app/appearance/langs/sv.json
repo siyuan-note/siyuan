@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Aktivera agentens funktioner",
 	"agentContinueTask": "Fortsätt där du slutade",
 	"numberFormatPLN": "Polsk zloty",
 	"flashcardAutoRead": "Läs upp kortens framsida automatiskt",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Välj vilka funktioner som görs tillgängliga för externa klienter via MCP-tjänsten i SiYuan",
 	"agentCapabilitiesScopeAgent": "Agentanvändning",
 	"agentCapabilitiesScopeMcp": "Tillhandahåll via MCP",
-	"agentCapabilitiesDialogTip": "Välj vilka funktioner som är tillgängliga för agenten; varje aktiverad definition ökar tokenanvändningen",
+	"agentCapabilitiesDialogTip": "När detta är aktiverat kan agenten använda de valda funktionerna. Varje definition förbrukar token. Valen sparas när du stänger av funktionen",
 	"agentCapabilitiesSearch": "Sök funktionsnamn eller beskrivningar",
 	"agentCapabilitiesOnlySelected": "Endast valda",
 	"agentCapabilitiesAutoApprove": "Godkänn automatiskt",

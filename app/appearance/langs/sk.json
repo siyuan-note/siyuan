@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Povoliť možnosti Agenta",
 	"agentContinueTask": "Pokračovať od miesta prerušenia",
 	"numberFormatPLN": "Poľský zlotý",
 	"flashcardAutoRead": "Automaticky čítať prednú stranu kartičiek nahlas",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Vyberte možnosti poskytované externým klientom prostredníctvom služby MCP SiYuan",
 	"agentCapabilitiesScopeAgent": "Použitie Agentom",
 	"agentCapabilitiesScopeMcp": "Poskytovať cez MCP",
-	"agentCapabilitiesDialogTip": "Vyberte možnosti dostupné pre Agenta; každá povolená definícia zvyšuje spotrebu token",
+	"agentCapabilitiesDialogTip": "Po zapnutí môže Agent používať vybrané možnosti. Každá definícia spotrebuje tokeny. Po vypnutí sa výber zachová",
 	"agentCapabilitiesSearch": "Hľadať názvy alebo popisy možností",
 	"agentCapabilitiesOnlySelected": "Len vybrané",
 	"agentCapabilitiesAutoApprove": "Automaticky schváliť",

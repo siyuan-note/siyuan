@@ -57795,6 +57795,9 @@
             }
           ]
         },
+        "capabilitiesDisabled": {
+          "type": "boolean"
+        },
         "capabilityPolicy": {
           "anyOf": [
             {
@@ -57846,6 +57849,7 @@
       "required": [
         "approvalPolicy",
         "builtinDefault",
+        "capabilitiesDisabled",
         "capabilityPolicy",
         "confirmTimeout",
         "maxCompletionTokens",
@@ -57877,6 +57881,16 @@
           "anyOf": [
             {
               "$ref": "#/$defs/SettingBuiltinAIDefaultInput"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capabilitiesDisabled": {
+          "anyOf": [
+            {
+              "type": "boolean"
             },
             {
               "type": "null"

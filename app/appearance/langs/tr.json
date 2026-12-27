@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Agent yeteneklerini etkinleştir",
 	"agentContinueTask": "Kaldığın yerden devam et",
 	"numberFormatPLN": "Polonya zlotisi",
 	"flashcardAutoRead": "Kartların ön yüzünü otomatik olarak sesli oku",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "SiYuan MCP hizmeti üzerinden harici istemcilere sunulan yetenekleri seçin",
 	"agentCapabilitiesScopeAgent": "Agent kullanımı",
 	"agentCapabilitiesScopeMcp": "MCP ile sun",
-	"agentCapabilitiesDialogTip": "Agent'ın kullanabileceği yetenekleri seçin; etkin her tanım token kullanımını artırır",
+	"agentCapabilitiesDialogTip": "Etkinleştirildiğinde Agent seçilen yetenekleri kullanabilir. Her tanım token tüketir. Devre dışı bıraktığınızda seçimleriniz korunur",
 	"agentCapabilitiesSearch": "Yetenek adı veya açıklaması ara",
 	"agentCapabilitiesOnlySelected": "Yalnızca seçilenler",
 	"agentCapabilitiesAutoApprove": "Otomatik onayla",

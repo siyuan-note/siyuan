@@ -132,19 +132,20 @@ type SettingDecisionProfile struct {
 
 type SettingAgent struct {
 	// 默认关闭，保存在 conf.json；升级不读取前端旧键，重置普通设置时随 AI 配置保留。
-	StreamingMarkdown   bool                     `json:"streamingMarkdown" api:"optional,nullable"`
-	ModelID             string                   `json:"modelId" api:"optional,nullable"`
-	BuiltinDefault      *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
-	SessionTimeout      int                      `json:"sessionTimeout" api:"optional,nullable"`
-	StreamIdleTimeout   int                      `json:"streamIdleTimeout" api:"optional,nullable"`
-	ConfirmTimeout      int                      `json:"confirmTimeout" api:"optional,nullable"`
-	MaxRetries          int                      `json:"maxRetries" api:"optional,nullable"`
-	Temperature         float64                  `json:"temperature" api:"optional,nullable"`
-	MaxCompletionTokens int                      `json:"maxCompletionTokens" api:"optional,nullable"`
-	MaxToolCallRounds   int                      `json:"maxToolCallRounds" api:"optional,nullable"`
-	CapabilityPolicy    *SettingCapabilityPolicy `json:"capabilityPolicy" api:"optional,nullable"`
-	ApprovalPolicy      *SettingApprovalPolicy   `json:"approvalPolicy" api:"optional,nullable"`
-	Skills              *SettingAgentSkills      `json:"skills" api:"optional,nullable"`
+	StreamingMarkdown    bool                     `json:"streamingMarkdown" api:"optional,nullable"`
+	ModelID              string                   `json:"modelId" api:"optional,nullable"`
+	BuiltinDefault       *SettingBuiltinAIDefault `json:"builtinDefault" api:"optional,nullable"`
+	SessionTimeout       int                      `json:"sessionTimeout" api:"optional,nullable"`
+	StreamIdleTimeout    int                      `json:"streamIdleTimeout" api:"optional,nullable"`
+	ConfirmTimeout       int                      `json:"confirmTimeout" api:"optional,nullable"`
+	MaxRetries           int                      `json:"maxRetries" api:"optional,nullable"`
+	Temperature          float64                  `json:"temperature" api:"optional,nullable"`
+	MaxCompletionTokens  int                      `json:"maxCompletionTokens" api:"optional,nullable"`
+	MaxToolCallRounds    int                      `json:"maxToolCallRounds" api:"optional,nullable"`
+	CapabilitiesDisabled bool                     `json:"capabilitiesDisabled" api:"optional,nullable"`
+	CapabilityPolicy     *SettingCapabilityPolicy `json:"capabilityPolicy" api:"optional,nullable"`
+	ApprovalPolicy       *SettingApprovalPolicy   `json:"approvalPolicy" api:"optional,nullable"`
+	Skills               *SettingAgentSkills      `json:"skills" api:"optional,nullable"`
 }
 
 type SettingApprovalPolicy struct {

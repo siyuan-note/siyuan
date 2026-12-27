@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Włącz możliwości agenta",
 	"agentContinueTask": "Kontynuuj od miejsca przerwania",
 	"numberFormatPLN": "Złoty polski",
 	"flashcardAutoRead": "Automatycznie odczytuj przednią stronę fiszek",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Wybierz możliwości udostępniane klientom zewnętrznym przez usługę MCP SiYuan",
 	"agentCapabilitiesScopeAgent": "Użycie przez Agent",
 	"agentCapabilitiesScopeMcp": "Udostępnij przez MCP",
-	"agentCapabilitiesDialogTip": "Wybierz możliwości dostępne dla Agent; każda włączona definicja zwiększa użycie token",
+	"agentCapabilitiesDialogTip": "Po włączeniu agent może korzystać z wybranych możliwości. Każda definicja zużywa tokeny. Wyłączenie zachowuje wybór",
 	"agentCapabilitiesSearch": "Szukaj nazw lub opisów możliwości",
 	"agentCapabilitiesOnlySelected": "Tylko wybrane",
 	"agentCapabilitiesAutoApprove": "Zatwierdzaj automatycznie",

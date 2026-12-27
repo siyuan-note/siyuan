@@ -182,6 +182,8 @@ declare namespace Config {
         maxCompletionTokens: number;
         /** 工具调用轮数上限；负数归零，0 表示不限制轮数 */
         maxToolCallRounds: number;
+        /** 为 true 时暂停智能体发现和调用所有能力，保留逐项选择和审批设置，不影响 MCP 对外提供。旧配置默认 false。 */
+        capabilitiesDisabled: boolean;
         capabilityPolicy: ICapabilityPolicy;
         skills: {
             userEnabled: string[];

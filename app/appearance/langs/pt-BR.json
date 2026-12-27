@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Ativar recursos do Agent",
 	"agentContinueTask": "Continue de onde parou",
 	"numberFormatPLN": "Zloty polonês",
 	"flashcardAutoRead": "Ler a frente dos cartões em voz alta automaticamente",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Escolha os recursos oferecidos a clientes externos pelo serviço MCP do SiYuan",
 	"agentCapabilitiesScopeAgent": "Uso pelo Agent",
 	"agentCapabilitiesScopeMcp": "Oferecer via MCP",
-	"agentCapabilitiesDialogTip": "Escolha os recursos disponíveis para o Agent; cada definição ativada aumenta o uso de token",
+	"agentCapabilitiesDialogTip": "Quando ativada, esta opção permite ao Agent usar os recursos selecionados. Cada definição consome tokens. A seleção é mantida ao desativar",
 	"agentCapabilitiesSearch": "Pesquisar nomes ou descrições de recursos",
 	"agentCapabilitiesOnlySelected": "Somente selecionados",
 	"agentCapabilitiesAutoApprove": "Aprovar automaticamente",

@@ -1,4 +1,5 @@
 {
+	"agentCapabilitiesEnabled": "Agentmogelijkheden inschakelen",
 	"agentContinueTask": "Ga verder waar je gebleven was",
 	"numberFormatPLN": "Poolse zloty",
 	"flashcardAutoRead": "Voorkant van kaarten automatisch voorlezen",
@@ -1820,7 +1821,7 @@
 	"agentCapabilitiesMcpExposureTip": "Kies de mogelijkheden die de SiYuan MCP-service aan externe clients aanbiedt",
 	"agentCapabilitiesScopeAgent": "Gebruik door Agent",
 	"agentCapabilitiesScopeMcp": "Aanbieden via MCP",
-	"agentCapabilitiesDialogTip": "Kies de mogelijkheden die de Agent mag gebruiken; elke ingeschakelde definitie verhoogt het token-gebruik",
+	"agentCapabilitiesDialogTip": "Indien ingeschakeld kan de agent de geselecteerde mogelijkheden gebruiken. Elke definitie kost tokens. Bij uitschakelen blijft de selectie behouden",
 	"agentCapabilitiesSearch": "Zoek op naam of beschrijving van mogelijkheden",
 	"agentCapabilitiesOnlySelected": "Alleen geselecteerde",
 	"agentCapabilitiesAutoApprove": "Automatisch goedkeuren",

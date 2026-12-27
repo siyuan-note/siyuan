@@ -21,9 +21,37 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
     const actions: Array<{data: IAVChartSettings; avID: string; blockID: string; viewID: string}> = [];
     let options: IMenu[] = [];
     const noop = () => {};
-    const sharedMenu = {element: document.createElement("div"), data: undefined as Element};
+    const sharedMenu = {
+        element: document.createElement("div"), data: undefined as Element, removeCB: undefined as () => void,
+        remove() {
+            const close = this.removeCB;
+            this.removeCB = undefined;
+            close?.();
+            this.element.classList.add("fn__none");
+            this.element.replaceChildren();
+            delete this.element.dataset.name;
+            this.data = undefined;
+            options = [];
+        },
+        addItem(item: IMenu) {
+            options.push(item);
+            const button = document.createElement("button");
+            button.className = "b3-menu__item";
+            button.addEventListener("click", event => {
+                item.click(button, event);
+                this.remove();
+            });
+            this.element.append(button);
+        },
+        popup() { this.element.classList.remove("fn__none"); },
+        fullscreen() { this.popup(); },
+    };
+    document.body.append(sharedMenu.element);
     Object.assign(window.siyuan, {menus: {menu: sharedMenu}});
-    let closeMenu = noop;
+    const menuToggle = {} as typeof import("../../../menus/menuToggle");
+    new Function("exports", sources.menuToggle)(menuToggle);
+    const pluginMenu = {} as typeof import("../../../plugin/Menu");
+    new Function("exports", "require", sources.menu)(pluginMenu, () => ({closeMenuOverlays: noop}));
     let stored: IAV;
     let mobile = false;
     const escape = {} as typeof import("../../../util/escape");
@@ -34,19 +62,8 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
         "../../../util/color": color,
         "../../../constants": {Constants: {ATTRIBUTE_V_SCROLL: "vscroll", ZWSP: ""}},
         "../../../util/functions": {isMobile: () => mobile},
-        "../../../plugin/Menu": {Menu: class {
-            element = sharedMenu.element;
-            constructor(name: string, close: () => void) {
-                this.element.dataset.name = name;
-                closeMenu = () => { this.element.classList.add("fn__none"); close(); };
-            }
-            addItem(item: IMenu) { options.push(item); }
-            open() { this.element.classList.remove("fn__none"); }
-        }},
-        "../../../menus/menuToggle": {toggleMenu: ({target, build}: {target: Element; build: (menu: unknown, session: {show: (render: () => void) => void}) => void}) => {
-            sharedMenu.data = target;
-            options = []; build(sharedMenu, {show: render => render()});
-        }},
+        "../../../plugin/Menu": pluginMenu,
+        "../../../menus/menuToggle": menuToggle,
         "../../../util/escape": escape,
         "../../util/echarts": {loadECharts: async () => {}},
         "../../wysiwyg/transaction": {transaction: (_p: unknown, next: typeof actions, prev: typeof actions) => actions.push(...next, ...prev)},
@@ -87,17 +104,52 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
         }
         element.removeEventListener(type, editorKey);
     }
-    element.querySelector<HTMLElement>('[data-chart-setting="type"] .av__chart-caption').click();
-    check(options.length === 3 && options[0].checked, "clicking the caption opens the menu at the selected chart type");
+    const caption = element.querySelector<HTMLElement>('[data-chart-setting="type"] .av__chart-caption');
+    const aggregate = element.querySelector<HTMLButtonElement>('[data-chart-setting="aggregate"]');
+    const visible = () => !sharedMenu.element.classList.contains("fn__none");
+    group.click();
+    sharedMenu.element.click();
+    check(visible() && group.getAttribute("aria-expanded") === "true", "clicking the menu background keeps it open");
+    element.querySelector<HTMLElement>(".av__chart").click();
+    check(!visible() && group.getAttribute("aria-expanded") === "false" && document.activeElement !== group,
+        "chart background dismisses the menu without focusing its trigger");
+    caption.click();
+    caption.click();
+    check(!visible(), "clicking the trigger caption again closes the menu");
+    group.click();
+    sharedMenu.element.querySelector("button").click();
+    check(!visible() && document.activeElement === group, "choosing the current item restores focus to the trigger");
+    group.click();
+    aggregate.click();
+    check(visible() && group.getAttribute("aria-expanded") === "false" && aggregate.getAttribute("aria-expanded") === "true",
+        "another setting opens immediately");
+    const tab = document.createElement("button");
+    element.prepend(tab);
+    let closedBeforeSwitch = false;
+    tab.addEventListener("click", event => {
+        event.stopPropagation();
+        closedBeforeSwitch = !visible();
+    });
+    tab.click();
+    tab.remove();
+    check(closedBeforeSwitch && aggregate.getAttribute("aria-expanded") === "false" && !actions.length,
+        "view switch dismisses the menu before replacing the chart without editing settings");
+    sharedMenu.popup();
+    element.click();
+    check(visible(), "a closed chart menu cannot dismiss a subsequent shared menu");
+    sharedMenu.remove();
     mobile = true;
+    caption.click();
+    check(options.length === 3 && options[0].checked, "clicking the caption opens the menu at the selected chart type");
+    element.click();
+    check(visible(), "the mobile sheet handles its own dismissal");
     window.siyuan.mobile = {editor: {protyle}} as typeof window.siyuan.mobile;
     const replacement = element.cloneNode(false) as HTMLElement;
     element.replaceWith(replacement);
     api.renderDatabaseChart(replacement, protyle, data);
     const replacementButton = replacement.querySelector<HTMLButtonElement>('[data-chart-setting="type"]');
     check(replacementButton.getAttribute("aria-expanded") === "true", "mobile redraw retains the open menu state");
-    options[1].click(undefined, undefined);
-    closeMenu();
+    sharedMenu.element.querySelectorAll("button")[1].click();
     check(replacementButton.getAttribute("aria-expanded") === "false", "closing the sheet updates the replacement control");
     replacement.replaceWith(element);
     mobile = false;
@@ -193,8 +245,11 @@ const chartCases = async (sources: Record<string, string>, css: string) => {
     return "database chart passed";
 };
 
-test("database charts render three series, retain undo and dispose canvases", {skip: !canRunBrowser}, async () => {
-    const sources = browserSources({chart: "src/protyle/render/av/chart.ts", escape: "src/util/escape.ts", color: "src/util/color.ts"});
+test("database charts dismiss settings menus, render three series, retain undo and dispose canvases", {skip: !canRunBrowser}, async () => {
+    const sources = browserSources({
+        chart: "src/protyle/render/av/chart.ts", escape: "src/util/escape.ts", color: "src/util/color.ts",
+        menu: "src/plugin/Menu.ts", menuToggle: "src/menus/menuToggle.ts",
+    });
     sources.library = readFileSync("stage/protyle/js/echarts/echarts.min.js", "utf8");
     sources.languages = readFileSync("appearance/langs/en.json", "utf8");
     const css = compile("src/assets/scss/mobile.scss", {logger: Logger.silent}).css;

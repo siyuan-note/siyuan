@@ -39,6 +39,11 @@ func newRPCCancellationTestPlugin(t *testing.T) *KernelPlugin {
 	return p
 }
 
+// callRpcMethod 调用 RPC 方法并等待结果。
+func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params any) (any, *JsonRpcError) {
+	return p.startRpcMethod(ctx, method, params)()
+}
+
 func rpcCancellationTestRun(t *testing.T, p *KernelPlugin, executor TaskExecutor) {
 	t.Helper()
 	if _, err := p.worker.RunSync(executor); err != nil {

@@ -62,17 +62,32 @@ func DispatchRPCContract(c *gin.Context, request apicontract.PluginRPCBatchReque
 	return apicontract.SuccessDirectJSON(*response)
 }
 
-// dispatchRPCContract 共用单次与批量调用的类型化响应，空值表示不发送通知回复。
+// dispatchRPCContract 启动调用并等待回复，见 startRPCContract。
 func (p *KernelPlugin) dispatchRPCContract(ctx context.Context, request apicontract.PluginRPCBatchRequest) (*apicontract.PluginRPCResponse, error) {
+	wait, err := p.startRPCContract(ctx, request)
+	if err != nil {
+		return nil, err
+	}
+	return wait()
+}
+
+// startRPCContract 按顺序启动单次或批量调用并立即返回，返回的 wait 等待结果并转换为类型化响应，空值表示不发送通知回复。
+func (p *KernelPlugin) startRPCContract(ctx context.Context, request apicontract.PluginRPCBatchRequest) (wait func() (*apicontract.PluginRPCResponse, error), err error) {
 	if request.Error != nil {
 		response := apicontract.RPCSingleResponse(apicontract.RPCFailureReply(*request.Error))
-		return &response, nil
+		return func() (*apicontract.PluginRPCResponse, error) { return &response, nil }, nil
 	}
 	requests, err := pluginRPCRequests(request.Calls)
 	if err != nil {
 		return nil, err
 	}
-	responses := p.dispatchRpcRequests(ctx, requests)
+	waitResponses := p.startRpcRequests(ctx, requests)
+	return func() (*apicontract.PluginRPCResponse, error) {
+		return pluginRPCResponse(request.Batch, waitResponses())
+	}, nil
+}
+
+func pluginRPCResponse(batch bool, responses []*JsonRpcProcessingResponse) (*apicontract.PluginRPCResponse, error) {
 	var replies []apicontract.PluginRPCReply
 	for _, response := range responses {
 		if response == nil || response.Response == nil && response.Error == nil {
@@ -87,7 +102,7 @@ func (p *KernelPlugin) dispatchRPCContract(ctx context.Context, request apicontr
 	if len(replies) == 0 {
 		return nil, nil
 	}
-	if request.Batch {
+	if batch {
 		response := apicontract.RPCBatchResponse(replies)
 		return &response, nil
 	}

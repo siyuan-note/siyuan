@@ -1034,6 +1034,8 @@ var PluginRPCHTTPByName = define[PluginRPCBatchRequest, PluginRPCResponse]("plug
 // RPC 握手保留写权限检查，但不跨空闲连接持有工作空间写入租约。实际方法与通知各自
 // 取得租约；同步应用、导入提交、只读或恢复失败时不进入脚本。调用失败沿用 JSON-RPC
 // 内部错误（-32603），通知仍不回复；等待者取消后，未完成的方法继续保留租约。
+// 同一连接上的调用与通知按到达顺序开始执行，不等待前面的调用完成，因此回复的顺序可能与调用不同，客户端需要
+// 按 id 匹配回复；依赖前一个调用结果的调用应在收到其回复后再发送。批量调用在全部完成后以一条消息回复。
 var PluginRPCWebSocket = define[EmptyRequest, PluginRPCFailure]("pluginJsonRpcWebSocket", "/ws/plugin/rpc", AuthenticatedAccess|AdminAccess|WritableAccess, NoBody, WebSocketOptions[PluginRPCBatchRequest, PluginRPCMessage](404), "GET")
 
 // PluginRPCWebSocketByName 与查询参数形式使用相同的握手和逐方法写入准入规则。

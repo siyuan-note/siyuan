@@ -221,20 +221,28 @@ func (p *KernelPlugin) serveRPCWebSocket(writer http.ResponseWriter, request *ht
 			return
 		}
 		// WebSocket 调用随插件停止退出，不使用 HTTP 握手请求的上下文。
-		response, err := p.dispatchRPCContract(p.context, request)
+		wait, err := p.startRPCContract(p.context, request)
 		if err != nil {
-			logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
+			logging.LogErrorf("[plugin:%s] RPC request conversion failed: %s", name, err)
 			return
 		}
-		if response == nil {
-			return
-		}
-		responseBytes, err := json.Marshal(apicontract.RPCResponseMessage(*response))
-		if err != nil {
-			logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
-			return
-		}
-		rpcConn.send(responseBytes, nil)
+		// 在读取消息的 goroutine 上启动调用以保持顺序，等待结果时继续读取后面的消息，因此回复的顺序可能与调用不同。
+		go func() {
+			response, err := wait()
+			if err != nil {
+				logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
+				return
+			}
+			if response == nil {
+				return
+			}
+			responseBytes, err := json.Marshal(apicontract.RPCResponseMessage(*response))
+			if err != nil {
+				logging.LogErrorf("[plugin:%s] RPC response marshal failed: %s", name, err)
+				return
+			}
+			rpcConn.send(responseBytes, nil)
+		}()
 	}
 
 	upgrader := gws.NewUpgrader(h, &gws.ServerOption{

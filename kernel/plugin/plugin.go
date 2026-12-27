@@ -713,80 +713,61 @@ func (p *KernelPlugin) GetRpcMethodsInfo() (methods []*RpcMethodInfo) {
 	return
 }
 
-// dispatchRpcRequests dispatches multiple JSON-RPC requests concurrently.
-// Returns responses in the same order as requests. Nil responses indicate notifications.
-func (p *KernelPlugin) dispatchRpcRequests(ctx context.Context, requests []*JsonRpcProcessingRequest) []*JsonRpcProcessingResponse {
-	responses := make([]*JsonRpcProcessingResponse, len(requests))
-	var wg sync.WaitGroup
-
+// startRpcRequests 按顺序启动一条消息中的 JSON-RPC 请求并立即返回，不等待它们完成。返回的 wait 等待全部结果，结果的顺序与请求相同，
+// 通知的结果为 nil。
+func (p *KernelPlugin) startRpcRequests(ctx context.Context, requests []*JsonRpcProcessingRequest) (wait func() []*JsonRpcProcessingResponse) {
+	waits := make([]func() *JsonRpcProcessingResponse, len(requests))
 	for i, request := range requests {
 		// For requests that failed JSON parsing or validation, return the error immediately without dispatching.
 		if request.Error != nil {
-			responses[i] = &JsonRpcProcessingResponse{Error: request.Error}
-			continue
+			waits[i] = func() *JsonRpcProcessingResponse { return &JsonRpcProcessingResponse{Error: request.Error} }
+		} else if request.Request != nil {
+			waits[i] = p.startRpcRequest(ctx, request.Request)
 		}
-
-		// For notifications, dispatch without waiting for a response.
-		if request.Request.IsNotification() {
-			go func(request *JsonRpcRequest) {
-				p.dispatchRpcRequest(p.context, request)
-			}(request.Request)
-			responses[i] = nil
-			continue
-		}
-
-		if request.Request == nil {
-			responses[i] = nil
-			continue
-		}
-
-		// For normal requests, dispatch concurrently and collect responses.
-		wg.Add(1)
-		go func(index int, request *JsonRpcRequest) {
-			defer wg.Done()
-			responses[index] = p.dispatchRpcRequest(ctx, request)
-		}(i, request.Request)
 	}
 
-	wg.Wait()
-	return responses
+	return func() []*JsonRpcProcessingResponse {
+		responses := make([]*JsonRpcProcessingResponse, len(waits))
+		for i, waitResponse := range waits {
+			if waitResponse != nil {
+				responses[i] = waitResponse()
+			}
+		}
+		return responses
+	}
 }
 
-// dispatchRpcRequest routes a single JSON-RPC request to the plugin's registered JS method.
-// Returns nil for notifications (no ID field).
-func (p *KernelPlugin) dispatchRpcRequest(ctx context.Context, request *JsonRpcRequest) *JsonRpcProcessingResponse {
-	// Validate request structure
-	if rpcError := request.Validate(); rpcError != nil {
-		// For notifications, return nil (no response).
-		if request.IsNotification() {
-			return nil
-		}
-
-		// For invalid requests, return error response.
-		return &JsonRpcProcessingResponse{
-			Error: &JsonRpcErrorResponse{
-				JsonRpc: JsonRpcVersion,
-				Error:   rpcError,
-				ID:      request.ID,
-			},
-		}
-	}
-
+// startRpcRequest 启动对脚本方法的单次调用并立即返回，返回的 wait 等待它的响应；通知没有响应，wait 为 nil。
+func (p *KernelPlugin) startRpcRequest(ctx context.Context, request *JsonRpcRequest) (wait func() *JsonRpcProcessingResponse) {
 	params := request.Params.Value
 	if request.rawParams != nil {
 		params = request.rawParams
 	}
 
-	// For notifications, call the method without waiting for a response and return nil.
+	rpcError := request.Validate()
 	if request.IsNotification() {
-		// 通知由插件生命周期管理，HTTP 返回后仍可继续执行。
-		go p.callRpcMethod(p.context, request.Method, params)
+		if rpcError == nil {
+			// 通知由插件生命周期管理，HTTP 返回后仍可继续执行。
+			p.startRpcMethod(p.context, request.Method, params)
+		}
 		return nil
 	}
 
-	// For normal requests, call the method and return response or error.
-	rpcResult, rpcError := p.callRpcMethod(ctx, request.Method, params)
+	waitMethod := func() (any, *JsonRpcError) { return nil, rpcError }
 	if rpcError == nil {
+		waitMethod = p.startRpcMethod(ctx, request.Method, params)
+	}
+	return func() *JsonRpcProcessingResponse {
+		rpcResult, rpcError := waitMethod()
+		if rpcError != nil {
+			return &JsonRpcProcessingResponse{
+				Error: &JsonRpcErrorResponse{
+					JsonRpc: JsonRpcVersion,
+					Error:   rpcError,
+					ID:      request.ID,
+				},
+			}
+		}
 		return &JsonRpcProcessingResponse{
 			Response: &JsonRpcRequestResponse{
 				JsonRpc: JsonRpcVersion,
@@ -794,19 +775,14 @@ func (p *KernelPlugin) dispatchRpcRequest(ctx context.Context, request *JsonRpcR
 				ID:      request.ID,
 			},
 		}
-	} else {
-		return &JsonRpcProcessingResponse{
-			Error: &JsonRpcErrorResponse{
-				JsonRpc: JsonRpcVersion,
-				Error:   rpcError,
-				ID:      request.ID,
-			},
-		}
 	}
 }
 
-// callRpcMethod 在事件循环中调用 RPC 方法，等待结果、请求取消或插件停止。params 以 JSON 交给脚本，已编码的用 json.RawMessage 传入。
-func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params any) (rpcResult any, rpcError *JsonRpcError) {
+// startRpcMethod 将 RPC 方法的调用放入事件循环并立即返回，依次启动的调用按相同的顺序开始执行。返回的 wait 等待结果、请求取消或插件停止，
+// 最多调用一次。params 以 JSON 交给脚本，已编码的用 json.RawMessage 传入。
+func (p *KernelPlugin) startRpcMethod(ctx context.Context, method string, params any) (wait func() (any, *JsonRpcError)) {
+	var rpcError *JsonRpcError // 调用没有启动时的错误
+	wait = func() (any, *JsonRpcError) { return nil, rpcError }
 	defer func() {
 		if r := recover(); r != nil {
 			logging.LogDebugf("[plugin:%s] panic in RPC method [%s]: %v", p.Name, method, r)
@@ -921,33 +897,32 @@ func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params 
 		complete(&TaskResult{err: runErr})
 	}
 
-	var result *TaskResult
-	var canceled error
-	select {
-	case result = <-done:
-	case <-ctx.Done():
-		canceled = ctx.Err()
-	case <-p.context.Done():
-		canceled = p.context.Err()
-	}
-	if result == nil {
+	return func() (any, *JsonRpcError) {
+		var result *TaskResult
+		var canceled error
 		select {
-		case result = <-done: // 方法出错并使插件停止时返回它的错误，见 detectBrokenRuntime
-		default:
-			result = &TaskResult{err: canceled}
+		case result = <-done:
+		case <-ctx.Done():
+			canceled = ctx.Err()
+		case <-p.context.Done():
+			canceled = p.context.Err()
 		}
-	}
-	if result.err != nil {
-		rpcError = &JsonRpcError{
-			Code:    JsonRpcErrorCodeInternalError,
-			Message: JsonRpcErrorInternalError.Message,
-			Data:    fmt.Sprintf("error invoking method %q: %v", method, result.err),
+		if result == nil {
+			select {
+			case result = <-done: // 方法出错并使插件停止时返回它的错误，见 detectBrokenRuntime
+			default:
+				result = &TaskResult{err: canceled}
+			}
 		}
-		return
+		if result.err != nil {
+			return nil, &JsonRpcError{
+				Code:    JsonRpcErrorCodeInternalError,
+				Message: JsonRpcErrorInternalError.Message,
+				Data:    fmt.Sprintf("error invoking method %q: %v", method, result.err),
+			}
+		}
+		return result.value, nil
 	}
-
-	rpcResult = result.value
-	return
 }
 
 // TrackRpcSocket adds a RPC WebSocket connection to the plugin's tracked list.

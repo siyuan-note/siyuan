@@ -43,7 +43,7 @@ func injectRpc(p *KernelPlugin, rt *goja.Runtime, siyuan *goja.Object) (err erro
 				argErr = fmt.Errorf("first argument must be method name string")
 			}
 			if argErr == nil {
-				if methodJs, ok := goja.AssertFunction(methodArg); ok {
+				if methodJs, ok := gojaext.AssertCallback(rt, methodArg); ok {
 					method = methodJs
 				} else {
 					argErr = fmt.Errorf("second argument must be a function")

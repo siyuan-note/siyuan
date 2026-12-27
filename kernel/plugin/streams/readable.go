@@ -9,6 +9,7 @@ import (
 	"reflect"
 
 	"github.com/dop251/goja"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
 )
 
 // streamStatus 对应规范里流的 [[state]]：readable、closed 或 errored 三态（不含字节流特有的中间态）。
@@ -143,7 +144,7 @@ func typeErrorf(rt *goja.Runtime, format string, args ...any) goja.Value {
 }
 
 // panicToReason 把 recover() 得到的值转换为可用作 reject reason 的 goja.Value：goja 异常原样传递，其余错误
-// 包装为新的 Error，否则按字符串兜底，避免二次 panic 掩盖原始错误路径。
+// 包装为新的 Error，否则按字符串兜底，避免二次 panic 掩盖原始错误路径。脚本无法捕获的错误不是流的错误，继续以 panic 向外传递。
 func panicToReason(rt *goja.Runtime, r any) (reason goja.Value) {
 	if v, ok := r.(goja.Value); ok {
 		return v
@@ -151,6 +152,9 @@ func panicToReason(rt *goja.Runtime, r any) (reason goja.Value) {
 	if err, ok := r.(error); ok {
 		if ex, ok := err.(*goja.Exception); ok {
 			return ex.Value()
+		}
+		if gojaext.IsUncatchable(err) {
+			panic(err)
 		}
 		return rt.NewGoError(err)
 	}

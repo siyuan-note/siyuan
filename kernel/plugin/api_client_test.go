@@ -23,6 +23,7 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/dop251/goja_nodejs/eventloop"
+	"github.com/gorilla/websocket"
 	"github.com/imroc/req/v3"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/abort"
@@ -718,4 +719,228 @@ func TestClientFetchReusesConnections(t *testing.T) {
 	if _, identity := encodings.Load(""); !identity || count(&encodings) != 1 {
 		t.Fatal("loopback requests must not negotiate compression")
 	}
+}
+
+func TestClientFetchReturnsPlainData(t *testing.T) {
+	p := startClientFetchTest(t, func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("X-B", "b")
+		w.Header().Set("X-A", "a")
+		io.WriteString(w, `{"b":{"d":1,"c":2},"a":[1]}`)
+	})
+	settled := runClientFetchScript(t, p, plainDataTestScript+`
+		siyuan.client.fetch("/").then(async (response) => {
+			const data = await response.json();
+			const names = Object.keys(response.headers);
+			settle(JSON.stringify([names.join() === names.toSorted().join(), names.filter((name) => name.toLowerCase().startsWith("x-")),
+				data, plainDataProblems(response.headers), plainDataProblems(data)]));
+		}).catch((e) => settle(String(e)));
+	`)
+	got := strings.ToLower(waitClientFetchSettled(t, settled))
+	if want := `[true,["x-a","x-b"],{"b":{"d":1,"c":2},"a":[1]},"",""]`; got != want {
+		t.Fatalf("response = %s, want %s", got, want)
+	}
+}
+
+// receivedBody 是内核替身收到的请求体与 Content-Type。
+type receivedBody struct {
+	contentType string
+	hasType     bool
+	body        string
+}
+
+// startClientBodyTest 启动记录请求体的内核替身，返回按正式流程启动的插件与执行请求的函数：init 是传给 fetch 的第二个参数，请求被拒绝时
+// 返回错误文本。
+func startClientBodyTest(t *testing.T, script string) func(init string) (receivedBody, string) {
+	t.Helper()
+
+	received := make(chan receivedBody, 1)
+	startClientFetchTest(t, func(_ http.ResponseWriter, r *http.Request) {
+		body, _ := io.ReadAll(r.Body)
+		_, hasType := r.Header["Content-Type"]
+		received <- receivedBody{contentType: r.Header.Get("Content-Type"), hasType: hasType, body: string(body)}
+	})
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, script)
+	if _, err := p.worker.RunSync(func(rt *goja.Runtime) (any, error) {
+		return nil, rt.Set("detach", func(buffer goja.ArrayBuffer) { buffer.Detach() })
+	}); err != nil {
+		t.Fatal(err)
+	}
+	return func(init string) (request receivedBody, rejection string) {
+		t.Helper()
+		evalRuntimeTest(t, p, fmt.Sprintf(`globalThis.outcome = "";
+			siyuan.client.fetch("/echo", %s).then(() => { outcome = "sent"; }, (e) => { outcome = String(e); }); ""`, init))
+		waitRuntimeTest(t, "fetch", func() bool { return evalRuntimeTest(t, p, `outcome`) != "" })
+		if rejection = evalRuntimeTest(t, p, `outcome`); rejection != "sent" {
+			return
+		}
+		return <-received, ""
+	}
+}
+
+func TestClientFetchBodyTypes(t *testing.T) {
+	fetch := startClientBodyTest(t, `
+		const bytes = new Uint8Array([0, 1, 127, 128, 200, 254, 255, 9]);
+		const send = (body, headers) => ({method: "POST", body, headers});
+		const detached = new Uint8Array([1, 2]);
+	`)
+	const form = "application/x-www-form-urlencoded;charset=UTF-8"
+	for _, test := range []struct {
+		name, init, body string
+		contentType      string // 空字符串表示不检查：未声明类型时由 HTTP 客户端按内容推断
+	}{
+		{"Uint8Array", `send(bytes)`, "\x00\x01\x7f\x80\xc8\xfe\xff\x09", ""},
+		{"subarray", `send(bytes.subarray(3, 6))`, "\x80\xc8\xfe", ""},
+		{"Uint16Array with offset", `send(new Uint16Array(bytes.buffer, 2, 2))`, "\x7f\x80\xc8\xfe", ""},
+		{"DataView with offset", `send(new DataView(bytes.buffer, 4, 3))`, "\xc8\xfe\xff", ""},
+		{"Buffer", `send(Buffer.from([255, 0, 128]))`, "\xff\x00\x80", ""},
+		{"ArrayBuffer", `send(bytes.buffer)`, "\x00\x01\x7f\x80\xc8\xfe\xff\x09", ""},
+		{"detached buffer", `(detach(detached.buffer), send(detached))`, "", ""},
+		{"empty Uint8Array", `send(new Uint8Array(0))`, "", ""},
+		{"Blob", `send(new Blob([bytes.subarray(4, 6), "é"], {type: "Image/PNG"}))`, "\xc8\xfeé", "image/png"},
+		{"Blob without type", `send(new Blob(["x"]))`, "x", ""},
+		{"File", `send(new File(["f"], "a.csv", {type: "text/csv"}))`, "f", "text/csv"},
+		{"Blob with explicit type", `send(new Blob(["x"], {type: "image/png"}), {"content-type": "a/b"})`, "x", "a/b"},
+		{"URLSearchParams", `send(new URLSearchParams([["a", "1 2"], ["b", "é&="]]))`, "a=1+2&b=%C3%A9%26%3D", form},
+		{"URLSearchParams with explicit type", `send(new URLSearchParams("a=1"), {"Content-Type": "a/b"})`, "a=1", "a/b"},
+		{"string", `send("é")`, "é", "text/plain; charset=utf-8"},
+		{"empty string", `send("")`, "", ""},
+		{"zero", `send(0)`, "0", ""},
+		{"false", `send(false)`, "false", ""},
+		{"BigInt", `send(12n)`, "12", ""},
+		{"array", `send([1, 2])`, "1,2", ""},
+		{"object", `send({a: 1})`, "[object Object]", ""},
+		{"object with toString", `send({toString: () => "custom"})`, "custom", ""},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			request, rejection := fetch(test.init)
+			if rejection != "" {
+				t.Fatalf("fetch rejected: %s", rejection)
+			}
+			if request.body != test.body {
+				t.Errorf("body = %q, want %q", request.body, test.body)
+			}
+			if test.contentType != "" && request.contentType != test.contentType {
+				t.Errorf("Content-Type = %q, want %q", request.contentType, test.contentType)
+			}
+		})
+	}
+
+	for _, body := range []string{"null", "undefined"} {
+		if request, rejection := fetch(`send(` + body + `)`); rejection != "" || request.body != "" || request.hasType {
+			t.Errorf("body: %s sent %+v, rejection %q, want no body and no Content-Type", body, request, rejection)
+		}
+	}
+}
+
+func TestClientFetchRejectsUnusableBody(t *testing.T) {
+	fetch := startClientBodyTest(t, `const send = (body) => ({method: "POST", body});`)
+	for _, test := range []struct{ name, init, want string }{
+		{"ReadableStream", `send(new ReadableStream())`, "TypeError: a ReadableStream cannot be used as the request body"},
+		{"Symbol", `send(Symbol("s"))`, "TypeError: Cannot convert a Symbol value to a string"},
+		{"throwing toString", `send({toString() { throw new RangeError("no"); }})`, "RangeError: no"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if _, rejection := fetch(test.init); !strings.HasPrefix(rejection, test.want) {
+				t.Fatalf("rejection = %q, want prefix %q", rejection, test.want)
+			}
+		})
+	}
+}
+
+func TestClientFetchReadsViewAtCallTime(t *testing.T) {
+	fetch := startClientBodyTest(t, `
+		const view = new Uint8Array([1, 2, 3]);
+		// signal 在请求体之后读取，此时的修改不应影响已经取得的请求体。
+		const init = {method: "POST", body: view, get signal() { view.fill(0); return undefined; }};
+	`)
+	if request, rejection := fetch(`init`); rejection != "" || request.body != "\x01\x02\x03" {
+		t.Fatalf("body = %q, rejection %q, want the content at call time", request.body, rejection)
+	}
+}
+
+func TestClientSocketSendTypes(t *testing.T) {
+	received := make(chan string, 64)
+	upgrader := websocket.Upgrader{}
+	startClientFetchTest(t, func(w http.ResponseWriter, r *http.Request) {
+		conn, err := upgrader.Upgrade(w, r, nil)
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		defer conn.Close()
+		for {
+			kind, data, readErr := conn.ReadMessage()
+			if readErr != nil {
+				received <- readErr.Error()
+				return
+			}
+			received <- fmt.Sprintf("%d %q", kind, data)
+		}
+	})
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, ``)
+	got := evalRuntimeTestAsync(t, p, `siyuan.client.socket("/ws").then(async (ws) => {
+		await ws.open();
+		return (`+webSocketSendScript+`)(ws);
+	})`)
+	checkWebSocketSends(t, got, received)
+}
+
+// webSocketSendScript 是用 port 或 socket 的 send() 依次发送各类数据的函数，返回被拒绝的调用的错误。
+const webSocketSendScript = `async (target) => {
+	const bytes = new Uint8Array([0, 1, 127, 128, 200, 255]);
+	const reused = new Uint8Array([1, 2]);
+	const pending = [
+		target.send("a"), target.send("é"), target.send(""),
+		target.send(bytes), target.send(bytes.subarray(3, 5)), target.send(new Uint16Array(bytes.buffer, 2, 1)),
+		target.send(new DataView(bytes.buffer, 4, 2)), target.send(Buffer.from([255, 0])), target.send(bytes.buffer),
+		target.send(new Blob([bytes.subarray(3)])), target.send(new File(["f"], "f")), target.send(new Uint8Array(0)),
+		target.send(reused), target.send(reused.buffer),
+	];
+	reused.fill(0);
+	pending.push(target.send(null), target.send(undefined), target.send(1), target.send(false), target.send([1, 2]),
+		target.send({a: 1}), target.send({toString: () => "custom"}));
+	const failures = [target.send(), target.send(Symbol("s")), target.send({toString() { throw new RangeError("no"); }})]
+		.map((p) => p.then(() => "sent", String));
+	await Promise.all(pending);
+	const errors = await Promise.all(failures);
+	await target.close(3001, "bye");
+	return errors.join("\n");
+}`
+
+// checkWebSocketSends 核对 webSocketSendScript 的错误与对端收到的消息。
+func checkWebSocketSends(t *testing.T, errors string, received <-chan string) {
+	t.Helper()
+	if want := "TypeError: send() requires the data to be sent\nTypeError: Cannot convert a Symbol value to a string\nRangeError: no"; errors != want {
+		t.Errorf("send errors = %q, want %q", errors, want)
+	}
+	for i, want := range []string{
+		`1 "a"`, `1 "é"`, `1 ""`,
+		`2 "\x00\x01\x7f\x80\xc8\xff"`, `2 "\x80\xc8"`, `2 "\x7f\x80"`,
+		`2 "\xc8\xff"`, `2 "\xff\x00"`, `2 "\x00\x01\x7f\x80\xc8\xff"`,
+		`2 "\x80\xc8\xff"`, `2 "f"`, `2 ""`,
+		`2 "\x01\x02"`, `2 "\x01\x02"`,
+		`1 "null"`, `1 "undefined"`, `1 "1"`, `1 "false"`, `1 "1,2"`,
+		`1 "[object Object]"`, `1 "custom"`,
+		"websocket: close 3001: bye",
+	} {
+		select {
+		case got := <-received:
+			if got != want {
+				t.Fatalf("message %d = %s, want %s", i, got, want)
+			}
+		case <-time.After(5 * time.Second):
+			t.Fatalf("timed out waiting for message %d", i)
+		}
+	}
+}
+
+// evalRuntimeTestAsync 在事件循环上执行结果为 Promise 的脚本，返回其完成值或拒绝原因的字符串形式。
+func evalRuntimeTestAsync(t *testing.T, p *KernelPlugin, script string) string {
+	t.Helper()
+	evalRuntimeTest(t, p, `globalThis.settledValue = undefined; (`+script+`).then(
+		(value) => { settledValue = [String(value)]; }, (reason) => { settledValue = [String(reason)]; }); ""`)
+	waitRuntimeTest(t, "promise", func() bool { return evalRuntimeTest(t, p, `String(settledValue !== undefined)`) == "true" })
+	return evalRuntimeTest(t, p, `settledValue[0]`)
 }

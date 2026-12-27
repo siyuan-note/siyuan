@@ -57,6 +57,8 @@ type JsonRpcRequest struct {
 	Method  string             `json:"method"`
 	Params  util.Optional[any] `json:"params"`
 	ID      util.Optional[any] `json:"id"`
+
+	rawParams json.RawMessage // 请求中的参数，保留对象中键的顺序；不为空时代替 Params 交给脚本
 }
 
 func (r JsonRpcRequest) MarshalJSON() ([]byte, error) {

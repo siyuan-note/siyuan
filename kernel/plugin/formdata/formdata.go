@@ -15,6 +15,7 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/samber/lo"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
 )
 
 var (
@@ -285,7 +286,7 @@ func (h *Host) newFormDataPrototype(rt *goja.Runtime) *goja.Object {
 	defineMethod(rt, prototype, "values", 0, newIterator(iterateValues, "values"))
 	defineMethod(rt, prototype, "forEach", 1, func(call goja.FunctionCall) goja.Value {
 		state := self(call, "forEach")
-		callback, ok := goja.AssertFunction(call.Argument(0))
+		callback, ok := gojaext.AssertCallback(rt, call.Argument(0))
 		if !ok {
 			panic(rt.NewTypeError("FormData.forEach: Argument 1 is not callable"))
 		}

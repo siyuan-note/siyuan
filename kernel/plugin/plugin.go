@@ -5,14 +5,18 @@
 package plugin
 
 import (
+	"bufio"
 	"context"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync"
 	"sync/atomic"
+	"time"
 
 	"github.com/asaskevich/EventBus"
 	"github.com/dop251/goja"
@@ -81,6 +85,21 @@ func (s PluginState) String() string {
 	}
 }
 
+// 停止插件时各个阶段的时限，保证停用、重新加载插件与退出内核在有限的时间内完成。测试会缩短这些时限。
+var (
+	// pluginUnloadTimeout 是 onunload 开始执行后等待其完成的最长时间，其中的最后一次保存需要在此期间结束。
+	pluginUnloadTimeout = 10 * time.Second
+
+	// pluginTaskTimeout 是等待事件循环执行完当前任务的最长时间，超过后视为脚本陷入循环并中断它。
+	pluginTaskTimeout = 5 * time.Second
+
+	// pluginInterruptTimeout 是中断脚本后等待事件循环结束的最长时间。阻塞在 Go 函数中的脚本无法中断，超过后由后台 goroutine 继续等待。
+	pluginInterruptTimeout = 2 * time.Second
+
+	// pluginStorageTimeout 是等待已开始的存储写入结束的最长时间。
+	pluginStorageTimeout = 10 * time.Second
+)
+
 // KernelPlugin represents a single kernel-side plugin instance.
 type KernelPlugin struct {
 	*model.Petal
@@ -92,9 +111,14 @@ type KernelPlugin struct {
 
 	worker  Worker               // Worker for serializing plugin js-call-go (e.g. logger) and go-call-js (e.g. RPC calls) tasks on a single goroutine
 	runtime *eventloop.EventLoop // goja event loop runtime for this plugin
+	timers  *timerQueue          // 当前 runtime 中的定时器，由 EnableExtendModules 设置
 
 	formDataHost *formdata.Host // 当前 runtime 中 Blob、File 与 FormData 的宿主状态，由 EnableExtendModules 设置
 	streamsHost  *streams.Host  // 当前 runtime 中 ReadableStream/WritableStream/TransformStream 的宿主状态，由 EnableExtendModules 设置
+	jsonParse    goja.Callable  // 当前 runtime 的 JSON.parse，由 parseJSON 设置
+
+	formatter *valueFormatter // 当前 runtime 中把脚本的值转换为日志文本，由 EnableExtendModules 设置
+	logs      logQueue        // 等待写入的 console 与 siyuan.logger 日志
 
 	watcherMu    sync.Mutex
 	watcher      *fsnotify.Watcher // watcher for kernel plugin storage file changes
@@ -105,6 +129,10 @@ type KernelPlugin struct {
 	storageWrites       sync.WaitGroup
 	storageWritesClosed bool
 
+	// 读取与修改分别限制数量：数量很多或等待文件锁的读取不能推迟保存。
+	storageReadSlots   storageSlots
+	storageChangeSlots storageSlots
+
 	storageChangesMu sync.Mutex
 	storageChanges   map[string]*storageChange // 存储路径（小写） -> 该路径上最后登记的修改，见 changeStorage
 
@@ -112,6 +140,9 @@ type KernelPlugin struct {
 
 	context context.Context    // Context for managing plugin lifecycle and cancellation
 	cancel  context.CancelFunc // Cancel function for managing plugin lifecycle and cancellation
+
+	stopRequested chan struct{} // 关闭后启动过程不再等待脚本，见 requestStop
+	stopOnce      sync.Once
 
 	bus EventBus.Bus // Event bus for plugin events and RPC request/response dispatch
 
@@ -125,16 +156,8 @@ type KernelPlugin struct {
 
 func NewKernelPlugin(ctx context.Context, petal *model.Petal) *KernelPlugin {
 	// 插件运行期间一直持有 petal，去掉只供前端使用的代码以释放内存。传入的 petal 还可能用于接口响应，因此修改副本。
-	// 脚本可以通过 siyuan.plugin.i18n 写入界面文本，因此它也需要独立的副本。
 	kernelPetal := *petal
-	kernelPetal.JS, kernelPetal.CSS, kernelPetal.I18n = "", "", nil
-	i18n, err := json.Marshal(petal.I18n)
-	if err == nil {
-		err = json.Unmarshal(i18n, &kernelPetal.I18n)
-	}
-	if err != nil {
-		logging.LogErrorf("Failed to copy i18n for [%s]: %v", petal.Name, err)
-	}
+	kernelPetal.JS, kernelPetal.CSS = "", ""
 	petal = &kernelPetal
 
 	token, err := model.CreatePluginJWT(petal.Name)
@@ -154,6 +177,8 @@ func NewKernelPlugin(ctx context.Context, petal *model.Petal) *KernelPlugin {
 
 		context: context,
 		cancel:  cancel,
+
+		stopRequested: make(chan struct{}),
 
 		bus: EventBus.New(),
 
@@ -183,6 +208,23 @@ func (p *KernelPlugin) stopped() bool {
 	return p.context != nil && p.context.Err() != nil
 }
 
+// requestStop 使尚未完成的启动过程不再等待顶层代码、onload 与 onrunning，对已完成启动的插件没有影响。
+func (p *KernelPlugin) requestStop() {
+	if p.stopRequested != nil {
+		p.stopOnce.Do(func() { close(p.stopRequested) })
+	}
+}
+
+// checkStopRequested 在启动过程中请求停止后返回 errPluginStopped。
+func (p *KernelPlugin) checkStopRequested() error {
+	select {
+	case <-p.stopRequested:
+		return errPluginStopped
+	default:
+		return nil
+	}
+}
+
 // Clear 移除插件注册的所有 Agent 能力和 RPC 方法，避免插件停止后在全局注册表中残留。
 func (p *KernelPlugin) Clear() {
 	p.rpcMethods.Clear()
@@ -209,8 +251,8 @@ func (p *KernelPlugin) InitRuntime() (err error) {
 	p.runtime.Start()
 
 	// 不能用 EventLoop.Run 求值：它在没有待执行的定时器时才返回，顶层的 setTimeout 会推迟启动，setInterval 会使启动永不完成，
-	// 并一直占用插件管理器的生命周期锁，使停用插件与退出内核也无法完成。
-	_, err = p.worker.RunSync(func(rt *goja.Runtime) (_ any, err error) {
+	// 使插件一直停留在加载状态。
+	_, err = p.worker.RunSyncUntil(p.stopRequested, func(rt *goja.Runtime) (_ any, err error) {
 		// Use JSON struct tags for field name mapping, with fallback to original names if "json" tag is absent.
 		rt.SetFieldNameMapper(goja.TagFieldNameMapper("json", true))
 
@@ -225,14 +267,14 @@ func (p *KernelPlugin) InitRuntime() (err error) {
 		}
 
 		if _, runErr := rt.RunScript(p.file, p.Kernel.JS); runErr != nil {
-			err = fmt.Errorf("RunScript: %v", describeScriptError(runErr))
+			err = fmt.Errorf("RunScript: %s", scriptErrorText(p, runErr))
 			return
 		}
 		return
 	})
 	if err == nil {
 		// 等待顶层代码已排队的任务执行完毕，使 await siyuan.rpc.bind() 之后才设置的 onload 等钩子先于钩子的调用生效。
-		_, _ = p.worker.RunSync(func(*goja.Runtime) (_ any, _ error) { return })
+		_, _ = p.worker.RunSyncUntil(p.stopRequested, func(*goja.Runtime) (_ any, _ error) { return })
 	}
 	return
 }
@@ -242,7 +284,7 @@ func (p *KernelPlugin) Eval(rt *goja.Runtime, code string) (goja.Value, error) {
 	return rt.RunScript(p.file, code)
 }
 
-// close interrupts the goja runtime and clears the pointer.
+// close 在有限的时间内结束事件循环，必要时中断脚本，并释放插件的注册项与工作空间写入租约。
 func (p *KernelPlugin) close() (err error) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -257,18 +299,74 @@ func (p *KernelPlugin) close() (err error) {
 	runtime := p.runtime
 	p.runtime = nil
 	if runtime != nil {
-		// Terminate 等待正在执行的任务结束，执行已经排队的任务，取消全部定时器，并拒绝此后提交的任务。只调用 Stop 时，未取消的
-		// setInterval 与停止后才提交的 RunSync（例如连接关闭回调）会永久占用 goroutine，并保留整个运行时。
-		runtime.Terminate()
+		p.terminate(runtime)
 	}
 	// 停止前已经排队的任务仍可能注册 RPC 方法或 Agent 能力。
 	p.Clear()
 	// Detached file I/O can continue after the event loop stops. Keep the stop
 	// boundary (and pending RPC leases) until every admitted mutation has ended.
-	p.storageWrites.Wait()
-	// Promise 可能永不完成；运行时停止后已无法继续写入，释放其剩余租约。
-	p.releaseRPCWrites()
+	written := make(chan struct{})
+	go func() {
+		p.storageWrites.Wait()
+		// Promise 可能永不完成；运行时停止后已无法继续写入，释放其剩余租约。
+		p.releaseRPCWrites()
+		close(written)
+	}()
+	select {
+	case <-written:
+	case <-time.After(pluginStorageTimeout):
+		logging.LogErrorf("[plugin:%s] storage writes did not finish within %s after the plugin was stopped", p.Name, pluginStorageTimeout)
+	}
+	p.flushLogs()
 	return
+}
+
+// terminate 结束事件循环。正在执行的任务迟迟不结束时中断其中的脚本；脚本阻塞在 Go 函数中时不再等待，由后台 goroutine 在它返回后释放剩余的
+// 资源，不影响重新启动插件。
+func (p *KernelPlugin) terminate(loop *eventloop.EventLoop) {
+	terminated := make(chan struct{})
+	go func() {
+		defer close(terminated)
+		defer func() {
+			if r := recover(); r != nil {
+				logging.LogErrorf("[plugin:%s] goja panic during close runtime: %v", p.Name, r)
+			}
+		}()
+		// Terminate 等待正在执行的任务结束，执行已经排队的任务，取消全部定时器，并拒绝此后提交的任务。只调用 Stop 时，未取消的
+		// setInterval 与停止后才提交的 RunSync（例如连接关闭回调）会永久占用 goroutine，并保留整个运行时。
+		loop.Terminate()
+		p.timers.stop()
+	}()
+
+	if !p.worker.interrupted.Load() {
+		select {
+		case <-terminated:
+			return
+		case <-time.After(pluginTaskTimeout):
+			logging.LogErrorf("[plugin:%s] the script is still running %s after the plugin was stopped, interrupting it", p.Name, pluginTaskTimeout)
+		}
+	}
+	interruptUntil := func(timeout <-chan time.Time) bool {
+		for {
+			p.worker.interrupt()
+			select {
+			case <-terminated:
+				return true
+			case <-timeout:
+				return false
+			case <-time.After(10 * time.Millisecond):
+			}
+		}
+	}
+	if interruptUntil(time.After(pluginInterruptTimeout)) {
+		return
+	}
+	logging.LogErrorf("[plugin:%s] the script could not be interrupted within %s, its runtime is abandoned", p.Name, pluginInterruptTimeout)
+	go func() {
+		interruptUntil(nil)
+		p.Clear()
+		p.releaseRPCWrites()
+	}()
 }
 
 func (p *KernelPlugin) beginStorageWrite() (func(), error) {
@@ -283,6 +381,12 @@ func (p *KernelPlugin) beginStorageWrite() (func(), error) {
 
 // error sets the plugin state to errored and frees the goja runtime.
 func (p *KernelPlugin) error() {
+	p.release()
+	p.updateState(PluginStateError)
+}
+
+// release 取消未完成的操作并释放运行时，不调用 onunload。
+func (p *KernelPlugin) release() {
 	if p.cancel != nil {
 		p.cancel()
 	}
@@ -292,8 +396,6 @@ func (p *KernelPlugin) error() {
 	if err := p.close(); err != nil {
 		logging.LogErrorf("[plugin:%s] failed to close runtime during error handling: %v", p.Name, err)
 	}
-
-	p.updateState(PluginStateError)
 }
 
 // start creates the goja runtime, injects sandbox globals, and evaluates kernel.js.
@@ -302,11 +404,20 @@ func (p *KernelPlugin) start() (err error) {
 		if r := recover(); r != nil {
 			err = fmt.Errorf("goja panic during start: %v", r)
 		}
-		if err != nil {
+		if err == errPluginStopped {
+			// 脚本可能仍在执行顶层代码或 onload，不再等待它。
+			p.cancel()
+			p.worker.interrupt()
+			p.release()
+			p.updateState(PluginStateStopped)
+		} else if err != nil {
 			p.error()
 		}
 	}()
 
+	if err = p.checkStopRequested(); err != nil {
+		return
+	}
 	p.updateState(PluginStateLoading)
 
 	baseDir := filepath.Join(util.DataDir, "storage", "petal", p.Name)
@@ -314,7 +425,11 @@ func (p *KernelPlugin) start() (err error) {
 		return fmt.Errorf("create plugin dir [%s] failed: %s", baseDir, err)
 	}
 
-	if runtimeErr := p.InitRuntime(); runtimeErr != nil {
+	runtimeErr := p.InitRuntime()
+	if err = p.checkStopRequested(); err != nil {
+		return
+	}
+	if runtimeErr != nil {
 		return fmt.Errorf("start runtime: %v", runtimeErr)
 	}
 
@@ -323,6 +438,9 @@ func (p *KernelPlugin) start() (err error) {
 	}
 
 	p.onLoad()
+	if err = p.checkStopRequested(); err != nil {
+		return
+	}
 	if p.stopped() {
 		return fmt.Errorf("plugin stopped while loading")
 	}
@@ -354,11 +472,23 @@ func (p *KernelPlugin) stop() (ok bool, err error) {
 
 	p.updateState(PluginStateStopping)
 
-	p.onUnload()
+	finished := p.onUnload()
 
 	p.Clear()
 
+	if finished {
+		// 在两个任务之间取消，使正在执行的任务中调用的 siyuan.storage.put 等操作不会被拒绝。
+		timeout, release := context.WithTimeout(context.Background(), pluginTaskTimeout)
+		_, cancelErr := p.worker.RunSyncUntil(timeout.Done(), func(*goja.Runtime) (_ any, _ error) { p.cancel(); return })
+		release()
+		if finished = cancelErr != errPluginStopped; !finished {
+			logging.LogErrorf("[plugin:%s] the script is still running %s after onunload, interrupting it", p.Name, pluginTaskTimeout)
+		}
+	}
 	p.cancel()
+	if !finished {
+		p.worker.interrupt()
+	}
 	p.closeStorageWatcher()
 
 	p.socketsMu.Lock()
@@ -392,11 +522,9 @@ func (p *KernelPlugin) onRunning() {
 	}
 }
 
-// onUnload is called before plugin stop.
-func (p *KernelPlugin) onUnload() {
-	if p.State() == PluginStateStopping {
-		p.invokeHook("onunload")
-	}
+// onUnload is called before plugin stop. 返回 false 表示脚本没有在时限内完成 onunload。
+func (p *KernelPlugin) onUnload() bool {
+	return p.State() != PluginStateStopping || p.invokeHook("onunload")
 }
 
 // bindRpcMethod add or updates a JS function as a named RPC method.
@@ -446,12 +574,7 @@ func (p *KernelPlugin) invokeAgentCapability(handler goja.Callable, args map[str
 		}, nil
 	}
 
-	// 脚本持有的参数是一份副本：处理函数返回或等待结束后脚本仍可能修改它，而调用方也还会读取原参数。
 	argsJson, err := json.Marshal(args)
-	if err == nil {
-		args = nil
-		err = json.Unmarshal(argsJson, &args)
-	}
 	if err != nil {
 		return tools.CallToolResult{
 			IsError: true,
@@ -461,8 +584,11 @@ func (p *KernelPlugin) invokeAgentCapability(handler goja.Callable, args map[str
 
 	done := make(chan *TaskResult, 1)
 
-	runErr := p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-		jsArgs := rt.ToValue(args)
+	runErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
+		jsArgs, err := p.parseJSON(rt, argsJson)
+		if err != nil {
+			return
+		}
 		invokeFunction(func(_ *goja.Runtime, result *CallResult) {
 			done <- result.TaskResult()
 		}, rt, true, handler, rt.GlobalObject(), jsArgs)
@@ -523,8 +649,9 @@ func (p *KernelPlugin) runtimeEventHandler(event any) {
 	p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
 		return dispatchEvent(p, rt, event)
 	}, func(_ *goja.Runtime, _ any, err error) {
-		if err != nil {
-			logging.LogErrorf("[plugin:%s] uncaught error in event handler: %s", p.Name, scriptErrorText(err))
+		if err != nil && err != errPluginStopped {
+			p.flushLogs()
+			logging.LogErrorf("[plugin:%s] uncaught error in event handler: %s", p.Name, scriptErrorText(p, err))
 		}
 	})
 }
@@ -645,15 +772,20 @@ func (p *KernelPlugin) dispatchRpcRequest(ctx context.Context, request *JsonRpcR
 		}
 	}
 
+	params := request.Params.Value
+	if request.rawParams != nil {
+		params = request.rawParams
+	}
+
 	// For notifications, call the method without waiting for a response and return nil.
 	if request.IsNotification() {
 		// 通知由插件生命周期管理，HTTP 返回后仍可继续执行。
-		go p.callRpcMethod(p.context, request.Method, request.Params.Value)
+		go p.callRpcMethod(p.context, request.Method, params)
 		return nil
 	}
 
 	// For normal requests, call the method and return response or error.
-	rpcResult, rpcError := p.callRpcMethod(ctx, request.Method, request.Params.Value)
+	rpcResult, rpcError := p.callRpcMethod(ctx, request.Method, params)
 	if rpcError == nil {
 		return &JsonRpcProcessingResponse{
 			Response: &JsonRpcRequestResponse{
@@ -673,7 +805,7 @@ func (p *KernelPlugin) dispatchRpcRequest(ctx context.Context, request *JsonRpcR
 	}
 }
 
-// callRpcMethod 在事件循环中调用 RPC 方法，等待结果、请求取消或插件停止。
+// callRpcMethod 在事件循环中调用 RPC 方法，等待结果、请求取消或插件停止。params 以 JSON 交给脚本，已编码的用 json.RawMessage 传入。
 func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params any) (rpcResult any, rpcError *JsonRpcError) {
 	defer func() {
 		if r := recover(); r != nil {
@@ -715,6 +847,12 @@ func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params 
 		return
 	}
 
+	var paramsErr error
+	paramsJson, ok := params.(json.RawMessage)
+	if !ok {
+		paramsJson, paramsErr = json.Marshal(params)
+	}
+
 	done := make(chan *TaskResult, 1)
 	var lease *rpcWriteLease
 	var completeOnce sync.Once
@@ -743,8 +881,15 @@ func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params 
 			return nil, admissionErr
 		}
 
+		if paramsErr != nil {
+			return nil, paramsErr
+		}
+
 		rpcParams := []goja.Value{}
-		jsParams := rt.ToValue(params)
+		jsParams, err := p.parseJSON(rt, paramsJson)
+		if err != nil {
+			return
+		}
 		if gojaext.IsArray(rt, jsParams) {
 			// If params is an array, convert to []goja.Value for variadic JS function calls.
 			rt.ForOf(jsParams, func(cur goja.Value) bool {
@@ -759,7 +904,12 @@ func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params 
 		}
 
 		invokeFunction(func(_ *goja.Runtime, result *CallResult) {
-			complete(result.TaskResult())
+			taskResult := result.TaskResult()
+			failed := taskResult.err != nil && ctx.Err() == nil && !p.stopped()
+			complete(taskResult)
+			if failed { // 调用方收到的错误不包含调用位置
+				p.log(logError, fmt.Sprintf("RPC method [%s] failed: %s", method, scriptErrorText(p, taskResult.err)))
+			}
 		}, rt, true, rpcMethod.Method, rt.GlobalObject(), rpcParams...)
 		return
 	}, func(_ *goja.Runtime, _ any, err error) {
@@ -772,12 +922,20 @@ func (p *KernelPlugin) callRpcMethod(ctx context.Context, method string, params 
 	}
 
 	var result *TaskResult
+	var canceled error
 	select {
 	case result = <-done:
 	case <-ctx.Done():
-		result = &TaskResult{err: ctx.Err()}
+		canceled = ctx.Err()
 	case <-p.context.Done():
-		result = &TaskResult{err: p.context.Err()}
+		canceled = p.context.Err()
+	}
+	if result == nil {
+		select {
+		case result = <-done: // 方法出错并使插件停止时返回它的错误，见 detectBrokenRuntime
+		default:
+			result = &TaskResult{err: canceled}
+		}
 	}
 	if result.err != nil {
 		rpcError = &JsonRpcError{
@@ -850,6 +1008,9 @@ func (p *KernelPlugin) addStorageWatch(path string) (err error) {
 	if !isPluginFileWatchSupported() {
 		return errPluginFileWatchUnsupported
 	}
+	if strings.ContainsRune(path, 0) {
+		return fmt.Errorf("invalid path") // Windows 上 fsnotify 在自己的 goroutine 中 panic，会使内核退出
+	}
 
 	p.watcherMu.Lock()
 	defer p.watcherMu.Unlock()
@@ -919,22 +1080,35 @@ func storageWatchOperations(event fsnotify.Event) (ret []string) {
 	return
 }
 
-// invokeHook 调用已绑定的生命周期钩子，等待其返回的 Promise；未实现的可选钩子直接跳过。
-func (p *KernelPlugin) invokeHook(name string) {
+// invokeHook 调用已绑定的生命周期钩子，等待其返回的 Promise；未实现的可选钩子直接跳过。onload 与 onrunning 可以执行任意长的时间，直到请求停止
+// 插件；onunload 有时限，超过时返回 false。
+func (p *KernelPlugin) invokeHook(name string) (finished bool) {
 	var err error
+	finished = true
 	defer func() {
 		if r := recover(); r != nil {
 			err = fmt.Errorf("panic during lifecycle hook invocation: %v", r)
 		}
 
 		if err != nil {
+			p.flushLogs()
 			logging.LogErrorf("[plugin:%s] lifecycle hook [%q] error: %v", p.Name, name, err)
 		}
 	}()
 
+	unloading := name == "onunload"
+	entered := make(chan struct{})
 	done := make(chan TaskResult, 1)
+	finish := func(hookErr error) {
+		report := func(*goja.Runtime, any, error) { done <- TaskResult{err: hookErr} }
+		// onunload 与 stop 事件的处理函数中没有等待的异步操作可能已经排队，但尚未开始，停止插件之前先执行它们。
+		if !unloading || p.worker.Run(func(*goja.Runtime) (_ any, _ error) { return }, report) != nil {
+			report(nil, nil, nil)
+		}
+	}
 
 	runErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
+		close(entered)
 		lifecycle, err := getJsContextValue(rt, []any{"siyuan", "plugin", "lifecycle"})
 		if err != nil {
 			return
@@ -952,25 +1126,30 @@ func (p *KernelPlugin) invokeHook(name string) {
 
 		hookValue := pluginObj.Get(name)
 		if hookValue == nil || goja.IsNull(hookValue) || goja.IsUndefined(hookValue) {
-			done <- TaskResult{}
+			finish(nil)
 			return
 		}
-		hook, ok := goja.AssertFunction(hookValue)
+		hook, ok := gojaext.AssertCallback(rt, hookValue)
 		if !ok {
 			err = fmt.Errorf("globalThis.siyuan.plugin.lifecycle.%s not bound to a function", name)
 			return
 		}
 
 		invokeFunction(func(_ *goja.Runtime, result *CallResult) {
-			done <- TaskResult{err: result.Error}
+			var hookErr error
+			if result.Error != nil {
+				hookErr = errors.New(scriptErrorText(p, result.Error))
+			}
+			finish(hookErr)
 		}, rt, true, hook, lifecycle)
 		return
 	}, func(_ *goja.Runtime, _ any, err error) {
 		if err != nil {
-			done <- TaskResult{err: err}
+			finish(err)
 		}
 	})
 	if runErr != nil {
+		close(entered)
 		done <- TaskResult{err: runErr}
 	}
 
@@ -978,12 +1157,47 @@ func (p *KernelPlugin) invokeHook(name string) {
 	if p.context != nil {
 		stopped = p.context.Done()
 	}
+	stopRequested := p.stopRequested
+	var timeout <-chan time.Time
+	if unloading {
+		stopRequested = nil
+		select {
+		case <-entered:
+			timeout = time.After(pluginUnloadTimeout)
+		case <-stopped:
+		case <-time.After(pluginTaskTimeout):
+			err = fmt.Errorf("not called because the script has been busy for %s, the plugin is stopped without it", pluginTaskTimeout)
+			return false
+		}
+	}
 	select {
 	case result := <-done:
 		err = result.err
-	case <-stopped:
-		err = p.context.Err() // 事件循环已无法继续执行 Promise，钩子不会再完成，见 detectBrokenRuntime
+	case <-stopped: // 运行时已不可用，见 detectBrokenRuntime
+		select {
+		case result := <-done:
+			err = result.err
+		default:
+			err = p.context.Err()
+		}
+	case <-stopRequested:
+	case <-timeout:
+		err = fmt.Errorf("did not finish within %s, the script is interrupted", pluginUnloadTimeout)
+		return false
 	}
+	return
+}
+
+// rawResponseDataOf 取得 response.body.raw.data 的字节副本，响应写出前脚本对数据的修改不影响响应；其他类型的值（如数值数组）
+// 返回 false，仍按 JSON 转换。
+func rawResponseDataOf(p *KernelPlugin, rt *goja.Runtime, value goja.Value) ([]byte, bool) {
+	if data, _, ok := p.formDataHost.BytesOf(rt, value); ok {
+		return data, true
+	}
+	if text, ok := value.Export().(string); ok {
+		return []byte(text), true
+	}
+	return nil, false
 }
 
 // handleHttpRequest dispatches an HTTP request to the plugin's JS handler and returns the response.
@@ -1021,7 +1235,7 @@ func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope
 				return
 			}
 
-			// convert response.body?.raw?.data from (string | Buffer | ArrayBuffer) to []byte, and pull out
+			// convert response.body?.raw?.data from (string | BufferSource | Blob) to []byte, and pull out
 			// response.body?.stream?.stream (a ReadableStream instance) before the JSON round trip below:
 			// 两者都不能走 JSON 编解码，前者要转换成 []byte，后者是活的流对象，序列化不出有意义的结果。
 			var raw *[]byte
@@ -1034,10 +1248,12 @@ func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope
 						if rawObj := rawValue.ToObject(rt); rawObj != nil {
 							if dataValue := rawObj.Get("data"); gojaext.IsValueNotNull(dataValue) {
 								// response.body.raw.data
-								dataBytes, convertErr := jsValueToBytes(rt, dataValue)
-								if convertErr == nil {
+								if dataBytes, ok := rawResponseDataOf(p, rt, dataValue); ok {
 									raw = &dataBytes
-									rawObj.Set("data", goja.Null())
+									if rawObj.Set("data", goja.Null()) == nil {
+										// 处理函数可能重复返回同一个响应对象，编码后需恢复，否则之后的响应体为空。
+										defer rawObj.Set("data", dataValue)
+									}
 								}
 							}
 						}
@@ -1110,6 +1326,9 @@ func (p *KernelPlugin) handleHttpRequest(c *gin.Context, request *Request, scope
 	return
 }
 
+// servicePortDrainLimit 是插件停止后继续发送 port.close() 之前的消息或事件的最长时间，到期后断开连接。
+var servicePortDrainLimit = 5 * time.Second
+
 func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, scope AccessScope) (err error) {
 	done := make(chan error, 1)
 	h := &WsEventHandler{p: p}
@@ -1120,7 +1339,13 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 		},
 	})
 
-	socket, upgradeErr := upgrader.Upgrade(c.Writer, c.Request)
+	netConn, _, hijackErr := c.Writer.Hijack()
+	if hijackErr != nil {
+		err = hijackErr
+		return
+	}
+	conn := &webSocketServerConn{Conn: netConn}
+	socket, upgradeErr := upgrader.UpgradeFromConn(conn, bufio.NewReader(conn), c.Request)
 	if upgradeErr != nil {
 		err = upgradeErr
 		return
@@ -1131,16 +1356,20 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 	var openOnce sync.Once
 	var closeOnce sync.Once
 
+	ended := make(chan struct{}) // 读取循环已结束
 	doOpen := func() {
-		go openOnce.Do(func() {
-			socket.ReadLoop()
-			cancel()
+		openOnce.Do(func() {
+			go func() {
+				socket.ReadLoop()
+				close(ended)
+				cancel()
+			}()
 		})
 	}
 
 	doClose := func() {
 		closeOnce.Do(func() {
-			socket.NetConn().Close()
+			conn.Close()
 			cancel()
 		})
 	}
@@ -1172,10 +1401,15 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 		port := rt.NewObject()
 
 		invokePortHook := func(_ *goja.Runtime, name string, args ...goja.Value) {
+			// port.close() 之后只报告连接结束，此时状态已经是 CLOSED。
+			if readyState.Load() == WebSocketReadyStateClosing {
+				return
+			}
 			hook := port.Get(name)
-			if fn, ok := goja.AssertFunction(hook); ok {
+			if fn, ok := gojaext.AssertCallback(rt, hook); ok {
 				if _, callErr := fn(port, args...); callErr != nil {
-					logging.LogErrorf("[plugin:%s] ws server port hook %q: %v", p.Name, name, callErr)
+					p.flushLogs()
+					logging.LogErrorf("[plugin:%s] ws server port hook %q: %s", p.Name, name, scriptErrorText(p, callErr))
 				}
 			}
 		}
@@ -1186,7 +1420,7 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 
 		setPortReadyState := func(rt *goja.Runtime, state WebSocketState) {
 			readyState.Store(int64(state))
-			port.Set("readyState", rt.ToValue(state))
+			port.Set("readyState", rt.ToValue(int64(state)))
 		}
 
 		updatePortBufferedAmount := func(rt *goja.Runtime, delta int) {
@@ -1195,7 +1429,7 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 		}
 
 		manager := &WsManager{
-			BufferedAmount: &bufferedAmount,
+			ReadyState: &readyState,
 
 			InvokeHook:    invokePortHook,
 			SetProtocol:   setProtocol,
@@ -1234,26 +1468,17 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 
 		port_send := rt.ToValue(func(sendCall goja.FunctionCall, rt *goja.Runtime) goja.Value {
 			sendPromise, sendResolve, sendReject := rt.NewPromise()
+			state := readyState.Load() // 以调用时为准，紧接着调用 close() 不影响已经发送的消息
+
+			opcode, messageData, messageErr := webSocketMessageOf(p, rt, sendCall)
 
 			sendRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
-				var messageData []byte
-				var opcode gws.Opcode
-				if len(sendCall.Arguments) >= 1 {
-					data := sendCall.Argument(0)
-					if arrayBuffer, ok := data.Export().(goja.ArrayBuffer); ok {
-						opcode = gws.OpcodeBinary
-						b := arrayBuffer.Bytes()
-						messageData = make([]byte, len(b))
-						copy(messageData, b) // ArrayBuffer.Bytes() points into JS engine memory; copy before async send
-					} else {
-						opcode = gws.OpcodeText
-						messageData = []byte(data.String())
-					}
+				if messageErr != nil {
+					err = messageErr
+					return
 				}
 
-				state := WebSocketState(readyState.Load())
-				if state == WebSocketReadyStateClosing || state == WebSocketReadyStateClosed {
-					err = fmt.Errorf("WebSocket is not open (state: %d)", state)
+				if err = webSocketStateError(state); err != nil {
 					return
 				}
 
@@ -1281,7 +1506,7 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 				return
 			}, func(rt *goja.Runtime, _ any, err error) {
 				if !lo.IsNil(err) {
-					if rejectErr := sendReject(rt.NewGoError(err)); rejectErr != nil {
+					if rejectErr := sendReject(rejectionReasonOf(rt, err)); rejectErr != nil {
 						logging.LogErrorf("[plugin:%s] ws server port.send reject: %v", p.Name, rejectErr)
 					}
 				}
@@ -1295,20 +1520,20 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 
 		port_ping := rt.ToValue(func(pingCall goja.FunctionCall, rt *goja.Runtime) goja.Value {
 			pingPromise, pingResolve, pingReject := rt.NewPromise()
+			state := readyState.Load()
 
-			pingRunErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
-				var pingData string
-				if len(pingCall.Arguments) > 0 && !goja.IsUndefined(pingCall.Argument(0)) {
-					pingData = pingCall.Argument(0).String()
+			var pingData string
+			if len(pingCall.Arguments) > 0 && !goja.IsUndefined(pingCall.Argument(0)) {
+				pingData = pingCall.Argument(0).String()
+			}
+
+			pingRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
+				if err = webSocketStateError(state); err == nil {
+					enqueueWebSocketWrite(p, socket, "ws server port.ping", func() error { return socket.WritePing([]byte(pingData)) }, pingResolve, pingReject)
 				}
-				err = socket.WritePing([]byte(pingData))
 				return
-			}, func(rt *goja.Runtime, result any, err error) {
-				if lo.IsNil(err) {
-					if resolveErr := pingResolve(result); resolveErr != nil {
-						logging.LogErrorf("[plugin:%s] ws server port.ping resolve: %v", p.Name, resolveErr)
-					}
-				} else {
+			}, func(rt *goja.Runtime, _ any, err error) {
+				if !lo.IsNil(err) {
 					if rejectErr := pingReject(rt.NewGoError(err)); rejectErr != nil {
 						logging.LogErrorf("[plugin:%s] ws server port.ping reject: %v", p.Name, rejectErr)
 					}
@@ -1323,20 +1548,20 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 
 		port_pong := rt.ToValue(func(pongCall goja.FunctionCall, rt *goja.Runtime) goja.Value {
 			pongPromise, pongResolve, pongReject := rt.NewPromise()
+			state := readyState.Load()
 
-			pongRunErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
-				var pongData string
-				if len(pongCall.Arguments) > 0 && !goja.IsUndefined(pongCall.Argument(0)) {
-					pongData = pongCall.Argument(0).String()
+			var pongData string
+			if len(pongCall.Arguments) > 0 && !goja.IsUndefined(pongCall.Argument(0)) {
+				pongData = pongCall.Argument(0).String()
+			}
+
+			pongRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
+				if err = webSocketStateError(state); err == nil {
+					enqueueWebSocketWrite(p, socket, "ws server port.pong", func() error { return socket.WritePong([]byte(pongData)) }, pongResolve, pongReject)
 				}
-				err = socket.WritePong([]byte(pongData))
 				return
-			}, func(rt *goja.Runtime, result any, err error) {
-				if lo.IsNil(err) {
-					if resolveErr := pongResolve(result); resolveErr != nil {
-						logging.LogErrorf("[plugin:%s] ws server port.pong resolve: %v", p.Name, resolveErr)
-					}
-				} else {
+			}, func(rt *goja.Runtime, _ any, err error) {
+				if !lo.IsNil(err) {
 					if rejectErr := pongReject(rt.NewGoError(err)); rejectErr != nil {
 						logging.LogErrorf("[plugin:%s] ws server port.pong reject: %v", p.Name, rejectErr)
 					}
@@ -1352,30 +1577,40 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 		port_close := rt.ToValue(func(closeCall goja.FunctionCall, rt *goja.Runtime) goja.Value {
 			closePromise, closeResolve, closeReject := rt.NewPromise()
 
-			closeRunErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
-				code := uint16(1000)
-				var reason []byte
-				if gojaext.IsValueNotNull(closeCall.Argument(0)) {
-					code = uint16(closeCall.Argument(0).ToInteger())
+			code := uint16(1000)
+			var reason string
+			if gojaext.IsValueNotNull(closeCall.Argument(0)) {
+				code = uint16(closeCall.Argument(0).ToInteger())
+			}
+			if gojaext.IsValueNotNull(closeCall.Argument(1)) {
+				reason = closeCall.Argument(1).String()
+			}
+
+			if readyState.Load() >= WebSocketReadyStateClosing {
+				if resolveErr := closeResolve(nil); resolveErr != nil {
+					logging.LogErrorf("[plugin:%s] ws server port.close resolve: %v", p.Name, resolveErr)
 				}
-				if gojaext.IsValueNotNull(closeCall.Argument(1)) {
-					reason = []byte(closeCall.Argument(1).String())
-				}
-				setPortReadyState(rt, WebSocketReadyStateClosing)
-				err = socket.WriteClose(code, reason)
+				return rt.ToValue(closePromise)
+			}
+
+			setPortReadyState(rt, WebSocketReadyStateClosing)
+			// 只发送关闭帧，由读取循环在收到对方的关闭帧或超时后断开并触发 onclose：客户端仍在发送时立即断开，会使它丢弃尚未读取的
+			// 消息与关闭帧。
+			doOpen()
+			closeRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+				conn.beginClose()
+				enqueueWebSocketWrite(p, socket, "ws server port.close", func() error {
+					socket.WriteMessage(gws.OpcodeCloseConnection, webSocketClosePayload(code, reason))
+					return nil // 连接已经结束时由 onclose 报告
+				}, closeResolve, closeReject)
 				return
-			}, func(rt *goja.Runtime, result any, err error) {
-				if lo.IsNil(err) {
-					if resolveErr := closeResolve(result); resolveErr != nil {
-						logging.LogErrorf("[plugin:%s] ws server port.close resolve: %v", p.Name, resolveErr)
-					}
-				} else {
-					if rejectErr := closeReject(rt.NewGoError(err)); rejectErr != nil {
-						logging.LogErrorf("[plugin:%s] ws server port.close reject: %v", p.Name, rejectErr)
-					}
+			}, func(_ *goja.Runtime, _ any, err error) {
+				if !lo.IsNil(err) {
+					doClose()
 				}
 			})
 			if closeRunErr != nil {
+				doClose()
 				logging.LogErrorf("[plugin:%s] ws server port.close worker run: %v", p.Name, closeRunErr)
 			}
 
@@ -1437,10 +1672,22 @@ func (p *KernelPlugin) handleWebSocketRequest(c *gin.Context, request *Request, 
 	case err = <-done:
 	case <-ctx.Done():
 	}
+	if readyState.Load() == WebSocketReadyStateClosing {
+		// 处理函数可能在 port.close() 之后抛出异常，插件也可能随即停止，此前发送的消息与关闭帧仍需送达。
+		select {
+		case <-ended:
+		case <-p.context.Done():
+			select {
+			case <-ended:
+			case <-time.After(servicePortDrainLimit):
+			}
+		}
+	}
 	return
 }
 
 // handleServerSentEventRequest dispatches an SSE request to the plugin's JS handler and streams events until completion or client disconnect.
+// 返回错误时，如果已经写出部分响应，则响应不完整，应当断开连接。插件停止使事件流中断时返回 errPluginStopped。
 func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Request, scope AccessScope) (err error) {
 	ctx, cancel := context.WithCancel(p.context)
 
@@ -1452,8 +1699,35 @@ func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Req
 	}
 	defer doClose()
 
-	events := chanx.NewUnboundedChan[sse.Event](ctx, 16)
+	// 队列不随插件停止而关闭，port.close() 之前发送的事件仍可写出。
+	queueCtx, stopQueue := context.WithCancel(context.Background())
+	defer stopQueue()
+	events := chanx.NewUnboundedChan[sse.Event](queueCtx, 16)
+	var closing atomic.Bool     // events.In 已关闭
+	var sent bool               // 已发送过事件，只在事件循环上使用
+	var reported atomic.Bool    // 结果已写入 done
 	done := make(chan error, 1) // using to receive handler error or close signal
+
+	// endQueue 停止接收新的事件，写入循环写完已排队的事件后结束响应。port.send() 同在事件循环上执行，不会向已关闭的通道发送。
+	endQueue := func() {
+		if closing.CompareAndSwap(false, true) {
+			close(events.In)
+		}
+	}
+	// finish 报告处理函数的结果。失败时先报告错误再结束队列，写入循环据此区分中断与 port.close() 之后的正常结束。
+	finish := func(err error) {
+		if !reported.CompareAndSwap(false, true) {
+			if err != nil {
+				// port.close() 已经结束了事件流，响应可能已经写完，不受此错误影响。
+				logging.LogWarnf("[plugin:%s] sse handler failed after port.close(): %s", p.Name, err)
+			}
+			return
+		}
+		done <- err
+		if err != nil {
+			endQueue()
+		}
+	}
 
 	runErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
 		handler, handlerObj, getHandlerErr := getRequestHandler(rt, scope, RequestTypeSSE)
@@ -1478,9 +1752,10 @@ func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Req
 
 		invokePortHook := func(name string, args ...goja.Value) {
 			hook := port.Get(name)
-			if fn, ok := goja.AssertFunction(hook); ok {
+			if fn, ok := gojaext.AssertCallback(rt, hook); ok {
 				if _, callErr := fn(port, args...); callErr != nil {
-					logging.LogErrorf("[plugin:%s] sse server port hook %q: %v", p.Name, name, callErr)
+					p.flushLogs()
+					logging.LogErrorf("[plugin:%s] sse server port hook %q: %s", p.Name, name, scriptErrorText(p, callErr))
 				}
 			}
 		}
@@ -1512,9 +1787,13 @@ func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Req
 						e.Retry = uint(retry.ToInteger())
 					}
 
+					if closing.Load() {
+						return goja.Undefined()
+					}
+					sent = true
 					select {
 					case events.In <- e:
-					case <-ctx.Done():
+					case <-queueCtx.Done():
 					}
 					return goja.Undefined()
 				}
@@ -1523,7 +1802,16 @@ func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Req
 		})
 
 		port_close := rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
-			doClose()
+			endQueue()
+			if sent {
+				finish(nil)
+				return goja.Undefined()
+			}
+			// 没有发送过事件时，在同一任务中随后抛出的错误仍以错误状态回应。此后不再等待处理函数，它可能一直不结束。
+			p.worker.Run(func(*goja.Runtime) (_ any, _ error) {
+				finish(nil)
+				return
+			}, nil)
 			return goja.Undefined()
 		})
 
@@ -1539,12 +1827,20 @@ func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Req
 
 		invokeFunction(func(_ *goja.Runtime, result *CallResult) {
 			if result.Error != nil {
-				select {
-				case done <- result.Error:
-				case <-ctx.Done():
-				}
+				finish(result.Error)
 				return
 			}
+
+			// Fire onopen first; signal done only after onopen has executed so that
+			// any port.send() calls inside onopen are enqueued before streaming begins.
+			p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+				event := rt.NewObject()
+				event.Set("type", rt.ToValue("open"))
+				invokePortHook("onopen", event)
+				return
+			}, func(_ *goja.Runtime, _ any, err error) {
+				finish(err)
+			})
 			// Only start the onclose goroutine when the handler succeeds, so that
 			// onclose is never dispatched without a prior onopen.
 			go func() {
@@ -1556,55 +1852,70 @@ func (p *KernelPlugin) handleServerSentEventRequest(c *gin.Context, request *Req
 					return
 				}, nil)
 			}()
-
-			// Fire onopen first; signal done only after onopen has executed so that
-			// any port.send() calls inside onopen are enqueued before streaming begins.
-			p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-				event := rt.NewObject()
-				event.Set("type", rt.ToValue("open"))
-				invokePortHook("onopen", event)
-				return
-			}, func(_ *goja.Runtime, _ any, err error) {
-				select {
-				case done <- err:
-				case <-ctx.Done():
-				}
-			})
 		}, rt, true, handler, handlerObj, jsRequest)
 
 		return
 	}, func(_ *goja.Runtime, _ any, err error) {
 		if err != nil {
-			select {
-			case done <- err:
-			case <-ctx.Done():
-			}
+			finish(err)
 		}
 	})
 	if runErr != nil {
-		select {
-		case done <- runErr:
-		case <-ctx.Done():
-		}
+		finish(runErr)
 	}
 
+	// 处理函数成功后立即发出响应头，使客户端在第一个事件之前就能得知连接已经建立；在此之前处理函数仍可以失败并返回错误状态。
+	writeHeader := func() {
+		sse.Event{}.WriteContentType(c.Writer)
+		c.Writer.Flush()
+	}
+	stopped := p.context.Done()
+	var deadline time.Time // 插件停止后写出剩余事件的时限
 	for {
 		select {
-		case e := <-events.Out:
-			// c.SSEvent(e.Event, e.Data)
-			c.Render(-1, e)
-			c.Writer.Flush()
-		case <-ctx.Done():
-			return
-		case <-c.Request.Context().Done():
-			// err = c.Request.Context().Err()
-			return
-		case handlerErr := <-done:
-			if handlerErr != nil {
-				err = handlerErr
+		case e, ok := <-events.Out:
+			if ok {
+				if stopped == nil && time.Now().After(deadline) {
+					return errPluginStopped
+				}
+				// c.SSEvent(e.Event, e.Data)
+				c.Render(-1, e)
+				c.Writer.Flush()
+				continue
+			}
+			if c.Writer.Written() || err != nil {
+				// 此前发送的事件已全部写出。队列因处理函数失败而结束时，错误已经在 done 中。
+				select {
+				case err = <-done:
+				default:
+				}
 				return
 			}
-			// Handler completed successfully; keep streaming until port.close() or client disconnect.
+			// 没有发送事件就调用了 port.close()，响应的状态取决于处理函数是否随即失败。
+			select {
+			case err = <-done:
+				if err == nil {
+					writeHeader()
+				}
+				return
+			case <-p.context.Done():
+				return errPluginStopped
+			case <-c.Request.Context().Done():
+				return
+			}
+		case <-stopped:
+			if !closing.Load() {
+				return errPluginStopped
+			}
+			stopped, deadline = nil, time.Now().Add(servicePortDrainLimit)
+		case <-c.Request.Context().Done():
+			// err = c.Request.Context().Err()
+			return nil
+		case err = <-done:
+			if err == nil {
+				writeHeader()
+			}
+			// 成功时持续发送，直到 port.close() 或客户端断开连接；失败时发送此前的事件后结束。
 		}
 	}
 }

@@ -21,7 +21,6 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/dop251/goja_nodejs/buffer"
-	"github.com/dop251/goja_nodejs/console"
 	"github.com/dop251/goja_nodejs/require"
 	"github.com/dop251/goja_nodejs/url"
 	"github.com/imroc/req/v3"
@@ -31,10 +30,13 @@ import (
 	"github.com/siyuan-note/siyuan/kernel/plugin/encoding"
 	"github.com/siyuan-note/siyuan/kernel/plugin/formdata"
 	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
+	"github.com/siyuan-note/siyuan/kernel/plugin/nodebuffer"
 	"github.com/siyuan-note/siyuan/kernel/plugin/streams"
+	"github.com/siyuan-note/siyuan/kernel/plugin/weburl"
 )
 
-type WebSocketState int64
+// WebSocketState 与 EventSourceState 是 int64 的别名：goja 把自定义整数类型的值包装为对象，会使脚本中的 readyState === 1 永远不成立。
+type WebSocketState = int64
 
 const (
 	WebSocketReadyStateConnecting WebSocketState = iota
@@ -43,7 +45,7 @@ const (
 	WebSocketReadyStateClosed
 )
 
-type EventSourceState int64
+type EventSourceState = int64
 
 const (
 	EventSourceConnecting EventSourceState = iota
@@ -83,9 +85,21 @@ type FunctionResult[T any] struct {
 
 type CallResult FunctionResult[goja.Value]
 
+// scriptError 是函数抛出的错误或 Promise 的拒绝原因。文本在事件循环上生成，因此它可以交给其他 goroutine；cause 与 reason 只能在事件循环上
+// 读取，供 scriptErrorText 生成包含调用位置的日志。
+type scriptError struct {
+	text   string
+	cause  error      // 抛出的错误
+	reason goja.Value // 拒绝原因，cause 为 nil 时有效
+}
+
+func (e *scriptError) Error() string {
+	return e.text
+}
+
 // TaskResult 把脚本的返回值转换为可以交给其他 goroutine 的结果：简单的值保持原样，其余编码为 json.RawMessage，必须在事件循环上
-// 调用。导出的 map 与切片可能仍由脚本持有（例如 data.json() 的结果与 RPC 参数），在事件循环之外遍历它们会与脚本的写入并发，触发 Go
-// 无法恢复的 concurrent map 错误而使内核退出。浮点数可能是 JSON 不支持的 NaN 或 Infinity，同样在此编码以便单独报告错误。
+// 调用。导出的值中可能仍有脚本的对象，例如函数，Uint8Array 则与脚本共享内存，不能在事件循环之外读取。浮点数可能是 JSON 不支持的 NaN
+// 或 Infinity，同样在此编码以便单独报告错误。
 func (r *CallResult) TaskResult() *TaskResult {
 	if r.Error != nil {
 		return &TaskResult{err: r.Error}
@@ -103,10 +117,14 @@ func (r *CallResult) TaskResult() *TaskResult {
 }
 
 // detachEventData 在事件循环上完成 SSE 事件数据的编码，原因同 CallResult.TaskResult。gin 在请求的 goroutine 中渲染事件：结构体、
-// 切片与 map 写为 JSON，[]byte 与其他值写为文本，这里保持相同的输出。
+// 切片与 map 写为 JSON，[]byte 与其他值写为文本，这里保持相同的输出。事件流以换行符分隔各行，文本中的回车符会被 gin 写为 `\r` 两个字符，
+// 因此统一为换行符。
 func detachEventData(value any) (any, error) {
-	if data, ok := value.([]byte); ok {
-		return bytes.Clone(data), nil
+	switch data := value.(type) {
+	case []byte:
+		return eventLineBreaks.Replace(string(data)), nil
+	case string:
+		return eventLineBreaks.Replace(data), nil
 	}
 	switch reflect.Indirect(reflect.ValueOf(value)).Kind() {
 	case reflect.Struct, reflect.Slice, reflect.Map:
@@ -119,6 +137,8 @@ func detachEventData(value any) (any, error) {
 	return value, nil
 }
 
+var eventLineBreaks = strings.NewReplacer("\r\n", "\n", "\r", "\n")
+
 // EnableExtendModules registers extended modules (e.g. url, buffer) to the plugin's goja runtime.
 func EnableExtendModules(p *KernelPlugin, rt *goja.Runtime) (err error) {
 	defer func() {
@@ -130,20 +150,58 @@ func EnableExtendModules(p *KernelPlugin, rt *goja.Runtime) (err error) {
 	registry := require.NewRegistry(require.WithLoader(pluginSourceLoader(p)))
 
 	registry.Enable(rt)
-	registry.RegisterNativeModule(
-		console.ModuleName,
-		console.RequireWithPrinter(&Printer{name: p.Name}),
-	)
+	p.formatter = newValueFormatter(rt)
+	consoleObject := newConsole(p, rt)
+	for _, name := range []string{"console", "node:console"} {
+		registry.RegisterNativeModule(name, func(_ *goja.Runtime, module *goja.Object) {
+			lo.Must0(module.Set("exports", consoleObject))
+		})
+	}
+	lo.Must0(rt.Set("console", consoleObject))
 
 	url.Enable(rt)
 	buffer.Enable(rt)
-	console.Enable(rt)
 	encoding.Enable(rt)
 	abort.Enable(rt)
 	p.formDataHost = formdata.Enable(rt)
+	weburl.Enable(rt)
+	nodebuffer.Enable(rt, p.formDataHost)
 	p.streamsHost = streams.Enable(rt)
+	if _, err = p.parseJSON(rt, []byte("null")); err != nil { // 取得 JSON.parse
+		return
+	}
 	guardRuntime(p, rt)
+	nameGlobalFunctions(rt)
 	return
+}
+
+// nameGlobalFunctions 设置由 Go 实现的全局函数的 name，它们默认以 Go 的包路径为名称。其余的全局类创建时已经设置。
+func nameGlobalFunctions(rt *goja.Runtime) {
+	for _, name := range []string{"require", "setTimeout", "setInterval", "setImmediate", "clearTimeout", "clearInterval", "clearImmediate",
+		"AbortController", "AbortSignal", "TextDecoder", "TextEncoder"} {
+		function := rt.Get(name).ToObject(rt)
+		lo.Must0(function.DefineDataProperty("name", rt.ToValue(name), goja.FLAG_FALSE, goja.FLAG_TRUE, goja.FLAG_FALSE))
+	}
+}
+
+// parseJSON 把 JSON 文本转换为脚本的普通对象与数组，只能在事件循环上调用。使用首次调用时取得的 JSON.parse：EnableExtendModules 在执行
+// 插件代码之前调用一次，因此不受插件改写全局 JSON 的影响。文本无效时返回值为 SyntaxError 的 *goja.Exception。
+func (p *KernelPlugin) parseJSON(rt *goja.Runtime, data []byte) (goja.Value, error) {
+	if p.jsonParse == nil {
+		parse, ok := goja.AssertFunction(rt.Get("JSON").ToObject(rt).Get("parse"))
+		if !ok {
+			return nil, errors.New("JSON.parse is not a function")
+		}
+		p.jsonParse = parse
+	}
+	value, err := p.jsonParse(goja.Undefined(), rt.ToValue(string(data)))
+	if exception, ok := errors.AsType[*goja.Exception](err); ok {
+		// JSON 之后还有其他内容时，goja 的错误消息不包含有用的信息。
+		if invalid := json.Unmarshal(data, new(json.RawMessage)); invalid != nil {
+			_ = exception.Value().ToObject(rt).Set("message", invalid.Error())
+		}
+	}
+	return value, err
 }
 
 // pluginSourceLoader 返回 require 的源码加载器，只读取插件目录（kernel.js 所在目录）内的普通文件。
@@ -274,21 +332,20 @@ func ObjectSetDataMethods(p *KernelPlugin, rt *goja.Runtime, object *goja.Object
 		promise, resolve, reject := rt.NewPromise()
 
 		runErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
-			var value any
-			if unmarshalErr := json.Unmarshal(data, &value); unmarshalErr != nil {
-				err = unmarshalErr
-				return
-			}
-
-			result = rt.ToValue(value)
-			return
+			return p.parseJSON(rt, bytes.TrimPrefix(data, []byte("\ufeff")))
 		}, func(rt *goja.Runtime, result any, err error) {
 			if lo.IsNil(err) {
 				if resolveErr := resolve(result); resolveErr != nil {
 					logging.LogErrorf("[plugin:%s] data.json() resolve: %v", p.Name, resolveErr)
 				}
 			} else {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+				var reason any
+				if exception, ok := errors.AsType[*goja.Exception](err); ok {
+					reason = exception.Value()
+				} else {
+					reason = rt.NewGoError(err)
+				}
+				if rejectErr := reject(reason); rejectErr != nil {
 					logging.LogErrorf("[plugin:%s] data.json() reject: %v", p.Name, rejectErr)
 				}
 			}
@@ -484,12 +541,12 @@ func dispatchEvent(_ *KernelPlugin, rt *goja.Runtime, e any) (async bool, err er
 	}
 
 	handlerValue := eventObj.Get("handler")
-	handler, ok := goja.AssertFunction(handlerValue)
+	handler, ok := gojaext.AssertCallback(rt, handlerValue)
 	if !ok {
 		return
 	}
 
-	eventJs := rt.ToValue(e)
+	eventJs := gojaext.FromGo(rt, e)
 	invokeResult, invokeErr := handler(event, eventJs)
 	if invokeErr != nil {
 		err = invokeErr
@@ -509,7 +566,7 @@ func invokeFunction(callback func(rt *goja.Runtime, result *CallResult), rt *goj
 
 	if invokeErr != nil {
 		// goja 在调用 Error() 时才读取抛出的对象并执行它的 toString，因此在事件循环上取得文本后再交给其他 goroutine。
-		callback(rt, &CallResult{Error: fmt.Errorf("%v", describeScriptError(invokeErr))})
+		callback(rt, &CallResult{Error: &scriptError{text: fmt.Sprintf("%v", describeScriptError(invokeErr)), cause: invokeErr}})
 		return
 	}
 
@@ -555,12 +612,12 @@ func invokeFunction(callback func(rt *goja.Runtime, result *CallResult), rt *goj
 				} else if _, err := json.Marshal(reason); err != nil {
 					reason = call.Argument(0).String() // fmt 格式化含循环引用的 map 或切片时无限递归，使内核退出
 				}
-				callback(rt, &CallResult{Error: fmt.Errorf("promise rejected: %v", reason)})
+				callback(rt, &CallResult{Error: &scriptError{text: fmt.Sprintf("promise rejected: %v", reason), reason: call.Argument(0)}})
 			})
 			return goja.Undefined()
 		}))
 		if thenErr != nil {
-			callback(rt, &CallResult{Error: fmt.Errorf("%v", describeScriptError(thenErr))})
+			callback(rt, &CallResult{Error: &scriptError{text: fmt.Sprintf("%v", describeScriptError(thenErr)), cause: thenErr}})
 		}
 	} else {
 		callback(rt, &CallResult{Value: resultJs})
@@ -572,25 +629,32 @@ func isJsPromise(jsValue goja.Value) bool {
 	return jsValue != nil && jsValue.ExportType() == reflect.TypeFor[*goja.Promise]()
 }
 
-// jsValueToBytes attempts to convert a goja.Value to a byte slice, supporting string, Buffer, ArrayBuffer, etc.
-func jsValueToBytes(rt *goja.Runtime, value goja.Value) (data []byte, err error) {
-	if goValue := value.Export(); goValue != nil {
-		switch d := goValue.(type) {
-		case string: // string
-			data = []byte(d)
-		case []byte: // Buffer
-			data = d
-		case goja.ArrayBuffer: // ArrayBuffer
-			data = d.Bytes()
-		case buffer.Buffer: // ?
-			data = buffer.Bytes(rt, value)
-		default:
-			err = fmt.Errorf("unsupported data type: %T", goValue)
+// scriptData 是脚本交给内核 API 发送或保存的数据，字节不随脚本之后的修改变化，只能读取。
+type scriptData struct {
+	bytes       []byte
+	contentType string // Blob 与 File 的 type，其他类型为空
+	binary      bool   // 数据来自 ArrayBuffer、TypedArray、DataView、Buffer、Blob 或 File，而不是由字符串转换
+}
+
+// scriptDataOf 取得 value 的数据：二进制对象取其字节，其他值按 String(value) 转换为文本。转换可能执行脚本代码，必须在 API 被调用时
+// 进行；转换时抛出的异常作为 err 返回。
+func scriptDataOf(p *KernelPlugin, rt *goja.Runtime, value goja.Value) (data scriptData, err error) {
+	if exception := rt.Try(func() {
+		if data.bytes, data.contentType, data.binary = p.formDataHost.BytesOf(rt, value); !data.binary {
+			data.bytes = []byte(formdata.StringOf(rt, value))
 		}
-		return
+	}); exception != nil {
+		err = exception
 	}
-	err = fmt.Errorf("js value cannot be exported to a valid Go value")
 	return
+}
+
+// rejectionReasonOf 返回以 err 拒绝 Promise 时的原因：脚本抛出的异常保持原值，其他错误包装为 GoError。
+func rejectionReasonOf(rt *goja.Runtime, err error) goja.Value {
+	if exception, ok := errors.AsType[*goja.Exception](err); ok && exception.Value() != nil {
+		return exception.Value()
+	}
+	return rt.NewGoError(err)
 }
 
 // getRequestHandler retrieves the handler function and its containing object for a given scope and request type from the plugin's JS context.
@@ -615,7 +679,7 @@ func getRequestHandler(rt *goja.Runtime, scope AccessScope, requestType RequestT
 		return
 	}
 
-	handler, ok := goja.AssertFunction(handlerValue)
+	handler, ok := gojaext.AssertCallback(rt, handlerValue)
 	if !ok {
 		err = fmt.Errorf("siyuan.server[%s][%s].handler is not a function", scope, requestType)
 		return
@@ -650,6 +714,6 @@ func requestGoToJs(p *KernelPlugin, rt *goja.Runtime, request *Request) (jsReque
 		}
 	}
 
-	jsRequest = rt.ToValue(request)
+	jsRequest = gojaext.FromGo(rt, request)
 	return
 }

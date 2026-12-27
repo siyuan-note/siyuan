@@ -113,7 +113,7 @@ func bindAgentRegisterCapability(p *KernelPlugin, rt *goja.Runtime, agentAPI *go
 		var title string
 		var description string
 		var effects *tools.ToolEffects
-		var actionEffects map[string]tools.ToolEffects
+		actionEffects := map[string]tools.ToolEffects{} // 没有提供时返回给脚本的也是空对象
 		var inputSchema *tools.ToolSchema
 		var outputSchema *tools.ToolSchema
 		var handler goja.Callable
@@ -178,7 +178,7 @@ func bindAgentRegisterCapability(p *KernelPlugin, rt *goja.Runtime, agentAPI *go
 					err = fmt.Errorf("second argument must be a config object")
 					return
 				}
-				if fn, ok := goja.AssertFunction(call.Argument(2)); ok {
+				if fn, ok := gojaext.AssertCallback(rt, call.Argument(2)); ok {
 					handler = fn
 				} else {
 					err = fmt.Errorf("third argument must be a handler function")
@@ -226,16 +226,20 @@ func bindAgentRegisterCapability(p *KernelPlugin, rt *goja.Runtime, agentAPI *go
 				return
 			}
 
-			result = map[string]any{
+			var outputSchemaRaw map[string]any
+			if outputSchema != nil {
+				outputSchemaRaw = outputSchema.Raw
+			}
+			result = gojaext.FromGo(rt, map[string]any{
 				"id":            tool.CapabilityID,
 				"name":          fullToolName,
 				"title":         title,
 				"description":   description,
 				"effects":       effects,
 				"actionEffects": actionEffects,
-				"inputSchema":   inputSchema,
-				"outputSchema":  outputSchema,
-			}
+				"inputSchema":   inputSchema.Raw,
+				"outputSchema":  outputSchemaRaw,
+			})
 			return
 		}, func(rt *goja.Runtime, result any, err error) {
 			if lo.IsNil(err) {

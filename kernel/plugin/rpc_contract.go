@@ -121,13 +121,14 @@ func pluginRPCRequests(calls []apicontract.PluginRPCParsedCall) ([]*JsonRpcProce
 		request := &JsonRpcRequest{JsonRpc: JsonRpcVersion, Method: call.Request.Method}
 		request.Params.Exists, request.ID.Exists = call.Request.ParamsPresent, call.Request.IDPresent
 		// 只有 RPC 的参数和关联标识进入脚本运行时的动态值，方法和请求结构保持类型约束。
-		params, err := json.Marshal(call.Request.Params)
+		params, err := call.Request.Params.MarshalJSON()
 		if err != nil {
 			return nil, err
 		}
 		if err := json.Unmarshal(params, &request.Params.Value); err != nil {
 			return nil, err
 		}
+		request.rawParams = params
 		request.Params.IsNull = call.Request.ParamsNull
 		id, err := json.Marshal(call.Request.ID)
 		if err != nil {

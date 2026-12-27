@@ -10,6 +10,7 @@ import (
 
 	"github.com/dop251/goja"
 	"github.com/samber/lo"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
 )
 
 // expandoProperties 保存脚本在宿主对象上自行添加的属性，使 Blob、File、FormData 能像浏览器中的平台对象一样
@@ -95,7 +96,7 @@ func iterateSequence(rt *goja.Runtime, value goja.Value, context string, convert
 	if !ok {
 		panic(rt.NewTypeError("%s: Argument 1 can't be converted to a sequence", context))
 	}
-	getIterator, ok := goja.AssertFunction(object.GetSymbol(goja.SymIterator))
+	getIterator, ok := gojaext.AssertCallback(rt, object.GetSymbol(goja.SymIterator))
 	if !ok {
 		panic(rt.NewTypeError("%s: Argument 1 can't be converted to a sequence", context))
 	}
@@ -107,7 +108,7 @@ func iterateSequence(rt *goja.Runtime, value goja.Value, context string, convert
 	if !ok {
 		panic(rt.NewTypeError("%s: Result of the Symbol.iterator method is not an object", context))
 	}
-	next, ok := goja.AssertFunction(iterator.Get("next"))
+	next, ok := gojaext.AssertCallback(rt, iterator.Get("next"))
 	if !ok {
 		panic(rt.NewTypeError("%s: The iterator's next method is not callable", context))
 	}

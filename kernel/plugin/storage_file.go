@@ -9,6 +9,7 @@ import (
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/siyuan-note/filelock"
@@ -23,6 +24,60 @@ type storageChange struct {
 	finished    chan struct{}
 }
 
+// storageParallelism 是每个插件同时执行的存储读取与存储修改各自的数量上限。执行中的文件操作各占用一个系统线程，线程超过 10000 个时 Go 会直接
+// 结束内核进程。
+const storageParallelism = 64
+
+// storageSlots 限制同时执行的存储操作数量。
+type storageSlots struct {
+	once  sync.Once
+	slots chan struct{}
+}
+
+// acquire 等待到可以执行一个存储操作，操作结束后调用返回的函数。等待期间不占用系统线程。
+func (s *storageSlots) acquire() (release func()) {
+	s.once.Do(func() { s.slots = make(chan struct{}, storageParallelism) })
+	s.slots <- struct{}{}
+	return func() { <-s.slots }
+}
+
+// beginStorageRead 登记对存储路径 abs 的一次读取，tree 为 true 表示读取目录。调用返回的函数后等待此前登记的相关修改结束，并等待到可以执行文件
+// 操作，因此能读到先调用的写入；读取结束后调用 release。之后登记的修改不等待读取。
+func (p *KernelPlugin) beginStorageRead(abs string, tree bool) (wait func() (release func())) {
+	p.storageChangesMu.Lock()
+	defer p.storageChangesMu.Unlock()
+	preceding := p.precedingStorageChanges(abs, tree)
+	return func() func() {
+		for _, earlier := range preceding {
+			<-earlier
+		}
+		return p.storageReadSlots.acquire()
+	}
+}
+
+// precedingStorageChanges 返回此前登记的、涉及 abs 或其上级目录的修改的结束通知，tree 为 true 时包括 abs 之下的全部路径。之后的写入不能再替换
+// 这些修改，否则会提前到本次操作之前。调用时必须持有 storageChangesMu。
+func (p *KernelPlugin) precedingStorageChanges(abs string, tree bool) (finished []<-chan struct{}) {
+	// 部分文件系统不区分大小写，统一按小写比较；区分大小写时只是多等待仅大小写不同的路径。
+	root, key := strings.ToLower(p.storageDir), strings.ToLower(abs)
+	for path := key; len(path) > len(root); path = filepath.Dir(path) {
+		if earlier, ok := p.storageChanges[path]; ok {
+			earlier.replaceable = false
+			finished = append(finished, earlier.finished)
+		}
+	}
+	if tree {
+		below := key + string(filepath.Separator)
+		for path, earlier := range p.storageChanges {
+			if strings.HasPrefix(path, below) {
+				earlier.replaceable = false
+				finished = append(finished, earlier.finished)
+			}
+		}
+	}
+	return
+}
+
 // changeStorage 登记对存储路径 abs 的一次修改并立即返回，change 在后台执行，结束后以其结果调用一次 settle。涉及同一路径或其
 // 上级目录的修改按登记顺序依次执行，否则先调用的写入可能覆盖后调用的写入；互不相关的修改并行执行。tree 为 true 表示修改会影响 abs
 // 之下的全部路径，需要同时等待它们先前的修改结束；为 false 表示写入 abs 的全部内容，可以替换对同一文件尚未开始的写入，连续保存同一
@@ -33,10 +88,7 @@ func (p *KernelPlugin) changeStorage(abs string, tree bool, change func() error,
 		return err
 	}
 
-	// 部分文件系统不区分大小写，统一按小写比较；区分大小写时只是多等待仅大小写不同的路径。
-	root, key := strings.ToLower(p.storageDir), strings.ToLower(abs)
-	var preceding []<-chan struct{}
-
+	key := strings.ToLower(abs)
 	p.storageChangesMu.Lock()
 	defer p.storageChangesMu.Unlock()
 	if latest := p.storageChanges[key]; !tree && latest != nil && latest.replaceable && latest.abs == abs {
@@ -45,19 +97,7 @@ func (p *KernelPlugin) changeStorage(abs string, tree bool, change func() error,
 		finishWrite()
 		return nil
 	}
-	for path := key; len(path) > len(root); path = filepath.Dir(path) {
-		if earlier, ok := p.storageChanges[path]; ok {
-			preceding = append(preceding, earlier.finished)
-		}
-	}
-	if tree {
-		for path, earlier := range p.storageChanges {
-			if strings.HasPrefix(path, key+string(filepath.Separator)) {
-				earlier.replaceable = false // 之后的写入必须在本次修改之后执行，不能提前到先前的写入中
-				preceding = append(preceding, earlier.finished)
-			}
-		}
-	}
+	preceding := p.precedingStorageChanges(abs, tree)
 	if p.storageChanges == nil {
 		p.storageChanges = map[string]*storageChange{}
 	}
@@ -69,11 +109,13 @@ func (p *KernelPlugin) changeStorage(abs string, tree bool, change func() error,
 		for _, earlier := range preceding {
 			<-earlier
 		}
+		release := p.storageChangeSlots.acquire() // 在先前的修改结束之后，否则等待它们的修改会占满全部位置
 		p.storageChangesMu.Lock()
 		current.replaceable = false
 		p.storageChangesMu.Unlock()
 
 		err := runStorageChange(current.change)
+		release()
 		for _, settle := range current.settles {
 			settle(err)
 		}

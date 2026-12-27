@@ -28,19 +28,31 @@ const (
 type PluginManager struct {
 	state       PluginManagerState // protected by lifecycleMu
 	lifecycleMu sync.RWMutex       // protects the lifecycle state of the manager (starting/stopping), allowing concurrent start/stop of different plugins while preventing concurrent start/stop of the entire manager
+	cancelStart context.CancelFunc // 使 Start 尚未开始启动的插件不再启动，protected by lifecycleMu
+	stopped     atomic.Bool        // 调用 Stop 之后、再次启动全部插件之前为 true，此时不启动任何插件
 
 	pluginsDir string // base directory for plugins (e.g. /path/to/workspace/data/plugins)
 
-	context context.Context   // Context for managing plugin manager lifecycle
-	watcher *fsnotify.Watcher // watcher for kernel plugin source file changes, to trigger hot reload
+	context context.Context // Context for managing plugin manager lifecycle
 
 	sourceWatch     pluginSourceWatchState
 	sourceWatchMode pluginSourceWatchMode
+	sourceWatchers  sync.Map // 插件名称 -> *fsnotify.Watcher，每个插件使用单独的监听器，在源码变更时重新加载
 
 	plugins   sync.Map // map[string]*KernelPlugin
-	pluginsMu sync.Map // map[string]*sync.Mutex, one per plugin name, to serialize start/stop of the same plugin while allowing concurrent start/stop of different plugins
+	pluginsMu sync.Map // map[string]*pluginLock, one per plugin name, to serialize start/stop of the same plugin while allowing concurrent start/stop of different plugins
 
 }
+
+// pluginLock 使同一个插件的启动与停止依次执行。
+type pluginLock struct {
+	sync.Mutex
+	waiting atomic.Int32 // 正在等待的启动与停止操作数，不包括按列表启动，见 lockPlugin
+	handled atomic.Bool  // 开始读取插件列表后，又通过 StartPlugin 或 StopPlugin 启动或停止过，见 startAll
+}
+
+// pluginsStartTimeout 是启动全部插件时等待它们完成启动的最长时间，超过后其余插件在后台继续启动。测试会缩短此时限。
+var pluginsStartTimeout = 10 * time.Second
 
 type PluginInfo struct {
 	Name      string           `json:"name"`
@@ -70,26 +82,13 @@ func InitManager() {
 // GetManager returns the singleton PluginManager.
 func GetManager() *PluginManager {
 	managerOnce.Do(func() {
-		context := context.Background()
-		sourceWatchMode := currentPluginSourceWatchMode()
-
-		var watcher *fsnotify.Watcher
-		if sourceWatchMode == pluginSourceWatchEvents {
-			var err error
-			watcher, err = fsnotify.NewWatcher()
-			if err != nil {
-				logging.LogErrorf("failed to create kernel plugin source file watcher: %s", err)
-			}
-		}
-
 		manager = &PluginManager{
 			state: PluginManagerStateStopped,
 
 			pluginsDir: filepath.Join(util.DataDir, "plugins"),
 
-			context:         context,
-			watcher:         watcher,
-			sourceWatchMode: sourceWatchMode,
+			context:         context.Background(),
+			sourceWatchMode: currentPluginSourceWatchMode(),
 		}
 		manager.sourceWatch = newPluginSourceWatchState(func(name string) {
 			petal := model.GetPetalByName(name)
@@ -100,33 +99,8 @@ func GetManager() *PluginManager {
 			model.SetPetalEnabled(petal.Name, petal.Enabled)
 		})
 
-		switch sourceWatchMode {
-		case pluginSourceWatchEvents:
-			if watcher == nil {
-				return
-			}
-			go func() {
-				defer watcher.Close()
-
-				for {
-					select {
-					case <-context.Done():
-						return
-					case event, ok := <-watcher.Events:
-						if !ok {
-							return
-						}
-						manager.handlePluginSourceEvent(event)
-					case err, ok := <-watcher.Errors:
-						if !ok {
-							return
-						}
-						logging.LogErrorf("kernel plugin source file watcher error: %s", err)
-					}
-				}
-			}()
-		case pluginSourceWatchPolling:
-			go manager.pollPluginSources(context)
+		if manager.sourceWatchMode == pluginSourceWatchPolling {
+			go manager.pollPluginSources(manager.context)
 		}
 	})
 	return manager
@@ -140,6 +114,7 @@ func (m *PluginManager) State() PluginManagerState {
 
 // Start loads and starts all kernel-eligible plugins.
 // Called from main.go after model initialization.
+// 插件的 onload 可能执行很长时间甚至永不完成，因此只等待有限的时间，并且等待期间不持有 lifecycleMu，不影响停止插件与退出内核。
 func (m *PluginManager) Start() {
 	defer func() {
 		if r := recover(); r != nil {
@@ -157,28 +132,57 @@ func (m *PluginManager) Start() {
 		return
 	}
 
+	started := m.startAll()
+	select {
+	case <-started:
+	case <-time.After(pluginsStartTimeout):
+		logging.LogWarnf("some kernel plugins are still starting after %s, continuing in the background", pluginsStartTimeout)
+	}
+}
+
+// startAll 开始启动全部插件，返回的通道在它们都完成启动或启动失败后关闭。
+func (m *PluginManager) startAll() (started chan struct{}) {
+	started = make(chan struct{})
+
 	m.lifecycleMu.Lock()
 	defer m.lifecycleMu.Unlock()
 
-	logging.LogInfof("kernel plugin manager starting")
+	if m.state == PluginManagerStateRunning {
+		close(started)
+		return
+	}
 
+	logging.LogInfof("kernel plugin manager starting")
+	m.stopped.Store(false)
+
+	// 读取列表需要一段时间，期间与之后都可能停用、卸载或更新其中的插件，这样的插件以单独的操作为准，不再按列表启动。
+	m.pluginsMu.Range(func(_, pluginMu any) bool {
+		pluginMu.(*pluginLock).handled.Store(false)
+		return true
+	})
 	petals := model.LoadKernelPetals()
 
 	all := len(petals)
 	counter := int64(0)
 
+	ctx, cancel := context.WithCancel(m.context)
 	wg := sync.WaitGroup{}
 	for _, petal := range petals {
 		wg.Go(func() {
-			if ok := m.StartPlugin(petal); ok {
+			obsolete := func() bool { return ctx.Err() != nil || m.getPluginMu(petal.Name).handled.Load() }
+			if ok := m.startPlugin(petal, obsolete); ok {
 				atomic.AddInt64(&counter, 1)
 			}
 		})
 	}
-	wg.Wait()
+	m.state, m.cancelStart = PluginManagerStateRunning, cancel
 
-	m.state = PluginManagerStateRunning
-	logging.LogInfof("kernel plugin manager started, %d/%d plugin(s) loaded", counter, all)
+	go func() {
+		wg.Wait()
+		logging.LogInfof("kernel plugin manager started, %d/%d plugin(s) loaded", counter, all)
+		close(started)
+	}()
+	return
 }
 
 // Stop shuts down all running kernel plugins.
@@ -203,16 +207,21 @@ func (m *PluginManager) Stop() {
 	all := int64(0)
 	counter := int64(0)
 
+	m.stopped.Store(true)
+	if m.cancelStart != nil {
+		m.cancelStart()
+	}
 	wg := sync.WaitGroup{}
-	m.plugins.Range(func(key, value any) bool {
-		atomic.AddInt64(&all, 1)
-		if p, ok := value.(*KernelPlugin); ok {
-			wg.Go(func() {
-				if ok := m.StopPlugin(p.Petal); ok {
-					atomic.AddInt64(&counter, 1)
-				}
-			})
-		}
+	// 遍历锁而不是插件：正在启动的插件可能尚未加入 plugins。
+	m.pluginsMu.Range(func(name, _ any) bool {
+		wg.Go(func() {
+			if m.GetPlugin(name.(string)) != nil {
+				atomic.AddInt64(&all, 1)
+			}
+			if ok := m.StopPlugin(&model.Petal{Name: name.(string)}); ok {
+				atomic.AddInt64(&counter, 1)
+			}
+		})
 		return true
 	})
 	wg.Wait()
@@ -224,6 +233,12 @@ func (m *PluginManager) Stop() {
 // StartPlugin starts a single kernel plugin.
 // Called when a petal is enabled via SetPetalEnabled.
 func (m *PluginManager) StartPlugin(petal *model.Petal) (ok bool) {
+	m.getPluginMu(petal.Name).handled.Store(true)
+	return m.startPlugin(petal, nil)
+}
+
+// startPlugin 启动插件。obsolete 不为 nil 表示按列表启动，获得插件的锁之后它返回 true 时不启动。
+func (m *PluginManager) startPlugin(petal *model.Petal, obsolete func() bool) (ok bool) {
 	defer func() {
 		if r := recover(); r != nil {
 			logging.LogErrorf("[plugin:%s] panic during start: %v", petal.Name, r)
@@ -242,8 +257,16 @@ func (m *PluginManager) StartPlugin(petal *model.Petal) (ok bool) {
 	}
 
 	pluginMu := m.getPluginMu(petal.Name)
-	pluginMu.Lock()
+	if obsolete == nil {
+		m.lockPlugin(petal.Name)
+	} else {
+		// 不使用 lockPlugin：正在启动的实例可能来自单独的启动，它放弃启动后，这里也不再启动，插件就不会运行。
+		pluginMu.Lock()
+	}
 	defer pluginMu.Unlock()
+	if m.stopped.Load() || obsolete != nil && obsolete() {
+		return
+	}
 
 	// Stop any running instance inside the same lock so that concurrent hot-reload goroutines queue here and each one sees the instance started by the previous.
 	m.stopLocked(petal.Name)
@@ -251,9 +274,17 @@ func (m *PluginManager) StartPlugin(petal *model.Petal) (ok bool) {
 	p := NewKernelPlugin(m.context, petal)
 
 	m.plugins.Store(p.Name, p)
+	if pluginMu.waiting.Load() > 0 {
+		p.requestStop() // 等待者可能在上一行之前查找插件，见 lockPlugin
+	}
 
-	startErr := p.start()
+	// 在启动之前注册，使无法完成启动的插件在修改源码后也能重新加载。
 	m.addPluginSourceWatch(petal.Name, petal.Kernel.JS)
+	startErr := p.start()
+	if startErr == errPluginStopped {
+		logging.LogInfof("[plugin:%s] start cancelled", p.Name)
+		return
+	}
 	if startErr != nil {
 		logging.LogErrorf("[plugin:%s] start failed: %s", p.Name, startErr)
 		ok = false
@@ -274,11 +305,24 @@ func (m *PluginManager) StopPlugin(petal *model.Petal) (ok bool) {
 		}
 	}()
 
-	pluginMu := m.getPluginMu(petal.Name)
-	pluginMu.Lock()
+	m.getPluginMu(petal.Name).handled.Store(true)
+	pluginMu := m.lockPlugin(petal.Name)
 	defer pluginMu.Unlock()
 
 	return m.stopLocked(petal.Name)
+}
+
+// lockPlugin 为启动或停止插件获取它的锁。正在启动的实例会放弃启动，因此无法完成启动的插件也可以随时停用或重新加载：先增加 waiting 再查找实例，
+// 而启动过程先存储实例再检查 waiting，两者至少有一方能看到对方。
+func (m *PluginManager) lockPlugin(name string) *pluginLock {
+	pluginMu := m.getPluginMu(name)
+	pluginMu.waiting.Add(1)
+	if p := m.GetPlugin(name); p != nil {
+		p.requestStop()
+	}
+	pluginMu.Lock()
+	pluginMu.waiting.Add(-1)
+	return pluginMu
 }
 
 // stopLocked stops a running plugin by name. The caller must hold the per-plugin mutex.
@@ -296,7 +340,7 @@ func (m *PluginManager) stopLocked(name string) (ok bool) {
 		logging.LogErrorf("[plugin:%s] stop failed: %s", name, err)
 		return false
 	}
-	return success
+	return success || p.State() == PluginStateStopped // 放弃启动的插件已经停止
 }
 
 // failPlugin 使运行中的插件转入错误状态，释放其运行时与全部资源。不能在插件的事件循环上调用。
@@ -310,9 +354,9 @@ func (m *PluginManager) failPlugin(p *KernelPlugin) {
 }
 
 // getPluginMu returns the per-plugin mutex for the given name, creating it if needed.
-func (m *PluginManager) getPluginMu(name string) *sync.Mutex {
-	v, _ := m.pluginsMu.LoadOrStore(name, &sync.Mutex{})
-	return v.(*sync.Mutex)
+func (m *PluginManager) getPluginMu(name string) *pluginLock {
+	v, _ := m.pluginsMu.LoadOrStore(name, &pluginLock{})
+	return v.(*pluginLock)
 }
 
 // GetPlugin returns a loaded KernelPlugin by name, or nil.
@@ -360,26 +404,47 @@ func (m *PluginManager) addPluginSourceWatch(name, source string) {
 	}
 	path := filepath.Join(m.pluginsDir, name)
 	if m.sourceWatchMode == pluginSourceWatchEvents {
-		if m.watcher == nil {
+		watcher, err := fsnotify.NewWatcher()
+		if err != nil {
+			logging.LogErrorf("failed to create kernel plugin source file watcher: %s", err)
 			return
 		}
-		if err := m.watcher.Add(path); err != nil {
+		go m.receivePluginSourceEvents(watcher)
+		if err = watcher.Add(path); err != nil {
+			watcher.Close()
 			logging.LogErrorf("failed to add kernel plugin source path [%s] to watcher: %s", path, err)
 			return
 		}
+		m.sourceWatchers.Store(name, watcher)
 	}
 	m.sourceWatch.register(name, filepath.Join(path, "kernel.js"), source)
 }
 
-// removePluginSourceWatch 在插件停止时移除源码监听。
-func (m *PluginManager) removePluginSourceWatch(name string) (err error) {
-	m.sourceWatch.unregister(name)
-	if m.sourceWatchMode != pluginSourceWatchEvents || m.watcher == nil {
-		return
+// receivePluginSourceEvents 处理一个插件的源码变更，直到监听器关闭。
+func (m *PluginManager) receivePluginSourceEvents(watcher *fsnotify.Watcher) {
+	for {
+		select {
+		case event, ok := <-watcher.Events:
+			if !ok {
+				return
+			}
+			m.handlePluginSourceEvent(event)
+		case err, ok := <-watcher.Errors:
+			if !ok {
+				return
+			}
+			logging.LogErrorf("kernel plugin source file watcher error: %s", err)
+		}
 	}
-	path := filepath.Join(m.pluginsDir, name)
-	err = m.watcher.Remove(path)
-	return
+}
+
+// removePluginSourceWatch 在插件停止时移除源码监听。每个插件使用单独的监听器并在此关闭，而不是从共用的监听器中移除路径，原因见
+// removeStorageWatch。
+func (m *PluginManager) removePluginSourceWatch(name string) {
+	m.sourceWatch.unregister(name)
+	if watcher, ok := m.sourceWatchers.LoadAndDelete(name); ok {
+		watcher.(*fsnotify.Watcher).Close()
+	}
 }
 
 // pollPluginSources 在 macOS 上集中轮询已注册的 kernel.js。

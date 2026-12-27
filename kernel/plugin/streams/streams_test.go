@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"github.com/dop251/goja"
+	"github.com/dop251/goja_nodejs/eventloop"
 )
 
 // newTestRuntime 创建已启用本包的 goja runtime：按 kernel/plugin 的实际配置设置字段名映射（本包的实现不依赖
@@ -702,6 +703,87 @@ func TestInternalRejectionsAreMarkedHandled(t *testing.T) {
 					t.Logf("unhandled: %v", p.Result())
 				}
 				t.Fatalf("%d unhandled rejections, want %d", len(unhandled), test.want)
+			}
+		})
+	}
+}
+
+// teeTestSources 是 TestTeeKeepsChunkOrder 所用的数据源，均依次产生 1 到 count，最后关闭或出错。
+const teeTestSources = `
+	const count = 5;
+	const sources = {
+		start: () => new ReadableStream({start(c) { for (let i = 1; i <= count; i++) c.enqueue(i); c.close(); }}),
+		pull: (hwm) => { let i = 0; return new ReadableStream({pull(c) { if (i < count) c.enqueue(++i); else c.close(); }}, {highWaterMark: hwm}); },
+		asyncPull: () => { let i = 0; return new ReadableStream({async pull(c) { await null; if (i < count) c.enqueue(++i); else c.close(); }}); },
+		failing: (hwm) => { let i = 0; return new ReadableStream({pull(c) { if (i < count) c.enqueue(++i); else throw new Error("source"); }}, {highWaterMark: hwm}); },
+	};
+	const readAll = async (stream) => {
+		const reader = stream.getReader();
+		const out = [];
+		try {
+			for (;;) {
+				const {done, value} = await reader.read();
+				if (done) break;
+				out.push(value);
+			}
+		} catch (e) {
+			out.push(String(e));
+		}
+		return out;
+	};
+	const later = () => new Promise((resolve) => setTimeout(resolve, 1));
+`
+
+func TestTeeKeepsChunkOrder(t *testing.T) {
+	for _, test := range []struct{ name, script, want string }{
+		{"queued source", `return Promise.all(sources.start().tee().map(readAll))`, `[[1,2,3,4,5],[1,2,3,4,5]]`},
+		{"synchronous pull", `return Promise.all(sources.pull(1).tee().map(readAll))`, `[[1,2,3,4,5],[1,2,3,4,5]]`},
+		{"synchronous pull without a queue", `return Promise.all(sources.pull(0).tee().map(readAll))`, `[[1,2,3,4,5],[1,2,3,4,5]]`},
+		{"asynchronous pull", `return Promise.all(sources.asyncPull().tee().map(readAll))`, `[[1,2,3,4,5],[1,2,3,4,5]]`},
+		{"read later", `const branches = sources.pull(0).tee(); await later(); return Promise.all(branches.map(readAll))`,
+			`[[1,2,3,4,5],[1,2,3,4,5]]`},
+		{"read one after another", `const [a, b] = sources.pull(1).tee(); return [await readAll(a), await readAll(b)]`,
+			`[[1,2,3,4,5],[1,2,3,4,5]]`},
+		{"read in reverse", `const [a, b] = sources.start().tee(); return [await readAll(b), await readAll(a)]`,
+			`[[1,2,3,4,5],[1,2,3,4,5]]`},
+		{"single chunk", `return Promise.all(new ReadableStream({start(c) { c.enqueue(1); c.close(); }}).tee().map(readAll))`, `[[1],[1]]`},
+		{"first branch cancelled", `const [a, b] = sources.pull(1).tee(); a.cancel(); return readAll(b)`, `[1,2,3,4,5]`},
+		{"second branch cancelled", `const [a, b] = sources.pull(1).tee(); b.cancel(); return readAll(a)`, `[1,2,3,4,5]`},
+		{"cancelled while reading", `const [a, b] = sources.pull(0).tee(); const reader = a.getReader(); const first = await reader.read();
+			reader.cancel(); return [first.value, await readAll(b)]`, `[1,[1,2,3,4,5]]`},
+		{"other branch cancelled by a reader", `const [a, b] = sources.pull(1).tee(); const reader = b.getReader(); const pending = readAll(a);
+			await reader.read(); reader.cancel(); return pending`, `[1,2,3,4,5]`},
+		{"source error", `return Promise.all(sources.failing(1).tee().map(readAll))`,
+			`[[1,2,3,4,5,"Error: source"],[1,2,3,4,5,"Error: source"]]`},
+		{"source error without a queue", `return Promise.all(sources.failing(0).tee().map(readAll))`,
+			`[[1,2,3,4,5,"Error: source"],[1,2,3,4,5,"Error: source"]]`},
+		// 两条分支都没有等待中的读取时，源出错也要立即传给它们，与直接读取出错的流一致：队列中的块被丢弃。
+		{"idle source error", `let controller; const branches = new ReadableStream({start(c) { controller = c; c.enqueue(1); c.enqueue(2); }}).tee();
+			await later(); controller.error(new Error("idle")); await later(); return Promise.all(branches.map(readAll))`,
+			`[["Error: idle"],["Error: idle"]]`},
+		{"cancel settles after a source error", `let controller; const [a] = new ReadableStream({start(c) { controller = c; c.enqueue(1); }}).tee();
+			const cancelled = a.cancel(); await later(); controller.error(new Error("idle")); return [await cancelled.then(String, String)]`,
+			`["undefined"]`},
+		{"many chunks", `let i = 0; const total = 5000;
+			const [a, b] = await Promise.all(new ReadableStream({pull(c) { if (i < total) c.enqueue(++i); else c.close(); }}).tee().map(readAll));
+			return [a.length, b.length, a.every((v, i) => v === i + 1), b.every((v, i) => v === i + 1)]`, `[5000,5000,true,true]`},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			// 从顶层脚本与从定时器开始执行时，引擎执行 Promise 回调的时机不同，两种情况都要保持顺序。
+			for _, start := range []string{"", "await later(); "} {
+				var got string
+				loop := eventloop.NewEventLoop()
+				loop.Run(func(rt *goja.Runtime) {
+					Enable(rt)
+					_ = rt.Set("settle", func(value string) { got = value })
+					if _, err := rt.RunString(teeTestSources + `(async () => {` + start + test.script + `})()
+						.then((value) => settle(JSON.stringify(value)), (e) => settle(String(e)));`); err != nil {
+						t.Fatal(err)
+					}
+				})
+				if got != test.want {
+					t.Errorf("%stee = %s, want %s", start, got, test.want)
+				}
 			}
 		})
 	}

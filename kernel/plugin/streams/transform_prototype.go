@@ -4,7 +4,10 @@
 
 package streams
 
-import "github.com/dop251/goja"
+import (
+	"github.com/dop251/goja"
+	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
+)
 
 // newTransformControllerPrototype 构造 TransformStreamDefaultController.prototype：desiredSize 访问器，
 // enqueue/error/terminate 方法。
@@ -203,7 +206,7 @@ func wrapTransformerTransform(rt *goja.Runtime, transformer *goja.Object) func(c
 	if method == nil || goja.IsUndefined(method) {
 		return nil
 	}
-	fn, ok := goja.AssertFunction(method)
+	fn, ok := gojaext.AssertCallback(rt, method)
 	if !ok {
 		panic(typeErrorf(rt, "transform member of transformer must be a function"))
 	}

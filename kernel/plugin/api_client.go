@@ -5,9 +5,8 @@
 package plugin
 
 import (
-	"bytes"
+	"cmp"
 	"context"
-	"errors"
 	"fmt"
 	"io"
 	"math"
@@ -21,13 +20,13 @@ import (
 	"github.com/dop251/goja"
 	"github.com/imroc/req/v3"
 	"github.com/lxzan/gws"
-	sse "github.com/r3labs/sse/v2"
 	"github.com/samber/lo"
 	"github.com/siyuan-note/logging"
 	"github.com/siyuan-note/siyuan/kernel/model"
 	"github.com/siyuan-note/siyuan/kernel/plugin/abort"
 	"github.com/siyuan-note/siyuan/kernel/plugin/formdata"
 	"github.com/siyuan-note/siyuan/kernel/plugin/gojaext"
+	"github.com/siyuan-note/siyuan/kernel/plugin/weburl"
 	"github.com/siyuan-note/siyuan/kernel/util"
 )
 
@@ -309,9 +308,9 @@ func bindClientFetch(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 	lo.Must0(client.Set("fetch", rt.ToValue(func(call goja.FunctionCall, rt *goja.Runtime) goja.Value {
 		promise, resolve, reject := rt.NewPromise()
 
-		request, argErr := parseClientFetchRequest(call, rt)
+		request, argErr := parseClientFetchRequest(p, call, rt)
 		path, method, headers := request.path, request.method, request.headers
-		bodyString, bodyBytes, bodyContentType := request.bodyString, request.bodyBytes, request.bodyContentType
+		requestBody, bodyContentType := request.body, request.bodyContentType
 		timeout, signal := request.timeout, request.signal
 
 		runErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
@@ -392,10 +391,8 @@ func bindClientFetch(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 				}
 				r.SetHeader(model.XAuthTokenKey, p.token)
 
-				if bodyString != nil {
-					r.SetBody(*bodyString)
-				} else if bodyBytes != nil {
-					r.SetBody(*bodyBytes)
+				if requestBody != nil {
+					r.SetBody(requestBody)
 				}
 
 				resp, sendErr := r.Send(method, targetURL)
@@ -426,7 +423,7 @@ func bindClientFetch(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 					lo.Must0(response.Set("ok", rt.ToValue(resp.StatusCode >= 200 && resp.StatusCode < 300)))
 					lo.Must0(response.Set("status", rt.ToValue(resp.StatusCode)))
 					lo.Must0(response.Set("statusText", rt.ToValue(resp.Status)))
-					lo.Must0(response.Set("headers", rt.ToValue(responseHeader)))
+					lo.Must0(response.Set("headers", gojaext.FromGo(rt, responseHeader)))
 					if setErr := setFetchResponseBodyMethods(p, rt, response, body); setErr != nil {
 						err = setErr
 						return
@@ -454,7 +451,7 @@ func bindClientFetch(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 			return
 		}, func(rt *goja.Runtime, _ any, err error) {
 			if !lo.IsNil(err) {
-				if rejectErr := reject(rt.NewGoError(err)); rejectErr != nil {
+				if rejectErr := reject(rejectionReasonOf(rt, err)); rejectErr != nil {
 					logging.LogErrorf("[plugin:%s] siyuan.client.fetch reject: %v", p.Name, rejectErr)
 				}
 			}
@@ -522,10 +519,15 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 			wsObj := rt.NewObject()
 
 			invokeHook := func(_ *goja.Runtime, name string, args ...goja.Value) {
+				// close() 之后只报告连接结束，此时状态已经是 CLOSED。
+				if p.stopped() || readyState.Load() == WebSocketReadyStateClosing {
+					return
+				}
 				hook := wsObj.Get(name)
-				if fn, ok := goja.AssertFunction(hook); ok {
+				if fn, ok := gojaext.AssertCallback(rt, hook); ok {
 					if _, callErr := fn(wsObj, args...); callErr != nil {
-						logging.LogErrorf("[plugin:%s] ws hook %q: %v", p.Name, name, callErr)
+						p.flushLogs()
+						logging.LogErrorf("[plugin:%s] ws hook %q: %s", p.Name, name, scriptErrorText(p, callErr))
 					}
 				}
 			}
@@ -547,7 +549,7 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 			h := &WsEventHandler{p: p}
 
 			manager := &WsManager{
-				BufferedAmount: &bufferedAmount,
+				ReadyState: &readyState,
 
 				InvokeHook:    invokeHook,
 				SetProtocol:   setProtocol,
@@ -590,119 +592,81 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 				}
 			}
 
-			ctx, cancel := context.WithCancel(p.context)
-
-			var closeOnce sync.Once
-			doClose := func() {
-				closeOnce.Do(func() {
-					cancel()
-				})
-			}
+			var disconnect context.CancelFunc // 断开连接或放弃正在建立的连接，调用 open() 之前为 nil
+			var detach func() bool            // 使连接不再随插件停止而断开
 
 			ws_open := rt.ToValue(func(openCall goja.FunctionCall, rt *goja.Runtime) goja.Value {
 				openPromise, openResolve, openReject := rt.NewPromise()
 
-				openRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
-					state := WebSocketState(readyState.Load())
-					switch state {
-					case WebSocketReadyStateOpen:
-						if resolveErr := openResolve(nil); resolveErr != nil {
-							logging.LogErrorf("[plugin:%s] siyuan.client.socket.open resolve: %v", p.Name, resolveErr)
-						}
-						return
-					case WebSocketReadyStateClosing:
-						err = fmt.Errorf("WebSocket is closing")
-						return
-					case WebSocketReadyStateClosed:
-						err = fmt.Errorf("WebSocket is closed")
-						return
+				var openErr error
+				switch readyState.Load() {
+				case WebSocketReadyStateOpen:
+					if resolveErr := openResolve(nil); resolveErr != nil {
+						logging.LogErrorf("[plugin:%s] siyuan.client.socket.open resolve: %v", p.Name, resolveErr)
 					}
-
+				case WebSocketReadyStateClosing:
+					openErr = fmt.Errorf("WebSocket is closing")
+				case WebSocketReadyStateClosed:
+					openErr = fmt.Errorf("WebSocket is closed")
+				default:
 					addOpenPromise(openResolve, openReject)
 					openOnce.Do(func() {
+						ctx, cancel := context.WithCancel(context.Background())
+						disconnect, detach = cancel, context.AfterFunc(p.context, cancel)
 						go func() {
+							defer cancel()
+							defer detach()
+
 							conn, _, dialErr := gws.NewClient(h, &gws.ClientOption{
 								Addr:          wsURL,
 								RequestHeader: wsHeader,
+								NewDialer:     func() (gws.Dialer, error) { return webSocketDialer{ctx: ctx}, nil },
 							})
-							if dialErr != nil {
-								p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-									setReadyState(rt, WebSocketReadyStateClosed)
-
-									event := rt.NewObject()
-									event.Set("type", rt.ToValue("error"))
-									event.Set("error", rt.NewGoError(dialErr))
-									invokeHook(rt, "onerror", event)
-
+							connected, _ := p.worker.RunSync(func(rt *goja.Runtime) (connected any, _ error) {
+								if ctx.Err() != nil {
+									dialErr = fmt.Errorf("WebSocket was closed before the connection was established: %w", ctx.Err())
+								}
+								if dialErr != nil {
+									manager.reportClosed(rt, webSocketCloseAbnormal, "", dialErr)
 									rejectOpenPromises(rt, dialErr)
 									return
-								}, nil)
-								doClose()
-								return
-							}
-							if ctx.Err() != nil {
-								// close-before-open
-								conn.NetConn().Close()
-								p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-									setReadyState(rt, WebSocketReadyStateClosed)
-									rejectOpenPromises(rt, ctx.Err())
-									return
-								}, nil)
-								return
-							}
-							gwsConn.Store(conn)
-							go func() {
-								<-ctx.Done()
-								conn.NetConn().Close()
-							}()
-							// Resolve the open promise before starting ReadLoop so the caller
-							// can await open() and then rely on onopen for additional setup.
-							p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-								resolveOpenPromises(rt)
-								return
-							}, nil)
+								}
 
-							conn.ReadLoop()
-							doClose()
+								gwsConn.Store(conn)
+								setProtocol(rt, conn.SubProtocol())
+								setReadyState(rt, WebSocketReadyStateOpen)
+								// Resolve the open promise before starting ReadLoop so the caller
+								// can await open() and then rely on onopen for additional setup.
+								resolveOpenPromises(rt)
+								return true, nil
+							})
+							if connected == true {
+								conn.ReadLoop()
+							}
 						}()
 					})
-					return
-				}, func(rt *goja.Runtime, _ any, err error) {
-					if lo.IsNil(err) {
-					} else {
-						if rejectErr := openReject(rt.NewGoError(err)); rejectErr != nil {
-							logging.LogErrorf("[plugin:%s] siyuan.client.socket.open reject: %v", p.Name, rejectErr)
-						}
-					}
-				})
-				if openRunErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.client.socket.open worker run: %v", p.Name, openRunErr)
 				}
-
+				if openErr != nil {
+					if rejectErr := openReject(rt.NewGoError(openErr)); rejectErr != nil {
+						logging.LogErrorf("[plugin:%s] siyuan.client.socket.open reject: %v", p.Name, rejectErr)
+					}
+				}
 				return rt.ToValue(openPromise)
 			})
 
 			ws_send := rt.ToValue(func(sendCall goja.FunctionCall, rt *goja.Runtime) goja.Value {
 				sendPromise, sendResolve, sendReject := rt.NewPromise()
+				state := readyState.Load() // 以调用时为准，紧接着调用 close() 不影响已经发送的消息
 
-				var messageData []byte
-				var opcode gws.Opcode
-				if data := sendCall.Argument(0); gojaext.IsValueNotNull(data) {
-					if arrayBuffer, ok := data.Export().(goja.ArrayBuffer); ok {
-						opcode = gws.OpcodeBinary
-						b := arrayBuffer.Bytes()
-						messageData = make([]byte, len(b))
-						copy(messageData, b) // ArrayBuffer.Bytes() points into JS engine memory; copy before async send
-					} else {
-						opcode = gws.OpcodeText
-						messageData = []byte(data.String())
-					}
-				}
+				opcode, messageData, messageErr := webSocketMessageOf(p, rt, sendCall)
 
 				sendRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
-					state := WebSocketState(readyState.Load())
-					if state == WebSocketReadyStateClosing || state == WebSocketReadyStateClosed {
-						err = fmt.Errorf("WebSocket is not open (state: %d)", state)
+					if messageErr != nil {
+						err = messageErr
+						return
+					}
+
+					if err = webSocketStateError(state); err != nil {
 						return
 					}
 
@@ -736,7 +700,7 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 					return
 				}, func(rt *goja.Runtime, _ any, err error) {
 					if !lo.IsNil(err) {
-						if rejectErr := sendReject(rt.NewGoError(err)); rejectErr != nil {
+						if rejectErr := sendReject(rejectionReasonOf(rt, err)); rejectErr != nil {
 							logging.LogErrorf("[plugin:%s] siyuan.client.socket.send reject: %v", p.Name, rejectErr)
 						}
 					}
@@ -756,19 +720,16 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 					pingData = pingCall.Argument(0).String()
 				}
 
-				pingRunErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
-					if c := gwsConn.Load(); c != nil {
-						err = c.WritePing([]byte(pingData))
-					} else {
-						err = fmt.Errorf("WebSocket not yet connected")
+				pingRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
+					c := gwsConn.Load()
+					if c == nil {
+						err = fmt.Errorf("WebSocket is not open")
+						return
 					}
+					enqueueWebSocketWrite(p, c, "siyuan.client.socket.ping", func() error { return c.WritePing([]byte(pingData)) }, pingResolve, pingReject)
 					return
-				}, func(rt *goja.Runtime, result any, err error) {
-					if lo.IsNil(err) {
-						if resolveErr := pingResolve(result); resolveErr != nil {
-							logging.LogErrorf("[plugin:%s] siyuan.client.socket.ping resolve: %v", p.Name, resolveErr)
-						}
-					} else {
+				}, func(rt *goja.Runtime, _ any, err error) {
+					if !lo.IsNil(err) {
 						if rejectErr := pingReject(rt.NewGoError(err)); rejectErr != nil {
 							logging.LogErrorf("[plugin:%s] siyuan.client.socket.ping reject: %v", p.Name, rejectErr)
 						}
@@ -789,19 +750,16 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 					pongData = pongCall.Argument(0).String()
 				}
 
-				pongRunErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
-					if c := gwsConn.Load(); c != nil {
-						err = c.WritePong([]byte(pongData))
-					} else {
-						err = fmt.Errorf("WebSocket not yet connected")
+				pongRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, err error) {
+					c := gwsConn.Load()
+					if c == nil {
+						err = fmt.Errorf("WebSocket is not open")
+						return
 					}
+					enqueueWebSocketWrite(p, c, "siyuan.client.socket.pong", func() error { return c.WritePong([]byte(pongData)) }, pongResolve, pongReject)
 					return
-				}, func(rt *goja.Runtime, result any, err error) {
-					if lo.IsNil(err) {
-						if resolveErr := pongResolve(result); resolveErr != nil {
-							logging.LogErrorf("[plugin:%s] siyuan.client.socket.pong resolve: %v", p.Name, resolveErr)
-						}
-					} else {
+				}, func(rt *goja.Runtime, _ any, err error) {
+					if !lo.IsNil(err) {
 						if rejectErr := pongReject(rt.NewGoError(err)); rejectErr != nil {
 							logging.LogErrorf("[plugin:%s] siyuan.client.socket.pong reject: %v", p.Name, rejectErr)
 						}
@@ -815,41 +773,59 @@ func bindClientSocket(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 			})
 
 			ws_close := rt.ToValue(func(closeCall goja.FunctionCall, rt *goja.Runtime) goja.Value {
-				closePromise, closeResolve, closeReject := rt.NewPromise()
+				closePromise, closeResolve, _ := rt.NewPromise()
 
 				code := uint16(1000)
-				var reason []byte
+				var reason string
 				if gojaext.IsValueNotNull(closeCall.Argument(0)) {
 					code = uint16(closeCall.Argument(0).ToInteger())
 				}
 				if gojaext.IsValueNotNull(closeCall.Argument(1)) {
-					reason = []byte(closeCall.Argument(1).String())
+					reason = closeCall.Argument(1).String()
 				}
 
-				closeRunErr := p.worker.Run(func(rt *goja.Runtime) (result any, err error) {
-					if c := gwsConn.Load(); c != nil {
-						setReadyState(rt, WebSocketReadyStateClosing)
-						err = c.WriteClose(code, reason)
-					} else {
-						setReadyState(rt, WebSocketReadyStateClosed)
+				finish := func() {
+					if resolveErr := closeResolve(nil); resolveErr != nil {
+						logging.LogErrorf("[plugin:%s] siyuan.client.socket.close resolve: %v", p.Name, resolveErr)
 					}
-					doClose()
-					return
-				}, func(rt *goja.Runtime, result any, err error) {
-					if lo.IsNil(err) {
-						if resolveErr := closeResolve(result); resolveErr != nil {
-							logging.LogErrorf("[plugin:%s] siyuan.client.socket.close resolve: %v", p.Name, resolveErr)
-						}
-					} else {
-						if rejectErr := closeReject(rt.NewGoError(err)); rejectErr != nil {
-							logging.LogErrorf("[plugin:%s] siyuan.client.socket.close reject: %v", p.Name, rejectErr)
-						}
-					}
-				})
-				if closeRunErr != nil {
-					logging.LogErrorf("[plugin:%s] siyuan.client.socket.close worker run: %v", p.Name, closeRunErr)
 				}
 
+				c := gwsConn.Load()
+				switch {
+				case readyState.Load() >= WebSocketReadyStateClosing:
+					finish()
+				case disconnect == nil:
+					// 尚未调用 open()，没有连接可以结束，因此不触发事件。
+					setReadyState(rt, WebSocketReadyStateClosed)
+					finish()
+				case c == nil:
+					setReadyState(rt, WebSocketReadyStateClosing)
+					disconnect()
+					finish()
+				default:
+					setReadyState(rt, WebSocketReadyStateClosing)
+					// 关闭帧排在此前调用 send() 的消息之后。这里只发送关闭帧，由读取循环在收到对方的关闭帧后断开并触发 onclose：
+					// 立即断开会丢弃仍在排队的消息，对方尚未读取的数据也可能一并丢失。插件在此期间停止时同样如此，例如在 onunload 中
+					// 调用 close() 而没有返回它的 Promise。
+					detach()
+					closeRunErr := p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+						gwsConn.Store(nil)
+						c.NetConn().SetDeadline(time.Now().Add(webSocketCloseTimeout))
+						c.Async(func() {
+							c.WriteMessage(gws.OpcodeCloseConnection, webSocketClosePayload(code, reason))
+							p.worker.Run(func(*goja.Runtime) (_ any, _ error) { finish(); return }, nil)
+						})
+						return
+					}, func(_ *goja.Runtime, _ any, err error) {
+						if !lo.IsNil(err) {
+							disconnect()
+						}
+					})
+					if closeRunErr != nil {
+						disconnect()
+						logging.LogErrorf("[plugin:%s] siyuan.client.socket.close worker run: %v", p.Name, closeRunErr)
+					}
+				}
 				return rt.ToValue(closePromise)
 			})
 
@@ -929,13 +905,6 @@ func bindClientEvent(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 
 			ctx, cancel := context.WithCancel(p.context)
 
-			var closeOnce sync.Once
-			doClose := func() {
-				closeOnce.Do(func() {
-					cancel()
-				})
-			}
-
 			esObj := rt.NewObject()
 
 			setReadyState := func(state EventSourceState) {
@@ -945,16 +914,17 @@ func bindClientEvent(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 
 			invokeEsHook := func(name string, args ...goja.Value) {
 				hook := esObj.Get(name)
-				if fn, ok := goja.AssertFunction(hook); ok {
+				if fn, ok := gojaext.AssertCallback(rt, hook); ok {
 					if _, callErr := fn(esObj, args...); callErr != nil {
-						logging.LogErrorf("[plugin:%s] es hook %q: %v", p.Name, name, callErr)
+						p.flushLogs()
+						logging.LogErrorf("[plugin:%s] es hook %q: %s", p.Name, name, scriptErrorText(p, callErr))
 					}
 				}
 			}
 
 			es_close := rt.ToValue(func(goja.FunctionCall) goja.Value {
 				setReadyState(EventSourceClosed)
-				doClose()
+				cancel()
 				return goja.Undefined()
 			})
 
@@ -970,68 +940,66 @@ func bindClientEvent(p *KernelPlugin, rt *goja.Runtime, client *goja.Object) {
 
 			lo.Must0(ObjectSeal(rt, esObj))
 
-			setReadyState(EventSourceConnecting)
-
-			go func() {
-				var err error
-				defer func() {
-					if r := recover(); r != nil {
-						err = fmt.Errorf("panic during siyuan.client.event: %v", r)
+			// 在事件循环上执行 fn 并等待结束，使事件流的读取速度不超过脚本的处理速度。close() 之后以及插件停止后不再触发事件。
+			invoke := func(fn func(rt *goja.Runtime)) {
+				p.worker.RunSync(func(rt *goja.Runtime) (_ any, _ error) {
+					if !p.stopped() && readyState.Load() != EventSourceClosed {
+						fn(rt)
 					}
-
-					doClose()
-
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-						if err != nil && !errors.Is(err, context.Canceled) {
-							event := rt.NewObject()
-							event.Set("type", rt.ToValue("error"))
-							event.Set("error", rt.NewGoError(err))
-							invokeEsHook("onerror", event)
-						}
-						if EventSourceState(readyState.Load()) != EventSourceClosed {
-							setReadyState(EventSourceClosed)
-						}
-						return
-					}, nil)
-				}()
-
-				sseClient := sse.NewClient(esURL)
-				sseClient.Headers[model.XAuthTokenKey] = p.token
-
-				sseClient.OnConnect(func(_ *sse.Client) {
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-						setReadyState(EventSourceOpen)
-						event := rt.NewObject()
-						event.Set("type", rt.ToValue("open"))
-						invokeEsHook("onopen", event)
-						return
-					}, nil)
+					return
 				})
+			}
 
-				sseClient.OnDisconnect(func(_ *sse.Client) {
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
+			stream := newEventStream(esURL, p.token)
+			stream.onOpen = func() {
+				invoke(func(rt *goja.Runtime) {
+					setReadyState(EventSourceOpen)
+					event := rt.NewObject()
+					event.Set("type", rt.ToValue("open"))
+					invokeEsHook("onopen", event)
+				})
+			}
+			stream.onMessage = func(message eventStreamMessage) {
+				invoke(func(rt *goja.Runtime) {
+					// 命名事件与普通事件一样由 onmessage 接收，以 type 区分。
+					event := rt.NewObject()
+					event.Set("type", rt.ToValue(cmp.Or(message.event, "message")))
+					event.Set("data", rt.ToValue(message.data))
+					event.Set("lastEventId", rt.ToValue(message.id))
+					invokeEsHook("onmessage", event)
+				})
+			}
+			// 连接失败或中断时触发 onerror，此时 readyState 为 CONNECTING 表示稍后自动重连，为 CLOSED 表示不再重连；
+			// 已经建立的连接结束时触发 onclose，服务端正常结束事件流时只触发 onclose。
+			stream.onEnd = func(err error, opened, retrying bool) {
+				invoke(func(rt *goja.Runtime) {
+					if retrying {
+						setReadyState(EventSourceConnecting)
+					} else {
 						setReadyState(EventSourceClosed)
+					}
+					if err != nil {
+						event := rt.NewObject()
+						event.Set("type", rt.ToValue("error"))
+						event.Set("error", rt.NewGoError(err))
+						invokeEsHook("onerror", event)
+					}
+					if opened && (!retrying || readyState.Load() != EventSourceClosed) { // onerror 可能调用了 close()
 						event := rt.NewObject()
 						event.Set("type", rt.ToValue("close"))
 						invokeEsHook("onclose", event)
-						return
-					}, nil)
+					}
 				})
+			}
 
-				err = sseClient.SubscribeRawWithContext(ctx, func(msg *sse.Event) {
-					p.worker.Run(func(rt *goja.Runtime) (_ any, _ error) {
-						typ := "message"
-						if len(msg.Event) > 0 {
-							typ = string(msg.Event)
-						}
-						event := rt.NewObject()
-						event.Set("type", rt.ToValue(typ))
-						event.Set("data", rt.ToValue(string(msg.Data)))
-						event.Set("lastEventId", rt.ToValue(string(msg.ID)))
-						invokeEsHook("onmessage", event)
-						return
-					}, nil)
-				})
+			go func() {
+				defer cancel()
+				defer func() {
+					if r := recover(); r != nil {
+						stream.onEnd(fmt.Errorf("panic during siyuan.client.event: %v", r), false, false)
+					}
+				}()
+				stream.run(ctx)
 			}()
 
 			result = esObj
@@ -1062,22 +1030,19 @@ type clientFetchRequest struct {
 	path            string
 	method          string
 	headers         map[string]string
-	bodyString      *string
-	bodyBytes       *[]byte
-	bodyContentType string
+	body            []byte // nil 表示没有请求体
+	bodyContentType string // 请求体自带的媒体类型（如 FormData 的 multipart boundary），调用方未显式设置 Content-Type 时使用
 	timeout         time.Duration
 	signal          *abort.SignalState
 }
 
 // parseClientFetchRequest 在调用线程验证并复制请求参数，再交给异步网络任务。
-func parseClientFetchRequest(call goja.FunctionCall, rt *goja.Runtime) (clientFetchRequest, error) {
+func parseClientFetchRequest(p *KernelPlugin, call goja.FunctionCall, rt *goja.Runtime) (clientFetchRequest, error) {
 	var argErr error
 	var path string
 	method := "GET"
 	headers := map[string]string{}
-	var bodyString *string
-	var bodyBytes *[]byte
-	var bodyContentType string     // 请求体自带的媒体类型（如 FormData 的 multipart boundary），调用方未显式设置 Content-Type 时使用
+	var body scriptData
 	timeout := fetchDefaultTimeout // 只约束到收到响应头为止，不覆盖读取响应体的过程，与浏览器 fetch 的 timeout/signal 分离语义一致
 	var signal *abort.SignalState
 
@@ -1104,20 +1069,7 @@ func parseClientFetchRequest(call goja.FunctionCall, rt *goja.Runtime) (clientFe
 
 				if argErr == nil {
 					if b := initObj.Get("body"); gojaext.IsValueNotNull(b) {
-						if goja.IsString(b) {
-							bodyString = new(b.String())
-						} else if formData, ok := formdata.StateOf(b); ok {
-							// 在调用时完成编码，之后对 FormData 的修改不影响本次请求（与 fetch 规范一致）。
-							body, contentType := formData.EncodeMultipart()
-							bodyBytes = &body
-							bodyContentType = contentType
-						} else {
-							body := b.Export()
-							if arrayBuffer, ok := body.(goja.ArrayBuffer); ok {
-								// ArrayBuffer.Bytes() 指向 JS 引擎内存，异步发送前需复制，避免脚本后续修改与发送并发读写。
-								bodyBytes = new(bytes.Clone(arrayBuffer.Bytes()))
-							}
-						}
+						body, argErr = clientFetchBodyOf(p, rt, b)
 					}
 				}
 
@@ -1136,6 +1088,26 @@ func parseClientFetchRequest(call goja.FunctionCall, rt *goja.Runtime) (clientFe
 		}
 	}
 
-	return clientFetchRequest{path: path, method: method, headers: headers, bodyString: bodyString,
-		bodyBytes: bodyBytes, bodyContentType: bodyContentType, timeout: timeout, signal: signal}, argErr
+	return clientFetchRequest{path: path, method: method, headers: headers, body: body.bytes,
+		bodyContentType: body.contentType, timeout: timeout, signal: signal}, argErr
+}
+
+// clientFetchBodyOf 在调用时取得请求体，之后对它的修改不影响本次请求（与 fetch 规范一致）。
+func clientFetchBodyOf(p *KernelPlugin, rt *goja.Runtime, value goja.Value) (body scriptData, err error) {
+	if formData, ok := formdata.StateOf(value); ok {
+		body.bytes, body.contentType = formData.EncodeMultipart()
+		return
+	}
+	if p.streamsHost.IsReadableStream(value) {
+		err = rt.Try(func() {
+			panic(rt.NewTypeError("a ReadableStream cannot be used as the request body, " +
+				"read it into a Uint8Array or a Blob first"))
+		})
+		return
+	}
+	body, err = scriptDataOf(p, rt, value)
+	if weburl.IsSearchParams(value) {
+		body.contentType = "application/x-www-form-urlencoded;charset=UTF-8"
+	}
+	return
 }

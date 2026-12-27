@@ -77,3 +77,34 @@ func TestPluginCapabilityModelNameIsStableAndDistinct(t *testing.T) {
 		t.Fatal("plugin capability model name exceeds the provider limit")
 	}
 }
+
+func TestAgentCapabilityUsesPlainData(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, plainDataTestScript+`
+		siyuan.agent.registerCapability("plain", {
+			description: "Plain data",
+			inputSchema: {type: "object", properties: {b: {type: "string", minLength: 1}, a: {enum: [1, null]}}, additionalProperties: false},
+			effects: {localRead: true},
+		}, (input) => {
+			input.list.push(input.nested === input.nested);
+			return [input, plainDataProblems(input)];
+		}).then((registered) => {
+			globalThis.result = JSON.stringify([registered.inputSchema, registered.outputSchema, registered.effects, registered.actionEffects,
+				plainDataProblems(registered)]);
+		});
+	`)
+	want := `[{"additionalProperties":false,"properties":{"a":{"enum":[1,null]},"b":{"minLength":1,"type":"string"}},"type":"object"},null,` +
+		`{"localRead":true,"localWrite":false,"dataEgress":false,"externalCost":false},{},""]`
+	if got := evalRuntimeTest(t, p, "result"); got != want {
+		t.Errorf("registered capability = %s, want %s", got, want)
+	}
+
+	args := map[string]any{"list": []any{1}, "nested": map[string]any{"b": "text"}}
+	result, err := tools.GetTool(pluginCapabilityModelName(p.Name, "plain")).Handler(args)
+	if err != nil || result.IsError || result.Content[0].Text != `[{"list":[1,true],"nested":{"b":"text"}},""]` {
+		t.Errorf("capability result = %+v, %v", result, err)
+	}
+	if len(args["list"].([]any)) != 1 {
+		t.Errorf("the caller's arguments were changed: %v", args)
+	}
+}

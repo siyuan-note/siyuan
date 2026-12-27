@@ -35,7 +35,7 @@ func TestRPCResultIsDetachedFromScript(t *testing.T) {
 	if rpcError != nil {
 		t.Fatalf("%+v", rpcError)
 	}
-	// 与脚本并发遍历同一个 map 会使内核退出，因此返回值必须与脚本仍持有的对象无关。
+	// 返回值在其他 goroutine 中使用，必须与脚本仍持有的对象无关。
 	evalRuntimeTest(t, p, `held.nested.value = "new"; held.added = true; 0`)
 	if data, err := json.Marshal(result); err != nil || string(data) != `{"list":[1],"nested":{"value":"old"}}` {
 		t.Fatalf("result = %s, %v", data, err)
@@ -184,7 +184,7 @@ func TestSSEEventDataIsDetachedFromScript(t *testing.T) {
 	p, opened, closed := newSSETestPlugin(t)
 	ctx, cancel := context.WithCancel(context.Background())
 	defer cancel()
-	const count = 7
+	const count = 9
 	recorder := &sseTestRecorder{ResponseRecorder: httptest.NewRecorder(), remaining: count, flushed: make(chan struct{})}
 	done := startSSETestRequest(t, p, ctx, recorder)
 	sseTestWait(t, opened, "onopen")
@@ -200,6 +200,8 @@ func TestSSEEventDataIsDetachedFromScript(t *testing.T) {
 		port.send({data: true});
 		port.send({data: null});
 		port.send({data: ""});
+		port.send({data: "a\r\nb\rc\n"});
+		port.send({data: "\r\n"});
 		const cyclic = {};
 		cyclic.self = cyclic;
 		globalThis.failure = "";
@@ -215,7 +217,7 @@ func TestSSEEventDataIsDetachedFromScript(t *testing.T) {
 	cancel()
 	sseTestWait(t, done, "SSE request completion")
 	sseTestWait(t, closed, "onclose")
-	want := "data:{\"value\":\"old\"}\n\ndata:[\"\\u003ctag\\u003e\",1.5,null]\n\ndata:text\n\ndata:42\n\ndata:true\n\ndata:<nil>\n\ndata:\n\n"
+	want := "data:{\"value\":\"old\"}\n\ndata:[\"\\u003ctag\\u003e\",1.5,null]\n\ndata:text\n\ndata:42\n\ndata:true\n\ndata:<nil>\n\ndata:\n\ndata:a\ndata:b\ndata:c\ndata:\n\ndata:\ndata:\n\n"
 	if got := recorder.Body.String(); got != want {
 		t.Fatalf("SSE events = %q, want %q", got, want)
 	}
@@ -260,5 +262,67 @@ func TestResultIsExportedOnce(t *testing.T) {
 	}
 	if reads := evalRuntimeTest(t, p, `String(reads)`); reads != "2" {
 		t.Errorf("getter ran %s times for 2 calls", reads)
+	}
+}
+
+func TestRPCParamsArePlainData(t *testing.T) {
+	setRuntimeTestWorkspace(t)
+	p := startRuntimeTestPlugin(t, plainDataTestScript+`
+		siyuan.rpc.bind("order", (...args) => JSON.stringify(args));
+		siyuan.rpc.bind("check", (params) => plainDataProblems(params));
+		siyuan.rpc.bind("echo", (params) => params);
+		siyuan.rpc.bind("change", async (params) => {
+			params.list.push({added: true});
+			params.nested.list.length = 1;
+			await null;
+			delete params.removed;
+			return params;
+		});
+		siyuan.rpc.bind("keep", (params) => { globalThis.held = params; });
+		siyuan.rpc.bind("held", () => { held.list.push(2); return held; });
+	`)
+	call := func(method, params, id string) string {
+		return fmt.Sprintf(`{"jsonrpc":"2.0","method":%q,"params":%s%s}`, method, params, id)
+	}
+	dispatch := func(body string) string {
+		t.Helper()
+		request, err := apicontract.DecodePluginRPC(strings.NewReader(body))
+		if err != nil {
+			t.Fatal(err)
+		}
+		reply, err := p.dispatchRPCContract(context.Background(), request)
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := json.Marshal(reply)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return string(data)
+	}
+
+	object := `{"list":[1],"nested":{"list":[1,2],"b":1,"a":2},"removed":null}`
+	for _, test := range []struct{ method, params, want string }{
+		{"order", `{"b":[{"z":1,"y":2}],"a":1,"__proto__":{"x":1}}`, `"[{\"b\":[{\"z\":1,\"y\":2}],\"a\":1,\"__proto__\":{\"x\":1}}]"`},
+		{"order", `[{"b":1,"a":2},[3,{"d":4,"c":5}],"text",null,9007199254740993]`,
+			`"[{\"b\":1,\"a\":2},[3,{\"d\":4,\"c\":5}],\"text\",null,9007199254740992]"`},
+		{"check", object, `""`},
+		{"echo", object, `{"list":[1],"nested":{"a":2,"b":1,"list":[1,2]},"removed":null}`},
+		{"change", object, `{"list":[1,{"added":true}],"nested":{"a":2,"b":1,"list":[1]}}`},
+	} {
+		if got, want := dispatch(call(test.method, test.params, `,"id":1`)), `{"jsonrpc":"2.0","result":`+test.want+`,"id":1}`; got != want {
+			t.Errorf("%s(%s) = %s, want %s", test.method, test.params, got, want)
+		}
+	}
+
+	// 批量调用中的通知不返回结果，参数在调用结束后仍可使用。
+	got := dispatch("[" + call("keep", `{"list":[1],"b":1,"a":2}`, "") + "," + call("order", `{"b":1,"a":2}`, `,"id":"x"`) + "]")
+	if want := `[{"jsonrpc":"2.0","result":"[{\"b\":1,\"a\":2}]","id":"x"}]`; got != want {
+		t.Errorf("batch = %s, want %s", got, want)
+	}
+	waitRuntimeTest(t, "notification", func() bool { return evalRuntimeTest(t, p, `typeof held`) == "object" })
+	dispatch(call("held", "[]", `,"id":2`))
+	if got := dispatch(call("held", "[]", `,"id":2`)); got != `{"jsonrpc":"2.0","result":{"a":2,"b":1,"list":[1,2,2]},"id":2}` {
+		t.Errorf("held params = %s", got)
 	}
 }

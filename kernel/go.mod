@@ -11,7 +11,7 @@ require (
 	github.com/88250/vitess-sqlparser v0.0.0-20210205111146-56a2ded2aba1
 	github.com/ClarkThan/ahocorasick v0.1.2
 	github.com/ConradIrwin/font v0.2.2-0.20260202161408-44ae4cf5fb22
-	github.com/Eyevinn/mp4ff v0.60.0
+	github.com/Eyevinn/mp4ff v0.65.0
 	github.com/Masterminds/sprig/v3 v3.3.0
 	github.com/PuerkitoBio/goquery v1.12.0
 	github.com/Xuanwo/go-locale v1.2.0

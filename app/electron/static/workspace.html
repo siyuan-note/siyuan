@@ -101,6 +101,33 @@
             gap: 8px;
         }
 
+        @media (height < 560px) {
+            .right > .fn__flex-1 {
+                min-height: 8px;
+            }
+
+            .right > .icon {
+                width: 48px;
+                margin-bottom: 4px;
+            }
+
+            .right > h2 {
+                margin-bottom: 4px;
+            }
+
+            .b3-label {
+                margin-bottom: 0;
+                padding: 8px 12px;
+                border-bottom: 1px solid var(--b3-border-color);
+                box-shadow: none;
+            }
+
+            .b3-label__text {
+                margin-top: 2px;
+                line-height: 1.45;
+            }
+        }
+
         .ws-open {
             width: auto;
             padding: 2px 12px;

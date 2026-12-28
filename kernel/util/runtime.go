@@ -212,32 +212,39 @@ func GetDeviceName() string {
 }
 
 func SetNetworkProxy(proxyURL string, useSystem bool) {
+	source := "direct"
 	if useSystem {
-		restoreSystemNetworkProxyEnvironment()
-		systemProxy, err := loadSystemNetworkProxy()
-		if err != nil {
-			logging.LogWarnf("load system network proxy failed: %s", err)
-		} else if nil != systemProxy {
-			setNetworkProxyEnvironment(networkProxyHTTPEnvironmentNames, systemProxy.HTTPProxy)
-			setNetworkProxyEnvironment(networkProxyHTTPSEnvironmentNames, systemProxy.HTTPSProxy)
-			setNetworkProxyEnvironment(networkProxyBypassEnvironmentNames, systemProxy.NoProxy)
-		}
+		source = applySystemNetworkProxy()
 	} else {
 		setNetworkProxyEnvironment(networkProxyHTTPEnvironmentNames, proxyURL)
 		setNetworkProxyEnvironment(networkProxyHTTPSEnvironmentNames, proxyURL)
 		restoreNetworkProxyEnvironment(networkProxyBypassEnvironmentNames)
+		if proxyURL != "" {
+			source = networkProxyLogValue(proxyURL)
+		}
 	}
-
-	if useSystem {
-		logging.LogInfof("use network proxy [system]")
-	} else if "" != proxyURL {
-		logging.LogInfof("use network proxy [%s]", networkProxyLogValue(proxyURL))
-	} else {
-		logging.LogInfof("use network proxy [direct]")
-	}
+	logging.LogInfof("use network proxy [%s]", source)
 
 	httpclient.CloseIdleConnections()
 	closeOpenAIIdleConnections()
+}
+
+// applySystemNetworkProxy 返回实际采用的代理来源，避免在回退时仍记录为系统代理。
+func applySystemNetworkProxy() string {
+	restoreSystemNetworkProxyEnvironment()
+	systemProxy, err := loadSystemNetworkProxy()
+	if err != nil {
+		logging.LogWarnf("load system network proxy failed: %s", err)
+	} else if systemProxy != nil {
+		setNetworkProxyEnvironment(networkProxyHTTPEnvironmentNames, systemProxy.HTTPProxy)
+		setNetworkProxyEnvironment(networkProxyHTTPSEnvironmentNames, systemProxy.HTTPSProxy)
+		setNetworkProxyEnvironment(networkProxyBypassEnvironmentNames, systemProxy.NoProxy)
+		return "system"
+	}
+	if explicitProxyEnvironment(os.Getenv) {
+		return "environment"
+	}
+	return "direct"
 }
 
 var (

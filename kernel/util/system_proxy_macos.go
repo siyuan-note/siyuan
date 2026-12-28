@@ -26,10 +26,8 @@ type macOSProxyValue struct {
 // readMacOSNetworkProxy 整组保留显式代理环境，避免混合环境和系统设置。
 // 调用方先恢复启动环境；命令及解析错误不包含配置内容或标准错误。
 func readMacOSNetworkProxy(ctx context.Context, read func(context.Context) (string, error)) (*systemNetworkProxyConfig, error) {
-	for _, name := range []string{"HTTP_PROXY", "http_proxy", "HTTPS_PROXY", "https_proxy"} {
-		if os.Getenv(name) != "" {
-			return nil, nil
-		}
+	if explicitProxyEnvironment(os.Getenv) {
+		return nil, nil
 	}
 	output, err := read(ctx)
 	if err != nil {
@@ -232,6 +230,10 @@ func macOSProxyBypassEntry(entry string) (string, error) {
 	invalid := func() (string, error) { return "", fmt.Errorf("unsupported macOS proxy bypass entry") }
 	if entry == "" || entry == "*" {
 		return entry, nil
+	}
+	// 由 httpclient 匹配不含点的主机名，保留 *.local 独立的域名匹配规则。
+	if strings.EqualFold(entry, "<local>") {
+		return "<local>", nil
 	}
 	if strings.ContainsAny(entry, ",;@?#\\<>") || strings.IndexFunc(entry, func(r rune) bool {
 		return unicode.IsSpace(r) || unicode.IsControl(r)

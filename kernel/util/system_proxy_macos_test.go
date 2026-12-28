@@ -25,6 +25,8 @@ const macOSManualProxyFixture = `<dictionary> {
     3 : ::1
     4 : private.example
     5 : *.local
+    6 : <local>
+    7 : <LOCAL>
   }
   ExcludeSimpleHostnames : 0
   HTTPEnable : 1
@@ -45,7 +47,7 @@ func TestParseMacOSNetworkProxy(t *testing.T) {
 	}{
 		{"manual proxies and bypass", macOSManualProxyFixture, &systemNetworkProxyConfig{
 			HTTPProxy: "http://127.0.0.1:7890", HTTPSProxy: "http://127.0.0.1:7891",
-			NoProxy: "*.local,169.254.0.0/16,10.0.0.0/8,::1,private.example",
+			NoProxy: "*.local,169.254.0.0/16,10.0.0.0/8,::1,private.example,<local>",
 		}},
 		{"HTTP does not supply HTTPS", "<dictionary> {\nHTTPEnable : 1\nHTTPProxy : localhost\nHTTPPort : 8080\n}",
 			&systemNetworkProxyConfig{HTTPProxy: "http://localhost:8080"}},
@@ -115,14 +117,14 @@ func TestMacOSProxyBypassEntry(t *testing.T) {
 		{"10.*", "10.0.0.0/8"}, {"192.168.*.*", "192.168.0.0/16"},
 		{"*.local", "*.local"}, {".example.com", ".example.com"},
 		{"private.example", "private.example"}, {"127.0.0.1", "127.0.0.1"}, {"::1", "::1"},
-		{"*", "*"}, {"", ""},
+		{" <LOCAL> ", "<local>"}, {"*", "*"}, {"", ""},
 	} {
 		got, err := macOSProxyBypassEntry(test.input)
 		if err != nil || got != test.want {
 			t.Errorf("bypass %q = %q, %v, want %q", test.input, got, err, test.want)
 		}
 	}
-	for _, input := range []string{"10.999.*", "host.*", "*example.com", "10.*.1", "one,two", "host:80", "host/path", "10/99", "<local>", "host name", "host\x00", "*.*.local"} {
+	for _, input := range []string{"10.999.*", "host.*", "*example.com", "10.*.1", "one,two", "host:80", "host/path", "10/99", "<other>", "<local>,*", "host name", "host\x00", "*.*.local"} {
 		if _, err := macOSProxyBypassEntry(input); err == nil {
 			t.Errorf("unsupported bypass %q accepted", input)
 		}

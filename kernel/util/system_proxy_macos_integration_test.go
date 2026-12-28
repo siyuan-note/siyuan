@@ -78,6 +78,9 @@ func TestMacOSProxyModeTransitions(t *testing.T) {
 		assertRoute("http://public.example", "http://127.0.0.1:7890")
 		assertRoute("https://public.example", "http://127.0.0.1:7891")
 		assertRoute("https://printer.local", "")
+		assertRoute("https://nas:8443", "")
+		assertRoute("http://192.168.1.1", "http://127.0.0.1:7890")
+		assertRoute("https://[2001:db8::1]", "http://127.0.0.1:7891")
 		assertRoute("https://startup.example", "")
 		if loads != i+1 {
 			t.Fatal("system mode did not read settings")
@@ -99,10 +102,14 @@ func TestMacOSProxyModeTransitions(t *testing.T) {
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			output, commandError = macOSManualProxyFixture, nil
-			SetNetworkProxy("", true)
+			if source := applySystemNetworkProxy(); source != "system" {
+				t.Fatalf("proxy source = %q, want system", source)
+			}
 			assertRoute("https://public.example", "http://127.0.0.1:7891")
 			output, commandError = test.output, test.failure
-			SetNetworkProxy("", true)
+			if source := applySystemNetworkProxy(); source != "direct" {
+				t.Fatalf("fallback source = %q, want direct", source)
+			}
 			assertRoute("https://public.example", "")
 			if os.Getenv("NO_PROXY") != "startup.example" || os.Getenv("no_proxy") != "startup.example" {
 				t.Fatal("system fallback retained stale bypass entries")
@@ -114,7 +121,9 @@ func TestMacOSProxyModeTransitions(t *testing.T) {
 	systemNetworkProxyEnvironment["HTTPS_PROXY"] = networkProxyEnvironmentValue{value: "http://startup.example:8080", set: true}
 	before := loads
 	SetNetworkProxy("socks5://manual.example:1080", false)
-	SetNetworkProxy("", true)
+	if source := applySystemNetworkProxy(); source != "environment" {
+		t.Fatalf("proxy source = %q, want environment", source)
+	}
 	assertRoute("https://public.example", "http://startup.example:8080")
 	assertRoute("http://public.example", "")
 	if loads != before {
